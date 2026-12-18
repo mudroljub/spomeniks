@@ -2,10 +2,10 @@
 
 Aplikacija se za Google Play pakuje kao TWA (Trusted Web Activity): prikazuje sajt `mudroljub.github.io/spomeniks` preko celog ekrana, pa svaka izmena sajta odmah stiže i u aplikaciju, bez nove objave. Capacitor (fajlovi u paketu) dolazi u obzir tek ako zatreba nešto što veb ne može, npr. obaveštenja u pozadini.
 
-## Stanje (9. 11. 2026)
+## Stanje (18. 12. 2026)
 
-- Urađeno: paket (korak 2), `assetlinks.json` objavljen i Google potvrđuje vezu (korak 3), lični Play Console nalog plaćen, status „not a trader“, pristup Android uređaju potvrđen prijavom u aplikaciju Play Console, politika privatnosti objavljena na `https://mudroljub.github.io/spomeniks/privatnost.html`.
-- Čeka se: Google odobrava lični dokument; posle toga potvrda broja telefona u Account details. Tek tada se otključava **Create app**, pa u **Policy and programs → App content → Privacy policy** ide gornja adresa.
+- Urađeno: paket (korak 2), `assetlinks.json` objavljen i Google potvrđuje vezu (korak 3), lični Play Console nalog potvrđen (dokument i telefon), aplikacija „Spomeniks“ napravljena, politika privatnosti `https://mudroljub.github.io/spomeniks/privatnost.html` upisana, izjave App content i Store listing popunjeni, staza zatvorenog testiranja „testeri“ napravljena i paket otpremljen.
+- Čeka se: 12 testera. Lični nalog bez njih ne može na Play; jedini izuzetak je nalog organizacije (registrovana firma ili udruženje i D-U-N-S broj). Testeri se ne mogu samo upisati: računaju se oni koji sami prihvate poziv, instaliraju aplikaciju i ostanu prijavljeni 14 dana. Dalji koraci su u TODO odeljku README-a.
 - Odloženo: `devMode` ostaje uključen do stvarne objave na Play-u (korak 1), jer posle njegovog isključivanja svaka izmena podataka traži nov otisak izdanja.
 
 ## Koraci
