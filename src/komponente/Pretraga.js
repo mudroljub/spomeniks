@@ -1,7 +1,7 @@
 // @ts-check
 import Filteri from './Filteri.js'
 import {mapa} from '../klase/mapa.js'
-import {normalizuj} from '../utils/helpers.js'
+import {naziviIzOpisa, normalizuj} from '../utils/helpers.js'
 import {t, domaciNazivDrzave} from '../utils/jezik.js'
 
 const style = document.createElement('style')
@@ -139,6 +139,7 @@ const praviTekst = spomenik => normalizuj([
   ...polja.map(polje => spomenik[polje] || ''),
   spomenik.naziv || '',
   spomenik.nazivEn || '',
+  ...naziviIzOpisa(spomenik),
   domaciNazivDrzave(spomenik.drzava),
 ].join(' '))
 

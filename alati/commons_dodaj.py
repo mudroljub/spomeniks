@@ -31,6 +31,9 @@ def slug(t):
     t = unicodedata.normalize('NFKD', latinica(t).replace('đ', 'dj').replace('Đ', 'Dj')).encode('ascii', 'ignore').decode()
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:50].rstrip('-')
 
+def strana(fajl):
+    return 'https://commons.wikimedia.org/wiki/' + urllib.parse.quote(fajl.replace(' ', '_'), safe=':/')
+
 def sacuvaj(d):
     sacuvaj_bazu([{k: v for k, v in s.items() if v is not None} for s in d])
 
@@ -62,11 +65,11 @@ for br, s in enumerate(spisak):
     sirovo = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
     subprocess.run(['magick', '-', '-resize', '400x', '-quality', '75', putanja], input=sirovo, check=True)
     if s.get('postojeci'):
-        z = po_id[s['postojeci']]; z['slika'] = putanja; z['slikaPotpis'] = potpis
+        z = po_id[s['postojeci']]; z['slika'] = putanja; z['slikaPotpis'] = potpis; z['slikaIzvor'] = strana(s['fajl'])
         print('slika', cilj, flush=True)
         continue
-    z = {'id': s['id'], 'koordinate': {'lat': round(a, 7), 'lng': round(b, 7)}, 'mesto': mesto, 'izvor': 'https://commons.wikimedia.org/wiki/' + urllib.parse.quote(s['fajl'].replace(' ', '_')),
-         'slika': putanja, 'slikaPotpis': potpis, 'naziv': s['naziv'], **({'nazivEn': s['nazivEn']} if s.get('nazivEn') else {}), 'stanje': s.get('stanje'), 'vrsta': s['vrsta'], 'drzava': s['drzava']}
+    z = {'id': s['id'], 'koordinate': {'lat': round(a, 7), 'lng': round(b, 7)}, 'mesto': mesto, 'izvor': strana(s['fajl']),
+         'slika': putanja, 'slikaPotpis': potpis, 'slikaIzvor': strana(s['fajl']), 'naziv': s['naziv'], **({'nazivEn': s['nazivEn']} if s.get('nazivEn') else {}), 'stanje': s.get('stanje'), 'vrsta': s['vrsta'], 'drzava': s['drzava']}
     assert z['id'] not in po_id, z['id']
     d.append(z); po_id[z['id']] = z
     print('novi', z['id'], mesto, flush=True)

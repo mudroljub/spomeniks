@@ -24333,18 +24333,6 @@
     "drzava": "Serbia"
   },
   {
-    "id": "kumodraz-1-spomenik-borcima-nor-a-i-nastradalim-od",
-    "mesto": "Kumodraž 1",
-    "naziv": "Spomenik NOB",
-    "nazivEn": "WWII memorial",
-    "opis": {
-      "sh": "Posvećeno palim borcima NOR-a i žrtvama fašističkog terora.",
-      "en": "Dedicated to fallen fighters of the National Liberation War and victims of fascist terror."
-    },
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
     "id": "cukarica-spomenik-palim-radnicima-1941-1945",
     "mesto": "Čukarica",
     "naziv": "Spomenik palim radnicima 1941-1945",
@@ -28984,10 +28972,16 @@
   },
   {
     "id": "bavaniste-spomen-grobnica-zrtava-fasistickog-zloci",
-    "mesto": "Bavanište",
+    "mesto": "Gaj",
     "naziv": "Spomen-grobnica žrtava fašističkog zločina",
     "vrsta": "groblje",
-    "drzava": "Serbia"
+    "drzava": "Serbia",
+    "godina": "1960",
+    "adresa": "U parku",
+    "opis": {
+      "sh": "Ovde su sahranjeni rodoljubi streljani oktobra 1942.",
+      "en": "The patriots executed in October 1942 are buried here."
+    }
   },
   {
     "id": "deliblato-spomen-obelezje-u-deliblatskoj-pescari",
@@ -29118,22 +29112,6 @@
     "godina": "1951",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia"
-  },
-  {
-    "id": "pancevo-skulptura-umiruci-borac-na-humki-spomen-ob",
-    "mesto": "Pančevo",
-    "naziv": "Skulptura „Umirući borac“",
-    "nazivEn": "Dying Fighter sculpture",
-    "opis": {
-      "sh": "Skulptura na humki deo je spomen-obeležja na Tamišu.",
-      "en": "The sculpture stands on a mound as part of a memorial on the Tamiš River."
-    },
-    "autor": "Božidar Jovović & Z. Pezeg",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "slika": "slike/bez-lokacije/pancevo-skulptura-umiruci-borac-na-humki-spomen-ob.webp",
-    "slikaPotpis": "Knoken, CC BY-SA 4.0",
-    "slikaOdnos": 0.749
   },
   {
     "id": "vojlovica-spomenik-palim-1941-1945",
@@ -29411,22 +29389,6 @@
     "naziv": "Zajednička grobnica i spomenik",
     "vrsta": "groblje",
     "drzava": "Serbia"
-  },
-  {
-    "id": "novi-banovci-spomenik-palim-borcima-nor-a-i-zrtvam",
-    "mesto": "Novi Banovci",
-    "naziv": "Spomenik NOB",
-    "nazivEn": "WWII memorial",
-    "opis": {
-      "sh": "Posvećeno palim borcima NOR-a i žrtvama fašističkog terora; spomenik su podigli građani Novih Banovaca.",
-      "en": "Dedicated to fallen fighters of the People's Liberation War and victims of fascist terror; the monument was erected by the citizens of Novi Banovci."
-    },
-    "godina": "1978",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "slika": "slike/bez-lokacije/novi-banovci-spomenik-palim-borcima-nor-a-i-zrtvam.webp",
-    "slikaPotpis": "Andrija1234567, GFDL",
-    "slikaOdnos": 0.749
   },
   {
     "id": "sirig-spomenik-zrtvama-okupatorskog-terora",

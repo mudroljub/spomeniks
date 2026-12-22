@@ -171,7 +171,7 @@ Obuhvat po vrstama: muzej: 4, reljef: 1, spomen-groblje: 28, spomen-kuca: 16, sp
 | Kandidat | Ishod | Uslov za ponavljanje |
 |---|---|---|
 | Ada (Šodolovci), `ada-spomenik-palim-borcima` | Karton ima samo zamensku sliku; dopunska pretraga nije dala potvrđen snimak. | Nova lokalna galerija, terenska fotografija ili ilustrovani karton. |
-| Beograd (Kumodraž), `kumodraz-spomenik-palim-borcima-i-zrtvama-fasizma` | Karton ima samo zamensku sliku; drugi lokalni spomenici nisu potvrđeni kao ovaj NOB spomenik. | Nov imenovan snimak ili čitljiva posveta. |
+| Beograd (Kumodraž), `kumodraz-spomenik-palim-borcima-i-zrtvama-fasizma` | Privremena slika sa Google mape (Ivan Lukic, 2019), kao poštena upotreba, po odluci korisnika 22.12.2026. | Slobodna fotografija kao zamena. |
 
 [Dokazi i svih deset ishoda prve ture](../data/provere/fotografije.json#fotografije-redom-prvih10-2026-11-10).
 

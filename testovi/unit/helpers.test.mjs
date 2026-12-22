@@ -2,7 +2,7 @@ import {postaviNavigator} from '../okruzenje.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  normalizuj, escapeHtml, nazivSpomenika, malaSlika, autoriSpomenika, nestao, ruine, mestoUrl, navigacijaUrl, bezbedanLink,
+  normalizuj, escapeHtml, nazivSpomenika, malaSlika, autoriSpomenika, nestao, ruine, mestoUrl, navigacijaUrl, bezbedanLink, naziviIzOpisa,
 } from '../../src/utils/helpers.js'
 
 test('linkovi prihvataju samo apsolutne HTTP i HTTPS adrese', () => {
@@ -16,6 +16,12 @@ test('pretraga ne razlikuje pismo, velika slova ni dijakritiku', () => {
   assert.equal(normalizuj('Đurđevac'), normalizuj('Ђурђевац'))
   assert.equal(normalizuj('Đurđevac'), 'djurdjevac')
   assert.equal(normalizuj('Ѓавато'), 'gavato')
+})
+
+test('pretraga iz opisa uzima samo nazive pod navodnicima', () => {
+  const opis = {sh: 'Skulptura „Umirući borac“ kod mosta, u delu „[Cvet](Q1) jedinstva“.', en: 'The sculpture "Dying Fighter" and “Unity”.'}
+  assert.deepEqual(naziviIzOpisa({opis}), ['Umirući borac', 'Cvet jedinstva', 'Dying Fighter', 'Unity'])
+  assert.deepEqual(naziviIzOpisa({}), [])
 })
 
 test('HTML znaci se bezbedno prikazuju kao tekst', () => {

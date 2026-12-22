@@ -19,6 +19,11 @@ export const bezbedanLink = link => {
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'naziv' | 'nazivEn'>} spomenik */
 export const nazivSpomenika = ({naziv, nazivEn}) => (jezik === 'en' && nazivEn) || naziv || ''
 
+/** Zvanični ili umetnički nazivi iz opisa, navedeni pod navodnicima; ostatak opisa bi zatrpao pretragu.
+ * @param {import('../../data/tipovi').Spomenik} spomenik */
+export const naziviIzOpisa = ({opis}) => Object.values(opis || {}).flatMap(tekst =>
+  [...tekst.replace(/\[([^\]]+)\]\(Q\d+\)/g, '$1').matchAll(/[„“"]([^„“”"]+)[“”"]/g)].map(([, naziv]) => naziv))
+
 export const malaSlika = putanja => putanja.replace('slike/spomenici/', 'slike/male/')
 
 /** @param {import('../../data/tipovi').Spomenik} spomenik */

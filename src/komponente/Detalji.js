@@ -226,6 +226,10 @@ style.textContent = `
     white-space: nowrap;
   }
 
+  figcaption a {
+    color: inherit;
+  }
+
   .sadrzaj > .slika + .poseta {
     margin-top: 0;
   }
@@ -453,6 +457,8 @@ export default class Detalji extends HTMLElement {
     const spomen = this.marker.spomen
     const izRute = this.izRute
     const vise = clanakSpomenika(spomen, jezik)
+    const izvorSlike = bezbedanLink(spomen.slikaIzvor)
+    const potpis = escapeHtml(spomen.slikaPotpis || '')
 
     const naziv = escapeHtml(nazivSpomenika(spomen))
     this.panel.innerHTML = `
@@ -476,7 +482,7 @@ export default class Detalji extends HTMLElement {
         ${spomen.slika ? `
           <figure class="slika" ${Number(spomen.slikaOdnos) > 0 ? `style="aspect-ratio: ${Number(spomen.slikaOdnos)}"` : ''}>
             <img src="${escapeHtml(spomen.slika)}" alt="" onerror="this.parentNode.remove()">
-            ${spomen.slikaPotpis ? `<figcaption>${t('foto')}: ${escapeHtml(spomen.slikaPotpis)}</figcaption>` : ''}
+            ${spomen.slikaPotpis ? `<figcaption>${t('foto')}: ${izvorSlike ? `<a href="${escapeHtml(izvorSlike)}" target="_blank">${potpis}</a>` : potpis}</figcaption>` : ''}
           </figure>
         ` : ''}
         <p class="poseta">

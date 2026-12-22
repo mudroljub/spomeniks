@@ -166,6 +166,8 @@ for s in d:
         mala = s['slika'].replace('slike/spomenici/', 'slike/male/')
         if mala != s['slika'] and not os.path.exists(mala): greske['nema male slike (pokreni male_slike.py)'].append((i, mala))
     if s.get('slikaPotpis') and not s.get('slika'): greske['potpis bez slike'].append(i)
+    if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|www\.google\.com/maps/)\S+', str(s['slikaIzvor']))):
+        greske['los izvor slike'].append((i, s['slikaIzvor']))
     if bool(s.get('slika')) != bool(s.get('slikaOdnos')): greske['slika bez odnosa (pokreni slike_odnos.py)'].append(i)
     if 'izvor' in s: greske['izvor u bazi (pripada data/izvori/izvori.json)'].append(i)
     for polje in ('wiki', 'wikiEn'):
