@@ -4,6 +4,10 @@ Otvoreni slučajevi, razrešeni identiteti koje ne treba ponovo unositi i veze k
 
 Raniji ciljani prolaz je završen, žetva CG zatvorena, a šira hrvatska provera obustavljena po odluci korisnika. Ove beleške same ne otvaraju novi zadatak; prioriteti izvora su u [IZVORI.md](IZVORI.md#prioriteti).
 
+## Barajevo i okolina — 23.12.2026.
+
+Zapis `barajevo` je u stvari spomenik borbi kod Beljanice u Lisoviću, a „Meljak“ neznanih boraca je u Rožancima. Dodata su tri spomenika (Barajevo ispred opštine i dva u Velikom Borku), tri zapisa bez lokacije prelaze na mapu (Boždarevac, Rožanci, Mala Moštanica), a tri su spojena sa postojećima (Sibnica, Stojnik, Sopot). Približni su Boždarevac, groblja u Rožancima i Maloj Moštanici i spomenik Vojvođanskoj brigadi u Velikom Borku. Nerešeno: posveta spomenika u Šiljakovcu i Arnajevu (vide se samo imena, odnosno pali 1912–1918). [Dokazi](../data/provere/odluke.json#dopuna-barajevo-i-okolina-2026-12-23).
+
 ## Pančevo i okolina — 23.12.2026.
 
 Trinaest približnih bista i česmi dobija preciznu tačku (Pančevo, Kovačica, Debeljača, Crepaja, Idvor, Samoš, Banatsko Novo Selo), tri zapisa bez lokacije prelaze na mapu (Padina, Samoš, ploča obešenima u Pančevu), a dodata su tri nova spomenika (Omoljica, Idvor, Staro pravoslavno groblje u Pančevu). Spojeno je šest duplikata. Približni ostaju: biste ispred škola „Stevica Jovanović“ i „Borisav Petrov Braca“, Milan Premasunac (Kačarevo) i Veljko Đuričin (Kovačica). [Dokazi, dileme i nerešeno](../data/provere/odluke.json#dopuna-pancevo-i-okolina-2026-12-23).

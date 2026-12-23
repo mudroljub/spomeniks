@@ -170,6 +170,7 @@ Obuhvat po vrstama: muzej: 4, reljef: 1, spomen-groblje: 28, spomen-kuca: 16, sp
 |---|---|---|
 | Ada (Šodolovci), `ada-spomenik-palim-borcima` | Karton ima samo zamensku sliku; dopunska pretraga nije dala potvrđen snimak. | Nova lokalna galerija, terenska fotografija ili ilustrovani karton. |
 | Beograd (Kumodraž), `kumodraz-spomenik-palim-borcima-i-zrtvama-fasizma` | Privremena slika sa Google mape (Ivan Lukic, 2019), kao poštena upotreba, po odluci korisnika 22.12.2026. | Slobodna fotografija kao zamena. |
+| Meljak, `meljak-spomenik-palim-borcima-i-zrtvama-fasisticko` | Privremena crno-bela slika iz knjige Popović-Žuma (1981), kao poštena upotreba. [Odluka](../data/provere/odluke.json#dopuna-barajevo-i-okolina-2026-12-23). | Slobodna fotografija kao zamena. |
 | Beograd i okolina, 17 zapisa | Privremene slike sa Google mapa, lokalnih sajtova i Partisan Memorials Wiki; [spisak u odlukama](../data/provere/odluke.json#lociranje-i-slike-okolina-beograda-2026-12-22). | Slobodne fotografije kao zamena. |
 
 [Dokazi i svih deset ishoda prve ture](../data/provere/fotografije.json#fotografije-redom-prvih10-2026-11-10).
