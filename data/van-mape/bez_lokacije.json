@@ -24193,7 +24193,12 @@
     "naziv": "Spomenik NOB",
     "autor": "Boža Marković",
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
+    "drzava": "Serbia",
+    "adresa": "Na obali Tamiša",
+    "opis": {
+      "sh": "Obelisk na obali Tamiša obeležava zborno mesto pripadnika otpora. Ovde su 1943. osnovani SKOJ i prva partijska ćelija u Sakulama.",
+      "en": "The obelisk on the bank of the Tamiš marks a meeting place of the resistance. The Communist Youth and the first party cell in Sakule were founded here in 1943."
+    }
   },
   {
     "id": "senokos-spomen-cesma",
@@ -28948,49 +28953,6 @@
     "drzava": "Serbia"
   },
   {
-    "id": "padina-spomenik-palim-1941-1945",
-    "mesto": "Padina",
-    "naziv": "Spomenik palim 1941-1945",
-    "godina": "1975",
-    "autor": "Pavle Radovanović",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "slika": "slike/bez-lokacije/padina-spomenik-palim-1941-1945.webp",
-    "slikaPotpis": "Mickey Mystique, CC BY-SA 4.0",
-    "slikaOdnos": 0.749
-  },
-  {
-    "id": "samos-spomenik-palim-1941-1945",
-    "mesto": "Samoš",
-    "naziv": "Spomenik palim 1941-1945",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "slika": "slike/bez-lokacije/samos-spomenik-palim-1941-1945.webp",
-    "slikaPotpis": "Nik994, CC BY-SA 4.0",
-    "godina": "1948",
-    "slikaOdnos": 1.333
-  },
-  {
-    "id": "bavaniste-spomen-grobnica-zrtava-fasistickog-zloci",
-    "mesto": "Gaj",
-    "naziv": "Spomen-grobnica žrtava fašističkog zločina",
-    "vrsta": "groblje",
-    "drzava": "Serbia",
-    "godina": "1960",
-    "adresa": "U parku",
-    "opis": {
-      "sh": "Ovde su sahranjeni rodoljubi streljani oktobra 1942.",
-      "en": "The patriots executed in October 1942 are buried here."
-    }
-  },
-  {
-    "id": "deliblato-spomen-obelezje-u-deliblatskoj-pescari",
-    "mesto": "Deliblato",
-    "naziv": "Spomen-obeležje u Deliblatskoj peščari",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
     "id": "sumarak-piramida",
     "mesto": "Šumarak",
     "naziv": "Piramida",
@@ -29094,50 +29056,14 @@
     "mesto": "Opovo",
     "naziv": "Spomen-česma palim borcima i žrtvama fašizma",
     "godina": "1963",
-    "autor": "Stevan Bodnarov",
     "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
+    "drzava": "Serbia",
+    "adresa": "U parku kod Doma kulture"
   },
   {
     "id": "baranda-kameni-beleg",
     "mesto": "Baranda",
     "naziv": "Kameni beleg",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "pancevo-spomen-cesma",
-    "mesto": "Pančevo",
-    "naziv": "Spomen-česma",
-    "godina": "1951",
-    "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "vojlovica-spomenik-palim-1941-1945",
-    "mesto": "Pančevo (Vojlovica)",
-    "naziv": "Spomenik palim 1941-1945",
-    "godina": "1961",
-    "autor": "Stevan Bodnarov",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "slika": "slike/bez-lokacije/vojlovica-spomenik-palim-1941-1945.webp",
-    "slikaPotpis": "Laslovarga, CC BY-SA 4.0",
-    "slikaOdnos": 0.749
-  },
-  {
-    "id": "vojlovica-spomen-obelezje-u-ataru-naselja",
-    "mesto": "Pančevo (Vojlovica)",
-    "naziv": "Spomen-obeležje u ataru naselja",
-    "godina": "1951",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "jabuka-piramida",
-    "mesto": "Jabuka",
-    "naziv": "Piramida",
-    "godina": "1945",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia"
   },
@@ -39540,5 +39466,15 @@
     "vrsta": "spomenik",
     "drzava": "Macedonia",
     "adresa": "Пониква, месност Локвен; точната локација на споменикот не е потврдена"
+  },
+  {
+    "id": "pancevo-bista-stevice-jovanovica-kasarna",
+    "mesto": "Pančevo",
+    "adresa": "U krugu kasarne",
+    "naziv": "Bista Stevice Jovanovića",
+    "godina": "1974",
+    "posveta": "Stevica Jovanović",
+    "vrsta": "bista",
+    "drzava": "Serbia"
   }
 ]

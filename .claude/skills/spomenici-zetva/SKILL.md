@@ -44,6 +44,7 @@ Pregled obrađenosti je u [IZVORI.md](../../../docs/IZVORI.md), a rezultati i ot
   - kad postoji zbirni upit, koristi se on: Wikimedia `titles=` i Commons `prop=coordinates|imageinfo` do 50 naslova; duge liste idu POST-om, jer GET vraća 414.
 - **Greške:** na 429, 504 ili captcha odmah stani. Nastavi tek posle duže pauze, sporije, ili lakšim upitom (npr. po državama).
 - **Više od oko 500 zahteva** ka istom serveru traži pitanje korisniku.
+- **Nov sajt:** pre prvog automatskog zahteva pročitaj `robots.txt` u zasebnom koraku. Ako zabranjuje Claude ili putanju koja treba, ne preuzimaj; korisniku predloži da od vlasnika zatraži izvoz ili dozvolu.
 - **spomenikdatabase.org** blokira posle oko 70 brzih zahteva, pa se čita samo pojedinačna stranica.
 - **Overpass:**
   - `overpass-api.de` često vraća 502 ili 504;
@@ -106,7 +107,7 @@ Pregled obrađenosti je u [IZVORI.md](../../../docs/IZVORI.md), a rezultati i ot
 
 ## Fotografije
 
-- **Google mape nisu dozvoljen izvor fotografija** (korisnik, 2026-10-20; potvrđeno 2026-10-21): fotografije korisnika Google mapa nemaju licencu za ponovnu objavu i više se ne preuzimaju, ni direktno ni preko sajtova koji ih prenose. Postojeće Google fotografije menjaju se slobodnom zamenom kad se ona nađe, a tek onda se stara uklanja; spomenik ne ostavljaj bez slike tokom zamene.
+- **Google mape nisu dozvoljen izvor fotografija** (korisnik, 2026-10-20; potvrđeno 2026-10-21): fotografije korisnika Google mapa nemaju licencu za ponovnu objavu i više se ne preuzimaju, ni direktno ni preko sajtova koji ih prenose. Postojeće Google fotografije menjaju se slobodnom zamenom kad se ona nađe, a tek onda se stara uklanja; spomenik ne ostavljaj bez slike tokom zamene. **Izuzetak: Beograd i okolina** (korisnik, 2026-12-22): kad nema slobodne slike, uzmi malu (400 px) i sa Google mapa ili lokalnog sajta kao privremenu poštenu upotrebu, sa imenom autora u `slikaPotpis`, linkom u `slikaIzvor` i osnovom u `odluke.json`. Ime autora je obavezno za svaku novu Google sliku („Ime, Google Maps“; korisnik, 2026-12-23); za ranije slike sa potpisom „Google Maps“ autori se ne traže bez novog naloga.
 - **Prioritet dopune fotografija** (korisnik, 2026-10-20): prednost imaju umetnička dela i sadržajne memorijalne celine: `spomen-park`, `muzej`, `spomenik`, `statua`, `bista` i prethodno potvrđena sadržajna spomen-groblja sa značajnim spomenicima, skulpturama ili bistama. Obična groblja, jednostavni grobovi, `spomen-obelezje` i `spomen-ploca` ostaju niži prioritet. Postojeća vrsta `spomen-groblje` sama po sebi nije dokaz važnosti: prvo proveri da li zapis predstavlja celu memorijalnu celinu, konkretno umetničko delo ili jednostavan grob, po standardu zapisa. Ne prelazi automatski na niže vrste kada se iscrpe važnije.
 - Svaka nova fotografija prolazi pregled u montaži:
   `magick montage -label '%t' <fajlovi> -tile 5x3 -geometry 220x165+3+3 pregled.png`, pa pogledaj sliku.

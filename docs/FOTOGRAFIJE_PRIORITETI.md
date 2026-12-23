@@ -1,6 +1,6 @@
 # Prioriteti fotografisanja spomenika
 
-Ažurirano **11.11.2026.** Lista je izvedena iz punih zapisa baze, preko `ucitaj_bazu()`, i obuhvata **139 neobrađenih kandidata na mapi bez fotografije**; još dva pregledana kandidata čekaju nov trag. Ovo je red za buduće odobrene pakete, ne nalog da se svi sada pretraže.
+Ažurirano **11.11.2026.** Lista je izvedena iz punih zapisa baze, preko `ucitaj_bazu()`, i obuhvata **137 neobrađenih kandidata na mapi bez fotografije**; još dva pregledana kandidata čekaju nov trag. Ovo je red za buduće odobrene pakete, ne nalog da se svi sada pretraže.
 
 ## Kriterijumi uključivanja
 
@@ -22,7 +22,7 @@ Za svaki završeni paket dopuniti [evidenciju fotografija](../data/provere/fotog
 
 ## Aktivna lista
 
-Obuhvat po vrstama: muzej: 4, reljef: 1, spomen-groblje: 28, spomen-kuca: 16, spomen-park: 35, spomenik: 36, statua: 19.
+Obuhvat po vrstama: muzej: 4, reljef: 1, spomen-groblje: 28, spomen-kuca: 16, spomen-park: 35, spomenik: 36, statua: 17.
 
 | Red | Spomenik i mesto | Autor / osnov važnosti | Trag i početna veza | Bodovi | Napomena / ranija provera |
 |---|---|---|---|---:|---|
@@ -53,7 +53,6 @@ Obuhvat po vrstama: muzej: 4, reljef: 1, spomen-groblje: 28, spomen-kuca: 16, sp
 | 32 | Monumento ai Caduti nella Lotta di liberazione di Prosecco — Trieste (Prosecco)<br>`trieste-prosecco-monumento-ai-caduti-nella-lotta-di-liberazione` | Darij Jagodic | izvor ([otvori](https://www.openstreetmap.org/way/745995782)) | 14 | nije novom pretragom provereno |
 | 33 | 29.8.1944 Padli, ne umrli – Caduti, non morti — Trieste (Sottomonte)<br>`trieste-sottomonte-padli-ne-umrli` | Andrej Križnič | izvor ([otvori](https://www.openstreetmap.org/node/12143149705)) | 14 | nije novom pretragom provereno |
 | 34 | Spomenik palim borcima i žrtvama fašističkog terora — Trstenik Pušćanski<br>`trstenik-puscanski-spomenik-palim-borcima` | Ante Despot | izvor ([otvori](Mario%20Šimunković,%20Naslijeđe%20revolucije,%20Zaprešić%202019,%20ISBN%20978-953-59584-3-7%20(lokalna%20kopija%20izvori/knjige/zapresic-naslijede-revolucije))) | 14 | nije novom pretragom provereno |
-| 35 | Spomenik palim borcima i žrtvama fašističkog terora — Ugrinovci<br>`ugrinovci-spomenik-palim-borcima-i-zrtvama-fasisti` | Pavle Radovanović | izvor ([otvori](https://www.xiwl.com/w/index.php/Ugrinovci_%28Zemun%29_-_Spomenik_Palim_Borcima_i_%C5%BDrtvama_Fa%C5%A1isti%C4%8Dkog_Terora)) | 14 | nije novom pretragom provereno |
 | 36 | Spomen-kosturnica — Ušće<br>`usce-spomen-kosturnica` | Oskar Berbelja | izvor ([otvori](https://www.xiwl.com/w/index.php/U%C5%A1%C4%87e_%28Kraljevo%29_-_Spomen_Kosturnica)) | 14 | nije novom pretragom provereno |
 | 37 | Spomenik palim borcima NOR-a — Vareš Majdan<br>`vares-majdan-spomenik-palim-borcima-nor-a` | Vinko Leki & Edo Negovetić | izvor ([otvori](https://www.spomenicinob.info/vares)) | 14 | nije novom pretragom provereno |
 | 38 | Spomenik Marijanu Badelu — Zagreb<br>`zagreb-spomenik-marijanu-badelu` | Ćiril Mihanović | izvor ([otvori](https://www.xiwl.com/w/index.php/Zagreb_-_Spomenik_Marijana_Badela)) | 14 | nije novom pretragom provereno |
@@ -82,7 +81,6 @@ Obuhvat po vrstama: muzej: 4, reljef: 1, spomen-groblje: 28, spomen-kuca: 16, sp
 | 66 | Kosturnica palih partizanskih boraca — Podgrab<br>`podgrab-kosturnica-sa-posmrtnim-ostacima-101-palog` | Luka Ilić & Ranko Marković | izvor ([otvori](https://www.spomenicinob.info/pale)) | 12 | približna tačka |
 | 67 | Grob 2 nepoznata partizanska borca — Potočani<br>`potocani-grob-2-nepoznata-partizanska-borca` | Drago Handanović & Petar Vajdić | izvor ([otvori](https://www.spomenicinob.info/doboj)) | 12 | približna tačka; ostecen |
 | 68 | Spomenik palim borcima — Sali<br>`sali-spomenik-palim-borcima` | Grga Antunac | izvor ([otvori](https://www.xiwl.com/w/index.php/Sali_-_Spomenik_Palim_Borcima)) | 12 | [raniji paket](../data/provere/fotografije.json#fotografije-paket100d-2026-10-20) |
-| 69 | Spomenik palim borcima — Stubline<br>`stubline-spomenik-palim-borcima` | Oto Logo | izvor ([otvori](https://www.xiwl.com/w/index.php/Stubline_-_Spomenik_Palim_Borcima)) | 12 | [raniji paket](../data/provere/fotografije.json#fotografije-wiki-2026-10-18) |; [xiwl 11.11.](../data/provere/fotografije.json#fotografije-xiwl-sopstveni-snimci-2026-11-11): wiki: spomenik zaklonjen |
 | 70 | Statua Dušana Košutića — Suvaja<br>`suvaja-statua-narodnog-heroja-dusana-kosutica` | Ante Ušljebrka | izvor ([otvori](https://www.spomenicinob.info/bosanskakrupa)) | 12 | približna tačka; ostecen |
 | 71 | Spomenik streljanim partizanima — Zenica<br>`zenica-spomenik-streljanim-partizanima` | Karlo Kužatko | izvor ([otvori](https://www.xiwl.com/w/index.php/Zenica_-_Spomenik_Streljanim_Partizanima)) | 12 | [raniji paket](../data/provere/fotografije.json#fotografije-paket100d-2026-10-20); [Commons 11.11.](../data/provere/fotografije.json#fotografije-commons-ww2-kategorije-2026-11-11): drugi objekat |
 | 72 | Споменик на НОБ — Прждево<br>`przdevo-przdevski-laki-spomenik-na-nob` | Tome Andreevski | izvor ([otvori](https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf#page=18)) | 12 | približna tačka |
@@ -172,6 +170,7 @@ Obuhvat po vrstama: muzej: 4, reljef: 1, spomen-groblje: 28, spomen-kuca: 16, sp
 |---|---|---|
 | Ada (Šodolovci), `ada-spomenik-palim-borcima` | Karton ima samo zamensku sliku; dopunska pretraga nije dala potvrđen snimak. | Nova lokalna galerija, terenska fotografija ili ilustrovani karton. |
 | Beograd (Kumodraž), `kumodraz-spomenik-palim-borcima-i-zrtvama-fasizma` | Privremena slika sa Google mape (Ivan Lukic, 2019), kao poštena upotreba, po odluci korisnika 22.12.2026. | Slobodna fotografija kao zamena. |
+| Beograd i okolina, 17 zapisa | Privremene slike sa Google mapa, lokalnih sajtova i Partisan Memorials Wiki; [spisak u odlukama](../data/provere/odluke.json#lociranje-i-slike-okolina-beograda-2026-12-22). | Slobodne fotografije kao zamena. |
 
 [Dokazi i svih deset ishoda prve ture](../data/provere/fotografije.json#fotografije-redom-prvih10-2026-11-10).
 

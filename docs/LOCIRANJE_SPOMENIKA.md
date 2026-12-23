@@ -4,6 +4,14 @@ Otvoreni slučajevi, razrešeni identiteti koje ne treba ponovo unositi i veze k
 
 Raniji ciljani prolaz je završen, žetva CG zatvorena, a šira hrvatska provera obustavljena po odluci korisnika. Ove beleške same ne otvaraju novi zadatak; prioriteti izvora su u [IZVORI.md](IZVORI.md#prioriteti).
 
+## Pančevo i okolina — 23.12.2026.
+
+Trinaest približnih bista i česmi dobija preciznu tačku (Pančevo, Kovačica, Debeljača, Crepaja, Idvor, Samoš, Banatsko Novo Selo), tri zapisa bez lokacije prelaze na mapu (Padina, Samoš, ploča obešenima u Pančevu), a dodata su tri nova spomenika (Omoljica, Idvor, Staro pravoslavno groblje u Pančevu). Spojeno je šest duplikata. Približni ostaju: biste ispred škola „Stevica Jovanović“ i „Borisav Petrov Braca“, Milan Premasunac (Kačarevo) i Veljko Đuričin (Kovačica). [Dokazi, dileme i nerešeno](../data/provere/odluke.json#dopuna-pancevo-i-okolina-2026-12-23).
+
+## Okolina Beograda — 22.12.2026.
+
+Pregledano je 15 približnih zapisa: 14 je razrešeno, od toga 12 dobija preciznu tačku, a dva su spojena sa postojećim markerima (ploča bivaku u Bojčinskoj šumi, spomenik u Žarkovu). Nerešena je samo bista Ive Lole Ribara u Železniku; neimenovan OSM memorijal kod crkve u Starom Železniku traži fotografiju ili obilazak. Koristan postupak: susedne Commons fotografije istog autora, snimljene minut ranije ili kasnije, pokazale su zgradu ispred koje stoje biste u Sopotu. [Dokazi i izmene](../data/provere/odluke.json#lociranje-i-slike-okolina-beograda-2026-12-22).
+
 ## Potraga za punim sarajevskim katalogom — 10.11.2026.
 
 Potraga završena bez pribavljene pune knjige **Katalog obnove kulturno-historijskog i prirodnog naslijeđa Kantona Sarajevo 2000–2010** (Sarajevo, 2011, 207 strana, ISBN 978-9958-9056-1-2, COBISS.BH-ID 19253254). Provereni su naslov, varijante imena datoteke i ISBN u javnoj internet pretrazi, izdavačeva stranica i bibliografski tragovi; nije potvrđeno da puna digitalna kopija ne postoji, već samo da nije pronađena ovom pretragom.

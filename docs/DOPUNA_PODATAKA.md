@@ -66,6 +66,10 @@ Dopunjeno je 15 zapisa na mapi. Upisano je 14 novih dvojezičnih opisa, dopunjen
 
 Dopunjeno je 17 zapisa na mapi i jedan bez lokacije (južni Banat, Srem, Obrenovac, Smederevo, Barajevo). Sken monografije iz 1981. pokazao je da skulptura Sretena Stojanovića, bista Miše Stojkovića i spomen-grobnica pripadaju Gaju, a ne Bavaništu: u izdvojenom tekstu stupci mešaju susedna mesta, pa mesto i autora proveri na skenu strane. Spojena su dva duplikata (Gaj, Novi Banovci). Izvori i nerešeno (Deč, Belegiš, Vučak, Zvečka, Vodanj) su u [evidenciji odluka](../data/provere/odluke.json#dopuna-okolina-beograda-obod-2026-12-22).
 
+### Pančevo i okolina — 23.12.2026.
+
+Dopunjeni su opisi, godine i adrese za opštine Pančevo, Kovačica, Kovin i Opovo, uz ispravku tri podatka koja su u izdvojenom tekstu monografije prešla iz susednog mesta (Dolovo → Vojlovica, Opovo). Bez slobodne slike ostaju Skorenovac, spomenik crvenoarmejcima kod stanice Vojlovica i spomenik streljanim Jevrejima u Deliblatu. [Evidencija](../data/provere/odluke.json#dopuna-pancevo-i-okolina-2026-12-23).
+
 ### Aktivni red
 
 Polja za proveru (mogu se preklapati po predmetu): autor: 17, godina: 200, opis: 316, puno ime autora: 4.
