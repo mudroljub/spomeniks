@@ -64,6 +64,10 @@ h1 {
   width: max-content;
 }
 
+.oznaka-spomenika > .znacka-oznake {
+  z-index: 1;
+}
+
 .leaflet-marker-icon.izabran {
   filter: drop-shadow(0 0 3px var(--boja)) drop-shadow(0 0 3px var(--boja));
   opacity: 1;

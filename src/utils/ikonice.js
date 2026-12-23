@@ -13,6 +13,43 @@ const velicinaZnacke = razmera => Math.max(10, Math.round(14 * razmera))
 export const velicinaSlike = ({sirina, visina}, razmera) =>
   [Math.round((sirina + senka.levo + senka.desno) * razmera), Math.round((visina + senka.dole) * razmera)]
 
+const slikeSaObrisom = new Map()
+const zahteviObrisa = new WeakMap()
+
+const nacrtajObris = async (izvor, sirina, visina, razmera) => {
+  const platno = document.createElement('canvas')
+  platno.width = Math.round(sirina * razmera)
+  platno.height = Math.round(visina * razmera)
+  const kontekst = platno.getContext('2d')
+  if (!kontekst || !('filter' in kontekst)) return izvor
+
+  const slika = new Image()
+  slika.src = izvor
+  await slika.decode()
+  kontekst.scale(platno.width / sirina, platno.height / visina)
+  kontekst.filter = 'url("#obris-ikonice-spomenika")'
+  kontekst.drawImage(slika, 0, 0, sirina, visina)
+  return platno.toDataURL()
+}
+
+/** @param {HTMLImageElement} slika */
+export const dodajObrisIkonici = (slika, izvor, [sirina, visina]) => {
+  const razmera = Math.min(window.devicePixelRatio || 1, 3)
+  const kljuc = [izvor, sirina, visina, razmera].join()
+  if (!slikeSaObrisom.has(kljuc)) {
+    slikeSaObrisom.set(kljuc, nacrtajObris(izvor, sirina, visina, razmera).catch(() => {
+      slikeSaObrisom.delete(kljuc)
+      return izvor
+    }))
+  }
+
+  // Leaflet može da upotrebi isti element za drugu veličinu dok se obris crta.
+  zahteviObrisa.set(slika, kljuc)
+  slikeSaObrisom.get(kljuc).then(putanja => {
+    if (zahteviObrisa.get(slika) === kljuc) slika.src = putanja
+  })
+}
+
 const slikaZnaka = (izgled, razmera, stil) => {
   const [sirina, visina] = velicinaSlike(izgled, razmera)
   return `<img src="${izgled.slika}" width="${sirina}" height="${visina}" alt="" style="${stil}">`

@@ -21,3 +21,8 @@ MOBILNA APLIKACIJA
 - objaviti android aplikaciju na Play-u ([plan i stanje](docs/ANDROID_APLIKACIJA.md)); izdanje je odobreno za zatvoreno testiranje, dalje:
   1. sačekati da se bar 12 testera prijavi preko poslatog linka i ostane prijavljeno 14 dana
   2. Dashboard → Apply for production, upitnik o testiranju, pregled
+
+## Rezultati testiranja
+
+Moja zamerka je da ikone spomenika nisu baš najvidljivije na ovakvoj karti.
+Ivan Ćirković 

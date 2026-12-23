@@ -54,6 +54,24 @@
   <div id="mapa"></div>
   <div id="slajder-okvir"></div>
 
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <defs>
+      <filter id="obris-ikonice-spomenika" x="-20%" y="-20%" width="140%" height="140%">
+        <!-- Prag izdvaja siluetu iz poluprovidne senke u slikama. -->
+        <feComponentTransfer in="SourceAlpha">
+          <feFuncA type="linear" slope="4" intercept="-2"/>
+        </feComponentTransfer>
+        <feMorphology operator="dilate" radius="1" result="prosirena-silueta"/>
+        <feFlood flood-color="#50392c" flood-opacity="0.6"/>
+        <feComposite in2="prosirena-silueta" operator="in" result="obris"/>
+        <feMerge>
+          <feMergeNode in="obris"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
   <script src="lib/leaflet/leaflet.js"></script>
   <script defer src="src/main.js" type="module"></script>
 </body>

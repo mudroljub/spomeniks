@@ -1,7 +1,7 @@
 // @ts-check
 import {mapa} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
-import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama} from '../utils/ikonice.js'
+import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
 import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
 import {najmanjiZum, slojSpomenika} from '../utils/vaznost.js'
 
@@ -9,18 +9,30 @@ const razmeraZuma = {6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8}
 const razmeraVrste = {'spomen-park': 1.25, 'spomen-groblje': 1.25, bista: 0.8, 'spomen-obelezje': 0.6, 'spomen-cesma': 0.7, 'spomen-ploca': 0.6}
 
 const ikonice = {}
-const dajIkonicu = ({slika, sirina, visina}, razmera, klasa, [dx, dy] = [0, 0], {priblizno = false, oznaka = null} = {}) => {
+const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0], {priblizno = false, oznaka = null} = {}) => {
+  const kljuc = [slika, razmera, izabran, dx, dy, priblizno, oznaka].join()
+  if (ikonice[kljuc]) return ikonice[kljuc]
+
   const px = vrednost => Math.round(vrednost * razmera)
   const opcije = {
     iconUrl: slika,
     iconSize: velicinaSlike({sirina, visina}, razmera),
     iconAnchor: [px(senka.levo + sirina / 2 - dx), px(visina - dy)],
     tooltipAnchor: [px(dx), px(dy - visina)],
-    className: `${klasa}${priblizno ? ' priblizna-lokacija' : ''}`,
+    className: `oznaka-spomenika${izabran ? ' izabran' : ''}${priblizno ? ' priblizna-lokacija' : ''}`,
   }
-  return ikonice[[slika, razmera, klasa, dx, dy, priblizno, oznaka].join()] ??= priblizno || oznaka
+  const ikonica = priblizno || oznaka
     ? L.divIcon({...opcije, html: ikonicaSaOznakama({slika, sirina, visina}, razmera, {priblizno, oznaka})})
     : L.icon(opcije)
+  const napraviElement = ikonica.createIcon.bind(ikonica)
+  ikonica.createIcon = prethodna => {
+    const element = napraviElement(prethodna)
+    const slikaIkonice = element instanceof HTMLImageElement ? element : element.querySelector('img')
+    if (slikaIkonice) dodajObrisIkonici(slikaIkonice, slika, opcije.iconSize)
+    return element
+  }
+  ikonice[kljuc] = ikonica
+  return ikonica
 }
 
 const imaMis = matchMedia('(hover: hover)').matches
@@ -107,7 +119,7 @@ export default class Marker {
     if (!this.oznakaNaMapi) {
       this.oznakaNaMapi = L
         .marker(this.pozicija, {
-          icon: dajIkonicu(this.izgled, 1, '', this.pomak, {priblizno: this.spomen.priblizno}),
+          icon: dajIkonicu(this.izgled, 1, false, this.pomak, {priblizno: this.spomen.priblizno}),
           zIndexOffset: slojSpomenika(this.spomen),
         })
         .on('click', () => this.otvoriProzor())
@@ -129,9 +141,8 @@ export default class Marker {
   osvezi(zum, izabran, pomakSudara = [0, 0], suzeno = false) {
     const razmera = this.razmeraNa(zum, suzeno)
     const oznaka = dajOznaku(this.spomen.id)
-    const klasa = izabran === this ? 'izabran' : ''
     const pomak = /** @type {[number, number]} */ ([(this.pomak?.[0] || 0) + pomakSudara[0] / razmera, (this.pomak?.[1] || 0) + pomakSudara[1] / razmera])
-    const ikonica = dajIkonicu(this.izgled, razmera, klasa, pomak, {priblizno: this.spomen.priblizno, oznaka})
+    const ikonica = dajIkonicu(this.izgled, razmera, izabran === this, pomak, {priblizno: this.spomen.priblizno, oznaka})
     if (ikonica !== this.element.options.icon) this.element.setIcon(ikonica)
   }
 
