@@ -1,6 +1,6 @@
 # Autori i posvete
 
-Istorijski rezultati i pojedinačni izuzeci su u [beleškama o autorima i posvetama](../../../../docs/DOPUNA_PODATAKA.md). Ova referenca sadrži postupke; format zapisa i osnovna pravila posveta ostaju u glavnom skilu i standardu.
+Otvorena pitanja i pojedinačni izuzeci su u [beleškama o autorima i posvetama](../../../../docs/DOPUNA_PODATAKA.md). Ova referenca sadrži postupke; format zapisa i osnovna pravila posveta ostaju u glavnom skilu i standardu.
 
 ## Autori
 

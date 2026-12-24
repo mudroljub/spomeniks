@@ -330,6 +330,33 @@ test('traka prati mapu, važnost i filtere, a prazan predeo je sakriva', async (
   assert.ok(prazno.skrivene)
 })
 
+test('na telefonu gde nema mesta ostaje vazniji spomenik, a izbliza se vide svi', async () => {
+  await otvori()
+  const skriveni = zum => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    mapa.setView([44.8, 20.46], ${zum}, {animate: false})
+    const naEkranu = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
+      .filter(m => !m.spomen.priblizno && mapa.getBounds().contains(m.dajPoziciju()) && m.najmanjiZum <= ${zum})
+    const bez = naEkranu.filter(m => !m.oznakaNaMapi?.getElement())
+    return {broj: bez.length, ukupno: naEkranu.length, skriven: bez[0]?.spomen.id}
+  })`)
+  const grad = await skriveni(12)
+  assert.ok(grad.broj > 0 && grad.broj < grad.ukupno)
+  assert.ok(await izvrsi(`import('./src/utils/ruta.js').then(({postaviRutu}) => {
+    const m = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker).find(m => m.spomen.id === ${JSON.stringify(grad.skriven)})
+    postaviRutu([m.spomen.id])
+    const vidljiv = Boolean(m.oznakaNaMapi?.getElement())
+    postaviRutu([])
+    return vidljiv && !m.oznakaNaMapi.getElement()
+  })`), 'stanica rute ima ikonicu samo dok je u ruti')
+  assert.equal((await skriveni(15)).broj, 0, 'izbliza se vide svi')
+  try {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: 1, mobile: false})
+    assert.equal((await skriveni(12)).broj, 0, 'računar')
+  } finally {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
+  }
+})
+
 test('dupli dodir na ikonicu zumira mapu bez otvaranja prozora, a jedan dodir ga otvara', async () => {
   await otvori()
   const ikonica = () => izvrsi(`(() => {

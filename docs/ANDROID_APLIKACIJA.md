@@ -4,18 +4,12 @@ Aplikacija se za Google Play pakuje kao TWA (Trusted Web Activity) i prikazuje s
 
 ## Stanje (22. 12. 2026)
 
-- Urađeno: paket (korak 2), `assetlinks.json` objavljen i Google potvrđuje vezu (korak 3), lični Play Console nalog potvrđen (dokument i telefon), aplikacija „Spomeniks“ napravljena, politika privatnosti `https://mudroljub.github.io/spomeniks/privatnost.html` upisana, izjave App content i Store listing popunjeni, staza zatvorenog testiranja „testeri“ napravljena i paket otpremljen.
-- Testeri su nađeni i upisani u email listu staze „testeri“. Računaju se samo oni koji prihvate poziv, instaliraju aplikaciju i ostanu prijavljeni 14 dana; treba ih najmanje 12.
-- Google je odobrio izdanje 1.0 za zatvoreno testiranje 22. 12. 2026. Staza je aktivna, upisano je 25 testera. Testerima je poslat link za prijavu („Join on the web“); čeka se da se bar 12 prijavi, od kada teče 14 dana: `https://play.google.com/apps/testing/io.github.mudroljub.spomeniks`. Dalji koraci su u TODO odeljku README-a.
-- Rad bez interneta za sada ne treba (korisnik, 22. 12. 2026): `devMode` ostaje uključen i ne koči objavu na Play-u. Posle njegovog isključivanja svaka izmena podataka traži nov otisak izdanja.
+- Izdanje 1.0 je odobreno za zatvoreno testiranje, staza „testeri“ je aktivna i upisano je 25 testera. Čeka se da se bar 12 prijavi preko poslatog linka, od kada teče 14 dana: `https://play.google.com/apps/testing/io.github.mudroljub.spomeniks`. Računaju se samo oni koji instaliraju aplikaciju i ostanu prijavljeni svih 14 dana. Dalji koraci su u TODO odeljku README-a.
+- Rad bez interneta za sada ne treba (korisnik): `devMode` ostaje uključen i ne koči objavu na Play-u. Posle njegovog isključivanja svaka izmena podataka traži nov otisak izdanja.
 
 ## Početni ekran
 
-Izdanje 1.0 koristi zeleni logo iz paketa napravljenog 9. 11. 2026. Logo se vidi na ikoni aplikacije na telefonu i na početnom ekranu pri pokretanju. Crveni logo je dodat na sajt 18. 12. 2026.
-
-Po odluci od 24. 12. 2026. do daljnjeg se koristi zeleni logo na sajtu i u Android izdanjima. U repozitorijumu su vraćeni favicon i sve tri ikone iz manifesta koje odgovaraju Android izdanju 1.0. [Veb manifest](../manifest.json)
-
-Probni nepotpisani `.aab` 1.0.1 (`versionCode` 2) napravljen je 23. 12. sa postojećim ID-jem `io.github.mudroljub.spomeniks` i crvenim logotipom. Paket je prošao `bundletool validate`. Njegova objava je odložena.
+Logo se vidi na ikoni aplikacije i na početnom ekranu pri pokretanju. Do daljnjeg se na sajtu i u Android izdanjima koristi zeleni logo (korisnik, 24. 12. 2026); ikone u [veb manifestu](../manifest.json) odgovaraju izdanju 1.0.
 
 Pri izradi narednog paketa koristiti slike iz važećeg manifesta u poljima **Icon URL** i **Maskable icon URL**. Za objavu treba potvrditi da je `versionCode` veći od poslednjeg otpremljenog, potpisati paket postojećim ključem za otpremanje i proveriti ikonu aplikacije i početni ekran posle instaliranja ažuriranja. [Uputstvo za ažuriranje u PWABuilder-u](https://github.com/pwa-builder/PWABuilder/blob/main/docs/builder/android.md#update-existing-pwa)
 

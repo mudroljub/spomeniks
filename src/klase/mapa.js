@@ -1,6 +1,7 @@
 // @ts-check
 import {dajOznaku, promene} from '../utils/oznake.js'
 import Raspored from '../utils/raspored.js'
+import {dajRutu, promeneRute} from '../utils/ruta.js'
 import {vaznostSpomenika} from '../utils/vaznost.js'
 
 const link = (adresa, ime) => `© <a href="${adresa}" target="_blank" rel="noopener">${ime}</a>`
@@ -120,16 +121,40 @@ const sloj = L.layerGroup().addTo(mapa)
 let markeri = []
 let suzeno = false
 let izabran = null
+let stanice = new Set(dajRutu())
 
 const ukloni = marker => marker.slojevi.forEach(s => sloj.removeLayer(s))
 
-const uvekVidljiv = marker => marker === izabran || Boolean(dajOznaku(marker.spomen.id))
+const uvekVidljiv = marker => marker === izabran || stanice.has(marker.spomen.id) || Boolean(dajOznaku(marker.spomen.id))
 
 const vidljiv = marker => suzeno || mapa.getZoom() >= marker.najmanjiZum || uvekVidljiv(marker)
+
+// visina pokriva okrenut telefon
+const maliEkran = matchMedia('(max-width: 599px), (max-height: 599px)')
 
 const najviseSuzenih = 400
 
 const najvazniji = marker => uvekVidljiv(marker) ? -1 : vaznostSpomenika(marker.spomen)
+
+// blago preklapanje ivica ne smeta, pa se poredi samo sredina ikonice
+const sredina = ({levo, desno, gore, dole}) => {
+  const x = (desno - levo) / 4
+  const y = (dole - gore) / 8
+  return {levo: levo + x, desno: desno - x, gore: gore + y, dole: dole - y}
+}
+
+const zumSvih = 15 // odavde se prikazuju svi, da nijedan ne ostane nedostupan
+
+/** Na telefonu gde nema mesta za sve ikonice, važniji spomenik ostaje, a ostali se pojave kad se mapa približi. */
+const bezMesta = (tacni, zum) => {
+  const zauzeto = new Raspored()
+  return new Set([...tacni].sort((a, b) => najvazniji(a) - najvazniji(b)).filter(marker => {
+    const okvir = sredina(marker.okvirNaEkranu(zum))
+    if (!uvekVidljiv(marker) && !zauzeto.slobodno(okvir)) return true
+    zauzeto.dodaj(okvir)
+    return false
+  }))
+}
 
 const osvezi = () => {
   const granice = mapa.getBounds().pad(0.15)
@@ -143,10 +168,20 @@ const osvezi = () => {
     naEkranu.sort((a, b) => najvazniji(a) - najvazniji(b))
     naEkranu.splice(najviseSuzenih).forEach(ukloni)
   }
+  const proredi = maliEkran.matches && !suzeno && zum < zumSvih
+  const tacni = naEkranu.filter(marker => !marker.spomen.priblizno)
+  const skriveni = proredi ? bezMesta(tacni, zum) : new Set()
   const raspored = new Raspored()
-  naEkranu.forEach(marker => marker.spomen.priblizno || raspored.dodaj(marker.okvirNaEkranu(zum, suzeno)))
+  tacni.forEach(marker => skriveni.has(marker) || raspored.dodaj(marker.okvirNaEkranu(zum, suzeno)))
   naEkranu.forEach(marker => {
-    const pomak = marker.spomen.priblizno ? raspored.pomeri(marker.okvirNaEkranu(zum, suzeno)) : [0, 0]
+    if (skriveni.has(marker)) return ukloni(marker)
+    let pomak = [0, 0]
+    if (marker.spomen.priblizno) {
+      const okvir = marker.okvirNaEkranu(zum, suzeno)
+      const zauzeto = !raspored.slobodno(okvir)
+      pomak = raspored.pomeri(okvir)
+      if (proredi && zauzeto && !pomak[0] && !pomak[1] && !uvekVidljiv(marker)) return ukloni(marker)
+    }
     marker.osvezi(zum, izabran, pomak, suzeno)
     sloj.addLayer(marker.element)
   })
@@ -154,6 +189,10 @@ const osvezi = () => {
 
 mapa.on('moveend', osvezi)
 promene.addEventListener('promena', osvezi)
+promeneRute.addEventListener('promena', () => {
+  stanice = new Set(dajRutu())
+  osvezi()
+})
 
 mapa.on('izbor', ({marker}) => {
   izabran = marker

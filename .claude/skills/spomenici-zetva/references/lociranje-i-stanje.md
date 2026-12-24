@@ -57,7 +57,7 @@ Za više nerešenih lokacija biraj izvore po verovatnoći da daju upotrebljiv po
 - Zbirna tabela potvrđuje obuhvat istorijske evidencije, ne pojedinačne lokacije ili današnji broj objekata. Kataloško „postoji“ i datum unosa/objave nisu potvrda današnjeg stanja. Tačka ulaza u groblje, susednog objekta ili fotografa nije precizna tačka traženog groba; približne unose obrađuj po zasebnom pravilu žetve i ne računaj ih kao precizno locirane.
 - Po završenom probnom dokumentu odvojeno izmeri nove potvrđene tačke, razrešene identitete/duplikate i nepotvrđene kandidate. Ako nema korisnih opisa položaja ili prenosa, promeni izvor; preuzete strane nisu rezultat lociranja. Ne ponavljaj neuspešan izvor bez novog razloga.
 
-Naslovi, dostupnost i obrađenost ostaju u `docs/IZVORI.md`, a trenutni prioriteti i rezultati u `docs/LOCIRANJE_SPOMENIKA.md` i postojećim izveštajima u `data/provere/`; njihove promenljive brojke ne kopiraj u skil. Proveru integriteta podataka radi po završenom paketu, ne za svaki pojedinačni unos.
+Naslovi, dostupnost i obrađenost ostaju u `docs/IZVORI.md`, trenutni prioriteti u `docs/LOCIRANJE_SPOMENIKA.md`, a rezultati u postojećim izveštajima u `data/provere/`; njihove promenljive brojke ne kopiraj u skil. Proveru integriteta podataka radi po završenom paketu, ne za svaki pojedinačni unos.
 
 ## Staro oštećenje i kasniji dokaz
 
@@ -88,4 +88,4 @@ Ploče se preskaču osim veoma bitnih; dokaz da ploča postoji ne znači da ulaz
 
 Postojeći `izvor` ne zamenjuj URL-om nove fotografije ili kasnije provere. Dopunske dokaze, stvarne datume, prethodni zapis, odluku i obrazloženje čuvaj mašinski čitljivo u `data/provere/`: pojedinačnu odluku kao novi zapis u zajedničkom `data/provere/odluke.json` (sa poljem `odluka`, kratkim imenom), a zbirni prolaz kroz mnogo stavki kao nov ključ u fajlu svoje vrste u `data/provere/`. `docs/` je za ljude: tamo ide sažetak i veza na izveštaj, ne pojedinačni dokazi (korisnik, 2026-10-18). Prazan izvor može se dopuniti potvrđenim izvorom.
 
-Stavke bez lokacije prebacuj alatom `alati/prebaci.py`, koji čuva ID, pa knjiške veze i radni ID-jevi ostaju tačni; pri spajanju ih preusmeri po [skilu provere](../../spomenici-provera/SKILL.md#veze-radnih-zapisa-i-knjiga). Istorijske rezultate i brojke upiši u [evidenciju lociranja](../../../../docs/LOCIRANJE_SPOMENIKA.md) ili [hrvatski odeljak](../../../../docs/LOCIRANJE_SPOMENIKA.md#hrvatska-rušenje-i-opstanak), a postupke dopunjavaj ovde.
+Stavke bez lokacije prebacuj alatom `alati/prebaci.py`, koji čuva ID, pa knjiške veze i radni ID-jevi ostaju tačni; pri spajanju ih preusmeri po [skilu provere](../../spomenici-provera/SKILL.md#veze-radnih-zapisa-i-knjiga). Rezultate i brojke upiši u `data/provere/`, a u [lociranju](../../../../docs/LOCIRANJE_SPOMENIKA.md) i [hrvatskom odeljku](../../../../docs/LOCIRANJE_SPOMENIKA.md#hrvatska-rušenje-i-opstanak) drži samo otvorene slučajeve i razrešene identitete, bez dnevnika tura. Postupke dopunjavaj ovde.

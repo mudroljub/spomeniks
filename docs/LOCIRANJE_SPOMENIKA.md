@@ -1,526 +1,262 @@
 # Lociranje spomenika
 
-Otvoreni slučajevi, razrešeni identiteti koje ne treba ponovo unositi i veze ka dokazima. Aktuelni skup je u `data/van-mape/bez_lokacije.json` i približnim markerima mape; stare brojke prolaza nisu današnji preostali obim. Prioritet je važnost zajedno sa šansom nalaženja uz konkretan izvor; izgledni spomenici idu pre bisti.
+Pravila, otvoreni slučajevi i razrešeni identiteti koje ne treba ponovo unositi. Aktuelni skup je u `data/van-mape/bez_lokacije.json` i približnim markerima mape. Dokazi su u [`data/provere/`](../data/provere/README.md), a tok ranijih tura u gitu. Ključ naveden bez fajla je odluka u [`odluke.json`](../data/provere/odluke.json).
 
-Raniji ciljani prolaz je završen, žetva CG zatvorena, a šira hrvatska provera obustavljena po odluci korisnika. Ove beleške same ne otvaraju novi zadatak; prioriteti izvora su u [IZVORI.md](IZVORI.md#prioriteti).
+Žetva Crne Gore i šira provera opstanka u Hrvatskoj zatvorene su po odluci korisnika. Beleške same ne otvaraju novi zadatak; prioriteti izvora su u [IZVORI.md](IZVORI.md#prioriteti).
 
-## Barajevo i okolina — 23.12.2026.
+## Pravila izbora i potvrde
 
-Zapis `barajevo` je u stvari spomenik borbi kod Beljanice u Lisoviću, a „Meljak“ neznanih boraca je u Rožancima. Dodata su tri spomenika (Barajevo ispred opštine i dva u Velikom Borku), tri zapisa bez lokacije prelaze na mapu (Boždarevac, Rožanci, Mala Moštanica), a tri su spojena sa postojećima (Sibnica, Stojnik, Sopot). Približni su Boždarevac, groblja u Rožancima i Maloj Moštanici i spomenik Vojvođanskoj brigadi u Velikom Borku. Nerešeno: posveta spomenika u Šiljakovcu i Arnajevu (vide se samo imena, odnosno pali 1912–1918). [Dokazi](../data/provere/odluke.json#dopuna-barajevo-i-okolina-2026-12-23).
+- **Tri nivoa:** bez lokacije, približno i tačno. Približno je dozvoljeno za vrstu bista ili važniju, a za ostale samo uz fotografiju ili konkretnu adresu položaja (korisnik, 20.10.2026).
+- **Redosled po vrsti** prati `vaznostVrste` iz [src/utils/vaznost.js](../src/utils/vaznost.js); ploče idu poslednje. Izgledni važniji spomenici idu pre bisti, a biste se dopunjuju usput iz istog izvora.
+- **Ture od po 10 pregledanih predmeta, uz najmanje 50% potvrđenih lokacija** (korisnik, 9.11.2026). Pre ture proveriti ranije ishode i kvalitet traga. Ako dokazi ne obećavaju toliki prinos, menja se izvor ili izbor, a ne kriterijum potvrde. Ispravka identiteta, spajanje duplikata i povlačenje pogrešne oznake nisu potvrđene lokacije. Postupak je u [pravilima izbora ture](../.claude/skills/spomenici-zetva/references/lociranje-i-stanje.md#izbor-ture-i-cena-potvrde).
+- **Šta je dovoljno:** potvrđen mali park, porta, plato ili današnja ustanova (škola, muzej, klinika) dovoljni su bez merenja podnožja. Za velike parkove potrebna je uža lokacija.
+- **Šta nije dokaz:** centar sela, neimenovan OSM čvor, ulaz u groblje, prilaz ili parking, GPS fotografa van male celine i Wiki procena („exact location unknown“, „roughly“).
+- **Prvo bez mreže:** uporediti sačuvane Wiki stranice, OSM objekte do 6 km od istoimenog naselja i zajedničke reči naziva. Zatim zbirni zahtevi, uz pitanje korisniku sa servisom i brojem zahteva. Pojedinačno istraživanje samo za parkove, muzeje, spomenike i statue.
+- **Bista na trgu sa grupom bisti** pridružuje se grupnom markeru.
 
-## Pančevo i okolina — 23.12.2026.
+Šansa unutar slične važnosti:
 
-Trinaest približnih bista i česmi dobija preciznu tačku (Pančevo, Kovačica, Debeljača, Crepaja, Idvor, Samoš, Banatsko Novo Selo), tri zapisa bez lokacije prelaze na mapu (Padina, Samoš, ploča obešenima u Pančevu), a dodata su tri nova spomenika (Omoljica, Idvor, Staro pravoslavno groblje u Pančevu). Spojeno je šest duplikata. Približni ostaju: biste ispred škola „Stevica Jovanović“ i „Borisav Petrov Braca“, Milan Premasunac (Kačarevo) i Veljko Đuričin (Kovačica). [Dokazi, dileme i nerešeno](../data/provere/odluke.json#dopuna-pancevo-i-okolina-2026-12-23).
-
-## Okolina Beograda — 22.12.2026.
-
-Pregledano je 15 približnih zapisa: 14 je razrešeno, od toga 12 dobija preciznu tačku, a dva su spojena sa postojećim markerima (ploča bivaku u Bojčinskoj šumi, spomenik u Žarkovu). Nerešena je samo bista Ive Lole Ribara u Železniku; neimenovan OSM memorijal kod crkve u Starom Železniku traži fotografiju ili obilazak. Koristan postupak: susedne Commons fotografije istog autora, snimljene minut ranije ili kasnije, pokazale su zgradu ispred koje stoje biste u Sopotu. [Dokazi i izmene](../data/provere/odluke.json#lociranje-i-slike-okolina-beograda-2026-12-22).
-
-## Potraga za punim sarajevskim katalogom — 10.11.2026.
-
-Potraga završena bez pribavljene pune knjige **Katalog obnove kulturno-historijskog i prirodnog naslijeđa Kantona Sarajevo 2000–2010** (Sarajevo, 2011, 207 strana, ISBN 978-9958-9056-1-2, COBISS.BH-ID 19253254). Provereni su naslov, varijante imena datoteke i ISBN u javnoj internet pretrazi, izdavačeva stranica i bibliografski tragovi; nije potvrđeno da puna digitalna kopija ne postoji, već samo da nije pronađena ovom pretragom.
-
-[Izdavačeva stranica](https://www.spomenici-sa.ba/izdavacka-djelatnost-i-izlozbe/) nudi samo [izvod od devet strana](https://spomenici-sa.ba/wp-content/uploads/2018/12/katalog2000-2010_izvod.pdf). CIP u izvodu potvrđuje obim knjige; sadržaj upućuje na memorijalne komplekse i spomen-obeležja od štampane strane 32, ali ti kartoni nisu u izvodu. [Katalog biblioteke Federalnog ministarstva](https://fmks.gov.ba/wp-content/uploads/2024/11/KATALOG.pdf) navodi knjigu, ne njen puni tekst. Rezultati za Academia.edu su pojedinačni prilozi o fasadama i drugim objektima, ne puna knjiga. Proveren je i izdavačev link ka katalogu 1996–2000: takođe je samo izvod, od 17 PDF strana.
-
-Nema novih lokacija niti promena podataka mape. Ponavljanje ove potrage zahteva novu konkretnu vezu ili pribavljen primerak; publikacija nije označena kao pročitana ili raspoloživa za obradu.
-
-## Provera novog izvora: studija Herceg Novog — 10.11.2026.
-
-Završen uzorak **20 preostalih kartona u dve ture po 10**, štampane str. 116–128: **nula novih potvrđenih lokacija**. Jedanaest postojećih parova/kandidata već ima precizne tačke, sedam nalaza su ploče nižeg prioriteta, dva kartona imaju protivrečan identitet ili GPS. Karton Kameno daje tačku Ratiševine; karton Sutorina/Mojdež ne usklađuje naslov, mesto i broj žrtava. Podaci mape nisu menjani.
-
-Uzorak ne opravdava dalju opštu obradu ove studije radi lociranja važnijih spomenika; ostatak nije označen kao obrađen niti ostavljen kao odobren budući posao. [Pojedinačni dokazi i ishodi svih 20 kartona](../data/provere/lociranje.json#herceg-novi-studija-uzorak20-2026-11-10).
-
-## Završen prolaz kroz svih 53 predmeta — 10.11.2026.
-
-**Pregledano 53/53 redom: četiri potvrđene lokacije, četiri spojena duplikata i 45 predmeta bez potvrđene tačke.** Ture su zatvorene u obimu 10 + 10 + 10 + 10 + 10 + 3. Četiri spajanja nisu nove lokacije. Sedam nerešenih predmeta dobilo je određeniju adresu ili opis prilaza.
-
-Na mapu su prešli Hasan Brkić u Zenici, Moša Pijade na ulazu u muzej AVNOJ-a u Jajcu, Edvard Kardelj južno od Spomenika revolucije u Ljubljani i cela memorijalna celina Šobića glavica u Drvaru. Kod ustanove i parka prihvaćeno je odredište potvrđene celine, bez tvrdnje o izmerenom podnožju.
-
-Spojeni su osječka „Majka s djetetom“ u `osijek-mother-with-child`, dobrljinski „Cvijet slobode“ u `gligino-brdo`, spomenik u Driniću u `drinic` i Glidov memorijal u Zavali u `zavala`. Sačuvani su precizni ID-jevi, nedostajući podaci preneti, razlike evidentirane, a alternativna osječka fotografija i mala verzija sačuvane u lokalnim izvorima. Park i centralni spomenik u Drvaru imaju različit obuhvat i ostaju zasebni.
-
-**Pouka:** samo 4/53 (7,5%) daje novu potvrđenu lokaciju; početni redosled „po šansi“ bio je preoptimističan. Dovršen je izričit nalog da se prođe ceo spisak. Slabi rezultati, blokirani izvori i neuspele kartografske veze nisu sakriveni iza spajanja. Za nerešene ne ponavljati iste opšte upite: sledeći pokušaj zahteva konkretan novi karton, kartu ili terenski dokaz.
-
-[Svi pojedinačni ishodi, izvori, prethodne vrednosti i spajanja](../data/provere/lociranje.json#lociranje-redom-53-2026-11-10). Integritet je pokretan posle svake ture: raniji problem posvete/opisa i 22 bliska para ostaju; četiri nova para su različiti potvrđeni predmeti u zajedničkim ili bliskim celinama (muzej/statua i statua/lokomotiva u Jajcu, Revolucija/Kardelj u Ljubljani, centralni spomenik/park u Drvaru). `git diff --check` prolazi; testovi ostaju pauzirani.
-
-Donji spisak čuva prvobitni izbor i redosled kao istoriju ovog završenog prolaza; nije novi red budućih provera. Ishod je dopisan uz svaki predmet.
-
-## Najvažniji kandidati bez ranijih neuspešnih pokušaja — 10.11.2026.
-
-**53 predmeta prolazi dogovorene kriterijume; broj nije unapred ograničen.** Pregledano je svih 287 zapisa bez tačne lokacije ovih vrsta: 23 sa osnovom važnosti isključeno je zbog prethodnog neuspešnog pokušaja, a za 211 nije nađen dovoljan dokaz važnosti. Ovo je izbor iz postojeće projektne dokumentacije, bez novih mrežnih provera, potvrde opstanka ili izmene podataka spomenika.
-
-### Jasni kriterijumi
-
-1. **Obuhvat:** zapisi bez lokacije i približni markeri vrste `spomenik`, `statua`, `spomen-park` ili `spomen-groblje`; arhiva, biste, ploče i obična groblja nisu u ovom izboru.
-2. **Važnost:** dovoljan je poznat stvarni autor, postojeća projektna oznaka `istaknut` ili konkretan sačuvan dokaz posebnog umetničkog/istorijskog značaja: opisana skulpturalna ili arhitektonska kompozicija, značajna memorijalna celina ili memorijalno područje masovnog stradanja. Sam naziv „spomenik“, vrsta, godina, broj žrtava bez konteksta, fotografija ili adresa nisu dovoljni. Neispravne vrednosti „poginulim“, „i“, „■palim“, „ipoginulim“ i „autentično“ nisu autori.
-3. **Prethodni pokušaji:** isključuje se svaki predmet sa evidentiranim neuspešnim lociranjem, uključujući približan/nepotvrđen rezultat ciljane provere. Prvobitni knjiški unos na centar sela, provera identiteta bez traženja tačke ili SSL greška pri preuzimanju slike sami nisu neuspešan pokušaj lociranja. Zato su ispravljene ranije prestroge pretpostavke o Jagodnjaku i knjiškim unosima.
-4. **Redosled:** po zahtevu korisnika, lista je sada poređana po šansi nalaženja na osnovu postojećih tragova i iskustva prethodnih tura; pravila su ispod. Važnost i autor ostaju kriterijumi ulaska, a raniji redosled je sačuvan u evidenciji.
-
-Dokaz važnosti bez autora naveden je pojedinačno. Za autorska dela veza vodi na postojeći izvor zapisa; on nije novoproverena potvrda. Mogući duplikati označeni su za razjašnjenje i nisu predstavljeni kao sigurna nova mesta. Nepoznat opstanak ne znači uklanjanje. Odsustvo zabeleženog pokušaja ne dokazuje da pokušaja nikada nije bilo.
-
-### Redosled po šansi nalaženja — 10.11.2026.
-
-Ista 53 predmeta sada su poređana po **relativnoj šansi da se potvrdi upotrebljiva lokacija uz razuman napor**, prema postojećim tragovima; nije rađena nova mrežna pretraga. Unutar iste grupe redosled je približan. Poznat autor određuje važnost za ulazak na listu, ali sam ne povećava šansu nalaženja.
-
-Iskustvo prethodnih tura: određena ustanova, adresa, raskrsnica ili potvrđena mala celina daju bolje rezultate od centra sela, samog naziva parka ili GPS-a fotografa. Kod preseljenja treba današnja ustanova, kod velikih parkova uži položaj, a kod nejasnog identiteta prvo pravi objekat. Uklonjeni spomenici traže dokaz istorijske tačke. Nijedna grupa ne obećava procenat uspeha; ni „viša“ ne znači potvrđenu lokaciju.
-
-**Viša** znači konkretno prostorno sidro; **srednja** koristan trag sa jednom ili više prepreka; **niža** pretežno širok ili star prostorni trag; **vrlo niska** prethodno razjašnjenje identiteta, obuhvata, opstanka ili istorijskog položaja. Razlog za svaki red naveden je u poslednjoj koloni. Prvih šest su najizgledniji na osnovu trenutnih beležaka; za novu turu od deset sledeća četiri su iz srednje grupe i ne treba ih računati kao obećane potvrde.
-
-| Red | Predmet | Autor / dokaz značaja | Lokacija i postojeći trag | Trajni ID | Šansa i razlog | Ishod prolaza |
-|---|---|---|---|---|---|---|
-| 1 | **Jagodnjak — Spomenik palim borcima NOR-a i žrtvama fašističkog terora** | [Nikola Kečanin](https://mab.hr/wp-content/uploads/2023/09/spomen-6x-0610-2022-2.pdf#page=21) | Na raskrsnici ulica Borisa Kidriča i Branka Radičevića, u zapadnom delu sela | `jagodnjak-spomenik-palim-borcima` | **Viša** — Katalog 2022 daje konkretnu raskrsnicu Borisa Kidriča i Branka Radičevića i fotografiju; proveriti isti objekat na toj raskrsnici. | Nerešeno; dopunjena adresa |
-| 2 | **Šibenik — Spomenik zdravstvenim radnicima poginulim u NOB** | [Kosta Angeli Radovani](https://znaci.org/00003/905.pdf#page=24) | bez lokacije; Bolnica, polukružni ogradni zid | `sibenik-spomenik-zdravstvenim-radnicima-poginulim` | **Viša** — Određena bolnica i njen polukružni ogradni zid daju ustanovu i prepoznatljiv deo objekta; proveriti današnju bolnicu. | Nerešeno |
-| 3 | **Sarajevo (Grbavica) — Statua Boška Buhe** | [Ljupko Antunović](https://www.spomenicinob.info/novosarajevo) | bez lokacije; Park pionira "Boško Buha" | `sarajevo-grbavica-statua-boska-buhe` | **Viša** — Imenovan Park pionira Boško Buha; proveriti obuhvat parka i prisustvo upravo ove statue, bez zahteva za pojedinačnim podnožjem ako je park mala celina. | Nerešeno |
-| 4 | **Šibenik — Spomenik sudionicima revolucionarnog radničkog i oslobodilačkog pokreta** | [Ante Despot](https://znaci.org/00003/905.pdf#page=31) | bez lokacije; Ulica Borisa Kidriča 73, pred lijevim krilom zgrade suda | `sibenik-spomenik-sudionicima-revolucionarnog-radni` | **Viša** — Kućni broj 73 i levo krilo suda su vrlo konkretni; stari naziv ulice prvo povezati sa današnjom adresom. | Nerešeno |
-| 5 | **Jesenje — Spomenik NOB** | [Vjekoslav Rukljač](https://znaci.org/00003/667.pdf#page=26) | Gornje Jesenje, nasuprot Zadružnom domu, pokraj kućnog broja 99 | `jesenje-spomenik-nob` | **Viša** — Zadružni dom je konkretno sidro u naselju; prepreka je starost izvora i današnji identitet zgrade. | Nerešeno; dopunjena adresa |
-| 6 | **Велгошти — Споменик на Илинден и НОБ** | [Knjiški opisana bronzana figura u školskom dvorištu, različita od belog ilindenskog obeležja.](https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf#page=19) | približno na mapi | `velgosti-spomenik-na-ilinden-i-nob` | **Viša** — Školsko dvorište daje konkretnu ustanovu; tražiti knjišku bronzanu figuru, a ne poznato belo ilindensko obeležje. | Nerešeno |
-| 7 | **Poljice — Spomenik palim borcima NOR-a** | [Aleksandar Županić & Jerko Pavišić](https://www.spomenicinob.info/trebinje) | bez lokacije; Approx. 70m north of former train station | `poljice-spomenik-palim-borcima-nor-a` | **Srednja** — Oko 70 m severno od bivše stanice je upotrebljiv odnos dva objekta; mora se potvrditi baš nekadašnja stanica. | Nerešeno |
-| 8 | **Lozovac (Tromilja) — Spomenik palim borcima i žrtvama fašističkog terora** | [Antun Jović & Vlade Petković](https://znaci.org/00003/905.pdf#page=223) | približno na mapi; Tromilja na putovima Šibenik–Drniš i Šibenik–Skradin | `lozovac-tromilja-spomenik-palim-borcima-i-zrtvama` | **Srednja** — Imenovana Tromilja i raskrsnica pravaca ka Drnišu i Skradinu su jači trag od centra Lozovca; upariti figuru i memorijalni zid. | Nerešeno |
-| 9 | **Majške Međe — Spomenik Ferencu Kišu** | [Vasilije Pejović & Atila Bođo](https://mab.hr/wp-content/uploads/2023/09/spomen-6x-0610-2022-2.pdf#page=28) | približno na mapi; stanje: ostecen | `majske-medje-spomenik-ferencu-kisu` | **Srednja** — Katalog daje poljski nastavak Ulice Jovana Jovanovića Zmaja, južno od sela; fotografija pomaže, ali to još nije potvrđena tačka. | Nerešeno |
-| 10 | **Brvnik — Spomenik palim borcima i žrtvama fašističkog terora** | [Ivo Baotić](https://www.spomenicinob.info/samac) | bez lokacije; Opposite church | `brvnik-spomenik-palim-borcima-i-zrtvama-fasisticko` | **Srednja** — Položaj naspram crkve sužava prostor; prvo potvrditi odgovarajuću crkvu i noviji Baotićev spomenik. | Nerešeno |
-| 11 | **Šipovo — Spomenik žrtvama streljanja na Plivi** | [Luka Ilić](https://www.spomenicinob.info/sipovo) | bez lokacije; Leva obala Plive, kod benzinske stanice | `sipovo-spomenik-na-mjestu-masovnog-strijeljanja-zr` | **Srednja** — Leva obala Plive i benzinska stanica daju dva sidra; nepoznata stanica i starost opisa ograničavaju šansu. | Nerešeno |
-| 12 | **Zenica — Statua narodnog heroja Hasana Brkića** | [Vladimir Herljević](https://www.spomenicinob.info/zenica) | na mapi, potvrđena lokacija; Park in front of Ironworks Headquarters | `zenica-statua-narodnog-heroja-hasana-brkica` | **Srednja** — Park pred direkcijom železare je određena celina; prepreka je preseljenje sa Metalurškog instituta i identitet današnje direkcije. | Potvrđena lokacija |
-| 13 | **Lozovac — Spomenik palim radnicima Tvornice aluminija** | [Niđo Erceg](https://znaci.org/00003/905.pdf#page=229) | približno na mapi; Predio Vrh Brine, Novo naselje, lijevo od ceste prema Slapovima Krke | `lozovac-spomenik-palim-radnicima-tvornice-aluminij` | **Srednja** — Vrh Brine, Novo naselje i pravac ka slapovima su korisni tragovi, ali obuhvataju šire područje. | Nerešeno |
-| 14 | **Gornji Milanovac — Spomenik Takovcima stradalim u Mauthauzenu** | [Skulpturalne stepenice sa bronzanim rukama koje nose kamen; memorijal logorašima Mauthauzena.](https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%A2%D0%B0%D0%BA%D0%BE%D0%B2%D1%86%D0%B8%D0%BC%D0%B0_%D1%81%D1%82%D1%80%D0%B0%D0%B4%D0%B0%D0%BB%D0%B8%D0%BC_%D1%83_%D0%9C%D0%B0%D1%83%D1%82%D1%85%D0%B0%D1%83%D0%B7%D0%B5%D0%BD%D1%83) | približno na mapi; stanje: ostecen | `gornji-milanovac-spomenik-takovcima-stradalim-u-mauthausenu` | **Srednja** — Postoje fotografija i određen park Brdo mira; park ima više zasebnih dela, pa treba locirati baš stepenice sa rukama. | Nerešeno |
-| 15 | **Osijek — Spomenik žrtvama fašizma „Majka s djetetom“** | [Oskar Nemon](https://commons.wikimedia.org/wiki/File:Majka_s_djetetom-spomenik_žrtvama_fašizma,_Osijek.JPG) | spojen postojeći duplikat | `osijek-spomenik-zrtvama-fasizma-majka-s-djetetom` | **Srednja** — Postoji fotografija konkretnog prepoznatljivog dela, ali sadašnja evidencija ne daje park ili adresu; poznat autor sam ne podiže šansu lociranja. | Spojen u `osijek-mother-with-child` |
-| 16 | **Popovac — Spomenik palim borcima NOR-a i žrtvama fašističkog terora** | [Vasilije Pejović](https://mab.hr/wp-content/uploads/2023/09/spomen-6x-0610-2022-2.pdf#page=30) | približno na mapi; stanje: ostecen | `popovac-baranja-spomenik-palim-borcima` | **Srednja** — Katalog 2022 i fotografija daju identitet i noviji trag, ali samo središte sela nije dovoljno za tačnu lokaciju. | Nerešeno |
-| 17 | **Jajce — Statua Moše Pijade** | [Stevan Bodnarov](https://www.spomenicinob.info/jajce) | na mapi, potvrđena lokacija; Ispred ulaza u Muzej II zasjedanja AVNOJ-a; lokacija ustanove | `jajce-statua-mose-pijade` | **Srednja** — Imenovana ulica i dokumentovana zamenska statua pomažu; mesto u ulici i razlikovanje od originala ostaju prepreke. | Potvrđena lokacija |
-| 18 | **Bileća — Statua Moše Pijade** | [Zlatko Dizdarević](https://www.spomenicinob.info/bileca) | bez lokacije; Barracks | `bileca-statua-mose-pijade` | **Srednja** — Kasarna sužava potragu na ustanovu, ali bez imena i današnjeg položaja statue nije gotova lokacija. | Nerešeno |
-| 19 | **Dobrljin — Spomenik „Cvijet slobode“** | [Ahmed Bešić](https://www.spomenicinob.info/novigrad) | spojen postojeći duplikat | `dobrljin-spomenik-cvijet-slobode` | **Srednja** — Gligino brdo je konkretan toponim uz naziv dela; potrebno je upariti spomenik sa užim položajem na brdu. | Spojen u `gligino-brdo` |
-| 20 | **Brajinci — Obelisk formiranju Birčanske pionirske divizije** | [Dragiša Trifković](https://www.spomenicinob.info/sekovici) | bez lokacije; Brdo Krsta | `brajinci-obelisk-u-spomen-na-formiranje-bircanske` | **Srednja** — Brdo Krsta je konkretan toponim; položaj obeliska na brdu još nije određen. | Nerešeno |
-| 21 | **Drinić — Spomenik palim borcima i žrtvama fašističkog terora** | [Gradimir Bosnić](https://www.spomenicinob.info/petrovac) | spojen postojeći duplikat | `drinic-spomenik-palim-borcima-i-zrtvama-fasisticko` | **Srednja** — Centar malog naselja je početni trag, ali bez ustanove, fotografisanog platoa ili raskrsnice ne potvrđuje lokaciju. | Spojen u `drinic` |
-| 22 | **Скопје — Споменик на студентската младина** | [Dragan Poposki-Dada](https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf#page=20) | bez lokacije; Пред Домот на младите 25 Мај, некогашен Филозофски факултет; бронзена композиција со повеќе фигури. | `skopje-spomenik-na-studentskata-mladina` | **Srednja** — Nekadašnji Dom mladih 25 Maj i Filozofski fakultet daju istorijsku ustanovu; promena namene i moguća premeštanja otežavaju potvrdu. | Nerešeno |
-| 23 | **Podgrab — Kosturnica palih partizanskih boraca** | [Luka Ilić & Ranko Marković](https://www.spomenicinob.info/pale) | Uz glavni put, pored crkve | `podgrab-kosturnica-sa-posmrtnim-ostacima-101-palog` | **Srednja** — Terenski izvor i karakteristična kosturnica daju identitet; približan marker sam nije dodatni dokaz mikrolokacije. | Nerešeno; dopunjena adresa |
-| 24 | **Krapje — Spomenik logoru II** | [Radoslav Janković](https://znaci.org/00003/920.pdf#page=147) | približno na mapi | `krapje-spomenik-logoru-ii` | **Srednja** — Konkretno mesto logora II nudi smer ka stručnoj memorijalnoj evidenciji, ali postojeći zapis još nema određenu parcelu spomenika. | Nerešeno |
-| 25 | **Jastrebac — Memorijalni kompleks** | [A. Šalić](https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=71) | bez lokacije; Memorijalni kompleks na mestu zvanom Jasičje. Podignut 1968. godine. Vajar A. Šalić. Kompleks čine zemunice, kamene skulpture. Na kamenom belegu je zapis: „Neka | `jastrebac-memorijalni-kompleks` | **Niža** — Imenovano Jasičje pomaže, ali šumski kompleks sa više elemenata i star knjiški opis traže uži položaj i prilaz. | Nerešeno |
-| 26 | **Zagreb (Rakov Potok) — Spomen-područje Rakov Potok** | [Memorijalno područje masovnog stradanja: natpis svedoči o četiri stotine žrtava 1941.](https://znaci.org/00003/679.pdf#page=139) | Ulaz u memorijalnu šumu preko puta Karlovačke ceste 68; od kamenog putokaza šumska staza vodi do kosturnice | `zagreb-rakov-potok-spomen-podrucje-rakov-potok` | **Niža** — Stupnički lug je velika šumska celina; natpis identifikuje memorijal, ali ne određuje mesto unutar šume. | Spojen u `rakov-potok` (ista spomen-šuma, tačka na ulazu) |
-| 27 | **Gornji Svilaj — Spomenik partizanskim borcima poginulim pri oslobođenju Odžaka** | [Drago Handanović & Živorad Popović](https://www.spomenicinob.info/odzak) | bez lokacije; Brdo Kadar; stanje: rusevine | `gornji-svilaj-spomenik-partizanskim-borcima-poginu` | **Niža** — Brdo Kadar je širi trag, a vajarski elementi su uništeni; treba prepoznati današnje ostatke, ne samo istorijsko mesto. | Nerešeno |
-| 28 | **Ilok — Spomen-kosturnica** | [Zdenko Kolacio](https://www.xiwl.com/w/index.php/Ilok_-_Spomen_Kosturnica) | približno na mapi; Raniji SSL neuspeh preuzimanja slike nije pokušaj lociranja. | `ilok-spomen-kosturnica` | **Niža** — Opis prepoznatljive kompozicije može pomoći uparivanju, ali u sačuvanom zapisu nema uže lokacije; SSL greška fotografije nije dokaz da je lokacija iscrpljena. | Nerešeno |
-| 29 | **Daruvar — Spomen-grobnica** | [Umetnički oblikovana rebrasta ploča i kružno/zvezdasto uređenje kosturnice.](https://www.xiwl.com/w/index.php/Daruvar_-_Spomen_Grobnica) | približno na mapi | `daruvar-spomen-grobnica` | **Niža** — Postoji prepoznatljiv arhitektonski opis, ali nedostaju groblje, parcela ili druga konkretna mikrolokacija. | Nerešeno |
-| 30 | **Studenci — Spomen-kosturnica** | [Zidna kompozicija sa reljefnim stubom i figurom borca.](https://www.xiwl.com/w/index.php/Studenci_%28Lovre%C4%87%29_-_Spomen_Kosturnica) | Severno od puta Proložac–Studenci–Lovreć | `studenci-spomen-kosturnica` | **Niža** — Reljef i figura pomažu vizuelnom prepoznavanju; zapis još nema određeni lokalitet u Studencima. | Nerešeno; dopunjena adresa |
-| 31 | **Šljivovica — Spomen-kosturnica** | [Skulpturalna kompozicija belog obeliska i obrnutog crvenog trougla.](https://www.xiwl.com/w/index.php/%C5%A0ljivovica_%28%C4%8Cajetina%29_-_Spomen_Kosturnica) | približno na mapi | `sljivovica-spomen-kosturnica` | **Niža** — Osobena geometrijska kompozicija pomaže identitetu, ali centar Šljivovice ne određuje kosturnicu. | Nerešeno |
-| 32 | **Tuholj — Zajednička grobnica žrtava fašističkog terora** | [Oblikovana kompozicija stuba, polukružnog elementa sa suncem i poklopca grobnice.](https://www.spomenicinob.info/kladanj) | Meškovići, Tuholj | `tuholj-zajednicka-grobnica-zrtava-fasistickog-tero` | **Niža** — Oblikovana grobnica ima opis, ali bez grobne parcele ili drugog užeg sidra. | Nerešeno; dopunjena adresa |
-| 33 | **Jablanac — Spomenik palim borcima** | [Ivan Tomljanović](https://hrcak.srce.hr/clanak/201390) | približno na mapi | `jablanac-spomenik-palim-borcima` | **Niža** — Postoji stručni članak i identitet statue, ali u postojećem zapisu nema konkretnog položaja u naselju. | Nerešeno |
-| 34 | **Gornji Ribnik — Spomenik prvom grobu Ive Lole Ribara** | [Ferhat Mulabegović](https://www.spomenicinob.info/ribnik) | bez lokacije | `gornji-ribnik-spomenik-na-prvobitnom-mjestu-sahran` | **Niža** — Prvo grobno mesto Ive Lole Ribara je prepoznatljiva tema; bez mikrolokacije ne koristiti tačku današnjeg groblja kao zamenu. | Nerešeno |
-| 35 | **Pržići — Spomenik NOB** | [Zlatko Ugljen](https://www.spomenicinob.info/vares) | bez lokacije | `przici-spomenik-nob` | **Niža** — Poznato Ugljenovo delo i lokalni izvor daju identitet; bez uže lokacije ostaje potraga po naselju. | Nerešeno |
-| 36 | **Komiža — Spomenik zajedništva** | [Mirko Ostoja](https://znaci.org/00003/920.pdf#page=329) | bez lokacije | `komiza-spomenik-zajednistva` | **Niža** — Naziv dela i autor daju identitet za knjigu ili katalog, ali postojeći zapis ne nudi prostorno sidro. | Nerešeno |
-| 37 | **Ljubljana — Spomenik padlim pionirjem** | [Zdenko Kalin](https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%A1%D0%BB%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D1%98%D0%B8) | bez lokacije | `ljubljana-spomenik-padlim-pionirjem` | **Niža** — Samo grad, autor i godina iz regionalnog spiska; prvo treba konkretan karton dela ili adresa. | Nerešeno |
-| 38 | **Pađeni — Spomenik palim borcima i žrtvama fašističkog terora** | [Ljubo Vojvodić & Vuk Roganović](https://www.spomenicinob.info/bileca) | približno na mapi | `padjeni-spomenik-palim-borcima-i-zrtvama-fasistick` | **Niža** — Poznati autori bez adrese; približan centar sela nije nezavisna potvrda položaja. | Nerešeno |
-| 39 | **Veliko Palančište — Spomenik palim borcima NOR-a** | [Irfan Maglajlić](https://www.spomenicinob.info/prijedor) | Stanovići, pored glavnog puta | `veliko-palanciste-spomenik-palim-borcima-nor-a` | **Niža** — Naselje i autor bez mikrolokacije; potreban je lokalni karton ili jasno upariva fotografija. | Nerešeno; dopunjena adresa |
-| 40 | **Lovnica — Spomenik Šestoj proleterskoj istočnobosanskoj brigadi** | [Dragiša Trifković](https://www.spomenicinob.info/sekovici) | bez lokacije | `lovnica-spomenik-formiranju-seste-proleterske-isto` | **Niža** — Posveta i autor bez uže lokacije; ne poistovećivati sa drugim memorijalnim objektima Lovnice. | Nerešeno |
-| 41 | **Zavala — Spomenik palim borcima NOB** | [Nandor Glid & Mile Jovanović](https://www.spomenicinob.info/ravno) | spojen postojeći duplikat | `zavala-spomenik-palim-borcima-nob` | **Niža** — Oštećena kamena celina i nestala figura otežavaju vizuelno uparivanje; nema konkretnog sidra u zapisu. | Spojen u `zavala` |
-| 42 | **Река Блаштица — Споменик на Димката Ангелов-Габерот и неговите борци** | [Jordan Josifovski & Jovan Josifovski](https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf#page=18) | bez lokacije; Влив на Блаштица во Тиквешко Езеро; бетон и бронзен релјеф; загинале во заседа на 13.6.1943. | `blastica-spomenik-na-dimkata-angelov-i-borcite` | **Niža** — Ušće Blaštice sužava oblast, ali obala jezera i mesto spomenika nisu isto; knjiški trag ne određuje prilaz ni podnožje. | Nerešeno |
-| 43 | **Radonovci — Memorijalni kompleks „Žikica Jovanović“** | [Miroslav Protić](https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=103) | bez lokacije; Memorijalni kompleks „Žikica Jovanović“. Na prostoru od 7000 hektara započela je 1979. godine izgradnja spomen-obeležja posvećenog borbi koju su 13. marta 1942.  | `radonovci-memorijalni-kompleks-zikica-jovanovic` | **Niža** — Opis navodi veoma prostran kompleks; bez određenog dela i današnjeg prilaza centar oblasti ne pomaže dovoljno. | Nerešeno |
-| 44 | **Banjevci — Kašić — Spomenik palim borcima** | [Mate Sunić](https://znaci.org/00003/905.pdf#page=126) | bez lokacije | `banjevci-kasic-spomenik-palim-borcima` | **Niža** — Dva toponima i star knjiški unos bez mikrolokacije; prvo treba razjasniti u kom je prostoru delo. | Nerešeno |
-| 45 | **Drvar — Spomen-staza Titovog odlaska iz Drvara** | [Slobodan Štrbac](https://www.spomenicinob.info/drvar) | bez lokacije; North of Tito's Cave; Razlikovati stazu od pećine i već unetog kompleksa. | `drvar-spomen-staza-titovog-odlaska-iz-drvara` | **Vrlo niska** — Severno od pećine određuje pravac, ali ne obuhvat staze niti odnos prema već unetom kompleksu. | Nerešeno |
-| 46 | **Petrovo — Partizansko groblje** | [Dragiša Trifković & Nurudin Škapurović](https://www.spomenicinob.info/petrovo) | približno na mapi | `petrovo-partizansko-groblje` | **Vrlo niska** — Izvori razlikuju staro groblje u Lužanjku i noviju kosturnicu; bez razrešenog identiteta lako je locirati pogrešnu celinu. | Nerešeno |
-| 47 | **Zaton — Spomenik NOB** | [Ante Ušljebrka](https://znaci.org/00003/905.pdf#page=431) | bez lokacije; Trg maršala Tita; Nedostaje potvrda opstanka; lista ne otvara širu hrvatsku proveru. | `zaton-spomenik-borcima-narodne-revolucije-i-zrtvam` | **Vrlo niska** — Stari naziv trga je trag, ali nedostaje dokaz opstanka; najpre proveriti isti objekat, bez šire provere hrvatskih spomenika. | Nerešeno |
-| 48 | **Ljubljana — Spomenik Edvardu Kardelju** | [Drago Tršar](https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%A1%D0%BB%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D1%98%D0%B8) | na mapi, potvrđena lokacija;  | `ljubljana-spomenik-edvardu-kardelju` | **Vrlo niska** — Pre lokacije treba razjasniti odnos prema postojećim ljubljanskim celinama; poznat autor nije zamena za identitet objekta. | Potvrđena lokacija |
-| 49 | **Drvar — Spomen-park Šobića glavica** | [Memorijalna celina sa glavnim spomenikom, zidom, kosturnicom i nekadašnjom Alejom narodnih heroja.](https://www.spomenicinob.info/drvar) | na mapi, potvrđena lokacija; Šobića glavica; odredište za gradski memorijalni park kod ostataka centralnog spomenika | `drvar-spomen-park` | **Vrlo niska** — Šobića glavica je poznat prostor, ali moguće preklapanje sa markerom drvar sprečava potvrdu zasebne stavke pre razjašnjenja obuhvata. | Potvrđena lokacija |
-| 50 | **Peć — Spomenik Bori Vukmiroviću** | [Sreten Stojanović](https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D0%BD%D0%B0_%D0%9A%D0%BE%D1%81%D0%BE%D0%B2%D1%83_%D0%B8_%D0%9C%D0%B5%D1%82%D0%BE%D1%85%D0%B8%D1%98%D0%B8) | bez lokacije; Pre upisa razjasniti moguću vezu sa grobnicom porodice Vukmirović (odluke.json). | `pec-spomenik-bori-vukmirovicu` | **Vrlo niska** — Moguća istovetnost sa grobnicom porodice Vukmirović; prvo razjasniti predmet, zatim njegovu lokaciju. | Nerešeno |
-| 51 | **Kraljevo — Spomenik prvom partizanskom tenku** | [Aleksandar Vasiljević](https://znaci.org/00003/920.pdf#page=186) | približno na mapi; stanje: uklonjen | `kraljevo-spomenik-prvom-partizanskom-tenku` | **Vrlo niska** — Spomenik je uklonjen; potrebna je nezavisna potvrda preciznog istorijskog mesta, bez današnjeg objekta za uparivanje. | Nerešeno |
-| 52 | **Krapje — Spomen-kosturnica** | [Ninoslav Janković](https://www.xiwl.com/w/index.php/Krapje_-_Spomen_Kosturnica) | približno na mapi; stanje: uklonjen | `krapje-spomen-kosturnica` | **Vrlo niska** — Uklonjena kompozicija bez potvrđene istorijske parcele; današnja fotografija ne može sama rešiti stari položaj. | Nerešeno |
-| 53 | **Osijek (Donji grad) — Spomenik Josipu Brozu Titu** | [Dušan Nikolić](Milan Balić, Spomenici revolucionarnog radničkog pokreta, NOR-a i socijalističke izgradnje na području općine Osijek (izvori/knjige/osijek-balic)) | približno na mapi; stanje: uklonjen | `osijek-spomenik-titu-memorijalni-park` | **Vrlo niska** — Uklonjeno delo u nekadašnjem memorijalnom parku; istorijska ustanova i položaj dela moraju se odvojeno potvrditi. | Nerešeno |
-
-### Trag odluke i provera
-
-[Pojedinačni osnovi, svi isključeni predmeti sa razlozima i ID-jevi bez dovoljnog dokaza](../data/provere/lociranje.json#kriterijumi-vaznosti-bez-neuspelih-2026-11-10). Obrađeni su objedinjeni zapisi preko `ucitaj_bazu()` i `ucitaj_bez_lokacije()`, zasebna evidencija `provere-spomenika.json`, pojedinačni ishodi u izveštajima lociranja, Wiki-ja, grobalja, fotografija i Sketchfaba, odluke, izveštaji izvora i makedonskog kataloga, kao i stare beleške ovog dokumenta. Za Klanu, Brusje i Koprivnu neuspeh je zabeležen nazivima; za Zelinju i Zvornik razmotreni su konkretni nerešeni kandidati. Nisu svi pomenuti ID-jevi automatski tretirani kao neuspeh.
-
-Ovo nije nova tura lociranja. Raniji pripremljeni izbor ispod sačuvan je kao prethodni rad; za ovaj zahtev važi gornji spisak i njegovi kriterijumi. Ponovo učitana evidencija potvrđuje sve sačuvane stavke i njihove ID-jeve u dokumentu. `git diff --check` prolazi; `python -I -B alati/integritet.py` prijavljuje iste postojeće probleme: opis uz tekstualnu posvetu reljefa Vere Pavlović i 22 nepriznata bliska para. Podaci spomenika nisu menjani; testovi ostaju pauzirani.
-
-## Pripremljen izbor sledećih 10 — 9.11.2026.
-
-**Ovo je izbor za istraživanje, ne nova završena tura niti potvrda deset lokacija.** Priprema obuhvata pregled cele baze približnih važnijih predmeta, važnijih zapisa bez lokacije, ranijih ishoda u `lociranje.json`, `odluke.json` i `izvori.json`, kao i poređenje postojećih zapisa alatom `pretraga.py`. U ovoj pripremi nema mrežnih zahteva ni izmena podataka. Redosled kombinuje važnost sa konkretnim tragom; svih deset je iznad bisti po projektnoj vrsti. Procena je kvalitativna, bez izmišljenih procenata uspeha.
-
-| Red | Predmet, trajni ID i važnost | Dostupan trag i prethodna prepreka | Prva ciljana provera i granica napora |
-|---|---|---|---|
-| 1 | **Drvar — Muzej „25. maj“** (`drvar-kompleks-muzeja-25-maj`), muzej | Lociran 24.12.2026. zasebno od Titove pećine ([odluka](../data/provere/odluke.json#dopuna-drvar-i-okolina-2026-12-24)). | Završeno. |
-| 2 | **Bolman — Spomen-soba Bolmanske bitke** (`bolman-spomen-soba-bolmanske-bitke`), muzej | Katalog 2022, PDF list 15, i članak o obnovljenoj postavci iz 2023. potvrđuju sprat Doma kulture; postoji fotografija postavke. Raniji OSM nije imao imenovan par, a tražena je tačka pojedinačnog objekta. | Potvrditi današnju zgradu Doma kulture, po kriterijumu ustanove. Ako je karta ne imenuje, tražiti opštinsku adresu iste zgrade; ne ponavljati opštu pretragu spomenika. |
-| 3 | **Osijek — „Majka s djetetom“** (`osijek-spomenik-zrtvama-fasizma-majka-s-djetetom`), autorska statua Oskara Nemona | Postojeća originalna Commons fotografija identifikuje konkretno delo; tačka je i dalje približna. U pregledanoj evidenciji lociranja nije nađen pojedinačni završen pokušaj za ovaj ID. | Najpre gradska/muzejska evidencija konkretnog dela, pa originalni metapodaci i određeni park ili plato. Fotografija bez GPS-a sama nije dovoljan trag za niz opštih upita. |
-| 4 | **Zvornik — Statua Filipa Kljajića** (`zvornik-skulptura-narodnog-heroja-filipa-kljajica`), autorska statua | Odluka 207 potvrđuje preseljenje 2023. na centralni memorijalni plato uz kosturnicu u Svetog Save. Sačuvan je kandidat 44.384613, 19.102863; kosturnica već ima poseban zapis. Prepreka je bilo neizmereno podnožje na novom platou. | Pročitati neposredni dokaz preseljenja i proveriti mali obuhvat platoa po novom kriterijumu. Ne vraćati staru tačku ispred hotela Drina i ne spajati statuu sa kosturnicom. |
-| 5 | **Prilep — Metodija Šatorov Šarlo** (`prilep-spomenik-na-metodija-satorov-sarlo`), autorska statua | Opštinski CSV potvrđuje delo i trg Metodije Andonova Čenta; izvedeni spomenik potvrđen je u ranijoj odluci 313. Prolaz od 23.10. odložen je jer nije potvrđeno pojedinačno podnožje. | Proveriti da li je trg određena mala celina i upariti sliku baš Šarlove statue sa tim trgom. Ne prihvatiti fotografiju grupe drugih spomenika; kriterijum trga primeniti samo ako putnik lako nalazi predmet. |
-| 6 | **Sarajevo, Grbavica — Boško Buha** (`sarajevo-grbavica-statua-boska-buhe`), autorska statua | Evidencija `spomenicinob.info/novosarajevo` imenuje Park pionira „Boško Buha“ i autora Ljupka Antunovića; ranija odluka 189 potvrdila je figuru, ali ne tačku. | Proveriti konkretan park i dokaz da se statua nalazi u njemu. Sam naziv parka nije dokaz opstanka statue; ako neposredni izvor beleži uklanjanje, prekinuti rutinsko lociranje. |
-| 7 | **Zenica — Hasan Brkić** (`zenica-statua-narodnog-heroja-hasana-brkica`), autorska statua | Odluka 207 razlikuje prvobitni Metalurški institut od kasnijeg parka pred direkcijom železare; autor i 1966. su potvrđeni. | Proveriti konkretan noviji izvor o preseljenju i današnju direkciju. Ne koristiti lakše pronađenu staru ustanovu. Srednja šansa: ako današnji položaj nije određen, sačuvati prepreku bez daljeg traženja po centru grada. |
-| 8 | **Šumeće — pali borci i žrtve fašizma** (`sumece-spomenik-palim-borcima-i-zrtvama-fasizma`), spomenik | Postojeći knjiški zapis `znaci.org/00003/736.php?broj=62` daje mikrolokaciju ispred osnovne škole. Nije nađen pojedinačni ishod u pregledanoj evidenciji lociranja. | Prvo pročitati karton i postojeći dokaz opstanka, pa proveriti istu današnju školu. Postoje još dva slična šumećanska zapisa: pre upisa uporediti identitet. Ako karton govori o rušenju ili drugom objektu, nema automatske potvrde školom. Ograničen konkretan hrvatski predmet, ne šira provera. |
-| 9 | **Jajce — Moša Pijade** (`jajce-statua-mose-pijade`), autorska statua | Evidencija navodi ulicu Drugog zasjedanja AVNOJ-a i zamensku statuu darovanu 2002. iz Novog Travnika; ranija odluka 184 razlikuje je od uništenog originala. | Najpre razrešiti tačno mesto zamenske statue i njeno poreklo. Ulica sama nije tačka; fotografija i autor starog originala ne prenose se zameni. Srednja do niža šansa zbog dve istorijske verzije. |
-| 10 | **Mrkonjić Grad — Muzej I zasjedanja ZAVNOBiH-a** (`mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a`), istorijski značajan muzej, zatvoren | Odluka 187 potvrđuje istorijsku zgradu, obnovu 2022. i izjavu turističke organizacije iz 2025. o nedostajućoj postavci. Postojeći marker kulturnog centra u Svetog Save 1 predstavlja drugi objekat iz 1973. | Koristiti sačuvan izvor obnove za određivanje baš istorijske zgrade. Čuvati stanje „zatvoren“; ne proglasiti obnovu zgrade otvaranjem muzeja niti prihvatiti tačku kulturnog centra. Poslednji zbog ograničene dostupnosti putniku. |
-
-**Provera pre zaključavanja ture:** prvih šest imaju određenu ustanovu, trg, park ili neposrednu vezu sa postojećom tačkom; to još nije šest potvrda. Poslednja četiri imaju navedenu prepreku koju treba rešiti prvim ciljanim korakom. Ako proba ne podrži izgled za najmanje pet potvrđenih lokacija uz razuman napor, izbor ili metod se koriguje uz sačuvanu istoriju pokušaja, umesto produžavanja pretrage radi procenta. Ne menjati konačni imenitelj radi prikrivanja neuspeha.
-
-**Izostavljeno pri pripremi:** drvarski park Šobića glavica zbog mogućeg preklapanja sa markerom `drvar` (posebna provera identiteta, nije sigurna nova lokacija); Skrad zbog ranije izričito nepotvrđenog opstanka i tačke; uklonjeni Kurir u Stolicama; istorijske muzejske postavke nepoznatog današnjeg položaja. Nerešeni predmeti prethodne dve ture nisu vraćeni bez novog traga.
-
-## Tura sa strožim izborom: pet od deset — 9.11.2026.
-
-**Pouka posle ture:** dostignut prag 5/10 ne dokazuje da je napor bio opravdan, jer svi upiti i vreme nisu mereni. Sledeći izbor treba osloniti na postojeću adresu, registarski identifikator ili potvrđenu malu celinu, uz beleženje ukupnog napora i promene pristupa; neuspešne preliminarne pretrage ne skrivati izvan skora. Postupak je sačuvan u [pravilima izbora ture](../.claude/skills/spomenici-zetva/references/lociranje-i-stanje.md#izbor-ture-i-cena-potvrde), a konkretni API pozivi u [referenci hrvatskog registra](../.claude/skills/spomenici-zetva/references/pretrage-i-fotografije.md#hrvatski-registar-karton-i-geometrija).
-
-**Potvrđeno 5/10 (50%)**, bez bisti: Klanjec, Pazin, Ljubljana, Vrbanja i Pučišća. Četiri predmeta ostaju približna, a pogrešna oznaka Vere Kotorke iz centra Kočana vraćena je na spisak bez lokacije: izvori je smeštaju na Ponikvu, u mesto Lokven. Taj prenos nije šesta potvrđena lokacija. [Izbor, svi prethodni i završni podaci, pojedinačni izvori i granice](../data/provere/lociranje.json#izbor-deset-prag-polovina-2026-11-09).
-
-Izbor je zasnovan na konkretnim muzejima, registarskim kartonima/EŠD-ovima, malim određenim celinama i originalnim fotografijama, uz prednost spomenicima nad bistama. Predmeti prethodne neuspešne ture nisu ponavljani. Zajednički hrvatski geoportal dao je male geometrije za dva unapred identifikovana kartona; primenjeno je novo pravilo male celine, bez zahteva da se pod krošnjama izmeri postament. Nije ponovo otvorena šira hrvatska provera.
-
-| Predmet | Ishod | Presudan dokaz ili prepreka |
+| Trag | Šansa | Proveriti pre promene |
 |---|---|---|
-| Klanjec — Tito | Potvrđeno, ista tačka | Muzejski karton GA-371, fotografija konkretne statue i današnja galerija na Trgu Antuna Mihanovića 10; prihvaćena ustanova. |
-| Pazin — „Smrt fašizmu – sloboda narodu“ | Potvrđeno, ista lokacija | Centralna skulptura na fotografiji, GPS i mali imenovani Park istarskih velikana; razdvojen od Parka narodnog ustanka. |
-| Ljubljana — pali pitomci Učiteljskog doma | Potvrđeno, pomereno oko 1,55 km | EŠD 5684, Žibertova 27, isti spomenik na fotografiji i mali ulazni plato. Dvosmisleni GPS fotografije nije preuzet. |
-| Vrbanja — pali borci i žrtve fašizma | Potvrđeno, pomereno oko 34 m | Karton 131675, parcela 100/1 i službena geometrija malog parka; tačka parka, ne izmereno podnožje. |
-| Pučišća — pali borci | Potvrđeno, ista tačka | Karton 136226, konzervatorska fotografija i mali obuhvat memorijala uz obalu; preostali zahtev za podnožjem više nije potreban. |
-| Veles — Panko Brašnar | Ostaje približno | GPS fotografa na ulici nije uparen sa kružnim platoom uz garnizon; opštinski opis ostaje koristan nov trag. |
-| Veles — Kočo Racin, zapis „2“ | Ostaje približno | Razdvojene statue kod gimnazije i naspram sat-kule; školska lokacija nije prepisana drugom delu. |
-| Vinorača — Milan Mijalković | Ostaje približno | Fotografija nema upotrebljiv GPS, a školski park u Jagodini je drugi spomenik; centar sela nije dovoljno sidro. |
-| Sremski Mihaljevci — pali borci i žrtve fašizma | Ostaje približno | Potvrđeni centar i pošta ne potvrđuju određeni plato; razlikovan od parka na izlasku ka Karlovčiću. |
-| Kočani/Ponikva — Vera Kotorka | Ispravljena pogrešna oznaka; bez lokacije | Vesti sa komemoracija i fotografija potvrđuju planinski spomenik na Ponikvi; sačuvani ID i fotografija, uklonjena oznaka iz centra Kočana. |
+| Mala celina već potvrđena, nedostaje samo podnožje | najviša | Da je tačka u toj celini i da se dokaz odnosi na taj objekat. |
+| Imenovan park, trg ili ustanova, uz fotografiju dela | visoka do srednja | Današnji položaj i obuhvat; razlikovati nekadašnju i današnju školu. |
+| Zvanični karton sa parcelom ili kućnim brojem | srednja do visoka | Da parcela važi za isti predmet; široka parcela nije tačka. |
+| Fotografija bez korisne adrese | srednja uz GPS ili susedne zgrade | Original, metapodaci, natpis i okolina. Susedne Commons fotografije istog autora, snimljene minut ranije ili kasnije, često pokažu zgradu. |
+| Samo naselje ili ranije odbijen kandidat | niska | Tek uz nov stručni karton ili terensku fotografiju. |
+| Uklonjen, zatvoren, preseljen ili nejasnog identiteta | najniža | Prvo šta putnik danas može da nađe. |
 
-Provereni su nameravani ID-jevi i ceo ponovni upis; fotografija pri prenosu sačuvana je bez promene bajtova. `git diff --check` prolazi. `integritet.py` i pre i posle ture vraća status 1 zbog istog opisa uz tekstualnu posvetu reljefa Vere Pavlović i 22 druga bliska para. Tri nova bliska para proverena su fotografijama kao različita dela i navedena pojedinačno u postojećim izuzecima: pazinski centralni spomenik uz dve biste i ljubljanska figura uz zapis čija fotografija prikazuje obeležje sa kuglom; tačka tog drugog ljubljanskog obeležja ovde nije potvrđena. Testovi ostaju pauzirani; nova vizuelna provera aplikacije nije rađena zbog ranije dokumentovanog problema sa Chrome-om.
+## Otvoreni važniji predmeti
 
-## Prethodna tura od 10 važnijih spomenika — 9.11.2026.
+Opšte pretrage su za sve ove predmete iscrpljene; ponoviti samo uz konkretan nov karton, kartu, fotografiju ili terenski dokaz. Pojedinačni ishodi: [53 predmeta](../data/provere/lociranje.json#lociranje-redom-53-2026-11-10), [strožija tura](../data/provere/lociranje.json#izbor-deset-prag-polovina-2026-11-09), [važnijih deset](../data/provere/lociranje.json#vazniji-deset-2026-11-09), [deset prioriteta](../data/provere/lociranje.json#deset-prioriteta-novi-kriterijum-2026-11-09).
 
-Pregledano svih deset, bez bisti: **tri potvrđene lokacije i sedam približnih**. Koordinate nisu pomerane; za tri je prihvaćena potvrđena mala celina po korisnikovom pravilu. Slanoj Banji dopunjen je opis prilaza. [Dokazi, prethodne vrednosti i sledeći potreban dokaz za svaki predmet](../data/provere/lociranje.json#vazniji-deset-2026-11-09).
-
-| Predmet | Ishod | Nalaz i granica |
+| Predmet | Šansa | Trag i prepreka |
 |---|---|---|
-| Bela Crkva (Mačva) — Spomenik na zajedničkoj grobnici | Potvrđeno | Dokument Ministarstva prosvete potvrđuje Stambolićevu grobnicu u maloj porti; OSM crkvu na postojećoj tački. To je lokacija porte, ne izmereno podnožje. |
-| Donji Vrbljani — Spomen-kompleks | Ostaje približno | Razdvojene centralna škola u Gornjem Ribniku i područna škola u Donjim Vrbljanima. Isti naziv škole nije dovoljan; postojeće sidro ne potvrđuje područnu školu. |
-| Sarajevo (Vraca) — Grobnica narodnih heroja | Ostaje približno | Terenski opis izdvaja istočni kraj gornjeg platoa, ali nije geografski uparen sa tačkom. Opšti park i parking nisu lokacija grobnice. |
-| Tuzla — Spomen-kompleks Slana Banja | Potvrđeno | Zavod TK, postojeća fotografija i imenovani OSM plato potvrđuju užu celinu Tita i 18 narodnih heroja sa prilazom Partizanskom groblju. Nije prihvaćen ceo veliki park kao sidro. |
-| Babići — Spomen-kosturnica | Ostaje približno | Terenska evidencija potvrđuje identitet; škola i kosturnica nisu locirane u pregledanoj karti. |
-| Bogojevce — Spomenik u Bogojevcu | Ostaje približno | Originalna Commons fotografija nema GPS u dostupnim metapodacima; kružni plato nije geografski uparen. |
-| Slatina (Leskovac) — Spomenik palim borcima Padeža i Slatine | Ostaje približno | Proverene ranije beleške o stručnom kartonu; nova karta nema sidro. Novi pristup PDF-u nije uspeo i ne računa se kao nov pregled kartona. |
-| Banovići — Murali u spomen na NOB | Ostaje približno | Potvrđen Radnički dom u Alije Izetbegovića, uz različite kućne brojeve. Kandidat iz WorldPlaces nije nezavisno potvrđena tačka zgrade; nije prepisan. |
-| Prždevo — Spomenik NOB na Prždevskim Lakima | Ostaje približno | Razdvojen spomenik uz magistralu od seoskih spomen-česama; postojeća tačka je centar sela. |
-| Nevesinje — Spomenik Blagoju Paroviću | Potvrđeno | Terenska evidencija iz 2025. potvrđuje preseljenje na malo Partizansko groblje; imenovani OSM obuhvat sadrži postojeću tačku. Rušenje centralnog elementa groblja nije dokaz uklanjanja statue. |
+| Jagodnjak — Spomenik palim borcima NOR-a i žrtvama fašističkog terora, `jagodnjak-spomenik-palim-borcima` | viša | Katalog 2022 daje konkretnu raskrsnicu Borisa Kidriča i Branka Radičevića i fotografiju; proveriti isti objekat na toj raskrsnici. |
+| Šibenik — Spomenik zdravstvenim radnicima poginulim u NOB, `sibenik-spomenik-zdravstvenim-radnicima-poginulim` | viša | Određena bolnica i njen polukružni ogradni zid daju ustanovu i prepoznatljiv deo objekta; proveriti današnju bolnicu. |
+| Sarajevo (Grbavica) — Statua Boška Buhe, `sarajevo-grbavica-statua-boska-buhe` | viša | Imenovan Park pionira Boško Buha; proveriti obuhvat parka i prisustvo upravo ove statue, bez zahteva za pojedinačnim podnožjem ako je park mala celina. |
+| Šibenik — Spomenik sudionicima revolucionarnog radničkog i oslobodilačkog pokreta, `sibenik-spomenik-sudionicima-revolucionarnog-radni` | viša | Kućni broj 73 i levo krilo suda su vrlo konkretni; stari naziv ulice prvo povezati sa današnjom adresom. |
+| Jesenje — Spomenik NOB, `jesenje-spomenik-nob` | viša | Zadružni dom je konkretno sidro u naselju; prepreka je starost izvora i današnji identitet zgrade. |
+| Велгошти — Споменик на Илинден и НОБ, `velgosti-spomenik-na-ilinden-i-nob` | viša | Školsko dvorište daje konkretnu ustanovu; tražiti knjišku bronzanu figuru, a ne poznato belo ilindensko obeležje. |
+| Poljice — Spomenik palim borcima NOR-a, `poljice-spomenik-palim-borcima-nor-a` | srednja | Oko 70 m severno od bivše stanice je upotrebljiv odnos dva objekta; mora se potvrditi baš nekadašnja stanica. |
+| Majške Međe — Spomenik Ferencu Kišu, `majske-medje-spomenik-ferencu-kisu` | srednja | Katalog daje poljski nastavak Ulice Jovana Jovanovića Zmaja, južno od sela; fotografija pomaže, ali to još nije potvrđena tačka. |
+| Brvnik — Spomenik palim borcima i žrtvama fašističkog terora, `brvnik-spomenik-palim-borcima-i-zrtvama-fasisticko` | srednja | Položaj naspram crkve sužava prostor; prvo potvrditi odgovarajuću crkvu i noviji Baotićev spomenik. |
+| Šipovo — Spomenik žrtvama streljanja na Plivi, `sipovo-spomenik-na-mjestu-masovnog-strijeljanja-zr` | srednja | Leva obala Plive i benzinska stanica daju dva sidra; nepoznata stanica i starost opisa ograničavaju šansu. |
+| Lozovac — Spomenik palim radnicima Tvornice aluminija, `lozovac-spomenik-palim-radnicima-tvornice-aluminij` | srednja | Vrh Brine, Novo naselje i pravac ka slapovima su korisni tragovi, ali obuhvataju šire područje. |
+| Gornji Milanovac — Spomenik Takovcima stradalim u Mauthauzenu, `gornji-milanovac-spomenik-takovcima-stradalim-u-mauthausenu` | srednja | Postoje fotografija i određen park Brdo mira; park ima više zasebnih dela, pa treba locirati baš stepenice sa rukama. |
+| Popovac — Spomenik palim borcima NOR-a i žrtvama fašističkog terora, `popovac-baranja-spomenik-palim-borcima` | srednja | Katalog 2022 i fotografija daju identitet i noviji trag, ali samo središte sela nije dovoljno za tačnu lokaciju. |
+| Bileća — Statua Moše Pijade, `bileca-statua-mose-pijade` | srednja | Kasarna sužava potragu na ustanovu, ali bez imena i današnjeg položaja statue nije gotova lokacija. |
+| Brajinci — Obelisk formiranju Birčanske pionirske divizije, `brajinci-obelisk-u-spomen-na-formiranje-bircanske` | srednja | Brdo Krsta je konkretan toponim; položaj obeliska na brdu još nije određen. |
+| Podgrab — Kosturnica palih partizanskih boraca, `podgrab-kosturnica-sa-posmrtnim-ostacima-101-palog` | srednja | Terenski izvor i karakteristična kosturnica daju identitet; približan marker sam nije dodatni dokaz mikrolokacije. |
+| Krapje — Spomenik logoru II, `krapje-spomenik-logoru-ii` | srednja | Konkretno mesto logora II nudi smer ka stručnoj memorijalnoj evidenciji, ali postojeći zapis još nema određenu parcelu spomenika. |
+| Jastrebac — Memorijalni kompleks, `jastrebac-memorijalni-kompleks` | niža | Imenovano Jasičje pomaže, ali šumski kompleks sa više elemenata i star knjiški opis traže uži položaj i prilaz. |
+| Gornji Svilaj — Spomenik partizanskim borcima poginulim pri oslobođenju Odžaka, `gornji-svilaj-spomenik-partizanskim-borcima-poginu` | niža | Brdo Kadar je širi trag, a vajarski elementi su uništeni; treba prepoznati današnje ostatke, ne samo istorijsko mesto. |
+| Ilok — Spomen-kosturnica, `ilok-spomen-kosturnica` | niža | Opis prepoznatljive kompozicije može pomoći uparivanju, ali u sačuvanom zapisu nema uže lokacije; SSL greška fotografije nije dokaz da je lokacija iscrpljena. |
+| Daruvar — Spomen-grobnica, `daruvar-spomen-grobnica` | niža | Postoji prepoznatljiv arhitektonski opis, ali nedostaju groblje, parcela ili druga konkretna mikrolokacija. |
+| Studenci — Spomen-kosturnica, `studenci-spomen-kosturnica` | niža | Reljef i figura pomažu vizuelnom prepoznavanju; zapis još nema određeni lokalitet u Studencima. |
+| Šljivovica — Spomen-kosturnica, `sljivovica-spomen-kosturnica` | niža | Osobena geometrijska kompozicija pomaže identitetu, ali centar Šljivovice ne određuje kosturnicu. |
+| Tuholj — Zajednička grobnica žrtava fašističkog terora, `tuholj-zajednicka-grobnica-zrtava-fasistickog-tero` | niža | Oblikovana grobnica ima opis, ali bez grobne parcele ili drugog užeg sidra. |
+| Jablanac — Spomenik palim borcima, `jablanac-spomenik-palim-borcima` | niža | Postoji stručni članak i identitet statue, ali u postojećem zapisu nema konkretnog položaja u naselju. |
+| Gornji Ribnik — Spomenik prvom grobu Ive Lole Ribara, `gornji-ribnik-spomenik-na-prvobitnom-mjestu-sahran` | niža | Prvo grobno mesto Ive Lole Ribara je prepoznatljiva tema; bez mikrolokacije ne koristiti tačku današnjeg groblja kao zamenu. |
+| Pržići — Spomenik NOB, `przici-spomenik-nob` | niža | Poznato Ugljenovo delo i lokalni izvor daju identitet; bez uže lokacije ostaje potraga po naselju. |
+| Komiža — Spomenik zajedništva, `komiza-spomenik-zajednistva` | niža | Naziv dela i autor daju identitet za knjigu ili katalog, ali postojeći zapis ne nudi prostorno sidro. |
+| Ljubljana — Spomenik padlim pionirjem, `ljubljana-spomenik-padlim-pionirjem` | niža | Samo grad, autor i godina iz regionalnog spiska; prvo treba konkretan karton dela ili adresa. |
+| Pađeni — Spomenik palim borcima i žrtvama fašističkog terora, `padjeni-spomenik-palim-borcima-i-zrtvama-fasistick` | niža | Poznati autori bez adrese; približan centar sela nije nezavisna potvrda položaja. |
+| Veliko Palančište — Spomenik palim borcima NOR-a, `veliko-palanciste-spomenik-palim-borcima-nor-a` | niža | Naselje i autor bez mikrolokacije; potreban je lokalni karton ili jasno upariva fotografija. |
+| Lovnica — Spomenik Šestoj proleterskoj istočnobosanskoj brigadi, `lovnica-spomenik-formiranju-seste-proleterske-isto` | niža | Posveta i autor bez uže lokacije; ne poistovećivati sa drugim memorijalnim objektima Lovnice. |
+| Река Блаштица — Споменик на Димката Ангелов-Габерот и неговите борци, `blastica-spomenik-na-dimkata-angelov-i-borcite` | niža | Ušće Blaštice sužava oblast, ali obala jezera i mesto spomenika nisu isto; knjiški trag ne određuje prilaz ni podnožje. |
+| Radonovci — Memorijalni kompleks „Žikica Jovanović“, `radonovci-memorijalni-kompleks-zikica-jovanovic` | niža | Opis navodi veoma prostran kompleks; bez određenog dela i današnjeg prilaza centar oblasti ne pomaže dovoljno. |
+| Banjevci — Kašić — Spomenik palim borcima, `banjevci-kasic-spomenik-palim-borcima` | niža | Dva toponima i star knjiški unos bez mikrolokacije; prvo treba razjasniti u kom je prostoru delo. |
+| Drvar — Spomen-staza Titovog odlaska iz Drvara, `drvar-spomen-staza-titovog-odlaska-iz-drvara` | vrlo niska | Severno od pećine određuje pravac, ali ne obuhvat staze niti odnos prema već unetom kompleksu. |
+| Petrovo — Partizansko groblje, `petrovo-partizansko-groblje` | vrlo niska | Izvori razlikuju staro groblje u Lužanjku i noviju kosturnicu; bez razrešenog identiteta lako je locirati pogrešnu celinu. |
+| Zaton — Spomenik NOB, `zaton-spomenik-borcima-narodne-revolucije-i-zrtvam` | vrlo niska | Stari naziv trga je trag, ali nedostaje dokaz opstanka; najpre proveriti isti objekat, bez šire provere hrvatskih spomenika. |
+| Peć — Spomenik Bori Vukmiroviću, `pec-spomenik-bori-vukmirovicu` | vrlo niska | Moguća istovetnost sa grobnicom porodice Vukmirović; prvo razjasniti predmet, zatim njegovu lokaciju. |
+| Kraljevo — Spomenik prvom partizanskom tenku, `kraljevo-spomenik-prvom-partizanskom-tenku` | vrlo niska | Spomenik je uklonjen; potrebna je nezavisna potvrda preciznog istorijskog mesta, bez današnjeg objekta za uparivanje. |
+| Krapje — Spomen-kosturnica, `krapje-spomen-kosturnica` | vrlo niska | Uklonjena kompozicija bez potvrđene istorijske parcele; današnja fotografija ne može sama rešiti stari položaj. |
+| Osijek (Donji grad) — Spomenik Josipu Brozu Titu, `osijek-spomenik-titu-memorijalni-park` | vrlo niska | Uklonjeno delo u nekadašnjem memorijalnom parku; istorijska ustanova i položaj dela moraju se odvojeno potvrditi. |
+| Bolman — Spomen-soba Bolmanske bitke, `bolman-spomen-soba-bolmanske-bitke` | nije procenjena | Sprat Doma kulture (katalog 2022, PDF list 15); potvrditi današnju zgradu ili njenu adresu. |
+| Zvornik — Statua Filipa Kljajića, `zvornik-skulptura-narodnog-heroja-filipa-kljajica` | nije procenjena | Preseljena 2023. na plato uz kosturnicu u Svetog Save; kandidat 44.384613, 19.102863. Ne vraćati tačku ispred hotela Drina niti spajati sa kosturnicom. |
+| Prilep — Metodija Šatorov Šarlo, `prilep-spomenik-na-metodija-satorov-sarlo` | nije procenjena | Trg Metodije Andonova Čenta; upariti fotografiju baš Šarlove statue sa trgom. |
+| Šumeće — palim borcima i žrtvama fašizma, `sumece-spomenik-palim-borcima-i-zrtvama-fasizma` | nije procenjena | Ispred osnovne škole ([karton](https://znaci.org/00003/736.php?broj=62)); uporediti sa druga dva slična zapisa u Šumeću. |
+| Mrkonjić Grad — Muzej I zasjedanja ZAVNOBiH-a, `mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a` | nije procenjena | Istorijska zgrada obnovljena 2022, bez postavke. Kulturni centar u Svetog Save 1 je drugi objekat. |
+| Veles — Panko Brašnar, `veles-spomenik-na-panko-brasnar` | nije procenjena | Kružni plato uz garnizon; GPS fotografa na ulici nije uparen sa njim. |
+| Veles — Kočo Racin, `veles-spomenik-na-koco-racin-2` | nije procenjena | Naspram sat-kule; druga statua je kod gimnazije. |
+| Kočani / Ponikva — Vera Kotorka, `kocani-spomenik-na-vera-kotorka` | nije procenjena | Mesto Lokven na Ponikvi; ne vraćati u centar Kočana. |
+| Vinorača — Milan Mijalković, `vinoraca-spomenik-milanu-mijalkovicu` | nije procenjena | Školski park u Jagodini je drugi spomenik. |
+| Skoplje — Metodija Andonov Čento, `skopje-gazi-baba-spomenik-na-metodija-andonov-cento` | nije procenjena | Registar daje park i ulicu; fotografija treba da razreši koji je park. Park iz 2022. nije automatski park statue iz 2002. |
+| Banatski Despotovac — Spomen-park, `banatski-despotovac-spomen-park` | nije procenjena | Potreban položaj zgrade kulturnog centra uz memorijal; dva bliska OSM parka nisu uparena. |
+| Izbišta — Spomen-park, `izbista-spomen-park` | nije procenjena | Commons slike sa natpisom o 1903. nisu ovaj memorijal; traži se česma sa dve biste. |
+| Donji Vrbljani — Spomen-kompleks, `donji-vrbljani-spomen-kompleks` | nije procenjena | Područna škola u Donjim Vrbljanima, ne centralna u Gornjem Ribniku. |
+| Sarajevo (Vraca) — Grobnica narodnih heroja, `sarajevo-vraca-grobnica-narodnih-heroja` | nije procenjena | Istočni kraj gornjeg platoa; park i parking nisu tačka grobnice. |
+| Babići — Spomen-kosturnica, `babici-spomen-kosturnica` | nije procenjena | Identitet potvrđen; škola i kosturnica nisu locirane. |
+| Banovići — Murali u spomen na NOB, `banovici-murali-u-spomen-na-nob` | nije procenjena | Radnički dom u Alije Izetbegovića; izvori daju različite kućne brojeve. |
+| Prždevo — Spomenik NOB na Prždevskim Lakima, `przdevo-przdevski-laki-spomenik-na-nob` | nije procenjena | Čelična kula uz magistralu, ne seoske česme. |
+
+## Beograd, Vojvodina i Srbija: otvoreno i razrešeno
+
+- **Beograd, bez potvrđene tačke:** biste Đure Strugara i Miloša Matijevića Mrše (preseljena, odnosno ugašena škola), Muzej saniteta NOB (zgrada nije identifikovana) i spomen-belezi na Batajničkom drumu, koji nisu poznati spomenik desetorici na Goveđem brodu. [Dokazi](../data/provere/lociranje.json#beograd-preostalih-trinaest-2026-11-09).
+- **Železnik:** neimenovan OSM memorijal kod crkve u Starom Železniku je kandidat za bistu Ive Lole Ribara. OSM tačka uz današnji Dom kulture je kandidat za figuru Miše Popovića iz 1952, nekada ispred Zadružnog doma. Oba traže fotografiju. Mišu ne proširivati u Miodraga ili Miću.
+- **Barajevo i okolina:** posveta spomenika u Šiljakovcu i Arnajevu nije potvrđena; vide se samo imena, odnosno pali 1912–1918. Ključ `dopuna-barajevo-i-okolina-2026-12-23`.
+- **Pančevo i okolina:** približni ostaju biste ispred škola „Stevica Jovanović“ i „Borisav Petrov Braca“, Milan Premasunac (Kačarevo) i Veljko Đuričin (Kovačica). Ključ `dopuna-pancevo-i-okolina-2026-12-23`.
+- **Topola:** Gržetićeve figure i četiri glave Milije Glišića su različita dela, oko 26 m razmaka; godina figura 1966. ili 1967. nije razrešena.
+- **Valjevo:** Logov Dragojlo Dudić na Gradskom trgu i Vidin u parku su dva dela.
+- **Voždovac:** Obnova je zasebno delo desno od ulaza, bez potvrđene posvete; ne dodavati je uz Borbu.
+- **Vučje i Bučje:** Bakićeva veza sa Bučjem ne važi za Nikolićev spomenik u Vučju. Zapis palih boraca na Novom groblju u Beogradu ne spajati sa Alejom bez potvrde parcele.
+- **Niš, Park heroja:** biste su zasebni zapisi na istoj maloj celini. Filip Filipović (1878–1938) nije heroj iz Drugog svetskog rata; otvoreno je da li njegova bista spada u obuhvat.
+- **Leskovac:** kataloške koordinate iz studije 2023. nisu uvek koordinate biste. [Ishodi](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-2-leskovac).
+
+[Dokazi za Saopštenja X](../data/provere/izvori.json#saopstenja-x-1974-primena-2026-10-19).
+
+## Sporni identiteti
+
+Petnaest zapisa sa spiska bez lokacije traži nov dokaz. [Ranije vrednosti i dileme](../data/provere/lociranje.json#identiteti-33-rs-mk-2026-10-26).
+
+- **Selo Kosjerić, tri česme:** Dunjića kapija (1972), Lisa/Grbića glavica i Klupe na Crnokosi (1955) su različiti opisi. Lisa je jak kandidat za postojeću česmu Bara; pročitati ceo natpis ili potvrditi mikrotoponim.
+- **Vezičevo, česma iz 1953:** nije potvrđeno kojoj od dve postojeće česme pripada natpis za 19 palih boraca.
+- **Donji Milanovac:** staru zajedničku grobnicu povezati sa spomenikom iz 1983. samo uz dokaz prenosa ili zamene.
+- **Međa kod Žitišta:** traži se park i spomenik dvanaestorici iz 1957; Wiki tačka leži u Banatskom Dvoru.
+- **Kijevac kod Babušnice, 1982:** česma uz šumsku stazu; nije česma iz 1963. u centru sela ni ona iz 1981. kod Surdulice.
+- **Mužinac:** spomenik Dušanki Spasić (1954) na mestu pogibije na Bukoviku; nije spomenik kod škole iz 1980.
+- **Sige:** česma Jovanu Šerbanoviću (1951), oko 200 m severno od mesta pogibije; nije česma iz 1973.
+- **Šarbanovac kod Knjaževca:** česma iz 1952; ne koristiti istoimeno selo kod Bora.
+- **Gornjane:** česma iz 1977. sa dva krila i centralnim stubom; susedni blok uz crkvu nije njen duplikat.
+- **Seone:** česma iz 1954. nije obelisk na Orešcu iz 1946.
+- **Majur kod Jagodine:** česma iz 1955. nije potvrđeno povezana sa šumskom česmom iz 1950.
+- **Brajići:** apstraktni spomenik ratnicima oba rata nije kosturnica iz 1951; Wiki tačka pokazuje zaseok.
+- **Vrban:** spomenik iz 1977. za borbu 8.10.1942; procenjena tačka na Veterniku nije potvrđena.
+
+**Ne spajati bez novog dokaza:**
+
+- Tržačka Raštela (1956/1981), Sijekovac (1949/1961/1984) i Viljuša (1970/1975).
+- Potočani kod Prnjavora: obeležja iz 1958. i 1982. stoje jedno pored drugog; stavka iz 1966. nije razrešena.
+- Otrić: dva spomenika. Medeno Polje: betonski memorijal i stari spomenik od avionskog krila. Pištaline: sedam zapisa za različita stratišta. Gornje Gare: dve česme različitih posveta.
+- `podgora-2` je Dolnja Straža (1964), a `podgora-3` Vavta vas (1951). Mostje: Zorčev spomenik u parku i starije obeležje kraj puta. Ribče i Kresniške Poljane su na suprotnim obalama Save.
+- Hutovo (Hadžibegov bunar i Gradina), Kokori (Čivčije i Skakavci), Ražljevo (Dom kulture i Petkovača), Neštin (prelazi Dunava i palim meštanima).
+- Sremski Mihaljevci: spomenik kod pošte i park pod Karlovčićem su različiti objekti; ne vraćati u park posvetu srpskom odredu Koče Popovića.
+- Jajce, Ljubljana (Kardelj i Spomenik revolucije), Drvar (centralni spomenik i park Šobića glavica) i Pazin (centralni spomenik i biste): bliski, ali različiti predmeti.
 
-Ova tura je završena. Sedam nerešenih predmeta ne ponavljati istim opštim pretragama; nedostajući konkretni dokazi sačuvani su uz svaki ID. Ponovno čitanje cele baze potvrđuje samo tri nameravane izmene, a `git diff --check` prolazi. `integritet.py` je pokrenut i vraća status 1: preostaju opis uz tekstualnu posvetu reljefa Vere Pavlović i 22 druga bliska para, van ova tri izmenjena zapisa. Dva proverena para iz ove ture dodata su po tačnim ID-jevima u postojeću evidenciju izuzetaka (groblje/statua u Nevesinju i kompleks/biste u Tuzli); blizina ne znači duplikat. Testovi ostaju pauzirani, a raniji problem pokretanja Chrome-a ograničava vizuelnu proveru aplikacije; nije predstavljena kao uspešna.
-
-## Kikinda, Iđoš i Stara Pazova: tri školske biste — 9.11.2026.
-
-Sve tri oznake premeštene su sa približnih centara na potvrđene današnje škole i uklonjena je oznaka `priblizno`: Zora Krdžalić Zaga u Kikindi na Svetosavsku 57 (oko 768 m), Milivoj Omorac u Iđošu na Milivoja Omorca 40 (318 m), Pinki u Staroj Pazovi na Vuka Karadžića 4 (944 m). Prihvaćen je položaj ustanove, bez tvrdnje o izmerenom podnožju. Identitet potvrđuju fotografije i opisi, adrese školski/opštinski izvori, a položaje adresni i imenovani OSM objekti. Pinkijeva škola ima i drugu bistu posvećenu učiteljicama; nije pomešana sa patronom.
-
-Kikindskoj bisti dopunjeni su Miroslava Kojić i 1979: autorku potvrđuje školski časopis, a prvobitnu godinu postament na fotografiji. Ponovno otkrivanje 4.4.2023. nije prepisano kao prvobitna godina; razlika prema strategiji koja navodi Mirjanu Kojić sačuvana je uz prednost neposrednog školskog izvora. [Svi dokazi, stari podaci i granice](../data/provere/lociranje.json#tri-skole-kikinda-idjos-pazova-2026-11-09).
-
-## Niš: pet bisti u potvrđenoj maloj celini — 9.11.2026.
-
-Pregledano šest bisti Parka heroja NOB-a. Uklonjena je oznaka `priblizno` za Sretena Mladenovića Miku, Miodraga Stanimirovića Miju, Stanka Paunovića, Filipa Kljajića Fiću i Konrada Žilnika Slobodana. Stručni pregled na sajtu Istorijskog arhiva Niš, terenski članci i pojedinačne fotografije potvrđuju grupu oko „Iskre slobode“; postojeća tačka je u toj maloj celini, oko 5 m od ucrtanog centralnog spomenika, pa nije pomerana. Zasebni zapisi bisti ostaju; zajednička lokacija nije dokaz duplikata. [Dokazi i prethodne vrednosti](../data/provere/lociranje.json#nis-park-heroja-pet-bisti-2026-11-09).
-
-Bista Filipa Filipovića ostala je neizmenjena: natpis i Commons potvrđuju osobu 1878–1938, a medijski zbirni naziv „šest narodnih heroja iz Drugog svetskog rata“ nije tačan za tu osobu. Otvoreno je pitanje njenog samostalnog obuhvata u projektu naspram pripadnosti sadašnjoj memorijalnoj celini; nije predstavljena kao dodatno uspešno lociran NOB predmet. Ne ponavljati lociranje ostalih pet radi merenja podnožja.
-
-## Prioriteti za preostale približne lokacije — 9.11.2026.
-
-Početni obuhvat bio je **953 približna zapisa vrste bista ili važnije** (737 bisti i 216 drugih važnijih objekata). Posle prvih deset kandidata ostalo je 947, posle pet niških bisti 942, posle tri školske biste 939, a nakon prethodne ture sa tri potvrde 936. Posle nove ture sa pet potvrda i jednim prenosom pogrešnog markera van mape ostaje **930 važnijih približnih zapisa na mapi** (729 bisti i 201 drugih); ukupno svih približnih markera je 1.224. Prenos van mape ne računa se kao potvrđena lokacija. Sedam preciziranja prvog paketa uključuje i „88 sadnica“, koje je ispod praga važnijih, pa se broj važnijih tada smanjio za šest. Redosled grupa je procena prema dokazima; ovo nije spisak bez lokacije.
-
-### Izbor po važnosti i šansi — pravilo za naredne ture
-
-Raditi u **turama po 10 pregledanih predmeta** (korisnik, 9.11.2026), uz ishod za svaki i zajedničku završnu proveru. Prethodna tri predložena kandidata dopunjena su sa još sedam i obrađena u zatvorenoj turi iznad. Ne računati deset predmeta kao obećanje deset uspešnih lociranja.
-
-**Prag opravdanog napora je najmanje 50% potvrđenih lokacija** (korisnik, 9.11.2026). Pre ture proveriti ranije ishode i kvalitet konkretnog traga; ne popunjavati desetku iscrpljenim predmetima bez novog dokaza. Preliminarno istraživanje i neuspešni pokušaji jesu deo napora, a ispravka identiteta, kandidat ili prenos pogrešne oznake van mape nisu uspešna lokacija. Ako dokazi ne podržavaju izgledan prinos, promeniti izvor ili izbor pre nastavka istim putem; kriterijum potvrde se ne spušta radi procenta.
-
-**Najpre važniji spomenici, ne novi paket bisti.** Od preostalih 930 važnijih približnih zapisa na mapi, 201 je iznad vrste bista. To nije 201 jednako izglednih kandidata: prvo se biraju oni sa konkretnom ustanovom, uskom celinom ili stručnim kartonom, uz proveru ranijih ishoda.
-
-Ako prvi kandidat nema novi dokaz ni primenjivo novo pravilo, sačuvati razlog i preći na sledeći važniji izgledan predmet. Čento, Banatski Despotovac i Izbišta iz završenog paketa ne ponavljaju se bez već navedenog novog traga. Biste dolaze posle ovog izbora, osim usputnih pouzdanih dopuna iz istog izvora. Ovim planom nije ponovo otvorena obustavljena šira hrvatska provera ili opšta žetva CG.
-
-### Tragovi za procenu šanse unutar slične važnosti
-
-| Prioritet | Koji slučajevi | Šansa i razlog | Šta proveriti pre promene |
-|---|---|---|---|
-| 1 | Ranije potvrđena mala celina, odložena samo zato što nije izmereno podnožje | **Najviša**: novo pravilo može razrešiti postojeći dokaz bez nove opšte pretrage | Da je tačka zaista u toj maloj celini i da se dokaz odnosi na konkretan objekat; veliki park se ne prihvata kao celina za svaki njegov spomenik |
-| 2 | Imenovan park, trg ili potvrđena ustanova, uz fotografiju konkretnog dela | **Visoka do srednja**: postoji prepoznatljiv cilj | Potvrditi položaj i obuhvat parka ili današnje ustanove; adresa u zapisu nije sama po sebi potvrda; razlikovati nekadašnju i današnju školu |
-| 3 | Zvanični karton sa parcelom ili kućnim brojem | **Srednja do visoka**, kada javna karta omogućava uparivanje | Da parcela/adresa važi za isti predmet i današnje stanje; široka parcela nije automatski precizna tačka |
-| 4 | Fotografija konkretnog objekta, bez korisne adrese | **Srednja** ako original ima GPS ili prepoznatljive susedne objekte | Original i metapodaci, natpis i okolne zgrade; GPS fotografa prihvatljiv za potvrđen mali park, ne automatski za veliku oblast |
-| 5 | Samo naselje, generička adresa ili ranije odbijeni kandidati | **Niska** bez novog traga | Tražiti konkretan stručni karton ili terensku fotografiju; ne ponavljati iste opšte pretrage |
-| 6 | Uklonjeni, zatvoreni, preseljeni ili nejasnog identiteta | **Najniža za rutinsko lociranje** | Najpre potvrditi šta putnik danas može naći; značajni uklonjeni spomenici sa poznatom tačkom ostaju po pravilima projekta |
-
-Prvenstvo zvaničnih i stručnih izvora važi u svim grupama. Ova tabela procenjuje šansu unutar slične važnosti i ne stavlja laku bistu ispred izglednog važnijeg spomenika. Zajednički izvor je prednost tek uz uvažavanje važnosti predmeta. Za ranije proverene zapise nastavak mora imati novi dokaz ili jasno primenjivo novo pravilo. Šira hrvatska provera i opšta žetva CG ostaju obustavljene; kandidat iz tih oblasti ne otvara automatski novu granu posla.
-
-### Provera svih deset kandidata — završeno 9.11.2026.
-
-Lista je prvobitno imala devet predmeta; kao deseti obrađen je Spomenik 88 sadnica, uz najavu korisniku. **Sedam lokacija precizirano je, tri ostaju približne.** Nema novih spomenika ni fotografija. Tačke parka/ustanove prihvaćene su prema korisnikovom kriterijumu; nisu predstavljene kao izmerena podnožja. [Prethodne vrednosti, svi izvori, odbačeni kandidati i granice svakog ishoda](../data/provere/lociranje.json#deset-prioriteta-novi-kriterijum-2026-11-09).
-
-| Red | Predmet i ID | Rezultat | Osnova i granica |
-|---|---|---|---|
-| 1 | Gornji Milanovac — Kosturnica palih boraca takovskog kraja (`gornji-milanovac-spomenik-na-zajednickoj-grobnici`) | Precizirano, ista tačka | Muzej već potvrđuje malu zajedničku ograđenu celinu dveju kosturnica; ne mora se meriti pojedinačno podnožje. |
-| 2 | Beograd — Kurir (`beograd-dedinje-kurir`) | Precizirano, pomereno 224 m | Imenovani OSM objekat u Parku skulptura; stara tačka je bila na zgradi Muzeja 25. maj. |
-| 3 | Beograd — Nošenje ranjenika (`beograd-dedinje-nosenje-ranjenika`) | Precizirano, pomereno oko 146 m | Potvrđeno delo u konkretnom malom Parku skulptura. Navigaciona tačka na pešačkoj stazi u parku, izvan zgrada; nije podnožje niti tačka celog muzeja. |
-| 4 | Leskovac — Spomenik Kosti Stamenkoviću (`leskovac-spomenik-kosti-stamenkovicu`) | Precizirano, ista tačka | Potvrđen centralni mali park i južni deo posle preseljenja 2019; nije bista kod spomen-kuće. |
-| 5 | Skoplje — Spomenik Metodiji Andonovu Čentu (`skopje-gazi-baba-spomenik-na-metodija-andonov-cento`) | Ostaje približno | Registar potvrđuje park i ulicu, ali nije povezan sa konkretnim OSM parkom; novi park iz 2022. nije automatski park statue iz 2002. Potrebna fotografija koja razrešava koji je park. |
-| 6 | Skoplje — Spomenik Radu Jovčevskom Korčaginu (`skopje-spomenik-na-rade-jovcevski-korcagin`) | Precizirano, ista tačka | Potvrđeno dvorište gimnazije i današnja škola; primenjen kriterijum ustanove. Nije obeležje rodne kuće kod Narodne banke. |
-| 7 | Novi Bečej — Spomenik palim borcima NOB (`novi-becej-spomenik-palim-borcima-nob`) | Precizirano, ista tačka | Stručni katalog i aktuelna karta potvrđuju park ispod nasipa uz crvenoarmejski spomenik. Neimenovani OSM objekat nije samostalni dokaz identiteta. |
-| 8 | Banatski Despotovac — Spomen-park (`banatski-despotovac-spomen-park`) | Ostaje približno | Gradska vest potvrđuje trg, Commons zgradu kulturnog centra i memorijal. Nema GPS-a; dva bliska OSM parka nisu pouzdano uparena sa fotografijom. Sledeći dokaz je položaj zgrade kulturnog centra uz memorijal. |
-| 9 | Izbišta — Spomen-park (`izbista-spomen-park`) | Ostaje približno; odbijene pogrešne fotografije | Commons slike naslovljene kao NOB imaju natpis o 1903. i Ilindenskom ustanku. Nisu česma i dve biste iz našeg opisa; GPS nije prenet niti su slike objavljene. Potreban dokaz konkretnog NOB memorijala. |
-| 10 | Beograd — Spomenik 88 sadnica (`beograd-spomenik-88-sadnica`) | Precizirano, pomereno 25 m | Imenovani OSM objekat sa odgovarajućom Wikidata stavkom, uz ranije potvrđene fotografije i školu. |
-
-Ovaj paket je završen; tri nerešena predmeta ne ponavljati bez navedenog novog dokaza. Stariji zatvoreni plan od 23.10. niže ostaje istorija tadašnjeg prolaza, a ne red za automatsko ponavljanje.
-
-## Čestereg: potvrđen centralni park i autor — 9.11.2026.
-
-Spomenik `cestereg-spomenik-palim-borcima-i-zrtvama-fasistickog-terora` pomeren je oko 146 m na 45.5624440, 20.5310830, uz uklonjenu oznaku približnosti. Prostorni plan Žitišta potvrđuje kompleks iz 1982, autora Bojana Maraža i parcelu 622/1; dve Commons fotografije potvrđuju iste memorijalne ploče, bistu i crkvu u malom parku. GPS fotografa prihvaćen je za lociran mali park po korisnikovom pravilu, bez tvrdnje o podnožju. Dopunjeni su autor i adresa. Zaseban zapis biste Trive Latinovića ostaje; autor uređenja kompleksa nije automatski pripisan bisti. [Dokazi i stare vrednosti](../data/provere/lociranje.json#cestereg-park-lociranje-2026-11-09).
-
-## Menoš: oznaka premeštena iz centra sela u park — 9.11.2026.
-
-Spomen-park `srpska-crnja-spomen-park-u-ataru-naselja` pomeren je oko 1.461 m sa približne tačke u centru sela na imenovani OSM poligon parka Menoš (45.7379270, 20.6999125). Opštinska odluka iz 2025. potvrđuje javni park na parceli 1683/1, u ulici Milete Jakšića; opis NOB potiče iz ranije pročitanog stručnog kataloga. Predmet zapisa je ceo park, pa je oznaka približnosti uklonjena; ovo nije potvrda pojedinačnog podnožja niti svih istorijskih memorijalnih elemenata. [Izvori, prethodne vrednosti i granice](../data/provere/lociranje.json#menos-park-lociranje-2026-11-09). OSM obuhvat nije katastarska geometrija; u podatke nije preneto neslaganje površina u opštinskoj odluci.
-
-## Botoš: potvrđen mali park dovoljan za lociranje — 9.11.2026.
-
-Za statuu `botos-skulptura` nacrt uređajne osnove Botoša iz 2025. potvrđuje park na parceli 555/2 KO Botoš (PDF list 65). Fotografije Rada Vesovića od 4.9.2021. potvrđuju identitet objekta. Po novom korisnikovom pravilu lociran mali park dovoljan je bez merenja podnožja: uklonjena je oznaka `priblizno`, uz iste koordinate. Dopunjeni su adresa i potpis fotografije; godina i autor nisu menjani. [Dokazi, neslaganje prezimena autora i primena novog pravila](../data/provere/lociranje.json#botos-park-parcela-2026-11-09). Raniji zahtev za dodatnim merenjem podnožja više nije otvoreni posao lociranja Botoša.
-
-## Beograd: provera svih preostalih 13 zapisa — 9.11.2026.
-
-Provereno je svih 13 zapisa preostalih posle probe ispod. Precizirana je bista Milentija Popovića u Bloku 23, a neodređeni „Kameni beleg“ identifikovan je i prenet na mapu kao spomen-obeležje za 192 poginula Beograđanina u Karađorđevom parku. Dodate su fotografije tog obeležja i borčanskog spomenika. Spojena su tri potvrđena duplikata: reljef Viktora Bubnja sa postojećim preciznim zapisom, spomen-groblje 1941–1944 sa Alejom streljanih rodoljuba i borčanski spomenik NOVJ/Crvenoj armiji sa postojećim markerom pogrešno nazvanim „Košutnjak“. Trajni ID-jevi i precizne tačke ciljeva su sačuvani, aktivne veze preusmerene. [Ishodi svih 13, prethodne vrednosti, izvori i granice](../data/provere/lociranje.json#beograd-preostalih-trinaest-2026-11-09).
-
-**Osam zapisa i dalje traži potvrdu precizne tačke:** ploča bivaku u Bojčinskoj šumi (imenovana OSM tačka je novi, vizuelno nepotvrđen kandidat); „Kurir“ i „Nošenje ranjenika“ (potvrđen park, ne pojedinačna podnožja); Daka (potvrđena ponovna postavka u Novom Dorćolu, ali plan nije izvedeni geodetski snimak); biste Đure Strugara i Miloša Matijevića Mrše (preseljena odnosno ugašena škola, bez potvrde današnjeg položaja predmeta); zatvoreni Muzej saniteta NOB (istorijska zgrada nije pouzdano identifikovana); zbirni spomen-belezi na Batajničkom drumu (više objekata za ukupno 17 žrtava, ne poistovećivati sa poznatim spomenikom desetorici na Goveđem brodu). Uz ranije približno lociranih „88 sadnica“, u ovom početnom beogradskom skupu preostaje devet zapisa bez potvrđene precizne tačke.
-
-Muzejski katalog ispravlja dataciju konkretnog „Nošenja ranjenika“ na 1946, umesto ranijeg opisa serije 1952–1983. Za Milentija je 1973. godina nagrade, pa nije prepisana kao godina postavljanja. Za Aleju je broj sahranjenih sačuvan kao neslaganje izvora (1.057/1.052), uz neutralan opis; za Borču su noviji terenski nalaz iz 2023. i izmena natpisa razdvojeni od starih kataloških brojki.
-
-## Beograd: proba tri lokacije — 9.11.2026.
-
-Bista Ravijojle Janković premeštena je sa pogrešne tačke u centru na VMC „Slavija“, Pasterova 3; bista Lazara Savatića na školu u Keju oslobođenja 27, uz upozorenje da je u unutrašnjosti škole. Položaj potvrđene ustanove prihvaćen je po novijem korisnikovom kriterijumu za kliniku, školu i muzej; pojedinačno podnožje ili zid nisu izmereni. Ovo menja raniji stroži kriterijum u beleškama ispod samo za ovako potvrđene ustanove.
-
-„88 sadnica“ prenet je sa spiska bez lokacije na mapu, uz školu „20. oktobar“ u Bloku 70. Dve fotografije imaju gotovo isti GPS položaj, ali je tačka ostala **približna**, jer GPS fotografa ne potvrđuje podnožje. [Prethodne vrednosti, izvori i granice provere](../data/provere/lociranje.json#beograd-tri-lokacije-2026-11-09): obrađena su tri od 16 početnih beogradskih zapisa, ostalih 13 nije proveravano u ovom prolazu.
-
-## Nastavak na još pet markera — 27.10.2026.
-
-Precizirana je lokacija spomenika osnivanju VOS-a u Ljubljani, na uglu Medvedove i Frankopanske, i dopunjena godina 1979. Logaški zapis Pirnatu i Trčku spojen je sa postojećim preciznim obeležjem pri Jački: tačka i trajni ID su sačuvani, a siva zamenska slika zamenjena korisnom fotografijom iz duplikata. Novom Bečeju dopunjeni su puno ime arhitekte Milorada Berbakova, opis i prilaz; njegova tačka, Donji Vrbljani i Izbišta ostaju približni. [Svih pet ishoda, prethodne vrednosti i odbačeni kandidati](../data/provere/lociranje.json#lociranje-drugih-pet-2026-10-27) sačuvani su radi izbegavanja ponovljenih opštih pretraga; ovaj ciljani uzorak ne procenjuje uspešnost cele baze.
-
-## Proba preciziranja pet važnijih markera — 27.10.2026.
-
-Potvrđene su lokacija celog spomen-parka na Bagljašu (pomerena oko 153 m sa stare približne tačke) i imenovani karton crvenoarmejske kosturnice na Brdu mira; takovska kosturnica sužena je na istu ograđenu celinu, uz zadržano `priblizno`, bez tvrdnje o pojedinačnom podnožju. Despotovački park i bronzani spomenik internircima ostali su bez nove potvrde tačke; Google rezultati za druga mesta, Norvešku kuću i ceo park odbijeni su. Muzejski izvor potvrdio je Desimira Žižovića Buina za obe kosturnice i 1962. za crvenoarmejsku, umesto ranijih 1956. i Živorada Maksimovića; [prethodne vrednosti, svih pet ishoda i ograničenja](../data/provere/lociranje.json#lociranje-proba-pet-2026-10-27) čuvaju se u postojećoj evidenciji, a namerno izabran mali uzorak nije procena uspešnosti za celu bazu.
-
-## Identitet fotografija — 26.10.2026.
-
-Provereno svih deset sumnjivih parova iz poređenja 1.261 važnijeg zapisa sa 5.890 fotografija. Potvrđeno šest pogrešnih fotografija: zamenjene su Grohote 1985, Žitni trg u Zrenjaninu i Marija Bistrica (istorijski kadar iz Hrženjaka 2002), a pogrešne slike privremeno uklonjene sa kamenog spomenika u Jasenku, izvornog obeliska u Radanovcima i parka Posavskom odredu kod Sremskih Mihaljevaca. [Pojedinačni dokazi i stare vrednosti](../data/provere/fotografije.json#fotografije-identitet-2026-10-26).
-
-U odobrenom nastavku istog dana **sva tri preostala zapisa dobila su odgovarajuće fotografije**, bez ljudi u prvom planu: javne objave Zastitimo Dobrinju i Okolinu, Bajmok Dreznica i Nenada Glišića / Moja Vojvodina, moj dom. [Izvorne objave, potpisi i provere](../data/provere/fotografije.json#fotografije-zamene-tri-2026-10-26). Park je prema opštinskim i terenskim izvorima smešten pod Karlovčić, uz istu preciznu tačku i trajni ID `sremski-mihaljevci`; pogrešna veza na odred Koče Popovića iz Srbije 1941. zamenjena je posvetom odredu Donjeg Srema i šestorici poginulih 2.6.1944. Jasenku je sa ploče potvrđena 1952. godina podizanja, ali različiti datumi druge akcije (ploča 15.9, bilten 16.9.1941) ostaju dokumentovana dilema; opis navodi samo septembar. Ovaj paket nema više otvorenih fotografija; preciziranje seoskog spomenika kod pošte ostaje zaseban posao.
-
-Spojeni su potvrđeni duplikati aviona u Gospođincima, figure u Mažučištu i područja Tičan, uz očuvane precizne tačke i izvore. Seoski spomenik kod pošte u Sremskim Mihaljevcima ostaje odvojen od parka u ataru: prenet je na približnu tačku, sa istorijskom fotografijom i objašnjenjem krađe bronze 2016. Zajednički kadar Vidinog parka i pojedinačne figure nije razlog za spajanje; Logov i Vidin Dudić već su imali različite fotografije. Pregled kontakt-tabli 76 istaknutih nije potpuna provera njihovih identiteta iz spoljnih izvora.
-
-## Prioriteti po šansi uspeha — završeni prolaz 23.10.2026.
-
-Po zahtevu korisnika obrađeno je svih šest pobrojanih grupa redom. Rezultat je **21 nova precizna lokacija**: 18 ranije približnih zapisa je precizirano, dva zapisa su prešla sa spiska bez lokacije na preciznu tačku, a jedna nova bronzana bista je dodata; uz to su **36 zapisa prebačeno na mapu (34 približno, dva precizno)** i **11 duplikata spojeno**. Ove brojke se preklapaju: precizni prelasci sa spiska bez lokacije ulaze u oba zbira.
-
-Mapa je po završetku tog prolaza imala **9.461 zapis**, spisak bez lokacije **3.810**, a približnih markera bilo je **1.259** (pre prolaza: 9.431 / 3.850 / 1.249). Veći broj približnih markera posledica je prebacivanja poznatih bisti, kuća i drugih važnijih predmeta na potvrđeno naselje, park ili ustanovu; to nisu nova precizna podnožja. Uporedna provera svih zapisa sa početnim stanjem potvrdila je da ostali zapisi nisu menjani.
-
-| Red | Skup i početna procena | Završeni obim i rezultat | Šta ostaje bez nove potvrde |
-|---|---|---|---|
-| 1 | **Hrvatski registar i parcele:** visoka šansa sužavanja položaja, srednja za tačno podnožje. | Svih **30** početnih predmeta; pribavljeno **26 geometrija**, upoređeni kartoni, fotografije i ortofoto. **Jedan preciziran, šest prebačeno približno, sedam duplikata spojeno**, osam drugih približnih grobnih tačaka pomereno na pripadajuće parcele; dopunjeni podaci. [Pojedinačni dokazi](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-1-hr). | Tri petrinjska kartona imaju **bele zamenske slike**, ne fotografije; Geoportal za njih i Kamanje vraća HTTP 500. Popadija ima preširok obuhvat, Vrbanju zaklanja drveće. Draškovec je obeležje iz 2012, ranije isključeno zbog godine postavljanja; ponovo ga proveriti prema [važećem obuhvatu](../.claude/skills/spomenici-zetva/references/standard.md). |
-| 2 | **Leskovačka studija 2023:** srednja do visoka za pojedina školska dvorišta. | Svih **10 približnih** predmeta: pročitane fotografije, planovi i položajni podaci; pregledani savremeni satelitski kadrovi. **Nema novog preciznog podnožja.** [Ishod svakog](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-2-leskovac). | Kataloške koordinate nisu uvek koordinate biste; dve biste u Velikoj Grabovnici imaju istu koordinatu, druge zaklanjaju krošnje. Centar škole ne postaje precizna tačka unutrašnjeg reljefa. |
-| 3 | **Važniji predmeti sa slikom i adresom:** srednja šansa, bolja za približno lociranje. | **225 početnih** predmeta (32 bez lokacije, 193 približna), uz dve povezane dopune: **19 preciznih tačaka** iz imenovanih pojedinačnih OSM objekata i [terenskog kartona CJA](https://cja.huji.ac.il/hmm/browser.php?id=40125&mode=set), **26 približnih prelazaka**, četiri spojena duplikata. Ispravljene pogrešne lokacije Đure Pucara u Lukavcu i Rada Jovčevskog u Skoplju; skulpture u Stolicama označene kao uklonjene i ostale bez tačke. [Dokazi i odbijeni kandidati](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji). | Ostali nemaju novu potvrdu pojedinačnog položaja; isti junak ili isti odliv statue u drugom gradu nije isti predmet. Slivno ostaje dvosmisleno, a Gornji Brestovac nije zamenjen školom u Kosančiću. |
-| 4 | **Makedonski opštinski registri:** srednja za adresu, niža za podnožje biste. | Svih **29** početnih predmeta; jedna približna lokacija u Utovu, dopunjene adrese škola u Gevgeliji i identitet obeležja u Dolnom Nereziju; ispravljen obuhvat grupe bisti u Smokvici. **Nema nove precizne tačke.** [Dokazi](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-4-mk). | Dve biste Vase Karajanova ostaju zasebno. Mala Crčorija: neslaganje III/17. brigade nije rešeno fotografijom; Karpoš ima dva susedna obeležja iz različitih vremena. |
-| 5 | **Devet kuća iz nasledje.gov.rs:** srednja, zavisna od odluka o zaštiti. | Svih **devet**; preuzet javni indeks i **osam originalnih rešenja**, pročitani skenovi, upoređene terenske fotografije i adrese. Četiri približna položaja sužena na okolinu kuća, kuća Tihomira Matijevića prebačena približno u Lunjevicu, ispravljena posveta kuće u Dobrom Dolu na **Miodraga Milovanovića Luneta**. [Dokazi i istorijske parcele](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-5-kuce). | Nema nove precizne tačke; istorijski kućni broj/parcela i GPS fotografa ne potvrđuju današnje podnožje. Vojimir Milovanović i Radomir Matijević su vlasnici, ne dodatni narodni heroji i kuće. |
-| 6 | **Regionalni elaborati i katalozi:** prvo proba, pa ocena prinosa. | Titomenik: **20 kartona**; Trajkovski: **20 grobnih jedinica** na listovima 52–55; proverena prethodna obrada Herceg Novog; dodatno **20 pojmova** sa službene karte Ustanička Fruška gora i stručni rad o svih **10 bisti u Mogili**. Dodata **jedna nova precizna bronzana bista Mirče Aceva**, odvojena od postojeće kamene školske biste. [Obuhvat i rezultati proba](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-6-elaborati). | Titomenikova tačka Prilepa je u **Berlinu**; odbijena. Šematska fruškogorska karta ne daje podnožja. Hercegnovski kartoni 67–89 već su obrađeni 21.10, pa početna pretpostavka da su čitane samo str. 115–116 nije važila; spor bronze/gipsa Milana Vukovića i moguće zamenjene tačke Kameno/Ratiševina nisu razrešeni. |
-
-**Granica završenog posla:** završen je navedeni pregled svih šest grupa i probni obim novih publikacija, a ne lociranje svih 3.810 preostalih zapisa niti čitanje celog Titomenika i svih grobnih jedinica. Šira hrvatska provera i opšta žetva CG nisu ponovo otvarane. Izvori i stvarna obrađenost su u [IZVORI.md](IZVORI.md); novi precizni položaji, približni položaji, duplikati i nerešeni identiteti vode se odvojeno u dokazima.
-
-**Sledeći smisleni dokazi:** tačna današnja katastarska parcela uz fotografiju spomenika, imenovana tačka pojedinačne biste ili nova fotografija koja rešava identitet. Ponavljanje iste opšte pretrage, neimenovanog OSM čvora, centroida sela/škole i već odbijenog uparivanja nema novu vrednost. Grupa 26 mogućih duplikata i sedam dvosmislenih identiteta iz odluke `rs-mk-bez-lokacije-xiwl-tacke-2026-10-21` pregledana je 26.10; ishod je u nastavku.
-
-## Provera 33 sporna identiteta — 26.10.2026.
-
-Pregledana su sva 33 početna zapisa: **11 potvrđenih duplikata je spojeno, sedam zasebnih objekata je prešlo na približne lokacije, a 15 zapisa ostaje bez lokacije**. Nema novih potvrđenih preciznih podnožja. Mapa posle ovog prolaza ima 9.469 zapisa, spisak bez lokacije 3.792; pre prolaza 9.462 / 3.810, uključujući prethodno unetu Mevludinovu ploču u Drveniku. Ostali zapisi upoređeni su sa početnim stanjem i nisu menjani. [Pojedinačni dokazi, ranije vrednosti i preostale dileme](../data/provere/lociranje.json#identiteti-33-rs-mk-2026-10-26).
-
-Spojeni su Gradina/Zlakusa, Bistrica kod Lazarevca, Gornji Dubac, Prokop u Milićevcima, česma iz 1963. u Kijevcu kod Babušnice, Vojnici, Stol, Rakliš, brajićka kosturnica, dva opisa istog obeležja u Vrbanu i česma Družetići/Kamenica. Sačuvani su postojeći ID-jevi i potvrđene tačke; uklonjeni su duplikati sa spiska bez lokacije. Ispravljeni su pogrešni naslovi sela iz preloma knjige: Vojnici nisu Valniš, Stol nije Resnik, a Šarbanovac iz 1952. pripada Knjaževcu, ne Boru. Prokop je bio pogrešno imenovan kao česma u Međuvršju. Gornjem Dupcu vraćena je muzejski potvrđena 1955, školskoj česmi u Panevlju originalno štampana 1979; Rakliš nosi datum 11.10.1987, vidljiv na obe fotografije. Dodate su fotografije Gradine i Družetića, a Raklišu preneta postojeća slika celog objekta.
-
-Na približne tačke preneti su zasebna česma u Brzohodama, bista Milana Kršljanina u Krnjevu, školska česma u Panevlju, kameni blok rodoljubima Krnjače, česma u Vučju i dve različite česme u Vezičevu. Adrese i opisi pomažu njihovom razlikovanju; tačke fotografa, školsko dvorište i procene iz snimaka nisu predstavljene kao precizna podnožja. Bliski parovi česma/spomenik u Brzohodama, česma/bista u Krnjevu i blok/bista u Krnjači evidentirani su kao različiti objekti, ne kao dozvola za druga spajanja.
-
-Preostalih 15 obrađenih zapisa traži konkretan novi dokaz:
-
-- **Selo Kosjerić, tri česme:** Dunjića kapija (1972), Lisa/Grbića glavica i Klupe na Crnokosi (1955) različiti su knjiški opisi. Lisa je jak kandidat za postojeću česmu Bara; listovi zaklanjaju ključni deo natpisa na izvornoj Wikiloc fotografiji. Pročitati ceo natpis ili potvrditi mikrotoponim pre spajanja.
-- **Vezičevo, knjiška česma iz 1953:** potvrđeno je 19 palih boraca i postojanje dve različite česme, ali nije potvrđeno kojoj pripada taj natpis; treći marker nije napravljen. Datum 1954. u oba Wiki opisa nije razlog da se sve tri stavke spoje.
-- **Donji Milanovac:** staru zajedničku grobnicu iz kataloga 1981. povezati sa spomenikom iz 1983. samo uz dokaz prenosa ili zamene; Wiki to samo pretpostavlja. Štampana 1941. uz XXV diviziju nije prihvaćena kao istorijski tačna godina.
-- **Međa kod Žitišta:** traži se njen park i spomenik dvanaestorici boraca iz 1957; prepisana Wiki tačka leži u Banatskom Dvoru i nije prihvaćena.
-- **Kijevac kod Babušnice, 1982:** posebna česma uz šumsku stazu; nema potvrde tačke. Nije česma 1963. u centru istog sela niti česma 1981. kod Surdulice.
-- **Mužinac:** traži se spomenik Dušanki Spasić iz 1954. na mestu njene pogibije na Bukoviku; opšti spomenik kod škole iz 1980. nije isti objekat.
-- **Sige:** posebna česma Jovanu Šerbanoviću iz 1951, čiji natpis upućuje 200 m južno na mesto pogibije; nije česma borcima oba rata iz 1973.
-- **Šarbanovac kod Knjaževca:** česma iz 1952. za deset streljanih pripadnika NOP-a i jednog borca; ne koristiti tačku istoimenog sela kod Bora.
-- **Gornjane:** česma iz 1977. sa dva krila i centralnim stubom traži sopstvenu identifikacionu fotografiju i podnožje; susedni blok uz crkvu nije automatski njen duplikat.
-- **Seone:** česma iz 1954. za 12 boraca i četiri žrtve nije obelisk na Orešcu podignut 1946. za pet ubijenih aktivista NOP-a.
-- **Majur kod Jagodine:** česma iz 1955. za osam vojnika Aprilskog rata i 36 boraca NOR-a nije potvrđeno povezana sa šumskom česmom/izvorom iz 1950.
-- **Brajići:** apstraktni spomenik ratnicima oba rata i žrtvama fašizma ostaje odvojen od kosturnice iz 1951; Wiki sam kaže da tačka pokazuje zaseok, ne objekat.
-- **Vrban:** dva knjiška/Wiki opisa objedinjena su u jedan zapis za borbu 8.10.1942. i spomenik iz 1977; procenjena tačka na Veterniku nije potvrđena lokacija.
-
-## Duplikati: ispravke i otvoreni slučajevi (20.10.2026)
-
-Spojeno 26 potvrđenih grupa i uklonjeno 27 suvišnih zapisa; zadržane starije godine, podaci i istorija zamenskih ploča, preusmerene tri aktivne veze. Brnjik je ranije spojen sa godinom 1953. Kod Prevlake uklonjena je pogrešna severna tačka; Malešići su dobili postojeću preciznu tačku uz sva tri autora. Detalji i izvorne razlike su u postojećoj [evidenciji odluka](../data/provere/odluke.json), pod `potvrdjeni-duplikati-ispravka-2026-10-20`; alternativne fotografije su sačuvane u `izvori/duplikati-2026-10-20/`.
-
-Ponovnim pregledom spojeno je još pet grupa (šest suvišnih zapisa): bratunačka kosturnica, partizansko groblje i gimnazijsko obeležje u Derventi, tri verzije stanarske ploče i dve fotografije istog kamena na Vrelu Bosne. Starije godine i potvrđene faze su sačuvane; preusmerene su još dve aktivne veze. Dokazi su u postojećoj [evidenciji odluka](../data/provere/odluke.json), pod `preostali-sumnjivi-duplikati-2026-10-20`.
-
-Za ciljano razrešenje ostaju Tržačka Raštela (1956/1981, nema potvrđene mikrolokacije ni nezavisnog nalaza u mrežnoj pretrazi), Sijekovac (1949/1961/1984, moguće različite faze i položaji) i Viljuša (1970/1975, Wiki izričito upozorava na nepotvrđeno uparivanje). U Potočanima kod Prnjavora potvrđeno je da staro obeležje iz 1958. i novo iz 1982. stoje jedno pored drugog, uz groblje iza njih; zasebna stavka iz 1966. ostaje nerazrešena. Ne spajati te zapise samo po godini ili zajedničkom centru sela.
-
-Ne spajati samo po nazivu: fotografije Otrića prikazuju dva različita spomenika; Medeno Polje ima veliki betonski memorijal i zaseban stari spomenik od avionskog krila; sedam istoimenih zapisa u Pištalinama označava različita stratišta (različite kuće i brojevi žrtava u sačuvanom katalogu). Dve česme u Gornjim Garama imaju različite posvete i položaje u Wiki tekstovima; sličnost slika traži proveru dodeljene fotografije, ne automatsko spajanje. Dva Dragojla Dudića u Valjevu takođe su različita dela: [članak](https://www.kolubarske.rs/kolumne/izredakcije/kako-se-dragojlo-nasao-u-vidinom-parku) razlikuje Ota Loga na trgu i Vidu Jocić u parku; provera 26.10. potvrdila je da naše fotografije već prikazuju ta različita dela, pa je ranija sumnja o istoj slici zatvorena.
-
-Razrešeni slovenački kandidati nisu duplikati: `podgora-2` je grobljanski spomenik u Dolnjoj Straži (1964), a `podgora-3` spomenik u Vavtoj vasi (1951); mesta i nazivi su ispravljeni. U Mostju postoje Zorčev spomenik sa 16 glava iz 1979. u parku i starije obeležje kraj puta. Kamen kod Ribča i kamen u Kresniškim Poljanama stoje na suprotnim obalama Save; severnom je ispravljeno mesto u Ribče. Potvrda: lokalna zbirka Partizanstva, jedinice 3887, 3884, 5772, 5361, 1324 i 2063. Ranije razdvojeni parovi: Hutovo (jame Hadžibegov bunar i Gradina), Kokori (Čivčije i Skakavci), Ražljevo (Dom kulture i Petkovača), Neštin (prelazi Dunava i palim meštanima); istoimena sela i dalje razlikovati prema opštini. Mitrovica ima ranije grobne elemente iz 1959. i veliki spomenik iz 1973. u istoj celini.
-
-**Pregled po nazivu, autoru i godini (11.11.2026):** blizina nije kriterijum, jer spomen-parkovi imaju više dela na malom prostoru; parovi se biraju po istim posebnim rečima naziva, autoru i godini u istom mestu. Spojena su još četiri para: Avala (spomenik sovjetskim veteranima), Kukulje (pogrešno „Kulkulje“), partizansko groblje u Gornjem Skugriću i drugi zapis kamena Igmanskog marša na Vrelu Bosne. Pregledani parovi koji nisu duplikati i otvoreni slučaj biste Ratka Mitrovića (Čačak/Jezdina) su u [odluci](../data/provere/odluke.json) `duplikati-naziv-autor-godina-2026-11-11`.
-
-## Strategija lociranja (korisnik, 20.10.2026)
-
-Postoje tri nivoa: bez lokacije, približno i tačno. Svaki prelaz na viši nivo je dobitak. Približno je dozvoljeno za vrstu bista ili važniju, a za ostale samo uz fotografiju ili konkretnu adresu položaja (20.10.2026); 1.481 približni zapis van BiH bez toga vraćen je u spisak bez lokacije, uz adrese vraćene iz istorije i knjiga (`priblizni-uz-dokaz-2026-10-20` u odlukama). U BiH je isto pravilo vraćeno u spisak bez lokacije još 764 zapisa (`priblizni-uz-dokaz-bih-2026-10-20`).
-
-- **Redosled po vrsti** prati `vaznostVrste` iz [src/utils/vaznost.js](../src/utils/vaznost.js): spomen-park, muzej, spomenik, spomen-groblje, statua, bista, spomen-obeležje, groblje. Ploče idu poslednje.
-- **Prvo bez zahteva.** Poredi se sa sačuvanim izvorima: Wiki stranica istog mesta, OSM objekat do 6 km od istoimenog naselja, zajedničke reči naziva. Prihvata se samo:
-  - tačka koja nije Wiki procena („exact location unknown“, „roughly“);
-  - tačka koja odgovara adresi iz izvora;
-  - tačka koja nije već naš zapis.
-
-  Bista na trgu sa grupom bisti pridružuje se grupnom markeru, kao kod Jove Bijelića.
-- **Zatim zbirni zahtevi**, uz pitanje korisniku sa servisom i brojem zahteva: novo OSM preuzimanje po državi (škole, domovi, crkve i neimenovana obeležja, za adrese tipa „ispred škole“) i Nominatim za gradske adrese.
-- **Pojedinačno istraživanje** samo za vrh liste (parkovi, muzeji, spomenici, statue).
-- **Google pretraga „bista <mesto>“ nije dobra za lociranje.** U probi je tačku dala za 1 od 90 bisti, ali je usput našla 4 spomenika kojih nemamo ([proba](../data/provere/lociranje.json#google-biste-srbija-2026-10-20)). Ni upit „naziv, mesto“ za važnije vrste nije bolji: 1 tačka na 73 upita (`google-pretraga-priblizni-2026-10-20` u odlukama), pa se ne ponavlja (korisnik, 20.10.2026).
-
-Prvi prolaz bez zahteva: [približni zapisi](../data/provere/lociranje.json#lociranje-priblizno-offline-2026-10-20) (11 preciziranih) i [zapisi bez lokacije](../data/provere/lociranje.json#lociranje-bez-offline-2026-10-20) (10 na mapi, 3 pridružena grupama bisti).
-
-Drugi prolaz, sa OSM objektima preuzetim 20.10. (`izvori/osm/*-objekti-2026-10-20.json`: škole, domovi, verski objekti, groblja i sva obeležja):
-
-- Metod „jedinstven objekat iz adrese + obeležje do 80 m“ daje kod približnih zapisa samo neimenovana obeležja, koja nisu potvrda NOB posvete. Bez fotografije se ne prihvataju.
-- [Selo potvrđeno opštinom iz linka spomenicinob.info](../data/provere/lociranje.json#lociranje-sela-opstina-2026-10-20): 10 zapisa je prešlo sa „bez lokacije“ na približnu tačku.
-- Većinu preostalih sela spisak naselja nema, jer su to zaseoci. [Uz GeoNames naselja i zaseoke za BiH](../data/provere/lociranje.json#lociranje-zaseoci-geonames-2026-10-20) (`izvori/geonames/BA.txt`, jedan zahtev, ne zavisi od Overpass-a) prešlo je još 116 zapisa.
-- [Ostale republike](../data/provere/lociranje.json#lociranje-sela-republike-2026-10-20), sa GeoNames naseljima: 142 zapisa.
-  - Kod Popović-Žume opština je iz OCR-a knjige (`izvori/knjige/popovic-zuma-1981/zapisi.json`, strana i mesto), pa se selo traži do 35 km od sedišta.
-  - Za ostale izvore selo mora biti jedino tog imena u državi.
-  - Gradovi i gradski delovi nisu obuhvaćeni.
-- [Sidra iz adrese](../data/provere/lociranje.json#lociranje-sidra-2026-10-20): adresa sa samo jednim mestom upućuje na naš precizni zapis u istom naselju (partizansko groblje, spomen-park, kosturnica, muzej) ili na imenovanu OSM školu (i staro ime, `old_name`, jer su škole menjale imena). Tako je prešlo 29 + 10 zapisa. Adrese sa više mesta (premeštanja) nisu korišćene.
-- [Ulice, trgovi i parkovi](../data/provere/lociranje.json#lociranje-ulice-2026-10-20): jedan Overpass upit po državi vraća imenovane ulice, trgove i parkove do 5 km od potrebnih naselja (`izvori/pretrage/lociranje-ulice-2026-10-20/`). Za BiH, Hrvatsku i Kosovo prešlo je 56 zapisa. U nastavku su preuzeti Srbija i Crna Gora, uz još dva približna markera: užički mozaik na Trgu partizana i budvanska bista Marka Stanišića u gradskom parku. Za Prilep u Makedoniji prvi server je vratio HTTP 502, a čekanje rezervnog servera prekinuto je bez preuzetih podataka; taj deo ostaje otvoren.
-  - Imena koja se poklapaju samo osnovom proveriti ručno: naselje nije ulica (Retkovec, Vukodol), a „1. maja“ nije „9. maja“.
-- Nastavak sa gimnazijama: Racinova figura u Velesu i reljef palim učenicima i profesorima u Bitolju prešli su sa „bez lokacije“ na približnu tačku imenovane škole. To nisu potvrđene tačke samih skulptura; adrese, prethodni zapisi i dokazi sačuvani su u [pojedinačnim odlukama](../data/provere/odluke.json).
-- Nominatim za muzeje sa kućnim brojem van BiH (20.10.): makarski Muzej revolucije (Titova obala 17) prešao je na palaču Tonoli, Obala kralja Tomislava 17, kao zatvoren; Pantovčak 178, Kerestinečkih žrtava 31, Prosinačkih žrtava 205 i Lučića Lavčevića 15 nisu dali kućnu tačku. Spomen-park na Maksimovom brdu (Selo Kosjerić) spojen je kao duplikat sa postojećim markerom `selo-kosjeric-spomen-park`, a približni Šušanjin spomenik u Škurinju sa OSM markerom `rijeka-pehlin-spomenik-palim-borcima-i-zrtvama-fas`. Za približne Klanu, Brusje i Koprivnu sačuvani OSM nema odgovarajući objekat. Četiri osječke statue po Hrženjaku (2002) više ne postoje: Tito i Vlahović uklonjeni, Park kulture miniran, „Sloboda“ srušena; stanja su upisana, a OSM „Umirući vojnik“ je spomenik iz Prvog svetskog rata. Istorijski položaji su kod Balića (Park kulture na Bulevaru JNA, ulaz u Tvornicu šećera, uz Dravu, park donjogradskih kasarni).
-
-## Saopštenja X 1974: primena 19.10.2026
-
-Potvrđeni podaci su upisani; samostalna analiza uklonjena po nalogu korisnika. [Dokazi upisa, spajanja i odbijenih uparivanja](../data/provere/izvori.json#saopstenja-x-1974-primena-2026-10-19).
-
-- **Borba, Voždovac:** preneta na mapu u nastavku 19.10. sa sačuvanim ID-jem, autorom Sretenom Stojanovićem, 1949. i fotografijom. Tačna OSM tačka `11214223544` ima `tourism=artwork`; prethodni upit samo za `historic` zato ju je propustio. Obnova ima zaseban pin desno od ulaza, a zajednički pin Hronologije nije korišćen. Obnova nije dodata bez zasebne potvrde posvete.
-- **Vidin Dudić, Valjevo:** prenet na mapu u nastavku 19.10. prema Google mestu sa fotografijom iste pune figure i natpisom. Nalazi se na severu parka Vide Jocić; OSM pin za bistu oko 55 m jugozapadno nije upotrebljen. Sačuvana Commons fotografija, dopunjen potpis fotografa Ванилица. Logov Dudić ostaje zasebno na Gradskom trgu, 1971.
-- **Glavnjača:** radni unos objedinjen sa postojećim markerom `beograd-spomenik`, koji je imao opšti naziv i pogrešno pripisanog Draga Tršara. Keširani izvor opisuje upravo isti mozaik i prazno postolje; OSM i članak potvrđuju identitet. Upisani naziv Spomen-obeležje žrtvama Glavnjače, Milorad Tepavac, 1974, fotografija i konkretna posveta; sačuvani tačka i izvor. Knjiška veza preusmerena. Istorijska krađa bronzanog cveta ne znači da je uklonjeno celo obeležje.
-- **Železnik:** objavljeni Miša Popović i 1952. ostaju dopunjeni. OSM pin uz današnji Dom kulture je novi kandidat, ali nema identifikacione fotografije koja ga pouzdano spaja sa knjiškom bronzanom figurom ispred Zadružnog doma. Precizniji Google upiti dali su druge domove i spomenike; rezultati u Resniku i spomenici drugih ratova nisu prihvaćeni. Ne proširivati Mišu automatski u Miodraga ili Miću.
-- **Topola:** Gržetićeve figure precizirane prema autorskoj arhivi, oko 26 m od četiri glave Milije Glišića; dve različite skulpture. Sačuvane dopune iz paralelnog rada: fotografije, natpis i povezane posvete. Razlika 1966. u tom radu naspram 1967. u autorskom profilu i indeksiranom katalogu ostaje zabeležena; preuzeti kataloški PDF sadrži samo uvod, pa indeksirani biografski tekst nije potvrđen u skenu. Blogovskih 1976. isključuje fotografija iz 1972.
-- **Bučje/Vučje:** pogrešna veza Bakić/Bučje iz članka nije preneta potvrđenom Nikolićevom spomeniku u Vučju. Opšti zapis palih boraca na Novom groblju ostaje bez spajanja sa Alejom dok se ne potvrdi parcela; Tito u Užicu ostaje kod muzeja, bez vraćanja na istorijski trg. Kuriru dopunjena posveta savetovanju 26.9.1941; knjiška 1942. nije prepisana.
-
-Razrešeno: stari jajinački park spojen sa postojećim parkom, uz novi zaseban reljef Bodnarova i Kabilja iz 1951; Zlatiborov približan obelisk spojen sa preciznim spomenikom i sačuvanom prioritetnom 1962; dva identična obalska radnika objedinjena pod `belgrade-port`, 1952, Savsko pristanište. Knjiške veze preusmerene; raniji izvori i vrednosti sačuvani u dokazima spajanja.
+Duplikati se ne traže po blizini, nego po posebnim rečima naziva, autoru i godini u istom mestu. Pregledani parovi i otvorena bista Ratka Mitrovića (Čačak/Jezdina): `duplikati-naziv-autor-godina-2026-11-11`. Raniji ishodi: `potvrdjeni-duplikati-ispravka-2026-10-20` i `preostali-sumnjivi-duplikati-2026-10-20`.
 
 ## Spomen-groblja: strategija dobavljanja podataka
 
-Prednost imaju regionalne evidencije sa položajem, katastarski prilozi, fotografije samog objekta i opisi preseljenja. Literatura i njena stvarna obrađenost su u [izvorima](IZVORI.md#literatura-za-spomen-groblja); ne ponavljati prepisivanje već obrađenih knjiga.
+Prednost imaju regionalne evidencije sa položajem, katastarski prilozi, fotografije objekta i opisi preseljenja. Literatura je u [izvorima](IZVORI.md#literatura-za-spomen-groblja).
 
-1. Za dostupan izvor prvo proveriti sadržaj i upotrebljivost za više otvorenih zapisa.
-2. Jednom izdvojiti relevantne objekte, stranice, mikrotoponime i podatke o prenosu ostataka; porediti i sa drugim vrstama u bazi, jer je grobnica mogla biti uvezena kao opšti spomenik.
-3. Potvrditi položaj konkretnog objekta. Mesto pogibije, stari grob, sadašnje groblje i susedni spomenik nisu zamenjive tačke.
-4. Posle probnog dokumenta oceniti prinos; bez mikrolokacija ili podataka o preseljenju preći na bolji izvor. Centar naselja ne predstavlja precizno lociranje grobova.
+1. Izdvojiti objekte, stranice, mikrotoponime i podatke o prenosu ostataka; porediti i sa drugim vrstama, jer je grobnica mogla biti uneta kao spomenik.
+2. Mesto pogibije, stari grob, sadašnje groblje i susedni spomenik nisu zamenjive tačke.
+3. Posle probnog dokumenta oceniti prinos; bez mikrolokacija ili podataka o preseljenju preći na bolji izvor.
 
 | Otvoreni slučaj | Šta treba potvrditi | Dokazi |
 |---|---|---|
 | Teslić, zasebno groblje u Ulici Svetog Save; Borci kod Kotor Varoša, Prnjavor, Gornji Ribnik | Tačku grobova, umesto prilaza ili obližnjeg objekta. | [Prvi paket](../data/provere/lociranje.json#lociranje-groblja-2026-10-18), [drugi paket](../data/provere/lociranje.json#lociranje-groblja-drugi-2026-10-18). |
-| Ljubljenica 1961/1988; Pećigrad 1959; Petrovo 1953; zasebna masovna grobnica u Ljeskarama | Razlikovati prethodnika, kasniji kompleks i zasebnu grobnicu. Zajedničko mesto nije dokaz da su isti objekat. | [Drugi paket](../data/provere/lociranje.json#lociranje-groblja-drugi-2026-10-18), [preciziranje](../data/provere/groblja.json#groblja-preciziranje-2026-10-18). |
-| Divičani, Vinac, Pljeva/Majevac | Geolocirati fotografisani spomenik u Divičanima i grobnu parcelu u Vincu; za ostale nedostaje savremen lokacijski izvor. Vinac ima i zaseban spomenik ratu 1992–1995. | [Jajce i literatura](../data/provere/groblja.json#groblja-jajce-literatura-2026-10-18). |
-| Rataj, Ocrkavlje, Zavait/Humić, nekadašnja grobnica kod Hotela Sutjeska | Rataj: prenos ostataka; Ocrkavlje: grobnica nije spomenik brigadi; Zavait: parcela; Tjentište: istorijska grobnica uklonjena 1958. Parking nije tačka groba. | [Foča](../data/provere/groblja.json#groblja-foca-2026-10-18). |
-| Visoko, pojedinačni grob Filipa Kljajića | Tačku konkretnog grobnog objekta; fotografije i identitet kompleksa nisu dovoljne. | [Gradske kosturnice](../data/provere/groblja.json#groblja-gradovi-2026-10-18). |
-| Kalenderovci 1953, Rilić 1963, Korićani 1961, druga ilijaška grobnica iz 1969. | Razlikovati istorijske i sadašnje objekte. Kalenderovska grobnica iz 1974. već je razrešena. | [Zbirni pregled](../data/provere/groblja.json#groblja-zbirni-pregled-2026-10-18), [offline nastavci](../data/provere/groblja.json#groblja-gradovi-2026-10-18). |
-| Jelašinovci/Bojište, Husino, zasebna dobrljinska obeležja | Potvrditi međusobni odnos; blizina i ista godina nisu dovoljni za spajanje. | [Preciziranje i nastavak](../data/provere/groblja.json#groblja-preciziranje-2026-10-18). |
+| Ljubljenica 1961/1988; Pećigrad 1959; Petrovo 1953; zasebna masovna grobnica u Ljeskarama | Razlikovati prethodnika, kasniji kompleks i zasebnu grobnicu. | [Drugi paket](../data/provere/lociranje.json#lociranje-groblja-drugi-2026-10-18), [preciziranje](../data/provere/groblja.json#groblja-preciziranje-2026-10-18). |
+| Divičani, Vinac, Pljeva/Majevac | Tačku spomenika u Divičanima i grobnu parcelu u Vincu; za ostale nedostaje savremen izvor. Vinac ima i spomenik ratu 1992–1995. | [Jajce i literatura](../data/provere/groblja.json#groblja-jajce-literatura-2026-10-18). |
+| Rataj, Ocrkavlje, Zavait/Humić, nekadašnja grobnica kod Hotela Sutjeska | Rataj: prenos ostataka; Ocrkavlje: grobnica nije spomenik brigadi; Zavait: parcela; Tjentište: grobnica uklonjena 1958. | [Foča](../data/provere/groblja.json#groblja-foca-2026-10-18). |
+| Visoko, pojedinačni grob Filipa Kljajića | Tačku konkretnog groba. | [Gradske kosturnice](../data/provere/groblja.json#groblja-gradovi-2026-10-18). |
+| Kalenderovci 1953, Rilić 1963, Korićani 1961, druga ilijaška grobnica iz 1969. | Razlikovati istorijske i sadašnje objekte. Kalenderovska grobnica iz 1974. je razrešena. | [Zbirni pregled](../data/provere/groblja.json#groblja-zbirni-pregled-2026-10-18), [gradovi](../data/provere/groblja.json#groblja-gradovi-2026-10-18). |
+| Jelašinovci/Bojište, Husino, zasebna dobrljinska obeležja | Međusobni odnos; blizina i ista godina nisu dovoljni za spajanje. | [Preciziranje](../data/provere/groblja.json#groblja-preciziranje-2026-10-18). |
 
-## Makedonija: probni pregled kataloga 1986 (2026-10-18)
+## Makedonija: otvoreni kataloški parovi
 
-Katalog je delimično obrađen; pregled probnog skupa nije pregled cele knjige. Прждево je potvrđen knjiški par; zasebna česma u Карбуници nije postojeća skulptura. Imena u bazi prate izvorno makedonsko pismo.
+Poglavlje spomenika u katalogu iz 1986. pregledano je celo; ostala poglavlja nisu ([obrada knjiga](IZVORI.md#obrada-knjiga)). Pre rada proveriti zapis u bazi.
 
-- **Канин:** česma uz prodavnicu je moguć par za 2/195, ali nije potvrđeno da je to zadružno dvorište. Pomen zadruge „Светлост“ iz Породина i pripajanja zadruge „Коле Канински“ ne daje adresu. Piramida 1/194 nema potvrđen par; zaseban kaninski obelisk nije česma.
-- **Македонски Брод:** u trećem paketu 19.10. nađen je već postojeći marker `makedonski-brod-spomenik-na-padnatite-borci` sa opisom betonskog kompleksa iz 1981. zapadno od mosta preko Treske. Raniji radni unos `makedonski-brod-spomenik-palim-borcima` ostaje mogući duplikat; ne dodavati treći niti spajati bez provere veza i identiteta.
-- **Лабуништа, Старо Село, Дебреште, Подвис i obelisk na Ključu:** u probnom pregledu nisu pouzdano locirani.
+- **Канино:** česma uz prodavnicu je moguć par za 2/195; piramida 1/194 nema par. Kaninski obelisk nije česma.
+- **Лабуништа, Старо Село, Дебреште, Подвис i obelisk na Ključu:** nisu pouzdano locirani.
+- **Bez tačke:** Varnički kompleks, Bal Tepe, kvartovski spomenici Prilepa, nepoznati borac u Kočanima, flotacija u Probištipu, Slavej Planina na Karaormanu (nije selo Slavej), Pehčevo i dva bitoljska obeležja.
+- **Samo tačka sela:** Podgorci, Oktisi, Radolišta, Zbaždi, Bosilovo, Brčevo, Drenok (Staro Nagoričane, ne Drenak u Kratovu), Dobrevo, Morani, Velebrdo, Trebište i Debreše kod Gostivara.
+- **Ne spajati automatski:** misleševsku crkvenu ploču i česmu na trgu; vevčanski knjiški i današnji spomenik; radošku piramidu i česmu iz 1983; rudničku žensku figuru i obelisk; Stobi/Smesu i Palikuru; štipski spomenik rudarima i skulpturu pred Makedonkom; dve biste Vase Karajanova; dva obeležja na Karpošu. Karbunička česma nije postojeća skulptura, a dolanski spomenik je već unet pod Selcem.
+- **Mogući duplikati:** Lavci (isti reljef, oko 100 m razlike), Štip, Isarski kompleks (oko 1 km) i Kočani, amfiteatar (oko 600 m).
+- **Mala Crčorija:** III ili 17. brigada, nerazrešeno. Commons česma u Radolišti posvećena je 1913/1914.
 
-[Dokazi i odbijena uparivanja](../data/provere/makedonija.json#makedonija-pilot-2026-10-18), uključujući `proveraPetUparivanja`; obrađenost knjige u [izvorima](IZVORI.md#obrada-knjiga).
-
-Nastavak 19.10: [20 novih kataloških provera](../data/provere/makedonija.json#makedonija-nastavak-2026-10-19), šest novih približnih markera i tri nova zapisa bez lokacije. Za Podgorce, Oktisi, Radolištu, Zbaždi i Bosilovo tačke su centri sela; za Brčevo GPS fotografije još ne potvrđuje podnožje. Varnički kompleks, spomenik na Bal Tepeu i Racinova figura kod veleske gimnazije ostaju bez tačke. Ne spajati automatski misleševsku crkvenu ploču sa česmom na trgu, vevčanski knjiški spomenik sa današnjim u parku, radošku piramidu sa česmom iz 1983. ili rudničku žensku figuru sa današnjim obeliskom. Commons česma u Radolišti posvećena je 1913/1914. i nije fotografija traženog NOB spomenika.
-
-Drugi paket 19.10: [39 provera sa str. 40–43](../data/provere/makedonija.json#makedonija-paket2-2026-10-19). Novi približni markeri Drenok, Velgošti, Dobrevo i Morani imaju samo tačku sela. Drenak iz kataloga je Drenok u opštini Staro Nagoričane, ne Drenak u Kratovu; GPS fotografije Dobreva nije prihvaćen. Slavej Planina na Karaormanu nema potvrđenu tačku i nije selo Slavej u Krivogaštanima. Novi gradski kvartovski spomenici Prilepa, piramida nepoznatom borcu u Kočanima, flotacija u Probištipu i studentska kompozicija u Skoplju ostaju bez tačke. Dva kočanska markera imaju fotografije istog amfiteatra uz oko 600 m razlike; nisu spojeni, niti je njihova tačka preuzeta za nepoznatog borca.
-
-Treći paket 19.10: [preostalih 51 jedinica poglavlja spomenika](../data/provere/makedonija.json#makedonija-paket3-2026-10-19), tri nova približna markera u Velebrdu, Trebištu i Debrešu kod Gostivara. Pehčevo, dva bitoljska obeležja, čelična kula na Prždevskim Lakama i obeležje na ušću Blaštice ostaju bez tačke. Kula nije seoska česma u Prždevu. Dolanski spomenik već postoji pod Selcem; sačuvani ID i tačka, dopunjena posveta i 1979. Ne poistovećivati automatski Stobi/Smеsu sa Palikurom niti spomenik streljanim rudarima u Štipu sa skulpturom rada pred Makedonkom. Dve fotografije u Lavcima pokazuju isti reljef uz oko 100 m razlike, a dva štipska markera Isarskog kompleksa imaju oko 1 km razlike; mogući duplikati nisu spojeni. Prvi pregled svih 110 jedinica ovog poglavlja je završen, ostala poglavlja knjige nisu.
+Dokazi: [pilot](../data/provere/makedonija.json#makedonija-pilot-2026-10-18), [nastavak](../data/provere/makedonija.json#makedonija-nastavak-2026-10-19), [drugi paket](../data/provere/makedonija.json#makedonija-paket2-2026-10-19), [treći paket](../data/provere/makedonija.json#makedonija-paket3-2026-10-19), [opštinski registri](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-4-mk).
 
 ## Crna Gora: identiteti i sačuvani tragovi
 
-Žetva i pregled dostavljenih FB objava zatvoreni su po korisnikovoj odluci. Nepotvrđeni tragovi ostaju sačuvani za nov konkretan dokaz, bez automatskog nastavka pretrage.
+Tragovi čekaju nov konkretan dokaz, bez automatskog nastavka pretrage.
 
-- **Poznati identiteti:** Krstac na Goliji = `gornje-caradje`; Trijebač = `radevici`, mesto Rogami (Trijebač); Lazine = `jastreb`. Ne dodavati drugi marker zbog drugog naziva.
-- **Herceg Novi:** Baošići imaju dva objekta u registru naspram jednog zapisa; Đurkovićev spomenik iz beleške treba razlikovati od biste. Za Milana Vukovića razjasniti bronzanu i gipsanu izvedbu u školskom holu.
-- **OSM:** Lovćenski odred, n5519788722, naspram Google naziva „Lovćenska vila“; Jakub Kubur kod Boljanića, n8991363785, nepotvrđen identitet; neimenovane `war_memorial` tačke nisu potvrđene NOB posvete.
-- **StoryMap:** „Voda Partizanka“ u Stravču nema završenu proveru tačke.
-- **Danilovgrad:** dve gradske kosturnice imaju procenjene kataloške položaje; autor kosturnicu rodoljubima iz 1974. nije našao tokom obilaska 2025. Ukradene ili pohranjene biste Miladina Pavličića i Vasilija-Žarka Đurovića ne vraćati na stare tačke. Pažići su već približno locirani u centru sela.
-- **Ulcinj:** kataloški „Spomenik palim borcima“ možda je već postojeći Spomenik Pobjede.
-- **Velika:** po korisnikovom nalogu približno uz staru školu; tačna pozicija kamena nije potvrđena.
+- **Poznati identiteti:** Krstac na Goliji = `gornje-caradje`; Trijebač = `radevici`, mesto Rogami (Trijebač); Lazine = `jastreb`.
+- **Herceg Novi:** Baošići imaju dva objekta u registru naspram jednog zapisa. Đurkovićev spomenik iz beleške razlikovati od biste. Za Milana Vukovića razjasniti bronzanu i gipsanu izvedbu u školskom holu. Karton Kameno daje GPS Ratiševine, a karton Sutorina/Mojdež ima protivrečan broj žrtava. [Uzorak studije](../data/provere/lociranje.json#herceg-novi-studija-uzorak20-2026-11-10).
+- **OSM:** Lovćenski odred, n5519788722, naspram Google naziva „Lovćenska vila“; Jakub Kubur kod Boljanića, n8991363785, nepotvrđen identitet.
+- **StoryMap:** „Voda Partizanka“ u Stravču nema potvrđenu tačku.
+- **Danilovgrad:** dve gradske kosturnice imaju procenjene položaje; onu iz 1974. autor kataloga nije našao 2025. Ukradene ili pohranjene biste Miladina Pavličića i Vasilija-Žarka Đurovića ne vraćati na stare tačke.
+- **Ulcinj:** „Spomenik palim borcima“ možda je postojeći Spomenik Pobjede.
+- **Velika:** približno uz staru školu, po nalogu korisnika.
 
-[Izvori CG](IZVORI.md#crna-gora), [Danilovgrad](../data/provere/lociranje.json#lociranje-danilovgrad-2026-10-18), [probna provera školskih bista](../data/provere/lociranje.json#lociranje-probni-2026-10-18), [pojedinačne odluke](../data/provere/odluke.json). Fotografije dostavljene u razgovoru su u `izvori/cg/facebook/`.
+[Izvori CG](IZVORI.md#crna-gora), [Danilovgrad](../data/provere/lociranje.json#lociranje-danilovgrad-2026-10-18), [probna provera školskih bista](../data/provere/lociranje.json#lociranje-probni-2026-10-18). Fotografije dostavljene u razgovoru su u `izvori/cg/facebook/`.
 
 ## Preostale prepreke i koristan novi dokaz
 
-Pre nastavka proveriti zapis po ID-ju, mestu i izvoru: kasnija obrada je mogla razrešiti staru prepreku. Ova tabela je evidencija prethodnih nalaza, ne novi nalog za istraživanje.
+Pre nastavka proveriti zapis po ID-ju i mestu: kasnija obrada je mogla razrešiti prepreku.
 
 | Trag / problem | Potreban dokaz | Evidencija |
 |---|---|---|
-| Doli i Krvavec | Položaj skulpture, umesto centroida kompleksa ili već poznatog pogrešnog GPS-a. | [Kandidati](../data/provere/lociranje.json#lociranje-kandidati-2026-10-18). |
-| Gornji Podgradci, Dom „Lepa Radić“ | Postojanje istorijske postavke i današnji pristup. Zgrada je identifikovana. | [Husino i otvoreni tragovi](../data/provere/lociranje.json#lociranje-husino-2026-10-16). |
-| Gornja Rijeka | Nova tačka posle najavljenog preseljenja prema groblju; ne vraćati stari parkovski položaj. | Raniji izvori i [pojedinačne odluke](../data/provere/odluke.json). |
-| Podoška, Monj, Donji Vrbljani, Omladinska pruga u Nemili, Lušci Palanka, Suhopolje | Identitet i obuhvat kompleksa; za dom i memorijalna namena. Sačuvani su odbijeni pokušaji. | [Odloženi kompleksi](../data/provere/lociranje.json#lociranje-kompleksi-2026-10-16). |
-| Pleterje, Dolenjske Toplice, Uršlja Gora i preostali slovenački kandidati | Tačka ili muzejska namena konkretnog objekta; na Uršljoj Gori razlikovati drugi objekat od ploče na domu. Slovenj Gradec je naknadno razrešen kao današnji gradski muzej. | [Husino](../data/provere/lociranje.json#lociranje-husino-2026-10-16), [Slovenj Gradec](../data/provere/lociranje.json#lociranje-muzej-slovenj-gradec-2026-10-18). |
-| Vučitrn, Cazin, Kneževo, Rakovačke Bare; Bogomila, Lazar Jauković | Položaj pravog objekta. Cazinski spomenik nije kuća Nurije Pozderca; kuća je već približno locirana. | [Prioritetni prolaz](../data/provere/lociranje.json#lociranje-prioritet-2026-10-16), [odluke](../data/provere/odluke.json). |
-| Palisad, sporni zid u Bečeju, bista u Kamenici; Lipovac kod Aleksinca | Identitet obeležja i podudaranje sa knjiškim opisom. Za Lipovac nije potvrđena veza sa belegom na Obloj glavi. | [Treći paket](../data/provere/wiki.json#wiki-propusti-paket3-2026-10-19), [peti paket](../data/provere/wiki.json#wiki-propusti-paket5-2026-10-19). |
-| Vučje, školski spomenik u Jablanici, Bojčinska šuma, Botoš, Slatina kod Šapca | Preciznija tačka samog objekta; postojeći približni položaj ne predstavljati kao precizan. | [Nastavak](../data/provere/wiki.json#wiki-propusti-nastavak-2026-10-19), [treći](../data/provere/wiki.json#wiki-propusti-paket3-2026-10-19) i [četvrti paket](../data/provere/wiki.json#wiki-propusti-paket4-2026-10-19). |
-| Zaton kod Šibenika | Dokaz opstanka. | [Hrvatska: rušenje i opstanak](#hrvatska-rušenje-i-opstanak). |
-| Borba/Obnova na Voždovcu i unutrašnje delo Nebojše Mitrića u Užicu | Zaseban identitet i položaj; Mitrićevo delo nije Anastasijevićev spomenik ispred muzeja. | [Hronologija skulpture](../data/provere/izvori.json#skulptura-hronologija-2026-10-18). |
+| Doli (Piva) | Položaj skulpture, umesto centroida kompleksa. Za Krvavec ne vraćati poznati pogrešni GPS. | [Kandidati](../data/provere/lociranje.json#lociranje-kandidati-2026-10-18). |
+| Gornji Podgradci, Dom „Lepa Radić“ | Postojanje istorijske postavke i današnji pristup. | [Husino i otvoreni tragovi](../data/provere/lociranje.json#lociranje-husino-2026-10-16). |
+| Gornja Rijeka | Nova tačka posle najavljenog preseljenja prema groblju. | [Odluke](../data/provere/odluke.json). |
+| Podoška, Monj, Omladinska pruga u Nemili, Lušci Palanka, Suhopolje | Identitet i obuhvat kompleksa; za dom i memorijalna namena. | [Odloženi kompleksi](../data/provere/lociranje.json#lociranje-kompleksi-2026-10-16). |
+| Pleterje, Dolenjske Toplice, Uršlja Gora i preostali slovenački kandidati | Tačka ili muzejska namena; na Uršljoj Gori razlikovati drugi objekat od ploče na domu. | [Husino](../data/provere/lociranje.json#lociranje-husino-2026-10-16). |
+| Vučitrn, Cazin, Kneževo, Rakovačke Bare; Bogomila, Lazar Jauković | Položaj pravog objekta. Cazinski spomenik nije kuća Nurije Pozderca. | [Prioritetni prolaz](../data/provere/lociranje.json#lociranje-prioritet-2026-10-16). |
+| Palisad, sporni zid u Bečeju, bista u Kamenici; Lipovac kod Aleksinca | Identitet obeležja; za Lipovac nije potvrđena veza sa belegom na Obloj glavi. | [Treći](../data/provere/wiki.json#wiki-propusti-paket3-2026-10-19) i [peti paket](../data/provere/wiki.json#wiki-propusti-paket5-2026-10-19). |
+| Vučje, školski spomenik u Jablanici, Slatina kod Šapca | Preciznija tačka objekta. | [Nastavak](../data/provere/wiki.json#wiki-propusti-nastavak-2026-10-19), [treći](../data/provere/wiki.json#wiki-propusti-paket3-2026-10-19) i [četvrti paket](../data/provere/wiki.json#wiki-propusti-paket4-2026-10-19). |
+| Unutrašnje delo Nebojše Mitrića u Užicu | Identitet i položaj; nije Anastasijevićev spomenik ispred muzeja. | [Hronologija skulpture](../data/provere/izvori.json#skulptura-hronologija-2026-10-18). |
+| Sredgora, Palača, Šćitarjevo, Mali Izvor, Samoš | Sredgora: izričito procenjena tačka; Palača: odnos starog i novog objekta; Samoš: nesaglasne brojke žrtava. | [Deveti](../data/provere/wiki.json#wiki-propusti-paket9-2026-10-19) i [deseti paket](../data/provere/wiki.json#wiki-propusti-paket10-2026-10-19). |
+| Darda, Padina, Pugled, Čukljenik, česma u Brodu | Darda: tačka pre preseljenja; Padina: moguć sudar biste i spomenika; Pugled: moguće dve celine; Čukljenik: NOB namena; Brod: Wiki povezuje model drugog objekta. | [Jedanaesti](../data/provere/wiki.json#wiki-propusti-paket11-2026-10-19) i [dvanaesti paket](../data/provere/wiki.json#wiki-propusti-paket12-2026-10-19). |
+| Petrinja (tri kartona), Kamanje, Popadija | Registar daje zamenske slike, a Geoportal grešku ili preširok obuhvat. | [Hrvatski registar](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-1-hr). |
+| Osijek, uklonjena dela | Istorijski položaji po Baliću: Park kulture na Bulevaru JNA, ulaz u Tvornicu šećera, uz Dravu, park donjogradskih kasarni. | [Ulice i parkovi](../data/provere/lociranje.json#lociranje-ulice-2026-10-20). |
 
 ## Korisne odluke o muzejima i složenim celinama
 
 | Objekat | Razrešen identitet ili ograničenje |
 |---|---|
-| Pula, Slovenj Gradec, Vis | Današnji muzeji povezani sa ustanovama iz starog kataloga. Visov marker označava tvrđavu Gospina Baterija, ne pojedinačnu prostoriju. |
-| Makarska, Vila Irena | Lokacija današnjeg izložbenog prostora je potvrđena; kontinuitet nekadašnje memorijalne zbirke nije utvrđen. |
-| Podgora, Spomen-dom | Istorijska muzejska lokacija, kasnije prenamenjena u turistički ured i kino. |
-| Novi Sad, Vojislava Ilića 15 | Nekadašnji muzej štampe je u postojećoj Partizanskoj bazi; bez drugog markera i bez tvrdnje da muzej danas radi. |
-| Beograd, Banjički venac 12 / Rajka Mitića 12 | Zgrada je naknadno locirana; muzej zatvoren 2000, zbirka u depou Muzeja grada Beograda. Stara prepreka sa nepotvrđenim kućnim brojem je razrešena. |
-| Ljubljana, Tiskarna Podmornica | Ista kuća na Cesti na Brdo 95; muzejska zbirka ili spominska soba nije potvrđena kao aktivna. |
-| Bugojno, Vila Gorica | Istorijski muzej „Tito u ovom kraju“, ruševine; sačuvani dokazi iz 2017. i o požaru 2026. |
-| Prohor Pčinjski, ASNOM | Istorijska soba i uklonjene ploče; izgubljena originalna ploča i privremena iz 2022. nisu dokaz trajno očuvanog muzeja. |
-| Jabuka kod Prijepolja | Zatvoreni muzej u kompleksu Boško Buha; zbirka je sačuvana u Muzeju u Prijepolju. |
-| Mlinište | Muzej partizanske pruge u bivšoj železničkoj stanici je približno lociran; tačan obris zgrade nije potvrđen. |
-| Manastir Lovnica | Muzej NOB Birač pripada istom manastirskom kompleksu i markeru spomen-groblja; rad muzeja nije potvrđen. |
-| Trnovski gozd, bolnica Pavla | Već povezana sa spomenikom na Hudem polju; ne vraćati radni duplikat. |
-| Banja Luka, Trg palih boraca | Spomenik i grupa bisti su različiti objekti. Jovo Bijelić, Ante Jakić, Rade Ličina, Šefket i Vahida Maglajlić i Danko Mitrov povezani su sa grupnim markerom; Kasim Hadžić ima zasebnu potvrđenu tačku. Bista Danka Mitrova u Vrbanji je drugi predmet provere. |
+| Pula, Slovenj Gradec, Vis | Današnji muzeji povezani sa ustanovama iz starog kataloga. Visov marker označava tvrđavu Gospina Baterija. |
+| Makarska, Vila Irena | Potvrđen je izložbeni prostor, ne i kontinuitet memorijalne zbirke. Nekadašnji Muzej revolucije je u palači Tonoli, zatvoren. |
+| Podgora, Spomen-dom | Istorijska lokacija, prenamenjena u turistički ured i kino. |
+| Novi Sad, Vojislava Ilića 15 | Nekadašnji muzej štampe je u postojećoj Partizanskoj bazi; bez drugog markera. |
+| Beograd, Banjički venac 12 / Rajka Mitića 12 | Muzej zatvoren 2000; zbirka u depou Muzeja grada Beograda. |
+| Ljubljana, Tiskarna Podmornica | Cesta na Brdo 95; zbirka nije potvrđena kao aktivna. |
+| Bugojno, Vila Gorica | Istorijski muzej „Tito u ovom kraju“, ruševine. |
+| Prohor Pčinjski, ASNOM | Istorijska soba i uklonjene ploče; nije dokaz trajno očuvanog muzeja. |
+| Jabuka kod Prijepolja | Zatvoreni muzej u kompleksu Boško Buha; zbirka u Muzeju u Prijepolju. |
+| Mlinište | Muzej partizanske pruge u bivšoj stanici, približno; obris zgrade nije potvrđen. |
+| Manastir Lovnica | Muzej NOB Birač pripada istom kompleksu i markeru spomen-groblja. |
+| Trnovski gozd, bolnica Pavla | Povezana sa spomenikom na Hudem polju; ne vraćati radni duplikat. |
+| Banja Luka, Trg palih boraca | Spomenik i grupa bisti su različiti objekti. Jovo Bijelić, Ante Jakić, Rade Ličina, Šefket i Vahida Maglajlić i Danko Mitrov su na grupnom markeru; Kasim Hadžić ima svoju tačku, a Mitrov u Vrbanji je drugi predmet. |
+| Drvar, Korčanica, Garavice | Kompleksi su razrešeni; ne unositi ponovo. |
 
-Dokazi: [Pula](../data/provere/lociranje.json#lociranje-muzej-pula-2026-10-18), [Slovenj Gradec](../data/provere/lociranje.json#lociranje-muzej-slovenj-gradec-2026-10-18), [Vis](../data/provere/lociranje.json#lociranje-muzej-vis-2026-10-18) i [pojedinačne odluke](../data/provere/odluke.json). Datum stare knjige ili fotografije ne potvrđuje današnji rad ustanove.
-
-## Evidencija provera
-
-| Obrađen skup | Izveštaji koje proveriti pre ponovnog rada |
-|---|---|
-| Približno lociranje u sela | [Prebačeni zapisi i izuzeci](../data/provere/lociranje.json#priblizno-sela-2026-10-18); proveriti i kasnije razrešene identitete. |
-| Približni zapisi naspram sačuvanih Wiki i OSM tačaka | [Offline prolaz 20.10.](../data/provere/lociranje.json#lociranje-priblizno-offline-2026-10-20): 11 preciziranih, 5 neodlučenih; ponoviti tek posle novog preuzimanja OSM-a ili Wiki-ja. |
-| Raniji ciljani prolazi | [Završni](../data/provere/lociranje.json#lociranje-zavrsni-prolaz-2026-10-16), [prioritetni](../data/provere/lociranje.json#lociranje-prioritet-2026-10-16), [muzeji](../data/provere/lociranje.json#lociranje-muzeji-2026-10-16), [Husino](../data/provere/lociranje.json#lociranje-husino-2026-10-16), [kompleksi](../data/provere/lociranje.json#lociranje-kompleksi-2026-10-16). |
-| Grobni zapisi | [Prvi](../data/provere/lociranje.json#lociranje-groblja-2026-10-18), [drugi](../data/provere/lociranje.json#lociranje-groblja-drugi-2026-10-18), [zbirni pregled](../data/provere/groblja.json#groblja-zbirni-pregled-2026-10-18), [preciziranje](../data/provere/groblja.json#groblja-preciziranje-2026-10-18), [gradovi i offline nastavci](../data/provere/groblja.json#groblja-gradovi-2026-10-18). |
-| Preskočeni Wiki parovi | [Prvi uzorak](../data/provere/wiki.json#wiki-propusti-2026-10-18), [nastavak](../data/provere/wiki.json#wiki-propusti-nastavak-2026-10-19), [treći](../data/provere/wiki.json#wiki-propusti-paket3-2026-10-19), [četvrti](../data/provere/wiki.json#wiki-propusti-paket4-2026-10-19), [peti](../data/provere/wiki.json#wiki-propusti-paket5-2026-10-19). |
-| Hrvatska, istorijsko rušenje | [Status i otvoreni slučajevi](#hrvatska-rušenje-i-opstanak); obustavljeni širi obim ne tumačiti kao aktivan nalog. |
-| Spisak bez lokacije naspram stranica Partisan Memorials Wiki i OSM-a (21–22.10.) | Na mapu prebačena 123 zapisa po tački stranice istog spomenika (CG 13, Srbija i Makedonija 82, ostale države 28) i šest po OSM-u; spojeno 48 duplikata. Otvoreno: 30 mogućih duplikata i sedam dvosmislenih parova, nespojeni bez provere. Odluke `*-bez-lokacije-xiwl-tacke-*`, `hr-bez-lokacije-osm-tacke-2026-10-22` i `rs-mk-duplikati-xiwl-spojeni-2026-10-22` u [evidenciji](../data/provere/odluke.json). |
-| Obrađenost izvora | [Izvori](IZVORI.md); potpuni prepis knjige nije potvrda svih tačaka ili opstanka. |
-
-Sedmi [Wiki paket od 20 kandidata](../data/provere/wiki.json#wiki-propusti-paket7-2026-10-19), 19.10.2026: precizirani Remete, Borčec, Dubrava, Hum na Sutli, Mazin i kneževska spomen-grobnica. Četiri kandidata su drugi ili već postojeći objekti, a deset ostaje odloženo; razlozi i tačke kandidata su u izveštaju. Stanja nisu menjana, naročito kod Mazina: potvrda istorijskog položaja nije potvrda obnove.
-
-Osmi [Wiki paket od 20 fotografisanih kandidata](../data/provere/wiki.json#wiki-propusti-paket8-2026-10-19), 19.10.2026: precizirani Lazovićev spomenik kod škole na Rudniku, Bojčićev spomenik u Staroj Pazovi, spomenik iz 1952. u Sirigu i česma iz 1952. u Ostri. Trinaest objekata već ima precizne markere; knjiški približni zapisi nisu automatski spojeni i ostaju za ciljano spajanje uz prenos veza. Jedan kandidat je drugi objekat, dva su odložena; svi razlozi i postojeći markeri su u izveštaju.
-
-Deveti [Wiki paket od 20 kandidata](../data/provere/wiki.json#wiki-propusti-paket9-2026-10-19), 19.10.2026: potvrđene tačne lokacije osam postojećih zapisa (Jazak, Moravac, Slavkovica, Stajićevo, Sveti Vid pri Cerknici, zagrebački Trg siječanjskih žrtava, Čenta i Golema Njiva). Sedam kandidata već ima precizan marker, jedan je drugi objekat, četiri su odložena. Sredgora ostaje približna zbog izričite napomene izvora; kod Palače nije potvrđen identitet starog i novog objekta, kod Šćitarjeva nije pregledana fotografija, a kod Malog Izvora položaj putničkog pina. U Moravcu je potvrđena postojeća tačka, bez pomeranja; stanja i ostali atributi nisu menjani.
-
-Deseti [Wiki paket od 20 kandidata](../data/provere/wiki.json#wiki-propusti-paket10-2026-10-19), 19.10.2026: potvrđene tačne lokacije Jermenovaca, Pršinog spomenika u Poljanici Bistranskoj, Kečaninovog spomenika u Sloboštini, Šurića i obeležja na Buku kod Svilajnca. Tri kandidata već imaju precizan marker, jedan je drugi objekat, jedanaest je odloženo. U Poljanici su ispravljeni mesto (Bistranska) i vrsta (statua), uz isti ID i sačuvano uklanjanje. Samoš ima nesaglasne brojke žrtava, Međa protivrečne tačke, a model Donje Lopušnje nema koordinate u opisu. Stanja i izvori nisu menjani.
-
-Dve uzastopne ture po 50 kandidata, [jedanaesta](../data/provere/wiki.json#wiki-propusti-paket11-2026-10-19) i [dvanaesta](../data/provere/wiki.json#wiki-propusti-paket12-2026-10-19), 19.10.2026: potvrđeno 13 tačnih lokacija (Banatski Dvor, Balinović, Dugo Polje kod Sokobanje, Kažani, Masurica, Zapađe, Gorina, Perast, Rsovac, Dećeve, Preslap, Bovan i Božica). Još 20 kandidata već ima precizan marker, 17 se odnosi na druge objekte, 48 je odloženo, a 2 nisu uparena. Upisane su samo tačke i uklonjena približnost; stanja, godine, autori i prvobitni izvori su sačuvani. Modeli bez GPS-a nisu precizna potvrda; za česmu u Brodu Wiki povezuje model Simenkovog mehaništa, a u Čukljeniku nije razrešena NOB namena. Darda ima staru tačku pre preseljenja; Padina mogući sudar podnožja biste i spomenika; Pugled nesaglasne tačke i moguće dve celine. Te slučajeve ponavljati samo uz novi konkretan dokaz. Ispravljeno kodiranje razmaka u pomoćnom slikovnom upitu; merodavni su ponovljeni odgovori, ne raniji lažni nedostajući naslovi.
+Dokazi: [Pula](../data/provere/lociranje.json#lociranje-muzej-pula-2026-10-18), [Slovenj Gradec](../data/provere/lociranje.json#lociranje-muzej-slovenj-gradec-2026-10-18), [Vis](../data/provere/lociranje.json#lociranje-muzej-vis-2026-10-18), [odluke](../data/provere/odluke.json).
 
 ## Hrvatska: rušenje i opstanak
 
-- **Šira provera opstanka je obustavljena po nalogu korisnika**; nastavak traži novu odluku o obimu, uz procenu rada i tokena. Dokazi po spomeniku: [49 unosa](../data/provere/hrvatska.json#hrvatska-49-2026-10-16), [trijaža ostalih](../data/provere/hrvatska.json#hrvatska-ostali-2026-10-16), [70 povezanih](../data/provere/hrvatska.json#hrvatska-povezani-70-2026-10-16), [pilot 20](../data/provere/hrvatska.json#hrvatska-pilot-20-2026-10-16), [Hrženjakove preskočene stavke](../data/provere/hrvatska.json#hrzenjak-preskoceni-2026-10-20); ranija istorija je u gitu (nekadašnji `docs/PROVERA_RUSENJA_HRVATSKA.md`).
-- Hrženjak 2002 (`data/knjige/hrzenjak-2002.json`, veza u `uparivanje`): srušeni i uklonjeni bez tačne tačke su u arhivi; od 916 stavki preskočenih bez potvrde opstanka 134 iz jedinstvenih sela su na mapi kao približne, a 28 sa našim spomenikom do 1,5 km čeka proveru duplikata (`hrzenjak-preskoceni-priblizni-2026-10-20` u odlukama).
-- Ne ponavljati: rangiranje „ostatka 792“ (prvo potvrđen knjiški par ili dojava sa terena, ne nagađanje po imenu sela); izbor sela samo po jedinstvenom imenu bez provere države (spisak naselja nema državu).
+- **Šira provera opstanka je obustavljena po nalogu korisnika**; nastavak traži novu odluku o obimu. Dokazi: [49 unosa](../data/provere/hrvatska.json#hrvatska-49-2026-10-16), [trijaža ostalih](../data/provere/hrvatska.json#hrvatska-ostali-2026-10-16), [70 povezanih](../data/provere/hrvatska.json#hrvatska-povezani-70-2026-10-16), [pilot 20](../data/provere/hrvatska.json#hrvatska-pilot-20-2026-10-16), [Hrženjakove preskočene stavke](../data/provere/hrvatska.json#hrzenjak-preskoceni-2026-10-20).
+- Hrženjak 2002 (`data/knjige/hrzenjak-2002.json`): srušeni i uklonjeni bez tačne tačke su u arhivi. Proveru duplikata čeka 28 stavki sa našim spomenikom do 1,5 km (`hrzenjak-preskoceni-priblizni-2026-10-20`).
+- Ne ponavljati rangiranje „ostatka 792“ bez knjiškog para ili dojave sa terena, ni izbor sela samo po jedinstvenom imenu bez provere države.
 
 | Otvoren slučaj | Poslednje poznato | Šta nedostaje |
 |---|---|---|
 | Garešnica, `garesnica` | [Vest](https://www.garesnica.garesnica.hr/index.php/vijesti/2275-sa-skupstine-garesnickih-antifasista.html) 31.3.2025: premeštanje ploča kod Doma zdravlja, parkovski spomenik postaje pozornica. | Dokaz izvršenih radova i tačka ploča. |
 | Krapanj, `krapanj` | Knjiga: rušenje 1992; [vest 2008](https://sabh.hr/wp-content/uploads/2021/05/Glas_broj_58.pdf): oštećena petokraka. | Datiran dokaz baš tog obeliska. |
-| Borovo naselje, `djeletovci-spomenik-nob` | Povučen zbog pogrešne tačke; obeležje iz 1946. postoji, [OSM kandidat](https://www.openstreetmap.org/node/2988662336) nije saglasan sa ortofotom. | Nezavisna tačka postolja. |
+| Borovo naselje, `djeletovci-spomenik-nob` | Povučen zbog pogrešne tačke; [OSM kandidat](https://www.openstreetmap.org/node/2988662336) nije saglasan sa ortofotom. | Nezavisna tačka postolja. |
 | Vinkovci, `vinkovci`; Županja, `zupanja-bivsi-spomenik-nob` | Povučeni kao nepotvrđeni; Vinkovci su mešali dva spomenika. | Kasniji dokaz postojanja i tačke. |
 | Zaton kod Šibenika | — | Dokaz opstanka. |
 
-## Šta ne ponavljati bez novog osnova
+## Evidencija provera
 
-- Početne Commons pretrage i slovenački/hrvatski slojevi Partizanstva već su lokalno poređeni sa bazom. Nastaviti samo od konkretnog nepregledanog kandidata ili novog izvora.
-- Neimenovani marker, centroid, ulaz u groblje ili položaj fotografa nisu nezavisna precizna tačka spomenika. Poznat pogrešan GPS Krvavca ne vraćati kao novi dokaz.
-- Razrešene komplekse Drvara, Korčanice i Garavica ne unositi ponovo. Za Dragočaj i Derventu proveriti zabeležene razloge odbijanja para.
+Pregledane ID-jeve preskočiti dok nema novog dokaza.
 
-## Pravila i održavanje
+| Obrađen skup | Izveštaji |
+|---|---|
+| Približno lociranje u sela | [Prebačeni i izuzeci](../data/provere/lociranje.json#priblizno-sela-2026-10-18), [selo po opštini](../data/provere/lociranje.json#lociranje-sela-opstina-2026-10-20), [zaseoci u BiH](../data/provere/lociranje.json#lociranje-zaseoci-geonames-2026-10-20), [ostale republike](../data/provere/lociranje.json#lociranje-sela-republike-2026-10-20). Gradovi nisu obuhvaćeni. |
+| Sačuvane Wiki i OSM tačke | [Približni](../data/provere/lociranje.json#lociranje-priblizno-offline-2026-10-20) i [bez lokacije](../data/provere/lociranje.json#lociranje-bez-offline-2026-10-20); ponoviti tek posle novog preuzimanja. |
+| Adrese sa jednim mestom, ulice, trgovi i parkovi | [Sidra iz adrese](../data/provere/lociranje.json#lociranje-sidra-2026-10-20), [ulice](../data/provere/lociranje.json#lociranje-ulice-2026-10-20). Otvoreno: Makedonija, jer Overpass nije odgovorio. Imena koja se poklapaju samo osnovom proveriti ručno. |
+| Google pretraga po nazivu | Ne ponavljati (korisnik, 20.10.2026): 1 tačka na 90 bisti, odnosno 1 na 73 važnija predmeta. [Proba](../data/provere/lociranje.json#google-biste-srbija-2026-10-20). |
+| Prioritetne grupe 23.10. | [Hrvatski registar](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-1-hr), [Leskovac](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-2-leskovac), [važniji](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji), [Makedonija](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-4-mk), [kuće heroja](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-5-kuce), [elaborati](../data/provere/lociranje.json#lociranje-prioriteti-2026-10-23-6-elaborati). |
+| Raniji ciljani prolazi | [Završni](../data/provere/lociranje.json#lociranje-zavrsni-prolaz-2026-10-16), [prioritetni](../data/provere/lociranje.json#lociranje-prioritet-2026-10-16), [muzeji](../data/provere/lociranje.json#lociranje-muzeji-2026-10-16), [Husino](../data/provere/lociranje.json#lociranje-husino-2026-10-16), [kompleksi](../data/provere/lociranje.json#lociranje-kompleksi-2026-10-16). |
+| Grobni zapisi | [Prvi](../data/provere/lociranje.json#lociranje-groblja-2026-10-18), [drugi](../data/provere/lociranje.json#lociranje-groblja-drugi-2026-10-18), [zbirni pregled](../data/provere/groblja.json#groblja-zbirni-pregled-2026-10-18), [preciziranje](../data/provere/groblja.json#groblja-preciziranje-2026-10-18), [gradovi](../data/provere/groblja.json#groblja-gradovi-2026-10-18). |
+| Preskočeni Wiki parovi | Prvi uzorak, nastavak i paketi 3–12 u [`wiki.json`](../data/provere/wiki.json), ključevi `wiki-propusti*`. |
+| Spisak bez lokacije naspram Wiki stranica i OSM-a | Ključevi `*-bez-lokacije-xiwl-tacke-*`, `hr-bez-lokacije-osm-tacke-2026-10-22` i `rs-mk-duplikati-xiwl-spojeni-2026-10-22`; srpski i makedonski sporni parovi su razrešavani u [33 identiteta](../data/provere/lociranje.json#identiteti-33-rs-mk-2026-10-26). |
+| Izbor važnijih kandidata | [Kriterijumi i isključeni predmeti](../data/provere/lociranje.json#kriterijumi-vaznosti-bez-neuspelih-2026-11-10). |
+| Identitet fotografija | [Provera sumnjivih parova](../data/provere/fotografije.json#fotografije-identitet-2026-10-26). Jasenak: datum druge akcije nije razrešen (ploča 15.9, bilten 16.9.1941). |
 
-Postupci su u [žetvi](../.claude/skills/spomenici-zetva/SKILL.md), [identitetu i stanju](../.claude/skills/spomenici-zetva/references/lociranje-i-stanje.md) i [proveri trajnih veza](../.claude/skills/spomenici-provera/SKILL.md#veze-radnih-zapisa-i-knjiga). Posle odobrenog rada ažurirati odgovarajući izveštaj i prepreku, umesto dodavanja dnevnika novih prolaza. Detaljna istorija i stari brojači ostaju u gitu.
+Za Dragočaj i Derventu proveriti zabeležene razloge odbijanja para. Titomenikova tačka Prilepa je u Berlinu.
+
+## Održavanje
+
+Postupci su u [žetvi](../.claude/skills/spomenici-zetva/SKILL.md), [identitetu i stanju](../.claude/skills/spomenici-zetva/references/lociranje-i-stanje.md) i [proveri trajnih veza](../.claude/skills/spomenici-provera/SKILL.md#veze-radnih-zapisa-i-knjiga). Posle rada izmeniti ili ukloniti odgovarajući otvoreni red; ishod ture i brojke idu u `data/provere/`, ne ovde.
