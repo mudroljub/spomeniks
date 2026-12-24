@@ -33,11 +33,13 @@ export const nestao = stanje => stanje === 'uklonjen'
 
 export const ruine = stanje => stanje === 'rusevine'
 
-export function mestoUrl({koordinate: {lat, lng}, googleCid}) {
+// Bez q= Google mape na Androidu ne stavljaju iglu na tačku, pa se kao odredište vidi obližnja radnja.
+export function mestoUrl(spomenik) {
+  const {koordinate: {lat, lng}, googleCid} = spomenik
   if (googleCid) return `https://maps.google.com/?cid=${googleCid}`
-  return /android/i.test(navigator.userAgent)
-    ? `geo:${lat},${lng}`
-    : `https://www.google.com/maps/place/${lat},${lng}`
+  if (!/android/i.test(navigator.userAgent)) return `https://www.google.com/maps/place/${lat},${lng}`
+  const naziv = encodeURIComponent((nazivSpomenika(spomenik) || spomenik.mesto).replace(/[()]/g, ''))
+  return `geo:${lat},${lng}?q=${lat},${lng}(${naziv})`
 }
 
 export function navigacijaUrl({lat, lng}) {

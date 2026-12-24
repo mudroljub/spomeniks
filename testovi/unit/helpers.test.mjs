@@ -51,7 +51,8 @@ test('mesto otvara Google mesto kad postoji, inače tačku prema uređaju', () =
   assert.equal(mestoUrl({koordinate, googleCid: '123'}), 'https://maps.google.com/?cid=123')
   assert.equal(mestoUrl({koordinate}), 'https://www.google.com/maps/place/44.1,20.2')
   postaviNavigator({userAgent: 'Mozilla/5.0 (Linux; Android 14)'})
-  assert.equal(mestoUrl({koordinate}), 'geo:44.1,20.2')
+  assert.equal(mestoUrl({koordinate, naziv: 'Bista (Tito)', mesto: 'Kraljevo'}), 'geo:44.1,20.2?q=44.1,20.2(Bista%20Tito)')
+  assert.equal(mestoUrl({koordinate, mesto: 'Kraljevo'}), 'geo:44.1,20.2?q=44.1,20.2(Kraljevo)')
   postaviNavigator()
 })
 

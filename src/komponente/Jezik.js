@@ -15,7 +15,7 @@ class Jezik extends HTMLElement {
           width: 44px;
           left: 10px;
           padding: 0;
-          top: calc(150px + var(--vrh));
+          top: calc(112px + var(--vrh));
         }
       </style>
       <button class="ikonica" id="jezik" title="${drugi === 'sh' ? 'Srpskohrvatski' : 'English'}">${drugi.toUpperCase()}</button>

@@ -418,7 +418,7 @@ const otvoriStanicu = marker => mapa.fire('izbor', {marker, izRute: true})
 const praviBroj = (marker, broj) => L
   .marker(marker.dajPoziciju(), {
     icon: L.divIcon({className: 'broj-stanice', html: broj, iconSize: [22, 22], iconAnchor: [-2, 20]}),
-    zIndexOffset: 2000,
+    zIndexOffset: 20000, // iznad svih slojeva iz slojSpomenika
   })
   .on('click', () => otvoriStanicu(marker))
 

@@ -35,7 +35,6 @@ const fajlovi = [
   'src/komponente/Lokator.js',
   'src/komponente/Najblizi.js',
   'src/komponente/Pretraga.js',
-  'src/komponente/PunEkran.js',
   'src/komponente/Ruta.js',
   'src/komponente/Slajder.js',
   'src/komponente/Slika.js',
@@ -62,7 +61,6 @@ const fajlovi = [
   ...['spomen-park', 'spomen-obelezje', 'spomen-cesma', 'spomen-groblje', 'groblje', 'muzej', 'spomen-kuca', 'spomen-ploca', 'reljef', 'bista', 'statua'].flatMap(tip =>
     ['postoji', 'rusevina', 'uklonjen'].map(stanje => `slike/markeri/${tip}-${stanje}.svg`)),
   'slike/ui/lokator.svg',
-  'slike/ui/punekran.svg',
   'slike/ikone/logo-192.png',
   'lib/leaflet/leaflet.css',
   'lib/leaflet/leaflet.js',

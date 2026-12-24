@@ -5,7 +5,8 @@ import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonic
 import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
 import {najmanjiZum, slojSpomenika} from '../utils/vaznost.js'
 
-const razmeraZuma = {6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8}
+const razmeraZuma = {6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
+const najveciZumRazmere = 15
 const razmeraVrste = {'spomen-park': 1.25, 'spomen-groblje': 1.25, bista: 0.8, 'spomen-obelezje': 0.6, 'spomen-cesma': 0.7, 'spomen-ploca': 0.6}
 
 const ikonice = {}
@@ -134,7 +135,7 @@ export default class Marker {
 
   // u suženoj pretrazi ikonice se ne smanjuju po zumu i vrsti, da se svaki rezultat vidi
   razmeraNa(zum, suzeno = false) {
-    const razmera = (razmeraZuma[zum] || 1) * this.razmera
+    const razmera = (razmeraZuma[Math.min(zum, najveciZumRazmere)] || 1) * this.razmera
     return suzeno ? Math.max(razmera, 1) : razmera
   }
 

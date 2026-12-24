@@ -20419,15 +20419,6 @@
     "adresa": "Spomenik palim 1941-1945. U borbama za konačno oslobođenje poginulo je sedamnaest boraca iz sela."
   },
   {
-    "id": "popovica-spomenik-palim-1941-1945",
-    "mesto": "Popovica",
-    "naziv": "Spomenik palim 1941-1945",
-    "godina": "1960",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "adresa": "Spomenik palim 1941-1945. na mestu gde je 1941. godine održan partizanski zbor na kome su meštani pozvani u borbu protiv okupatora. Podignut 1960. godine."
-  },
-  {
     "id": "prahovo-spomenik-palim-borcima-nor-a-1941-1945",
     "mesto": "Prahovo",
     "naziv": "Spomenik „Palim borcima NOR-a 1941-1945“",
@@ -21928,14 +21919,6 @@
     "vrsta": "bista",
     "drzava": "Serbia",
     "adresa": "Bista Momčila Popovića, narodnog heroja ispred zgrade osnovne škole koja nosi njegovo ime. Postavljena 1978. godine. Vajar S. Stojanović."
-  },
-  {
-    "id": "beocin-selo-spomenik-palim-1941-1945",
-    "mesto": "Beočin Selo",
-    "naziv": "Spomenik palim 1941-1945",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "adresa": "Spomenik palim 1941-1945."
   },
   {
     "id": "susare-spomenik-palim-1941-1945",
@@ -23763,13 +23746,6 @@
     "mesto": "Kobilje",
     "naziv": "Spomenik NOB",
     "godina": "1979",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "kovilj-spomenik-nob",
-    "mesto": "Kovilj",
-    "naziv": "Spomenik NOB",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia"
   },
@@ -28210,28 +28186,16 @@
     "drzava": "Serbia"
   },
   {
-    "id": "bukovac-spomen-skola-palim-1941-1945",
-    "mesto": "Bukovac",
-    "naziv": "Spomen-škola palim 1941-1945",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
     "id": "sremska-kamenica-kameni-beleg",
     "mesto": "Sremska Kamenica",
     "naziv": "Kameni beleg",
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "sremski-karlovci-kameni-beleg-na-strazilovu",
-    "mesto": "Sremski Karlovci",
-    "naziv": "Kameni beleg na Stražilovu",
-    "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
-    "slika": "slike/bez-lokacije/sremski-karlovci-kameni-beleg-na-strazilovu.webp",
-    "slikaPotpis": "Micki, CC BY-SA 3.0",
-    "slikaOdnos": 0.749
+    "adresa": "Kod Paragova",
+    "opis": {
+      "sh": "Obeležava mesto odakle su fašisti u decembru 1943. odveli na stratište uhapšene meštane Sremske Kamenice i radnike iz kamenoloma.",
+      "en": "Marks the place from which fascists took arrested residents of Sremska Kamenica and quarry workers to their execution in December 1943."
+    }
   },
   {
     "id": "ada-spomenik-jevrejskim-zrtvama-na-gradskom-groblj",
@@ -28992,13 +28956,6 @@
     "naziv": "Skulptura",
     "godina": "1971",
     "autor": "Pavle Radovanović",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "mosorin-kameni-beleg-s-natpisom-nedaleko-od-0b0i-m",
-    "mesto": "Mošorin",
-    "naziv": "Kameni beleg",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia"
   },
@@ -37904,16 +37861,6 @@
     "adresa": "Istorijska zgrada Prvog zasedanja; zaseban objekat od Spomen-doma iz 1973."
   },
   {
-    "id": "rakovac-spomenik-palim-1941-1945",
-    "mesto": "Rakovac",
-    "slika": "slike/bez-lokacije/rakovac-spomenik-palim-1941-1945.webp",
-    "slikaOdnos": 0.749,
-    "slikaPotpis": "Micki, CC BY-SA 3.0",
-    "naziv": "Spomenik palim 1941-1945",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
     "id": "novi-grad-sarajevo-spomen-kosturnica",
     "mesto": "Sarajevo (Novi Grad)",
     "naziv": "Spomen-kosturnica žrtava fašističkog terora",
@@ -39068,6 +39015,20 @@
     "naziv": "Bista Stevice Jovanovića",
     "godina": "1974",
     "posveta": "Stevica Jovanović",
+    "vrsta": "bista",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "novi-sad-bista-radivoja-cirpanova",
+    "mesto": "Novi Sad",
+    "adresa": "Hol Radničkog univerziteta „Radivoj Ćirpanov“, Vojvođanskih brigada 7 (podatak iz 1981; zgrada je izgorela 2000. i obnovljena kao poslovna).",
+    "naziv": "Bista Radivoja Ćirpanova",
+    "nazivEn": "Bust of Radivoj Ćirpanov",
+    "godina": "1969",
+    "autor": "Jovan Soldatović",
+    "posveta": [
+      "Q10959665"
+    ],
     "vrsta": "bista",
     "drzava": "Serbia"
   }

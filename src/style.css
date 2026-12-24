@@ -46,7 +46,7 @@ h1 {
 }
 
 .leaflet-control-container {
-  top: calc(50px + var(--vrh));
+  top: var(--vrh);
   position: absolute;
 }
 

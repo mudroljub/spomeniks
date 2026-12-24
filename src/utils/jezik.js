@@ -143,7 +143,6 @@ const tekstovi = {
   podaciDelimicni: {sh: 'Prikazan je samo deo spomenika. Proveri vezu i otvori stranicu ponovo.', en: 'Only some monuments are shown. Check your connection and reload the page.'},
   filtriraniRezultati: {sh: 'Prema pretrazi i filterima', en: 'Matching search and filters'},
   locirajMe: {sh: 'Lociraj me', en: 'Locate me'},
-  punEkran: {sh: 'Pun ekran', en: 'Full screen'},
 }
 
 export const t = (kljuc, ...vrednosti) => {

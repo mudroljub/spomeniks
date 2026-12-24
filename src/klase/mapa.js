@@ -17,6 +17,22 @@ const konfigMape = {
 
 export const mapa = L.map('mapa', konfigMape)
 
+// Leaflet dopušta pomak po osi na kojoj prikaz već obuhvata celu oblast.
+mapa.on('dragstart', () => {
+  const ogranicenje = mapa.dragging._offsetLimit
+  if (!ogranicenje) return
+
+  const granice = L.latLngBounds(mapa.options.maxBounds)
+  const obuhvat = mapa.project(granice.getSouthEast()).subtract(mapa.project(granice.getNorthWest()))
+  const prikaz = mapa.getSize()
+  for (const osa of ['x', 'y']) {
+    if (prikaz[osa] <= obuhvat[osa]) continue
+    const sredina = Math.round((ogranicenje.min[osa] + ogranicenje.max[osa]) / 2)
+    ogranicenje.min[osa] = sredina
+    ogranicenje.max[osa] = sredina
+  }
+})
+
 const pragZuma = 40
 let zbirZuma = 0
 
@@ -31,6 +47,22 @@ mapa.getContainer().addEventListener('wheel', e => {
   mapa.setZoomAround(tacka, mapa.getZoom() + (zbirZuma < 0 ? 1 : -1))
   zbirZuma = 0
 }, {passive: false})
+
+// Leaflet odbacuje zum dok traje animacija prethodnog, pa se brzi dodiri na + i − pamte i izvrše posle nje
+let animiraZum = false
+let zapamceniKoraci = 0
+mapa.on('zoomanim', () => { animiraZum = true })
+mapa.on('zoomend', () => {
+  animiraZum = false
+  if (!zapamceniKoraci) return
+  const zum = mapa.getZoom() + zapamceniKoraci
+  zapamceniKoraci = 0
+  mapa.setZoom(zum)
+})
+mapa.zoomControl.getContainer().addEventListener('click', ({target}) => {
+  const dugme = target instanceof Element && target.closest('a')
+  if (animiraZum && dugme) zapamceniKoraci += dugme.matches('.leaflet-control-zoom-in') ? 1 : -1
+}, true)
 
 mapa.createPane('korisnik').style.zIndex = 650
 

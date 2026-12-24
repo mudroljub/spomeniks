@@ -80950,5 +80950,499 @@
       "zagreb-nosenje-ranjenika": "Partisan Memorials Wiki daje 45.818541, 15.984712, oko 130 m od naše tačke; nije menjano.",
       "ploce-koje-nisu-unete": "Žitnjak 20 (OSM 11582780844; knjiga je vodi kao uklonjenu) i ploča Društva novinara iz 1966. (OSM 4453421497, Panoramax fotografija)."
     }
+  },
+  {
+    "odluka": "dopuna-novi-sad-2026-12-23",
+    "datum": "2026-12-23",
+    "ishod": "8 fotografija, 2 zapisa sa spiska bez lokacije na mapu, 2 novih na mapi, 1 nov bez lokacije, 5 spojenih duplikata, 1 uklonjen u arhivu",
+    "izvori": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=122",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=123",
+      "https://www.vojvodina.cafe/showthread.php/10753-Naša-spomen-obeležja",
+      "https://novisad.travel/wp-content/uploads/2024/12/Mapa-Ustanicka-Fruska-gora-CIR-2024.pdf",
+      "https://nsreporter.rs/2022/11/obelezen-dan-stepanoviceva/",
+      "https://telepapatija.wordpress.com/wp-content/uploads/2021/05/05-kac.jpg",
+      "https://www.zzzskgns.rs/2018/10/17/obnova-spomen-kuce-ilije-nesina-u-kovilju/",
+      "https://vojvodjanskinovinar.rs/uncategorized/ljudi-s-tri-oka-55-branko-bajic-z-i-v-o-t-z-a-s-l-o-b-o-d-u/",
+      "https://www.021.rs/novi-sad/vesti/340200/otkriven-spomenik-palim-borcima-novosadskim-jevrejima-u-borbi-protiv-fasizma",
+      "https://sr.wikipedia.org/wiki/ОШ_„22._август”_Буковац",
+      "https://www.openstreetmap.org/",
+      "https://commons.wikimedia.org/wiki/File:Спомен_крст_жртвама_фашизма_у_2_св_рату.JPG",
+      "https://commons.wikimedia.org/wiki/File:Bista_Branka_Bajića.jpg",
+      "https://commons.wikimedia.org/wiki/File:Родна_кућа_Илије_Нешина_у_Ковиљу.jpg",
+      "https://commons.wikimedia.org/wiki/File:Споменик_на_месту_погибије_Илије_Нешина.jpg",
+      "https://commons.wikimedia.org/wiki/File:Spomenik_u_Rakovcu.JPG",
+      "https://commons.wikimedia.org/wiki/File:Spomenik_na_Stražilovu.JPG"
+    ],
+    "noviZapisi": [
+      {
+        "id": "novi-sad-almasko-groblje-spomen-krst",
+        "koordinate": {
+          "lat": 45.269,
+          "lng": 19.8276
+        },
+        "priblizno": true,
+        "mesto": "Novi Sad",
+        "adresa": "Almaško groblje, uz zapadnu ogradu",
+        "izvor": "https://commons.wikimedia.org/wiki/File:Спомен_крст_жртвама_фашизма_у_2_св_рату.JPG",
+        "naziv": "Spomen-krst žrtvama fašizma",
+        "nazivEn": "Memorial Cross to the Victims of Fascism",
+        "opis": {
+          "sh": "Posvećeno žrtvama fašizma sahranjenim na Almaškom groblju 1941-1944. Krst je ranije stajao u gradu, a posvetu je 1956. dodala Srpska pravoslavna crkvena opština.",
+          "en": "Dedicated to the victims of fascism buried in the Almaš Cemetery in 1941–1944. The cross previously stood in the town; the Serbian Orthodox parish added the dedication in 1956."
+        },
+        "godina": "1956",
+        "natpis": "ЖРТВАМА ФАШИЗМА САХРАЊЕНИМ НА ОВОМ ГРОБЉУ 1941-1944\nСРПСКА ПРАВОСЛАВНА ЦРКВЕНА ОПШТИНА У НОВОМ САДУ\n1956 г.",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "slika": "slike/spomenici/novi-sad-almasko-groblje-spomen-krst.webp",
+        "slikaPotpis": "Saskafoto, CC BY-SA 3.0",
+        "slikaOdnos": 0.669,
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Спомен_крст_жртвама_фашизма_у_2_св_рату.JPG"
+      },
+      {
+        "id": "novi-sad-sinagoga-spomenik-palim-jevrejima",
+        "koordinate": {
+          "lat": 45.2531417,
+          "lng": 19.8404511
+        },
+        "mesto": "Novi Sad",
+        "adresa": "Dvorište Sinagoge, Jevrejska 9",
+        "izvor": "https://www.021.rs/novi-sad/vesti/340200/otkriven-spomenik-palim-borcima-novosadskim-jevrejima-u-borbi-protiv-fasizma",
+        "naziv": "Spomenik palim novosadskim Jevrejima",
+        "nazivEn": "Monument to the Fallen Jews of Novi Sad",
+        "opis": {
+          "sh": "Posvećeno novosadskim Jevrejima palim u partizanima. Na granitnoj ploči sa Davidovom zvezdom uklesana su 92 imena.",
+          "en": "Dedicated to the Jews of Novi Sad who fell fighting with the Partisans. The granite slab with a Star of David bears 92 names."
+        },
+        "godina": "2023",
+        "natpis": "Jevreji Novog Sada poginuli u otporu protiv fašizma 1941-1945",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      {
+        "id": "novi-sad-bista-radivoja-cirpanova",
+        "mesto": "Novi Sad",
+        "adresa": "Hol Radničkog univerziteta „Radivoj Ćirpanov“, Vojvođanskih brigada 7 (podatak iz 1981; zgrada je izgorela 2000. i obnovljena kao poslovna).",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=122",
+        "naziv": "Bista Radivoja Ćirpanova",
+        "nazivEn": "Bust of Radivoj Ćirpanov",
+        "godina": "1969",
+        "autor": "Jovan Soldatović",
+        "posveta": [
+          "Q10959665"
+        ],
+        "vrsta": "bista",
+        "drzava": "Serbia"
+      }
+    ],
+    "spojeni": {
+      "sremski-karlovci-kameni-beleg-na-strazilovu": {
+        "u": "sremski-karlovci-2",
+        "zapis": {
+          "id": "sremski-karlovci-kameni-beleg-na-strazilovu",
+          "mesto": "Sremski Karlovci",
+          "naziv": "Kameni beleg na Stražilovu",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "slika": "slike/bez-lokacije/sremski-karlovci-kameni-beleg-na-strazilovu.webp",
+          "slikaPotpis": "Micki, CC BY-SA 3.0",
+          "slikaOdnos": 0.749
+        }
+      },
+      "rakovac-spomenik-palim-1941-1945": {
+        "u": "rakovac",
+        "zapis": {
+          "id": "rakovac-spomenik-palim-1941-1945",
+          "mesto": "Rakovac",
+          "slika": "slike/bez-lokacije/rakovac-spomenik-palim-1941-1945.webp",
+          "slikaOdnos": 0.749,
+          "slikaPotpis": "Micki, CC BY-SA 3.0",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia"
+        }
+      },
+      "popovica-spomenik-palim-1941-1945": {
+        "u": "popovica-spomenik-nob",
+        "zapis": {
+          "id": "popovica-spomenik-palim-1941-1945",
+          "mesto": "Popovica",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1960",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "Spomenik palim 1941-1945. na mestu gde je 1941. godine održan partizanski zbor na kome su meštani pozvani u borbu protiv okupatora. Podignut 1960. godine."
+        }
+      },
+      "beocin-selo-spomenik-palim-1941-1945": {
+        "u": "beocin",
+        "zapis": {
+          "id": "beocin-selo-spomenik-palim-1941-1945",
+          "mesto": "Beočin Selo",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "Spomenik palim 1941-1945."
+        }
+      },
+      "mosorin-kameni-beleg-s-natpisom-nedaleko-od-0b0i-m": {
+        "u": "mosorin-spomenik-nob",
+        "zapis": {
+          "id": "mosorin-kameni-beleg-s-natpisom-nedaleko-od-0b0i-m",
+          "mesto": "Mošorin",
+          "naziv": "Kameni beleg",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia"
+        }
+      }
+    },
+    "izmene": {
+      "ledinci": {
+        "pre": {
+          "autor": "Pavle Radovanović",
+          "adresa": null
+        },
+        "posle": {
+          "autor": "Pavle Radovanović & Miroslav Krstonošić",
+          "adresa": "Park u središtu Novih Ledinaca"
+        }
+      },
+      "rakovac": {
+        "pre": {
+          "slika": "slike/spomenici/rakovac.webp",
+          "slikaPotpis": "Wikimedia Commons"
+        },
+        "posle": {
+          "slika": "slike/spomenici/rakovac.webp",
+          "slikaPotpis": "Micki, CC BY-SA 3.0"
+        }
+      },
+      "beocin": {
+        "pre": {
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "adresa": "Mali trg na račvanju puta, pored Kozarskog potoka",
+          "opis": {
+            "sh": "Posvećeno borcima i žrtvama fašističkog terora iz Beočin Sela, čija su imena na bronzanim pločama sa sve četiri strane postolja.",
+            "en": "Dedicated to the fighters and victims of fascist terror from Beočin Selo, whose names appear on bronze plaques on all four sides of the pedestal."
+          }
+        }
+      },
+      "kovilj-rodna-kuca-ilije-nesina": {
+        "pre": {
+          "adresa": null,
+          "godina": null,
+          "posveta": null,
+          "opis": {
+            "sh": "Rodna kuća Ilije Nešina, zaštićena kao spomenik kulture.",
+            "en": "Birth house of Ilija Nešin, protected as a cultural monument."
+          },
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "adresa": "Braće Vukov 1",
+          "godina": "1981",
+          "posveta": [
+            "Q142272209"
+          ],
+          "opis": {
+            "sh": "Kuća u kojoj je rođen Ilija Nešin, student medicine i organizator otpora u Šajkaškoj, i u kojoj je 1940. osnovana prva organizacija SKOJ-a u selu. Kao spomen-zbirka otvorena je 1981, a krov je obnovljen 2018.",
+            "en": "Birthplace of Ilija Nešin, a medical student who organised the resistance in the Šajkaška region; the village’s first Communist Youth League branch was founded here in 1940. It opened as a memorial collection in 1981 and its roof was restored in 2018."
+          },
+          "slika": "slike/spomenici/kovilj-rodna-kuca-ilije-nesina.webp",
+          "slikaPotpis": "PredZoru, CC0"
+        }
+      },
+      "sremski-karlovci-2": {
+        "pre": {
+          "adresa": null,
+          "izvor": null,
+          "opis": null,
+          "natpis": null,
+          "slika": "slike/spomenici/sremski-karlovci-2.webp",
+          "slikaPotpis": "Google Maps"
+        },
+        "posle": {
+          "adresa": "Na Stražilovu, na Fruškoj gori",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=123",
+          "opis": {
+            "sh": "Posvećeno partizanima Nikoli Vojnoviću i Lazaru Radosavljeviću, poginulim ovde 25. avgusta 1942. tokom nemačke ofanzive na Frušku goru. Na ploči su uklesani partizan i stihovi Branka Radičevića.",
+            "en": "Dedicated to the Partisans Nikola Vojnović and Lazar Radosavljević, killed here on 25 August 1942 during the German offensive on Fruška Gora. The plaque bears an engraved Partisan and verses by Branko Radičević."
+          },
+          "natpis": "ДАЛИ ЖИВОТ ЗА ДОМОВИНУ У БОРБИ ПРОТИВ НЕМАЦА 25.VIII.1942 г.\nВОЈНОВИЋ НИКОЛА\nРАДОСАВЉЕВИЋ ЛАЗАР\n\nКућа моја чарна гора\nА постеља камен ови\nМоја браћа све од скора\nАли сами соколови\nС њима с' винем с ове горе\nКао муња на злотворе\nБранко\n\nСАВЕЗ БОРАЦА СР. КАРЛОВЦИ 4.X.1953.",
+          "slika": "slike/spomenici/sremski-karlovci-2.webp",
+          "slikaPotpis": "Micki, CC BY-SA 3.0"
+        }
+      },
+      "kovilj": {
+        "pre": {
+          "godina": null,
+          "opis": null
+        },
+        "posle": {
+          "godina": "1954",
+          "opis": {
+            "sh": "Posvećeno borcima i žrtvama fašizma iz Kovilja.",
+            "en": "Dedicated to the fighters and victims of fascism from Kovilj."
+          }
+        }
+      },
+      "futog-veternik-spomenik-palim-borcima": {
+        "pre": {
+          "godina": "1973",
+          "autor": "Pavle Radovanović & Miroslav Krstonošić",
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "godina": null,
+          "autor": null,
+          "adresa": "Ispred mesne kancelarije u Veterniku",
+          "opis": {
+            "sh": "Posvećeno palima u Balkanskim ratovima, Prvom i Drugom svetskom ratu.",
+            "en": "Dedicated to those who fell in the Balkan Wars and the First and Second World Wars."
+          }
+        }
+      },
+      "novi-sad-pervazovo-naselje-partizanska-baza": {
+        "pre": {
+          "adresa": null,
+          "opis": {
+            "sh": "Partizanska baza bila je uređena kao Muzej štampe NOB Vojvodine.",
+            "en": "The Partisan base formerly housed the Museum of Vojvodina’s National Liberation War Press."
+          }
+        },
+        "posle": {
+          "adresa": "Vojislava Ilića 15",
+          "opis": {
+            "sh": "Ilegalna partijska baza sa štamparijom, koju su mađarski fašisti otkrili i napali u noći 18/19. novembra 1942; tada je poginuo Branko Bajić. Kasnije je uređena kao Muzej štampe NOB Vojvodine.",
+            "en": "An underground Party base with a printing press, discovered and attacked by Hungarian fascists on the night of 18–19 November 1942, when Branko Bajić was killed. It later housed the Museum of Vojvodina’s National Liberation War Press."
+          }
+        }
+      },
+      "kac-spomenik-palim-borcima": {
+        "pre": {
+          "adresa": null,
+          "opis": null,
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "adresa": "U središtu sela, preko puta crkve",
+          "opis": {
+            "sh": "Posvećeno palim borcima iz Kaća. Na obelisku je reljef sa likom partizanke, a na poleđini su Zmajevi stihovi.",
+            "en": "Dedicated to the fallen fighters of Kać. The obelisk carries a relief of a woman Partisan, with verses by the poet Jovan Jovanović Zmaj on the back."
+          },
+          "slika": "slike/spomenici/kac-spomenik-palim-borcima.webp",
+          "slikaPotpis": "Telepapatija"
+        }
+      },
+      "mosorin-spomenik-nob": {
+        "pre": {
+          "naziv": "Spomenik NOB",
+          "nazivEn": "WWII Monument",
+          "adresa": null,
+          "posveta": null,
+          "opis": null,
+          "natpis": null,
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "naziv": "Spomenik Iliji Nešinu",
+          "nazivEn": "Monument to Ilija Nešin",
+          "adresa": "Pored puta Šajkaš–Mošorin, u podnožju Titelskog brega",
+          "posveta": [
+            "Q142272209"
+          ],
+          "opis": {
+            "sh": "Posvećeno Iliji Nešinu, studentu medicine iz Kovilja i organizatoru otpora u Šajkaškoj, koji je blizu ovog mesta poginuo 2. avgusta 1942, na svoj 25. rođendan.",
+            "en": "Dedicated to Ilija Nešin, a medical student from Kovilj and resistance organiser in the Šajkaška region, who was killed near this spot on 2 August 1942, his 25th birthday."
+          },
+          "natpis": "НЕДАЛЕКО ОД ОВОГ МЕСТА СЛУЖЕЋИ ПАРТИЈИ И НАРОДУ ЖРТВОВАО ЈЕ СВОЈ ЖИВОТ 1942 ГОДИНЕ ИЛИЈА НЕШИН СТУДЕНТ МЕДИЦИНЕ ИЗ КОВИЉА.\n2-VIII-1959\nОПШТИНСКИ ОДБОР САВЕЗА БОРАЦА КОВИЉ",
+          "slika": "slike/spomenici/mosorin-spomenik-nob.webp",
+          "slikaPotpis": "PredZoru, CC0"
+        }
+      },
+      "petrovaradin-spomen-grobnica": {
+        "pre": {
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "adresa": "Mesno groblje",
+          "opis": {
+            "sh": "Posvećeno grupi mladih učesnika diverzantskih akcija, koji su odvedeni u vukovarski zatvor i pogubljeni 19. oktobra 1941.",
+            "en": "Dedicated to a group of young saboteurs who were taken to Vukovar prison and executed on 19 October 1941."
+          }
+        }
+      },
+      "popovica-spomenik-nob": {
+        "pre": {
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "adresa": "Na trgu u središtu sela",
+          "opis": {
+            "sh": "Na mestu gde je 1941. održan partizanski zbor na kome su meštani pozvani u borbu protiv okupatora.",
+            "en": "On the spot where a Partisan rally in 1941 called on the villagers to fight the occupiers."
+          }
+        }
+      },
+      "stepanovicevo-spomenik-nob": {
+        "pre": {
+          "naziv": "Spomenik NOB",
+          "nazivEn": "WWII Monument",
+          "adresa": null,
+          "autor": null,
+          "opis": null,
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "naziv": "Spomenik „Tri generacije“",
+          "nazivEn": "Three Generations Monument",
+          "adresa": "Plato ispred Doma kulture",
+          "autor": "R. Radovanović & D. Kiridžić",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkom ratu 1941-1945. Skulptura prikazuje tri generacije: dedu, partizana i unuka.",
+            "en": "Dedicated to those who fell in the liberation war of 1941–1945. The sculpture shows three generations: a grandfather, a Partisan and a grandson."
+          },
+          "slika": "slike/spomenici/stepanovicevo-spomenik-nob.webp",
+          "slikaPotpis": "nsreporter.rs"
+        }
+      },
+      "novi-sad-bista-branka-bajica": {
+        "pre": {
+          "autor": "B. Košelj",
+          "posveta": "Branko Bajić",
+          "stanje": null,
+          "stanjeIzvor": null,
+          "adresa": "U zgradi kino-kluba, Trg Lenjina 10 (podatak iz 1981; današnji naziv trga nije utvrđen).",
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "autor": "Boris Kešelj",
+          "posveta": [
+            "Q12749304"
+          ],
+          "stanje": "uklonjen",
+          "stanjeIzvor": {
+            "naziv": "Vojvođanski novinar",
+            "godina": 2019,
+            "url": "https://vojvodjanskinovinar.rs/uncategorized/ljudi-s-tri-oka-55-branko-bajic-z-i-v-o-t-z-a-s-l-o-b-o-d-u/"
+          },
+          "adresa": "Bila je u Fotogaleriji kluba „Branko Bajić“, Trg Lenjina 10; klub je ugašen 1993.",
+          "slika": "slike/arhiva/novi-sad-bista-branka-bajica.webp",
+          "slikaPotpis": "ImagoNS, CC BY-SA 4.0"
+        }
+      },
+      "novi-sad-bista-otmara-majera": {
+        "pre": {
+          "posveta": "Otmar Majer"
+        },
+        "posle": {
+          "posveta": [
+            "Q16116316"
+          ]
+        }
+      },
+      "novi-sad-reljef-vere-pavlovic": {
+        "pre": {
+          "posveta": "Vera Pavlović"
+        },
+        "posle": {
+          "posveta": null
+        }
+      },
+      "kovilj-spomenik-nob": {
+        "pre": {
+          "koordinate": null,
+          "priblizno": null,
+          "naziv": "Spomenik NOB",
+          "nazivEn": null,
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 45.1922732,
+            "lng": 20.0682487
+          },
+          "priblizno": true,
+          "naziv": "Kameni beleg na Arkanju",
+          "nazivEn": "Stone Marker at Arkanj",
+          "adresa": "Pored čarde „Na kraj sveta“ na Arkanju, Koviljski rit",
+          "opis": {
+            "sh": "Obeležava mesto sa kog su se bačke partizanske grupe od 1943. prebacivale preko Dunava u Srem.",
+            "en": "Marks the place from which Partisan groups from Bačka crossed the Danube into Srem from 1943."
+          }
+        }
+      },
+      "bukovac-spomen-skola-palim-1941-1945": {
+        "pre": {
+          "koordinate": null,
+          "adresa": null,
+          "nazivEn": null,
+          "godina": null,
+          "autor": null,
+          "opis": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 45.19657,
+            "lng": 19.89283
+          },
+          "adresa": "Osnovna škola „22. avgust“, Trg žrtava genocida 1",
+          "nazivEn": "Memorial School to the Fallen of 1941–1945",
+          "godina": "1973",
+          "autor": "Jovan Soldatović",
+          "opis": {
+            "sh": "Posvećeno stradalim Bukovčanima. Škola sa reljefima i spomen-parkom nosi ime po 22. avgustu 1942, danu stradanja sela.",
+            "en": "Dedicated to the people of Bukovac who lost their lives. The school, with its reliefs and memorial garden, is named after 22 August 1942, the day the village suffered."
+          }
+        }
+      },
+      "sremska-kamenica-kameni-beleg": {
+        "pre": {
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "adresa": "Kod Paragova",
+          "opis": {
+            "sh": "Obeležava mesto odakle su fašisti u decembru 1943. odveli na stratište uhapšene meštane Sremske Kamenice i radnike iz kamenoloma.",
+            "en": "Marks the place from which fascists took arrested residents of Sremska Kamenica and quarry workers to their execution in December 1943."
+          }
+        }
+      }
+    },
+    "dokaz": {
+      "sremski-karlovci-2": "OSM čvor 6681278726 i Commons fotografija imaju isti natpis (Vojnović, Radosavljević, 25. VIII 1942, 4. X 1953). Ranija Google fotografija prikazivala je grob Branka Radičevića.",
+      "rakovac": "GPS fotografije Spomenik u Rakovcu.JPG (45.1809, 19.77107) i turistička karta „Ustanička Fruška gora“ (2024) pokazuju da betonske vertikale pripadaju memorijalu Kamenolom. Ranija slika imala je vodeni žig fruskac.net.",
+      "beocin": "Popović-Žuma (PDF 127) navodi u Beočin Selu jedan spomenik; forumski opis i fotografije prikazuju isti.",
+      "popovica-spomenik-nob": "Popović-Žuma (PDF 31) navodi Popovicu među selima opštine Negotin, godina 1960; ista kao u Partisan Memorials Wiki.",
+      "mosorin-spomenik-nob": "Natpis sa fotografije (2. VIII 1959) isti je kao u registru (PDF 145) za kameni beleg bez lokacije; položaj uz put Šajkaš–Mošorin potvrđuju forum vojvodina.cafe i Partisan Memorials Wiki.",
+      "futog-veternik-spomenik-palim-borcima": "Godina 1973 i autori Radovanović i Krstonošić u registru (PDF 123, str. 245) pripadaju Ledincima, ne Veterniku; za Veternik je navedena samo ploča.",
+      "ledinci": "Isti red registra: skulptura na trgu, 1973, vajar P. Radovanović, arh. M. Krstonošić.",
+      "stepanovicevo-spomenik-nob": "Naziv „Tri generacije“ iz vesti nsreporter.rs (2022), autori i mesto iz registra (PDF 123).",
+      "novi-sad-bista-branka-bajica": "Vojvođanski novinar: klub je prestao sa radom 1993. i „nestala je i bista“; opis fotografije na Commons-u kaže da se nalazila u Fotogaleriji kluba.",
+      "novi-sad-almasko-groblje-spomen-krst": "Forum vojvodina.cafe: uz zapadnu ogradu groblja, prvobitno u gradu. GPS fotografija se razlikuje do 200 m, pa je tačka sredina zapadne ograde iz OSM-a (way 107042266).",
+      "novi-sad-sinagoga-spomenik-palim-jevrejima": "021.rs, 9. maj 2023: spomenik u dvorištu Sinagoge; tačka je OSM čvor 13183965590 (memorial=stele) u tom dvorištu. Fotografija nije nađena.",
+      "kovilj-spomenik-nob": "Forum vojvodina.cafe (2011-2012): obeležje je pored čarde na Arkanju; tačka je restoran iz OSM-a (čvor 5846548639).",
+      "bukovac-spomen-skola-palim-1941-1945": "Registar: spomen-škola sa reljefima J. Soldatovića; sajt škole: zgrada završena krajem 1973, naziv u sećanje na stradale 1942, spomen-park 164 m2. Tačka je zgrada škole u OSM-u (way 268098080)."
+    },
+    "dilema": {
+      "novi-sad-bista-branka-bajica": "Autor: registar „B. Košelj“, Commons „Boris Kešelj“, Vojvođanski novinar „Milan Kešelj“. Današnje mesto biste nije poznato.",
+      "stepanovicevo-spomenik-nob": "Registar piše „R. Radovanović“; verovatno je Pavle Radovanović, autor više spomenika u novosadskoj opštini, ali potvrda nije nađena.",
+      "novi-sad-bista-radivoja-cirpanova": "Nije utvrđeno da li je bista preživela požar zgrade 2000.",
+      "sremska-kamenica-kameni-beleg": "Poznato je samo „kod Paragova“ (oko 45.18665, 19.8389); postojanje i tačno mesto nisu potvrđeni."
+    }
   }
 ]

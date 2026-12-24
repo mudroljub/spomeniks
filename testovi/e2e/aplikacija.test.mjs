@@ -330,6 +330,24 @@ test('traka prati mapu, važnost i filtere, a prazan predeo je sakriva', async (
   assert.ok(prazno.skrivene)
 })
 
+test('svaki brzi dodir na + i − menja zum za jedan', async () => {
+  await otvori()
+  const zum = ocekivan => sacekaj(`import('./src/klase/mapa.js').then(({mapa}) => mapa.getZoom() === ${ocekivan})`, `zum ${ocekivan}`, 5000)
+  const dodirni = async (dugme, puta) => {
+    const [x, y] = await izvrsi(`(() => { const r = document.querySelector('.leaflet-control-zoom-${dugme}').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })()`)
+    for (let i = 0; i < puta; i++) {
+      await pregledac.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]})
+      await pregledac.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
+      await sleep(100)
+    }
+  }
+  await zum(7)
+  await dodirni('in', 4)
+  await zum(11)
+  await dodirni('out', 4)
+  await zum(7)
+})
+
 test('traka prikazuje mesto do zuma 11, a naziv spomenika od zuma 12', async () => {
   await otvori()
   const natpis = async () => izvrsi(`(() => {
@@ -803,17 +821,16 @@ test('prvi GPS signal okreće gotovu turu ka korisniku, a ručno uređenu rutu n
   }
 })
 
-test('lokator, pun ekran, strelice i fotografije trake su dugmad sa nazivom, dostupna tastaturom', async () => {
+test('lokator, strelice i fotografije trake su dugmad sa nazivom, dostupna tastaturom', async () => {
   await otvori()
   const slajder = "document.querySelector('nav-slajder')"
   const dugmad = await izvrsi(`[
     document.querySelector('dugme-lokator button'),
-    document.querySelector('dugme-pun-ekran button'),
     ...${slajder}.shadowRoot.querySelectorAll('.strelica'),
     ${slajder}.traka.querySelector('nav-slika button'),
   ].map(d => d && {dugme: d.tagName === 'BUTTON', naziv: Boolean(d.getAttribute('aria-label') || d.textContent.trim() || d.querySelector('img')?.alt)})`)
-  assert.equal(dugmad.length, 5)
-  assert.deepEqual(dugmad, Array(5).fill({dugme: true, naziv: true}))
+  assert.equal(dugmad.length, 4)
+  assert.deepEqual(dugmad, Array(4).fill({dugme: true, naziv: true}))
 })
 
 test('brzo kucanje pretražuje jednom posle zastoja, a Enter odmah', async () => {
@@ -1041,11 +1058,9 @@ test('dodirne mete imaju najmanje 44 px i engleski prevod kontrola', async () =>
     await otvori()
     const kontrole = await izvrsi(`({
       lokator:document.querySelector('dugme-lokator button').getAttribute('aria-label'),
-      ekran:document.querySelector('dugme-pun-ekran button').getAttribute('aria-label'),
       mete:[document.querySelector('#jezik'),...document.querySelectorAll('.leaflet-control-zoom a')].map(e=>{const r=e.getBoundingClientRect();return [r.width,r.height]})
     })`)
     assert.equal(kontrole.lokator, 'Locate me')
-    assert.equal(kontrole.ekran, 'Full screen')
     assert.ok(kontrole.mete.every(([w, h]) => w >= 44 && h >= 44))
   }finally{await izvrsi(`localStorage.setItem('spomenici-jezik','sh')`)}
 })
