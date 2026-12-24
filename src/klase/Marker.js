@@ -1,5 +1,5 @@
 // @ts-check
-import {mapa} from './mapa.js'
+import {imaMis, mapa, naDodir} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
 import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
 import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
@@ -37,8 +37,6 @@ const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0]
   ikonice[kljuc] = ikonica
   return ikonica
 }
-
-const imaMis = matchMedia('(hover: hover)').matches
 
 const razmakKruga = 14
 const rasporediUKrug = (grupa, pomaci, razmak = razmakKruga, uKrugu = 4) => grupa.length > 1 && grupa.forEach((s, i) => {
@@ -125,7 +123,7 @@ export default class Marker {
           icon: dajIkonicu(this.izgled, 1, false, this.pomak, {priblizno: this.spomen.priblizno}),
           zIndexOffset: slojSpomenika(this.spomen),
         })
-        .on('click', () => this.otvoriProzor())
+      naDodir(this.oznakaNaMapi, () => this.otvoriProzor())
       if (imaMis) this.oznakaNaMapi.bindTooltip(() => opis(this.spomen), {direction: 'top', className: 'naziv-spomenika'})
     }
     return this.oznakaNaMapi

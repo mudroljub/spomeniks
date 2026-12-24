@@ -95,6 +95,25 @@ mapa.zoomControl.getContainer().addEventListener('click', ({target}) => {
   if (animiraZum && dugme) zapamceniKoraci += dugme.matches('.leaflet-control-zoom-in') ? 1 : -1
 }, true)
 
+const cekanjeDuplogDodira = 300
+export const imaMis = matchMedia('(hover: hover)').matches
+const jeMis = ({pointerType}) => pointerType ? pointerType === 'mouse' : imaMis
+let odlozenaRadnja
+mapa.on('dblclick', () => clearTimeout(odlozenaRadnja))
+
+/**
+ * Dupli dodir zumira mapu i kad prst padne na ikonicu, pa radnja na dodir čeka da se vidi da drugog dodira nema.
+ * @param {any} oznaka Leaflet marker
+ * @param {() => void} radnja
+ */
+export const naDodir = (oznaka, radnja) => oznaka
+  .on('click', ({originalEvent}) => {
+    clearTimeout(odlozenaRadnja)
+    if (jeMis(originalEvent)) radnja()
+    else odlozenaRadnja = setTimeout(radnja, cekanjeDuplogDodira)
+  })
+  .on('dblclick', e => jeMis(e.originalEvent) || mapa.fire('dblclick', e))
+
 mapa.createPane('korisnik').style.zIndex = 650
 
 const sloj = L.layerGroup().addTo(mapa)

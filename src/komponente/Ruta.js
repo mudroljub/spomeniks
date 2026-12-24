@@ -1,5 +1,5 @@
 // @ts-check
-import {mapa} from '../klase/mapa.js'
+import {mapa, naDodir} from '../klase/mapa.js'
 import {navigacijaIkonica, znakVrste} from '../utils/ikonice.js'
 import {stilZaglavlja, stilPanela, upravljajPanelom} from '../utils/ui.js'
 import {naziviStanja, nazivSpomenika, malaSlika, navigacijaUrl, bezbedanLink} from '../utils/helpers.js'
@@ -415,12 +415,11 @@ const nazivPraga = vrsta => `${t(vrsta)} <span class="nivo">${rimskiBroj(vaznost
 
 const otvoriStanicu = marker => mapa.fire('izbor', {marker, izRute: true})
 
-const praviBroj = (marker, broj) => L
+const praviBroj = (marker, broj) => naDodir(L
   .marker(marker.dajPoziciju(), {
     icon: L.divIcon({className: 'broj-stanice', html: broj, iconSize: [22, 22], iconAnchor: [-2, 20]}),
     zIndexOffset: 20000, // iznad svih slojeva iz slojSpomenika
-  })
-  .on('click', () => otvoriStanicu(marker))
+  }), () => otvoriStanicu(marker))
 
 export default class Ruta extends HTMLElement {
   constructor() {

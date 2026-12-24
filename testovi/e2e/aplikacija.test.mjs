@@ -330,6 +330,33 @@ test('traka prati mapu, važnost i filtere, a prazan predeo je sakriva', async (
   assert.ok(prazno.skrivene)
 })
 
+test('dupli dodir na ikonicu zumira mapu bez otvaranja prozora, a jedan dodir ga otvara', async () => {
+  await otvori()
+  const ikonica = () => izvrsi(`(() => {
+    const slike = [...document.querySelectorAll('.leaflet-marker-pane img')].map(img => ({img, r: img.getBoundingClientRect()}))
+    const {r} = slike.find(({img, r}) => r.top > 250 && r.bottom < 550 && r.left > 80 && r.right < 310 && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === img)
+    return {x: r.x + r.width / 2, y: r.y + r.height / 2}
+  })()`)
+  const dodirni = async ({x, y}) => {
+    await pregledac.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]})
+    await pregledac.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
+  }
+  const zum = () => izvrsi("import('./src/klase/mapa.js').then(({mapa}) => mapa.getZoom())")
+  const otvoren = () => izvrsi("!!document.querySelector('detalji-spomenika').marker")
+
+  const pre = await zum()
+  const cilj = await ikonica()
+  await dodirni(cilj)
+  await sleep(80)
+  await dodirni(cilj)
+  await sleep(1000)
+  assert.equal(await zum(), pre + 1)
+  assert.equal(await otvoren(), false)
+
+  await dodirni(await ikonica())
+  await sacekaj("!!document.querySelector('detalji-spomenika').marker", 'prozor posle jednog dodira')
+})
+
 test('svaki brzi dodir na + i − menja zum za jedan', async () => {
   await otvori()
   const zum = ocekivan => sacekaj(`import('./src/klase/mapa.js').then(({mapa}) => mapa.getZoom() === ${ocekivan})`, `zum ${ocekivan}`, 5000)
