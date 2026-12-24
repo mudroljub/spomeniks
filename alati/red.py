@@ -1,0 +1,198 @@
+"""Redovi za rad na podacima: šta važnijim spomenicima nedostaje i kojim redom to tražiti.
+
+    python -I alati/red.py podaci    [--polje opis|godina|autor|"puno ime autora"]   # bez opisa, godine ili autora
+    python -I alati/red.py slike                                                      # bez fotografije ili sa privremenom
+    python -I alati/red.py lokacije                                                   # približni i bez lokacije
+    zajedničko: [--drzava Serbia] [--broj 30]
+    python -I alati/red.py slucajevi [--trazi Topola]    # sporni identiteti i otvorena pitanja, po mestu, ID-ju ili reči
+    python -I alati/red.py izvori    [--trazi Makedonija]  # šta je od izvora obrađeno i šta ostaje; prvo prioriteti
+
+Red se svaki put računa iz baze, pa rešen predmet sam ispada. Ručno se čuvaju samo beleške po ID-ju (BELESKE): šta je već
+utvrđeno i kolika je šansa. Slučajevi se ispisuju i uz spomenike na koje se odnose.
+Predmet sa poljem `uslov`, odnosno polje iz `polja`, izostavlja se dok se uslov ne ispuni.
+Pravila: .claude/skills/spomenici-zetva/references/ (autori-i-posvete.md, lociranje-i-stanje.md) i docs/IZVORI.md."""
+import argparse, collections, glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
+from pretraga import norm
+from zapis import IZVORI, ucitaj_bazu, ucitaj_bez_lokacije
+
+BELESKE = {'podaci': ('sredjivanje.json', 'dopuna-nereseno'), 'slike': ('fotografije.json', 'fotografije-otvoreno'),
+           'lokacije': ('lociranje.json', 'lociranje-otvoreno')}
+SLUCAJEVI, EVIDENCIJA_IZVORA = 'data/provere/slucajevi.json', 'data/izvori/evidencija.json'
+STATUSI = ('delimično', 'nije obrađeno', 'zatvoreno')
+VAZNOST = {'spomen-park': 8, 'muzej': 8, 'spomenik': 8, 'spomen-groblje': 7, 'statua': 7, 'reljef': 6, 'spomen-kuca': 5}
+VAZNOST_ISTAKNUTOG = 10
+DELA = {'spomenik', 'statua', 'reljef'}  # pojedinačna dela: za podatke i slike samo istaknuta, sa autorom ili sa člankom
+STRUCNI_IZVORI = ('hrcak.srce.hr', 'academia.edu', 'registar.kulturnadobra.hr', 'eid.gov.si', 'uzkn.gov.mk', 'nasledje.gov.rs')
+IZVORI_SLIKA = ('spomenikdatabase.org', 'partizanstvo.si', 'commons.wikimedia.org')
+POGRESNI_AUTORI = {'poginulim', 'i', '■palim', 'ipoginulim', 'autentično'}  # ostaci pogrešnog prepisa
+INICIJAL = re.compile(r'(^|& )[A-ZČĆŠĐŽ]\. ?\w')
+POLJA = ('opis', 'godina', 'autor', 'puno ime autora')
+SANSE = ('viša', 'srednja', 'nije procenjena', 'niža', 'vrlo niska')
+
+
+def ucitaj(putanja):
+    with open(putanja, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def beleske(posao):
+    fajl, kljuc = BELESKE[posao]
+    return ucitaj(f'data/provere/{fajl}')[kljuc]['predmeti']
+
+
+def autor(s):
+    return '' if s.get('autor') in POGRESNI_AUTORI else s.get('autor', '')
+
+
+def clanak(s):
+    return s.get('wiki') or s.get('wikiEn')
+
+
+def vazan(s):
+    return bool(s.get('istaknut')) or s['vrsta'] in VAZNOST and (s['vrsta'] not in DELA or bool(autor(s) or clanak(s)))
+
+
+def vaznost(s):
+    return (VAZNOST_ISTAKNUTOG if s.get('istaknut') else VAZNOST[s['vrsta']]) + bool(autor(s))
+
+
+def nedostaje(s):
+    polja = [p for p in ('opis', 'godina') if not s.get(p)]
+    if s['vrsta'] in DELA:
+        if not autor(s): polja.append('autor')
+        elif INICIJAL.search(autor(s)): polja.append('puno ime autora')
+    return polja
+
+
+def trag_podatka(s, polja, izvor):
+    if 'opis' in polja and (s.get('posveta') or s.get('natpis')): return 4
+    if any(domen in izvor for domen in STRUCNI_IZVORI): return 3
+    if clanak(s): return 1 if 'autor' in polja else 2
+    return 1 if izvor else 0
+
+
+def trag_slike(s, izvor):
+    if any(domen in f'{izvor} {clanak(s)}' for domen in IZVORI_SLIKA): return 3
+    return 2 if clanak(s) else 1 if izvor else 0
+
+
+# Svaki red daje (ključ redosleda, zapis, šta se traži).
+def red_podataka(izvori):
+    zabelezeno = beleske('podaci')
+    for s in ucitaj_bazu():
+        if not vazan(s): continue
+        polja = [p for p in nedostaje(s) if p not in zabelezeno.get(s['id'], {}).get('polja', ())]
+        if polja:
+            bodovi = (5 * vaznost(s) + 6 * trag_podatka(s, polja, izvori(s))
+                      - 3 * (s.get('stanje') in ('uklonjen', 'zatvoren', 'rusevine')) - bool(s.get('priblizno')))
+            yield -bodovi, s, polja
+
+
+def red_slika(izvori):
+    zabelezeno = beleske('slike')
+    def privremena(s):
+        potpis = zabelezeno.get(s['id'], {}).get('privremena')
+        return potpis and s.get('slikaPotpis') == potpis
+
+    kandidati = [s for s in ucitaj_bazu() if privremena(s) or not s.get('slika') and vazan(s) and 'uslov' not in zabelezeno.get(s['id'], {})]
+    provere = evidencija({s['id'] for s in kandidati})
+    for s in kandidati:
+        osnov = 4 if s.get('istaknut') else 3 if autor(s) else 2
+        trazeno = any(p.startswith('fotografije.json#') for p in provere[s['id']])
+        bodovi = (3 * osnov + 3 * trag_slike(s, izvori(s)) + 2 * (not s.get('priblizno')) - 2 * trazeno
+                  - (s.get('stanje') in ('uklonjen', 'rusevine')))
+        yield (-bodovi, -osnov), s, ['slobodna slika' if privremena(s) else 'slika']
+
+
+def red_lokacija(izvori):
+    zabelezeno = beleske('lokacije')
+    for skup, zapisi in (('približna tačka', [s for s in ucitaj_bazu() if s.get('priblizno')]), ('bez lokacije', ucitaj_bez_lokacije())):
+        for s in zapisi:
+            if not (s.get('istaknut') or s['vrsta'] in VAZNOST): continue
+            b = zabelezeno.get(s['id'])
+            yield (SANSE.index(b['sansa'] if b else 'nije procenjena'), not b, -vaznost(s)), s, [skup]
+
+
+def evidencija(ids):
+    """ID -> ključevi ranijih provera koje ga pominju, npr. odluke.json#dopuna-nis-i-okolina-2026-12-24."""
+    nadjeno = collections.defaultdict(list)
+
+    def pomenuti(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                yield k
+                yield from pomenuti(v)
+        elif isinstance(o, list):
+            for v in o: yield from pomenuti(v)
+        elif isinstance(o, str):
+            yield o
+
+    for putanja in sorted(glob.glob('data/provere/*.json')):
+        fajl, podaci = os.path.basename(putanja), ucitaj(putanja)
+        if fajl in ('provere-spomenika.json', os.path.basename(SLUCAJEVI)): continue  # nisu izveštaji sa ključem
+        for kljuc, sadrzaj in podaci.items() if isinstance(podaci, dict) else ((o.get('odluka'), o) for o in podaci):
+            if (fajl, kljuc) in BELESKE.values(): continue
+            for i in ids & set(pomenuti(sadrzaj)): nadjeno[i].append(f'{fajl}#{kljuc}')
+    return nadjeno
+
+
+def red(posao):
+    sacuvani = ucitaj(IZVORI)
+    def izvori(s):
+        izvor = s.get('izvor') or sacuvani.get(s['id'], '')
+        return izvor if isinstance(izvor, str) else ' '.join(map(str, izvor))
+    posao = {'podaci': red_podataka, 'slike': red_slika, 'lokacije': red_lokacija}[posao]
+    return [(s, trazi, izvori(s)) for _, s, trazi in sorted(posao(izvori), key=lambda x: (x[0], x[1]['id']))]
+
+
+def slucajevi_za(s, slucajevi):
+    """Beleške vezane za ID, a za slučajeve bez ID-ja iz istog mesta samo njihov broj."""
+    vezani = [x['beleska'] for x in slucajevi if s['id'] in x.get('ids', ())]
+    ostali = sum('ids' not in x and s.get('mesto') in x['mesta'] for x in slucajevi)
+    return vezani + ([f'bez ID-ja za ovo mesto: {ostali} (red.py slucajevi --trazi "{s['mesto']}")'] if ostali else [])
+
+
+def ispisi_spisak(posao, trazi):
+    stavke = ucitaj({'slucajevi': SLUCAJEVI, 'izvori': EVIDENCIJA_IZVORA}[posao])
+    if trazi: stavke = [x for x in stavke if norm(trazi) in norm(json.dumps(x, ensure_ascii=False))]
+    if posao == 'izvori':
+        stavke.sort(key=lambda x: (x.get('prioritet', 99), STATUSI.index(x['status'])))
+        print(f'Ukupno {len(stavke)}: ' + ', '.join(f'{k} {n}' for k, n in collections.Counter(x['status'] for x in stavke).items()))
+    else:
+        print(f'Ukupno {len(stavke)}')
+    for x in stavke:
+        if posao == 'slucajevi':
+            print(f"\n{', '.join(x['mesta'])}: {x['beleska']}")
+            polja = (('ID', ', '.join(x.get('ids', ()))),)
+        else:
+            print(f"\n{x['naziv']} [{', '.join(filter(None, (x.get('oblast', x['grupa']), x['status'], 'prioritet ' + str(x['prioritet']) if 'prioritet' in x else '')))}]")
+            polja = (('prinos', x.get('prinos')), ('obrađeno', x.get('obradjeno')), ('ostaje', x.get('ostaje')), ('prvi korak', x.get('prviKorak')),
+                     ('napomena', x.get('napomena')), *((l['naziv'], l['url']) for l in x.get('linkovi', ())))
+        for naziv, vrednost in (*polja, ('dokazi', ', '.join(x.get('dokazi', ())))):
+            if vrednost: print(f'    {naziv}: {vrednost}')
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('posao', choices=(*BELESKE, 'slucajevi', 'izvori'))
+    a.add_argument('--polje', choices=POLJA, help='samo uz podaci')
+    a.add_argument('--drzava', help='kao u bazi, npr. Serbia')
+    a.add_argument('--broj', type=int, default=30, help='koliko predmeta ispisati (podrazumevano 30)')
+    a.add_argument('--trazi', help='samo uz slucajevi i izvori')
+    a = a.parse_args()
+    if a.posao not in BELESKE:
+        ispisi_spisak(a.posao, a.trazi)
+        sys.exit()
+    izabrano = [x for x in red(a.posao) if (not a.polje or a.polje in x[1]) and (not a.drzava or x[0]['drzava'] == a.drzava)]
+    print(f'Ukupno {len(izabrano)}: ' + ', '.join(f'{p} {n}' for p, n in collections.Counter(p for x in izabrano for p in x[1]).most_common()))
+    zabelezeno, provere = beleske(a.posao), evidencija({x[0]['id'] for x in izabrano[:a.broj]})
+    slucajevi = ucitaj(SLUCAJEVI)
+    for s, trazi, izvor in izabrano[:a.broj]:
+        b = zabelezeno.get(s['id'], {})
+        print(f"\n{s['id']}\n    {s['naziv']} — {s.get('mesto', '?')} ({', '.join(filter(None, (s['vrsta'], autor(s), s.get('stanje'))))})")
+        for naziv, vrednost in (('sada' if a.posao == 'lokacije' else 'nedostaje', ', '.join(trazi)), ('šansa', b.get('sansa')), ('beleška', b.get('beleska')),
+                                ('slučaj', ' / '.join(slucajevi_za(s, slucajevi))), ('članak', clanak(s)),
+                                ('izvor', izvor), ('provere', ', '.join(provere[s['id']]))):
+            if vrednost: print(f'    {naziv}: {vrednost}')

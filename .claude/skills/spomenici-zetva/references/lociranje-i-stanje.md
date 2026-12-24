@@ -17,6 +17,24 @@ Radi po verovatnoći uspeha, ne redom kroz radni spisak: najpre konkretni objekt
 
 Primeri i ograničenja: `data/provere/lociranje.json#izbor-deset-prag-polovina-2026-11-09`. Klanjec je razrešen potvrđenom galerijom, Pazin malim imenovanim parkom, Ljubljana EŠD-om i adresom, a Vrbanja i Pučišća malom geometrijom konkretnog memorijala. GPS fotografa i obližnja pošta nisu razrešili ostale predmete. Postupak za [hrvatski geoportal](pretrage-i-fotografije.md#hrvatski-registar-karton-i-geometrija) čuva se na jednom mestu.
 
+### Šansa prema tragu
+
+Red ispisuje `python -I alati/red.py lokacije` (`--drzava`, `--broj`). Procenu šanse (`viša`, `srednja`, `nije procenjena`, `niža`, `vrlo niska`) i belešku o tragu i prepreci upiši u `data/provere/lociranje.json#lociranje-otvoreno`. Predmet koji tu već ima belešku ponovi samo uz nov karton, kartu, fotografiju ili terenski dokaz.
+
+| Trag | Šansa | Proveriti pre promene |
+|---|---|---|
+| Mala celina već potvrđena, nedostaje samo podnožje | najviša | Da se dokaz odnosi na taj objekat i da je tačka u toj celini. |
+| Imenovan park, trg ili ustanova, uz fotografiju dela | visoka do srednja | Današnji položaj i obuhvat. |
+| Zvanični karton sa parcelom ili kućnim brojem | srednja do visoka | Da parcela važi za isti predmet; široka parcela nije tačka. |
+| Fotografija bez korisne adrese | srednja uz GPS ili susedne zgrade | Original, metapodaci i natpis; susedne Commons fotografije istog autora, snimljene minut ranije ili kasnije, često pokažu zgradu. |
+| Samo naselje ili ranije odbijen kandidat | niska | Tek uz nov stručni karton ili terensku fotografiju. |
+| Uklonjen, zatvoren, preseljen ili nejasnog identiteta | najniža | Prvo šta putnik danas može da nađe. |
+
+- **Nije dokaz tačke:** centar sela, neimenovan OSM čvor, ulaz u groblje, prilaz ili parking, GPS fotografa van male celine i Wiki procena („exact location unknown“, „roughly“).
+- **Približna tačka** dozvoljena je za vrstu bista ili važniju, a za ostale samo uz fotografiju ili konkretnu adresu položaja (korisnik, 20.10.2026).
+- **Bista na trgu sa grupom bisti** pridružuje se grupnom markeru.
+- **Prolaze označene kao zatvorene ne ponavljaj**, naročito masovnu Google pretragu po nazivu (korisnik, 20.10.2026): `python -I alati/red.py izvori --trazi "prolazi lociranja"`. Sačuvane Wiki i OSM tačke poredi ponovo tek posle novog preuzimanja.
+
 ### Pouke iz provere deset lokacija 9.11.2026.
 
 - **Novo pravilo menja red prioriteta:** prvo pregledaj predmete odložene samo zbog neizmerenog podnožja u već potvrđenoj maloj celini ili ustanovi. Ishod „bez nove potvrde“ po starom kriterijumu nije automatski nerešiv slučaj. Zadrži razliku između nove prihvaćene preciznosti i novog terenskog merenja.
@@ -35,7 +53,7 @@ Za staru muzejsku adresu proveri današnju ustanovu i postavku. Ime zgrade ili n
 
 Istorijska uloga zgrade sama po sebi ne potvrđuje muzej, spomen-kuću ni spomen-ploču. Vrstu `muzej` ne određuj samo po nekadašnjoj postavci; potvrđena mala spomen-kuća prati vrstu `spomen-kuca` iz standarda. Ako je postavka preneta, sačuvaj to u opisu sa datumom dokaza, bez pretpostavke da se unutrašnjost može obići ili da ploča danas postoji (Donja Trnova, spomen-kuća „Oslobođenje“: reportaža iz 2023. potvrđuje prenos postavke u depo Muzeja Semberije).
 
-Ako tačka nije potvrđena, sačuvaj kandidata i razlog u radnom zapisu. Uklonjene objekte traži poslednje; i oni se upisuju kad je tačka poznata. Hrvatske kandidate proveri po postupku opstanka ispod; istorija odluka i dozvoljenog obima je u [hrvatskom odeljku lociranja](../../../../docs/LOCIRANJE_SPOMENIKA.md#hrvatska-rušenje-i-opstanak).
+Ako tačka nije potvrđena, sačuvaj kandidata i razlog u radnom zapisu. Uklonjene objekte traži poslednje; i oni se upisuju kad je tačka poznata. Hrvatske kandidate proveri po postupku opstanka ispod; dozvoljeni obim ispisuje `python -I alati/red.py izvori --trazi opstan`.
 
 ## Traženje i spajanje duplikata
 
@@ -46,18 +64,22 @@ Ako tačka nije potvrđena, sačuvaj kandidata i razlog u radnom zapisu. Uklonje
 - Preusmeri aktivne `cilj` i `radniId` veze iz knjiga i izveštaja; istorijske ID-jeve i snimke ne prepravljaj. Sačuvaj poreklo obe stavke pre nego što zajednički upis očisti metapodatke uklonjenog ID-ja. Ako se menjaju oba spiska, završni upis mape mora da prati konačan sastav spiska bez lokacije, da ne ostanu izdvojeni detalji i prevodi obrisanih markera.
 - Izaberi jednu postojeću fotografiju sa odgovarajućim potpisom. Korisnu alternativu pre uklanjanja sa sajta sačuvaj u `izvori/` sa poreklom; javnu sliku i njenu malu verziju ukloni tek kad proveriš da ih nijedan preostali zapis ne koristi. Posle spajanja primeni [proveru podataka i veza](../../spomenici-provera/SKILL.md#veze-radnih-zapisa-i-knjiga).
 
+### Sporni identiteti
+
+Pre lociranja, spajanja ili vraćanja zapisa pročitaj slučajeve za to mesto: `python -I alati/red.py slucajevi --trazi <mesto, ID ili reč>`. U `data/provere/slucajevi.json` (`mesta`, `beleska`, `ids` kad je zapis poznat, `dokazi`) upisuj samo ono što se iz baze ne vidi: šta nije isti objekat, koji je kandidat odbijen i koji dokaz nedostaje. Razrešen slučaj obriši, a ako i dalje štiti od pogrešnog spajanja, svedi ga na to upozorenje. Arhivirani objekat vraćaj samo uz potvrdu da postoji.
+
 ## Literatura i grobni objekti
 
 Za više nerešenih lokacija biraj izvore po verovatnoći da daju upotrebljiv položaj i po broju otvorenih objekata koje pokrivaju. Prednost imaju regionalni evidencioni kartoni, konzervatorski elaborati, karte i katastarski prilozi; lokalne monografije i zbornici pomažu kada daju mikrotoponime, opis sahrane ili preseljenja. Ne obrađuj automatski redom radni spisak, dostupne knjige ili stotine stranica ratne istorije bez lokacijskog sadržaja.
 
-- Pre preuzimanja proveri `izvori/` i [IZVORI.md](../../../../docs/IZVORI.md). Razlikuj bibliografski zapis, dostupan preglednik i stvarno dostupan pun tekst. Proveri naslovnu stranu, sadržaj i dostupni raspon; broj PDF listova nije broj štampanih strana niti dokaz da nema praznina. Zabeleži šta je zaista pročitano, a šta samo pronađeno ili preuzeto.
+- Pre preuzimanja proveri `izvori/` i `python -I alati/red.py izvori` ([pravila](../../../../docs/IZVORI.md)). Razlikuj bibliografski zapis, dostupan preglednik i stvarno dostupan pun tekst. Proveri naslovnu stranu, sadržaj i dostupni raspon; broj PDF listova nije broj štampanih strana niti dokaz da nema praznina. Zabeleži šta je zaista pročitano, a šta samo pronađeno ili preuzeto.
 - Najpre pregledaj sadržaj, registar i dodatke jednog dokumenta koji pokriva izglednu grupu. OCR/tekst izdvoji jednom, pa pretražuj sve relevantne nazive mesta, stare administrativne granice, imena posvećenih i korene `groblj`, `kosturn`, `grobn`, `ekshum`, `prenes`, `premješt`, `ukop`, `sahran`, `parcela`. Presudan nalaz proveri na skenu.
 - Iz jednog izvora izdvoji sve relevantne otvorene objekte uz štampanu/PDF stranu, opis položaja, fotografiju/kartu i datum opisanog stanja. Pre lociranja uporedi glavnu bazu i radni skup. Popis poginulih i mesto pogibije nisu popis današnjih grobova.
 - UI kategorija `spomen-groblje` može obuhvatati groblje, kosturnicu, zajedničku ili pojedinačnu grobnicu: u dokazima sačuvaj stvarni oblik. Razlikuj ceo kompleks, pojedinačni grob i istorijskog prethodnika; kod prenosa ostataka poveži staro i novo mesto, ne pravi duplikat.
 - Zbirna tabela potvrđuje obuhvat istorijske evidencije, ne pojedinačne lokacije ili današnji broj objekata. Kataloško „postoji“ i datum unosa/objave nisu potvrda današnjeg stanja. Tačka ulaza u groblje, susednog objekta ili fotografa nije precizna tačka traženog groba; približne unose obrađuj po zasebnom pravilu žetve i ne računaj ih kao precizno locirane.
 - Po završenom probnom dokumentu odvojeno izmeri nove potvrđene tačke, razrešene identitete/duplikate i nepotvrđene kandidate. Ako nema korisnih opisa položaja ili prenosa, promeni izvor; preuzete strane nisu rezultat lociranja. Ne ponavljaj neuspešan izvor bez novog razloga.
 
-Naslovi, dostupnost i obrađenost ostaju u `docs/IZVORI.md`, trenutni prioriteti u `docs/LOCIRANJE_SPOMENIKA.md`, a rezultati u postojećim izveštajima u `data/provere/`; njihove promenljive brojke ne kopiraj u skil. Proveru integriteta podataka radi po završenom paketu, ne za svaki pojedinačni unos.
+Naslovi, dostupnost i obrađenost ostaju u `data/izvori/evidencija.json`, red otvorenih predmeta ispisuje `python -I alati/red.py lokacije` (beleške su u `data/provere/lociranje.json#lociranje-otvoreno`), a rezultati u postojećim izveštajima u `data/provere/`; njihove promenljive brojke ne kopiraj u skil. Proveru integriteta podataka radi po završenom paketu, ne za svaki pojedinačni unos.
 
 ## Staro oštećenje i kasniji dokaz
 
@@ -86,6 +108,6 @@ Ploče se preskaču osim veoma bitnih; dokaz da ploča postoji ne znači da ulaz
 
 ## Poreklo podataka i izveštaj
 
-Postojeći `izvor` ne zamenjuj URL-om nove fotografije ili kasnije provere. Dopunske dokaze, stvarne datume, prethodni zapis, odluku i obrazloženje čuvaj mašinski čitljivo u `data/provere/`: pojedinačnu odluku kao novi zapis u zajedničkom `data/provere/odluke.json` (sa poljem `odluka`, kratkim imenom), a zbirni prolaz kroz mnogo stavki kao nov ključ u fajlu svoje vrste u `data/provere/`. `docs/` je za ljude: tamo ide sažetak i veza na izveštaj, ne pojedinačni dokazi (korisnik, 2026-10-18). Prazan izvor može se dopuniti potvrđenim izvorom.
+Postojeći `izvor` ne zamenjuj URL-om nove fotografije ili kasnije provere. Dopunske dokaze, stvarne datume, prethodni zapis, odluku i obrazloženje čuvaj mašinski čitljivo u `data/provere/`: pojedinačnu odluku kao novi zapis u zajedničkom `data/provere/odluke.json` (sa poljem `odluka`, kratkim imenom), a zbirni prolaz kroz mnogo stavki kao nov ključ u fajlu svoje vrste u `data/provere/`. U `docs/` ne upisuj stanje ni dokaze. Prazan izvor može se dopuniti potvrđenim izvorom.
 
-Stavke bez lokacije prebacuj alatom `alati/prebaci.py`, koji čuva ID, pa knjiške veze i radni ID-jevi ostaju tačni; pri spajanju ih preusmeri po [skilu provere](../../spomenici-provera/SKILL.md#veze-radnih-zapisa-i-knjiga). Rezultate i brojke upiši u `data/provere/`, a u [lociranju](../../../../docs/LOCIRANJE_SPOMENIKA.md) i [hrvatskom odeljku](../../../../docs/LOCIRANJE_SPOMENIKA.md#hrvatska-rušenje-i-opstanak) drži samo otvorene slučajeve i razrešene identitete, bez dnevnika tura. Postupke dopunjavaj ovde.
+Stavke bez lokacije prebacuj alatom `alati/prebaci.py`, koji čuva ID, pa knjiške veze i radni ID-jevi ostaju tačni; pri spajanju ih preusmeri po [skilu provere](../../spomenici-provera/SKILL.md#veze-radnih-zapisa-i-knjiga). Rezultate i brojke upiši u `data/provere/`, a [sporne identitete](#sporni-identiteti) u `slucajevi.json`. Postupke dopunjavaj ovde.

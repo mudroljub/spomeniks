@@ -1,5 +1,6 @@
 import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
+from red import BELESKE, SLUCAJEVI
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI_STANJA, PROVERE_SPOMENIKA, POLJA_PROVERE, u_istaknutima, ucitaj_arhivu, ucitaj_mapu
 sys.stdout.reconfigure(encoding='utf-8')
 istaknuti, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
@@ -201,6 +202,12 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # Trg oslobođenja u Apatinu i dvorište SOU u Đevđeliji, odluke.json#dopuna-djevdjelija-apatin-2026-12-24
+    ['apatin-bista-djoke-jovanica', 'apatin-bista-laze-radakovica', 'apatin-bista-zarka-zrenjanina', 'apatin-spomen-obelezija-palim-borcima',
+     'kupusina-bista-marka-oreskovica', 'kupusina-bista-mice-radakovica', 'kupusina-bista-rada-koncara', 'kupusina-bista-vukice-mitrovic'],
+    ['gevgelija-bista-na-josif-josifovski-svestarot', 'gevgelija-bista-na-risto-pop-ristov'],
+    # Park na Trgu 13. jula u Pljevljima, odluke.json#dopuna-sever-crne-gore-2026-12-24
+    ['pljevlja-bista-ljubomira-medenice', 'pljevlja-bista-mirka-pejatovica'],
     ['bihac-bista-ante-rukavine', 'bihac-bista-kasima-cehajica', 'bihac-bista-saliha-musanovica', 'bihac-bista-vjekoslava-cubelica', 'bihac-bista-vlade-obradovica',
      'bihac-partisan-cemetery'],
     ['bihac-partizansko-obiljezje', 'bihac-spomen-reljef-nob-u-bihacu'],
@@ -230,6 +237,22 @@ CELINE_NA_ISTOM_MESTU = [
     ['zenica-bista-djordjija-djordja-premovica', 'zenica-bista-franje-hena', 'zenica-bista-melentija-bosnjaka', 'zenica-bista-mirka-davidovica',
      'zenica-bista-remzije-rebac', 'zenica-bista-todora-butine', 'zenica-spomenik-196-zeljezara-koji-su-ucestvovali', 'zenica-statua-narodnog-heroja-hasana-brkica'],
     ['zenica-bista-ibrahima-perviza', 'zenica-bista-seada-skrge', 'zenica-bista-tihoslave-ditrih', 'zenica-spomen-park-papirnica'],
+    # Bista u spomen-parku, odluke.json#dopuna-cacak-i-okolina-2-2026-12-24.
+    ['becanj-bista-zavise-senica', 'becanj-spomen-park'],
+    # Biste uz spomenik ili u istom gradskom parku, odluke.json#dopuna-uzice-i-okolina-2026-12-24.
+    ['cajetina-bista', 'cajetina-bista-dobrila-petrovica', 'cajetina-bista-milivoja-jecmenice', 'cajetina-bista-radjena-simovica'],
+    ['arilje-spomenik-nob', 'arilje-bista-stevana-colovica'],
+    # Različita dela (predmet, autor ili godina) u istom parku, na istom platou ili u okviru iste celine; korisnik potvrdio 2026-12-24.
+    ['jajce', 'jajce-lokomotiva-partizanka', 'jajce-statua-mose-pijade'],
+    ['ljubljana', 'ljubljana-spomenik-edvardu-kardelju'],
+    ['drvar', 'drvar-spomen-park'],
+    ['novi-becej', 'novi-becej-spomenik-palim-borcima-nob'],
+    ['viskovo', 'viskovo-bista-vitomira-sirole-paje'],
+    ['laze', 'klana-spomenik-palim-borcima'],
+    ['cestereg-bista-trive-latinovica', 'cestereg-spomenik-palim-borcima-i-zrtvama-fasistickog-terora'],
+    ['leskovac-spomenik-pionirima', 'leskovac-bista-stojana-ljubica', 'leskovac-spomenik-kosti-stamenkovicu'],
+    ['gornji-milanovac-spomenik-na-zajednickoj-grobnici', 'gornji-milanovac-spomenik-na-zajednickoj-grobnici-2'],
+    ['beograd-dedinje-spomenik-josipu-brozu-titu', 'beograd-dedinje-nosenje-ranjenika', 'beograd-dedinje-ranjeni-kurir'],
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 cir = re.compile('[Ѐ-ӿ]')
@@ -418,7 +441,16 @@ def pokazivaci(o):
     elif isinstance(o, list):
         for v in o: yield from pokazivaci(v)
 for put in sorted(f for f in os.listdir('data/provere') if f.endswith('.json')):
-    for o in pokazivaci(json.load(open(f'data/provere/{put}', encoding='utf8'))):
+    podaci = json.load(open(f'data/provere/{put}', encoding='utf8'))
+    for fajl, kljuc in BELESKE.values():
+        if fajl == put:
+            for i in podaci.get(kljuc, {}).get('predmeti', {}):
+                if i not in svi_ids: greske['beleška za red.py bez predmeta'].append((kljuc, i))
+    if put == os.path.basename(SLUCAJEVI):
+        for x in podaci:
+            for i in x.get('ids', ()):
+                if i not in svi_ids: greske['slučaj bez predmeta'].append((x['mesta'][0], i))
+    for o in pokazivaci(podaci):
         if 'radniIndeks' in o:
             greske['izvestaj: redni broj umesto radniId'].append((put, o['radniIndeks']))
         if 'radniId' in o and o['radniId'] not in svi_ids:

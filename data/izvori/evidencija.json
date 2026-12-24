@@ -1,0 +1,2915 @@
+[
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "spomenicinob.info, opštinski PDF izveštaji (24 opštine BiH)",
+    "status": "zatvoreno",
+    "prioritet": 2,
+    "prinos": "nizak",
+    "obradjeno": "Obrađeni svi objavljeni; fotografije iz 2019–2020, bez koordinata.",
+    "prviKorak": "Novi izveštaji: `izvori/pretrage/spomenicinob-pdf-upisi.py`; fotografije isecati sa strane iscrtane `pdftoppm`-om, jer pdfimages ne primenjuje rotaciju",
+    "dokazi": [
+      "izvori.json#spomenicinob-pdf-doboj-2026-10-20",
+      "izvori.json#spomenicinob-pdf-opstine-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Titomenik, Furbach, TU Wien 2017",
+    "status": "zatvoreno",
+    "prioritet": 5,
+    "prinos": "nizak",
+    "obradjeno": "Pregledan uzorak od 20 kartona, bez novih tačaka. Tačka Prilepa je u Berlinu.",
+    "prviKorak": "Samo za konkretan nerešen predmet, uz proveru tačke",
+    "linkovi": [
+      {
+        "naziv": "Titomenik",
+        "url": "https://repositum.tuwien.at/handle/20.500.12708/5261?mode=full"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Spomeniki NOB na Ptujskem, Kamra",
+    "status": "nije obrađeno",
+    "prioritet": 8,
+    "prinos": "nizak, dopune",
+    "ostaje": "Fotografije i identiteti u 16 opština",
+    "prviKorak": "Uzorak podstranica protiv RNPD",
+    "linkovi": [
+      {
+        "naziv": "Spomeniki NOB na Ptujskem",
+        "url": "https://www.kamra.si/digitalne-zbirke/spomeniki-nob-na-ptujskem/"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Krasniqi, Fushë Kosovë, master 2022",
+    "status": "nije obrađeno",
+    "prioritet": 9,
+    "prinos": "jedna fotografija",
+    "ostaje": "Slika 4 (str. 14): spomenik partizanima i civilima u Kosovu Polju",
+    "prviKorak": "Proveriti par sa postojećim zapisom",
+    "linkovi": [
+      {
+        "naziv": "Krasniqi, Fushë Kosovë",
+        "url": "https://www.researchgate.net/publication/369588174_RIKUALIFIKIMI_I_PEIZAZHIT_URBAN_HISTORIK_TE_FUSHE_KOSOVES"
+      }
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "Živanović, grobovi crvenoarmejaca, 2022",
+    "status": "nije obrađeno",
+    "prioritet": 10,
+    "prinos": "bez novih markera",
+    "ostaje": "Povezivanje starih grobova sa odredišnim kosturnicama",
+    "prviKorak": "Samo za konkretne sporne grobove",
+    "linkovi": [
+      {
+        "naziv": "Živanović, grobovi crvenoarmejaca",
+        "url": "https://interaffairs.ru/jauthor/material/2650"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — Leskovac",
+    "naziv": "Evidencija i pregled ratnih memorijala, ZZSK Niš, 2023 — PDF",
+    "status": "delimično",
+    "obradjeno": "Obrađeni svi kartoni NOB bista i autorskih spomenika; studija od 482 strane nije čitana cela.",
+    "ostaje": "Česme i ploče samo sa posebnim umetničkim ili istorijskim značajem (korisnik, 21.10.2026). Miroševce/Petrovac i Barje/Dušanovo/Slatina nisu spojeni bez dokaza identiteta.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://digitalizacija-zzsknis.rs/wp-content/uploads/2025/02/Memorijali_Leskovac.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zvanicne-evidencije-leskovac-koprivnica-2026-10-21",
+      "odluke.json#zvanicna-evidencija-leskovac-sela-prvi-paket-2026-10-21",
+      "odluke.json#zvanicna-evidencija-leskovac-sela-drugi-paket-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — jug i istok",
+    "naziv": "Ratni memorijali, ZZSK Niš",
+    "status": "delimično",
+    "obradjeno": "11 opštinskih stranica vodi na već pregledani Sketchfab, ne na PDF studije.",
+    "ostaje": "Tražiti zasebne objavljene studije.",
+    "linkovi": [
+      {
+        "naziv": "Ratni memorijali",
+        "url": "https://digitalizacija-zzsknis.rs/ratni-memorijali/"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — republički obuhvat",
+    "naziv": "RZZSK: Centralni registar i digitalna izdanja / Saopštenja; nasledje.gov.rs",
+    "status": "delimično",
+    "obradjeno": "Registar i spiskovi slika i odluka na nasledje.gov.rs upoređeni.",
+    "ostaje": "Sadržaji izdanja; heritage.gov.rs i aplikacija nasledje.gov.rs nisu radili 22.10.",
+    "linkovi": [
+      {
+        "naziv": "Centralni registar",
+        "url": "https://heritage.gov.rs/latinica/nepokretna_kulturna_dobra.php"
+      },
+      {
+        "naziv": "digitalna izdanja / Saopštenja",
+        "url": "https://www.heritage.gov.rs/latinica/biblioteka_i_izdavacka_delatnost_sva_izdanja_zavoda.php"
+      },
+      {
+        "naziv": "nasledje.gov.rs",
+        "url": "https://nasledje.gov.rs/media/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#rs-registar-kuce-narodnih-heroja-2026-10-22",
+      "odluke.json#rs-nasledje-glavne-slike-kuce-heroja-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — Vojvodina",
+    "naziv": "PZZSK Petrovaradin, Spomenici NOB-a – kultura sećanja",
+    "status": "delimično",
+    "obradjeno": "Stručni tekst, bez regionalnog kataloga; spisak NKD daje samo zbir.",
+    "ostaje": "Konzervatorski izveštaji. Projekat obnove nije potvrda izvedene obnove.",
+    "linkovi": [
+      {
+        "naziv": "Spomenici NOB-a – kultura sećanja",
+        "url": "https://pzzzsk.rs/sr-latn/spomenici-nob-a-kultura-secanja/"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — srednji Banat",
+    "naziv": "ZZSK Zrenjanin, Ratni memorijali (Drugi svetski rat)",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Karađorđev park nije uparen. Sloj kulturnih dobara na opendata.geosrbija.rs traži prijavu.",
+    "linkovi": [
+      {
+        "naziv": "Ratni memorijali (Drugi svetski rat)",
+        "url": "http://www.zrenjaninheritage.com/ratni-memorijali/javni-spomenici-drugi-svetski-rat"
+      },
+      {
+        "naziv": "opendata.geosrbija.rs",
+        "url": "https://opendata.geosrbija.rs/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zrenjanin-zavod-ratni-memorijali-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Hrvatska — nacionalno",
+    "naziv": "Registar kulturnih dobara RH",
+    "status": "delimično",
+    "obradjeno": "NOB stavke obrađene preko API-ja `/api/kulturno-dobro/search`.",
+    "ostaje": "Šest starih upisa bez fotografije ili datuma: Donje Kusonje, Donji Meljani, Obradovci, Stražeman, Donja Pištana, Lokva Rogoznica.",
+    "linkovi": [
+      {
+        "naziv": "Registar kulturnih dobara RH",
+        "url": "https://registar.kulturnadobra.hr/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#registar-kulturnih-dobara-hr-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Hrvatska — Koprivnica",
+    "naziv": "Konzervatorska podloga, 2022 — PDF",
+    "status": "zatvoreno",
+    "obradjeno": "Memorijalni odeljci obrađeni.",
+    "ostaje": "Grobljanski memorijali bez pojedinačnog opisa traže drugi izvor. Izvidnica je premeštena 1991, ne 1992.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://koprivnica.hr/wp-content/uploads/2024/03/Konzervatorska-podloga-GKC.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zvanicne-evidencije-leskovac-koprivnica-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Hrvatska — Ilok i Šarengrad",
+    "naziv": "izmene prostornog plana, 2019",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Različita izdanja istog plana su jedan izvor.",
+    "linkovi": [
+      {
+        "naziv": "izmene prostornog plana, 2019",
+        "url": "https://www.ilok.hr/baza-podataka/dokumenti/uploads/akti-gv/2020-02-28/III_ID_PPUG_Ilok_ODLUKA_2019.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#ilok-ppug-2019-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Hrvatska — Beli Manastir",
+    "naziv": "PDF Evidencija komunalne infrastrukture",
+    "status": "zatvoreno",
+    "obradjeno": "NOB jedinice obrađene.",
+    "ostaje": "Tri biste su na istoj parceli 1828 i ostaju približne.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://www.beli-manastir.hr/wp-content/uploads/2024/02/Evidencija-komunalne-infrastrukture.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#prilep-beli-manastir-kastela-registri-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Hrvatska — Kaštela",
+    "naziv": "Strategija upravljanja imovinom 2023–2032, usvojeno izdanje, Službeni glasnik 44/2024",
+    "status": "zatvoreno",
+    "obradjeno": "Parcele upoređene preko DGU WMS-a.",
+    "ostaje": "Nije potvrđeno da su ostaci iz gomiličke kosturnice preneti (predlog iz 2011).",
+    "linkovi": [
+      {
+        "naziv": "usvojeno izdanje, Službeni glasnik 44/2024",
+        "url": "https://kastela.hr/wp-content/uploads/datoteke/dokumenti/sluzbeni-glasnici/2024/sluzbeni-glasnik-broj-44.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#kastela-tri-parcele-luksic-obnova-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Tuzlanski kanton",
+    "naziv": "Dobra iz evidencije Zavoda — ulazni portal, Elaborat Gradačac, stručnog zbornika Zavoda, pregled Grada Gračanica, januar 2023",
+    "status": "delimično",
+    "obradjeno": "Pregledani svi popisi i važniji kartoni.",
+    "ostaje": "Otvoreno: mesec Kobićeve smrti (oktobar ili novembar 1941); bista Hasana Kikića 1952/1958, ne ponavljati bez inventarne karte ili dokaza prenosa; Zelinja (prazno postolje); Bučik (premeštanje na k.č. 813 Lugavije); brojevi na Monju; godina obnove Gornje Orahovice; formiranje Kladanjskog odreda i ploča Titove pećine.",
+    "napomena": "Tuzlanski PDF obuhvata samo dobra I kategorije. Srebrenik nema povezan dokument. Lukavac nema prednost nad važnijim odredištima (korisnik).",
+    "linkovi": [
+      {
+        "naziv": "ulazni portal",
+        "url": "https://bastina.ba/"
+      },
+      {
+        "naziv": "Elaborat Gradačac",
+        "url": "https://bastina.ba/wp-content/uploads/2011/02/izdavastvo_20141110_Elaborat_Gradacac.pdf"
+      },
+      {
+        "naziv": "stručnog zbornika Zavoda",
+        "url": "https://bastina.ba/wp-content/uploads/2011/02/sadrzaj_2011_zbornik_radova.pdf"
+      },
+      {
+        "naziv": "pregled Grada Gračanica, januar 2023",
+        "url": "https://gracanica.gov.ba/wp-content/uploads/2023/01/Informacija-o-stanju-spomenika-u-Gradu-Gracanica-1.pdf"
+      },
+      {
+        "naziv": "Banovići, 3 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_DOBARA_BANOVICI.pdf"
+      },
+      {
+        "naziv": "Čelić, 3 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_Celic.pdf"
+      },
+      {
+        "naziv": "Doboj Istok, 1 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_Doboj_ISTOK.pdf"
+      },
+      {
+        "naziv": "Gračanica, 4 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_GRACANICA.pdf"
+      },
+      {
+        "naziv": "Gradačac, 5 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_GRADACAC.pdf"
+      },
+      {
+        "naziv": "Kalesija, 3 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_KALESIJA.pdf"
+      },
+      {
+        "naziv": "Kladanj, 5 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_KLADANJ.pdf"
+      },
+      {
+        "naziv": "Lukavac, 5 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_Zavoda_-_Lukavac.pdf"
+      },
+      {
+        "naziv": "Sapna, 3 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_SAPNA.pdf"
+      },
+      {
+        "naziv": "Teočak, 2 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_TEOCAK.pdf"
+      },
+      {
+        "naziv": "Tuzla, 5 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2021/04/Registar_dobara_Tuzla.pdf"
+      },
+      {
+        "naziv": "Živinice, 5 str.",
+        "url": "https://bastina.ba/wp-content/uploads/2024/01/Evidencija-dobara-ZIVINICE.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#tk-*",
+      "odluke.json#kladanj-*",
+      "odluke.json#slana-banja-*",
+      "odluke.json#tuzla-gradacac-*",
+      "odluke.json#kalesija-banovici-*"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — nacionalno",
+    "naziv": "KONS: službeni indeks, aplikacija odluka, odluke o odbijanju",
+    "status": "zatvoreno",
+    "obradjeno": "NOB odluke obrađene; izvoz preko `nacionalnispomenici/download`.",
+    "ostaje": "Odbijanje zaštite ne znači da spomenik ne postoji.",
+    "linkovi": [
+      {
+        "naziv": "službeni indeks",
+        "url": "https://www.kons.gov.ba/sitemap/?lang=hr"
+      },
+      {
+        "naziv": "aplikacija odluka",
+        "url": "http://aplikacija.kons.gov.ba/kons/public/nacionalnispomenici"
+      },
+      {
+        "naziv": "odluke o odbijanju",
+        "url": "https://www.kons.gov.ba/Content/Read/odluke-o-odbijanju"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#kons-nacionalni-spomenici-nob-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Sarajevo",
+    "naziv": "Kantonalni zavod, Katalog obnove 2000–2010 (ISBN 978-9958-9056-1-2, 207 strana) — javni izvod; lista dobara pod prethodnom zaštitom 2025",
+    "status": "delimično",
+    "obradjeno": "Javno je samo devet strana. Puna knjiga nije nađena ni po naslovu, ISBN-u i vezama izdavača (10.11.2026); ne ponavljati bez novog traga. Vraca je obrađena.",
+    "ostaje": "Pojedinačni elaborati ostalih memorijala; potpun sarajevski registar nije pribavljen.",
+    "linkovi": [
+      {
+        "naziv": "javni izvod",
+        "url": "https://spomenici-sa.ba/wp-content/uploads/2018/12/katalog2000-2010_izvod.pdf"
+      },
+      {
+        "naziv": "lista dobara pod prethodnom zaštitom 2025",
+        "url": "https://www.spomenici-sa.ba/wp-content/uploads/2025/02/Za-web-LISTA-DOBARA-POD-PRETHODNOM-ZA%C5%A0TITOM.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#vraca-kons-i-strucna-provera-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — istorijski obuhvat",
+    "naziv": "Naše starine — digitalizovani broj III, stručna obrada spomenika Jajca",
+    "status": "delimično",
+    "obradjeno": "Obrađeni brojevi su u grupi Literatura za spomen-groblja.",
+    "ostaje": "Sadržaji ostalih brojeva; koristiti za identitet i izvornu izvedbu, ne za današnje stanje.",
+    "linkovi": [
+      {
+        "naziv": "digitalizovani broj III",
+        "url": "https://fmks.gov.ba/hr/nase-starine-iii-1956/"
+      },
+      {
+        "naziv": "stručna obrada spomenika Jajca",
+        "url": "https://fmks.gov.ba/download/zzs/1958/7-1958.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Slovenija — nacionalno",
+    "naziv": "Register kulturne dediščine, otvoreni podaci RNPD, pojedinačni kartoni EID",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Samo nove verzije i detaljniji regionalni elaborati.",
+    "linkovi": [
+      {
+        "naziv": "Register kulturne dediščine",
+        "url": "https://www.gov.si/teme/register-kulturne-dediscine/"
+      },
+      {
+        "naziv": "otvoreni podaci RNPD",
+        "url": "https://podatki.gov.si/dataset/register-nepremicne-kulturne-dediscine"
+      },
+      {
+        "naziv": "pojedinačni kartoni EID",
+        "url": "https://eid.gov.si/"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Slovenija — Jesenice, Dolenjske Toplice",
+    "naziv": "Službeni list 58/2006, sa stručnim osnovama za Jesenice; opštinska odluka za Dolenjske Toplice, 2018",
+    "status": "nije obrađeno",
+    "obradjeno": "Nije upoređeno.",
+    "ostaje": "Samo detalji kojih nema u RNPD-u; ključ je EŠD. Šoštanj i Slovenska Bistrica na portalu Situla vraćali su 502.",
+    "linkovi": [
+      {
+        "naziv": "Službeni list 58/2006, sa stručnim osnovama za Jesenice",
+        "url": "https://www.uradni-list.si/_pdf/2006/Ur/u2006058.pdf"
+      },
+      {
+        "naziv": "opštinska odluka za Dolenjske Toplice, 2018",
+        "url": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2018-01-1947/odlok-o-razglasitvi-nepremicnih-kulturnih-spomenikov-lokalnega-pomena-na-obmocju-obcine-dolenjske-toplice"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Slovenija — autorska dela",
+    "naziv": "MGML, Plečnikovi spomeniki NOB",
+    "status": "nije obrađeno",
+    "obradjeno": "Nije obrađeno.",
+    "ostaje": "Ciljane dopune važnih dela.",
+    "linkovi": [
+      {
+        "naziv": "Plečnikovi spomeniki NOB",
+        "url": "https://mgml.si/sl/plecnikova-hisa/razstave/607/plecnikovi-spomeniki-nob/"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Crna Gora",
+    "naziv": "Herceg Novi, Budva, Danilovgrad: Crna Gora; PDF Skupštine, 85 str.",
+    "status": "delimično",
+    "obradjeno": "Nacionalni spisak obrađen.",
+    "ostaje": "Javni registri ostalih opština; opštu žetvu ne pokretati.",
+    "linkovi": [
+      {
+        "naziv": "PDF Skupštine, 85 str.",
+        "url": "https://zakoni.skupstina.me/zakoni/web/dokumenta/sjednice-skupstine/15/301-.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#cg-registar-kulturnih-dobara-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Crna Gora — Tivat",
+    "naziv": "službena objava i DOCX prilog; PDF na sajtu TO",
+    "status": "delimično",
+    "obradjeno": "Važniji kartoni obrađeni.",
+    "ostaje": "Lepetanska kasarna: opis i GPS nisu usklađeni. Ploče i grobovi nisu obrađeni.",
+    "linkovi": [
+      {
+        "naziv": "službena objava i DOCX prilog",
+        "url": "https://opstinativat.me/registar-spomenika-i-spomen-obiljeja/"
+      },
+      {
+        "naziv": "PDF na sajtu TO",
+        "url": "https://tivat.travel/wp-content/uploads/2020/06/KATALOG-1.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#tivat-katalog-i-opstinski-registar-2026-10-22",
+      "odluke.json#dub-kavac-identitet-i-fotografija-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Makedonija — Kriva Palanka",
+    "naziv": "otvoreni podaci, CSV registra",
+    "status": "delimično",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Tačka biste Vere Jocić.",
+    "linkovi": [
+      {
+        "naziv": "otvoreni podaci",
+        "url": "https://www.krivapalanka.gov.mk/otvoreni-podatoci"
+      },
+      {
+        "naziv": "CSV registra",
+        "url": "https://www.krivapalanka.gov.mk/wp-content/uploads/2022/02/registar-na-memorijalni-spomenici-i-spomen-obelezja.csv"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#registar-kriva-palanka-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Makedonija — Skoplje, Gazi Baba",
+    "naziv": "ilustrovani PDF registar, CSV/XLSX skup",
+    "status": "delimično",
+    "obradjeno": "PDF obrađen.",
+    "ostaje": "CSV/XLSX istog registra nije posebno pregledan.",
+    "linkovi": [
+      {
+        "naziv": "ilustrovani PDF registar",
+        "url": "https://data.gov.mk/dataset/pernctap-ha-memopnjajihn-cttomehnun-n-cttomeh-obejiexja"
+      },
+      {
+        "naziv": "CSV/XLSX skup",
+        "url": "https://data.gov.mk/dataset/pernctap-ha-memopnjajihn-cttomehnun-n-cttomeh-obejiexja-ha-ottwtnha-ra3n-baba"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#registar-gazi-baba-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Makedonija — Karpoš, Demir Hisar, Gevgelija, Kruševo",
+    "naziv": "data.gov.mk",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno. Koordinate Kruševa su pogrešne, oko 15 km južno.",
+    "ostaje": "Ponoviti CKAN pretragu kad druge opštine objave registre.",
+    "linkovi": [
+      {
+        "naziv": "data.gov.mk",
+        "url": "https://data.gov.mk/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#datagovmk-opstinski-registri-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Makedonija — Prilep",
+    "naziv": "stranica otvorenih podataka, CSV",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Registar ne sadrži sve prilepske memorijale.",
+    "linkovi": [
+      {
+        "naziv": "stranica otvorenih podataka",
+        "url": "https://www.prilep.gov.mk/otvoreni-podatoczi/"
+      },
+      {
+        "naziv": "CSV",
+        "url": "https://www.prilep.gov.mk/wp-content/uploads/2022/03/spomen-obelezhja-opshtina-prilep.csv"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#prilep-beli-manastir-kastela-registri-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Makedonija — Kumanovo",
+    "naziv": "Spomenici kulture u kumanovskom regionu",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 21.10.2026.",
+    "ostaje": "Fotografije strane nisu dostupne.",
+    "linkovi": [
+      {
+        "naziv": "Spomenici kulture u kumanovskom regionu",
+        "url": "https://kumanovomuseum.com/post/spomenici-na-kultura-vo-kumanovski-re"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Kosovo",
+    "naziv": "MKRS, službeni indeks lista kulturne baštine pod privremenom zaštitom",
+    "status": "nije obrađeno",
+    "obradjeno": "Pristup vraća 403; NOB katalog nije pribavljen.",
+    "ostaje": "Otvorena praznina: javni primerci kod regionalnih ustanova i opština.",
+    "linkovi": [
+      {
+        "naziv": "službeni indeks lista kulturne baštine pod privremenom zaštitom",
+        "url": "https://www.mkrs-ks.org/?page=1%2C153"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#kosovo-izvori-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Italija — Furlanija-Julijska krajina",
+    "naziv": "ERPAC: primer stručnog kartona, izdavaštvo",
+    "status": "delimično",
+    "obradjeno": "OSM prolaz obrađen.",
+    "ostaje": "Regionalna pretraga Trsta, Gorice i Udina; *Epigrafi murarie del comune di Udine* (1983) nije preuzet. Ne širiti na celu Italiju.",
+    "linkovi": [
+      {
+        "naziv": "primer stručnog kartona",
+        "url": "https://patrimonioculturale.regione.fvg.it/opera/?s_id=459645"
+      },
+      {
+        "naziv": "izdavaštvo",
+        "url": "https://patrimonioculturale.regione.fvg.it/pubblicazioni/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#italija-trst-gorica-osm-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Ustanove za pretragu",
+    "naziv": "Srbija",
+    "status": "nije obrađeno",
+    "ostaje": "Zavodi za Beograd i Vojvodinu, zatim Kragujevac, Kraljevo, Valjevo, Smederevo, Niš i jug/istok."
+  },
+  {
+    "grupa": "Ustanove za pretragu",
+    "naziv": "Hrvatska",
+    "status": "nije obrađeno",
+    "ostaje": "Konzervatorske službe i muzeji Zagreba, Karlovca, Siska, Rijeke, Istre, Osijeka/Slavonije i Dalmacije."
+  },
+  {
+    "grupa": "Ustanove za pretragu",
+    "naziv": "BiH",
+    "status": "nije obrađeno",
+    "ostaje": "Sarajevo, Mostar/Hercegovina, Banja Luka/Krajina, Bihać/USK, Zenica i srednja Bosna."
+  },
+  {
+    "grupa": "Ustanove za pretragu",
+    "naziv": "Slovenija",
+    "status": "nije obrađeno",
+    "ostaje": "Regionalne jedinice ZVKDS, samo elaborati koji dopunjuju RNPD."
+  },
+  {
+    "grupa": "Ustanove za pretragu",
+    "naziv": "Crna Gora",
+    "status": "nije obrađeno",
+    "ostaje": "Podgorica, Cetinje, Nikšić, Kotor, Bar/Ulcinj i sever; elaborati Uprave za zaštitu kulturnih dobara."
+  },
+  {
+    "grupa": "Ustanove za pretragu",
+    "naziv": "Makedonija",
+    "status": "nije obrađeno",
+    "ostaje": "Skoplje po opštinama, Bitolj, Tetovo/Gostivar, Ohrid/Resen, Veles, Štip/Kočani i Strumica."
+  },
+  {
+    "grupa": "Ustanove za pretragu",
+    "naziv": "Kosovo",
+    "status": "nije obrađeno",
+    "ostaje": "Regionalne ustanove i muzeji za Prištinu, Prizren, Peć, Mitrovicu i Gnjilane."
+  },
+  {
+    "grupa": "Ustanove za pretragu",
+    "naziv": "Italija",
+    "status": "nije obrađeno",
+    "ostaje": "ERPAC i lokalne ustanove Trsta, Gorice i Udina."
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "Center for Jewish Art, Hebrew University — Holocaust Memorial Monuments",
+    "status": "delimično",
+    "obradjeno": "Samo karton 40125, Mirogoj",
+    "ostaje": "Drugi konkretni memorijali; proveriti identitet, GPS i datum.",
+    "linkovi": [
+      {
+        "naziv": "Center for Jewish Art, Hebrew University — Holocaust Memorial Monuments",
+        "url": "https://cja.huji.ac.il/hmm/browser.php?id=40125&mode=set"
+      }
+    ]
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "OSM, `spomenici_osm.json`, `biste_osm.json`, `tri_vrste_osm.json`, `brigade_osm.json`",
+    "status": "zatvoreno",
+    "obradjeno": "Izdvojeni kandidati; obim poslednja dva nije sačuvan",
+    "ostaje": "Novi OSM podaci ili konkretan nejasan objekat."
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "OSM Srbija, Kosovo, S. Makedonija i Slovenija, `izvori/osm/{RS,XK,MK,SI}-spomen-obelezja.json`",
+    "status": "zatvoreno",
+    "obradjeno": "Svi objekti sa pomenom NOB-a dalje od 250 m od naših zapisa",
+    "ostaje": "Novo preuzimanje. Kosovo nije u srpskom izvozu; okviri XK i MK obuhvataju i susedne države. OSM čvor streljanim partizanima na Zlatiboru je 2,7 km od našeg zapisa."
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "Slovenački RNPD, CSV sa podatki.gov.si",
+    "status": "zatvoreno",
+    "obradjeno": "Izbor NOB iz „memorialna dediščina“ i sve dostupne fotografije",
+    "ostaje": "Nov izvoz ili dokaz za izostavljena nejasna dela i autore parkova."
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "Popović-Žuma, *Spomenici NOB i revolucije SR Srbije 1941–45* (PDF)",
+    "status": "delimično",
+    "obradjeno": "Ceo OCR (`izvori/knjige/popovic-zuma-1981/`), uvoz bez ploča",
+    "ostaje": "Oznaka „ima“ iz uvoza nije potvrda identiteta: pre upisa uporediti vrstu i predmet iz knjige sa našim nazivom. „Projektant B. Cvetković“ (Vranje) i „Vajar S. Cvetković“ su različite osobe.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#popovic-zuma-1981-uvoz",
+      "odluke.json#popovic-zuma-godine-autori-2026-11-11"
+    ],
+    "napomena": "Izdvojeni tekst meša susedne stupce i zaglavlja, pa mesto i autora proveriti na skenu strane."
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "M. Vulović, *Spomenici i spomen-obeležja NO rata čačanskog kraja* (deo 1, deo 2)",
+    "status": "delimično",
+    "obradjeno": "Oba dela, `izvori/knjige/vulovic-cacak/`; bez ploča",
+    "ostaje": "Opisi mogu dati tačnije mesto približnim zapisima.",
+    "linkovi": [
+      {
+        "naziv": "deo 1",
+        "url": "https://zbornik.cacakmuzej.org.rs/files/zbornik/3/ZRNMC_03_13.pdf"
+      },
+      {
+        "naziv": "deo 2",
+        "url": "https://zbornik.cacakmuzej.org.rs/files/zbornik/6/ZRNMC_06_16.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "M. Vulović, *… Dragačevo*, Zbornik 4 (1974), originalni muzejski PDF",
+    "status": "delimično",
+    "obradjeno": "Samo str. 276–277 (Gornji Dubac)",
+    "ostaje": "Ostale jedinice nisu obrađene.",
+    "linkovi": [
+      {
+        "naziv": "originalni muzejski PDF",
+        "url": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "*Putovima revolucije – Hrvatska* (1979), PDF sa Spomenik Database",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo OCR, `izvori/knjige/putovima-revolucije-1979/`",
+    "ostaje": "Ne ponavljati. Svinjica nepotvrđena.",
+    "linkovi": [
+      {
+        "naziv": "PDF sa Spomenik Database",
+        "url": "https://www.spomenikdatabase.org/_files/ugd/e73a14_7fba66f19ca54085a6c69a5894212ce3.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "S. Makedonija, registar UZKN (PDF, nov. 2024; spisak na mk.wikipedia)",
+    "status": "delimično",
+    "obradjeno": "Preko wiki spiska",
+    "ostaje": "Tačno mesto za Butel, Veles, Gostivar, Kozle i Glumovo.",
+    "linkovi": [
+      {
+        "naziv": "PDF, nov. 2024",
+        "url": "http://uzkn.gov.mk/mk/wp-content/uploads/2024/11/REGISTRIRANO-NEDVIZNO-KULTURNO-NASLEDSTVO-2024-za-web-%D1%84%D0%B8%D0%BD%D0%B0%D0%BB.pdf"
+      },
+      {
+        "naziv": "spisak na mk.wikipedia",
+        "url": "https://mk.wikipedia.org/wiki/Список_на_културно_наследство_на_Македонија"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#uzkn-registar-makedonija"
+    ]
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "Saopštenja RZZSK X (1974), M. Sokolović, str. 245–250 (PDF članka)",
+    "status": "delimično",
+    "obradjeno": "Ceo NOB članak",
+    "ostaje": "Ostali prilozi nisu čitani.",
+    "linkovi": [
+      {
+        "naziv": "PDF članka",
+        "url": "https://www.heritage.gov.rs/cirilica/Download/Saopstenja/Saopstenje-X-1974/Saopstenje_X_1974_Prilog_evidenciji_spomenika_posvecenih_u_Srbiji_1941.pdf"
+      }
+    ],
+    "dokazi": [
+      "izvori.json#saopstenja-x-1974-primena-2026-10-19"
+    ]
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "Srpski registar, data.gov.rs / opendata.geosrbija.rs; SANU „Споменици културе у Србији“",
+    "status": "zatvoreno",
+    "obradjeno": "Dobra velikog i izuzetnog značaja; sva NOB dobra već su u bazi",
+    "ostaje": "Samo novi sadržaj."
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "Wiki Loves Monuments Srbija (Wikidata P4245)",
+    "status": "delimično",
+    "prioritet": 4,
+    "prinos": "srednji–nizak",
+    "obradjeno": "Ceo registar upoređen",
+    "ostaje": "Oko 20–30 mogućih novih (kuće heroja sa obeležjem, spomen-park u Bojniku, Stevanske livade). Rodne kuće bez obeležja nisu cilj.",
+    "prviKorak": "`izvori/pretrage/wlm-srbija-2026-10-19/nob-uparivanje.json`",
+    "dokazi": [
+      "fotografije.json#fotografije-sketchfab-wikidata-2026-10-19"
+    ]
+  },
+  {
+    "grupa": "Registri i OSM",
+    "naziv": "Hrvatski registar, CSV data.gov.hr",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo izvoz",
+    "ostaje": "Bez tačke su tada ostali Gornje Dubrave, Požega, Lipovljani, Noskovačka Dubrava, Kamanje i Kordun."
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr spisak spomenika NOB u Srbiji",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "sr spisak spomenika NOB u Srbiji",
+        "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%A1%D1%80%D0%B1%D0%B8%D1%98%D0%B8"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#srwiki-spisak-spomenika-nob-srbija-2026-10-20",
+      "odluke.json#srwiki-spisak-spomenika-nob-srbija-ponovo-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr spisak spomenika NOB u Vojvodini",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "sr spisak spomenika NOB u Vojvodini",
+        "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%92%D0%BE%D1%98%D0%B2%D0%BE%D0%B4%D0%B8%D0%BD%D0%B8"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#srwiki-spisak-spomenika-nob-vojvodina-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr spisak spomenika NOB na Kosovu i Metohiji",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "sr spisak spomenika NOB na Kosovu i Metohiji",
+        "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D0%BD%D0%B0_%D0%9A%D0%BE%D1%81%D0%BE%D0%B2%D1%83_%D0%B8_%D0%9C%D0%B5%D1%82%D0%BE%D1%85%D0%B8%D1%98%D0%B8"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#srwiki-spisak-spomenika-nob-kosovo-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr spisak spomenika NOB u Hrvatskoj",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "sr spisak spomenika NOB u Hrvatskoj",
+        "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%A5%D1%80%D0%B2%D0%B0%D1%82%D1%81%D0%BA%D0%BE%D1%98"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#srwiki-spisak-spomenika-nob-hrvatska-2026-10-21",
+      "odluke.json#hrvatska-dileme-sr-spisak-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr spisak spomenika NOB u Crnoj Gori",
+    "status": "delimično",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "ostaje": "Bijela Gora kod Ulcinja bez tačke.",
+    "linkovi": [
+      {
+        "naziv": "sr spisak spomenika NOB u Crnoj Gori",
+        "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%A6%D1%80%D0%BD%D0%BE%D1%98_%D0%93%D0%BE%D1%80%D0%B8"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#srwiki-spisak-spomenika-nob-crna-gora-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr spisak spomenika NOB u Bosni i Hercegovini",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "sr spisak spomenika NOB u Bosni i Hercegovini",
+        "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%91%D0%BE%D1%81%D0%BD%D0%B8_%D0%B8_%D0%A5%D0%B5%D1%80%D1%86%D0%B5%D0%B3%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#srwiki-spisak-spomenika-nob-bih-2026-10-20",
+      "odluke.json#srwiki-spisak-spomenika-nob-bih-dopuna-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr spisak spomenika NOB u Makedoniji",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "sr spisak spomenika NOB u Makedoniji",
+        "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B8"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#srwiki-spisak-spomenika-nob-makedonija-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr spisak spomenika NOB u Sloveniji",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "sr spisak spomenika NOB u Sloveniji",
+        "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%A1%D0%BB%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D1%98%D0%B8"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#srwiki-spisak-spomenika-nob-slovenija-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "hr Popis antifašističkih spomenika u Hrvatskoj i šest županijskih spisaka",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "ostaje": "Ostalih 15 županijskih stranica ne postoji.",
+    "linkovi": [
+      {
+        "naziv": "hr Popis antifašističkih spomenika u Hrvatskoj",
+        "url": "https://hr.wikipedia.org/wiki/Dodatak:Popis_antifa%C5%A1isti%C4%8Dkih_spomenika_u_Hrvatskoj"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#hrwiki-popis-antifasistickih-spomenika-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "mk kategorije „Споменици од НОБ во Македонија“, „Спомен-костурници во Македонија“, „Партизански гробишта“",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "ostaje": "Udovo, Kriva Palanka i Gornji Manastirec (raniji ratovi) su van obuhvata.",
+    "dokazi": [
+      "odluke.json#mkwiki-kategorije-nob-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sl kategorija „Grobišča NOB“ i pretraga naslova",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "dokazi": [
+      "odluke.json#slwiki-spomeniki-nob-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sh članak „Spomenici Narodnooslobodilačkoj borbi“",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "sh članak „Spomenici Narodnooslobodilačkoj borbi“",
+        "url": "https://sh.wikipedia.org/wiki/Spomenici_Narodnooslobodila%C4%8Dkoj_borbi"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#shwiki-spomenici-nob-autori-2026-10-20",
+      "odluke.json#shwiki-spomenici-nob-ponovo-2026-10-21",
+      "odluke.json#srwiki-spomenici-nob-ponovo-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sh lista antifašističkih spomenika u Zagrebu",
+    "status": "delimično",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "ostaje": "Nesaglasan autor u Dotrščini.",
+    "linkovi": [
+      {
+        "naziv": "sh lista antifašističkih spomenika u Zagrebu",
+        "url": "https://sh.wikipedia.org/wiki/Lista_antifa%C5%A1isti%C4%8Dkih_spomenika_u_Zagrebu"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#shwiki-lista-antifasistickih-spomenika-zagreb-ponovo-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr kategorija „Споменици и музеји Народноослободилачке борбе“, sa svim potkategorijama",
+    "status": "delimično",
+    "obradjeno": "Svi članci, sa svim potkategorijama.",
+    "ostaje": "Bista Koste Stamenkovića (Hisar); Spomenik srpsko-makedonsko-bugarskog prijateljstva (Crnoštica; koordinata članka je pogrešna); kosturnica crvenoarmejaca na Brdu mira 1956/1962; stara grobnica u Velikom parku u Sarajevu i „Spomen-grobnica 8 narodnih heroja“ su verovatno isti objekat. Novo groblje u Banjoj Luci nije partizansko.",
+    "dokazi": [
+      "wiki.json#kategorija-spomenici-muzeji-nob-2026-10-19",
+      "wiki.json#kategorija-*"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "en spiskovi: en.wikipedia: List of People's Heroes of Yugoslavia monuments in Serbia, North Macedonia, BiH i Hrvatska",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno 19–21.10.2026; ponoviti samo za nove članke ili redove.",
+    "linkovi": [
+      {
+        "naziv": "en.wikipedia: List of People's Heroes of Yugoslavia monuments in Serbia",
+        "url": "https://en.wikipedia.org/wiki/List_of_People%27s_Heroes_of_Yugoslavia_monuments_in_Serbia"
+      },
+      {
+        "naziv": "North Macedonia",
+        "url": "https://en.wikipedia.org/wiki/List_of_People%27s_Heroes_of_Yugoslavia_monuments_in_North_Macedonia"
+      },
+      {
+        "naziv": "BiH",
+        "url": "https://en.wikipedia.org/wiki/List_of_People%27s_Heroes_of_Yugoslavia_monuments_in_Bosnia_and_Herzegovina"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#enwiki-spisak-spomenika-heroja-*-ponovo-2026-10-21",
+      "odluke.json#enwiki-spisak-spomenika-heroja-bih-2026-10-21",
+      "odluke.json#enwiki-spisak-ww2-spomenika-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Partisan Memorials Wiki",
+    "status": "delimično",
+    "prioritet": 6,
+    "prinos": "nizak za nove",
+    "obradjeno": "Ceo izvor u `izvori/xiwl/`; uvoz, 12 paketa propusta, autori, godine i stanja.",
+    "ostaje": "Oko 260 nepovezanih članaka sa našim zapisom do 3 km; oko 170 autorovih snimaka za niže vrste. Preskočiti već pregledane (`wiki-propusti*`). Metapodaci slika su u `izvori/xiwl/slike-meta.json`; slike sa `Software: Google` se ne koriste.",
+    "prviKorak": "`izvori/pretrage/wiki-propusti-2026-10-18/kandidati.json`, bez pregledanih iz `data/provere/wiki.json` (); `nastavak-pregled.py` prebaciti na `ucitaj_bazu()`",
+    "linkovi": [
+      {
+        "naziv": "Partisan Memorials Wiki",
+        "url": "https://www.xiwl.com/w/index.php/Main_Page"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#autori-godine-xiwl-cela-baza-2026-11-11",
+      "odluke.json#stanje-xiwl-2026-11-11",
+      "odluke.json#provera-xiwl-upisa-2026-11-11",
+      "wiki.json#wiki-propusti*"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Kladuša je naša",
+    "status": "delimično",
+    "obradjeno": "Svih 20 odeljaka",
+    "ostaje": "Grobnica u Podzvizdu, pojedinačne biste, konferencijska ploča i ploča u Grahovu/Barakama. HTML i API vraćaju 406; slike traže standardni User-Agent i Referer. Nije zvanični registar.",
+    "linkovi": [
+      {
+        "naziv": "Kladuša je naša",
+        "url": "https://kladusajenasa.org/spomenici-nob-a/"
+      }
+    ],
+    "dokazi": [
+      "izvori.json#kladusa-je-nasa-poredjenje-2026-11-10"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "HeritagePhotogrammetry, Sketchfab",
+    "status": "zatvoreno",
+    "prioritet": 7,
+    "prinos": "nizak",
+    "obradjeno": "Svi modeli, `data/provere/sketchfab.json`",
+    "ostaje": "Samo dvosmisleni modeli (`odbaceno` u `data/provere/sketchfab.json`). Model nije dokaz današnjeg stanja, a autor modela nije autor spomenika.",
+    "prviKorak": "Novi modeli profila, prema `izvori/pretrage/wlm-srbija-2026-10-19/sketchfab-uparivanje.json`",
+    "linkovi": [
+      {
+        "naziv": "HeritagePhotogrammetry",
+        "url": "https://sketchfab.com/HeritagePhotogrammetry"
+      }
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Ulice istorije (Pansej, Pančevo i Kovin)",
+    "status": "nije obrađeno",
+    "obradjeno": "Nije obrađeno: uslovi korišćenja zabranjuju automatsko prikupljanje bez saglasnosti udruženja „Pansej“",
+    "ostaje": "87 spomenika sa koordinatama.",
+    "linkovi": [
+      {
+        "naziv": "Ulice istorije (Pansej, Pančevo i Kovin)",
+        "url": "https://uliceistorije.rs/sr/spomenici"
+      },
+      {
+        "naziv": "uslovi korišćenja",
+        "url": "https://uliceistorije.rs/sr/uslovi-koriscenja"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#ulice-istorije-provera-dopuna-pancevo-2026-12-23"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Wikidata, spomen-obeležja sa koordinatama",
+    "status": "zatvoreno",
+    "obradjeno": "Upit za sedam država",
+    "ostaje": "Za Bor, Obrenovac, Zlatibor i Valjevo/Filipovića tačke odstupaju 1–4 km; ne prepisivati ih."
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Narodni heroji — Wikidata i wiki kategorije",
+    "status": "delimično",
+    "obradjeno": "Oko 800 imena; potpunost spiska nije potvrđena"
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "spomenicinob.info, BiH",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 4.324 reda",
+    "ostaje": "Samo uz novu adresu ili tačku. Proveriti izvorni red, ne samo rezultat pretrage: keširani popis ponegde ima tačniju godinu.",
+    "dokazi": [
+      "sredjivanje.json#godine-paket50-2026-10-19",
+      "odluke.json#spomenicinob-*"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Spomenik Database",
+    "status": "delimično",
+    "obradjeno": "Pojedinačne stranice; od stranica gradova samo Skoplje",
+    "ostaje": "Odeljak „Others of Note“ za ostale gradove: pouzdan za tačke, slabiji za godine. Čitati pojedinačno, sajt blokira brze zahteve.",
+    "linkovi": [
+      {
+        "naziv": "stranica gradova",
+        "url": "https://www.spomenikdatabase.org/skopje"
+      }
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Hronologija izlaganja skulpture u Srbiji",
+    "status": "delimično",
+    "obradjeno": "Cela kategorija i imenik umetnika; kopije u `izvori/skulptura-hronologija/`",
+    "ostaje": "Obnova na Voždovcu i Mitrićevo delo u Užicu. Veza Miše Popovića pogrešno vodi na Slavoljuba Stankovića.",
+    "linkovi": [
+      {
+        "naziv": "Hronologija izlaganja skulpture u Srbiji",
+        "url": "https://skulptura-hronologijaizlaganja.rs/category/spomenicka-skulptura/"
+      }
+    ],
+    "dokazi": [
+      "izvori.json#skulptura-hronologija-2026-10-18"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Spisak ULUS-a",
+    "status": "delimično",
+    "obradjeno": "Puna imena autora",
+    "ostaje": "Preostali nepotpuni autori.",
+    "linkovi": [
+      {
+        "naziv": "Spisak ULUS-a",
+        "url": "https://ulus.rs/wp-content/uploads/2021/10/Spiskovi-novih-clanova-od-1958.pdf"
+      }
+    ],
+    "dokazi": [
+      "sredjivanje.json#autori-puna-imena-2026-10-19"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons, Srbija: Commons: Monuments to the Yugoslav Partisans in Serbia, Busts in Serbia, svi gradovi",
+    "status": "delimično",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Ploče, pojedinačni grobovi i fotografije bez opisa mesta.",
+    "linkovi": [
+      {
+        "naziv": "Commons: Monuments to the Yugoslav Partisans in Serbia",
+        "url": "https://commons.wikimedia.org/wiki/Category:Monuments_to_the_Yugoslav_Partisans_in_Serbia"
+      }
+    ],
+    "dokazi": [
+      "fotografije.json#fotografije-commons-partizani-srbija-2026-10-19",
+      "odluke.json#commons-kategorije-srbija-*"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons: Monuments to the People's Heroes of Yugoslavia",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "linkovi": [
+      {
+        "naziv": "Commons: Monuments to the People's Heroes of Yugoslavia",
+        "url": "https://commons.wikimedia.org/wiki/Category:Monuments_to_the_People%27s_Heroes_of_Yugoslavia"
+      }
+    ],
+    "dokazi": [
+      "fotografije.json#fotografije-commons-heroji-2026-10-19"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons, Hrvatska: Commons: Monuments to the Yugoslav Partisans in Croatia, World War II memorials i Busts",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Potomje, Kuna Konavoska, Vojakovački Osijek. Bleiburg i Gvozdansko su van obuhvata.",
+    "linkovi": [
+      {
+        "naziv": "Commons: Monuments to the Yugoslav Partisans in Croatia",
+        "url": "https://commons.wikimedia.org/wiki/Category:Monuments_to_the_Yugoslav_Partisans_in_Croatia"
+      }
+    ],
+    "dokazi": [
+      "fotografije.json#fotografije-commons-partizani-hrvatska-2026-10-19",
+      "odluke.json#commons-*hrvatska*"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons, BiH: partizani, World War II memorials, Bela Crkva",
+    "status": "delimično",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Resanovci, Medeno Polje i Ržani Do; Dubica i Rudo bez lokacije. U Bileći su postolja bista prazna.",
+    "dokazi": [
+      "wiki.json#commons-partizani-bih-2026-10-19",
+      "odluke.json#commons-kategorije-bih-2026-10-20",
+      "odluke.json#commons-bela-crkva-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons: World War II memorials in North Macedonia",
+    "status": "delimično",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Ploče, Pusta Kula i Vešala.",
+    "linkovi": [
+      {
+        "naziv": "Commons: World War II memorials in North Macedonia",
+        "url": "https://commons.wikimedia.org/wiki/Category:World_War_II_memorials_in_North_Macedonia"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#commons-kategorije-makedonija-2026-10-21",
+      "odluke.json#commons-makedonija-mesta-po-kategorijama-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons, Kosovo i koren World War II memorials in Yugoslavia",
+    "status": "delimično",
+    "obradjeno": "Obrađeno 20.10.2026.",
+    "ostaje": "Soko 522 (dilema)."
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "BiH, spomen-parkovi bez slike",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Dobojski logor upućuje na Prvi svetski rat.",
+    "dokazi": [
+      "fotografije.json#fotografije-bih-parkovi-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Makedonija, zapisi iznad praga važnosti",
+    "status": "delimično",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Velgošti, Pokrvenik, Tri Češmi, Bituše i kuća NOB-a u Kičevu.",
+    "dokazi": [
+      "fotografije.json#fotografije-makedonija-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Slikovni linkovi iz Wikija",
+    "status": "zatvoreno",
+    "obradjeno": "Svi linkovi, i Commons snimci.",
+    "ostaje": "Neuspešne linkove ne ponavljati bez promene uslova.",
+    "dokazi": [
+      "fotografije.json#fotografije-paket*",
+      "fotografije.json#fotografije-wiki-2026-10-18",
+      "fotografije.json#fotografije-spoljne-2026-10-18*",
+      "odluke.json#fotografije-commons-xiwl-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Galerije Partizanstva",
+    "status": "delimično",
+    "prioritet": 1,
+    "prinos": "visok, fotografije",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "59 zapisa bez jasnog kandidata, 63 spomen-ploče, 36 Google slika sa više kandidata i hrvatski sloj bez jedinstvenog para. Gramozna jama: obelisk nije Kalinova skulptura, a godina 1957/1967 je otvorena.",
+    "prviKorak": "Pregled svih kandidata u galeriji uz staru sliku (`izvori/pretrage/partizanstvo-google-izbor-2026-10-20.json`)",
+    "dokazi": [
+      "fotografije.json#fotografije-partizanstvo-visestruki-2026-10-20",
+      "fotografije.json#fotografije-partizanstvo-galerije-2026-10-20",
+      "fotografije.json#fotografije-partizanstvo-google-2026-10-19"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Geotagovane fotografije, EŠD šabloni, geosearch i napredna Commons pretraga",
+    "status": "zatvoreno",
+    "obradjeno": "Sačuvani rezultati u `izvori/pretrage/`",
+    "ostaje": "Prinos oko 2%; ne ponavljati iste skupove. Upit oko Kraljeva (43.7113, 20.6924) nije uspeo."
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Spomeniki, blog Primoža Šmajdeka",
+    "status": "delimično",
+    "obradjeno": "Ceo blog u `izvori/spomeniki-blog/objave.json`",
+    "ostaje": "Autori, godine i adrese za zapise sa slikom; spomenici čiji se naziv razlikuje od naslova na blogu.",
+    "linkovi": [
+      {
+        "naziv": "Spomeniki, blog Primoža Šmajdeka",
+        "url": "https://spomeniki.blogspot.com/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#slovenija-fotografije-blog-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons, autor Sunce Niš",
+    "status": "zatvoreno",
+    "obradjeno": "`pretrage/nis-2026-12-24/sunce.json`",
+    "ostaje": "Obrađena okolina Niša, Aleksinca i Kruševca.",
+    "linkovi": [
+      {
+        "naziv": "Sunce Niš",
+        "url": "https://commons.wikimedia.org/wiki/Special:ListFiles/Sunce_Niš"
+      }
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons, serija „Wiki Šumadija“ autora Ванилица",
+    "status": "delimično",
+    "obradjeno": "`pretrage/kragujevac-2026-12-24/wiki-sumadija.json`",
+    "ostaje": "Rača, Topola, Jagodina i drugi delovi Šumadije."
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "A — Zagreb 1981",
+    "status": "delimično",
+    "obradjeno": "Svih 537 strana, 237 zapisa (`data/knjige/zagreb-1981.json`)",
+    "ostaje": "Sporne adrese, identiteti i zaštitne kategorije.",
+    "napomena": "Rade Končar ima više obeležja kod tvornice i u Voltinom naselju (2.1.30–32); sjedeći Moša Pijade (2.1.35, Proleterskih brigada 68) nije potvrđen par sa `zagreb-pijade`. Za 15 ploča nije pouzdano pročitana zaštitna kategorija; obične ploče ostaju van izbora. Preimenovane ulice ograničavaju lociranje po adresama iz 1981.",
+    "linkovi": [
+      {
+        "naziv": "Zagreb 1981",
+        "url": "https://znaci.org/00003/679.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "B — Jokić, Jugoslavija 1986",
+    "status": "delimično",
+    "obradjeno": "Svih 454 strana, 615 pomena (`data/knjige/jokic-1986.json`)",
+    "ostaje": "Sporni pomeni; pomen nije jedinstven objekat.",
+    "napomena": "proveriti konkretne sporne zapise, posebno faze Kadinjače, godine Batine/Grahova, muzejske namene i generičke opise Skoplja, Tetova, Drežnice i Topole. Kapino polje je poređeno sa `niksic-aerodrom` i dopunjen je Vukajlović; 1969/1971 ostaje nerazrešeno. Osnivanje ustanove nije datum podizanja dela.",
+    "linkovi": [
+      {
+        "naziv": "Jokić, Jugoslavija 1986",
+        "url": "https://znaci.org/00003/920.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "C — Hrženjak 2002, drugo izdanje",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 436 skenova, 2.724 zapisa/pomena (`data/knjige/hrzenjak-2002.json`)",
+    "ostaje": "Šira provera opstanka je obustavljena.",
+    "napomena": "štampana strana 346 nedostaje; skenovi 23/24 ponavljaju str. 1, 118/119 str. 95, do štampane 345 pomeraj je +24, a od skena 370/str. 347 +23. Indeks je na skenovima 377–414, dodatak 419–436; koristiti stvarni `scanBroj`. Iz indeksa je izdvojeno 2.119 redova naspram uvodnih 2.120; razlika nije razrešena. Dodatak sadrži 39 ispravki, uključujući Makarsku i Ivana Ribara; stanje glavnog teksta ne prenositi bez dodatka.",
+    "linkovi": [
+      {
+        "naziv": "Hrženjak 2002, drugo izdanje",
+        "url": "https://znaci.org/00003/736.php"
+      }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "D — Kozina, Krapina 1966",
+    "status": "delimično",
+    "obradjeno": "Svih 50 strana, 35 zapisa (`data/knjige/krapina-1966.json`)",
+    "ostaje": "Današnji položaj stavki bez lokacije.",
+    "napomena": "Jesenje iz knjige (obelisk, 1952, pred zadružnim domom) nije `cerje-jesenjsko` (skulptura, 1973). Nominativ „Nede Grdenić“ nije potvrđen; nejasni Šemnica, Krničar/str. 34 i natpis Marinaca ostaju u sirovim zapisima. Vinagora: 1946 je stradanje, 1962 podizanje. Istorijska zbirka u Krapini nije potvrđena kao današnja postavka; prvi Overpass pokušaj nije uspeo.",
+    "linkovi": [
+      {
+        "naziv": "Kozina, Krapina 1966",
+        "url": "https://znaci.org/00003/667.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "E — Šibenik 1980",
+    "status": "delimično",
+    "obradjeno": "Svih 471 strana, 199 zapisa (`data/knjige/sibenik-1980.json`)",
+    "ostaje": "Devet spornih pomena.",
+    "napomena": "devet spornih pomena uključuje Pisak/Dubravu, TEF u Crnici, tri objekta u Bilicama, Podorljak, Račiće, Zablaće i školsku ploču na Žirju. Autorski oblici „Alojz Kogavšek“ i „Stevo Bodnarev“ nisu proširivani. Vodice 1965/1971 i monolit/park Šubićevac 1961/1962 nisu izjednačeni. `natpisPotpun: false` nije ceo pročitan natpis.",
+    "linkovi": [
+      {
+        "naziv": "Šibenik 1980",
+        "url": "https://znaci.org/00003/905.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "F — Trajkovski, Преглед на спомениците и спомен-обележјата во СР Македонија, 1986",
+    "status": "delimično",
+    "prioritet": 3,
+    "prinos": "nizak za tačke",
+    "obradjeno": "Sken u `izvori/knjige/makedonija-1986/`; celo poglavlje spomenika i 20 grobnih jedinica",
+    "ostaje": "Grobni deo osim listova 52–55 i ostala poglavlja. Popis je uglavnom zaključen 1975.",
+    "prviKorak": "Samo za konkretne sporne identitete, posebno prenos iz stare aleje u Kavadarcima i sa Lopušnika",
+    "linkovi": [
+      {
+        "naziv": "Trajkovski, Преглед на спомениците и спомен-обележјата во СР Македонија, 1986",
+        "url": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Jokić, Drvar grad-heroj 1977",
+    "status": "delimično",
+    "obradjeno": "Str. 26–28; `izvori/knjige/jokic-drvar-1977/`",
+    "ostaje": "Ista serija ima još oko 25 neobrađenih vodiča: Bihać 1981, Jajce 1978, Kosovo 1978, Rudo, Šekovići, Kozara, Grmeč, Sutjeska, Petrova gora. Pročitati pre dopune tog grada.",
+    "linkovi": [
+      {
+        "naziv": "Jokić, Drvar grad-heroj 1977",
+        "url": "https://www.spomenikdatabase.org/_files/ugd/e73a14_f171986de235469fba6dc6d9688bc8ef.pdf"
+      },
+      {
+        "naziv": "Ista serija",
+        "url": "https://www.spomenikdatabase.org/tourist-guides"
+      }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Grad Užice, *Istorijski i kulturni spomenici 1945–1975*, arhivirani PDF",
+    "status": "delimično",
+    "obradjeno": "Ceo; `izvori/knjige/uzice-spomenici-1945-1975/`",
+    "ostaje": "Tekst je bez kvačica. Bez tačke su ostali metalni spomenik partizanskoj koloni na Beloj Zemlji i obeležje u Tatincu.",
+    "linkovi": [
+      {
+        "naziv": "arhivirani PDF",
+        "url": "https://web.archive.org/web/20150924023416/http://www.graduzice.org/userfiles/files/istorijskiikulturnispomeniciod1945do1975.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#dopuna-uzice-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Gradiška, SUBNOR, 2022, *Spomen-obilježja gradiškim žrtvama*, javni PDF",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "ostaje": "Fotografije uz str. 90/91 su zamenjene.",
+    "linkovi": [
+      {
+        "naziv": "javni PDF",
+        "url": "https://www.gradgradiska.com/wp-content/uploads/2025/09/Knjiga-SUBNOR-B5-finalna-verzija.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#spomenicinob-redom-gradiska-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Ustanička Fruška gora, Turistička organizacija Grada Novog Sada, karta 2023 i PDF",
+    "status": "delimično",
+    "obradjeno": "Obe karte",
+    "ostaje": "Šematski položaji nisu tačke. Nisu nađeni: biste Đorđa Šundukovića (Zmajevac) i Sime Relića (Bešenovački Prnjavor), grob Lazara Nedeljkovića Keraše (Pletena Anta), obeležje Ignjatu Pavlasu (Pavlasov čot), spomenici na Hajdučkom bregu, Iriškom kamenu, u Krušedol Selu i Mihajlu Zaharoviću Galanovu (Stara Bingula). Spomenik u Bukovcu (br. 25) je verovatno spomen-park kod škole.",
+    "linkovi": [
+      {
+        "naziv": "Ustanička Fruška gora, Turistička organizacija Grada Novog Sada, karta 2023",
+        "url": "https://novisad.travel/wp-content/uploads/2024/04/Mapa-Ustanicka-Fruska-gora-LAT-2023-1.pdf"
+      },
+      {
+        "naziv": "PDF",
+        "url": "https://novisad.travel/wp-content/uploads/2024/12/Mapa-Ustanicka-Fruska-gora-CIR-2024.pdf"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#lociranje-prioriteti-2026-10-23-6-elaborati"
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Sandeva, Despot, Dimoska i Mitanoska, Analiza na kompozicijata… vo parkot Mogila – Prilep, UGD",
+    "status": "zatvoreno",
+    "obradjeno": "Svih šest strana",
+    "ostaje": "Autor i godina parka ne prenose se na svaku bistu.",
+    "linkovi": [
+      {
+        "naziv": "Sandeva, Despot, Dimoska i Mitanoska, Analiza na kompozicijata… vo parkot Mogila – Prilep, UGD",
+        "url": "https://eprints.ugd.edu.mk/3973/1/12.Analysis%20of%20the%20composition%20and%20decorative%20monumental%20sculpture%20in%20the%20park%20.pdf"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#lociranje-prioriteti-2026-10-23-6-elaborati"
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "S. Tihić, „Dovršena akcija na poslovima terenske evidencije…“, *Naše starine* XIV–XV, 1981, str. 253–256 — PDF Zavoda / FMKS",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo članak",
+    "ostaje": "Zbirni pregled 176 grobalja i 300 grobnica, bez pojedinačnog kataloga; putokaz ka kartonima Zavoda.",
+    "linkovi": [
+      {
+        "naziv": "PDF Zavoda / FMKS",
+        "url": "https://fmks.gov.ba/wp-content/uploads/2025/07/Nase-starine-14-15.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "A. Čusto, „Kolektivna memorija grada – Vječna vatra i Spomen park Vraca“, *Historijska traganja* 1, 2008 — institucionalni PDF",
+    "status": "zatvoreno",
+    "obradjeno": "Sažetak i str. 117",
+    "ostaje": "Prenos kosturnice iz Velikog parka na Vraca.",
+    "linkovi": [
+      {
+        "naziv": "institucionalni PDF",
+        "url": "https://iis.unsa.ba/wp-content/uploads/2019/02/historijska_traganja_1.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "Š. Bešlagić, *Naše starine* V (1958) — PDF FMKS",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo članak",
+    "ostaje": "Jajce je pokriveno; barake Vrhovnog štaba obnovljene 1948. i uklonjene oko 1953.",
+    "linkovi": [
+      {
+        "naziv": "PDF FMKS",
+        "url": "https://fmks.gov.ba/download/zzs/1958/7-1958.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "*Naše starine* XIII (1972)",
+    "status": "zatvoreno",
+    "obradjeno": "Sadržaj",
+    "ostaje": "Nema upotrebljivog kataloga grobalja."
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "E. Duranović i H. Karčić, Memorijalizacija zločina nad Bošnjacima Jajca, Jezera i Šipova, 2017",
+    "status": "zatvoreno",
+    "obradjeno": "Str. 341–342 i 381",
+    "ostaje": "Tačke za Divičane i Vinac nisu potvrđene.",
+    "linkovi": [
+      {
+        "naziv": "Memorijalizacija zločina nad Bošnjacima Jajca, Jezera i Šipova",
+        "url": "https://www.iitb.ba/wp-content/uploads/2017/09/MEMORIJALIZACIJA-ZLO%C4%8CINA-NAD-BO%C5%A0NJACIMA-JAJCA-JEZERA-I-%C5%A0IPOVA.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "Službeni glasnik Dervente 5/2013",
+    "status": "zatvoreno",
+    "obradjeno": "Trag kosturnice u Kalenderovcima, k.č. 1785",
+    "ostaje": "Parcela nije tačka; razlikovati kosturnicu iz 1953. i grobnicu iz 1974.",
+    "linkovi": [
+      {
+        "naziv": "Službeni glasnik Dervente 5/2013",
+        "url": "https://arhiva.derventa.ba/derventa/public/00000003351%20lat.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "Popis Foče i regionalni vodič Sutjeske",
+    "status": "delimično",
+    "obradjeno": "Relevantni odeljci",
+    "ostaje": "Ostaju Rataj, Ocrkavlje, Zavait/Humić i Tjentište.",
+    "linkovi": [
+      {
+        "naziv": "Popis Foče",
+        "url": "https://www.spomenicinob.info/foca"
+      },
+      {
+        "naziv": "regionalni vodič Sutjeske",
+        "url": "https://www.spomenikdatabase.org/sutjeska-monuments"
+      }
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "Muzej Kozare: Urije",
+    "status": "zatvoreno",
+    "obradjeno": "Identitet grobnice na jevrejskom groblju",
+    "ostaje": "Nije partizansko groblje preko puta.",
+    "linkovi": [
+      {
+        "naziv": "Muzej Kozare: Urije",
+        "url": "https://muzejkozare.org/lokacija-urije/"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Registar Herceg Novog, 2016",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 64 upisa (`herceg-novi-registar.json`)",
+    "ostaje": "Baošići.",
+    "linkovi": [
+      {
+        "naziv": "Registar Herceg Novog, 2016",
+        "url": "https://www.hercegnovi.me/downloads/Kultura/REGISTAR%20SPOMEN%20OB%20O%20HN.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Studija zaštite kulturnih dobara Opštine Herceg Novi, 2018",
+    "status": "zatvoreno",
+    "obradjeno": "Kartoni 67–89",
+    "ostaje": "Uzorak ne opravdava dalju obradu.",
+    "linkovi": [
+      {
+        "naziv": "Studija zaštite kulturnih dobara Opštine Herceg Novi, 2018",
+        "url": "https://www.hercegnovi.me/files/plans/studija%20KD%20OHN_mape%20POTPISANO20192019%20%281%29.pdf"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#herceg-novi-studija-uzorak20-2026-11-10",
+      "odluke.json#herceg-novi-studija-zastite-spomen-obiljezja-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Danilovgrad 2017, Šaletić i Knežević (priredili)",
+    "status": "zatvoreno",
+    "obradjeno": "Svi naslovi, bez ploča",
+    "ostaje": "Zapisi bez lokacije.",
+    "linkovi": [
+      {
+        "naziv": "Danilovgrad 2017, Šaletić i Knežević (priredili)",
+        "url": "https://www.spomenikdatabase.org/_files/ugd/e73a14_0bc2984a2f72446b9f40641ff26a558f.pdf"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#lociranje-danilovgrad-2026-10-18"
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Registar Budve, 2014/2015",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 29 upisa",
+    "ostaje": "Nema fotografija; 2023 u URL-u nije datum popisa.",
+    "linkovi": [
+      {
+        "naziv": "Registar Budve, 2014/2015",
+        "url": "https://api.budva.me/media/files/PDF/Informacije/spomen_obiljezja-2023.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "EXPEDITIO, Spomenici II svjetskog rata u Crnoj Gori, 2020",
+    "status": "zatvoreno",
+    "obradjeno": "Odlomak od 17 strana",
+    "ostaje": "Cela knjiga nije pribavljena.",
+    "linkovi": [
+      {
+        "naziv": "EXPEDITIO, Spomenici II svjetskog rata u Crnoj Gori",
+        "url": "https://www.shop.expeditio.org/wp-content/uploads/2020/06/KNJIGA-NOR-za-sajt.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Plan razvoja MZ Vražegrmci, nacrt 2023 i Danilovgrad: program privremenih objekata 2025",
+    "status": "zatvoreno",
+    "obradjeno": "Ciljano, str. 15 i karta na str. 195",
+    "ostaje": "Plan nije potvrda izvršenih radova; simboli karte nisu tačke.",
+    "linkovi": [
+      {
+        "naziv": "Plan razvoja MZ Vražegrmci, nacrt 2023",
+        "url": "https://mzvrazegrmci.me/wp-content/uploads/2023/12/Plan-Razvoja-MZ-Vrazegrmci-za-stampu.pdf"
+      },
+      {
+        "naziv": "Danilovgrad: program privremenih objekata 2025",
+        "url": "https://s3.eu-central-1.amazonaws.com/danilovgrad-media/files/1741938942-program-privremenih-objekata-2025.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Spomenici – Partisan Memorials Wiki, Danilovgrad",
+    "status": "zatvoreno",
+    "obradjeno": "43 stranice",
+    "ostaje": "Kosturnice, Bare Šumanovića, Bandići i Pažići imaju procenjene tačke.",
+    "linkovi": [
+      {
+        "naziv": "Spomenici – Partisan Memorials Wiki, Danilovgrad",
+        "url": "https://www.xiwl.com/w/index.php/Danilovgrad"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Narodni heroji Crne Gore, katalog",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 115 zapisa",
+    "ostaje": "Većina tačaka su centri opština.",
+    "linkovi": [
+      {
+        "naziv": "Narodni heroji Crne Gore, katalog",
+        "url": "https://www.narodniheroji.me/index.php/istrazi/spomenici"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Knightlab StoryMap, mapa NOB",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 28 tačaka",
+    "ostaje": "Tačke su približne; Stravče nepotvrđeno.",
+    "linkovi": [
+      {
+        "naziv": "Knightlab StoryMap, mapa NOB",
+        "url": "https://uploads.knightlab.com/storymapjs/d68e44a5a6fd5fe5aa97d31f7b027ae3/mapa-spomenika-narodnooslobodilacke-borbe/index.html"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Tragovima maršala, Crna Gora, CdM forum „Spomenici NOB“",
+    "status": "zatvoreno",
+    "obradjeno": "Svi crnogorski spomenici",
+    "linkovi": [
+      {
+        "naziv": "Tragovima maršala, Crna Gora",
+        "url": "https://tragovimamarsala.rs/crna-gora/"
+      },
+      {
+        "naziv": "CdM forum „Spomenici NOB“",
+        "url": "https://forum.cdm.me/showthread.php?203141-Spomenici-Narodnooslobodila%C4%8Dke-borbe/page2"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "OSM (`izvori/osm/cg-spomen-obelezja.json`), Commons kategorije i Google mape (32 mesta)",
+    "status": "zatvoreno",
+    "obradjeno": "Završeno",
+    "ostaje": "Većina OSM objekata nema ime."
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Facebook „Spomenici NOB u Crnoj Gori“",
+    "status": "zatvoreno",
+    "obradjeno": "Dostavljene objave, ne cela arhiva; fotografije u `izvori/cg/facebook/`",
+    "linkovi": [
+      {
+        "naziv": "Facebook „Spomenici NOB u Crnoj Gori“",
+        "url": "https://www.facebook.com/spomenicinobucrnojgori/"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Park zaslužnih Pljevljaka, Pljevlja",
+    "status": "zatvoreno",
+    "obradjeno": "Pregledano",
+    "ostaje": "Više epoha; nije NOB skup."
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Registar spomen-obilježja Podgorice, knjiga II (2015–2018), `http://stari.podgorica.me/wp-content/uploads/2018/12/REGISTAR-spomen-obilje%C5%BEja-knjiga-II_2015-18.-g..pdf`",
+    "status": "nije obrađeno",
+    "obradjeno": "Nije pročitan: server i Internet Archive nisu odgovarali 24.12.2026.",
+    "ostaje": "Najbolji poznat izvor za podgoričke biste i ploče bez lokacije; probati ponovo ili tražiti kopiju od Glavnog grada."
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "L. Šakaja i I. Crljenko, Periferni gradski tekst, 2017 — ResearchGate, autorski puni tekst, Hrčak PDF",
+    "status": "delimično",
+    "obradjeno": "Deo o spomenicima Dubrave",
+    "ostaje": "Bista Janka Gredelja i spomenik Dubrave su upisani bez tačke.",
+    "linkovi": [
+      {
+        "naziv": "ResearchGate, autorski puni tekst",
+        "url": "https://www.researchgate.net/publication/322004578_Periferni_gradski_tekst_Ulicno_nazivlje_i_spomenici_zagrebacke_Dubrave_u_semiotickoj_perspektivi"
+      },
+      {
+        "naziv": "Hrčak PDF",
+        "url": "https://hrcak.srce.hr/clanak/282005"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Šimunković i D. Delač, Sjećanje je borba (Zagreb, 2014) — Academia.edu",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo katalog",
+    "ostaje": "Crven naslov znači da obeležje postoji, crn da je uklonjeno. Kućni broj je tačno, a ulica, groblje i naselje približno.",
+    "linkovi": [
+      {
+        "naziv": "Academia.edu",
+        "url": "https://www.academia.edu/49450889/Sje%C4%87anje_je_borba_Spomen_obilje%C5%BEja_Narodnooslobodila%C4%8Dke_borbe_i_revolucionarnog_pokreta_na_podru%C4%8Dju_grada_Zagreba"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#dopuna-zagreb-2026-12-23"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Šimunković, Naslijeđe revolucije (Zaprešić, 2019), `zapresic-naslijede-revolucije/`",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 45 obeležja",
+    "ostaje": "Ruševno stanje spomenika u Luci nije upisano, jer vodič nema javni link."
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "J. Nedić, Spomenici NOB na području Baranje, 2022 — puni PDF",
+    "status": "delimično",
+    "obradjeno": "Sve jedinice",
+    "ostaje": "Ploče u Zelenom Polju; Zmajevac/Petrik (nesaglasno stanje); skinute ploče iz Luča i Novog Nevesinja.",
+    "linkovi": [
+      {
+        "naziv": "puni PDF",
+        "url": "https://mab.hr/wp-content/uploads/2023/09/spomen-6x-0610-2022-2.pdf"
+      }
+    ],
+    "dokazi": [
+      "izvori.json#baranja-2022-nastavak-2026-10-18"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Anđelković, Spomeničko nasleđe dimitrovgradskog kraja, 2023 — puni PDF",
+    "status": "delimično",
+    "obradjeno": "Svih 16 obeležja",
+    "ostaje": "Gojin Do (godina), Senokos, nestala Kamenica.",
+    "linkovi": [
+      {
+        "naziv": "puni PDF",
+        "url": "https://scindeks-clanci.ceon.rs/data/pdf/0554-1956/2023/0554-19562348073A.pdf"
+      }
+    ],
+    "dokazi": [
+      "izvori.json#dimitrovgrad-2023-2026-10-19"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "J. Raković, Memorijalni spomenici NOB-e u Rijeci i okolici, 2015 — institucionalni fajl",
+    "status": "delimično",
+    "obradjeno": "Jednoznačni redovi tabela 1, 6 i 7",
+    "ostaje": "Kolone tabele 7 su ispremeštane: Cernik (Ivo Lola Ribar), Krnjevo 1952. i 1986, Torpedo. Bista i spomenik Marka Lenca bez tačke.",
+    "linkovi": [
+      {
+        "naziv": "institucionalni fajl",
+        "url": "https://repository.ffri.uniri.hr/theses/ffri%3A53/show-file/0"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "UABA Liburnije, galerija",
+    "status": "delimično",
+    "obradjeno": "`izvori/pretrage/rijeka-2026-12-24/uaba/`",
+    "ostaje": "Bez tačke: Grdi žleb, bolnica „Ljubica“ u Vodičkim grižama i spomenik kraj Pećine.",
+    "linkovi": [
+      {
+        "naziv": "galerija",
+        "url": "https://uaba-liburnije.com/spomenici/"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "J. Kraljic, CroatianHistory.net, deo 1 i deo 2",
+    "status": "delimično",
+    "obradjeno": "Rijeka i okolina",
+    "ostaje": "Ostatak županije nije pregledan.",
+    "linkovi": [
+      {
+        "naziv": "deo 1",
+        "url": "http://www.croatianhistory.net/kraljic/kraljic_ChapterOne_PartOne.html"
+      },
+      {
+        "naziv": "deo 2",
+        "url": "http://www.croatianhistory.net/kraljic/kraljic_ChapterOne_PartTwo.html"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "T. Kosanović, Kultura sjećanja Gorskog kotara, 2016 — trajna poveznica",
+    "status": "delimično",
+    "obradjeno": "Glavni spomenici",
+    "ostaje": "Bez tačke: Javornica, diverzija kod Moravica, bista Ivanke Trohar.",
+    "linkovi": [
+      {
+        "naziv": "trajna poveznica",
+        "url": "https://urn.nsk.hr/urn:nbn:hr:186:328719"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "N. Starčić, Antifašistički spomenici na području Vodnjanštine, 2023 — trajna poveznica",
+    "status": "delimično",
+    "obradjeno": "Svih sedam spomenika",
+    "ostaje": "Bez tačke: Dom mladih u Vodnjanu, Spinuza, Barbariga.",
+    "linkovi": [
+      {
+        "naziv": "trajna poveznica",
+        "url": "https://urn.nsk.hr/urn:nbn:hr:186:974771"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Kolumbić i M. Petrić, Spomenici NOB-e na otoku Hvaru, 1982 — Hrčak",
+    "status": "delimično",
+    "obradjeno": "Sve osim ploča, `hvar-ppoh/`",
+    "ostaje": "Svirče 1981/1982; bista Đurina u Gdinju (ime nejasno).",
+    "linkovi": [
+      {
+        "naziv": "Hrčak",
+        "url": "https://hrcak.srce.hr/126460"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "A. Glavičić, Sjećanja u kamen uklesana I–III (Senj) — I, II, III",
+    "status": "delimično",
+    "obradjeno": "Sve osim ploča, `senj-glavicic/`",
+    "ostaje": "Piramida u Krivom Putu (1952) je možda srušeni zapis iz Hrženjaka. Jablanački Alan bez tačke.",
+    "linkovi": [
+      {
+        "naziv": "I",
+        "url": "https://hrcak.srce.hr/137716"
+      },
+      {
+        "naziv": "II",
+        "url": "https://hrcak.srce.hr/clanak/201390"
+      },
+      {
+        "naziv": "III",
+        "url": "https://hrcak.srce.hr/128313"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Balić, Spomenici… na području općine Osijek (oko 1987) — sken od korisnika, `osijek-balic/`",
+    "status": "zatvoreno",
+    "obradjeno": "Sve osim ploča",
+    "ostaje": "Javnog primerka nema. Koprivna bez tačke."
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "B. Duranci, Spomenici revolucije u Vojvodini, 1988 — PDF",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 30 spomenika",
+    "ostaje": "Razlike u godini: Novi Kneževac 1964/1965, Adaševci 1987/1988, Ruma 1975/1971, novosadsko groblje 1984/1987.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1988/05/Bela-Duranci-Spomenici-revolucije-u-Vojvodini-1988-hronologijaizlaganja.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "V. Puškar, Javni spomenici… u novosadskoj opštini (1994) i Spomenici u Novom Sadu (2014)",
+    "status": "nije obrađeno",
+    "obradjeno": "Nije nađen digitalni primerak",
+    "ostaje": "Otvoreno: biblioteka ili sken; tačna mesta, autori i godine za grad i prigradska sela."
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Forum vojvodina.cafe, Naša spomen-obeležja",
+    "status": "delimično",
+    "obradjeno": "Okolina Novog Sada",
+    "ostaje": "Ostala mesta u Vojvodini.",
+    "linkovi": [
+      {
+        "naziv": "Naša spomen-obeležja",
+        "url": "https://www.vojvodina.cafe/showthread.php/10753-Naša-spomen-obeležja"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "V. Vuklis, istorija spomenika Banjaluke, 2024, PDF",
+    "status": "delimično",
+    "obradjeno": "Biste i sudbina spomenika posle 1990.",
+    "ostaje": "Karte 20 obeležja u dodatku.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://hrcak.srce.hr/file/477106"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "*Ratna kronika Splita 1941–1945*, spomen-obilježja",
+    "status": "delimično",
+    "obradjeno": "Spomenici, poprsja, mozaici i reljefi",
+    "ostaje": "75 spomen-ploča.",
+    "linkovi": [
+      {
+        "naziv": "spomen-obilježja",
+        "url": "https://ratnakronikasplita.vedra.hr/prilozi/spomenici"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Kino klub Split, karta antifašističke ture (2024); E. Šegvić, „Kip“, 2007, PDF",
+    "status": "zatvoreno",
+    "obradjeno": "Ciljano, Split",
+    "linkovi": [
+      {
+        "naziv": "karta antifašističke ture",
+        "url": "https://kinoklubsplit.hr/wp-content/uploads/2024/08/Mapa-ture.pdf"
+      },
+      {
+        "naziv": "PDF",
+        "url": "https://hrcak.srce.hr/file/100080"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Partizansko spomen-groblje, Mostar",
+    "status": "delimično",
+    "obradjeno": "Mesto, stanje i datumi bista",
+    "ostaje": "Biografije boraca.",
+    "linkovi": [
+      {
+        "naziv": "Partizansko spomen-groblje",
+        "url": "https://partizansko.info/"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Turistička organizacija Kragujevca, spomenici",
+    "status": "zatvoreno",
+    "obradjeno": "Svi NOB spomenici",
+    "linkovi": [
+      {
+        "naziv": "spomenici",
+        "url": "https://gtokg.org.rs/spomenici"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "EXPEDITIO, procena posleratnih spomenika na Kosovu (RCC, 2019)",
+    "status": "nije obrađeno",
+    "obradjeno": "Nije pribavljen",
+    "ostaje": "Analize spomenika u Mitrovici, Prištini, Kosovu Polju i Štrpcu.",
+    "linkovi": [
+      {
+        "naziv": "procena posleratnih spomenika na Kosovu",
+        "url": "https://issuu.com/expeditiokotor/docs/individual_assesment-kosovo-eng"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "S. Horvatinčić: *Stepenice bez završetka* (Dotrščina); *Formalna heterogenost…* (2011); *Footprints of Resistance*; *Memorial Sculpture and Architecture* (MoMA 2018) — `literatura-horvatincic/`",
+    "status": "zatvoreno",
+    "obradjeno": "Dostupno",
+    "ostaje": "Ciljano za autore i godine; nema kataloga."
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "*Žena nakon borbe*, u *Pojavnost moderne skulpture u Hrvatskoj*",
+    "status": "delimično",
+    "obradjeno": "Slab OCR",
+    "ostaje": "Autorke spomenika; nizak prioritet."
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "A. Bede, Visions and Narratives… Socialist Vojvodina, 2024, DOI — `vojvodina-bede-2024/`",
+    "status": "zatvoreno",
+    "obradjeno": "Dostupno",
+    "ostaje": "Vojvođanski kompleksi; ciljano za autore i godine.",
+    "linkovi": [
+      {
+        "naziv": "DOI",
+        "url": "https://doi.org/10.61892/AGG20240290B"
+      }
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Približno lociranje u sela",
+    "status": "zatvoreno",
+    "obradjeno": "Gradovi nisu obuhvaćeni.",
+    "dokazi": [
+      "lociranje.json#priblizno-sela-2026-10-18",
+      "lociranje.json#lociranje-sela-opstina-2026-10-20",
+      "lociranje.json#lociranje-zaseoci-geonames-2026-10-20",
+      "lociranje.json#lociranje-sela-republike-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Sačuvane Wiki i OSM tačke",
+    "status": "zatvoreno",
+    "obradjeno": "ponoviti tek posle novog preuzimanja.",
+    "dokazi": [
+      "lociranje.json#lociranje-priblizno-offline-2026-10-20",
+      "lociranje.json#lociranje-bez-offline-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Adrese sa jednim mestom, ulice, trgovi i parkovi",
+    "status": "delimično",
+    "obradjeno": "Otvoreno: Makedonija, jer Overpass nije odgovorio. Imena koja se poklapaju samo osnovom proveriti ručno.",
+    "dokazi": [
+      "lociranje.json#lociranje-sidra-2026-10-20",
+      "lociranje.json#lociranje-ulice-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Google pretraga po nazivu",
+    "status": "zatvoreno",
+    "obradjeno": "Ne ponavljati (korisnik, 20.10.2026): 1 tačka na 90 bisti, odnosno 1 na 73 važnija predmeta.",
+    "dokazi": [
+      "lociranje.json#google-biste-srbija-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Prioritetne grupe 23.10.",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "dokazi": [
+      "lociranje.json#lociranje-prioriteti-2026-10-23-1-hr",
+      "lociranje.json#lociranje-prioriteti-2026-10-23-2-leskovac",
+      "lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji",
+      "lociranje.json#lociranje-prioriteti-2026-10-23-4-mk",
+      "lociranje.json#lociranje-prioriteti-2026-10-23-5-kuce",
+      "lociranje.json#lociranje-prioriteti-2026-10-23-6-elaborati"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Raniji ciljani prolazi",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "dokazi": [
+      "lociranje.json#lociranje-zavrsni-prolaz-2026-10-16",
+      "lociranje.json#lociranje-prioritet-2026-10-16",
+      "lociranje.json#lociranje-muzeji-2026-10-16",
+      "lociranje.json#lociranje-husino-2026-10-16",
+      "lociranje.json#lociranje-kompleksi-2026-10-16"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Grobni zapisi",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "dokazi": [
+      "lociranje.json#lociranje-groblja-2026-10-18",
+      "lociranje.json#lociranje-groblja-drugi-2026-10-18",
+      "groblja.json#groblja-zbirni-pregled-2026-10-18",
+      "groblja.json#groblja-preciziranje-2026-10-18",
+      "groblja.json#groblja-gradovi-2026-10-18"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Preskočeni Wiki parovi",
+    "status": "zatvoreno",
+    "obradjeno": "Prvi uzorak, nastavak i paketi 3–12.",
+    "dokazi": [
+      "wiki.json#wiki-propusti*"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Spisak bez lokacije naspram Wiki stranica i OSM-a",
+    "status": "zatvoreno",
+    "obradjeno": "Srpski i makedonski sporni parovi su razrešavani u 33 identiteta.",
+    "dokazi": [
+      "lociranje.json#identiteti-33-rs-mk-2026-10-26",
+      "odluke.json#*-bez-lokacije-xiwl-tacke-*",
+      "odluke.json#hr-bez-lokacije-osm-tacke-2026-10-22",
+      "odluke.json#rs-mk-duplikati-xiwl-spojeni-2026-10-22"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Izbor važnijih kandidata",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "dokazi": [
+      "lociranje.json#kriterijumi-vaznosti-bez-neuspelih-2026-11-10"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Identitet fotografija",
+    "status": "zatvoreno",
+    "obradjeno": "Jasenak: datum druge akcije nije razrešen (ploča 15.9, bilten 16.9.1941).",
+    "dokazi": [
+      "fotografije.json#fotografije-identitet-2026-10-26"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
+    "naziv": "Šira provera opstanka u Hrvatskoj",
+    "status": "zatvoreno",
+    "obradjeno": "Obustavljena po nalogu korisnika; nastavak traži novu odluku o obimu. Bez knjiškog para ili dojave sa terena ne ponavljati rangiranje ostalih zapisa, niti birati selo samo po jedinstvenom imenu bez provere države.",
+    "dokazi": [
+      "hrvatska.json#hrvatska-49-2026-10-16",
+      "hrvatska.json#hrvatska-ostali-2026-10-16",
+      "hrvatska.json#hrvatska-pilot-20-2026-10-16",
+      "hrvatska.json#hrvatska-povezani-70-2026-10-16",
+      "hrvatska.json#hrzenjak-preskoceni-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — Vojvodina",
+    "naziv": "Novosadski katalog ZIMUS (`pretraga.zzzskgns.rs/zimus/index.php`)",
+    "status": "nije obrađeno",
+    "ostaje": "Nedostupno: petlja preusmeravanja."
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — Beograd",
+    "naziv": "`beogradskonasledje.rs/kd/zavod/`",
+    "status": "nije obrađeno",
+    "ostaje": "Nedostupno: postoji samo u Internet arhivi."
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Sarajevo",
+    "naziv": "Baza NOB/NOR/OOR Fonda memorijala",
+    "status": "nije obrađeno",
+    "ostaje": "Pominje je izveštaj Fonda, ali javni kartoni nisu nađeni."
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Istaknuti lokaliteti",
+    "status": "zatvoreno",
+    "obradjeno": "Pregledani svi; ključevi `istaknuti-*-2026-10-22`."
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "oblast": "BiH",
+    "naziv": "spomenicinob.info, svih 140 opština BiH",
+    "status": "zatvoreno",
+    "obradjeno": "Ključevi `spomenicinob-redom-*`, `spomenicinob-brzi-prolaz-*` i `spomenicinob-detaljno-*`.",
+    "ostaje": "Otvorene veze su u poljima `otvoreno`, `dilema` i `dileme` tih odluka i u slučajevima po mestu."
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Autori, godine i stanja iz Partisan Memorials Wiki",
+    "status": "zatvoreno",
+    "obradjeno": "Cela baza.",
+    "ostaje": "Odložene faze, inicijali i nesigurni navodi su u istim odlukama; stručni izvor ima prednost nad Wikijem.",
+    "dokazi": [
+      "odluke.json#autori-godine-xiwl-cela-baza-2026-11-11",
+      "odluke.json#dopuna-autori-godine-xiwl-2026-11-11",
+      "odluke.json#stanje-xiwl-2026-11-11"
+    ]
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Opisi iz postojećih posveta i članaka",
+    "status": "zatvoreno",
+    "obradjeno": "I ključevi `*-sa-clankom-opisi-*-2026-10-21`.",
+    "dokazi": [
+      "odluke.json#dopuna-opisi-postojeca-posveta-2026-11-11",
+      "odluke.json#opisi-iz-vikipedije-2026-10-21"
+    ]
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Spomen-parkovi i muzeji",
+    "status": "delimično",
+    "obradjeno": "Ključevi `spomen-parkovi-*-2026-10-21` i `muzeji-*-2026-10-21`.",
+    "ostaje": "Otvoreno je u poljima `dilema` i `otvoreno`."
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Kratki naslovi",
+    "status": "zatvoreno",
+    "obradjeno": "Sažetak i razlozi zadržavanja.",
+    "dokazi": [
+      "sredjivanje.json#naslovi-sredjivanje-2026-10-20"
+    ]
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Posvete iz naziva",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađeno.",
+    "dokazi": [
+      "sredjivanje.json#posvete-iz-naziva-2026-10-19"
+    ]
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Godine, paket od 50 kandidata",
+    "status": "zatvoreno",
+    "obradjeno": "Pregledano; preskočiti bez novog dokaza.",
+    "dokazi": [
+      "sredjivanje.json#godine-paket50-2026-10-19"
+    ]
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Dela poznatih autora na Wikidati",
+    "status": "zatvoreno",
+    "obradjeno": "Pregledano; nema novih NOB dela."
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Beograd",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-beograd-i-okolina-2026-12-22"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Pančevo",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-pancevo-i-okolina-2026-12-23"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Zagreb",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Novi Sad",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Sarajevo",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Ljubljana",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Skoplje",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Podgorica",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Banja Luka",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-banja-luka-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Split",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-split-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Niš",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-nis-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Mostar",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-mostar-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Kragujevac",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-kragujevac-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Priština",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-pristina-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Rijeka",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-rijeka-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Drvar",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-drvar-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Cetinje",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-cetinje-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Prilep",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-prilep-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Osijek",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-osijek-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Tuzla",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-tuzla-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Zenica",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-zenica-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Kruševac",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-krusevac-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Čačak",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info, Commons, Popović–Žuma 1981 i Vulović.",
+    "dokazi": [
+      "odluke.json#dopuna-cacak-i-okolina-2026-12-24",
+      "odluke.json#dopuna-cacak-i-okolina-2-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Subotica",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-subotica-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Leskovac",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-leskovac-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Bitola",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-bitola-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Brčko",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-brcko-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Prijedor",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-prijedor-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Bijeljina",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-bijeljina-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Bihać",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "odluke.json#dopuna-bihac-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Šibenik",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "ostaje": "Mesto bista.",
+    "dokazi": [
+      "odluke.json#dopuna-sibenik-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Jagodina",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "ostaje": "Slike seoskih obeležja.",
+    "dokazi": [
+      "odluke.json#dopuna-jagodina-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Kraljevo",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "ostaje": "Slike seoskih obeležja.",
+    "dokazi": [
+      "odluke.json#dopuna-kraljevo-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Požarevac",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "ostaje": "Mesto bista.",
+    "dokazi": [
+      "odluke.json#dopuna-pozarevac-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Bjelovar",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "ostaje": "Slike seoskih obeležja.",
+    "dokazi": [
+      "odluke.json#dopuna-bjelovar-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Užice",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni. Sa Požegom, Kosjerićem, Ariljem i Čajetinom.",
+    "ostaje": "Slike seoskih obeležja.",
+    "dokazi": [
+      "odluke.json#dopuna-uzice-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Gornji Milanovac",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, Popović–Žuma 1981 i Vulović.",
+    "dokazi": [
+      "odluke.json#dopuna-gornji-milanovac-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Krupanj",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons i Popović–Žuma 1981.",
+    "dokazi": [
+      "odluke.json#dopuna-zapadna-srbija-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Nova Varoš",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons i Popović–Žuma 1981.",
+    "dokazi": [
+      "odluke.json#dopuna-zapadna-srbija-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Bajina Bašta",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons i Popović–Žuma 1981.",
+    "dokazi": [
+      "odluke.json#dopuna-zapadna-srbija-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Ivanjica",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons i Popović–Žuma 1981.",
+    "dokazi": [
+      "odluke.json#dopuna-zapadna-srbija-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Guča",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons i Popović–Žuma 1981.",
+    "dokazi": [
+      "odluke.json#dopuna-zapadna-srbija-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Ljubovija",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons i Popović–Žuma 1981.",
+    "dokazi": [
+      "odluke.json#dopuna-zapadna-srbija-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Slavonski Brod",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Hrženjak 2002 i Commons.",
+    "dokazi": [
+      "odluke.json#dopuna-brod-sisak-trebinje-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Sisak",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Trebinje",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Đevđelija",
+    "status": "zatvoreno",
+    "obradjeno": "Registar, wiki, OSM, Commons i Popović–Žuma 1981.",
+    "dokazi": [
+      "odluke.json#dopuna-djevdjelija-apatin-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Pljevlja",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Bijelo Polje",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Berane",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Mojkovac",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Kolašin",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Žabljak",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Plužine",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Šavnik",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Andrijevica",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Plav",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Rožaje",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Durmitor",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, OSM, Commons, registar i lokalni portali.",
+    "dokazi": [
+      "odluke.json#dopuna-sever-crne-gore-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Apatin",
+    "status": "zatvoreno",
+    "obradjeno": "Registar, wiki, OSM, Commons i Popović–Žuma 1981.",
+    "dokazi": [
+      "odluke.json#dopuna-djevdjelija-apatin-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Maribor, Zrenjanin, Zadar, Pula i Karlovac",
+    "status": "nije obrađeno",
+    "ostaje": "Nizak prioritet: nedostaje im malo ili nema mnogo tragova."
+  }
+]

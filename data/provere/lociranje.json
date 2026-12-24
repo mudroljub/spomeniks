@@ -34127,5 +34127,242 @@
         "ishod": "Ploča nižeg prioriteta; nema uparene lokacije važnijeg nerešenog spomenika; nije dodata na mapu."
       }
     ]
+  },
+  "lociranje-otvoreno": {
+    "napomena": "Žive beleške za alati/red.py lokacije. Opšte pretrage su za ove predmete iscrpljene; ponoviti samo uz konkretan nov karton, kartu, fotografiju ili terenski dokaz.",
+    "predmeti": {
+      "jagodnjak-spomenik-palim-borcima": {
+        "sansa": "viša",
+        "beleska": "Katalog 2022 daje konkretnu raskrsnicu Borisa Kidriča i Branka Radičevića i fotografiju; proveriti isti objekat na toj raskrsnici."
+      },
+      "sibenik-spomenik-zdravstvenim-radnicima-poginulim": {
+        "sansa": "viša",
+        "beleska": "Određena bolnica i njen polukružni ogradni zid daju ustanovu i prepoznatljiv deo objekta; proveriti današnju bolnicu."
+      },
+      "sarajevo-grbavica-statua-boska-buhe": {
+        "sansa": "viša",
+        "beleska": "Imenovan Park pionira Boško Buha; proveriti obuhvat parka i prisustvo upravo ove statue, bez zahteva za pojedinačnim podnožjem ako je park mala celina."
+      },
+      "sibenik-spomenik-sudionicima-revolucionarnog-radni": {
+        "sansa": "viša",
+        "beleska": "Kućni broj 73 i levo krilo suda su vrlo konkretni; stari naziv ulice prvo povezati sa današnjom adresom."
+      },
+      "jesenje-spomenik-nob": {
+        "sansa": "viša",
+        "beleska": "Zadružni dom je konkretno sidro u naselju; prepreka je starost izvora i današnji identitet zgrade."
+      },
+      "velgosti-spomenik-na-ilinden-i-nob": {
+        "sansa": "viša",
+        "beleska": "Školsko dvorište daje konkretnu ustanovu; tražiti knjišku bronzanu figuru, a ne poznato belo ilindensko obeležje."
+      },
+      "poljice-spomenik-palim-borcima-nor-a": {
+        "sansa": "srednja",
+        "beleska": "Oko 70 m severno od bivše stanice je upotrebljiv odnos dva objekta; mora se potvrditi baš nekadašnja stanica."
+      },
+      "majske-medje-spomenik-ferencu-kisu": {
+        "sansa": "srednja",
+        "beleska": "Katalog daje poljski nastavak Ulice Jovana Jovanovića Zmaja, južno od sela; fotografija pomaže, ali to još nije potvrđena tačka."
+      },
+      "brvnik-spomenik-palim-borcima-i-zrtvama-fasisticko": {
+        "sansa": "srednja",
+        "beleska": "Položaj naspram crkve sužava prostor; prvo potvrditi odgovarajuću crkvu i noviji Baotićev spomenik."
+      },
+      "sipovo-spomenik-na-mjestu-masovnog-strijeljanja-zr": {
+        "sansa": "srednja",
+        "beleska": "Leva obala Plive i benzinska stanica daju dva sidra; nepoznata stanica i starost opisa ograničavaju šansu."
+      },
+      "lozovac-spomenik-palim-radnicima-tvornice-aluminij": {
+        "sansa": "srednja",
+        "beleska": "Vrh Brine, Novo naselje i pravac ka slapovima su korisni tragovi, ali obuhvataju šire područje."
+      },
+      "gornji-milanovac-spomenik-takovcima-stradalim-u-mauthausenu": {
+        "sansa": "srednja",
+        "beleska": "Postoje fotografija i određen park Brdo mira; park ima više zasebnih dela, pa treba locirati baš stepenice sa rukama."
+      },
+      "popovac-baranja-spomenik-palim-borcima": {
+        "sansa": "srednja",
+        "beleska": "Katalog 2022 i fotografija daju identitet i noviji trag, ali samo središte sela nije dovoljno za tačnu lokaciju."
+      },
+      "bileca-statua-mose-pijade": {
+        "sansa": "srednja",
+        "beleska": "Kasarna sužava potragu na ustanovu, ali bez imena i današnjeg položaja statue nije gotova lokacija."
+      },
+      "brajinci-obelisk-u-spomen-na-formiranje-bircanske": {
+        "sansa": "srednja",
+        "beleska": "Brdo Krsta je konkretan toponim; položaj obeliska na brdu još nije određen."
+      },
+      "podgrab-kosturnica-sa-posmrtnim-ostacima-101-palog": {
+        "sansa": "srednja",
+        "beleska": "Terenski izvor i karakteristična kosturnica daju identitet; približan marker sam nije dodatni dokaz mikrolokacije."
+      },
+      "krapje-spomenik-logoru-ii": {
+        "sansa": "srednja",
+        "beleska": "Konkretno mesto logora II nudi smer ka stručnoj memorijalnoj evidenciji, ali postojeći zapis još nema određenu parcelu spomenika."
+      },
+      "jastrebac-memorijalni-kompleks": {
+        "sansa": "niža",
+        "beleska": "Imenovano Jasičje pomaže, ali šumski kompleks sa više elemenata i star knjiški opis traže uži položaj i prilaz."
+      },
+      "ilok-spomen-kosturnica": {
+        "sansa": "niža",
+        "beleska": "Opis prepoznatljive kompozicije može pomoći uparivanju, ali u sačuvanom zapisu nema uže lokacije; SSL greška fotografije nije dokaz da je lokacija iscrpljena."
+      },
+      "daruvar-spomen-grobnica": {
+        "sansa": "niža",
+        "beleska": "Postoji prepoznatljiv arhitektonski opis, ali nedostaju groblje, parcela ili druga konkretna mikrolokacija."
+      },
+      "studenci-spomen-kosturnica": {
+        "sansa": "niža",
+        "beleska": "Reljef i figura pomažu vizuelnom prepoznavanju; zapis još nema određeni lokalitet u Studencima."
+      },
+      "sljivovica-spomen-kosturnica": {
+        "sansa": "niža",
+        "beleska": "Osobena geometrijska kompozicija pomaže identitetu, ali centar Šljivovice ne određuje kosturnicu."
+      },
+      "tuholj-zajednicka-grobnica-zrtava-fasistickog-tero": {
+        "sansa": "niža",
+        "beleska": "Oblikovana grobnica ima opis, ali bez grobne parcele ili drugog užeg sidra."
+      },
+      "jablanac-spomenik-palim-borcima": {
+        "sansa": "niža",
+        "beleska": "Postoji stručni članak i identitet statue, ali u postojećem zapisu nema konkretnog položaja u naselju."
+      },
+      "gornji-ribnik-spomenik-na-prvobitnom-mjestu-sahran": {
+        "sansa": "niža",
+        "beleska": "Prvo grobno mesto Ive Lole Ribara je prepoznatljiva tema; bez mikrolokacije ne koristiti tačku današnjeg groblja kao zamenu."
+      },
+      "przici-spomenik-nob": {
+        "sansa": "niža",
+        "beleska": "Poznato Ugljenovo delo i lokalni izvor daju identitet; bez uže lokacije ostaje potraga po naselju."
+      },
+      "komiza-spomenik-zajednistva": {
+        "sansa": "niža",
+        "beleska": "Naziv dela i autor daju identitet za knjigu ili katalog, ali postojeći zapis ne nudi prostorno sidro."
+      },
+      "ljubljana-spomenik-padlim-pionirjem": {
+        "sansa": "niža",
+        "beleska": "Samo grad, autor i godina iz regionalnog spiska; prvo treba konkretan karton dela ili adresa."
+      },
+      "padjeni-spomenik-palim-borcima-i-zrtvama-fasistick": {
+        "sansa": "niža",
+        "beleska": "Poznati autori bez adrese; približan centar sela nije nezavisna potvrda položaja."
+      },
+      "veliko-palanciste-spomenik-palim-borcima-nor-a": {
+        "sansa": "niža",
+        "beleska": "Naselje i autor bez mikrolokacije; potreban je lokalni karton ili jasno upariva fotografija."
+      },
+      "lovnica-spomenik-formiranju-seste-proleterske-isto": {
+        "sansa": "niža",
+        "beleska": "Posveta i autor bez uže lokacije; ne poistovećivati sa drugim memorijalnim objektima Lovnice."
+      },
+      "blastica-spomenik-na-dimkata-angelov-i-borcite": {
+        "sansa": "niža",
+        "beleska": "Ušće Blaštice sužava oblast, ali obala jezera i mesto spomenika nisu isto; knjiški trag ne određuje prilaz ni podnožje."
+      },
+      "radonovci-memorijalni-kompleks-zikica-jovanovic": {
+        "sansa": "niža",
+        "beleska": "Opis navodi veoma prostran kompleks; bez određenog dela i današnjeg prilaza centar oblasti ne pomaže dovoljno."
+      },
+      "banjevci-kasic-spomenik-palim-borcima": {
+        "sansa": "niža",
+        "beleska": "Dva toponima i star knjiški unos bez mikrolokacije; prvo treba razjasniti u kom je prostoru delo."
+      },
+      "drvar-spomen-staza-titovog-odlaska-iz-drvara": {
+        "sansa": "vrlo niska",
+        "beleska": "Severno od pećine određuje pravac, ali ne obuhvat staze niti odnos prema već unetom kompleksu."
+      },
+      "petrovo-partizansko-groblje": {
+        "sansa": "vrlo niska",
+        "beleska": "Izvori razlikuju staro groblje u Lužanjku i noviju kosturnicu; bez razrešenog identiteta lako je locirati pogrešnu celinu."
+      },
+      "zaton-spomenik-borcima-narodne-revolucije-i-zrtvam": {
+        "sansa": "vrlo niska",
+        "beleska": "Stari naziv trga je trag, ali nedostaje dokaz opstanka; najpre proveriti isti objekat, bez šire provere hrvatskih spomenika."
+      },
+      "pec-spomenik-bori-vukmirovicu": {
+        "sansa": "vrlo niska",
+        "beleska": "Moguća istovetnost sa grobnicom porodice Vukmirović; prvo razjasniti predmet, zatim njegovu lokaciju."
+      },
+      "kraljevo-spomenik-prvom-partizanskom-tenku": {
+        "sansa": "vrlo niska",
+        "beleska": "Spomenik je uklonjen; potrebna je nezavisna potvrda preciznog istorijskog mesta, bez današnjeg objekta za uparivanje."
+      },
+      "krapje-spomen-kosturnica": {
+        "sansa": "vrlo niska",
+        "beleska": "Uklonjena kompozicija bez potvrđene istorijske parcele; današnja fotografija ne može sama rešiti stari položaj."
+      },
+      "osijek-spomenik-titu-memorijalni-park": {
+        "sansa": "vrlo niska",
+        "beleska": "Uklonjeno delo u nekadašnjem memorijalnom parku; istorijska ustanova i položaj dela moraju se odvojeno potvrditi."
+      },
+      "bolman-spomen-soba-bolmanske-bitke": {
+        "sansa": "nije procenjena",
+        "beleska": "Sprat Doma kulture (katalog 2022, PDF list 15); potvrditi današnju zgradu ili njenu adresu."
+      },
+      "zvornik-skulptura-narodnog-heroja-filipa-kljajica": {
+        "sansa": "nije procenjena",
+        "beleska": "Preseljena 2023. na plato uz kosturnicu u Svetog Save; kandidat 44.384613, 19.102863. Ne vraćati tačku ispred hotela Drina niti spajati sa kosturnicom."
+      },
+      "prilep-spomenik-na-metodija-satorov-sarlo": {
+        "sansa": "nije procenjena",
+        "beleska": "Trg Metodije Andonova Čenta; upariti fotografiju baš Šarlove statue sa trgom."
+      },
+      "sumece-spomenik-palim-borcima-i-zrtvama-fasizma": {
+        "sansa": "nije procenjena",
+        "beleska": "Ispred osnovne škole ([karton](https://znaci.org/00003/736.php?broj=62)); uporediti sa druga dva slična zapisa u Šumeću."
+      },
+      "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a": {
+        "sansa": "nije procenjena",
+        "beleska": "Istorijska zgrada obnovljena 2022, bez postavke. Kulturni centar u Svetog Save 1 je drugi objekat."
+      },
+      "veles-spomenik-na-panko-brasnar": {
+        "sansa": "nije procenjena",
+        "beleska": "Kružni plato uz garnizon; GPS fotografa na ulici nije uparen sa njim."
+      },
+      "veles-spomenik-na-koco-racin-2": {
+        "sansa": "nije procenjena",
+        "beleska": "Naspram sat-kule; druga statua je kod gimnazije."
+      },
+      "kocani-spomenik-na-vera-kotorka": {
+        "sansa": "nije procenjena",
+        "beleska": "Mesto Lokven na Ponikvi; ne vraćati u centar Kočana."
+      },
+      "vinoraca-spomenik-milanu-mijalkovicu": {
+        "sansa": "nije procenjena",
+        "beleska": "Školski park u Jagodini je drugi spomenik."
+      },
+      "skopje-gazi-baba-spomenik-na-metodija-andonov-cento": {
+        "sansa": "nije procenjena",
+        "beleska": "Registar daje park i ulicu; fotografija treba da razreši koji je park. Park iz 2022. nije automatski park statue iz 2002."
+      },
+      "banatski-despotovac-spomen-park": {
+        "sansa": "nije procenjena",
+        "beleska": "Potreban položaj zgrade kulturnog centra uz memorijal; dva bliska OSM parka nisu uparena."
+      },
+      "izbista-spomen-park": {
+        "sansa": "nije procenjena",
+        "beleska": "Commons slike sa natpisom o 1903. nisu ovaj memorijal; traži se česma sa dve biste."
+      },
+      "donji-vrbljani-spomen-kompleks": {
+        "sansa": "nije procenjena",
+        "beleska": "Područna škola u Donjim Vrbljanima, ne centralna u Gornjem Ribniku."
+      },
+      "sarajevo-vraca-grobnica-narodnih-heroja": {
+        "sansa": "nije procenjena",
+        "beleska": "Istočni kraj gornjeg platoa; park i parking nisu tačka grobnice."
+      },
+      "babici-spomen-kosturnica": {
+        "sansa": "nije procenjena",
+        "beleska": "Identitet potvrđen; škola i kosturnica nisu locirane."
+      },
+      "banovici-murali-u-spomen-na-nob": {
+        "sansa": "nije procenjena",
+        "beleska": "Radnički dom u Alije Izetbegovića; izvori daju različite kućne brojeve."
+      },
+      "przdevo-przdevski-laki-spomenik-na-nob": {
+        "sansa": "nije procenjena",
+        "beleska": "Čelična kula uz magistralu, ne seoske česme."
+      }
+    }
   }
 }

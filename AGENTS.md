@@ -4,7 +4,7 @@ Svaku odluku o podacima i aplikaciji meri iskustvom putnika (korisnik, 2026-10-2
 
 **Dovoljna preciznost lokacije** (korisnik, 9.11.2026): ako je potvrđeno da se spomenik nalazi u konkretnom lociranom malom parku, to je dovoljno za preciznu lokaciju bez `priblizno`; nije potrebno potvrditi pojedinačno podnožje. Merilo je da putnik u tom prostoru lako pronađe spomenik. Za velike parkove poput Šumarica sam položaj parka nije dovoljan: potrebna je uža lokacija. Ne uvodi proizvoljan prag površine ili udaljenosti.
 
-**Evidencija rada** (korisnik, 9.11.2026): ne praviti novi `TODO.md` za pakete provera. Prioritete i ishode ažurirati u postojećem tematskom dokumentu (za lokacije `docs/LOCIRANJE_SPOMENIKA.md`), a pojedinačne dokaze u postojećoj evidenciji provera; završeni paket ne ostavljati kao budući posao.
+**Evidencija rada** (korisnik, 9.11.2026): ne praviti novi `TODO.md` za pakete provera. Stanje i ishode upisivati u postojeće JSON evidencije koje ispisuje `alati/red.py` (sporni slučajevi u `data/provere/slucajevi.json`, obrađenost izvora u `data/izvori/evidencija.json`), a pojedinačne dokaze u postojećoj evidenciji provera; u `docs/` ostaju samo pravila; završeni paket ne ostavljati kao budući posao.
 
 **Prioritet lociranja** (korisnik, 9.11.2026): važnost i šansu nalaženja ocenjuj zajedno, uz prednost spomenika nad bistama. Prvo biraj izgledne važnije spomenike, memorijalne celine i statue prema projektnoj važnosti, a unutar te grupe konkretan dokaz i verovatnoću uspeha. Ne prelazi na paket bisti samo zato što je lakši dok postoje izgledni važniji predmeti. Predmet bez novog traga ne ponavljaj unedogled; tada pređi na sledeći smislen kandidat. Biste se mogu usput dopuniti iz istog izvora.
 

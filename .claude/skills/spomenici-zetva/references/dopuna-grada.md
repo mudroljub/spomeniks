@@ -9,7 +9,7 @@ Postupak za nalog „dopuni spomenike u gradu X“: slike, lokacije, godine, aut
 
 ## 2. Lokalni izvori, pa mreža
 
-1. **Gradska monografija ili katalog** nosi najveći prinos: jedna strana daje adresu, natpis, autora, stanje i fotografiju. Proveri `izvori/knjige/`, `data/knjige/` i `docs/IZVORI.md`; ako grada nema, prvo traži takvu knjigu, pa tek onda pojedinačne spomenike. Raniji prolaz „obrađeno“ često je uzeo samo nove zapise, a ne slike i natpise za postojeće.
+1. **Gradska monografija ili katalog** nosi najveći prinos: jedna strana daje adresu, natpis, autora, stanje i fotografiju. Proveri `izvori/knjige/`, `data/knjige/` i `python -I alati/red.py izvori --trazi <grad>`; ako grada nema, prvo traži takvu knjigu, pa tek onda pojedinačne spomenike. Raniji prolaz „obrađeno“ često je uzeo samo nove zapise, a ne slike i natpise za postojeće.
 2. **Stanje može biti iskazano bojom, okvirom ili simbolom**, bez legende. Uporedi oznaku sa tekstom nekoliko strana, pa je tek onda primeni; prevlađuje izričit tekst i noviji datiran dokaz.
 3. **Partisan Memorials Wiki** (`izvori/xiwl/`) daje tačke, autora i godinu; čitaj i „Directions“ i „Notes“, jer tačka ponekad pokazuje na stanicu, a ne na spomenik.
 4. **OSM**: spomen-obeležja i kućni brojevi grada, jednim upitom sačuvani u `izvori/osm/`. Kućni broj odmah rešava većinu adresa iz knjige.
@@ -52,4 +52,4 @@ Memorijal bez imena u OSM-u je kandidat; postaje potvrda tek kad se slaže sa op
 
 - Uporedi integritet sa polaznim ispisom. **Svaki nov blizak par smatraj sopstvenom greškom** dok ne dokažeš da su to dva spomenika; ne dodaj ga u izuzetke radi mira.
 - Pročitaj upisane zapise i uporedi sva polja sa evidencijom odluka, pa otvori nekoliko u aplikaciji: nov, spojen i približan.
-- Dokaze, granice i nerešene tačke upiši u `data/provere/odluke.json`, a obrađenost knjige u `docs/IZVORI.md`.
+- Dokaze, granice i nerešene tačke upiši u `data/provere/odluke.json`, sporne identitete u `data/provere/slucajevi.json`, a obrađenost knjige i grada (grupa „Gradovi sa okolinom“) u `data/izvori/evidencija.json`.

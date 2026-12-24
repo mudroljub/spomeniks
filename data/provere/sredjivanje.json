@@ -8377,5 +8377,64 @@
     "tekstualne": 2853,
     "ogranicenja": "Naziv je jedini dokaz za tekst posvete; nisu dodavani datumi, biografske uloge ili veze između jedinica kojih nema u nazivu. Linkovi koriste postojeći rečnik posveta, bez novih Q-id stavki. Opšti nazivi i nejasna mesta ostaju bez dopune. Postojeće posvete nisu menjane.",
     "evidencija": "Posvete su u zapisima baze. Pojedinačne kopije naziva i upisanih posveta uklonjene; prvobitni izveštaj ostaje u istoriji gita."
+  },
+  "dopuna-nereseno": {
+    "napomena": "Živ spisak za alati/dopuna.py: polja koja se bez novog dokaza za baš taj predmet ne traže ponovo.",
+    "predmeti": {
+      "ogulin": {
+        "polja": [
+          "godina"
+        ],
+        "razlog": "Podaci o Galgama i Drežnici nisu datum ovog spomenika."
+      },
+      "sisak-caprag": {
+        "polja": [
+          "godina"
+        ],
+        "razlog": "Profil Sisak daje 1980, baza 1981; potrebna datacija odlivka ili otkrivanja."
+      },
+      "gospic": {
+        "polja": [
+          "godina"
+        ],
+        "razlog": "Model je iz 1955, izvođenje iz 1961; potvrditi obuhvat našeg sklopa."
+      },
+      "beograd-dedinje-spomenik-josipu-brozu-titu": {
+        "polja": [
+          "godina"
+        ],
+        "razlog": "1948. važi za model ili srodne primerke."
+      },
+      "kursumlija-drinka-pavlovic": {
+        "polja": [
+          "puno ime autora"
+        ],
+        "razlog": "V. Stojnić: identitet koautora nije potvrđen uz ovo delo."
+      },
+      "sarajevo-marijin-dvor-spomenik-josipu-brozu-titu": {
+        "polja": [
+          "godina"
+        ],
+        "razlog": "Istorija statue izričito navodi nepoznatu godinu; muzejski primerak iz 1967. je drugi predmet."
+      },
+      "valjevo-spanac": {
+        "polja": [
+          "godina"
+        ],
+        "razlog": "U Valjevu su dva spomenika Žikici Jovanoviću; 1987. nije dokaz za figuru Vide Jocić."
+      },
+      "tito-s-cave-museum-at-drvar": {
+        "polja": [
+          "godina"
+        ],
+        "razlog": "odluke.json#istaknuti-muzeji-drugi-paket-2026-10-22, odluke.json#spomenicinob-redom-drvar-2026-10-20."
+      },
+      "jakopovac": {
+        "polja": [
+          "posveta"
+        ],
+        "razlog": "Nije potvrđen čitljiv natpis; ne poistovećivati sa kosturnicom 40 boraca iz Hrženjaka."
+      }
+    }
   }
 }

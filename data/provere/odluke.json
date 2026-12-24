@@ -90208,5 +90208,4186 @@
     "spojeni": {},
     "obrisaniZapisi": [],
     "arhivirani": []
+  },
+  {
+    "odluka": "bliski-parovi-novi-becej-2026-12-24",
+    "datum": "2026-12-24",
+    "napomena": "Pregledano svih 505 parova bližih od 30 m (103 mesta): naziv, vrsta, autor, godina, izvor i, gde postoji sumnja, fotografija. Nema dvostrukih zapisa; jedina greška je u Novom Bečeju.",
+    "izmene": {
+      "novi-becej": {
+        "pre": {
+          "koordinate": {
+            "lat": 45.5945103,
+            "lng": 20.1315091
+          },
+          "googleCid": "17254668218063360686",
+          "nazivEn": "The 'Flower of Banat' Monument",
+          "slikaPotpis": "Wikimedia Commons"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 45.5943484,
+            "lng": 20.1311431
+          },
+          "nazivEn": "Monument to the Red Army",
+          "slikaPotpis": "Ščelkunčik, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Споменик_борцима_Црвене_армије,_предња_страна.jpg",
+          "opis": {
+            "sh": "Posvećeno borcima Crvene armije poginulim u borbi za oslobođenje Novog Bečeja. Obelisk sa zvezdom stoji na nasipu uz Tisu.",
+            "en": "Dedicated to Red Army soldiers killed in the battle for the liberation of Novi Bečej. The obelisk topped with a star stands on the embankment by the Tisza."
+          }
+        }
+      },
+      "novi-becej-spomenik-palim-borcima-nob": {
+        "pre": {
+          "googleCid": null
+        },
+        "posle": {
+          "googleCid": "17254668218063360686"
+        }
+      }
+    },
+    "dokaz": "Zapis novi-becej nastao je iz Google mesta „Flower of Banat“, pa je posle preimenovanja u spomenik Crvenoj armiji zadržao sliku, engleski naziv, tačku i Google id „Cveta jedinstva“. Imenovani OSM čvor je 33 m dalje; na Commons fotografiji prednje strane, sa natpisom borcima Crvene armije, u pozadini se vidi cvet. GPS fotografije (45.595112, 20.131027) odstupa 85 m od čvora i nije korišćen.",
+    "izvori": [
+      "https://www.openstreetmap.org/node/12872859292",
+      "https://commons.wikimedia.org/wiki/File:Споменик_борцима_Црвене_армије,_предња_страна.jpg"
+    ],
+    "otvoreno": "Zapis bez lokacije novi-becej-spomenik-na-trgu-oslobodjenja-borcima-i (1946, Popović-Žuma) možda je isti spomenik: OSM čvor je na Trgu oslobođenja, a godina je ista. Posveta u knjizi nije upoređena."
+  },
+  {
+    "odluka": "dopuna-uzice-i-okolina-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "11 novih zapisa (10 bista i spomenik na Sarića osoju), bista u Ravnima na mapu, 12 bista dobilo tačno mesto, 7 zapisa bez slike dobilo fotografiju, 5 duplikata spojeno. Obuhvat: Užice, Požega, Kosjerić, Arilje, Čajetina.",
+    "izvori": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=98",
+      "https://web.archive.org/web/20150924023416/http://www.graduzice.org/userfiles/files/istorijskiikulturnispomeniciod1945do1975.pdf",
+      "https://www.openstreetmap.org/",
+      "https://www.xiwl.com/",
+      "https://commons.wikimedia.org/"
+    ],
+    "noviZapisi": [
+      {
+        "id": "uzice-bista-dusana-jerkovica",
+        "koordinate": {
+          "lat": 43.8554,
+          "lng": 19.84532
+        },
+        "mesto": "Užice",
+        "adresa": "Ispred Osnovne škole „Dušan Jerković“",
+        "naziv": "Bista Dušana Jerkovića",
+        "nazivEn": "Bust of Dušan Jerković",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://www.openstreetmap.org/node/7973896571",
+        "godina": "1959",
+        "autor": "Milan Vergović",
+        "posveta": [
+          "Q12751323"
+        ],
+        "slika": "jerkovic.png",
+        "slikaPotpis": "Istorijski arhiv Užice"
+      },
+      {
+        "id": "uzice-bista-andrije-djurovica",
+        "koordinate": {
+          "lat": 43.85637,
+          "lng": 19.83729
+        },
+        "mesto": "Užice",
+        "adresa": "Ispred Prve osnovne škole",
+        "naziv": "Bista Andrije Đurovića",
+        "nazivEn": "Bust of Andrija Đurović",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=98",
+        "godina": "1974",
+        "posveta": "Andrija Đurović (1916–1941)"
+      },
+      {
+        "id": "uzice-bista-vukole-dabica",
+        "koordinate": {
+          "lat": 43.85636,
+          "lng": 19.84464
+        },
+        "mesto": "Užice",
+        "naziv": "Bista Vukole Dabića",
+        "nazivEn": "Bust of Vukola Dabić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://www.openstreetmap.org/#map=19/43.85636/19.84464",
+        "posveta": "Vukola Dabić (1902–1941), partizanski komandant"
+      },
+      {
+        "id": "uzice-bista-radoja-marica",
+        "koordinate": {
+          "lat": 43.856,
+          "lng": 19.84519
+        },
+        "mesto": "Užice",
+        "adresa": "Tehnička škola „Radoje Marić“",
+        "naziv": "Bista Radoja Marića",
+        "nazivEn": "Bust of Radoje Marić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://www.openstreetmap.org/#map=19/43.85600/19.84519",
+        "posveta": "Radoje Marić (1920–1941)"
+      },
+      {
+        "id": "uzice-bista-alekse-dejovica",
+        "koordinate": {
+          "lat": 43.84631,
+          "lng": 19.85337
+        },
+        "mesto": "Užice (Krčagovo)",
+        "adresa": "Krug fabrike „Prvi partizan“",
+        "naziv": "Bista Alekse Dejovića",
+        "nazivEn": "Bust of Aleksa Dejović",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=98",
+        "godina": "1957",
+        "autor": "Radivoje Subotički",
+        "posveta": [
+          "Q4156884"
+        ],
+        "priblizno": true
+      },
+      {
+        "id": "uzice-bista-zelimira-djurica-zelje",
+        "koordinate": {
+          "lat": 43.85616,
+          "lng": 19.84574
+        },
+        "mesto": "Užice",
+        "adresa": "Hol Pedagoškog fakulteta",
+        "naziv": "Bista Želimira Đurića Želje",
+        "nazivEn": "Bust of Želimir Đurić Željo",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=98",
+        "godina": "1959",
+        "autor": "Nikola Janković",
+        "posveta": [
+          "Q4160691"
+        ]
+      },
+      {
+        "id": "uzice-bista-brace-jecmenica",
+        "koordinate": {
+          "lat": 43.8517,
+          "lng": 19.84253
+        },
+        "mesto": "Užice",
+        "adresa": "Ispred škole koja nosi njihovo ime",
+        "naziv": "Bista braće Ječmenica",
+        "nazivEn": "Bust of the Ječmenica Brothers",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=98",
+        "autor": "Miroslav Protić",
+        "posveta": "Milivoje i Milovan Ječmenica",
+        "priblizno": true
+      },
+      {
+        "id": "mokra-gora-bista-save-kerkovica",
+        "koordinate": {
+          "lat": 43.78975,
+          "lng": 19.50312
+        },
+        "mesto": "Mokra Gora",
+        "adresa": "Dvorište osnovne škole",
+        "naziv": "Bista Save Kerkovića",
+        "nazivEn": "Bust of Sava Kerković",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://web.archive.org/web/20150924023416/http://www.graduzice.org/userfiles/files/istorijskiikulturnispomeniciod1945do1975.pdf",
+        "godina": "1972",
+        "autor": "Radivoje Subotički",
+        "posveta": "Sava Kerković, učitelj i prvoborac",
+        "priblizno": true
+      },
+      {
+        "id": "arilje-bista-stevana-colovica",
+        "koordinate": {
+          "lat": 43.75266,
+          "lng": 20.10129
+        },
+        "mesto": "Arilje",
+        "adresa": "Park narodnih heroja",
+        "naziv": "Bista Stevana Čolovića",
+        "nazivEn": "Bust of Stevan Čolović",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://www.openstreetmap.org/node/11978695004",
+        "godina": "1961",
+        "posveta": [
+          "Q12759692"
+        ],
+        "slika": "velike/arilje-original.jpg",
+        "slikaPotpis": "ZoranCvetkovic, CC BY-SA 3.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Spomenik_palim_borcima_u_II_svetskom_ratu_u_Arilju.jpg"
+      },
+      {
+        "id": "kosjeric-bista-milivoja-rakica",
+        "koordinate": {
+          "lat": 43.99716,
+          "lng": 19.90712
+        },
+        "mesto": "Kosjerić",
+        "naziv": "Bista Milivoja Rakića",
+        "nazivEn": "Bust of Milivoje Rakić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://commons.wikimedia.org/wiki/File:Kosjerić_24.jpg",
+        "posveta": "Milivoje Rakić (1919–1944), prvoborac i komandir čete Prve proleterske brigade",
+        "slika": "velike/Kosjerić_24.jpg",
+        "slikaPotpis": "Ванилица, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Kosjerić_24.jpg",
+        "priblizno": true
+      },
+      {
+        "id": "uzice-sarica-osoje-spomenik-neznanom-junaku",
+        "koordinate": {
+          "lat": 43.85326,
+          "lng": 19.87371
+        },
+        "priblizno": true,
+        "mesto": "Užice (Sarića Osoje)",
+        "adresa": "Pored puta na Sarića osoju",
+        "naziv": "Spomenik neznanom junaku",
+        "nazivEn": "Monument to an Unknown Hero",
+        "godina": "1974",
+        "autor": "Miroljub Jojić",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "izvor": "https://web.archive.org/web/20150924023416/http://www.graduzice.org/userfiles/files/istorijskiikulturnispomeniciod1945do1975.pdf",
+        "opis": {
+          "sh": "Posvećeno vojniku jugoslovenske vojske koji je na tom mestu uništio nemački tenk i poginuo 15. aprila 1941. Malo niže je obeležje Mati Aljinoviću, borcu Druge dalmatinske brigade, ubijenom 14. januara 1944.",
+          "en": "Dedicated to a Yugoslav Army soldier who destroyed a German tank here and was killed on 15 April 1941. Slightly below is a marker to Mate Aljinović, a fighter of the 2nd Dalmatian Brigade, killed on 14 January 1944."
+        },
+        "slika": "sarica.png",
+        "slikaPotpis": "Istorijski arhiv Užice"
+      }
+    ],
+    "spojeni": {
+      "uzice-dovarje-partizanska-spomen-kosturnica": {
+        "u": "uzice-dovarje",
+        "zapis": {
+          "id": "uzice-dovarje-partizanska-spomen-kosturnica",
+          "koordinate": {
+            "lat": 43.8499499,
+            "lng": 19.8494186
+          },
+          "mesto": "Užice (Dovarje)",
+          "naziv": "Partizanska spomen-kosturnica",
+          "nazivEn": "Partisan Memorial Ossuary",
+          "godina": "1958",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://www.openstreetmap.org/way/891588249"
+        }
+      },
+      "lunovo-selo-bista-miodraga-milovanovdzca-luna": {
+        "u": "ponikovica-bista-miodraga-milovanovica-luneta",
+        "zapis": {
+          "id": "lunovo-selo-bista-miodraga-milovanovdzca-luna",
+          "mesto": "Lunovo Selo",
+          "naziv": "Bista Miodraga Milovanovdžća-Luna",
+          "godina": "1971",
+          "autor": "Milan Vergović",
+          "posveta": [
+            "Q1385483"
+          ],
+          "vrsta": "bista",
+          "drzava": "Serbia",
+          "adresa": "Bista Miodraga Milovanovdžća-Luna, narodnog heroja. Podignuta 1971. Vajar M. Vergović. Miodrag Milovanović, skojevski aktivista srednjoškolskoj pokreta, u oružano",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=99"
+        }
+      },
+      "lunovo-selo-kameni-beleg": {
+        "u": "lunovo-selo-spomenik-nb",
+        "zapis": {
+          "id": "lunovo-selo-kameni-beleg",
+          "mesto": "Lunovo Selo",
+          "naziv": "Kameni beleg",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "Kameni beleg na mestu gde su četnici 12. decembra 1941. streljali Žarka Jovanovića, komandira partizanske straže u Ponikovici, Tatomira Mitrovića, zamenika koman",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=99"
+        }
+      },
+      "gornja-jablanica-spomenik-borcima-poj-inulim-u-ovo": {
+        "u": "gornja-jablanica-spomenik-palim-borcima",
+        "zapis": {
+          "id": "gornja-jablanica-spomenik-borcima-poj-inulim-u-ovo",
+          "mesto": "Gornja Jablanica",
+          "naziv": "Spomenik palim borcima Jablanice",
+          "nazivEn": "Jablanica Fallen Fighters Monument",
+          "opis": {
+            "sh": "Posvećeno borcima poginulim u selu i borcima Jablanice palim u NOR-u za slobodu.",
+            "en": "Dedicated to fighters killed in the village and fighters from Jablanica who fell for freedom in the National Liberation War."
+          },
+          "godina": "1957",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "Spomenik „Borcima poj inulim u ovom selu i borcima sela Jablanice, koji pOg inuše u NOR-u za slobodu“. Podignut 1957. godine.",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=107"
+        }
+      },
+      "krvavci-spomenik-u-znak-zahvalnosti-za-izgubljene": {
+        "u": "krvavci-spomen-park",
+        "zapis": {
+          "id": "krvavci-spomenik-u-znak-zahvalnosti-za-izgubljene",
+          "mesto": "Krvavci",
+          "naziv": "Spomenik palima u NOR-u i narodnoj revoluciji",
+          "nazivEn": "Monument to those fallen in the liberation war and people's revolution",
+          "opis": {
+            "sh": "Posvećeno palima u Narodnooslobodilačkom ratu i narodnoj revoluciji.",
+            "en": "Dedicated to those fallen in the People's Liberation War and the people's revolution."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=99"
+        }
+      }
+    },
+    "saSpiska": {
+      "rivni-bista-manojla-smiljanica": {
+        "id": "rivni-bista-manojla-smiljanica",
+        "mesto": "Ravni",
+        "naziv": "Bista Manojla Smiljanića",
+        "godina": "1971",
+        "autor": "Milan Vergović",
+        "posveta": "Manojlo Smiljanić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "adresa": "Ispred zgrade osnovne škole „Manojlo Smiljanić“"
+      }
+    },
+    "izmene": {
+      "rivni-bista-manojla-smiljanica": {
+        "pre": {},
+        "posle": {}
+      },
+      "roge-bista-slave-ivanovic": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "koordinate": {
+            "lat": 43.77564,
+            "lng": 19.98181
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/roge-bista-slave-ivanovic.webp",
+          "slikaPotpis": "BrankaVV, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Roge,_Požega_09.jpg",
+          "koordinate": {
+            "lat": 43.775919,
+            "lng": 19.981781
+          },
+          "priblizno": null,
+          "adresa": "Ispred škole"
+        }
+      },
+      "jelen-do-bista-miloja-maslaca-u-rodnom-selu": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "koordinate": {
+            "lat": 43.89305,
+            "lng": 20.11919
+          },
+          "priblizno": true,
+          "adresa": null,
+          "naziv": "Bista Miloja Maslaća u rodnom selu",
+          "nazivEn": "Bust of Miloje Maslać in His Native Village"
+        },
+        "posle": {
+          "slika": "slike/spomenici/jelen-do-bista-miloja-maslaca-u-rodnom-selu.webp",
+          "slikaPotpis": "BrankaVV, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Jelen_Do,_Požega_11.jpg",
+          "koordinate": {
+            "lat": 43.894183,
+            "lng": 20.118875
+          },
+          "priblizno": null,
+          "adresa": "Pored crkve",
+          "naziv": "Bista Miloja Maslaća",
+          "nazivEn": "Bust of Miloje Maslać"
+        }
+      },
+      "kosjeric-bista-miroljuba-igumanovica": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "koordinate": {
+            "lat": 43.99716,
+            "lng": 19.90712
+          },
+          "priblizno": true,
+          "adresa": null,
+          "posveta": "Miroljub Igumanović"
+        },
+        "posle": {
+          "slika": "slike/spomenici/kosjeric-bista-miroljuba-igumanovica.webp",
+          "slikaPotpis": "Ванилица, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Osnovna_škola_Kosjerić_06.jpg",
+          "koordinate": {
+            "lat": 43.99352,
+            "lng": 19.90798
+          },
+          "priblizno": null,
+          "adresa": "Osnovna škola „Mito Igumanović“",
+          "posveta": "Miroljub Mito Igumanović (1915–1942)"
+        }
+      },
+      "kosjeric-bista-olge-grbic": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.99716,
+            "lng": 19.90712
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.99794,
+            "lng": 19.90821
+          },
+          "priblizno": null,
+          "adresa": "Predškolska ustanova „Olga Grbić“"
+        }
+      },
+      "lunovo-selo-spomenik-nb": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "naziv": "Spomenik NOB",
+          "nazivEn": "WWII Monument",
+          "opis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/lunovo-selo-spomenik-nb.webp",
+          "slikaPotpis": "BrankaVV, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Spomenici_streljanim_partizanima_u_Lunovom_Selu_01.jpg",
+          "naziv": "Spomenik streljanim partizanima",
+          "nazivEn": "Monument to Executed Partisans",
+          "opis": {
+            "sh": "Tri kamena na mestu gde su četnici decembra 1941. streljali Žarka Jovanovića, komandira partizanske straže, njegovog zamenika Tatomira Mitrovića i borca Đorđa Krstovića.",
+            "en": "Three stones on the spot where Chetniks executed Žarko Jovanović, commander of the Partisan guard, his deputy Tatomir Mitrović and fighter Đorđe Krstović in December 1941."
+          }
+        }
+      },
+      "kostojevici-spomenik-palim-borcima-i-zrtvama-fasis": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "adresa": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/kostojevici-spomenik-palim-borcima-i-zrtvama-fasis.webp",
+          "slikaPotpis": "Infopress",
+          "adresa": "Ispred škole"
+        }
+      },
+      "zlatibor-spomenik-bici-na-palisadu": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/zlatibor-spomenik-bici-na-palisadu.webp",
+          "slikaPotpis": "Turistička organizacija Zlatibor"
+        }
+      },
+      "uzice-dovarje": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "koordinate": {
+            "lat": 43.8475833,
+            "lng": 19.8508889
+          },
+          "autor": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/uzice-dovarje.webp",
+          "slikaPotpis": "Infoera",
+          "koordinate": {
+            "lat": 43.8499499,
+            "lng": 19.8494186
+          },
+          "autor": "Ružica Ilić"
+        }
+      },
+      "ponikovica-bista-miodraga-milovanovica-luneta": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.87416,
+            "lng": 19.92575
+          },
+          "priblizno": true,
+          "mesto": "Ponikovica",
+          "adresa": "Lunovo selo"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.88239,
+            "lng": 19.93838
+          },
+          "priblizno": null,
+          "mesto": "Lunovo Selo",
+          "adresa": "Osnovna škola „Miodrag Milovanović Lune“"
+        }
+      },
+      "pozega-bista-emilije-ostojic": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.84598,
+            "lng": 20.03569
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.84635,
+            "lng": 20.03935
+          },
+          "priblizno": null,
+          "adresa": "Osnovna škola „Emilija Ostojić“"
+        }
+      },
+      "pozega-bista-ljubomira-miceica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.84598,
+            "lng": 20.03569
+          },
+          "priblizno": true,
+          "adresa": null,
+          "naziv": "Bista Ljubomira Mićeića",
+          "nazivEn": "Bust of Ljubomir Mićeić",
+          "posveta": "Ljubomir Mićeić"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.84264,
+            "lng": 20.02202
+          },
+          "priblizno": null,
+          "adresa": "Poljoprivredna škola „Ljubo Mićić“",
+          "naziv": "Bista Ljuba Mićića",
+          "nazivEn": "Bust of Ljubo Mićić",
+          "posveta": "Ljubo Mićić, komunistički poslanik 1920. i ustanik 1941."
+        }
+      },
+      "pozega-bista-vladimira-radovanovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.84598,
+            "lng": 20.03569
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.84583,
+            "lng": 20.03525
+          },
+          "priblizno": null,
+          "adresa": "Glavni gradski trg"
+        }
+      },
+      "cajetina-bista-milivoja-jecmenice": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.75048,
+            "lng": 19.71654
+          },
+          "priblizno": true,
+          "adresa": null,
+          "godina": null,
+          "autor": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.7499598,
+            "lng": 19.7144468
+          },
+          "priblizno": null,
+          "adresa": "Gradski park",
+          "godina": "1977",
+          "autor": "Miroslav Protić"
+        }
+      },
+      "cajetina-bista-dobrila-petrovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.75048,
+            "lng": 19.71654
+          },
+          "priblizno": true,
+          "adresa": null,
+          "godina": null,
+          "autor": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.7499598,
+            "lng": 19.7144468
+          },
+          "priblizno": null,
+          "adresa": "Gradski park",
+          "godina": "1977",
+          "autor": "Miroslav Protić"
+        }
+      },
+      "cajetina-bista-radjena-simovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.75048,
+            "lng": 19.71654
+          },
+          "priblizno": true,
+          "adresa": null,
+          "godina": null,
+          "autor": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.7499598,
+            "lng": 19.7144468
+          },
+          "priblizno": null,
+          "adresa": "Gradski park",
+          "godina": "1977",
+          "autor": "Miroslav Protić"
+        }
+      },
+      "cajetina-bista": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.75048,
+            "lng": 19.71654
+          },
+          "priblizno": true,
+          "adresa": null,
+          "godina": null,
+          "autor": null,
+          "naziv": "Bista",
+          "nazivEn": "Bust",
+          "posveta": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.7499598,
+            "lng": 19.7144468
+          },
+          "priblizno": null,
+          "adresa": "Gradski park",
+          "godina": "1977",
+          "autor": "Miroslav Protić",
+          "naziv": "Bista Aleksandra Jovanovića Otrova",
+          "nazivEn": "Bust of Aleksandar Jovanović Otrov",
+          "posveta": "Aleksandar Jovanović Otrov"
+        }
+      },
+      "uzice-kapetanovina-bista-slobodana-sekulica": {
+        "pre": {
+          "posveta": "Slobodan Sekulić"
+        },
+        "posle": {
+          "posveta": [
+            "Q17859876"
+          ]
+        }
+      },
+      "gornja-jablanica-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno borcima poginulim u selu i borcima Jablanice palim u NOR-u za slobodu.",
+            "en": "Dedicated to fighters killed in the village and fighters from Jablanica who fell for freedom in the National Liberation War."
+          }
+        }
+      }
+    },
+    "arhivirano": [],
+    "dokaz": {
+      "uzice-dovarje": "Dve tačke za istu kosturnicu; zadržana je ona sa Partisan Memorials Wiki.",
+      "krvavci-spomen-park": "Popović i Žuma: spomenik otkriven 21. 9. 1975, ista godina i isto mesto kao spomen-park.",
+      "cajetina-bista": "Popović i Žuma: četiri biste u gradskom parku, otkrivene 4. 7. 1977, delo Miroslava Protića; neimenovana je Aleksandar Jovanović Otrov.",
+      "kosjeric-bista-milivoja-rakica": "Natpis na Commons snimku „Kosjerić 25“: prvoborac, komandir 1. čete 4. bataljona Prve proleterske brigade.",
+      "roge-bista-slave-ivanovic": "Tačka fotografije kod škole; natpis na postolju vidljiv na snimku."
+    },
+    "dilema": {
+      "lunovo-selo-spomenik-nb": "Natpisi na kamenju navode 13. decembar, a katalog iz 1981. 12. decembar 1941.",
+      "pozega-bista-ljubomira-miceica": "Katalog iz 1981. piše „Mićeić“, a škola u čijem je krugu „Ljubo Mićić“; zadržano je ime škole.",
+      "uzice-bista-andrije-djurovica": "Autor je u izvorima Vasilije Đuričić ili Đurišić; nije upisan.",
+      "uzice-bista-brace-jecmenica": "Škola i današnje mesto biste nisu nađeni.",
+      "uzice-bista-zelimira-djurica-zelje": "Mesto u holu je iz izvora do 1981; današnje stanje nije potvrđeno.",
+      "pozega-bista-olge-jovicic-rite": "Vrtić koji nosi njeno ime ima tri zgrade; nije poznato ispred koje je bista.",
+      "uzice-pero-popovic-aga": "Bista komuniste Pere Popovića Age (umro 1930) iz 1961. nije dodata: nije NOB.",
+      "jelen-do-bista-miloja-maslaca-u-rodnom-selu": "Natpis na postolju nije pročitan; jedina je poznata bista u selu."
+    },
+    "odbaceno": "Commons „Čajetina 002–005“ su biste Gorana Savića, Veljka Stamatovića, Jovana Mićića i Mihaila Ćupovića. „Ribaševina 08“ je novi spomenik, ne spomenik borcima revolucije. „Vigošte 03“, „Kruščica“, „Tubići“ i „Krvavci“ ne prikazuju spomenik.",
+    "nenadjeno": "Slike: Krvavci, Kadinjača u okolnim selima, Vigošte, Kruščica, Ribaševina, Zaglavak, biste u Čajetini, Požegi i Vardi. Bez tačke: Bela Zemlja (partizanska kolona), Tatinac, Ljubiš. Partisan Memorials Wiki ima slike za Dovarje, Zaglavak i Kostojeviće, ali sajt 24. 12. nije odgovarao."
+  },
+  {
+    "odluka": "dopuna-cacak-i-okolina-2-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Drugi prolaz: 5 novih zapisa na mapi, 8 duplikata spojeno, 9 bista dobilo tačno mesto. Obuhvat: grad Čačak sa selima.",
+    "izvori": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=59",
+      "https://www.openstreetmap.org/",
+      "https://www.xiwl.com/",
+      "https://commons.wikimedia.org/",
+      "Radivoje Vulović, ZRNMČ (sačuvan tekst u izvori/)"
+    ],
+    "noviZapisi": [
+      {
+        "id": "trbusani-spomenik-ubijenim-borcima",
+        "koordinate": {
+          "lat": 43.9073267,
+          "lng": 20.3272334
+        },
+        "mesto": "Trbušani",
+        "naziv": "Spomenik „Onima koji su pali i rekli da nije pala otadžbina“",
+        "nazivEn": "Monument “To Those Who Fell and Said the Homeland Had Not Fallen”",
+        "godina": "1975",
+        "autor": "Živorad Maksimović",
+        "vrsta": "spomenik",
+        "drzava": "Serbia",
+        "izvor": "https://www.openstreetmap.org/node/14283346864",
+        "opis": {
+          "sh": "Nedaleko od mesta na kome su četnici u noći 6/7. decembra 1941. ubili devet boraca.",
+          "en": "Near the place where Chetniks killed nine fighters on the night of 6/7 December 1941."
+        }
+      },
+      {
+        "id": "cacak-bista-sime-sarage",
+        "koordinate": {
+          "lat": 43.88722,
+          "lng": 20.36153
+        },
+        "mesto": "Čačak",
+        "adresa": "Krug nekadašnje drvne industrije „Sima Saraga“",
+        "naziv": "Bista Sime Sarage",
+        "nazivEn": "Bust of Sima Saraga",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=59",
+        "godina": "1975",
+        "autor": "Oskar Berbelja",
+        "posveta": "Sima Saraga, radnički borac i komesar partizanske milicije, obešen u Čačku 23. aprila 1942.",
+        "priblizno": true
+      },
+      {
+        "id": "premeca-bista-boza-tomica",
+        "koordinate": {
+          "lat": 43.77722,
+          "lng": 20.4289
+        },
+        "mesto": "Premeća",
+        "adresa": "Ispred osnovne škole",
+        "naziv": "Bista Boža Tomića",
+        "nazivEn": "Bust of Božo Tomić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=61",
+        "autor": "Živorad Maksimović",
+        "posveta": "Božo Tomić, zamenik komesara Drugog bataljona Druge proleterske brigade",
+        "priblizno": true
+      },
+      {
+        "id": "preljina-spomenik-ratnicima-i-prognanim-slovencima",
+        "koordinate": {
+          "lat": 43.91931,
+          "lng": 20.40782
+        },
+        "mesto": "Preljina",
+        "naziv": "Spomenik palim ratnicima i prognanim Slovencima",
+        "nazivEn": "Monument to Fallen Fighters and Exiled Slovenes",
+        "godina": "1977",
+        "vrsta": "spomenik",
+        "drzava": "Serbia",
+        "izvor": "https://commons.wikimedia.org/wiki/File:Preljina_09.jpg",
+        "slika": "velike/Preljina_09.jpg",
+        "slikaPotpis": "BrankaVV, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Preljina_09.jpg",
+        "opis": {
+          "sh": "Podseća i na Slovence koji su, prognani iz zavičaja, ovde stigli 6. jula 1941. i sa meštanima ušli u borbu.",
+          "en": "Also commemorates the Slovenes who, driven from their homes, arrived here on 6 July 1941 and joined the villagers in the struggle."
+        }
+      },
+      {
+        "id": "atenica-spomen-top",
+        "koordinate": {
+          "lat": 43.86737,
+          "lng": 20.36966
+        },
+        "priblizno": true,
+        "mesto": "Atenica",
+        "adresa": "Pored puta kod osnovne škole u Donjoj Atenici",
+        "naziv": "Top prve partizanske artiljerijske baterije",
+        "nazivEn": "Gun of the First Partisan Artillery Battery",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=60",
+        "opis": {
+          "sh": "Obeležava mesto na kome je 7. oktobra 1941. formirana prva partizanska artiljerijska baterija; taj dan je bio Dan jugoslovenske artiljerije.",
+          "en": "Marks the place where the first Partisan artillery battery was formed on 7 October 1941, later celebrated as Yugoslav Artillery Day."
+        }
+      },
+      {
+        "id": "mrcajevci-spomenik-na-zajednickoj-grobnici",
+        "mesto": "Mrčajevci",
+        "naziv": "Spomenik na zajedničkoj grobnici",
+        "nazivEn": "Monument on a Common Grave",
+        "vrsta": "groblje",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=61",
+        "opis": {
+          "sh": "Sedamnaest boraca krajiških brigada i četrnaest neidentifikovanih boraca palih oktobra 1944.",
+          "en": "Seventeen fighters of the Krajina brigades and fourteen unidentified fighters killed in October 1944."
+        }
+      },
+      {
+        "id": "goricani-spomenik-palima-u-oslobodilackim-ratovima",
+        "mesto": "Goričani",
+        "naziv": "Spomenik palima u oslobodilačkim ratovima",
+        "nazivEn": "Monument to the Fallen in the Liberation Wars",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=60",
+        "opis": {
+          "sh": "Posvećeno palima 1912-1918. i 1941-1945.",
+          "en": "Dedicated to those who fell in 1912–1918 and 1941–1945."
+        }
+      },
+      {
+        "id": "jelica-stjenik-kameni-beleg",
+        "mesto": "Jelica (Stjenik)",
+        "naziv": "Kameni beleg na Stjeniku",
+        "nazivEn": "Stone Marker at Stjenik",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=62",
+        "opis": {
+          "sh": "Na ovom mestu je 7. jula 1941. okupljenom narodu objavljen početak oružane borbe; tu je stigla Trnavska partizanska četa.",
+          "en": "Here the start of the armed struggle was announced to the gathered people on 7 July 1941; the Trnava Partisan Company arrived here."
+        }
+      }
+    ],
+    "spojeni": {
+      "preljina-spomenik-palim-clanovima-fk-borac": {
+        "u": "cacak-ljubic-kej-spomenik-palim-igracima-borca-u-n",
+        "zapis": {
+          "id": "preljina-spomenik-palim-clanovima-fk-borac",
+          "mesto": "Preljina",
+          "naziv": "Spomenik palim članovima FK",
+          "godina": "1978",
+          "autor": "Živorad Maksimović",
+          "posveta": "palim članovima FK",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=59"
+        }
+      },
+      "baluga-spomen-obelezje": {
+        "u": "baluga-spomenik-nob",
+        "zapis": {
+          "id": "baluga-spomen-obelezje",
+          "mesto": "Baluga",
+          "naziv": "Spomen-obeležje",
+          "godina": "1975",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "Spomen-obeležje na mestu četničkog zločina. Podignuto 1975. Natpis na ploči podseća na zločin koji su četnici izvršili u noći 27. maja 1944. godine kada su zakl",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=60"
+        }
+      },
+      "rosci-spomenik-palim-1941-1945": {
+        "u": "rosci-spomen-park",
+        "zapis": {
+          "id": "rosci-spomenik-palim-1941-1945",
+          "mesto": "Rošci",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1949",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=61"
+        }
+      },
+      "donja-trepca-zajednicka-grobnica-i-spomenik": {
+        "u": "donja-trepca-spomen-kosturnica",
+        "zapis": {
+          "id": "donja-trepca-zajednicka-grobnica-i-spomenik",
+          "mesto": "Donja Trepča",
+          "naziv": "Zajednička grobnica i spomenik",
+          "vrsta": "groblje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=60"
+        }
+      },
+      "becanj-spomenik-palim-1941-1945": {
+        "u": "becanj-spomen-park",
+        "zapis": {
+          "id": "becanj-spomenik-palim-1941-1945",
+          "mesto": "Bečanj",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=60"
+        }
+      },
+      "becanj-spomenik-na-zajednickoj-grobnici": {
+        "u": "becanj-spomen-park",
+        "zapis": {
+          "id": "becanj-spomenik-na-zajednickoj-grobnici",
+          "mesto": "Bečanj",
+          "naziv": "Spomenik na zajedničkoj grobnici",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=60"
+        }
+      },
+      "preljina-spomenik-palim-borcima-za-slobodu-1941-19": {
+        "u": "cacak-2",
+        "zapis": {
+          "id": "preljina-spomenik-palim-borcima-za-slobodu-1941-19",
+          "mesto": "Preljina",
+          "naziv": "Spomenik palim borcima za slobodu 1941-1945",
+          "godina": "1958",
+          "autor": "Milan Lukić",
+          "vrsta": "groblje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=61"
+        }
+      },
+      "cacak-ljubic-spomenik-palim-zeleznicarima": {
+        "u": "cacak-memorijalni-kompleks-ljubic",
+        "zapis": {
+          "id": "cacak-ljubic-spomenik-palim-zeleznicarima",
+          "mesto": "Čačak (Ljubić)",
+          "naziv": "Spomenik palim železničarima",
+          "posveta": "palim železničarima",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/3/ZRNMC_03_13.pdf#page=21"
+        }
+      }
+    },
+    "izmene": {
+      "slatina-spomenik-milici-vucetic-trepusi": {
+        "pre": {
+          "naziv": "Spomenik Milici Vučetić Trepuši",
+          "nazivEn": "Monument to Milica Vučetić Trepuša",
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "naziv": "Bista Milice Vučetić Trepuše",
+          "nazivEn": "Bust of Milica Vučetić Trepuša",
+          "vrsta": "bista"
+        }
+      },
+      "jezdina-bista-ratka-mitrovica": {
+        "pre": {
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "priblizno": null,
+          "adresa": "Ispred osnovne škole"
+        }
+      },
+      "cacak-bista-bozidara-tomica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Ispred Fabrike hartije „Božo Tomić“"
+        }
+      },
+      "cacak-bista-radomira-djurakica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.89143,
+            "lng": 20.34916
+          },
+          "priblizno": true,
+          "autor": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.89617,
+            "lng": 20.34436
+          },
+          "priblizno": null,
+          "autor": "Živorad Maksimović"
+        }
+      },
+      "cacak-bista-ratka-mitrovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.89143,
+            "lng": 20.34916
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.88801,
+            "lng": 20.32412
+          },
+          "priblizno": null,
+          "adresa": "Osnovna škola „Ratko Mitrović“"
+        }
+      },
+      "cacak-bista-milice-pavlovic": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.89143,
+            "lng": 20.34916
+          },
+          "priblizno": true,
+          "adresa": null,
+          "autor": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.88488,
+            "lng": 20.35345
+          },
+          "priblizno": null,
+          "adresa": "Osnovna škola „Milica Pavlović“",
+          "autor": "Živorad Maksimović"
+        }
+      },
+      "cacak-bista-nade-jankovic": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.89143,
+            "lng": 20.34916
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.88532,
+            "lng": 20.35134
+          },
+          "priblizno": null,
+          "adresa": "Ispred Medicinske škole"
+        }
+      },
+      "cacak-bista-milenka-niksica-na-116-nadgrobnoj-ploc": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.89143,
+            "lng": 20.34916
+          },
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.87572,
+            "lng": 20.33976
+          },
+          "adresa": "Gradsko groblje"
+        }
+      },
+      "trnava-bista-milice-vucetic": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.85765,
+            "lng": 20.3911
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.85332,
+            "lng": 20.38472
+          },
+          "priblizno": null,
+          "adresa": "Ispred osnovne škole u kojoj je bila učiteljica"
+        }
+      },
+      "preljina-bista-radovana-jovanovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.90138,
+            "lng": 20.41788
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.91522,
+            "lng": 20.40542
+          },
+          "priblizno": null,
+          "adresa": "Ispred osnovne škole"
+        }
+      },
+      "preljina-bista-miluna-minica": {
+        "pre": {
+          "godina": null
+        },
+        "posle": {
+          "godina": "1974"
+        }
+      },
+      "vapa-bista-ljubinke-popovic": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Ispred kuće u kojoj je živela"
+        }
+      },
+      "jezevica-bista-milutina-stojica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Centar sela"
+        }
+      },
+      "becanj-bista-zavise-senica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.8695,
+            "lng": 20.56216
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.886722,
+            "lng": 20.555639
+          },
+          "priblizno": null,
+          "adresa": "U spomen-parku ispred društvenog doma"
+        }
+      },
+      "trbusani-spomenik-stradalima": {
+        "pre": {
+          "naziv": "Spomenik stradalima",
+          "nazivEn": "Monument to the Victims",
+          "godina": "1975",
+          "autor": "Živorad Maksimović",
+          "adresa": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+          "godina": null,
+          "autor": null,
+          "adresa": "Ispred Zadružnog doma"
+        }
+      },
+      "parmenac-spomenik-palim-borcima": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Dvorište ambulante"
+        }
+      },
+      "viljusa-spomenik-nob": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palim borcima i formiranju Čačanskog partizanskog odreda u julu 1941. godine.",
+            "en": "Dedicated to fallen fighters and to the formation of the Čačak Partisan Detachment in July 1941."
+          }
+        }
+      },
+      "donja-gorevnica-spomen-grobnica": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Na ovom mestu četnici su u noći 22/23. marta 1943. ubili deset pripadnika NOP-a, među njima četiri žene.",
+            "en": "On this spot Chetniks murdered ten members of the resistance, four of them women, on the night of 22/23 March 1943."
+          }
+        }
+      },
+      "donja-trepca-spomen-kosturnica": {
+        "pre": {
+          "mesto": "Donja Trepca",
+          "opis": null
+        },
+        "posle": {
+          "mesto": "Donja Trepča",
+          "opis": {
+            "sh": "Zajednička grobnica osam boraca NOVJ i osam crvenoarmejaca palih oktobra 1944, i Danice Marović, partizanke iz Tamnave.",
+            "en": "Common grave of eight Yugoslav Partisans and eight Red Army soldiers killed in October 1944, and of Danica Marović, a Partisan from Tamnava."
+          }
+        }
+      },
+      "ostra-spomen-cesma": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Na česmi su imena 44 pala borca i žrtve fašizma iz Ostre i Vujetinaca.",
+            "en": "The fountain bears the names of 44 fallen fighters and victims of fascism from Ostra and Vujetinci."
+          }
+        }
+      },
+      "zaocani-spomen-cesma": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Sa imenima 58 palih meštana Žaočana, Slatine, Kačulica, Mršinaca i Premeće.",
+            "en": "Bears the names of 58 fallen villagers of Žaočani, Slatina, Kačulice, Mršinci and Premeća."
+          }
+        }
+      },
+      "baluga-spomenik-nob": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Na ovom mestu četnici su u noći 27. maja 1944. zaklali četiri aktivistkinje NOP-a.",
+            "en": "On this spot Chetniks slaughtered four women of the resistance on the night of 27 May 1944."
+          }
+        }
+      },
+      "cacak-2": {
+        "pre": {
+          "godina": null,
+          "autor": null
+        },
+        "posle": {
+          "godina": "1958",
+          "autor": "Milan Lukić"
+        }
+      },
+      "gornja-trepca-spomenik-nob": {
+        "pre": {
+          "mesto": "Gornja Trepca"
+        },
+        "posle": {
+          "mesto": "Gornja Trepča"
+        }
+      },
+      "cacak-reljef": {
+        "pre": {
+          "naziv": "Reljef",
+          "nazivEn": null,
+          "adresa": null,
+          "posveta": null
+        },
+        "posle": {
+          "naziv": "Reljef Miodraga Ivkovića",
+          "nazivEn": "Relief of Miodrag Ivković",
+          "adresa": "Učiteljska 1, na kući u kojoj je živeo",
+          "posveta": "Miodrag Ivković"
+        }
+      },
+      "donja-trepca-kameni-beleg-na-orlovaku": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Mesto na kome su Nemci 1. decembra 1941. streljali dvanaest zarobljenih partizana i aktivista NOP-a.",
+            "en": "The place where Germans executed twelve captured Partisans and resistance activists on 1 December 1941."
+          }
+        }
+      },
+      "donja-trepca-kameni-beleg": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Mesto na kome su četnici 4. decembra 1942. ubili Miletu Paunovića.",
+            "en": "The place where Chetniks killed Mileta Paunović on 4 December 1942."
+          }
+        }
+      }
+    },
+    "dokaz": {
+      "preljina-spomenik-ratnicima-i-prognanim-slovencima": "Ploče na spomeniku (Commons „Preljina 11“): Slovenci stigli 6. jula 1941, spomenik 4. jul 1977. Tačka iz OSM-a, 70 m od spomen-grobnice.",
+      "slatina-spomenik-milici-vucetic-trepusi": "Commons „Slatina 02“ prikazuje bistu.",
+      "becanj-bista-zavise-senica": "Bista je u spomen-parku koji već imamo."
+    },
+    "dilema": {
+      "viljusa-spomenik-nob": "Godina: wiki 1973, naša 1975; Maksimovićev spomenik iz 1970. ostaje zaseban do novog dokaza (slucajevi.json).",
+      "trbusani-spomenik-stradalima": "Spomenik ispred Zadružnog doma i Maksimovićev iz 1975. na OSM tački vode se kao dva dela.",
+      "cacak-bista-ratka-mitrovica": "Bista kod gradske škole i bista u Jezdini su dva zapisa; samo je jezdinska potvrđena fotografijom.",
+      "cacak-bista-bozidara-tomica": "Tačno mesto Fabrike hartije nije potvrđeno.",
+      "cacak-bista-sime-sarage": "Tačno mesto pogona „Sima Saraga“ nije potvrđeno.",
+      "preljina-spomenik-viktoru-grncaru-i-svim-slovencim": "Grobnica iz 1963; nije utvrđeno da li je u Preljini ili na čačanskom groblju."
+    },
+    "odbaceno": "Spomenici ratnicima u Rošcima su iz ranijih ratova. Nadgrobnik Milke Baković u Bresnici je privatan grob. Opšti snimci Jezdine, Parmenca, Premeće, Trbušana, Trnave i Viljuše ne prikazuju spomenike."
+  },
+  {
+    "odluka": "dopuna-gornji-milanovac-i-okolina-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Nova bista u Vraćevšnici, spomen-tenk i spomenik u Toponici na mapi, 5 duplikata spojeno, 2 česme dobile fotografiju, 2 zapisa tačno mesto.",
+    "izvori": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=49",
+      "https://www.xiwl.com/w/index.php/Lunjevica",
+      "https://www.openstreetmap.org/node/613502400",
+      "https://commons.wikimedia.org/",
+      "Radivoje Vulović, ZRNMČ (sačuvan tekst u izvori/)"
+    ],
+    "noviZapisi": [
+      {
+        "id": "vracevsnica-bista-sretena-zivkovica-bore",
+        "mesto": "Vraćevšnica",
+        "naziv": "Bista Sretena Živkovića Bore",
+        "nazivEn": "Bust of Sreten Živković Bora",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=50",
+        "adresa": "Ispred osnovne škole",
+        "godina": "1967",
+        "autor": "D. Bogdanović",
+        "posveta": "Sreten Živković Bora, politički komesar čete Jablaničkog partizanskog odreda, poginuo marta 1942.",
+        "koordinate": {
+          "lat": 44.04148,
+          "lng": 20.61773
+        }
+      },
+      {
+        "id": "bogdanica-spomenik-palim-drugovima",
+        "mesto": "Bogdanica",
+        "naziv": "Spomenik palim drugovima",
+        "nazivEn": "Monument to Fallen Comrades",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=49",
+        "godina": "1955",
+        "opis": {
+          "sh": "Iz Bogdanice i Mršelja palo je osam boraca i dvadeset žrtava fašizma.",
+          "en": "Eight fighters and twenty victims of fascism came from Bogdanica and Mršelji."
+        }
+      }
+    ],
+    "spojeni": {
+      "vracevsnica-spomen-cesma-borcima-i-zrtvama-fasisti": {
+        "u": "vracevsnica-spomen-cesma",
+        "zapis": {
+          "id": "vracevsnica-spomen-cesma-borcima-i-zrtvama-fasisti",
+          "mesto": "Vraćevšnica",
+          "naziv": "Spomen-česma borcima i žrtvama fašističkog terora",
+          "godina": "1966",
+          "vrsta": "spomen-cesma",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=50"
+        }
+      },
+      "donja-vrbava-spomen-cesma-palim-u-narodnoj-revoluc": {
+        "u": "donja-vrbava-spomen-cesma",
+        "zapis": {
+          "id": "donja-vrbava-spomen-cesma-palim-u-narodnoj-revoluc",
+          "mesto": "Donja Vrbava",
+          "naziv": "Spomen-česma palim u narodnoj revoluciji",
+          "godina": "1954",
+          "vrsta": "spomen-cesma",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=51"
+        }
+      },
+      "rudnik-skulptura": {
+        "u": "rudnik",
+        "zapis": {
+          "id": "rudnik-skulptura",
+          "mesto": "Rudnik",
+          "naziv": "Skulptura",
+          "autor": "Momčilo Krković",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=51"
+        }
+      },
+      "rudnik-spomen-stena-na-paljevinama": {
+        "u": "rudnik-mountain",
+        "zapis": {
+          "id": "rudnik-spomen-stena-na-paljevinama",
+          "mesto": "Rudnik",
+          "naziv": "Spomen-stena na Paljevinama",
+          "autor": "Milija Glišić",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=51"
+        }
+      },
+      "rudnik-spomen-cesma": {
+        "u": "pranjani-spomen-cesma",
+        "zapis": {
+          "id": "rudnik-spomen-cesma",
+          "mesto": "Rudnik",
+          "naziv": "Spomen-česma",
+          "godina": "1974",
+          "autor": "Živorad Maksimović",
+          "vrsta": "spomen-cesma",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=51"
+        }
+      }
+    },
+    "saSpiska": {
+      "gornji-milanovac-spomen-tenk": {
+        "id": "gornji-milanovac-spomen-tenk",
+        "mesto": "Gornji Milanovac",
+        "naziv": "Spomen-tenk",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      "toponica-spomenik-palim-borcima": {
+        "id": "toponica-spomenik-palim-borcima",
+        "mesto": "Toponica",
+        "naziv": "Spomenik palim borcima",
+        "godina": "1985",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      }
+    },
+    "izmene": {
+      "gornji-milanovac-spomen-tenk": {
+        "pre": {
+          "naziv": "Spomen-tenk",
+          "nazivEn": null,
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomen-tenk",
+          "nazivEn": "Memorial Tank",
+          "opis": {
+            "sh": "Takovski partizani su 6. i 15. oktobra 1941. zarobili dva nemačka tenka, prva u rukama ustanika; borili su se kod Kraljeva i na Rapaj brdu.",
+            "en": "On 6 and 15 October 1941 the Takovo Partisans captured two German tanks, the first in insurgent hands; they fought near Kraljevo and at Rapaj Brdo."
+          }
+        }
+      },
+      "toponica-spomenik-palim-borcima": {
+        "pre": {},
+        "posle": {}
+      },
+      "boljkovci-spomen-cesma": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/boljkovci-spomen-cesma.webp",
+          "slikaPotpis": "BrankaVV, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Boljkovci,_spomen-česma.jpg"
+        }
+      },
+      "rucici-spomen-cesma": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "koordinate": {
+            "lat": 44.117667,
+            "lng": 20.377361
+          },
+          "opis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/rucici-spomen-cesma.webp",
+          "slikaPotpis": "BrankaVV, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Spomen-česma_u_Ručićima,_Gornji_Milanovac.jpg",
+          "koordinate": {
+            "lat": 44.121179,
+            "lng": 20.376853
+          },
+          "opis": {
+            "sh": "Posvećeno poginulima u Prvom i Drugom svetskom ratu.",
+            "en": "Dedicated to those killed in the First and Second World Wars."
+          }
+        }
+      },
+      "silopaj-bista-milojka-stefanovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 44.11643,
+            "lng": 20.40796
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.11751,
+            "lng": 20.40842
+          },
+          "priblizno": null
+        }
+      },
+      "lunjevica-spomenik-nob": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.99415,
+            "lng": 20.48583
+          },
+          "priblizno": true,
+          "opis": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.989139,
+            "lng": 20.480806
+          },
+          "priblizno": null,
+          "opis": {
+            "sh": "Ovde je 25. septembra 1941. formiran Takovski partizanski bataljon.",
+            "en": "The Takovo Partisan Battalion was formed here on 25 September 1941."
+          }
+        }
+      },
+      "gornji-milanovac-bista-dragomira-drazevica": {
+        "pre": {
+          "koordinate": {
+            "lat": 44.02432,
+            "lng": 20.46004
+          }
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.029984,
+            "lng": 20.4524494
+          }
+        }
+      },
+      "gornji-milanovac-bista-tihomira-matijevica": {
+        "pre": {
+          "koordinate": {
+            "lat": 44.02432,
+            "lng": 20.46004
+          }
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.029984,
+            "lng": 20.4524494
+          }
+        }
+      },
+      "gornji-milanovac-bista-svetozara-popovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 44.02432,
+            "lng": 20.46004
+          }
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.029984,
+            "lng": 20.4524494
+          }
+        }
+      },
+      "gornji-milanovac-bista-predraga-jevtica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Park kasarne"
+        }
+      },
+      "gornji-milanovac-bista-tadije-andrica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Ispred osnovne škole"
+        }
+      },
+      "donja-vrbava-spomen-cesma": {
+        "pre": {
+          "godina": "1958"
+        },
+        "posle": {
+          "godina": "1954"
+        }
+      },
+      "gornji-branetici-spomenik-streljanima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Na mestu zvanom Lipovita četnici su 30. i 31. maja 1943. streljali devet partizana.",
+            "en": "At the place called Lipovita, Chetniks shot nine Partisans on 30 and 31 May 1943."
+          }
+        }
+      },
+      "gornji-milanovac-reljef": {
+        "pre": {
+          "naziv": "Reljef",
+          "nazivEn": null,
+          "adresa": null,
+          "posveta": null
+        },
+        "posle": {
+          "naziv": "Reljef Miše Lazića",
+          "nazivEn": "Relief of Miša Lazić",
+          "adresa": "Na ulazu u dečju ustanovu koja nosi njegovo ime",
+          "posveta": "Miša Lazić"
+        }
+      },
+      "brajici-spomen-obelezje-na-drenovom-vrhu-mestu-cet": {
+        "pre": {
+          "godina": null,
+          "autor": null,
+          "opis": null
+        },
+        "posle": {
+          "godina": "1977",
+          "autor": "Božidar Prodanović",
+          "opis": {
+            "sh": "Zidani stub sa mozaikom na mestu gde su četnici novembra i decembra 1941. ubili preko 500 zarobljenih partizana.",
+            "en": "A built pillar with a mosaic at the place where Chetniks killed over 500 captured Partisans in November and December 1941."
+          }
+        }
+      },
+      "dragolj-skulptura-na-postolju": {
+        "pre": {
+          "mesto": "Dragolj",
+          "naziv": "Skulptura na postolju"
+        },
+        "posle": {
+          "mesto": "Drenova (Savinci)",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima"
+        }
+      }
+    },
+    "dokaz": {
+      "gornji-milanovac-spomen-tenk": "OSM n613502400; opis iz Popović–Žume i Vulovića.",
+      "lunjevica-spomenik-nob": "Tačka sa Partisan Memorials Wiki.",
+      "rudnik-spomen-cesma": "Katalog: Jeremića oranica, Pranjani, 1974, Maksimović; odlomak je pogrešno pripisan Rudniku zbog preloma strane.",
+      "dragolj-skulptura-na-postolju": "Odlomak kataloga je Drenova-Savinci kod Gornjeg Milanovca, ne Dragolj. Nije isto što i Drenova kod Prijepolja (str. 106).",
+      "donja-vrbava-spomen-cesma": "Vulović prenosi natpis od 7. VII 1954; wiki je imao 1958."
+    },
+    "dilema": {
+      "vracevsnica-spomen-cesma": "Godina: wiki 1961, katalog 1966.",
+      "vracevsnica-bista-sretena-zivkovica-bore": "Škola danas nosi ime Desanke Maksimović; današnje stanje biste nije potvrđeno.",
+      "gornji-milanovac-bista-tadije-andrica": "Nije utvrđeno koja je osnovna škola u pitanju.",
+      "gornji-milanovac-bista-svetozara-popovica": "Katalog je smešta kod OŠ „Takovski ustanak“, danas je na Brdu mira.",
+      "dragolj-kameni-beleg": "Možda isto što i dragolj-spomen-grobnica; nije spojeno.",
+      "brajici-spomen-obelezje-na-drenovom-vrhu-mestu-cet": "Tačka Drenovog vrha nije nađena."
+    },
+    "odbaceno": "Commons: česma u Donjoj Vrbavi i „Ramaća 565–570“ su privatne česme bez veze sa NOB-om; „Lunjevica, spomen-obelezje“ je krst; druga česma u Semedraži nije dodata jer nema posebnu vrednost."
+  },
+  {
+    "odluka": "dopuna-zapadna-srbija-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Krupanj, Nova Varoš (sa Pribojem i Prijepoljem), Bajina Bašta, Ivanjica, Guča i Ljubovija: 12 novih zapisa na mapi, 4 prebačena sa spiska bez lokacije, 2 nova bez lokacije, 6 duplikata spojeno, jedna fotografija, jedna tačna tačka.",
+    "izvori": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=82",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=103",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=105",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=106",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=100",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=101",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=54",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=85",
+      "https://www.xiwl.com/w/index.php/Drenovo_(Prijepolje)_-_Spomenik_NOB",
+      "https://commons.wikimedia.org/wiki/File:Arilje-grivska-7955.jpg",
+      "https://www.openstreetmap.org/way/645281953"
+    ],
+    "noviZapisi": [
+      {
+        "id": "nova-varos-bista-zivka-ljujica-2",
+        "mesto": "Nova Varoš",
+        "naziv": "Bista Živka Ljujića",
+        "nazivEn": "Bust of Živko Ljujić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=103",
+        "priblizno": true,
+        "godina": "1964",
+        "adresa": "Ispred OŠ „Živko Ljujić“",
+        "posveta": [
+          "Q4272128"
+        ],
+        "koordinate": {
+          "lat": 43.46134,
+          "lng": 19.81175
+        }
+      },
+      {
+        "id": "nova-varos-bista-hajra-hadzimurtezica",
+        "mesto": "Nova Varoš",
+        "naziv": "Bista Hajra Hadžimurtezića",
+        "nazivEn": "Bust of Hajro Hadžimurtezić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=103",
+        "priblizno": true,
+        "godina": "1979",
+        "autor": "D. Subotić",
+        "adresa": "Ispred osnovne škole koja je nosila njegovo ime",
+        "posveta": "Hajro Hadžimurtezić, intendant 1. bataljona III sandžačke brigade.",
+        "koordinate": {
+          "lat": 43.46193,
+          "lng": 19.80838
+        }
+      },
+      {
+        "id": "priboj-bista-rasima-softica",
+        "mesto": "Priboj",
+        "naziv": "Bista Rasima Softića",
+        "nazivEn": "Bust of Rasim Softić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=105",
+        "priblizno": true,
+        "godina": "1975",
+        "autor": "S. Grbović",
+        "adresa": "Park preduzeća „Poliester“",
+        "posveta": "Rasim Softić, partizan Pribojske čete, ubijen na Crnom vrhu oktobra 1941.",
+        "koordinate": {
+          "lat": 43.562735,
+          "lng": 19.539829
+        }
+      },
+      {
+        "id": "priboj-bista-velimira-bandovica",
+        "mesto": "Priboj",
+        "naziv": "Bista Velimira Bandovića",
+        "nazivEn": "Bust of Velimir Bandović",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=105",
+        "priblizno": true,
+        "godina": "1975",
+        "autor": "S. Grbović",
+        "adresa": "Park preduzeća „Poliester“",
+        "posveta": "Velimir Bandović, politički komesar Pribojske čete, poginuo kod Sjenice decembra 1941.",
+        "koordinate": {
+          "lat": 43.562735,
+          "lng": 19.539829
+        }
+      },
+      {
+        "id": "priboj-bista-hamdije-kurtalica",
+        "mesto": "Priboj",
+        "naziv": "Bista Hamdije Kurtalića",
+        "nazivEn": "Bust of Hamdija Kurtalić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=105",
+        "priblizno": true,
+        "godina": "1978",
+        "autor": "S. Grbović",
+        "adresa": "Ispred zgrade Radničkog univerziteta",
+        "posveta": "Hamdija Kurtalić, partizan Pribojske čete, streljan na Crnom vrhu oktobra 1941.",
+        "koordinate": {
+          "lat": 43.562735,
+          "lng": 19.539829
+        }
+      },
+      {
+        "id": "novi-priboj-bista-rifata-kocevica",
+        "mesto": "Novi Priboj",
+        "naziv": "Bista Rifata Kočevića",
+        "nazivEn": "Bust of Rifat Kočević",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=105",
+        "priblizno": true,
+        "autor": "S. Grbović",
+        "adresa": "Ispred osnovne škole",
+        "posveta": "Rifat Kočević, borac III sandžačke brigade, streljan 1943.",
+        "koordinate": {
+          "lat": 43.56199,
+          "lng": 19.53841
+        }
+      },
+      {
+        "id": "novi-priboj-bista-ive-lole-ribara",
+        "mesto": "Novi Priboj",
+        "naziv": "Bista Ive Lole Ribara",
+        "nazivEn": "Bust of Ivo Lola Ribar",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=105",
+        "priblizno": true,
+        "godina": "1977",
+        "autor": "S. Grbović",
+        "adresa": "Park Fabrike automobila Priboj (FAP)",
+        "posveta": [
+          "Q1265884"
+        ],
+        "koordinate": {
+          "lat": 43.5701,
+          "lng": 19.52896
+        }
+      },
+      {
+        "id": "prijepolje-bista-vladimira-perica-valtera",
+        "mesto": "Prijepolje",
+        "naziv": "Bista Vladimira Perića Valtera",
+        "nazivEn": "Bust of Vladimir Perić Valter",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=106",
+        "adresa": "Ispred OŠ „Vladimir Perić Valter“",
+        "posveta": [
+          "Q1275203"
+        ],
+        "koordinate": {
+          "lat": 43.39075,
+          "lng": 19.64917
+        }
+      },
+      {
+        "id": "prijepolje-skulptura-zblizavanje",
+        "mesto": "Prijepolje",
+        "naziv": "Zbližavanje",
+        "nazivEn": "Coming Together",
+        "vrsta": "statua",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=106",
+        "priblizno": true,
+        "godina": "1976",
+        "autor": "A. Marinković",
+        "adresa": "Memorijalni kompleks Prijepoljske bitke",
+        "posveta": [
+          "Q127172450"
+        ],
+        "koordinate": {
+          "lat": 43.38401,
+          "lng": 19.6384
+        }
+      },
+      {
+        "id": "ivanjica-bista-venijamina-marinkovica",
+        "mesto": "Ivanjica",
+        "naziv": "Bista Venijamina Marinkovića",
+        "nazivEn": "Bust of Venijamin Marinković",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=102",
+        "priblizno": true,
+        "godina": "1955",
+        "autor": "Olga Jevrić & Aleksandar Zarin",
+        "adresa": "Gradski park",
+        "posveta": "Venijamin Marinković, profesor i politički komesar Moravičke čete, poginuo u borbama za Požegu novembra 1941.",
+        "koordinate": {
+          "lat": 43.58106,
+          "lng": 20.22978
+        }
+      },
+      {
+        "id": "devici-bista-venijamina-marinkovica",
+        "mesto": "Devići",
+        "naziv": "Bista Venijamina Marinkovića",
+        "nazivEn": "Bust of Venijamin Marinković",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=102",
+        "priblizno": true,
+        "adresa": "Ispred osnovne škole",
+        "posveta": "Venijamin Marinković, profesor i politički komesar Moravičke čete, poginuo u borbama za Požegu novembra 1941.",
+        "koordinate": {
+          "lat": 43.4222,
+          "lng": 20.37866
+        }
+      },
+      {
+        "id": "kotraza-bista-ive-lole-ribara",
+        "mesto": "Kotraža",
+        "naziv": "Bista Ive Lole Ribara",
+        "nazivEn": "Bust of Ivo Lola Ribar",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=54",
+        "priblizno": true,
+        "godina": "1967",
+        "autor": "J. Gostović",
+        "adresa": "Ispred osnovne škole",
+        "posveta": [
+          "Q1265884"
+        ],
+        "koordinate": {
+          "lat": 43.70429,
+          "lng": 20.23234
+        }
+      },
+      {
+        "id": "rupavci-spomen-obelezje-zakletve-partizana",
+        "mesto": "Rgoštica",
+        "naziv": "Spomen-obeležje zakletvi rađevskih partizana",
+        "nazivEn": "Memorial to the Oath of the Rađevina Partisans",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=83",
+        "adresa": "Rupavci",
+        "opis": {
+          "sh": "Na ovom mestu su rađevski partizani položili zakletvu 26. avgusta 1941.",
+          "en": "The Rađevina Partisans took their oath at this place on 26 August 1941."
+        }
+      },
+      {
+        "id": "lucice-kameni-beleg-partizanskim-kuririma",
+        "mesto": "Lučice",
+        "naziv": "Kameni beleg partizanskim kuririma",
+        "nazivEn": "Stone Marker to Partisan Couriers",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=107",
+        "opis": {
+          "sh": "Na mestu prelaska partizanskih kurira iz Srbije i Crne Gore.",
+          "en": "At the crossing point of Partisan couriers from Serbia and Montenegro."
+        }
+      }
+    ],
+    "spojeni": {
+      "bela-crkva-spomenik-ustanka-1941": {
+        "u": "bela-crkva-spomenicki-kompleks",
+        "zapis": {
+          "id": "bela-crkva-spomenik-ustanka-1941",
+          "mesto": "Bela Crkva",
+          "naziv": "Spomenik ustanka",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=82"
+        }
+      },
+      "bajina-basta-skulptura": {
+        "u": "bajina-basta-spomenik-palim-borcima",
+        "zapis": {
+          "id": "bajina-basta-skulptura",
+          "mesto": "Bajina Bašta",
+          "naziv": "Skulptura",
+          "autor": "Stevan Bodnarov",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=101"
+        }
+      },
+      "zaglavak-spomen-cesma-posvecena-herojskoj-borbi-na": {
+        "u": "zaglavak-spomen-cesma",
+        "zapis": {
+          "id": "zaglavak-spomen-cesma-posvecena-herojskoj-borbi-na",
+          "mesto": "Zaglavak",
+          "naziv": "Spomen-česma posvećena herojskoj borbi na Kadinjači",
+          "godina": "1954",
+          "vrsta": "spomen-cesma",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=101"
+        }
+      },
+      "drenova-obelisk-s-bronzanim-plocama-spomenik-na-us": {
+        "u": "drenovo-spomenik-palim-borcima",
+        "zapis": {
+          "id": "drenova-obelisk-s-bronzanim-plocama-spomenik-na-us",
+          "mesto": "Drenova",
+          "naziv": "Spomenik na ušću Drenovačke reke",
+          "nazivEn": "Drenovačka River Mouth Monument",
+          "opis": {
+            "sh": "Obelisk s bronzanim pločama nalazi se na ušću Drenovačke reke.",
+            "en": "The obelisk with bronze plaques stands at the mouth of the Drenovačka River."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=106"
+        }
+      },
+      "stara-ljubovija-spomenik-palim-borcima-nor-a-za-os": {
+        "u": "stara-ljubovija-spomenik-palim-borcima",
+        "zapis": {
+          "id": "stara-ljubovija-spomenik-palim-borcima-nor-a-za-os",
+          "mesto": "Stara Ljubovija",
+          "naziv": "Spomenik oslobodiocima Ljubovije",
+          "nazivEn": "Monument to the liberators of Ljubovija",
+          "opis": {
+            "sh": "Posvećeno borcima narodnooslobodilačkog rata palim za oslobođenje Ljubovije.",
+            "en": "Dedicated to fighters of the People’s Liberation War who fell for the liberation of Ljubovija."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "Spomenik „Palim borcima NOR-a za oslobođenje Ljubovije sg.",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=85"
+        }
+      },
+      "donja-bukovica-spomenik-na-zajednickoj-grobnici": {
+        "u": "donja-bukovica-spomen-grobnica",
+        "zapis": {
+          "id": "donja-bukovica-spomenik-na-zajednickoj-grobnici",
+          "mesto": "Donja Bukovica",
+          "naziv": "Spomenik na zajedničkoj grobnici",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=85"
+        }
+      }
+    },
+    "saSpiska": {
+      "stolice-partizanski-kurir": {
+        "id": "stolice-partizanski-kurir",
+        "mesto": "Stolice",
+        "adresa": "Pored Istorijske kuće",
+        "wiki": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BA%D1%83%D0%BB%D0%BF%D1%82%D1%83%D1%80%D0%B0_%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B8_%D0%BA%D1%83%D1%80%D0%B8%D1%80",
+        "slika": "slike/bez-lokacije/stolice-partizanski-kurir.webp",
+        "slikaOdnos": 0.6,
+        "slikaPotpis": "Pinki, CC0",
+        "naziv": "Partizanski kurir",
+        "godina": "1954",
+        "autor": "Stevan Bodnarov",
+        "posveta": "Savetovanju u Stolicama 26. septembra 1941.",
+        "stanje": "uklonjen",
+        "vrsta": "statua",
+        "drzava": "Serbia"
+      },
+      "drenovo-spomenik-nob": {
+        "id": "drenovo-spomenik-nob",
+        "mesto": "Drenovo",
+        "naziv": "Spomenik NOB",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      "prijepolje-spomen-dom-posvecen-borcima-revolucije": {
+        "id": "prijepolje-spomen-dom-posvecen-borcima-revolucije",
+        "mesto": "Prijepolje",
+        "naziv": "Spomen-dom posvećen borcima revolucije 1941-1945",
+        "godina": "1957",
+        "vrsta": "spomen-kuca",
+        "drzava": "Serbia"
+      },
+      "guberevci-bista-radomira-prelica": {
+        "id": "guberevci-bista-radomira-prelica",
+        "mesto": "Guča",
+        "naziv": "Bista Radomira Prelića",
+        "godina": "1974",
+        "autor": "N. Janković",
+        "posveta": "Radomir Prelić",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "adresa": "Guča; bista komandanta oslobođenog mesta, postavljena 1974."
+      }
+    },
+    "izmene": {
+      "stolice-partizanski-kurir": {
+        "pre": {
+          "mesto": "Stolice"
+        },
+        "posle": {
+          "mesto": "Brštica"
+        }
+      },
+      "drenovo-spomenik-nob": {
+        "pre": {
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "adresa": "Uz stazu za Bitovik, kod kuće sastanka Vrhovnog štaba",
+          "opis": {
+            "sh": "U kući u blizini sastao se Vrhovni štab 7. decembra 1941.",
+            "en": "The Supreme Headquarters met in a nearby house on 7 December 1941."
+          }
+        }
+      },
+      "prijepolje-spomen-dom-posvecen-borcima-revolucije": {
+        "pre": {
+          "naziv": "Spomen-dom posvećen borcima revolucije 1941-1945",
+          "nazivEn": null,
+          "godina": "1957",
+          "autor": null,
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomen-dom",
+          "nazivEn": "Memorial Hall",
+          "godina": "1979",
+          "autor": "D. Ilić",
+          "adresa": "Danas Dom kulture, Sandžačkih brigada 2",
+          "opis": {
+            "sh": "Posvećeno borcima revolucije 1941-1945. U spomen-knjizi su imena 904 pala borca i žrtava fašizma.",
+            "en": "Dedicated to the fighters of the revolution 1941–1945. The memorial book lists the names of 904 fallen fighters and victims of fascism."
+          }
+        }
+      },
+      "guberevci-bista-radomira-prelica": {
+        "pre": {
+          "adresa": "Guča; bista komandanta oslobođenog mesta, postavljena 1974.",
+          "posveta": "Radomir Prelić"
+        },
+        "posle": {
+          "adresa": "Ispred osnovne škole",
+          "posveta": "Radomir Prelić, komandant mesta u oslobođenoj Guči 1941. Četnici su ga zarobili i ubili na Vencu."
+        }
+      },
+      "ivanjica-spomen-grobnica": {
+        "pre": {
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "adresa": "Ravana",
+          "opis": {
+            "sh": "Na ploči su imena 66 boraca moravičkog kraja; ovde počiva i oko 50 boraca Pete krajiške i drugih jedinica.",
+            "en": "The plaque lists 66 fighters from the Moravica area; about 50 fighters of the Fifth Krajina and other units also rest here."
+          }
+        }
+      },
+      "grivska-spomenik-nob": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "naziv": "Spomenik NOB",
+          "nazivEn": "WWII Monument",
+          "opis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/grivska-spomenik-nob.webp",
+          "slikaPotpis": "Zoran Cvetković, CC BY-SA 3.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Arilje-grivska-7955.jpg",
+          "naziv": "Spomenik žrtvama fašističkog terora",
+          "nazivEn": "Monument to Victims of Fascist Terror",
+          "opis": {
+            "sh": "Posvećeno meštanima Grivske streljanim u Drugom svetskom ratu.",
+            "en": "Dedicated to the villagers of Grivska shot in the Second World War."
+          }
+        }
+      },
+      "nova-varos-bista-zivka-ljujica": {
+        "pre": {
+          "godina": null,
+          "adresa": null
+        },
+        "posle": {
+          "godina": "1959",
+          "adresa": "Plato ispred zgrade Skupštine opštine"
+        }
+      },
+      "nova-varos-bista-rodoljuba-stevovica": {
+        "pre": {
+          "godina": "1964",
+          "adresa": null
+        },
+        "posle": {
+          "godina": "1959",
+          "adresa": "Plato ispred zgrade Skupštine opštine"
+        }
+      },
+      "akmacici-bista-momira-pucarevica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Park osnovne škole"
+        }
+      },
+      "bajina-basta-bista-rajka-pavicevica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.97122,
+            "lng": 19.56601
+          },
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.97047,
+            "lng": 19.56611
+          },
+          "priblizno": null,
+          "adresa": "Ispred OŠ „Rajak Pavićević“"
+        }
+      },
+      "bajina-basta-bista-milenka-topalovica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Park preduzeća koje je nosilo njegovo ime"
+        }
+      },
+      "bjelosevac": {
+        "pre": {
+          "autor": null,
+          "opis": null
+        },
+        "posle": {
+          "autor": "Rade Jovančević",
+          "opis": {
+            "sh": "Obelisci na mestu borbi protiv Austrijanaca 19. novembra 1914. i Nemaca 4. decembra 1944, kada je 25. divizija oslobodila Dragačevo.",
+            "en": "Obelisks at the site of fighting against the Austrians on 19 November 1914 and the Germans on 4 December 1944, when the 25th Division liberated Dragačevo."
+          }
+        }
+      },
+      "donja-bukovica-spomen-grobnica": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Zajednička grobnica boraca palih u borbama 1944.",
+            "en": "Common grave of fighters who fell in the battles of 1944."
+          }
+        }
+      },
+      "lucani-bista-milana-blagojevica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Park hemijske industrije „Milan Blagojević“"
+        }
+      },
+      "guberevci-bista-dusana-jecmenica": {
+        "pre": {
+          "autor": "R. Jovačević"
+        },
+        "posle": {
+          "autor": "Rade Jovančević"
+        }
+      },
+      "guberevci-bista-cede-vasovica": {
+        "pre": {
+          "autor": "R. Jovančević"
+        },
+        "posle": {
+          "autor": "Rade Jovančević"
+        }
+      },
+      "lucani-bista-dragana-alempijevica": {
+        "pre": {
+          "autor": "R. Jovančević"
+        },
+        "posle": {
+          "autor": "Rade Jovančević"
+        }
+      },
+      "lucani-bista-ratka-jokovica": {
+        "pre": {
+          "autor": "R. Jovančević"
+        },
+        "posle": {
+          "autor": "Rade Jovančević"
+        }
+      },
+      "novi-priboj-bista-sretena-gudurica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Ispred škole"
+        }
+      },
+      "brodarevo-bista-stevana-tomovica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Park osnovne škole"
+        }
+      },
+      "drenovo-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Tito je sa Vrhovnim štabom ovde prešao Lim 19. decembra 1941, na putu za Rudo.",
+            "en": "Tito and the Supreme Headquarters crossed the Lim here on 19 December 1941, on the way to Rudo."
+          }
+        }
+      },
+      "brstica-zajednicka-grobnica-i-spomenik": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Ovde počiva osam partizana i komandir Lozničke čete Vuk Cvijanović, poginuli 8. decembra 1941.",
+            "en": "Eight Partisans and Loznica Company commander Vuk Cvijanović, killed on 8 December 1941, rest here."
+          }
+        }
+      },
+      "kusici-spomenik-na-vencu": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Četnici su ovde decembra 1941. ubili nekoliko desetina zarobljenih partizana, ranjenika i bolničarki.",
+            "en": "Chetniks killed dozens of captured Partisans, wounded fighters and nurses here in December 1941."
+          }
+        }
+      },
+      "staro-obelisk-na-levoj-obali-lima": {
+        "pre": {
+          "godina": null,
+          "adresa": "Obelisk na levoj obali Lima. Otkriven 7. jula 1971. godine. Na bronzanoj ploči je zapis: „Na ovom mestu su 7/8. februara 1942. godinejedinice NOV i PO isa delov",
+          "opis": null
+        },
+        "posle": {
+          "godina": "1971",
+          "adresa": "Leva obala Lima, Velika Župa",
+          "opis": {
+            "sh": "Partizanske jedinice i delovi Vrhovnog štaba prešli su ovde Lim u noći 7/8. februara 1942.",
+            "en": "Partisan units and parts of the Supreme Headquarters crossed the Lim here on the night of 7/8 February 1942."
+          }
+        }
+      },
+      "staro-spomenik-braci-tomasevic-marku": {
+        "pre": {
+          "naziv": "Spomenik braći Tomašević Marku",
+          "nazivEn": null,
+          "adresa": "Spomenik braći Tomašević Marku, komandiru 1. čete 2. bataljona IV sandžačke brigade, Vojinu, borcu Z. bataljona III sandžačke brigade, Radu, komandiru voda Mileševs",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik braći Tomašević",
+          "nazivEn": "Monument to the Tomašević Brothers",
+          "adresa": null,
+          "opis": {
+            "sh": "Posvećeno Marku, Vojinu i Radu Tomaševiću, partizanima palim u borbi.",
+            "en": "Dedicated to Marko, Vojin and Rado Tomašević, Partisans who fell in battle."
+          }
+        }
+      },
+      "sedobro-spomenik-palim-1941-1945": {
+        "pre": {
+          "godina": null
+        },
+        "posle": {
+          "godina": "1966"
+        }
+      },
+      "ivezici-spomenik-borcima-i-rukovodiocima-iz-irnogo": {
+        "pre": {
+          "godina": "1961"
+        },
+        "posle": {
+          "godina": "1961"
+        }
+      },
+      "uzovnica-spomenik-zivoradu-djordjicu": {
+        "pre": {
+          "posveta": "Živoradu Đorđiću"
+        },
+        "posle": {
+          "posveta": "Živorad Đorđić, omladinski aktivista, streljan u Ljuboviji 1942."
+        }
+      },
+      "donji-stranjani-piramida": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Partizani su ovde 1. oktobra 1941. razbili motorizovanu kolonu koja je išla ka opsednutim Pljevljima.",
+            "en": "Partisans defeated a motorised column heading for besieged Pljevlja here on 1 October 1941."
+          }
+        }
+      }
+    },
+    "dokaz": {
+      "prijepolje-spomen-dom-posvecen-borcima-revolucije": "Katalog: otvoren 4. jula 1979 (1957 je godina bista u parku). Tačka današnjeg Doma kulture iz OSM-a.",
+      "drenova-obelisk-s-bronzanim-plocama-spomenik-na-us": "Katalog: obelisk na ušću Drenovačke reke, 4. jul 1973; isto što i drenovo-spomenik-palim-borcima.",
+      "nova-varos-bista-rodoljuba-stevovica": "Katalog: biste na platou 1959; 1964 je godina druge Ljujićeve biste kod škole.",
+      "bajina-basta-bista-rajka-pavicevica": "Bista ispred škole; tačka OŠ „Rajak Pavićević“ iz OSM-a.",
+      "grivska-spomenik-nob": "Fotografija prikazuje spomenik sa petokrakom, opis fajla navodi streljane meštane."
+    },
+    "dilema": {
+      "raca-spomen-cesma": "Možda isto što i raca-spomenik-zrtvama-fasistickog-terora (ista godina 1959), nije spojeno.",
+      "prijepolje-spomen-dom-posvecen-borcima-revolucije": "Da je današnji Dom kulture isti objekat zaključeno je po nameni i mestu, bez posebne potvrde.",
+      "nova-varos-bista-hajra-hadzimurtezica": "Škola koja je nosila njegovo ime nije nađena u OSM-u; tačka je druga gradska škola.",
+      "ivanjica-bista-venijamina-marinkovica": "Današnje stanje nije potvrđeno; isto važi za sve nove biste iz kataloga (1981).",
+      "ivanjica-spomen-grobnica": "Izjednačeno sa zajedničkom grobnicom na Ravani iz kataloga, po opisu i jedinoj spomen-grobnici u gradu.",
+      "stolice-partizanski-kurir": "Kompleks je zapušten; da li skulptura i dalje stoji nije potvrđeno."
+    },
+    "odbaceno": "Česme bez posebne vrednosti nisu dodate (Stave, Dobrilovići, Potoci). Commons za Krupanj: serija Stolica i Dobrog potoka već je pokrivena; „Pecka“ je češko mesto.",
+    "nenadjeno": "Za većinu seoskih spomenika bez slike ovih opština Commons nema fotografiju."
+  },
+  {
+    "odluka": "dopuna-brod-sisak-trebinje-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Slavonski Brod, Sisak i Trebinje sa okolinom: 3 nova zapisa na mapi, 12 prebačenih sa spiska bez lokacije, 7 duplikata spojeno, posvete i nazivi za bezimene spomenike iz Hrženjakovog indeksa.",
+    "izvori": [
+      "https://znaci.org/00003/736.php?broj=380",
+      "https://znaci.org/00003/736.php?broj=381",
+      "https://znaci.org/00003/736.php?broj=394",
+      "https://znaci.org/00003/736.php?broj=396",
+      "https://znaci.org/00003/736.php?broj=397",
+      "https://znaci.org/00003/736.php?broj=398",
+      "https://www.xiwl.com/w/index.php/Slobodnica_-_Spomen_Kosturnica",
+      "https://www.xiwl.com/w/index.php/Svinica_(Majur)_-_Spomen_Dom"
+    ],
+    "noviZapisi": [
+      {
+        "id": "slobodnica-spomen-kosturnica",
+        "mesto": "Slobodnica",
+        "naziv": "Spomen-kosturnica palih boraca",
+        "nazivEn": "Memorial Ossuary of Fallen Fighters",
+        "vrsta": "groblje",
+        "drzava": "Croatia",
+        "izvor": "https://www.xiwl.com/w/index.php/Slobodnica_-_Spomen_Kosturnica",
+        "adresa": "Centar sela, uz dečje igralište",
+        "stanje": "rusevine",
+        "stanjeIzvor": {
+          "naziv": "Partisan Memorials Wiki",
+          "godina": 2026,
+          "url": "https://www.xiwl.com/w/index.php/Slobodnica_-_Spomen_Kosturnica"
+        },
+        "opis": {
+          "sh": "Uz kosturnicu su stajale četiri biste narodnih heroja, srušene devedesetih godina.",
+          "en": "Four busts of People’s Heroes stood beside the ossuary; they were destroyed in the 1990s."
+        },
+        "koordinate": {
+          "lat": 45.16264,
+          "lng": 17.929362
+        }
+      },
+      {
+        "id": "novo-selo-sisak-spomenik-nob",
+        "mesto": "Novo Selo (Sisak)",
+        "naziv": "Spomenik NOB",
+        "nazivEn": "WWII Monument",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Croatia",
+        "izvor": "https://www.xiwl.com/w/index.php/Novo_Selo_(Sisak)_–_Spomenik_NOB",
+        "adresa": "Centar sela, ispred sportskog terena",
+        "koordinate": {
+          "lat": 45.425041,
+          "lng": 16.381021
+        }
+      },
+      {
+        "id": "svinica-spomen-dom",
+        "mesto": "Svinica",
+        "naziv": "Spomen-dom",
+        "nazivEn": "Memorial Hall",
+        "vrsta": "spomen-kuca",
+        "drzava": "Croatia",
+        "izvor": "https://www.xiwl.com/w/index.php/Svinica_(Majur)_-_Spomen_Dom",
+        "godina": "1977",
+        "adresa": "Uz glavni put, istočno od pravoslavne crkve",
+        "stanje": "ostecen",
+        "stanjeIzvor": {
+          "naziv": "Hrženjak",
+          "godina": 2002,
+          "url": "https://znaci.org/00003/736.php?broj=398"
+        },
+        "opis": {
+          "sh": "Dom za 69 palih boraca i 156 civilnih žrtava. Na zidu je reljef; biste narodnih heroja su uklonjene, a ploče razbijene.",
+          "en": "Dedicated to 69 fallen fighters and 156 civilian victims. A relief remains on the wall; the busts of People’s Heroes were removed and the plaques smashed."
+        },
+        "koordinate": {
+          "lat": 45.305743,
+          "lng": 16.495103
+        }
+      }
+    ],
+    "spojeni": {
+      "sumece-spomenik": {
+        "u": "sumece-spomen-cesma-palim-antifasistima",
+        "zapis": {
+          "id": "sumece-spomenik",
+          "koordinate": {
+            "lat": 45.07146,
+            "lng": 17.87412
+          },
+          "priblizno": true,
+          "mesto": "Sumeće",
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "stanje": "ostecen",
+          "vrsta": "spomenik",
+          "drzava": "Croatia",
+          "izvor": "https://znaci.org/00003/736.php?broj=381"
+        }
+      },
+      "rusevo-groblje-spomenik": {
+        "u": "rusevo-spomenik-s-grobnicom-boraca-xii-divizije-vi",
+        "zapis": {
+          "id": "rusevo-groblje-spomenik",
+          "koordinate": {
+            "lat": 45.31038,
+            "lng": 17.99548
+          },
+          "priblizno": true,
+          "mesto": "Ruševo, groblje",
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "stanje": "ostecen",
+          "vrsta": "spomenik",
+          "drzava": "Croatia",
+          "izvor": "https://znaci.org/00003/736.php?broj=394"
+        }
+      },
+      "sibinj-centar-spomenik": {
+        "u": "sibinj-spomenik-palim-borcima-i-civilnim-zrtvama",
+        "zapis": {
+          "id": "sibinj-centar-spomenik",
+          "koordinate": {
+            "lat": 45.19031,
+            "lng": 17.90952
+          },
+          "priblizno": true,
+          "mesto": "Sibinj, centar",
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "stanje": "ostecen",
+          "vrsta": "spomenik",
+          "drzava": "Croatia",
+          "izvor": "https://znaci.org/00003/736.php?broj=380"
+        }
+      },
+      "sibinj-kikovac-spomenik": {
+        "u": "sibinj-spomen-grob-i-spomenik-terezi-magdic",
+        "zapis": {
+          "id": "sibinj-kikovac-spomenik",
+          "koordinate": {
+            "lat": 45.19031,
+            "lng": 17.90952
+          },
+          "priblizno": true,
+          "mesto": "Sibinj, Kikovac",
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "stanje": "ostecen",
+          "vrsta": "spomenik",
+          "drzava": "Croatia",
+          "izvor": "https://znaci.org/00003/736.php?broj=380"
+        }
+      },
+      "preloscica-spomenik": {
+        "u": "preloscica-spomenik-palim-borcima-i-zrtvama-fasist",
+        "zapis": {
+          "id": "preloscica-spomenik",
+          "koordinate": {
+            "lat": 45.43775,
+            "lng": 16.4865
+          },
+          "priblizno": true,
+          "mesto": "Preloščica",
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "stanje": "ostecen",
+          "vrsta": "spomenik",
+          "drzava": "Croatia",
+          "izvor": "https://znaci.org/00003/736.php?broj=397"
+        }
+      },
+      "donja-kupcina-spomenik": {
+        "u": "donja-kupcina-spomen-kamen-milanu-simicu-mraovicu",
+        "zapis": {
+          "id": "donja-kupcina-spomenik",
+          "koordinate": {
+            "lat": 45.54757,
+            "lng": 15.80786
+          },
+          "priblizno": true,
+          "mesto": "Donja Kupčina",
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "stanje": "ostecen",
+          "vrsta": "spomenik",
+          "drzava": "Croatia",
+          "izvor": "https://znaci.org/00003/736.php?broj=409"
+        }
+      },
+      "gornji-svilaj-spomenik-partizanskim-borcima-poginu": {
+        "u": "gornji-svilaj-kadar-hill-spomenik-nob",
+        "zapis": {
+          "id": "gornji-svilaj-spomenik-partizanskim-borcima-poginu",
+          "mesto": "Gornji Svilaj",
+          "naziv": "Spomenik partizanskim borcima poginulim pri oslobođenju Odžaka",
+          "nazivEn": "Monument to Partisan fighters who fell in the Liberation of Odžak",
+          "godina": "1985",
+          "autor": "Drago Handanović & Živorad Popović",
+          "vrsta": "spomenik",
+          "drzava": "Bosnia and Herzegovina",
+          "opis": {
+            "sh": "Posvećeno partizanskim borcima poginulim pri oslobođenju Odžaka; memorijal Drage Handanovića i Živorada Popovića podignut je 1985. na Kadru. Vajarski elementi uništeni su pre 2003, kada su spomen-ploče još postojale.",
+            "en": "Dedicated to Partisan fighters killed in the liberation of Odžak; Drago Handanović and Živorad Popović’s memorial was erected on Kadar Hill in 1985. Its sculptural elements were destroyed before 2003, when its memorial plaques still survived."
+          },
+          "stanje": "rusevine",
+          "adresa": "Brdo Kadar",
+          "izvor": "https://www.spomenicinob.info/odzak"
+        }
+      }
+    },
+    "saSpiska": {
+      "nova-ves-zajednicka-grobnica-zrtava-fasistickog-te": {
+        "id": "nova-ves-zajednicka-grobnica-zrtava-fasistickog-te",
+        "mesto": "Nova Ves",
+        "naziv": "Zajednička grobnica žrtava fašističkog terora",
+        "nazivEn": "Collective grave of Victims of Fascist Terror",
+        "godina": "1960",
+        "vrsta": "groblje",
+        "drzava": "Bosnia and Herzegovina"
+      },
+      "gornji-svilaj-kadar-hill-spomenik-nob": {
+        "id": "gornji-svilaj-kadar-hill-spomenik-nob",
+        "mesto": "Gornji Svilaj (Kadar)",
+        "naziv": "Spomenik NOB",
+        "godina": "1985",
+        "autor": "Drago Handanović",
+        "stanje": "rusevine",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina"
+      },
+      "zalazje-spomenik-nob": {
+        "id": "zalazje-spomenik-nob",
+        "mesto": "Zalazje",
+        "naziv": "Spomenik NOB",
+        "nazivEn": "Monument to the NOB",
+        "godina": "1963",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina"
+      },
+      "ugarci-spomenik-na-mjestu-zarobljavanja-narodnog-h": {
+        "id": "ugarci-spomenik-na-mjestu-zarobljavanja-narodnog-h",
+        "mesto": "Ugarci",
+        "naziv": "Spomenik zarobljavanju Dragice Pravice",
+        "nazivEn": "Memorial to Dragica Pravica",
+        "opis": {
+          "sh": "Obeležava mesto zarobljavanja narodnog heroja [Dragice Pravice](Q12751131).",
+          "en": "Marks the place of capture of People’s Hero [Dragica Pravica](Q12751131)."
+        },
+        "godina": "1961",
+        "posveta": [
+          "Q12751131"
+        ],
+        "stanje": "ostecen",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina"
+      },
+      "cavas-spomenik-zrtvama-fasistickog-terora": {
+        "id": "cavas-spomenik-zrtvama-fasistickog-terora",
+        "mesto": "Trebinje (Tvrdoš)",
+        "adresa": "Kod manastira Tvrdoš; original prenet iz Čavaša",
+        "naziv": "Spomenik žrtvama iz Čavaša",
+        "nazivEn": "Memorial to the Victims from Čavaš",
+        "godina": "1953",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "slika": "slike/bez-lokacije/cavas-spomenik-zrtvama-fasistickog-terora.webp",
+        "slikaOdnos": 0.75,
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "opis": {
+          "sh": "Posvećeno stanovnicima Čavaša ubijenim 11. avgusta 1941. Ostaci prvobitnog spomenika preneti su 1997. u manastir Tvrdoš i ponovo sastavljeni, uz kasniju potvrđenu sanaciju; spomenik je ostao u Tvrdošu, dok je u Čavašu 2023. podignuta replika.",
+          "en": "Dedicated to Čavaš residents killed on 11 August 1941. Fragments of the original memorial were transferred to Tvrdoš Monastery in 1997 and reassembled, with subsequent repairs confirmed; the memorial remained at Tvrdoš while a replica was erected in Čavaš in 2023."
+        }
+      },
+      "bogdasici-spomenik-nob": {
+        "id": "bogdasici-spomenik-nob",
+        "mesto": "Bogdašići",
+        "naziv": "Spomenik NOB",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina"
+      },
+      "trebinje-bista-milana-zecara": {
+        "id": "trebinje-bista-milana-zecara",
+        "mesto": "Trebinje",
+        "naziv": "Bista Milana Zečara",
+        "nazivEn": "Bust of NH Milan Zečar",
+        "godina": "posle 1970",
+        "vrsta": "bista",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Gradski park",
+        "opis": {
+          "sh": "Prvobitna bista Milana Zečara potiče iz perioda posle 1970. Zamenska bista u gradskom parku otkrivena je 2016; autor zamene nije potvrđen.",
+          "en": "The original bust dates from after 1970. A replacement was unveiled in the town park in 2016; the replacement’s maker has not been confirmed."
+        }
+      },
+      "trebinje-bista-manojla-benderaca-maje": {
+        "id": "trebinje-bista-manojla-benderaca-maje",
+        "mesto": "Trebinje",
+        "naziv": "Bista Manojla Benderaća Maje",
+        "nazivEn": "Bust of NH Manojlo Benderać Majo",
+        "godina": "1969",
+        "vrsta": "bista",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Gradski park",
+        "opis": {
+          "sh": "Prvobitna bista Manojla Benderaća Maje potiče iz perioda 1969, a njen autor je Luka Tomanović. Zamenska bista u gradskom parku otkrivena je 2008; autor zamene nije potvrđen.",
+          "en": "The original bust dates from 1969 and was made by Luka Tomanović. A replacement was unveiled in the town park in 2008; the replacement’s maker has not been confirmed."
+        }
+      },
+      "trebinje-bista-nikole-ljubibratica": {
+        "id": "trebinje-bista-nikole-ljubibratica",
+        "mesto": "Trebinje",
+        "naziv": "Bista Nikole Ljubibratića",
+        "nazivEn": "Bust of NH Nikola Ljubibratić",
+        "godina": "1977",
+        "vrsta": "bista",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Gradski park",
+        "opis": {
+          "sh": "Prvobitna bista Nikole Ljubibratića potiče iz perioda 1977, a njen autor je Nandor Glid. Zamenska bista u gradskom parku otkrivena je 2008; autor zamene nije potvrđen.",
+          "en": "The original bust dates from 1977 and was made by Nandor Glid. A replacement was unveiled in the town park in 2008; the replacement’s maker has not been confirmed."
+        }
+      },
+      "trebinje-bista-riste-vrece": {
+        "id": "trebinje-bista-riste-vrece",
+        "mesto": "Trebinje",
+        "naziv": "Bista Riste Vreće",
+        "nazivEn": "Bust of NH Risto Vreća",
+        "godina": "1971",
+        "vrsta": "bista",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Gradski park",
+        "opis": {
+          "sh": "Prvobitna bista Riste Vreće potiče iz perioda 1971, a njen autor je Ejub Begović. Zamenska bista u gradskom parku otkrivena je 2008; autor zamene nije potvrđen.",
+          "en": "The original bust dates from 1971 and was made by Ejub Begović. A replacement was unveiled in the town park in 2008; the replacement’s maker has not been confirmed."
+        }
+      },
+      "trebinje-bista-ljube-miljanovica": {
+        "id": "trebinje-bista-ljube-miljanovica",
+        "mesto": "Trebinje",
+        "naziv": "Bista Ljube Miljanovića",
+        "nazivEn": "Bust of NH Ljubo Miljanović",
+        "godina": "1970",
+        "vrsta": "bista",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Gradski park",
+        "opis": {
+          "sh": "Prvobitna bista Ljube Miljanovića potiče iz perioda 1970, a njen autor je Ejub Begović. Zamenska bista u gradskom parku otkrivena je 2008; autor zamene nije potvrđen.",
+          "en": "The original bust dates from 1970 and was made by Ejub Begović. A replacement was unveiled in the town park in 2008; the replacement’s maker has not been confirmed."
+        }
+      },
+      "trebinje-bista-radovana-sakotica": {
+        "id": "trebinje-bista-radovana-sakotica",
+        "mesto": "Trebinje",
+        "naziv": "Bista Radovana Šakotića",
+        "nazivEn": "Bust of NH Radovan Šakotić",
+        "godina": "1971",
+        "vrsta": "bista",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Gradski park",
+        "opis": {
+          "sh": "Prvobitna bista Radovana Šakotića potiče iz perioda 1971, a njen autor je Ejub Begović. Zamenska bista u gradskom parku otkrivena je 2008; autor zamene nije potvrđen.",
+          "en": "The original bust dates from 1971 and was made by Ejub Begović. A replacement was unveiled in the town park in 2008; the replacement’s maker has not been confirmed."
+        }
+      }
+    },
+    "izmene": {
+      "nova-ves-zajednicka-grobnica-zrtava-fasistickog-te": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Seosko groblje, iza crkve"
+        }
+      },
+      "gornji-svilaj-kadar-hill-spomenik-nob": {
+        "pre": {
+          "autor": "Drago Handanović",
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "autor": "Drago Handanović & Živorad Popović",
+          "adresa": "Brdo Kadar, uz makadamski put",
+          "opis": {
+            "sh": "Posvećeno partizanima poginulim pri oslobođenju Odžaka.",
+            "en": "Dedicated to Partisans who fell in the liberation of Odžak."
+          }
+        }
+      },
+      "zalazje-spomenik-nob": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Uz put Obadi–Gostilj"
+        }
+      },
+      "ugarci-spomenik-na-mjestu-zarobljavanja-narodnog-h": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Uz glavni put, u podnožju stenovite padine"
+        }
+      },
+      "cavas-spomenik-zrtvama-fasistickog-terora": {
+        "pre": {
+          "adresa": "Kod manastira Tvrdoš; original prenet iz Čavaša"
+        },
+        "posle": {
+          "adresa": "Kod manastira Tvrdoš"
+        }
+      },
+      "bogdasici-spomenik-nob": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Istočno od glavnog puta, kod skretanja za Bogdašiće"
+        }
+      },
+      "trebinje-bista-milana-zecara": {
+        "pre": {},
+        "posle": {}
+      },
+      "trebinje-bista-manojla-benderaca-maje": {
+        "pre": {},
+        "posle": {}
+      },
+      "trebinje-bista-nikole-ljubibratica": {
+        "pre": {},
+        "posle": {}
+      },
+      "trebinje-bista-riste-vrece": {
+        "pre": {},
+        "posle": {}
+      },
+      "trebinje-bista-ljube-miljanovica": {
+        "pre": {},
+        "posle": {}
+      },
+      "trebinje-bista-radovana-sakotica": {
+        "pre": {},
+        "posle": {}
+      },
+      "blinja-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+          "opis": {
+            "sh": "Spomenik za 47 palih boraca i 54 civilne žrtve.",
+            "en": "Dedicated to 47 fallen fighters and 54 civilian victims."
+          }
+        }
+      },
+      "brnjeuska-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+          "opis": {
+            "sh": "Spomenik za 56 palih boraca i 159 civilnih žrtava.",
+            "en": "Dedicated to 56 fallen fighters and 159 civilian victims."
+          }
+        }
+      },
+      "gornja-mlinoga-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+          "opis": {
+            "sh": "Spomenik za 47 palih boraca i 73 civilne žrtve.",
+            "en": "Dedicated to 47 fallen fighters and 73 civilian victims."
+          }
+        }
+      },
+      "gornja-pastusa-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+          "opis": {
+            "sh": "Spomenik za 39 palih boraca i 53 civilne žrtve.",
+            "en": "Dedicated to 39 fallen fighters and 53 civilian victims."
+          }
+        }
+      },
+      "jabukovac-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+          "opis": {
+            "sh": "Spomenik za 67 palih boraca i 76 civilnih žrtava.",
+            "en": "Dedicated to 67 fallen fighters and 76 civilian victims."
+          }
+        }
+      },
+      "cepelis-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+          "opis": {
+            "sh": "Spomenik za 27 palih boraca i 37 civilnih žrtava.",
+            "en": "Dedicated to 27 fallen fighters and 37 civilian victims."
+          }
+        }
+      },
+      "donji-kukuruzari-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument"
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror"
+        }
+      },
+      "kanfanar-golas-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument"
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror"
+        }
+      },
+      "zrmanja-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument"
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror"
+        }
+      },
+      "umag-sv-marija-na-krasu-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument"
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror"
+        }
+      },
+      "malinska-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument"
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror"
+        }
+      },
+      "hrvatska-dubica-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik žrtvama radnog logora",
+          "nazivEn": "Monument to the Victims of the Labour Camp",
+          "opis": {
+            "sh": "Na mestu nekadašnjeg radnog logora u sastavu Jasenovca. Ploče sa imenima žrtava su razbijene, a na vrh je postavljen krst.",
+            "en": "At the site of a former labour camp that was part of Jasenovac. The plaques with the names of victims were smashed and a cross was placed on top."
+          }
+        }
+      },
+      "zlatar-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "autor": null
+        },
+        "posle": {
+          "naziv": "Spomenik partizanskom kuriru",
+          "nazivEn": "Monument to the Partisan Courier",
+          "autor": "V. Rukljač"
+        }
+      },
+      "budrovci-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima",
+          "nazivEn": "Monument to Fallen Fighters",
+          "opis": {
+            "sh": "Posvećeno palim borcima sela i 42. makedonske divizije.",
+            "en": "Dedicated to fallen fighters of the village and of the 42nd Macedonian Division."
+          }
+        }
+      },
+      "gorica-svetojanska-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima",
+          "nazivEn": "Monument to Fallen Fighters",
+          "opis": {
+            "sh": "Na mestu gde je poginulo 30 boraca.",
+            "en": "At the place where 30 fighters fell."
+          }
+        }
+      },
+      "cacinci-spomen-grobnica": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Zajednička grobnica 35 boraca Podravskog bataljona.",
+            "en": "Common grave of 35 fighters of the Podravina Battalion."
+          }
+        }
+      },
+      "preloscica-spomenik-palim-borcima-i-zrtvama-fasist": {
+        "pre": {
+          "stanje": null,
+          "stanjeIzvor": null,
+          "opis": null
+        },
+        "posle": {
+          "stanje": "ostecen",
+          "stanjeIzvor": {
+            "naziv": "Hrženjak",
+            "godina": 2002,
+            "url": "https://znaci.org/00003/736.php?broj=397"
+          },
+          "opis": {
+            "sh": "Spomenik za 12 palih boraca i 6 civilnih žrtava.",
+            "en": "Dedicated to 12 fallen fighters and 6 civilian victims."
+          }
+        }
+      },
+      "kratecko-za-5-palih-boraca-i-15-civilnih-zrtava": {
+        "pre": {
+          "naziv": "Spomenik 5 palih boraca i 15 civilnih žrtava",
+          "nazivEn": "Monument to 5 Fallen Fighters and 15 Civilian Victims",
+          "koordinate": {
+            "lat": 45.3943,
+            "lng": 16.63118
+          },
+          "priblizno": true,
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+          "koordinate": {
+            "lat": 45.3944,
+            "lng": 16.63582
+          },
+          "priblizno": null,
+          "adresa": "Uz društveni dom",
+          "opis": {
+            "sh": "Spomenik za 5 palih boraca i 15 civilnih žrtava.",
+            "en": "Dedicated to 5 fallen fighters and 15 civilian victims."
+          }
+        }
+      },
+      "kravica-spomen-cesma-bogomiru-karaklajicu": {
+        "pre": {
+          "priblizno": true,
+          "adresa": null
+        },
+        "posle": {
+          "priblizno": null,
+          "adresa": "Centar sela, uz regionalni put"
+        }
+      },
+      "padjeni-spomenik-palim-borcima-i-zrtvama-fasistick": {
+        "pre": {
+          "koordinate": {
+            "lat": 42.98628,
+            "lng": 18.34592
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 42.986193,
+            "lng": 18.344955
+          },
+          "priblizno": null
+        }
+      }
+    },
+    "dokaz": {
+      "sibinj-centar-spomenik": "Red indeksa upućuje na stranu 35, gde je isti spomenik u glavnom tekstu; isto važi za Kikovac, Šumeće (česma) i Ruševo.",
+      "preloscica-spomenik": "Isto mesto i ista vrsta; indeks upućuje na stranu 208.",
+      "donja-kupcina-spomenik": "Oba kamena sa strane 301 već imaju svoje zapise.",
+      "kratecko-za-5-palih-boraca-i-15-civilnih-zrtava": "Tačka spomenika uz društveni dom iz OSM-a.",
+      "trebinje-biste": "U gradskom parku su zamenske biste iz 2008. i 2016; tačka parka je približna za pojedinačnu bistu."
+    },
+    "dilema": {
+      "gornji-svilaj-kadar-hill-spomenik-nob": "Položaj na wikiju „vrlo verovatno utvrđen“.",
+      "ugarci-spomenik-na-mjestu-zarobljavanja-narodnog-h": "Položaj na wikiju „verovatno utvrđen“.",
+      "bogdasici-spomenik-nob": "Na wikiju su dva spomenika u Bogdašićima; prvi (1961, 42.929466,18.439011) ima samo procenjen položaj i može biti zajednička grobnica koja je bez lokacije.",
+      "zalazje-spomenik-nob": "Ranije skinut sa mape jer nije bilo dokaza; sada ima opis mesta (uz put u zaseoku), pa je vraćen kao približan."
+    },
+    "odbaceno": "Biste u Parku narodnih heroja u Bileći nisu vraćene na mapu: postolja su 2019. bila prazna.",
+    "nenadjeno": "Bez tačne lokacije ostaju Panik, Radovan Ždrijelo, Vardište, Vlaka, Žrvanj i rafinerija u Brodu (procenjeni položaji na wikiju)."
+  },
+  {
+    "odluka": "dopuna-sever-crne-gore-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Sever Crne Gore i Durmitor: 25 novih zapisa na mapi, 3 prebačena sa spiska bez lokacije, 4 nova bez lokacije, jedan u arhivi, 4 duplikata spojena, fotografije za još dva spomenika.",
+    "izvori": [
+      "https://www.xiwl.com/w/index.php/Pljevlja",
+      "https://www.xiwl.com/w/index.php/%C5%BDabljak",
+      "https://www.xiwl.com/w/index.php/Plu%C5%BEine",
+      "https://www.xiwl.com/w/index.php/Berane",
+      "https://www.xiwl.com/w/index.php/Zaton_-_Spomenik_Palim_Borcima",
+      "https://www.xiwl.com/w/index.php/Zaton_-_Spomen_Grobnica",
+      "https://www.openstreetmap.org/node/4310864689",
+      "https://www.openstreetmap.org/node/8995975457",
+      "https://www.openstreetmap.org/node/8990548346",
+      "https://www.openstreetmap.org/node/8993686211",
+      "https://www.openstreetmap.org/node/11148366143",
+      "https://avlija.me/fotoreportaza-antifasisticko-nasljede-nikoga-ne-interesuje/",
+      "https://avlija.me/razvoj-rozaja-antifasisticki-spomenici-za-razvoj-kulturnog-turizma/",
+      "https://mnemagazin.me/2016/09/19/kulturna-bastina-riznica-gradova-crkva-svetog-nikole-u-bijelom-polju-sacuvana-od-propadanja/",
+      "https://www.portalanalitika.me/clanak/rozaje-ukradena-bista-miluna-ivanovica-obavijesteno-odt",
+      "https://zakoni.skupstina.me/zakoni/web/dokumenta/sjednice-skupstine/15/301-.pdf",
+      "https://mnemagazin.me/2016/08/01/kulturna-bastina-riznica-gradova-zabljak-se-jos-jednom-upisao-na-unesco-listu/"
+    ],
+    "noviZapisi": [
+      {
+        "id": "pljevlja-bista-mila-perunicica",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Mila Peruničića",
+        "nazivEn": "Bust of Mile Peruničić",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.openstreetmap.org/node/4310864689",
+        "godina": "1965",
+        "autor": "Risto Stijović",
+        "adresa": "Park preko puta pošte",
+        "posveta": [
+          "Q12755350"
+        ],
+        "slika": "mile.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.354578,
+          "lng": 19.359421
+        }
+      },
+      {
+        "id": "pljevlja-bista-mirka-pejatovica",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Mirka Pejatovića",
+        "nazivEn": "Bust of Mirko Pejatović",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.openstreetmap.org/node/8995975457",
+        "godina": "1975",
+        "autor": "Ljuboje Čabarkapa",
+        "adresa": "Trg 13. jula",
+        "posveta": "Mirko Pejatović (1915–1942), politički komesar pljevaljskog bataljona 1941.",
+        "slika": "pejatovic.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.356458,
+          "lng": 19.357168
+        }
+      },
+      {
+        "id": "pljevlja-bista-ljubomira-medenice",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Ljubomira Medenice",
+        "nazivEn": "Bust of Ljubomir Medenica",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.openstreetmap.org/node/8990548346",
+        "godina": "1984",
+        "autor": "Ljuboje Čabarkapa",
+        "adresa": "Trg 13. jula",
+        "posveta": "Ljubomir Medenica (1916–1943)",
+        "slika": "medenica.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.356257,
+          "lng": 19.357372
+        }
+      },
+      {
+        "id": "pljevlja-bista-rafaela-batina",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Rafaela Batina",
+        "nazivEn": "Bust of Rafael Batino",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "priblizno": true,
+        "godina": "1985",
+        "autor": "Ljuboje Čabarkapa",
+        "adresa": "Trg 13. jula",
+        "posveta": [
+          "Q20567978"
+        ],
+        "slika": "batino.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.3563,
+          "lng": 19.3572
+        }
+      },
+      {
+        "id": "pljevlja-bista-djordjija-perunicica",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Đorđija Peruničića",
+        "nazivEn": "Bust of Đorđije Peruničić",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.openstreetmap.org/node/8993686211",
+        "godina": "1981",
+        "autor": "Mirko Marijanović",
+        "adresa": "Trg koji nosi njegovo ime",
+        "posveta": "Đorđije Peruničić, zamenik komandira voda, učesnik Pljevaljske bitke.",
+        "koordinate": {
+          "lat": 43.355421,
+          "lng": 19.357788
+        }
+      },
+      {
+        "id": "pljevlja-bista-boska-buhe",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Boška Buhe",
+        "nazivEn": "Bust of Boško Buha",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "priblizno": true,
+        "godina": "1975",
+        "autor": "Ljuboje Čabarkapa",
+        "adresa": "Kod OŠ „Boško Buha“",
+        "posveta": [
+          "Q1280823"
+        ],
+        "koordinate": {
+          "lat": 43.35112,
+          "lng": 19.34917
+        }
+      },
+      {
+        "id": "pljevlja-bista-vladimira-knezevica-volodje",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Vladimira Kneževića Volođe",
+        "nazivEn": "Bust of Vladimir Knežević Volođa",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "priblizno": true,
+        "godina": "1959",
+        "autor": "Vladeta Petrić Šepo",
+        "adresa": "Park Vodice",
+        "posveta": [
+          "Q12749876"
+        ],
+        "koordinate": {
+          "lat": 43.363207,
+          "lng": 19.3631995
+        }
+      },
+      {
+        "id": "pljevlja-bista-velimira-jakica",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Velimira Jakića",
+        "nazivEn": "Bust of Velimir Jakić",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "priblizno": true,
+        "godina": "1959",
+        "autor": "Milovan Krstić",
+        "adresa": "Park Vodice",
+        "posveta": [
+          "Q12749675"
+        ],
+        "koordinate": {
+          "lat": 43.363207,
+          "lng": 19.3631995
+        }
+      },
+      {
+        "id": "pljevlja-bista-velimira-jakica-2",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Velimira Jakića",
+        "nazivEn": "Bust of Velimir Jakić",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "priblizno": true,
+        "godina": "1968",
+        "autor": "Milovan Krstić",
+        "adresa": "Krug fabrike „Vektra Jakić“",
+        "posveta": [
+          "Q12749675"
+        ],
+        "koordinate": {
+          "lat": 43.34724,
+          "lng": 19.33099
+        }
+      },
+      {
+        "id": "pljevlja-bista-salka-aljkovica",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Salka Aljkovića",
+        "nazivEn": "Bust of Salko Aljković",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "godina": "1974",
+        "autor": "Dušan Radojević",
+        "adresa": "Hol škole „Salko Aljković“",
+        "posveta": "Salko Aljković",
+        "koordinate": {
+          "lat": 43.36081,
+          "lng": 19.35481
+        }
+      },
+      {
+        "id": "pljevlja-bista-ristana-pavlovica",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Ristana Pavlovića",
+        "nazivEn": "Bust of Ristan Pavlović",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "godina": "1979",
+        "autor": "Mirko Marijanović",
+        "adresa": "Hol škole „Ristan Pavlović“",
+        "posveta": "Ristan Pavlović",
+        "koordinate": {
+          "lat": 43.35956,
+          "lng": 19.36253
+        }
+      },
+      {
+        "id": "pljevlja-spomenik-cetvrtoj-sandzackoj-brigadi",
+        "mesto": "Pljevlja",
+        "naziv": "Spomenik Četvrtoj sandžačkoj brigadi",
+        "nazivEn": "Monument to the Fourth Sandžak Brigade",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja_-_Spomenik_%C4%8Cetvrtoj_Sand%C5%BEa%C4%8Dkoj_Brigadi",
+        "godina": "1973",
+        "adresa": "Ispred hotela „Pljevlja“",
+        "posveta": [
+          "Q19932085"
+        ],
+        "slika": "brigada.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.35611,
+          "lng": 19.357848
+        }
+      },
+      {
+        "id": "zaton-spomenik-palim-borcima",
+        "mesto": "Zaton",
+        "naziv": "Spomenik palim borcima",
+        "nazivEn": "Monument to Fallen Fighters",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Zaton_-_Spomenik_Palim_Borcima",
+        "godina": "1982",
+        "adresa": "Dvorište OŠ „Braća Ribar“",
+        "slika": "zaton.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 42.990861,
+          "lng": 19.803469
+        }
+      },
+      {
+        "id": "zaton-spomen-grobnica",
+        "mesto": "Zaton",
+        "naziv": "Spomen-grobnica palih boraca",
+        "nazivEn": "Memorial Tomb of Fallen Fighters",
+        "vrsta": "groblje",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Zaton_-_Spomen_Grobnica",
+        "adresa": "Groblje, kod kapele",
+        "koordinate": {
+          "lat": 42.993194,
+          "lng": 19.802778
+        }
+      },
+      {
+        "id": "bijelo-polje-bista-rifata-burdzovica-trse",
+        "mesto": "Bijelo Polje",
+        "naziv": "Bista Rifata Burdžovića Trše",
+        "nazivEn": "Bust of Rifat Burdžović Tršo",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://mnemagazin.me/2016/09/19/kulturna-bastina-riznica-gradova-crkva-svetog-nikole-u-bijelom-polju-sacuvana-od-propadanja/",
+        "priblizno": true,
+        "adresa": "Gradski park",
+        "posveta": [
+          "Q11158833"
+        ],
+        "slika": "rifat.jpg",
+        "slikaPotpis": "Mne Magazin",
+        "koordinate": {
+          "lat": 43.03407,
+          "lng": 19.74763
+        }
+      },
+      {
+        "id": "berane-spomenik-osmoj-crnogorskoj-brigadi",
+        "mesto": "Berane",
+        "naziv": "Spomenik Osmoj crnogorskoj brigadi",
+        "nazivEn": "Monument to the Eighth Montenegrin Brigade",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Berane_-_Spomenik_NOB",
+        "adresa": "Pored zgrade Opštine",
+        "opis": {
+          "sh": "Obeležava mesto formiranja [Osme crnogorske brigade](Q16089218).",
+          "en": "Marks the place where the [Eighth Montenegrin Brigade](Q16089218) was formed."
+        },
+        "posveta": [
+          "Q16089218"
+        ],
+        "koordinate": {
+          "lat": 42.843111,
+          "lng": 19.873333
+        }
+      },
+      {
+        "id": "rozaje-bista-mustafe-pecanina",
+        "mesto": "Rožaje",
+        "naziv": "Bista Mustafe Pećanina",
+        "nazivEn": "Bust of Mustafa Pećanin",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://avlija.me/fotoreportaza-antifasisticko-nasljede-nikoga-ne-interesuje/",
+        "autor": "Hilmija Ćatović",
+        "adresa": "Ispred OŠ „Mustafa Pećanin“",
+        "posveta": "Mustafa Pećanin (1914–1943)",
+        "slika": "pecanin.jpg",
+        "slikaPotpis": "Avlija.me",
+        "koordinate": {
+          "lat": 42.84484,
+          "lng": 20.16763
+        }
+      },
+      {
+        "id": "bisevo-spomenik-palim-borcima",
+        "mesto": "Biševo",
+        "naziv": "Spomenik palim borcima Biševa i Bača",
+        "nazivEn": "Monument to the Fallen Fighters of Biševo and Bać",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Montenegro",
+        "izvor": "https://avlija.me/fotoreportaza-antifasisticko-nasljede-nikoga-ne-interesuje/",
+        "priblizno": true,
+        "godina": "1971",
+        "adresa": "Ispred nekadašnje fabrike tepiha",
+        "slika": "bisevo.jpg",
+        "slikaPotpis": "Avlija.me",
+        "koordinate": {
+          "lat": 42.91049,
+          "lng": 20.21593
+        }
+      },
+      {
+        "id": "bac-spomenik-palim-borcima",
+        "mesto": "Bać",
+        "naziv": "Spomenik palim borcima",
+        "nazivEn": "Monument to Fallen Fighters",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Montenegro",
+        "izvor": "https://avlija.me/razvoj-rozaja-antifasisticki-spomenici-za-razvoj-kulturnog-turizma/",
+        "priblizno": true,
+        "adresa": "Dvorište škole",
+        "koordinate": {
+          "lat": 42.88543,
+          "lng": 20.29786
+        }
+      },
+      {
+        "id": "zabljak-spomenik-nob",
+        "mesto": "Žabljak",
+        "naziv": "Spomenik vojno-političkom savetovanju 1942.",
+        "nazivEn": "Monument to the Military-Political Conference of 1942",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/%C5%BDabljak_-_Spomenik_NOB",
+        "adresa": "Obala Crnog jezera",
+        "opis": {
+          "sh": "Na savetovanju održanom ovde u maju 1942. Tito je doneo odluku o pohodu proleterskih brigada u zapadnu Bosnu.",
+          "en": "At a conference held here in May 1942, Tito decided on the march of the Proletarian Brigades to western Bosnia."
+        },
+        "slika": "zabnob.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.148123,
+          "lng": 19.096111
+        }
+      },
+      {
+        "id": "zabljak-bista-vuka-knezevica",
+        "mesto": "Žabljak",
+        "naziv": "Bista Vuka Kneževića",
+        "nazivEn": "Bust of Vuk Knežević",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.openstreetmap.org/node/11148366143",
+        "priblizno": true,
+        "posveta": [
+          "Q61130565"
+        ],
+        "koordinate": {
+          "lat": 43.1577,
+          "lng": 19.1241
+        }
+      },
+      {
+        "id": "pluzine-bista-radoja-dakica",
+        "mesto": "Plužine",
+        "naziv": "Bista Radoja Dakića",
+        "nazivEn": "Bust of Radoje Dakić",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Plu%C5%BEine",
+        "priblizno": true,
+        "posveta": [
+          "Q1564150"
+        ],
+        "slika": "dakic.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.154675,
+          "lng": 18.84328
+        }
+      },
+      {
+        "id": "pluzine-bista-marka-kulica",
+        "mesto": "Plužine",
+        "naziv": "Bista Marka Kulića",
+        "nazivEn": "Bust of Marko Kulić",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Plu%C5%BEine",
+        "priblizno": true,
+        "posveta": [
+          "Q61124390"
+        ],
+        "slika": "kulic.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.154675,
+          "lng": 18.84328
+        }
+      },
+      {
+        "id": "pluzine-bista-todora-topalovica",
+        "mesto": "Plužine",
+        "naziv": "Bista Todora Topalovića",
+        "nazivEn": "Bust of Todor Topalović",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Plu%C5%BEine",
+        "priblizno": true,
+        "posveta": "Todor Topalović (1912–1942)",
+        "slika": "todor.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.154675,
+          "lng": 18.84328
+        }
+      },
+      {
+        "id": "pluzine-bista-vukosava-topalovica",
+        "mesto": "Plužine",
+        "naziv": "Bista Vukosava Topalovića",
+        "nazivEn": "Bust of Vukosav Topalović",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Plu%C5%BEine",
+        "priblizno": true,
+        "posveta": "Vukosav Topalović (1907–1943)",
+        "slika": "vukosav.jpg",
+        "slikaPotpis": "Partisan Memorials Wiki",
+        "koordinate": {
+          "lat": 43.154675,
+          "lng": 18.84328
+        }
+      },
+      {
+        "id": "pljevlja-bista-zivka-dzuvera",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Živka Džuvera",
+        "nazivEn": "Bust of Živko Džuver",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "godina": "1987",
+        "autor": "Dušan Subotić",
+        "adresa": "Kasarna „Vladimir Knežević Volođa“",
+        "posveta": [
+          "Q25459453"
+        ]
+      },
+      {
+        "id": "pljevlja-bista-danila-jaukovica",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Danila Jaukovića",
+        "nazivEn": "Bust of Danilo Jauković",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "godina": "1987",
+        "autor": "Dušan Subotić",
+        "adresa": "Kasarna „Vladimir Knežević Volođa“",
+        "posveta": "Danilo Jauković"
+      },
+      {
+        "id": "pljevlja-bista-vladimira-knezevica-u-kasarni",
+        "mesto": "Pljevlja",
+        "naziv": "Bista Vladimira Kneževića Volođe",
+        "nazivEn": "Bust of Vladimir Knežević Volođa",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Pljevlja",
+        "godina": "1974",
+        "autor": "Vladeta Petrić Šepo",
+        "adresa": "Kasarna „Vladimir Knežević Volođa“",
+        "posveta": [
+          "Q12749876"
+        ]
+      },
+      {
+        "id": "berane-bista-branka-deletica",
+        "mesto": "Berane",
+        "naziv": "Bista Branka Deletića",
+        "nazivEn": "Bust of Branko Deletić",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "izvor": "https://www.xiwl.com/w/index.php/Berane",
+        "posveta": [
+          "Q25460143"
+        ]
+      }
+    ],
+    "spojeni": {
+      "bobovo-spomen-grobnica-palih-boraca": {
+        "u": "jelov-panj",
+        "zapis": {
+          "id": "bobovo-spomen-grobnica-palih-boraca",
+          "mesto": "Bobovo",
+          "naziv": "Spomen-grobnica palih boraca",
+          "vrsta": "groblje",
+          "drzava": "Montenegro",
+          "izvor": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%B0%D0%BA_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9D%D0%9E%D0%91_%D1%83_%D0%A6%D1%80%D0%BD%D0%BE%D1%98_%D0%93%D0%BE%D1%80%D0%B8"
+        }
+      },
+      "zabre-spomen-cesma-palim-borcima": {
+        "u": "zabrdje-spomen-cesma-palim-borcima",
+        "zapis": {
+          "id": "zabre-spomen-cesma-palim-borcima",
+          "mesto": "Zabre",
+          "naziv": "Spomen-česma poginulim borcima sela Zabre",
+          "nazivEn": "Memorial Fountain to the Fallen of Zabre",
+          "vrsta": "spomen-cesma",
+          "drzava": "Montenegro",
+          "izvor": "https://zakoni.skupstina.me/zakoni/web/dokumenta/sjednice-skupstine/15/301-.pdf"
+        }
+      },
+      "djurdjevica-tara-spomen-obiljezje-lazaru-jaukovicu": {
+        "u": "djurdjevica-spomenik-lazaru-jaukovicu",
+        "zapis": {
+          "id": "djurdjevica-tara-spomen-obiljezje-lazaru-jaukovicu",
+          "mesto": "Đurđevića Tara",
+          "naziv": "Spomen-obilježje Lazaru Jaukoviću",
+          "posveta": "Lazaru Jaukoviću",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Montenegro",
+          "izvor": "https://znaci.org/00003/920.pdf#page=355"
+        }
+      },
+      "kaludra-spomen-grobnica-novakovicu": {
+        "u": "kaludarske-kape-spomen-grobnica",
+        "zapis": {
+          "id": "kaludra-spomen-grobnica-novakovicu",
+          "mesto": "Kaludra",
+          "adresa": "Kape iznad Kaludre",
+          "naziv": "Spomen-grobnica Novakoviću",
+          "nazivEn": "Memorial Tomb of Novaković",
+          "posveta": "Novaković, vodnik XVII krajiške brigade",
+          "vrsta": "groblje",
+          "drzava": "Montenegro",
+          "izvor": "https://zakoni.skupstina.me/zakoni/web/dokumenta/sjednice-skupstine/15/301-.pdf"
+        }
+      }
+    },
+    "saSpiska": {
+      "zabljak-spomen-obiljezje-boravku-tita-i-vrhovnog-s": {
+        "id": "zabljak-spomen-obiljezje-boravku-tita-i-vrhovnog-s",
+        "mesto": "Žabljak",
+        "naziv": "Spomen-obilježje boravku Tita i Vrhovnog štaba",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Montenegro"
+      },
+      "bijelo-polje-bista-tomasa-zizica": {
+        "id": "bijelo-polje-bista-tomasa-zizica",
+        "mesto": "Bijelo Polje",
+        "naziv": "Bista Tomaša Žižića",
+        "nazivEn": "Bust of Tomaš Žižić",
+        "posveta": "Tomaš Žižić",
+        "vrsta": "bista",
+        "drzava": "Montenegro"
+      },
+      "sekulari-spomenik-palim-borcima-sa-terena-sekulara": {
+        "id": "sekulari-spomenik-palim-borcima-sa-terena-sekulara",
+        "mesto": "Šekulari",
+        "slika": "slike/bez-lokacije/cg-sekulari.webp",
+        "slikaOdnos": 0.75,
+        "slikaPotpis": "Čitalac Vijesti, StoryMap Mapa spomenika NOB",
+        "naziv": "Spomenik palim borcima sa terena Šekulara",
+        "posveta": "palim borcima sa terena Šekulara",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Montenegro",
+        "kandidati": [
+          {
+            "lat": 42.740464,
+            "lng": 19.8343559,
+            "izvor": "https://uploads.knightlab.com/storymapjs/d68e44a5a6fd5fe5aa97d31f7b027ae3/mapa-spomenika-narodnooslobodilacke-borbe/index.html",
+            "opis": "StoryMap (Vijesti, čitaoci): „Spomenik palim borcima sa terena Šekulara“, opština Berane; tačka nepotvrđena"
+          }
+        ]
+      }
+    },
+    "izmene": {
+      "zabljak-spomen-obiljezje-boravku-tita-i-vrhovnog-s": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/zabljak-spomen-obiljezje-boravku-tita-i-vrhovnog-s.webp",
+          "slikaPotpis": "Partisan Memorials Wiki",
+          "adresa": "Titova pećina, obala Crnog jezera",
+          "opis": {
+            "sh": "U pećini je Tito sa Vrhovnim štabom boravio od 20. do 29. maja 1943. i doneo odluku o proboju preko Sutjeske.",
+            "en": "Tito and the Supreme Headquarters stayed in this cave from 20 to 29 May 1943 and decided on the breakthrough across the Sutjeska."
+          }
+        }
+      },
+      "bijelo-polje-bista-tomasa-zizica": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "adresa": null,
+          "posveta": "Tomaš Žižić"
+        },
+        "posle": {
+          "slika": "slike/spomenici/bijelo-polje-bista-tomasa-zizica.webp",
+          "slikaPotpis": "Mne Magazin",
+          "adresa": "Gradski park",
+          "posveta": [
+            "Q4675808"
+          ]
+        }
+      },
+      "sekulari-spomenik-palim-borcima-sa-terena-sekulara": {
+        "pre": {},
+        "posle": {}
+      },
+      "jelov-panj": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Dvorište škole „Živko Džuver“, Bobovo"
+        }
+      },
+      "rozaje": {
+        "pre": {
+          "autor": null,
+          "adresa": null,
+          "opis": null
+        },
+        "posle": {
+          "autor": "Hilmija Ćatović & Šefćet Pećanin",
+          "adresa": "Bašta hotela „Rožaje“",
+          "opis": {
+            "sh": "Na pločama su imena 55 palih boraca rožajskog kraja.",
+            "en": "The plaques bear the names of 55 fallen fighters from the Rožaje area."
+          }
+        }
+      },
+      "zabljak-spomen-cesma-palim-borcima-pitomina-i-bosa": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/zabljak-spomen-cesma-palim-borcima-pitomina-i-bosa.webp",
+          "slikaPotpis": "Mne Magazin"
+        }
+      },
+      "crvena-prla-spomenik-ustanka": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/crvena-prla-spomenik-ustanka.webp",
+          "slikaPotpis": "Partisan Memorials Wiki"
+        }
+      },
+      "kaludarske-kape-spomen-grobnica": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": "Dušan Novaković, vodnik XVII krajiške brigade."
+        }
+      }
+    },
+    "arhivirano": [
+      "bisevo-bista-miluna-ivanovica"
+    ],
+    "dokaz": {
+      "pljevlja-bista-mirka-pejatovica": "Tablica na fotografiji: Mirko Pejatović 1915–1942; tačka iz OSM-a. Isto važi za Medenicu (1916–1943) i Mila Peruničića.",
+      "pljevlja-bista-rafaela-batina": "Tablica: Rafael Batino, Mišo Cvetković, 1910–1942; snimljena u istom parku i na istom tipu postolja kao Medenica i Pejatović.",
+      "pluzine-bista-marka-kulica": "Imena i godine pročitani sa postolja četiri biste na fotografijama wikija.",
+      "zabljak-spomen-obiljezje-boravku-tita-i-vrhovnog-s": "Natpis u steni: boravak od 20. do 29. maja 1943. i odluka o proboju preko Sutjeske; tačka Titove pećine iz OSM-a.",
+      "zabljak-spomenik-nob": "Natpis na metalnoj ploči: vojno-političko savetovanje maja 1942.",
+      "bobovo-spomen-grobnica-palih-boraca": "Kosturnica u dvorištu škole „Živko Džuver“ u Bobovu je spomenik u Jelovom Panju.",
+      "kaludra-spomen-grobnica-novakovicu": "Registar: Kape iznad Kaludre; ista grobnica kao na Kaludarskim kapama.",
+      "zabre-spomen-cesma-palim-borcima": "Zabre je pogrešno prepisano Zabrđe.",
+      "bisevo-bista-miluna-ivanovica": "Ukradena u noći 3/4. aprila 2026."
+    },
+    "dilema": {
+      "pljevlja-bista-rafaela-batina": "Wiki navodi postavljanje kod fabrike na Senjaku, a fotografija je pokazuje u parku u centru; OSM je tu ne beleži, pa današnje stanje nije potvrđeno.",
+      "pljevlja-bista-vladimira-knezevica-volodje": "Moguće je da su registarske biste u Čitluku (citluk-bista-vladimira-knezevica, citluk-bista-velimira-jakica) iste biste iz parka Vodice; nije spojeno.",
+      "pljevlja-bista-boska-buhe": "Dve škole istog imena; uzeta je zgrada u gradu.",
+      "zabljak-bista-vuka-knezevica": "Bista bez imena u OSM-u; mogla bi biti jedna od 16 bista heroja oko gradskog spomenika.",
+      "borovo-bista-zivka-dzuvera": "Borovo je verovatno Bobovo (škola „Živko Džuver“), nije potvrđeno.",
+      "bijelo-polje-bista-tomasa-zizica": "Obe biste su u gradskom parku; tačka je približna."
+    },
+    "odbaceno": "Božidar Žugić (Pljevlja, 2013): poručnik kraljevske vojske, posle 1990. Kam (Plužine, 1991) i Dolja: samo ploče. Česma u Bobovu i na putu Rožaje–Berane: obične česme. Kosanica: na fotografiji se spomenik ne vidi. Trebinje i Sisak: Commons ne daje ništa novo.",
+    "nenadjeno": "Peta bista u Plužinama (narodni heroj Vasilije, prezime nečitko, 1944). Imena 16 bista na Žabljaku nisu nađena. Lješnica, Petnjik, Gradac, Timar i crvena zvezda iznad Bijelog Polja: bez pouzdane tačke ili podataka."
+  },
+  {
+    "odluka": "dopuna-djevdjelija-apatin-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Đevđelija i Apatin sa okolinom: jedan nov zapis, jedan duplikat spojen, 7 bista u Apatinu i još 5 spomenika dobili tačnu tačku, 2 bolju približnu, dopunjeni autori.",
+    "izvori": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=124",
+      "https://data.gov.mk/dataset/listata-na-spomen-obelezja-vo-opstina-gevgelija",
+      "https://commons.wikimedia.org/wiki/File:Spomenik_palim_borcima_NOB_i_Crvenoj_armiji,_Apatin.jpg"
+    ],
+    "noviZapisi": [
+      {
+        "id": "svilojevo-bista-ferenca-kisa",
+        "mesto": "Svilojevo",
+        "naziv": "Bista Ferenca Kiša",
+        "nazivEn": "Bust of Ferenc Kiš",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=124",
+        "priblizno": true,
+        "autor": "N. Tatalović",
+        "adresa": "Park osnovne škole",
+        "posveta": "Ferenc Kiš",
+        "koordinate": {
+          "lat": 45.64768,
+          "lng": 19.06713
+        }
+      }
+    ],
+    "spojeni": {
+      "apatin-spomenik": {
+        "u": "apatin-spomen-obelezija-palim-borcima",
+        "zapis": {
+          "id": "apatin-spomenik",
+          "mesto": "Apatin",
+          "naziv": "Spomenik",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=124"
+        }
+      }
+    },
+    "izmene": {
+      "kupusina-bista-rada-koncara": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "kupusina-bista-marka-oreskovica": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "kupusina-bista-mice-radakovica": {
+        "pre": {
+          "priblizno": true,
+          "godina": null,
+          "autor": null
+        },
+        "posle": {
+          "priblizno": null,
+          "godina": "1972",
+          "autor": "Eugen Kočiš"
+        }
+      },
+      "kupusina-bista-vukice-mitrovic": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "apatin-bista-djoke-jovanica": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "apatin-bista-laze-radakovica": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "apatin-bista-zarka-zrenjanina": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "apatin-spomen-obelezija-palim-borcima": {
+        "pre": {
+          "naziv": "Spomen-obeležja palim borcima",
+          "nazivEn": "Memorials to Fallen Fighters",
+          "adresa": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima NOVJ i Crvene armije",
+          "nazivEn": "Monument to Fallen Fighters of the Yugoslav Army and the Red Army",
+          "adresa": "Trg oslobođenja"
+        }
+      },
+      "prigrevica-bista-vasilija-gacese": {
+        "pre": {
+          "autor": null,
+          "adresa": null
+        },
+        "posle": {
+          "autor": "Jovan Soldatović",
+          "adresa": "Trg heroja"
+        }
+      },
+      "prigrevica-bista-milosa-cavica": {
+        "pre": {
+          "autor": null,
+          "adresa": null
+        },
+        "posle": {
+          "autor": "Jovan Soldatović",
+          "adresa": "Trg heroja"
+        }
+      },
+      "prigrevica-bista-milosa-stulica": {
+        "pre": {
+          "autor": null,
+          "adresa": null
+        },
+        "posle": {
+          "autor": "Jovan Soldatović",
+          "adresa": "Trg heroja"
+        }
+      },
+      "darda-spomen-grobnica": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "darda-odlazak-omladine-u-partizane": {
+        "pre": {
+          "koordinate": {
+            "lat": 45.62786,
+            "lng": 18.69328
+          }
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 45.628798,
+            "lng": 18.687176
+          }
+        }
+      },
+      "gevgelija-bista-na-risto-pop-ristov": {
+        "pre": {
+          "koordinate": {
+            "lat": 41.13887,
+            "lng": 22.50332
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 41.14236,
+            "lng": 22.50466
+          },
+          "priblizno": null
+        }
+      },
+      "gevgelija-bista-na-josif-josifovski-svestarot": {
+        "pre": {
+          "koordinate": {
+            "lat": 41.13887,
+            "lng": 22.50332
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 41.14236,
+            "lng": 22.50466
+          },
+          "priblizno": null
+        }
+      },
+      "gevgelija-bista-na-deko-kovacev": {
+        "pre": {
+          "koordinate": {
+            "lat": 41.13887,
+            "lng": 22.50332
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 41.14354,
+            "lng": 22.5126
+          },
+          "priblizno": null
+        }
+      },
+      "gevgelija-bista-na-aleko-kjaev": {
+        "pre": {
+          "koordinate": {
+            "lat": 41.13887,
+            "lng": 22.50332
+          }
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 41.14124,
+            "lng": 22.51281
+          }
+        }
+      },
+      "negorci-bista-na-risto-suklev": {
+        "pre": {
+          "koordinate": {
+            "lat": 41.18346,
+            "lng": 22.47964
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 41.1831,
+            "lng": 22.48072
+          },
+          "priblizno": null
+        }
+      },
+      "prigrevica-spomen-biblioteka-posvecena-palim-1941": {
+        "pre": {
+          "godina": null,
+          "autor": null
+        },
+        "posle": {
+          "godina": "1967",
+          "autor": "Jovan Soldatović"
+        }
+      }
+    },
+    "dokaz": {
+      "apatin-spomen-obelezija-palim-borcima": "Dve fotografije prikazuju isti crni obelisk sa zvezdom; katalog ga vodi kao spomenik NOVJ i Crvenoj armiji u parku.",
+      "kupusina-bista-rada-koncara": "Fotografije pokazuju svih sedam bista u nizu na istom malom trgu kod obeliska, pa je tačka trga dovoljna.",
+      "gevgelija-bista-na-risto-pop-ristov": "Registar: dvor SOU „Josif Josifovski“; tačka škole iz OSM-a.",
+      "gevgelija-bista-na-deko-kovacev": "Registar: železnička stanica; tačka stanice iz OSM-a.",
+      "negorci-bista-na-risto-suklev": "Dvor škole „Risto Šuklev“; tačka škole iz OSM-a."
+    },
+    "dilema": {
+      "svilojevo-bista-ferenca-kisa": "Današnje stanje nije potvrđeno; izvor je katalog iz 1981.",
+      "gevgelija-bista-na-aleko-kjaev": "Poznata je samo ulica."
+    },
+    "odbaceno": "„Spomenik na groblju u Apatinu“ (Commons) je privatna kapela.",
+    "nenadjeno": "Đevđelija: Keramika, Povardarie, NOEL, Monopol i OOMU „Vaso Karajanov“ nisu nađeni na karti; Commons nema nove fotografije."
   }
 ]
