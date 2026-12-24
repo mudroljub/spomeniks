@@ -730,9 +730,8 @@
   {
     "grupa": "Registri i OSM",
     "naziv": "M. Vulović, *Spomenici i spomen-obeležja NO rata čačanskog kraja* (deo 1, deo 2)",
-    "status": "delimično",
-    "obradjeno": "Oba dela, bez ploča",
-    "ostaje": "Opisi mogu dati tačnije mesto približnim zapisima.",
+    "status": "zatvoreno",
+    "obradjeno": "Oba dela, bez ploča; opisi mesta upoređeni sa približnim zapisima",
     "linkovi": [
       {
         "naziv": "deo 1",
@@ -747,14 +746,16 @@
   {
     "grupa": "Registri i OSM",
     "naziv": "M. Vulović, *… Dragačevo*, Zbornik 4 (1974), originalni muzejski PDF",
-    "status": "delimično",
-    "obradjeno": "Samo str. 276–277 (Gornji Dubac)",
-    "ostaje": "Ostale jedinice nisu obrađene.",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo katalog opštine Lučani, 31 jedinica; bez ploča",
     "linkovi": [
       {
         "naziv": "originalni muzejski PDF",
         "url": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf"
       }
+    ],
+    "dokazi": [
+      "odluke.json#vulovic-dragacevo-1974-2026-12-24"
     ]
   },
   {
@@ -1454,17 +1455,19 @@
   {
     "grupa": "Obrada knjiga",
     "naziv": "F — Trajkovski, Преглед на спомениците и спомен-обележјата во СР Македонија, 1986",
-    "status": "delimično",
-    "prioritet": 10,
+    "status": "zatvoreno",
     "prinos": "nizak za tačke",
-    "obradjeno": "Celo poglavlje spomenika i 20 grobnih jedinica",
-    "ostaje": "Grobni deo osim listova 52–55 i ostala poglavlja. Popis je uglavnom zaključen 1975.",
-    "prviKorak": "Samo za konkretne sporne identitete, posebno prenos iz stare aleje u Kavadarcima i sa Lopušnika",
+    "obradjeno": "Spomenici, grobovi, česme, muzeji i spomen-kuće; imenik palih boraca nema spomenike",
+    "ostaje": "Popis je uglavnom zaključen 1975, pa opstanak nije potvrđen.",
     "linkovi": [
       {
         "naziv": "Trajkovski, Преглед на спомениците и спомен-обележјата во СР Македонија, 1986",
         "url": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf"
       }
+    ],
+    "dokazi": [
+      "odluke.json#trajkovski-1986-cesme-muzeji-2026-12-24",
+      "odluke.json#trajkovski-1986-grobovi-list-56-2026-12-24"
     ]
   },
   {
@@ -3002,6 +3005,16 @@
     "obradjeno": "Prokuplje, Kuršumlija, Blace i Žitorađa: Popović–Žuma 1981, wiki, OSM, Commons.",
     "dokazi": [
       "odluke.json#dopuna-toplica-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Novi Pazar",
+    "status": "zatvoreno",
+    "ostaje": "Slike gradskih i seoskih spomenika, škola sa bistom Stanke Radovanović i wiki stranice Deževe, Popa, Rajetića i Raške.",
+    "obradjeno": "Sa Tutinom, Sjenicom i Raškom: Popović–Žuma 1981, wiki (delom), OSM i Commons.",
+    "dokazi": [
+      "odluke.json#dopuna-novi-pazar-i-okolina-2026-12-24"
     ]
   }
 ]

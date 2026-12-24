@@ -23566,69 +23566,35 @@
     "drzava": "Serbia"
   },
   {
-    "id": "vica-spomenik-radomiru-vasicu-i-francu-kosecu",
-    "mesto": "Viča",
-    "naziv": "Spomenik Radomiru Vasiću i Francu Kosecu",
-    "posveta": "Radomiru Vasiću i Francu Kosecu",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
     "id": "guca-kameni-beleg",
-    "mesto": "Guča",
+    "mesto": "Grab",
     "naziv": "Kameni beleg",
-    "godina": "1951",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
-    "natpis": "16. IX 1941. године на овом месту једна чета драгачевских партизана разбила је далеко бројнији и наоружанији одред немачких фашиста."
-  },
-  {
-    "id": "kotraza-spomen-cesma-palim-borcima-narodnooslobodi",
-    "mesto": "Kotraža",
-    "naziv": "Spomen česma",
-    "godina": "1952",
-    "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "rtari-spomen-cesma",
-    "mesto": "Rtari",
-    "naziv": "Spomen-česma",
-    "godina": "1952",
-    "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "pope-spomenik-stanislavu-djokovicu",
-    "mesto": "Pope",
-    "naziv": "Spomenik Stanislavu Đokoviću",
-    "godina": "1950",
-    "posveta": "Stanislavu Đokoviću",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "postenje-spomenik-palim-1941-1945",
-    "mesto": "Postenje",
-    "naziv": "Spomenik palim 1941-1945",
-    "godina": "1950",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "natpis": "Својом херојском смрћу 1943.године омладинци Бранислав Бакрачевић и Драго Кучевић обележили су пут нашој омладини којим она данас непобедиво корача у изградњи социјалистичке домовине."
+    "natpis": "16. IX 1941. године на овом месту једна чета драгачевских партизана разбила је далеко бројнији и наоружанији одред немачких фашиста.",
+    "slika": "slike/bez-lokacije/guca-kameni-beleg.webp",
+    "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+    "adresa": "Na mestu zvanom Karaula",
+    "slikaOdnos": 0.64
   },
   {
     "id": "rajetice-kameni-beleg",
     "mesto": "Rajetiće",
     "naziv": "Kameni beleg",
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
+    "drzava": "Serbia",
+    "opis": {
+      "sh": "Na mestu borbe Druge proleterske divizije na padinama Rogozne u avgustu 1944, u kojoj je poginula grupa boraca.",
+      "en": "On the slopes of Rogozna, where the 2nd Proletarian Division fought in August 1944 and a group of its fighters fell."
+    }
   },
   {
     "id": "baljevac-kameni-beleg-na-jarandolskom-brdu",
     "mesto": "Baljevac",
     "naziv": "Kameni beleg na Jarandolskom brdu",
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
+    "drzava": "Serbia",
+    "posveta": "Svetko Kačar, politički komesar Četvrte krajiške brigade, poginuo ovde 29. marta 1944."
   },
   {
     "id": "baljevac-kameni-beleg",
@@ -23647,21 +23613,30 @@
       "en": "Dedicated to fallen fighters of the People’s Liberation War; the monument stands on a collective grave in the Rakovac area."
     },
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
+    "drzava": "Serbia",
+    "godina": "1955"
   },
   {
     "id": "krajinovice-kameni-beleg-s-natpisom",
     "mesto": "Krajinoviće",
     "naziv": "Kameni beleg",
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
+    "drzava": "Serbia",
+    "opis": {
+      "sh": "O fašističkom zločinu nad meštanima 19. juna 1944.",
+      "en": "Recalls the fascist crime against the villagers on 19 June 1944."
+    }
   },
   {
     "id": "cedovo-kameni-beleg-na-lupoglavu-s-natpisom-da-je",
     "mesto": "Čedovo",
     "naziv": "Kameni beleg na Lupoglavu",
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia"
+    "drzava": "Serbia",
+    "opis": {
+      "sh": "Na mestu prve ustaničke borbe u sjeničkom kraju, decembra 1941.",
+      "en": "On the site of the first battle of the uprising in the Sjenica area, December 1941."
+    }
   },
   {
     "id": "velika-drenova-spomenik-palim-1941-1945",
@@ -25578,8 +25553,7 @@
     },
     "godina": "1978",
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "natpis": "Палим борцима народноослободилачког рата у борби против мрског окупатора и народних издајника од 1941. до 1945."
+    "drzava": "Serbia"
   },
   {
     "id": "maslosevo-spomenik-porodici-prokic",
@@ -27288,7 +27262,8 @@
     "naziv": "Spomen-česma",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "adresa": "Spomen-česma u znak sećanja na Milorada Jovanovića, učesnika NOP-a koga su fašisti ubili u logoru."
+    "adresa": "Spomen-česma u znak sećanja na Milorada Jovanovića, učesnika NOP-a koga su fašisti ubili u logoru.",
+    "posveta": "Milorad Jovanović, učesnik NOP-a, ubijen u logoru."
   },
   {
     "id": "loboder-spomen-dom-na-cijoj-se-fasadi-nalazi-ploca",
@@ -36315,5 +36290,248 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia"
+  },
+  {
+    "id": "guca-spomen-grobnica-nepoznatih-boraca",
+    "mesto": "Guča",
+    "naziv": "Spomen-grobnica nepoznatih boraca",
+    "nazivEn": "Memorial Tomb of Unknown Fighters",
+    "vrsta": "groblje",
+    "drzava": "Serbia",
+    "adresa": "Novo groblje („Grotnica“)",
+    "natpis": "Непознати пали борци за ослобођење Драгачева 1941–1945.",
+    "slika": "slike/bez-lokacije/guca-spomen-grobnica-nepoznatih-boraca.webp",
+    "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+    "slikaOdnos": 0.47
+  },
+  {
+    "id": "konsko-memorijalen-muzej",
+    "mesto": "Конско",
+    "naziv": "Меморијален музеј",
+    "nazivEn": "Memorial Museum",
+    "vrsta": "muzej",
+    "drzava": "Macedonia",
+    "adresa": "Училишна зграда",
+    "opis": {
+      "sh": "Muzejska postavka o ilindenskom periodu i NOB-u u ovom kraju; preko puta je podignuta spomen-šuma.",
+      "en": "A museum exhibition on the Ilinden period and the WWII struggle in this area; a memorial grove was planted across the road."
+    }
+  },
+  {
+    "id": "gorno-kolicani-spomen-uciliste",
+    "mesto": "Горно Количани",
+    "naziv": "Спомен-училиште на Штабот на 12. македонска бригада",
+    "nazivEn": "Memorial School of the 12th Macedonian Brigade HQ",
+    "vrsta": "spomen-kuca",
+    "drzava": "Macedonia",
+    "adresa": "Старо училиште",
+    "opis": {
+      "sh": "U staroj školi je izrađen plan za oslobođenje Skoplja u jesen 1944.",
+      "en": "The plan for the liberation of Skopje was prepared in the old school in the autumn of 1944."
+    }
+  },
+  {
+    "id": "skopje-memorijalen-muzej-na-pk-kpj",
+    "mesto": "Скопје",
+    "naziv": "Меморијален музеј на Покраинскиот комитет на КПЈ за Македонија",
+    "nazivEn": "CPY Provincial Committee for Macedonia Museum",
+    "vrsta": "muzej",
+    "drzava": "Macedonia",
+    "adresa": "Кај Бит-пазар; куќата е преместена од ул. Севастополска 25",
+    "opis": {
+      "sh": "Kuća u kojoj je radio Pokrajinski komitet KPJ za Makedoniju tokom priprema ustanka.",
+      "en": "The house used by the CPY Provincial Committee for Macedonia during preparations for the uprising."
+    }
+  },
+  {
+    "id": "labunista-spomen-cesma-na-padnatite-borci",
+    "mesto": "Лабуништа",
+    "naziv": "Спомен-чешма на паднатите борци и жртвите на фашистичкиот терор",
+    "nazivEn": "Memorial Fountain to Fallen Fighters and Victims of Fascist Terror",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "opis": {
+      "sh": "Posvećeno devetnaestorici palih boraca i žrtava iz sela.",
+      "en": "Dedicated to nineteen fallen fighters and victims from the village."
+    }
+  },
+  {
+    "id": "podvis-spomen-cesma-na-okoliskiot-komitet",
+    "mesto": "Подвис",
+    "naziv": "Спомен-чешма на Околискиот комитет на КПМ",
+    "nazivEn": "Memorial Fountain to the CPM District Committee",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "opis": {
+      "sh": "Posvećeno osnivanju prvog Okružnog komiteta KPM za Kičevo 15. juna 1943.",
+      "en": "Dedicated to the founding of the first CPM District Committee for Kičevo on 15 June 1943."
+    }
+  },
+  {
+    "id": "skopje-kacanicki-pat-spomen-cesma",
+    "mesto": "Скопје (Качанички пат)",
+    "naziv": "Спомен-чешма на Првиот скопски партизански одред",
+    "nazivEn": "First Skopje Partisan Detachment Memorial Fountain",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "adresa": "Лево од патот Скопје–Качаник, пред тунелот",
+    "opis": {
+      "sh": "Podignuto blizu mesta na kome su borci odreda položili zakletvu 1941.",
+      "en": "Erected near the place where the detachment’s fighters took their oath in 1941."
+    }
+  },
+  {
+    "id": "gevgelija-toplik-spomen-cesma",
+    "mesto": "Гевгелија (Топлик)",
+    "naziv": "Спомен-чешма „Топлик“",
+    "nazivEn": "Toplik Memorial Fountain",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "adresa": "Околу 2 километра северозападно од Гевгелија",
+    "opis": {
+      "sh": "Odavde je grupa partizana iz Đevđelije i Bogdanaca 26. aprila 1943. krenula ka Kožufu, gde je nastao odred „Sava Mihajlov“.",
+      "en": "From here a group of Partisans from Gevgelija and Bogdanci set out for Kožuf on 26 April 1943, where the Sava Mihajlov Detachment was formed."
+    }
+  },
+  {
+    "id": "stari-gornicet-spomen-cesma-bratstvo-i-edinstvo",
+    "mesto": "Стари Горничет",
+    "naziv": "Спомен-чешма „Братство и единство“",
+    "nazivEn": "Brotherhood and Unity Memorial Fountain",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "opis": {
+      "sh": "Posvećeno saradnji makedonske i crnogorske omladine uoči Drugog svetskog rata.",
+      "en": "Dedicated to cooperation between Macedonian and Montenegrin youth on the eve of the Second World War."
+    }
+  },
+  {
+    "id": "kajmakcalan-spomen-cesma-na-7-brigada",
+    "mesto": "Кајмакчалан",
+    "naziv": "Спомен-чешма на Седмата македонска ударна бригада",
+    "nazivEn": "7th Macedonian Shock Brigade Memorial Fountain",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia"
+  },
+  {
+    "id": "ovca-reka-spomen-cesma-na-dime-pop-atanasov",
+    "mesto": "Кавадарци (Овча Река)",
+    "naziv": "Спомен-чешма на Диме Поп-Атанасов",
+    "nazivEn": "Memorial Fountain to Dime Pop-Atanasov",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "adresa": "Месност Овча Река, југоисточно од Градот",
+    "opis": {
+      "sh": "Posvećeno partizanu iz Kavadaraca, poginulom 13. jula 1941. kod Gornjeg Disana.",
+      "en": "Dedicated to a Partisan from Kavadarci, killed near Gorni Disan on 13 July 1941."
+    }
+  },
+  {
+    "id": "ovca-reka-spomen-cesma-na-zakletvata",
+    "mesto": "Кавадарци (Овча Река)",
+    "naziv": "Спомен-чешма на партизанската заклетва",
+    "nazivEn": "Partisan Oath Memorial Fountain",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "adresa": "Околу 2 километра западно од чешмата на Диме Поп-Атанасов",
+    "opis": {
+      "sh": "Podignuto blizu mesta na kome su partizani iz Tikveša položili zakletvu 26. septembra 1941.",
+      "en": "Erected near the place where Partisans from Tikveš took their oath on 26 September 1941."
+    }
+  },
+  {
+    "id": "kratovo-lisec-spomen-cesma",
+    "mesto": "Кратово (Лисец)",
+    "naziv": "Спомен-чешма „Лисец“",
+    "nazivEn": "Lisec Memorial Fountain",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "adresa": "Месност Лисец (Тромеѓа)",
+    "opis": {
+      "sh": "Posvećeno borbama tokom Majske ofanzive 1944. i palim borcima.",
+      "en": "Dedicated to the battles of the May Offensive of 1944 and to the fallen fighters."
+    }
+  },
+  {
+    "id": "prilep-ridot-spomen-cesma",
+    "mesto": "Прилеп (Ридот)",
+    "naziv": "Спомен-чешма на паднатите борци и Борка Талески",
+    "nazivEn": "Memorial Fountain to Fallen Fighters and Borka Taleski",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "adresa": "Населба Ридот"
+  },
+  {
+    "id": "staro-selo-tetovo-spomen-cesma-krstosnica",
+    "mesto": "Старо Село (Тетовско)",
+    "naziv": "Спомен-чешма на паднатите војници и борци",
+    "nazivEn": "Memorial Fountain to Fallen Soldiers and Fighters",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "adresa": "Десно од патот, на крстосницата пред селото",
+    "opis": {
+      "sh": "Posvećeno poginulima iz sela u Prvom svetskom ratu i NOB-u.",
+      "en": "Dedicated to villagers killed in the First World War and the WWII Partisan struggle."
+    }
+  },
+  {
+    "id": "staro-selo-tetovo-spomen-cesma-od-nob",
+    "mesto": "Старо Село (Тетовско)",
+    "naziv": "Спомен-чешма од НОБ",
+    "nazivEn": "WWII Memorial Fountain",
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
+    "adresa": "Горен крај на селото"
+  },
+  {
+    "id": "tetovo-partizanski-grobista",
+    "mesto": "Тетово",
+    "naziv": "Партизански гробишта",
+    "nazivEn": "Partisan Cemetery",
+    "vrsta": "spomen-groblje",
+    "drzava": "Macedonia",
+    "adresa": "Градски гробишта",
+    "opis": {
+      "sh": "Uređena parcela sa 43 groba palih boraca i zaplenjenim nemačkim topom.",
+      "en": "A landscaped plot with 43 graves of fallen fighters and a captured German gun."
+    }
+  },
+  {
+    "id": "zbazdi-spomen-grobnica",
+    "mesto": "Збажди",
+    "naziv": "Спомен-гробница на Милена Драшковиќ и Јозеф Подгорник",
+    "nazivEn": "Memorial Tomb of Milena Drašković and Jozef Podgornik",
+    "vrsta": "groblje",
+    "drzava": "Macedonia",
+    "adresa": "Селски гробишта",
+    "opis": {
+      "sh": "Posvećeno borcima Prve makedonsko-kosovske brigade, poginulim 23. juna 1944.",
+      "en": "Dedicated to fighters of the First Macedonian-Kosovo Brigade killed on 23 June 1944."
+    }
+  },
+  {
+    "id": "sudik-spomen-grobnica",
+    "mesto": "Судиќ",
+    "naziv": "Спомен-гробница на борците од 14. македонска бригада",
+    "nazivEn": "Memorial Tomb of 14th Macedonian Brigade Fighters",
+    "vrsta": "groblje",
+    "drzava": "Macedonia",
+    "opis": {
+      "sh": "Posvećeno dvanaestorici boraca poginulih u završnim borbama za oslobođenje Makedonije.",
+      "en": "Dedicated to twelve fighters killed in the final battles for the liberation of Macedonia."
+    }
+  },
+  {
+    "id": "doljani-stip-spomen-grobnica",
+    "mesto": "Дољани (Штипско)",
+    "naziv": "Спомен-гробница на четворицата активисти",
+    "nazivEn": "Memorial Tomb of Four Activists",
+    "vrsta": "groblje",
+    "drzava": "Macedonia",
+    "adresa": "Селски гробишта",
+    "opis": {
+      "sh": "Posvećeno aktivistima iz sela koje su bugarski okupatori streljali 3. avgusta 1944.",
+      "en": "Dedicated to village activists shot by the Bulgarian occupiers on 3 August 1944."
+    }
   }
 ]

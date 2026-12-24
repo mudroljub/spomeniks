@@ -121768,5 +121768,1213 @@
     "dokaz": {
       "prijepolje": "Rad iz 2025, po Borbi od 5. 12. 1953: spomenik je otkriven 4. decembra 1953. Hronologija izlaganja skulpture navodi 1954."
     }
+  },
+  {
+    "odluka": "vulovic-dragacevo-1974-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Pročitana 31 jedinica kataloga opštine Lučani: natpisi, fotografije, puno ime autora i dva nova spomenika; ploče nisu unošene.",
+    "izvori": [
+      "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf"
+    ],
+    "noviZapisi": [
+      {
+        "id": "lucani-bista-milenka-markovica",
+        "mesto": "Lučani",
+        "naziv": "Bista Milenka Markovića",
+        "nazivEn": "Bust of Milenko Marković",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+        "priblizno": true,
+        "adresa": "Skver ispred Skupštine opštine",
+        "autor": "Rade Jovančević",
+        "natpis": "Шпански борац Миленко Марковић 1910–1937.",
+        "opis": {
+          "sh": "Posvećeno Milenku Markoviću, dobrovoljcu u Španskom građanskom ratu, poginulom 1937.",
+          "en": "Dedicated to Milenko Marković, a volunteer in the Spanish Civil War killed in 1937."
+        },
+        "slika": "lucani-bista-milenka-markovica.jpg",
+        "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+        "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+        "koordinate": {
+          "lat": 43.860325,
+          "lng": 20.136763
+        }
+      },
+      {
+        "id": "rtari-spomenik-milanu-petrovicu",
+        "mesto": "Rtari",
+        "naziv": "Spomenik Milanu Petroviću",
+        "nazivEn": "Monument to Milan Petrović",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "izvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+        "priblizno": true,
+        "adresa": "Na mestu pogibije",
+        "godina": "1951",
+        "natpis": "У овом селу пала је прва жртва драгачевског среза у борби против фашистичког окупатора. Овде су немачки фашисти убили Милана Петровића из Ртара, члана К. П. Ј. који је вршио припреме за подизање народа на устанак.",
+        "slika": "rtari-spomenik-milanu-petrovicu.jpg",
+        "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+        "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+        "koordinate": {
+          "lat": 43.85944,
+          "lng": 20.24132
+        }
+      },
+      {
+        "id": "guca-spomen-grobnica-nepoznatih-boraca",
+        "mesto": "Guča",
+        "naziv": "Spomen-grobnica nepoznatih boraca",
+        "nazivEn": "Memorial Tomb of Unknown Fighters",
+        "vrsta": "groblje",
+        "drzava": "Serbia",
+        "izvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+        "adresa": "Novo groblje („Grotnica“)",
+        "natpis": "Непознати пали борци за ослобођење Драгачева 1941–1945.",
+        "slika": "slike/bez-lokacije/guca-spomen-grobnica-nepoznatih-boraca.webp",
+        "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+        "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf"
+      }
+    ],
+    "spojeni": {
+      "rtari-spomen-cesma": {
+        "u": "rti-spomen-cesma",
+        "zapis": {
+          "id": "rtari-spomen-cesma",
+          "mesto": "Rtari",
+          "naziv": "Spomen-česma",
+          "godina": "1952",
+          "vrsta": "spomen-cesma",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=55"
+        }
+      }
+    },
+    "saSpiska": {
+      "vica-spomenik-radomiru-vasicu-i-francu-kosecu": {
+        "id": "vica-spomenik-radomiru-vasicu-i-francu-kosecu",
+        "mesto": "Viča",
+        "naziv": "Spomenik Radomiru Vasiću i Francu Kosecu",
+        "posveta": "Radomiru Vasiću i Francu Kosecu",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      "kotraza-spomen-cesma-palim-borcima-narodnooslobodi": {
+        "id": "kotraza-spomen-cesma-palim-borcima-narodnooslobodi",
+        "mesto": "Kotraža",
+        "naziv": "Spomen česma",
+        "godina": "1952",
+        "vrsta": "spomen-cesma",
+        "drzava": "Serbia"
+      }
+    },
+    "izmene": {
+      "vica-spomenik-radomiru-vasicu-i-francu-kosecu": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "adresa": null,
+          "natpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/vica-spomenik-radomiru-vasicu-i-francu-kosecu.webp",
+          "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+          "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+          "adresa": "U crkvenoj porti",
+          "natpis": "Радомир Васић и Франц Косец борци I југословенске бригаде борећи се за ослобођење наше домовине и праведну ствар народне револуције, дали су своје животе у Вичи 1945. г. Смрт фашизму — Слобода народу."
+        }
+      },
+      "kotraza-spomen-cesma-palim-borcima-narodnooslobodi": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "naziv": "Spomen česma",
+          "adresa": null,
+          "natpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/kotraza-spomen-cesma-palim-borcima-narodnooslobodi.webp",
+          "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+          "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+          "naziv": "Spomen-česma palim borcima",
+          "adresa": "Kod osnovne škole",
+          "natpis": "Палим борцима народноослободилачког рата у борби против мрског окупатора и народних издајника од 1941. до 1945. год…"
+        }
+      },
+      "zlatar-spomenik": {
+        "pre": {
+          "autor": "V. Rukljač"
+        },
+        "posle": {
+          "autor": "Vjekoslav Rukljač"
+        }
+      },
+      "gornji-dubac-spomen-cesma": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "natpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/gornji-dubac-spomen-cesma.webp",
+          "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+          "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+          "natpis": "Спомен изгинулим борцима НО рата и жртвама фашистичког терора од 1941–1945. год. из Дубца…"
+        }
+      },
+      "grab-spomen-cesma": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "adresa": null,
+          "natpis": null,
+          "opis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/grab-spomen-cesma.webp",
+          "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+          "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+          "adresa": "Kod osnovne škole",
+          "natpis": "Палим у народноослободилачком рату 1941–1945. Васовић Чедо народни херој…",
+          "opis": {
+            "sh": "Posvećeno poginulim borcima i žrtvama fašističkog terora iz Graba i Rogače, među kojima je narodni heroj Čeda Vasović.",
+            "en": "Dedicated to fallen fighters and victims of fascist terror from Grab and Rogača, among them People’s Hero Čeda Vasović."
+          }
+        }
+      },
+      "turica-spomen-cesma": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "adresa": null,
+          "natpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/turica-spomen-cesma.webp",
+          "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+          "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+          "adresa": "Ispred osnovne škole",
+          "natpis": "Спомен чесма палим борцима и жртвама фашистичког терора 1941–1945…"
+        }
+      },
+      "rti-spomen-cesma": {
+        "pre": {
+          "adresa": null,
+          "natpis": null
+        },
+        "posle": {
+          "adresa": "U školskom dvorištu",
+          "natpis": "Борци од 1941–1945. год. Бранислав Обрадовић, Андрија Обрадовић, Гвозден Костић…"
+        }
+      },
+      "donja-kravarica-spomenik-palim-borcima": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "Пали борци и жртве фашистичког терора у времену од 1941. до 1945. године…"
+        }
+      },
+      "zeoke-spomen-cesma": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "Борци Драгачевске партизанске чете положили су заклетву у овом селу 6. септембра 1941. године. Палим борцима и жртвама фашистичког терора 1941–1945…"
+        }
+      },
+      "vica-spomen-cesma": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "На овом месту, септембра 1941. г. Драгачевски партизански батаљон под командом Богдана Капелана положио је заклетву. У част 25-то годишњице револуције."
+        }
+      },
+      "tijanje-spomen-park": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "Палим борцима у народно-ослободилачкој борби од 1941. до 1945…"
+        }
+      },
+      "bjelosevac": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "Борцима који падоше на овом грудобрану слободе борећи се против Аустријанаца 19-XI-1914. и против Немаца од 4-XII-1944. год."
+        }
+      },
+      "guca": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "Палим борцима Драгачева 1941–1945"
+        }
+      },
+      "lucani-bista-milana-blagojevica": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "natpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/lucani-bista-milana-blagojevica.webp",
+          "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+          "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+          "natpis": "Народном хероју Милану Благојевићу радни колектив"
+        }
+      },
+      "guberevci-bista": {
+        "pre": {
+          "adresa": "Ispred osnovne škole",
+          "natpis": null
+        },
+        "posle": {
+          "adresa": "Na skveru",
+          "natpis": "Народни херој Бранислав Обрадовић–Џамбо 1920–1942."
+        }
+      },
+      "guberevci-bista-dusana-jecmenica": {
+        "pre": {
+          "adresa": "Ispred osnovne škole",
+          "natpis": null
+        },
+        "posle": {
+          "adresa": "Na skveru",
+          "natpis": "Народни херој Душан Јечменић 1909–1943."
+        }
+      },
+      "guberevci-bista-bogdana-kapelana": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "Народни херој Богдан Капелан 1914–1941."
+        }
+      },
+      "guberevci-bista-cede-vasovica": {
+        "pre": {
+          "adresa": "Ispred osnovne škole",
+          "natpis": null
+        },
+        "posle": {
+          "adresa": "Ispred stare zgrade osnovne škole",
+          "natpis": "Народни херој Чедо Васовић 1910–1942."
+        }
+      },
+      "kotraza-bista-ive-lole-ribara": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "autor": "J. Gostović",
+          "natpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/kotraza-bista-ive-lole-ribara.webp",
+          "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+          "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+          "autor": "Jovan Gostović",
+          "natpis": "Народни херој Иво Лола Рибар 1916–1943."
+        }
+      },
+      "kotraza-spomenik-palim-u-oslobodilackim-ratovima-1": {
+        "pre": {
+          "natpis": "Палим борцима народноослободилачког рата у борби против мрског окупатора и народних издајника од 1941. до 1945."
+        },
+        "posle": {
+          "natpis": null
+        }
+      },
+      "guca-kameni-beleg": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "mesto": "Guča",
+          "adresa": null,
+          "godina": "1951"
+        },
+        "posle": {
+          "slika": "slike/bez-lokacije/guca-kameni-beleg.webp",
+          "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+          "slikaIzvor": "https://zbornik.cacakmuzej.org.rs/files/zbornik/4/ZRNMC_04_14.pdf",
+          "mesto": "Grab",
+          "adresa": "Na mestu zvanom Karaula",
+          "godina": null
+        }
+      }
+    },
+    "napomene": [
+      "Rtari, spomen-česma (Popović–Žuma) ima imena sa česme u Rtima (Branislav Obradović, Gvozden Kostić) i istu godinu; Vulović u Rtarima nema česmu, pa je zapis spojen.",
+      "Kameni beleg pripisan Guči stoji u Grabu, na mestu Karaula; godina 1951. pripada ploči na steni, ne ovom spomeniku.",
+      "Natpis kotraškog spomenika iz 1978. pripadao je česmi iz 1952.",
+      "Vjekoslav Rukljač (Zlatar): isti autor i kraj kao kod drugih zapisa u bazi (Bedekovčina, Gornje Jesenje, Horvati)."
+    ],
+    "dilema": [
+      "Spomenik na Karauli može biti isti kao grab-spomenik-nob (43.814056, 20.276389), ali oblik nije potvrđen.",
+      "Fotografija česme u Rtima nije uzeta: današnja česma je preuređena.",
+      "Opstanak drvenog obeležja na grobnici u Guči i spomenika Milanu Petroviću nije potvrđen."
+    ]
+  },
+  {
+    "odluka": "trajkovski-1986-cesme-muzeji-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Pročitana poglavlja 8 (30 spomen-česama), 9 (22 memorijalna muzeja i spomen-kuće) i 10 (van obuhvata); upisani zapisi koje nismo imali.",
+    "izvori": [
+      "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+      "https://muzejbitola.mk/en/memorial-house-stiv-naumov",
+      "https://zavodimuzejstip.mk/en/memorial-house-of-slavcho-stojmenski/"
+    ],
+    "noviZapisi": [
+      {
+        "id": "bitola-spomen-kukja-na-stiv-naumov",
+        "mesto": "Битола",
+        "naziv": "Спомен-куќа на Стив Наумов",
+        "nazivEn": "Memorial House of Stiv Naumov",
+        "vrsta": "spomen-kuca",
+        "drzava": "Macedonia",
+        "izvor": "https://muzejbitola.mk/en/memorial-house-stiv-naumov",
+        "adresa": "Ул. Пецо Божиновски 11",
+        "opis": {
+          "sh": "Rodna kuća [Stiva Naumova](Q2984534), otvorena kao memorijalni muzej 1961. i obnovljena 2024. Poseta se najavljuje unapred.",
+          "en": "The birthplace of [Stiv Naumov](Q2984534), opened as a memorial museum in 1961 and renovated in 2024. Visits must be arranged in advance."
+        },
+        "slika": "bitola-c0.jpg",
+        "slikaPotpis": "Benita Stojmirova, CC BY-SA 4.0",
+        "koordinate": {
+          "lat": 41.0273031,
+          "lng": 21.3253165
+        }
+      },
+      {
+        "id": "strumica-spomen-kukja-na-blagoj-jankov-muceto",
+        "mesto": "Струмица",
+        "naziv": "Спомен-куќа на Благој Јанков Мучето",
+        "nazivEn": "Memorial House of Blagoj Jankov Mučeto",
+        "vrsta": "spomen-kuca",
+        "drzava": "Macedonia",
+        "izvor": "https://commons.wikimedia.org/wiki/File:Струмица_-_Р._Македонија_,_Strumica_-_R._of_Macedonia_СПОМЕН_КУЌА_НА_НАРОДНИОТ_ХЕРОЈ_БЛАГОЈ_ЈАНКОВ_МУЧЕТО_-_panoramio.jpg",
+        "opis": {
+          "sh": "Rodna kuća [Blagoja Jankova Mučeta](Q3397186), uređena kao memorijalni muzej.",
+          "en": "The birthplace of [Blagoj Jankov Mučeto](Q3397186), arranged as a memorial museum."
+        },
+        "slika": "strumica-spomen-kukja-0.jpg",
+        "slikaPotpis": "METOKARA, CC BY-SA 3.0",
+        "koordinate": {
+          "lat": 41.441697,
+          "lng": 22.639282
+        }
+      },
+      {
+        "id": "stip-spomen-kukja-na-slavco-stojmenski",
+        "mesto": "Штип",
+        "naziv": "Спомен-куќа на Славчо Стојменски",
+        "nazivEn": "Memorial House of Slavčo Stojmenski",
+        "vrsta": "spomen-kuca",
+        "drzava": "Macedonia",
+        "izvor": "https://zavodimuzejstip.mk/en/memorial-house-of-slavcho-stojmenski/",
+        "priblizno": true,
+        "opis": {
+          "sh": "Kuća porodice narodnog heroja Slavča Stojmenskog, otvorena kao memorijalni muzej 1981. i obnovljena 2017.",
+          "en": "The family house of People’s Hero Slavčo Stojmenski, opened as a memorial museum in 1981 and renovated in 2017."
+        },
+        "slika": "stip-P3146900-1.jpg",
+        "slikaPotpis": "Завод и музеј Штип",
+        "koordinate": {
+          "lat": 41.73747,
+          "lng": 22.19359
+        }
+      },
+      {
+        "id": "nikiforovo-spomen-dom-cede-filipovski-dame",
+        "mesto": "Никифорово",
+        "naziv": "Спомен-дом „Чеде Филиповски Даме“",
+        "nazivEn": "Čede Filipovski Dame Memorial Hall",
+        "vrsta": "spomen-kuca",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "priblizno": true,
+        "adresa": "На местото на неговата родна куќа; во дворот е бистата",
+        "opis": {
+          "sh": "Dom na mestu rodne kuće [Čede Filipovskog Dame](Q2616850), sa istorijskom postavkom na spratu.",
+          "en": "A hall on the site of the birthplace of [Čede Filipovski Dame](Q2616850), with a historical exhibition upstairs."
+        },
+        "koordinate": {
+          "lat": 41.6769,
+          "lng": 20.775
+        }
+      },
+      {
+        "id": "debreste-spomen-cesma-na-padnatite-borci",
+        "mesto": "Дебреште",
+        "naziv": "Спомен-чешма на паднатите борци",
+        "nazivEn": "Memorial Fountain to Fallen Fighters",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "priblizno": true,
+        "adresa": "Центар на селото",
+        "opis": {
+          "sh": "Česma nosi mramornu skulpturu sa imenima palih boraca iz sela.",
+          "en": "The fountain carries a marble sculpture with the names of fallen fighters from the village."
+        },
+        "koordinate": {
+          "lat": 41.47899,
+          "lng": 21.3271
+        }
+      },
+      {
+        "id": "velgosti-spomen-cesma-sveti-ilija",
+        "mesto": "Велгошти",
+        "naziv": "Спомен-чешма „Свети Илија“",
+        "nazivEn": "Sveti Ilija Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "priblizno": true,
+        "adresa": "Месност Свети Илија, во близина на селото",
+        "opis": {
+          "sh": "Posvećeno sukobima stanovnika i studenata iz Ohrida sa jugoslovenskom žandarmerijom 2. avgusta 1940. i bugarskom policijom 2. avgusta 1941.",
+          "en": "Dedicated to clashes of residents and students from Ohrid with the Yugoslav gendarmerie on 2 August 1940 and the Bulgarian police on 2 August 1941."
+        },
+        "koordinate": {
+          "lat": 41.13256,
+          "lng": 20.83733
+        }
+      },
+      {
+        "id": "sedlarevo-spomen-cesma-od-nob",
+        "mesto": "Седларево",
+        "naziv": "Спомен-чешма од НОБ",
+        "nazivEn": "WWII Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "priblizno": true,
+        "adresa": "Околу 1.500 метри североисточно од селото",
+        "opis": {
+          "sh": "Posvećeno borbama partizanskih jedinica sa balističkim formacijama u ovom kraju.",
+          "en": "Dedicated to battles between Partisan units and Ballist formations in this area."
+        },
+        "koordinate": {
+          "lat": 41.88251,
+          "lng": 21.12904
+        }
+      },
+      {
+        "id": "konsko-memorijalen-muzej",
+        "mesto": "Конско",
+        "naziv": "Меморијален музеј",
+        "nazivEn": "Memorial Museum",
+        "vrsta": "muzej",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Училишна зграда",
+        "opis": {
+          "sh": "Muzejska postavka o ilindenskom periodu i NOB-u u ovom kraju; preko puta je podignuta spomen-šuma.",
+          "en": "A museum exhibition on the Ilinden period and the WWII struggle in this area; a memorial grove was planted across the road."
+        }
+      },
+      {
+        "id": "gorno-kolicani-spomen-uciliste",
+        "mesto": "Горно Количани",
+        "naziv": "Спомен-училиште на Штабот на 12. македонска бригада",
+        "nazivEn": "Memorial School of the 12th Macedonian Brigade HQ",
+        "vrsta": "spomen-kuca",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Старо училиште",
+        "opis": {
+          "sh": "U staroj školi je izrađen plan za oslobođenje Skoplja u jesen 1944.",
+          "en": "The plan for the liberation of Skopje was prepared in the old school in the autumn of 1944."
+        }
+      },
+      {
+        "id": "skopje-memorijalen-muzej-na-pk-kpj",
+        "mesto": "Скопје",
+        "naziv": "Меморијален музеј на Покраинскиот комитет на КПЈ за Македонија",
+        "nazivEn": "CPY Provincial Committee for Macedonia Museum",
+        "vrsta": "muzej",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Кај Бит-пазар; куќата е преместена од ул. Севастополска 25",
+        "opis": {
+          "sh": "Kuća u kojoj je radio Pokrajinski komitet KPJ za Makedoniju tokom priprema ustanka.",
+          "en": "The house used by the CPY Provincial Committee for Macedonia during preparations for the uprising."
+        }
+      },
+      {
+        "id": "labunista-spomen-cesma-na-padnatite-borci",
+        "mesto": "Лабуништа",
+        "naziv": "Спомен-чешма на паднатите борци и жртвите на фашистичкиот терор",
+        "nazivEn": "Memorial Fountain to Fallen Fighters and Victims of Fascist Terror",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "opis": {
+          "sh": "Posvećeno devetnaestorici palih boraca i žrtava iz sela.",
+          "en": "Dedicated to nineteen fallen fighters and victims from the village."
+        }
+      },
+      {
+        "id": "podvis-spomen-cesma-na-okoliskiot-komitet",
+        "mesto": "Подвис",
+        "naziv": "Спомен-чешма на Околискиот комитет на КПМ",
+        "nazivEn": "Memorial Fountain to the CPM District Committee",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "opis": {
+          "sh": "Posvećeno osnivanju prvog Okružnog komiteta KPM za Kičevo 15. juna 1943.",
+          "en": "Dedicated to the founding of the first CPM District Committee for Kičevo on 15 June 1943."
+        }
+      },
+      {
+        "id": "skopje-kacanicki-pat-spomen-cesma",
+        "mesto": "Скопје (Качанички пат)",
+        "naziv": "Спомен-чешма на Првиот скопски партизански одред",
+        "nazivEn": "First Skopje Partisan Detachment Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Лево од патот Скопје–Качаник, пред тунелот",
+        "opis": {
+          "sh": "Podignuto blizu mesta na kome su borci odreda položili zakletvu 1941.",
+          "en": "Erected near the place where the detachment’s fighters took their oath in 1941."
+        }
+      },
+      {
+        "id": "gevgelija-toplik-spomen-cesma",
+        "mesto": "Гевгелија (Топлик)",
+        "naziv": "Спомен-чешма „Топлик“",
+        "nazivEn": "Toplik Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Околу 2 километра северозападно од Гевгелија",
+        "opis": {
+          "sh": "Odavde je grupa partizana iz Đevđelije i Bogdanaca 26. aprila 1943. krenula ka Kožufu, gde je nastao odred „Sava Mihajlov“.",
+          "en": "From here a group of Partisans from Gevgelija and Bogdanci set out for Kožuf on 26 April 1943, where the Sava Mihajlov Detachment was formed."
+        }
+      },
+      {
+        "id": "stari-gornicet-spomen-cesma-bratstvo-i-edinstvo",
+        "mesto": "Стари Горничет",
+        "naziv": "Спомен-чешма „Братство и единство“",
+        "nazivEn": "Brotherhood and Unity Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "opis": {
+          "sh": "Posvećeno saradnji makedonske i crnogorske omladine uoči Drugog svetskog rata.",
+          "en": "Dedicated to cooperation between Macedonian and Montenegrin youth on the eve of the Second World War."
+        }
+      },
+      {
+        "id": "kajmakcalan-spomen-cesma-na-7-brigada",
+        "mesto": "Кајмакчалан",
+        "naziv": "Спомен-чешма на Седмата македонска ударна бригада",
+        "nazivEn": "7th Macedonian Shock Brigade Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf"
+      },
+      {
+        "id": "ovca-reka-spomen-cesma-na-dime-pop-atanasov",
+        "mesto": "Кавадарци (Овча Река)",
+        "naziv": "Спомен-чешма на Диме Поп-Атанасов",
+        "nazivEn": "Memorial Fountain to Dime Pop-Atanasov",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Месност Овча Река, југоисточно од Градот",
+        "opis": {
+          "sh": "Posvećeno partizanu iz Kavadaraca, poginulom 13. jula 1941. kod Gornjeg Disana.",
+          "en": "Dedicated to a Partisan from Kavadarci, killed near Gorni Disan on 13 July 1941."
+        }
+      },
+      {
+        "id": "ovca-reka-spomen-cesma-na-zakletvata",
+        "mesto": "Кавадарци (Овча Река)",
+        "naziv": "Спомен-чешма на партизанската заклетва",
+        "nazivEn": "Partisan Oath Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Околу 2 километра западно од чешмата на Диме Поп-Атанасов",
+        "opis": {
+          "sh": "Podignuto blizu mesta na kome su partizani iz Tikveša položili zakletvu 26. septembra 1941.",
+          "en": "Erected near the place where Partisans from Tikveš took their oath on 26 September 1941."
+        }
+      },
+      {
+        "id": "kratovo-lisec-spomen-cesma",
+        "mesto": "Кратово (Лисец)",
+        "naziv": "Спомен-чешма „Лисец“",
+        "nazivEn": "Lisec Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Месност Лисец (Тромеѓа)",
+        "opis": {
+          "sh": "Posvećeno borbama tokom Majske ofanzive 1944. i palim borcima.",
+          "en": "Dedicated to the battles of the May Offensive of 1944 and to the fallen fighters."
+        }
+      },
+      {
+        "id": "prilep-ridot-spomen-cesma",
+        "mesto": "Прилеп (Ридот)",
+        "naziv": "Спомен-чешма на паднатите борци и Борка Талески",
+        "nazivEn": "Memorial Fountain to Fallen Fighters and Borka Taleski",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Населба Ридот"
+      },
+      {
+        "id": "staro-selo-tetovo-spomen-cesma-krstosnica",
+        "mesto": "Старо Село (Тетовско)",
+        "naziv": "Спомен-чешма на паднатите војници и борци",
+        "nazivEn": "Memorial Fountain to Fallen Soldiers and Fighters",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Десно од патот, на крстосницата пред селото",
+        "opis": {
+          "sh": "Posvećeno poginulima iz sela u Prvom svetskom ratu i NOB-u.",
+          "en": "Dedicated to villagers killed in the First World War and the WWII Partisan struggle."
+        }
+      },
+      {
+        "id": "staro-selo-tetovo-spomen-cesma-od-nob",
+        "mesto": "Старо Село (Тетовско)",
+        "naziv": "Спомен-чешма од НОБ",
+        "nazivEn": "WWII Memorial Fountain",
+        "vrsta": "spomen-cesma",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Горен крај на селото"
+      }
+    ],
+    "napomene": [
+      "Tačka kuće Stiva Naumova je iz Google linka na sajtu bitoljskog muzeja; adresa je danas Peco Božinovski 11 (u knjizi Prespa 11).",
+      "Spomen-kuća Mučeta: tačka fotografije sa Commons-a.",
+      "Planinarski dom na Malom Gotenu i škola u Slivovim Anovima nisu upisani: spomen je samo ploča, odnosno ime škole. Spomen-šume na Lopušniku i kod Bolna nemaju određeno mesto.",
+      "Imenik palih boraca u drugom delu knjige nema spomenike."
+    ],
+    "dilema": [
+      "Knjiga beleži stanje do 1975–1986: opstanak muzeja u Konskom i Gornjem Količanu, muzeja PK KPJ kod Bit-pazara i česama bez lokacije nije potvrđen.",
+      "Česma u Ridotu je već 1986. bila u ruševnom stanju.",
+      "Kuća Slavča Stojmenskog u Štipu nema adresu na sajtu muzeja; tačka je centar grada.",
+      "Spomen-česma u Raštešu može biti isti objekat kao rastes-spomenik-na-nob."
+    ]
+  },
+  {
+    "odluka": "trajkovski-1986-grobovi-list-56-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "Pročitan poslednji grobni list knjige (jedinice 62–78): šest novih zapisa; pojedinačni grobovi u Oktisima, Zbaždima i Strumici nisu unošeni.",
+    "izvori": [
+      "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf"
+    ],
+    "noviZapisi": [
+      {
+        "id": "kuklis-spomen-kosturnica",
+        "mesto": "Куклиш",
+        "naziv": "Спомен-костурница",
+        "nazivEn": "Memorial Ossuary",
+        "vrsta": "spomenik",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "priblizno": true,
+        "autor": "Mile Iliev & Kostadin Stamboliev",
+        "opis": {
+          "sh": "Kompleks sa zajedničkom kriptom i tri betonske piramide, simbolima tri razdoblja: revolucionarnog pokreta, Balkanskih ratova i NOB-a.",
+          "en": "A complex with a shared crypt and three concrete pyramids symbolising three periods: the revolutionary movement, the Balkan Wars and the WWII Partisan struggle."
+        },
+        "koordinate": {
+          "lat": 41.4054,
+          "lng": 22.66335
+        }
+      },
+      {
+        "id": "dolni-balvan-spomen-grobnica",
+        "mesto": "Долни Балван",
+        "naziv": "Спомен-гробница на стреланите жители",
+        "nazivEn": "Memorial Tomb of Executed Villagers",
+        "vrsta": "groblje",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "priblizno": true,
+        "adresa": "Центар на селото",
+        "opis": {
+          "sh": "Posvećeno žiteljima koje su nemački okupatori streljali 14. oktobra 1944.",
+          "en": "Dedicated to villagers shot by the German occupiers on 14 October 1944."
+        },
+        "koordinate": {
+          "lat": 41.80457,
+          "lng": 22.20237
+        }
+      },
+      {
+        "id": "tetovo-partizanski-grobista",
+        "mesto": "Тетово",
+        "naziv": "Партизански гробишта",
+        "nazivEn": "Partisan Cemetery",
+        "vrsta": "spomen-groblje",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Градски гробишта",
+        "opis": {
+          "sh": "Uređena parcela sa 43 groba palih boraca i zaplenjenim nemačkim topom.",
+          "en": "A landscaped plot with 43 graves of fallen fighters and a captured German gun."
+        }
+      },
+      {
+        "id": "zbazdi-spomen-grobnica",
+        "mesto": "Збажди",
+        "naziv": "Спомен-гробница на Милена Драшковиќ и Јозеф Подгорник",
+        "nazivEn": "Memorial Tomb of Milena Drašković and Jozef Podgornik",
+        "vrsta": "groblje",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Селски гробишта",
+        "opis": {
+          "sh": "Posvećeno borcima Prve makedonsko-kosovske brigade, poginulim 23. juna 1944.",
+          "en": "Dedicated to fighters of the First Macedonian-Kosovo Brigade killed on 23 June 1944."
+        }
+      },
+      {
+        "id": "sudik-spomen-grobnica",
+        "mesto": "Судиќ",
+        "naziv": "Спомен-гробница на борците од 14. македонска бригада",
+        "nazivEn": "Memorial Tomb of 14th Macedonian Brigade Fighters",
+        "vrsta": "groblje",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "opis": {
+          "sh": "Posvećeno dvanaestorici boraca poginulih u završnim borbama za oslobođenje Makedonije.",
+          "en": "Dedicated to twelve fighters killed in the final battles for the liberation of Macedonia."
+        }
+      },
+      {
+        "id": "doljani-stip-spomen-grobnica",
+        "mesto": "Дољани (Штипско)",
+        "naziv": "Спомен-гробница на четворицата активисти",
+        "nazivEn": "Memorial Tomb of Four Activists",
+        "vrsta": "groblje",
+        "drzava": "Macedonia",
+        "izvor": "https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf",
+        "adresa": "Селски гробишта",
+        "opis": {
+          "sh": "Posvećeno aktivistima iz sela koje su bugarski okupatori streljali 3. avgusta 1944.",
+          "en": "Dedicated to village activists shot by the Bulgarian occupiers on 3 August 1944."
+        }
+      }
+    ],
+    "dilema": [
+      "Grobnica u porti Svetog Atanasija u Bogomili može biti jedan od tri postojeća zapisa u selu.",
+      "Opstanak posle 1986. nije proveren."
+    ]
+  },
+  {
+    "odluka": "dopuna-novi-pazar-i-okolina-2026-12-24",
+    "datum": "2026-12-24",
+    "ishod": "27 dopunjenih, 2 novih, 2 spojenih",
+    "izvori": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=55",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=56",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=57",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=58",
+      "https://web.archive.org/web/2026/https://www.xiwl.com/w/index.php/Novi_Pazar",
+      "https://web.archive.org/web/2026/https://www.xiwl.com/w/index.php/Sjenica",
+      "https://www.openstreetmap.org/node/13110670701",
+      "https://www.openstreetmap.org/way/45902829",
+      "https://www.planplus.rs/osnovna-skola-rifat-burdzevic-trso/33641",
+      "https://www.radiostoplus.com/igraliste-u-ulici-palih-boraca-ne-rusi-se-spomenik-i-ne-seku-borovi/"
+    ],
+    "izmene": {
+      "novi-pazar-spomenik-borcima-nob-a": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.139128,
+            "lng": 20.517229
+          },
+          "adresa": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.1387693,
+            "lng": 20.5177757
+          },
+          "adresa": "Gradski park"
+        }
+      },
+      "novi-pazar-spomenik-streljanima": {
+        "pre": {
+          "adresa": null,
+          "natpis": null,
+          "opis": null
+        },
+        "posle": {
+          "adresa": "Ulica Palih boraca, kod dečjeg igrališta",
+          "natpis": "Спомен на овде пресечене животе Мања Чворовића, Рада Петровића, Рамиза Коце, Мехе Алибашића...",
+          "opis": {
+            "sh": "Na mestu gde su fašisti streljali grupu aktivista narodnooslobodilačkog pokreta. Obnovljen je kad je oko njega uređeno dečje igralište.",
+            "en": "On the spot where fascists shot a group of resistance activists. It was renovated when a playground was laid out around it."
+          }
+        }
+      },
+      "novi-pazar-bista-rifata-burdzovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.14069,
+            "lng": 20.51806
+          },
+          "priblizno": true,
+          "adresa": null,
+          "posveta": "Rifat Burdžović"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.133774,
+            "lng": 20.51745
+          },
+          "priblizno": null,
+          "adresa": "U parku Osnovne škole „Rifat Burdžević Tršo“, Oslobođenja 103",
+          "posveta": [
+            "Q11158833"
+          ]
+        }
+      },
+      "novi-pazar-bista-sime-karamarkovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.14069,
+            "lng": 20.51806
+          },
+          "priblizno": true,
+          "adresa": null,
+          "nazivEn": null,
+          "posveta": "Sime Karamarkovića"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.13881,
+            "lng": 20.517177
+          },
+          "priblizno": null,
+          "adresa": "Gradski park",
+          "nazivEn": "Bust of Sima Karamarković",
+          "posveta": "Sima Karamarković, učitelj i partizan, streljan 1942."
+        }
+      },
+      "novi-pazar-bista-stanke-radovanovic": {
+        "pre": {
+          "adresa": null,
+          "posveta": "Stanka Radovanović"
+        },
+        "posle": {
+          "adresa": "Ispred osnovne škole koja je nosila njeno ime",
+          "posveta": "Stanka Radovanović, partizanka Kopaoničkog odreda, streljana 1944."
+        }
+      },
+      "osaonica-bista-aleksandra-petrovica": {
+        "pre": {
+          "adresa": null,
+          "posveta": "Aleksandar Petrović"
+        },
+        "posle": {
+          "adresa": "U parku osnovne škole u kojoj je učiteljevao",
+          "posveta": "Aleksandar Petrović, učitelj i partizan, ubijen 1942."
+        }
+      },
+      "pope-spomenik": {
+        "pre": {
+          "naziv": "Spomenik",
+          "nazivEn": "Monument",
+          "godina": null,
+          "adresa": null,
+          "posveta": null
+        },
+        "posle": {
+          "naziv": "Spomenik Stanislavu Đokoviću",
+          "nazivEn": "Monument to Stanislav Đoković",
+          "godina": "1950",
+          "adresa": "U parku škole",
+          "posveta": "Stanislav Đoković, borac Prve proleterske brigade, poginuo na Kupresu."
+        }
+      },
+      "postenje-spomenik-palim-borcima": {
+        "pre": {
+          "godina": null,
+          "posveta": null,
+          "natpis": null
+        },
+        "posle": {
+          "godina": "1950",
+          "posveta": "Omladinci Branislav Bakračević i Drago Kučević, poginuli 1943.",
+          "natpis": "Својом херојском смрћу 1943. године омладинци Бранислав Бакрачевић и Драго Кучевић обележили су пут нашој омладини којим она данас непобедиво корача у изградњи социјалистичке домовине."
+        }
+      },
+      "dezeva-spomenik-palim-borcima-i-zrtvama-fasisticko": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno boracima i žrtvama fašizma; u Deževi ih je palo trideset sedam.",
+            "en": "Dedicated to fighters and victims of fascism; thirty-seven of them died in Deževa."
+          }
+        }
+      },
+      "lukare-spomenik-palim-borcima": {
+        "pre": {
+          "naziv": "Spomenik palim borcima",
+          "nazivEn": "Monument to Fallen Fighters",
+          "posveta": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima Druge proleterske divizije",
+          "nazivEn": "Monument to the Fallen Fighters of the 2nd Proletarian Division",
+          "posveta": [
+            "Q2332554"
+          ]
+        }
+      },
+      "rajetice-spomen-cesma": {
+        "pre": {
+          "posveta": null,
+          "natpis": null
+        },
+        "posle": {
+          "posveta": [
+            "Q2332554"
+          ],
+          "natpis": "На овом месту 2. августа 1944. године делови II пролетерске дивизије НОВЈ уништили су једну немачку јединицу на путу из Црне Горе за Србију."
+        }
+      },
+      "madjare-spomenik-streljanima": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": "Četiri zarobljena partizana koje su Nemci streljali 1944."
+        }
+      },
+      "tutin-bista-bogoljuba-cukulica": {
+        "pre": {
+          "naziv": "Bista Bogoljuba Čukulića",
+          "nazivEn": "Bust of Bogoljub Čukulić",
+          "posveta": "Bogoljub Čukulić"
+        },
+        "posle": {
+          "naziv": "Bista Bogoljuba Čukića",
+          "nazivEn": "Bust of Bogoljub Čukić",
+          "posveta": [
+            "Q12749094"
+          ]
+        }
+      },
+      "kuca-narodnog-heroja-bogoljub-cukic": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": [
+            "Q12749094"
+          ]
+        }
+      },
+      "kuca-narodnog-heroja-jezdimir-lovic": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": [
+            "Q61125383"
+          ]
+        }
+      },
+      "gornje-lopize-spomen-kuca": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": [
+            "Q61125383"
+          ]
+        }
+      },
+      "krajinovice-bista-rifata-burdzovica": {
+        "pre": {
+          "adresa": null,
+          "posveta": "Rifat Burdžović"
+        },
+        "posle": {
+          "adresa": "Ispred osnovne škole",
+          "posveta": [
+            "Q11158833"
+          ]
+        }
+      },
+      "sjenica-spomen-kosturnica": {
+        "pre": {
+          "autor": "M. Tomić"
+        },
+        "posle": {
+          "autor": "M. Tomić & D. Pavlović"
+        }
+      },
+      "raska-bista-predraga-vilimonovica": {
+        "pre": {
+          "adresa": null,
+          "posveta": "Predrag Vilimonović"
+        },
+        "posle": {
+          "adresa": "U zgradi Doma",
+          "posveta": "Predrag Vilimonović, učitelj i komandant Kopaoničkog partizanskog odreda, streljan u Jajincima 1942."
+        }
+      },
+      "beoci": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Spomenik ustanku, na mestu gde su aktivisti KPJ 13. jula 1941. odlučili da formiraju Kopaonički partizanski odred.",
+            "en": "Monument to the uprising, on the spot where Communist Party activists decided on 13 July 1941 to form the Kopaonik Partisan Detachment."
+          }
+        }
+      },
+      "zarevo-spomenik-zrtvama-fasistickog-terora": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Na spomeniku su imena četvorice rodoljuba ubijenih u novembru 1943.",
+            "en": "It bears the names of four patriots killed in November 1943."
+          }
+        }
+      },
+      "rajetice-kameni-beleg": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Na mestu borbe Druge proleterske divizije na padinama Rogozne u avgustu 1944, u kojoj je poginula grupa boraca.",
+            "en": "On the slopes of Rogozna, where the 2nd Proletarian Division fought in August 1944 and a group of its fighters fell."
+          }
+        }
+      },
+      "baljevac-kameni-beleg-na-jarandolskom-brdu": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": "Svetko Kačar, politički komesar Četvrte krajiške brigade, poginuo ovde 29. marta 1944."
+        }
+      },
+      "rakovac-spomenik-na-zajednickoj-grobnici-u-ataru-r": {
+        "pre": {
+          "godina": null
+        },
+        "posle": {
+          "godina": "1955"
+        }
+      },
+      "krstac-spomen-cesma": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": "Milorad Jovanović, učesnik NOP-a, ubijen u logoru."
+        }
+      },
+      "krajinovice-kameni-beleg-s-natpisom": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "O fašističkom zločinu nad meštanima 19. juna 1944.",
+            "en": "Recalls the fascist crime against the villagers on 19 June 1944."
+          }
+        }
+      },
+      "cedovo-kameni-beleg-na-lupoglavu-s-natpisom-da-je": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Na mestu prve ustaničke borbe u sjeničkom kraju, decembra 1941.",
+            "en": "On the site of the first battle of the uprising in the Sjenica area, December 1941."
+          }
+        }
+      }
+    },
+    "noviZapisi": [
+      "pozega-novi-pazar-spomenik-ramizu-koci",
+      "sjenica-bista-jezdimira-lovica"
+    ],
+    "spojeni": {
+      "pope-spomenik-stanislavu-djokovicu": {
+        "u": "pope-spomenik",
+        "zapis": {
+          "id": "pope-spomenik-stanislavu-djokovicu",
+          "mesto": "Pope",
+          "naziv": "Spomenik Stanislavu Đokoviću",
+          "godina": "1950",
+          "posveta": "Stanislavu Đokoviću",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia"
+        }
+      },
+      "postenje-spomenik-palim-1941-1945": {
+        "u": "postenje-spomenik-palim-borcima",
+        "zapis": {
+          "id": "postenje-spomenik-palim-1941-1945",
+          "mesto": "Postenje",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1950",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "natpis": "Својом херојском смрћу 1943.године омладинци Бранислав Бакрачевић и Драго Кучевић обележили су пут нашој омладини којим она данас непобедиво корача у изградњи социјалистичке домовине."
+        }
+      }
+    },
+    "dokaz": {
+      "novi-pazar-spomenik-borcima-nob-a": "Tačka OSM čvora i tačka na Partisan Memorials Wiki slažu se na oko 15 m, a naša ranija bila je oko 50 m severnije.",
+      "novi-pazar-bista-rifata-burdzovica": "Knjiga: u parku škole koja nosi njegovo ime; tačka škole sa PlanPlusa slaže se sa OSM adresom Oslobođenja 103.",
+      "novi-pazar-bista-sime-karamarkovica": "Knjiga i wiki: u parku; gradski park ima oko 2,5 ha, pa je dovoljna njegova sredina.",
+      "pope-spomenik": "Izvorna wiki stranica zapisa zove se „Monument to Stanislav Đoković“, a knjiga u Popama navodi samo taj spomenik.",
+      "tutin-bista-bogoljuba-cukulica": "Knjiga piše Čukulić, ali biografija (rudar Trepče, Kopaonički odred, poginuo avgusta 1943) odgovara narodnom heroju Bogoljubu Čukiću."
+    },
+    "dilema": {
+      "postenje-spomenik-palim-borcima": "Spojeno po istom selu i nazivu: knjiga navodi samo jedan spomenik, a OSM tačka je oko 1 km severno od centra sela. Nije potvrđeno fotografijom.",
+      "kuca-narodnog-heroja-bogoljub-cukic": "Vikipedija bez izvora navodi da je kuća srušena krajem 20. veka i daje drugu tačku (42.883973, 20.358136). Stanje i tačka nisu menjani.",
+      "pope-spomenik": "Knjiga za pogibiju na Kupresu navodi 1941, a borbe Prve proleterske na Kupresu bile su 1942; godina pogibije zato nije upisana.",
+      "novi-pazar-bista-stanke-radovanovic": "Nije utvrđeno koja današnja škola je nosila njeno ime.",
+      "pozega-novi-pazar-spomenik-ramizu-koci": "Tačka je jedina škola u OSM-u kod sela, bez imena; zato ostaje približna.",
+      "sjenica-bista-jezdimira-lovica": "Knjiga i wiki navode samo „u parku“, a u centru ima više parkova."
+    },
+    "granice": [
+      "Partisan Memorials Wiki je 24.12.2026. vraćao grešku servera; stranice Deževe, Popa, Rajetića i Raške nisu pročitane ni u arhivi.",
+      "Commons nema nove slobodne fotografije za ove spomenike; jedina fotografija streljanima ima bager u prvom planu.",
+      "Postojanje bista danas nije potvrđeno."
+    ]
   }
 ]
