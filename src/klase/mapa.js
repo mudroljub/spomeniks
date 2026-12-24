@@ -3,7 +3,21 @@ import {dajOznaku, promene} from '../utils/oznake.js'
 import Raspored from '../utils/raspored.js'
 import {vaznostSpomenika} from '../utils/vaznost.js'
 
+const link = (adresa, ime) => `© <a href="${adresa}" target="_blank" rel="noopener">${ime}</a>`
+
+// Navod traže licence podloga; prikazuje ga legenda, jer bi na dnu mape bio ispod trake sa fotografijama.
+export const autoriMape = [
+  '© Esri, National Geographic, DeLorme, NAVTEQ, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, iPC',
+  [
+    link('https://www.stadiamaps.com/', 'Stadia Maps'),
+    link('https://www.stamen.com/', 'Stamen Design'),
+    link('https://openmaptiles.org/', 'OpenMapTiles'),
+    link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'),
+  ].join(' '),
+]
+
 const konfigMape = {
+  attributionControl: false,
   zoom: 7,
   minZoom: 6,
   center: [44.341667, 17.269444],
@@ -147,13 +161,11 @@ if (['localhost', '127.0.0.1'].includes(location.hostname)) {
 const ucitajTokomPrevlacenja = {updateWhenIdle: false}
 
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}', {
-  attribution: 'Tiles &copy; Esri &mdash; National Geographic, Esri, DeLorme, NAVTEQ, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, iPC',
   maxZoom: 12,
   ...ucitajTokomPrevlacenja,
 }).addTo(mapa)
 
 L.tileLayer('https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://www.stamen.com/" target="_blank">Stamen Design</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   minZoom: 13,
   maxZoom: 18,
   className: 'izbliza',

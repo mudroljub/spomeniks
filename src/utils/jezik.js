@@ -107,6 +107,7 @@ const tekstovi = {
   groblje: {sh: 'Groblje', en: 'Cemetery'},
   muzej: {sh: 'Muzej', en: 'Museum'},
   legenda: {sh: 'Legenda', en: 'Legend'},
+  autoriMape: {sh: 'Autori mape', en: 'Map credits'},
   grupaVrste: {sh: 'Vrsta', en: 'Type'},
   objasnjenjaVrsta: {sh: 'Šta znače vrste', en: 'What the types mean'},
   opisiVrsta: {

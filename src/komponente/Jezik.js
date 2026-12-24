@@ -13,9 +13,17 @@ class Jezik extends HTMLElement {
           font: bold 12px system-ui, sans-serif;
           height: 44px;
           width: 44px;
-          left: 10px;
           padding: 0;
-          top: calc(112px + var(--vrh));
+          right: 10px;
+          top: calc(10px + var(--ispod-pretrage));
+        }
+
+        @media (min-width: 600px) {
+          #jezik {
+            left: 10px;
+            right: auto;
+            top: calc(112px + var(--ispod-pretrage));
+          }
         }
       </style>
       <button class="ikonica" id="jezik" title="${drugi === 'sh' ? 'Srpskohrvatski' : 'English'}">${drugi.toUpperCase()}</button>

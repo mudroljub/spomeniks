@@ -1,5 +1,5 @@
 // @ts-check
-import {mapa} from '../klase/mapa.js'
+import {mapa, autoriMape} from '../klase/mapa.js'
 import {stilPanela, upravljajPanelom} from '../utils/ui.js'
 import {t} from '../utils/jezik.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
@@ -142,6 +142,19 @@ style.textContent = `
     }
   }
 
+  .autori-mape {
+    border-top: 1px solid #ddd;
+    color: #666;
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 16px 0 0;
+    padding-top: 10px;
+  }
+
+  .autori-mape a {
+    color: inherit;
+  }
+
   button:focus-visible {
     outline: 2px solid var(--boja);
     outline-offset: 2px;
@@ -182,6 +195,7 @@ export default class Legenda extends HTMLElement {
       <div class="sadrzaj">
         ${grupa([t('grupaVrste'), vrste, 'vrste'])}
         <div class="male-grupe">${maleGrupe.map(grupa).join('')}</div>
+        <p class="autori-mape">${t('autoriMape')}: ${autoriMape.join('<br>')}</p>
       </div>
     `
     this.panel.querySelector('header button').addEventListener('click', () => this.prikazi(false))

@@ -10,7 +10,8 @@ style.textContent = `
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    left: 60px;
+    left: 10px;
+    pointer-events: none;
     position: absolute;
     right: 10px;
     top: calc(10px + var(--vrh));
@@ -99,7 +100,14 @@ style.textContent = `
   }
 
   polje-pretraga .rezultat {
-    flex-basis: 100%;
+    flex-basis: calc(100% - 104px);
+    margin-left: 52px;
+  }
+
+  /* Prazan deo okvira propušta dodir do mape i dugmeta za jezik. */
+  polje-pretraga > :not(.rezultat),
+  polje-pretraga .rezultat > span {
+    pointer-events: auto;
   }
 
   polje-pretraga .rezultat > span {
@@ -126,6 +134,11 @@ style.textContent = `
     polje-pretraga {
       left: auto;
       width: 400px;
+    }
+
+    polje-pretraga .rezultat {
+      flex-basis: 100%;
+      margin-left: 0;
     }
   }
 `

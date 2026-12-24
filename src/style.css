@@ -3,6 +3,13 @@
   --visina-slajdera: 82px;
   --vrh: env(safe-area-inset-top, 0px);
   --dno: env(safe-area-inset-bottom, 0px);
+  --ispod-pretrage: calc(var(--vrh) + 50px);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --ispod-pretrage: var(--vrh);
+  }
 }
 
 html, body, #mapa {
@@ -46,7 +53,7 @@ h1 {
 }
 
 .leaflet-control-container {
-  top: var(--vrh);
+  top: var(--ispod-pretrage);
   position: absolute;
 }
 
@@ -90,8 +97,8 @@ h1 {
 }
 
 #dugmad-dole prijava-spomenika {
-  bottom: 52px;
-  left: 108px;
+  bottom: 104px;
+  left: 0;
   position: absolute;
 }
 
