@@ -38,6 +38,7 @@ const fajlovi = [
   'src/komponente/Ruta.js',
   'src/komponente/Slajder.js',
   'src/komponente/Slika.js',
+  'src/komponente/UvecanaSlika.js',
   'src/utils/helpers.js',
   'src/utils/clanci.js',
   'src/utils/ikonice.js',

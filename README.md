@@ -24,9 +24,3 @@ MOBILNA APLIKACIJA
 - objaviti vraćeni zeleni logo na sajtu i koristiti zeleni logo u Android izdanjima do dalje odluke. [Beleška o logotipu](docs/ANDROID_APLIKACIJA.md#početni-ekran)
 
 ## Utisci testera
-
-Saša Lukić:
-Meni je otvaranje fotografija nezgodno, tu bih uveo da kad se klikne na nju da iskoči recimo popup sa uvećanom fotografijom ili tome slično. 
-
-Marko Stojanovic:
-ne kapiram sta je ovo u dnu i kako biras ovo sto se vidi slike

@@ -8,6 +8,7 @@ import {uRuti, dodajURutu, ukloniIzRute, promeneRute} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
 import {prijavaUrl} from '../utils/prijava.js'
 import {clanakSpomenika} from '../utils/clanci.js'
+import UvecanaSlika from './UvecanaSlika.js'
 
 const style = document.createElement('style')
 style.textContent = `
@@ -201,6 +202,20 @@ style.textContent = `
     overflow: hidden;
     position: relative;
     width: 100%;
+  }
+
+  #uvecaj {
+    background: none;
+    border: none;
+    cursor: zoom-in;
+    display: block;
+    height: 100%;
+    padding: 0;
+    width: 100%;
+  }
+
+  #uvecaj:focus-visible {
+    outline-offset: -2px;
   }
 
   img {
@@ -402,7 +417,8 @@ export default class Detalji extends HTMLElement {
     this.posvete = {}
 
     this.attachShadow({mode: 'open'})
-    this.shadowRoot.append(style, this.panel)
+    this.uvecanaSlika = new UvecanaSlika()
+    this.shadowRoot.append(style, this.panel, this.uvecanaSlika)
     upravljajPanelom(this.panel, () => mapa.fire('izbor', {marker: null}),
       () => nazivSpomenika(this.marker?.spomen || {}), () => mapa.getContainer())
 
@@ -481,7 +497,7 @@ export default class Detalji extends HTMLElement {
         </p>
         ${spomen.slika ? `
           <figure class="slika" ${Number(spomen.slikaOdnos) > 0 ? `style="aspect-ratio: ${Number(spomen.slikaOdnos)}"` : ''}>
-            <img src="${escapeHtml(spomen.slika)}" alt="" onerror="this.parentNode.remove()">
+            <button id="uvecaj" aria-label="${t('uvecajSliku')}"><img src="${escapeHtml(spomen.slika)}" alt="" onerror="this.closest('figure').remove()"></button>
             ${spomen.slikaPotpis ? `<figcaption>${t('foto')}: ${izvorSlike ? `<a href="${escapeHtml(izvorSlike)}" target="_blank">${potpis}</a>` : potpis}</figcaption>` : ''}
           </figure>
         ` : ''}
@@ -499,6 +515,11 @@ export default class Detalji extends HTMLElement {
     this.panel.querySelector('#dopuna').addEventListener('click', () => {
       location.href = prijavaUrl(spomen)
     })
+    this.panel.querySelector('#uvecaj')?.addEventListener('click', () => this.uvecanaSlika.prikazi({
+      slika: spomen.slika,
+      naziv: nazivSpomenika(spomen),
+      potpis: spomen.slikaPotpis ? `${t('foto')}: ${spomen.slikaPotpis}` : '',
+    }))
     this.panel.querySelector('#nazad')?.addEventListener('click', () => mapa.fire('otvoriRutu'))
     this.panel.querySelectorAll('[data-oznaka]').forEach(dugme => dugme.addEventListener('click', () =>
       postaviOznaku(spomen.id, dajOznaku(spomen.id) === dugme.dataset.oznaka ? null : dugme.dataset.oznaka)

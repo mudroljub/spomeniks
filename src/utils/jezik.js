@@ -61,6 +61,7 @@ const tekstovi = {
   obrisi: {sh: 'Obriši', en: 'Clear'},
   obrisiSve: {sh: 'Obriši sve', en: 'Clear all'},
   zatvori: {sh: 'Zatvori', en: 'Close'},
+  uvecajSliku: {sh: 'Uvećaj fotografiju', en: 'Enlarge photo'},
   uBlizini: {sh: 'U blizini', en: 'Nearby'},
   vazdusnom: {sh: 'vazdušnom linijom', en: 'as the crow flies'},
   vise: {sh: 'Više', en: 'Read more'},
