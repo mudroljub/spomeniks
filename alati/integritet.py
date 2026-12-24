@@ -1,4 +1,4 @@
-import json, math, os, re, sys, collections
+import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI_STANJA, PROVERE_SPOMENIKA, POLJA_PROVERE, u_istaknutima, ucitaj_arhivu, ucitaj_mapu
 sys.stdout.reconfigure(encoding='utf-8')
@@ -14,6 +14,14 @@ DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro
 POZNATA = set(REDOSLED)
 # Ranije proverene celine i pojedinacna obelezja na istoj lokaciji.
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
+    # Biste i centralni spomenik u spomen-parku u Kolodvorskoj, biste na Filozofskom fakultetu i dve biste u dvorištu
+    # iste škole dele tačku parka, odnosno ustanove, odluke.json#dopuna-glavni-gradovi-2026-12-24.
+    *itertools.combinations((
+        'sarajevo-pofalici-spomenik-zeljeznicarima-koji-su', 'sarajevo-pofalici-bista-vase-miskina-crnog-2',
+        'sarajevo-pofalici-bista-jusufa-dzonlica', 'sarajevo-pofalici-bista-spasoja-micica',
+        'sarajevo-pofalici-bista-mustafe-dovadzije', 'sarajevo-pofalici-bista-branka-milutinovica-obrena'), 2),
+    ('sarajevo-marijin-dvor-bista-ante-babica', 'sarajevo-marijin-dvor-bista-salka-nazecica'),
+    ('skopje-bista-na-boris-kidric', 'skopje-kisela-voda-bista-na-vasil-antevski-dren'),
     # Različita dela potvrđena fotografijama, lociranje.json#izbor-deset-prag-polovina-2026-11-09.
     # Pazinske biste dele sidro malog parka sa centralnom skulpturom.
     ('pazin-spomenik-smrt-fasizmu-sloboda-narodu', 'pazin-bista-save-vukelica'),
@@ -228,6 +236,9 @@ for s in d:
             greske['neispravan oblik posvete'].append((i, posveta))
 for q, p in posvete.items():
     if not isinstance(p, dict) or not prevod_u_redu(p.get('naziv')): greske['posveta: naziv nije {sh, en}'].append(q)
+# registar umesto fotografije koje nema salje jednobojnu sliku; WebP od 400 px sa bilo kakvim sadrzajem je veci od 1 KB
+for folder in ('slike/spomenici', 'slike/bez-lokacije'):
+    greske['prazna slika'] += [f'{folder}/{f.name}' for f in os.scandir(folder) if f.name.endswith('.webp') and f.stat().st_size < 1000]
 # isto mesto dvaput; priblizne tacke (centar sela) namerno dele isto mesto
 def m(a, b):
     return 6371000 * math.acos(min(1, math.sin(math.radians(a['lat'])) * math.sin(math.radians(b['lat'])) + math.cos(math.radians(a['lat'])) * math.cos(math.radians(b['lat'])) * math.cos(math.radians(b['lng'] - a['lng']))))

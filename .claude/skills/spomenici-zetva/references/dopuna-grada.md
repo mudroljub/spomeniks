@@ -13,13 +13,15 @@ Postupak za nalog „dopuni spomenike u gradu X“: slike, lokacije, godine, aut
 2. **Stanje može biti iskazano bojom, okvirom ili simbolom**, bez legende. Uporedi oznaku sa tekstom nekoliko strana, pa je tek onda primeni; prevlađuje izričit tekst i noviji datiran dokaz.
 3. **Partisan Memorials Wiki** (`izvori/xiwl/`) daje tačke, autora i godinu; čitaj i „Directions“ i „Notes“, jer tačka ponekad pokazuje na stanicu, a ne na spomenik.
 4. **OSM**: spomen-obeležja i kućni brojevi grada, jednim upitom sačuvani u `izvori/osm/`. Kućni broj odmah rešava većinu adresa iz knjige.
-5. **Nominatim** za ostatak: groblje, trg, škola. Za raskrsnicu traži ulicu sa `polygon_geojson=1` i proveri krajeve linije obrnutim upitom.
+5. **Lokalni blog ili registar sa opisima** često ima zbirni izvoz (Blogger: `/feeds/posts/default?q=<mesto>&alt=json&max-results=150`): preuzmi sve objave grada odjednom i upari ih po nazivu, pa po tački.
+6. **Nominatim** za ostatak: groblje, trg, škola. Za raskrsnicu traži ulicu sa `polygon_geojson=1` i proveri krajeve linije obrnutim upitom.
 
 Memorijal bez imena u OSM-u je kandidat; postaje potvrda tek kad se slaže sa opisom mesta iz knjige (ulica, strana, susedni kućni broj).
 
 ## 3. Identitet
 
 - **Natpis sa fotografije odlučuje** kad se ne slaže sa nazivom na Google mapama ili u OSM-u. Naziv na karti može poticati od starog imena ulice ili od pogrešno pročitane reči.
+- **Zapis sa praznim nazivom vrste** („Споменик“, „Spomenik NOB“) često je već imenovan spomenik iz spiska bez lokacije ili registra; uporedi adresu i fotografiju pre nego što dodaš nov.
 - Isti grad ima više spomenika istog naziva „palim borcima“. Uporedi fotografiju, natpis, autora i godinu; adresa, godina i tačka u jednom zapisu mogu poticati od dva različita spomenika.
 - **Pre svake promene ili dodele tačke** pokreni `alati/pretraga.py blizu <nova tačka> 600`, i za postojeće zapise koje samo pomeraš. Bez toga pomeren zapis lako padne na spomenik koji već postoji.
 - Mesto proveri prema natpisu i OSM-u: knjiga može imati pogrešan oblik imena sela.
@@ -34,6 +36,10 @@ Memorijal bez imena u OSM-u je kandidat; postaje potvrda tek kad se slaže sa op
 
 - Prvo slobodne: kategorija grada na Commons-u, zatim oznake `wikimedia_commons` i `panoramax` na OSM objektima. Slika iz knjige (400 px, sa potpisom) dolazi tek kad slobodne nema.
 - Slike iz PDF-a vadi sa `pdfimages -png` po strani; pozadine strana su iste veličine i odbacuju se. Pre upisa pregledaj sve u jednoj montaži, a natpise čitaj iz uvećanog isečka. Nečitljiv deo natpisa se ne dopunjuje.
+
+- Commons pretraga slobodnim tekstom vraća „too busy“ kao nula pogodaka; proveri polje `error`, pa pređi na kategorije i tačne naslove.
+- Registar može umesto fotografije poslati jednobojnu sliku; integritet je prijavljuje kao „prazna slika“.
+- `slikaIzvor` prima samo Commons i Google; link bloga, novina ili knjige ide u evidenciju odluka.
 
 ## 6. Jedan upis
 

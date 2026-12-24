@@ -9,6 +9,7 @@ Svi preuzeti izvori i njihove tekstualne/stranične izvedenice čuvaju se ovde. 
 | `spomenicinob/` | Raniji ulazni HTML, OSM i izdvojeni redovi popisa BiH | 143 | 19.7 |
 | `fotografije/` | Originali fotografija preuzetih pri ranijim unosima (Commons, Partizanstvo, registri) | 27 | 14 |
 | `osm/` | OSM izvodi: zagrebačka spomen-obeležja i kućni brojevi, kandidati za Crnu Goru | 3 | 4 |
+| `spomeniki-blog/` | Ceo blog Spomeniki Primoža Šmajdeka (Slovenija), 2.892 objave sa autorima, godinama i linkovima fotografija | 1 | 6 |
 | `pretrage/` | Odgovori API-ja i sajtova, fotografije i izvodi iz prethodnih provera | 1578 | 329.4 |
 
 ## Važne putanje
