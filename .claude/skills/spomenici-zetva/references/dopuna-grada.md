@@ -9,10 +9,10 @@ Postupak za nalog „dopuni spomenike u gradu X“: slike, lokacije, godine, aut
 
 ## 2. Lokalni izvori, pa mreža
 
-1. **Gradska monografija ili katalog** nosi najveći prinos: jedna strana daje adresu, natpis, autora, stanje i fotografiju. Proveri `izvori/knjige/`, `data/knjige/` i `python -I alati/red.py izvori --trazi <grad>`; ako grada nema, prvo traži takvu knjigu, pa tek onda pojedinačne spomenike. Raniji prolaz „obrađeno“ često je uzeo samo nove zapise, a ne slike i natpise za postojeće.
+1. **Gradska monografija ili katalog** nosi najveći prinos: jedna strana daje adresu, natpis, autora, stanje i fotografiju. Proveri `data/knjige/` i `python -I alati/red.py izvori --trazi <grad>`; ako grada nema, prvo traži takvu knjigu, pa tek onda pojedinačne spomenike. Raniji prolaz „obrađeno“ često je uzeo samo nove zapise, a ne slike i natpise za postojeće.
 2. **Stanje može biti iskazano bojom, okvirom ili simbolom**, bez legende. Uporedi oznaku sa tekstom nekoliko strana, pa je tek onda primeni; prevlađuje izričit tekst i noviji datiran dokaz.
-3. **Partisan Memorials Wiki** (`izvori/xiwl/`) daje tačke, autora i godinu; čitaj i „Directions“ i „Notes“, jer tačka ponekad pokazuje na stanicu, a ne na spomenik.
-4. **OSM**: spomen-obeležja i kućni brojevi grada, jednim upitom sačuvani u `izvori/osm/`. Kućni broj odmah rešava većinu adresa iz knjige.
+3. **Partisan Memorials Wiki** (xiwl.com) daje tačke, autora i godinu; čitaj i „Directions“ i „Notes“, jer tačka ponekad pokazuje na stanicu, a ne na spomenik.
+4. **OSM**: spomen-obeležja i kućni brojevi grada, jednim upitom za ceo grad. Kućni broj odmah rešava većinu adresa iz knjige.
 5. **Lokalni blog ili registar sa opisima** često ima zbirni izvoz (Blogger: `/feeds/posts/default?q=<mesto>&alt=json&max-results=150`): preuzmi sve objave grada odjednom i upari ih po nazivu, pa po tački.
 6. **Nominatim** za ostatak: groblje, trg, škola. Za raskrsnicu traži ulicu sa `polygon_geojson=1` i proveri krajeve linije obrnutim upitom.
 

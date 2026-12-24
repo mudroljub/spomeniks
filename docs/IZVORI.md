@@ -27,9 +27,9 @@ Pregled po državama: `python -I alati/red.py izvori --trazi "stručne evidencij
 
 Ustanove koje nisu pretražene: `python -I alati/red.py izvori --trazi "ustanove za pretragu"`.
 
-## Gde su lokalne datoteke
+## Preuzete datoteke
 
-Preuzeti izvori su u **`izvori/`**, van gita: knjige, registri, skenovi, OCR i sačuvani odgovori. Pre novog preuzimanja proveriti [pregled lokalnih kopija](../izvori/README.md); `izvori/KONSOLIDACIJA.json` povezuje stare putanje sa novim. Stručne evidencije su u `izvori/pretrage/strucne-evidencije-2026-10-21/` i `izvori/pretrage/novi-registri-2026-10-22/`, a leskovačka studija u `izvori/pretrage/preostali-opisi-2026-10-21/leskovac.pdf`. Obrađeni prepisi su u `data/knjige/`.
+Preuzete knjige, registri i odgovori sajtova nisu deo projekta: služe tokom rada, u privremenom folderu. Zato se iz izvora odmah prenosi sve što daje (natpis, slika, autor, godina, adresa), a dokaz je javni link sa stranom ili nazivom kartona, nikad putanja na disku. Obrađeni prepisi knjiga su u `data/knjige/`.
 
 ## Fotografije
 
@@ -40,9 +40,10 @@ Preuzeti izvori su u **`izvori/`**, van gita: knjige, registri, skenovi, OCR i s
 
 Red za fotografisanje ispisuje `python -I alati/red.py slike`: važniji spomenici bez slike i oni sa privremenom slikom koja čeka slobodnu zamenu. To je redosled rada za odobrene pakete, ne procena uspeha.
 
-- **Prvo zbirni prolaz:** iz novog izvora sa slikama izdvojiti sve kandidate, pa tek onda raditi redom. Postupak za Partisan Memorials Wiki je u [skilu žetve](../.claude/skills/spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-lokalna-kopija-uparivanje-offline).
+- **Prvo zbirni prolaz:** iz novog izvora sa slikama izdvojiti sve kandidate, pa tek onda raditi redom. Postupak za Partisan Memorials Wiki je u [skilu žetve](../.claude/skills/spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-preuzimanje-i-uparivanje).
 - **Uklonjeni i oštećeni ostaju kandidati:** prihvatljiv je jasno označen istorijski snimak ili fotografija ostataka. Približna lokacija nije prepreka, ali se identitet slike potvrđuje zasebno.
 - **Ne koristiti** fotografiju drugog odliva ili susednog spomenika. Ako se otkrije pogrešan autor, vrsta ili identitet, prvo sačuvati dokaz i razrešiti zapis.
+- **Knjige pregledati pre opšte pretrage**, i po slikama, ne samo po tekstu: imaju snimke spomenika kojih na mreži nema. Kod starijih izdanja uporediti stanje sa Hrženjakom, pa u potpis upisati da je snimak pre rušenja.
 - **Nerešen ishod** upisati kao `beleska` u [`fotografije-otvoreno`](../data/provere/fotografije.json#fotografije-otvoreno); polje `uslov` izostavlja predmet dok se ne pojavi navedeni trag, a `privremena` nosi potpis slike koju treba zameniti.
 
 ## Održavanje evidencije

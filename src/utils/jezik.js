@@ -76,14 +76,14 @@ const tekstovi = {
     en: n => `Show ${n} monument${n === 1 ? '' : 's'}`,
   },
 
-  rusevine: {sh: 'U ruševinama', en: 'In ruins'},
+  rusevine: {sh: 'Ruševine', en: 'Ruins'},
   uklonjen: {sh: 'Uklonjen', en: 'Removed'},
   ostecen: {sh: 'Oštećen', en: 'Damaged'},
   zatvoren: {sh: 'Zatvoren', en: 'Closed'},
+  nepoznato: {sh: 'Nepoznato', en: 'Unknown'},
 
   grupaStanje: {sh: 'Stanje', en: 'Condition'},
   postoji: {sh: 'Očuvan', en: 'Standing'},
-  ruine: {sh: 'Ruševine', en: 'Ruins'},
   priblizno: {sh: 'Bez tačne lokacije', en: 'No exact location'},
   grupaPoseta: {sh: 'Moje posete', en: 'My visits'},
   grupaDrzava: {sh: 'Država', en: 'Country'},
@@ -186,6 +186,7 @@ export const t = (kljuc, ...vrednosti) => {
 }
 
 const drzave = {
+  Austria: 'Austrija',
   'Bosnia and Herzegovina': 'Bosna i Hercegovina',
   Croatia: 'Hrvatska',
   Italy: 'Italija',

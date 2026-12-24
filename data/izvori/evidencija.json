@@ -3,10 +3,10 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "spomenicinob.info, opštinski PDF izveštaji (24 opštine BiH)",
     "status": "zatvoreno",
-    "prioritet": 2,
+    "prioritet": 9,
     "prinos": "nizak",
     "obradjeno": "Obrađeni svi objavljeni; fotografije iz 2019–2020, bez koordinata.",
-    "prviKorak": "Novi izveštaji: `izvori/pretrage/spomenicinob-pdf-upisi.py`; fotografije isecati sa strane iscrtane `pdftoppm`-om, jer pdfimages ne primenjuje rotaciju",
+    "prviKorak": "Novi izveštaji; fotografije isecati sa strane iscrtane `pdftoppm`-om, jer pdfimages ne primenjuje rotaciju",
     "dokazi": [
       "izvori.json#spomenicinob-pdf-doboj-2026-10-20",
       "izvori.json#spomenicinob-pdf-opstine-2026-10-20"
@@ -16,7 +16,7 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "Titomenik, Furbach, TU Wien 2017",
     "status": "zatvoreno",
-    "prioritet": 5,
+    "prioritet": 11,
     "prinos": "nizak",
     "obradjeno": "Pregledan uzorak od 20 kartona, bez novih tačaka. Tačka Prilepa je u Berlinu.",
     "prviKorak": "Samo za konkretan nerešen predmet, uz proveru tačke",
@@ -31,7 +31,7 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "Spomeniki NOB na Ptujskem, Kamra",
     "status": "nije obrađeno",
-    "prioritet": 8,
+    "prioritet": 13,
     "prinos": "nizak, dopune",
     "ostaje": "Fotografije i identiteti u 16 opština",
     "prviKorak": "Uzorak podstranica protiv RNPD",
@@ -46,7 +46,7 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "Krasniqi, Fushë Kosovë, master 2022",
     "status": "nije obrađeno",
-    "prioritet": 9,
+    "prioritet": 14,
     "prinos": "jedna fotografija",
     "ostaje": "Slika 4 (str. 14): spomenik partizanima i civilima u Kosovu Polju",
     "prviKorak": "Proveriti par sa postojećim zapisom",
@@ -61,7 +61,7 @@
     "grupa": "Literatura za spomen-groblja",
     "naziv": "Živanović, grobovi crvenoarmejaca, 2022",
     "status": "nije obrađeno",
-    "prioritet": 10,
+    "prioritet": 15,
     "prinos": "bez novih markera",
     "ostaje": "Povezivanje starih grobova sa odredišnim kosturnicama",
     "prviKorak": "Samo za konkretne sporne grobove",
@@ -692,10 +692,13 @@
   },
   {
     "grupa": "Registri i OSM",
-    "naziv": "OSM Srbija, Kosovo, S. Makedonija i Slovenija, `izvori/osm/{RS,XK,MK,SI}-spomen-obelezja.json`",
+    "naziv": "OSM Srbija, Kosovo, S. Makedonija i Slovenija",
     "status": "zatvoreno",
-    "obradjeno": "Svi objekti sa pomenom NOB-a dalje od 250 m od naših zapisa",
-    "ostaje": "Novo preuzimanje. Kosovo nije u srpskom izvozu; okviri XK i MK obuhvataju i susedne države. OSM čvor streljanim partizanima na Zlatiboru je 2,7 km od našeg zapisa."
+    "prinos": "srednji: natpisi",
+    "obradjeno": "Uparena sva četiri fajla; preuzeti natpisi, godine, autori, tačke i novi spomenici",
+    "dokazi": [
+      "odluke.json#osm-natpisi-i-novi-2026-12-24"
+    ]
   },
   {
     "grupa": "Registri i OSM",
@@ -708,8 +711,9 @@
     "grupa": "Registri i OSM",
     "naziv": "Popović-Žuma, *Spomenici NOB i revolucije SR Srbije 1941–45* (PDF)",
     "status": "delimično",
-    "obradjeno": "Ceo OCR (`izvori/knjige/popovic-zuma-1981/`), uvoz bez ploča",
-    "ostaje": "Oznaka „ima“ iz uvoza nije potvrda identiteta: pre upisa uporediti vrstu i predmet iz knjige sa našim nazivom. „Projektant B. Cvetković“ (Vranje) i „Vajar S. Cvetković“ su različite osobe.",
+    "prinos": "srednji: natpisi u Srbiji",
+    "obradjeno": "Preuzeti spomenici i 226 natpisa",
+    "ostaje": "Oko 96 natpisa gde u istom mestu ima više sličnih spomenika",
     "linkovi": [
       {
         "naziv": "PDF",
@@ -718,7 +722,8 @@
     ],
     "dokazi": [
       "odluke.json#popovic-zuma-1981-uvoz",
-      "odluke.json#popovic-zuma-godine-autori-2026-11-11"
+      "odluke.json#popovic-zuma-godine-autori-2026-11-11",
+      "odluke.json#popovic-zuma-natpisi-2026-12-24"
     ],
     "napomena": "Izdvojeni tekst meša susedne stupce i zaglavlja, pa mesto i autora proveriti na skenu strane."
   },
@@ -726,7 +731,7 @@
     "grupa": "Registri i OSM",
     "naziv": "M. Vulović, *Spomenici i spomen-obeležja NO rata čačanskog kraja* (deo 1, deo 2)",
     "status": "delimično",
-    "obradjeno": "Oba dela, `izvori/knjige/vulovic-cacak/`; bez ploča",
+    "obradjeno": "Oba dela, bez ploča",
     "ostaje": "Opisi mogu dati tačnije mesto približnim zapisima.",
     "linkovi": [
       {
@@ -756,7 +761,7 @@
     "grupa": "Registri i OSM",
     "naziv": "*Putovima revolucije – Hrvatska* (1979), PDF sa Spomenik Database",
     "status": "zatvoreno",
-    "obradjeno": "Ceo OCR, `izvori/knjige/putovima-revolucije-1979/`",
+    "obradjeno": "Ceo",
     "ostaje": "Ne ponavljati. Svinjica nepotvrđena.",
     "linkovi": [
       {
@@ -811,14 +816,12 @@
   {
     "grupa": "Registri i OSM",
     "naziv": "Wiki Loves Monuments Srbija (Wikidata P4245)",
-    "status": "delimično",
-    "prioritet": 4,
+    "status": "zatvoreno",
     "prinos": "srednji–nizak",
-    "obradjeno": "Ceo registar upoređen",
-    "ostaje": "Oko 20–30 mogućih novih (kuće heroja sa obeležjem, spomen-park u Bojniku, Stevanske livade). Rodne kuće bez obeležja nisu cilj.",
-    "prviKorak": "`izvori/pretrage/wlm-srbija-2026-10-19/nob-uparivanje.json`",
+    "obradjeno": "Ceo registar upoređen i dopunjen",
     "dokazi": [
-      "fotografije.json#fotografije-sketchfab-wikidata-2026-10-19"
+      "fotografije.json#fotografije-sketchfab-wikidata-2026-10-19",
+      "odluke.json#wlm-srbija-dopuna-2026-12-24"
     ]
   },
   {
@@ -1060,11 +1063,9 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Partisan Memorials Wiki",
     "status": "delimično",
-    "prioritet": 6,
-    "prinos": "nizak za nove",
-    "obradjeno": "Ceo izvor u `izvori/xiwl/`; uvoz, 12 paketa propusta, autori, godine i stanja.",
-    "ostaje": "Oko 260 nepovezanih članaka sa našim zapisom do 3 km; oko 170 autorovih snimaka za niže vrste. Preskočiti već pregledane (`wiki-propusti*`). Metapodaci slika su u `izvori/xiwl/slike-meta.json`; slike sa `Software: Google` se ne koriste.",
-    "prviKorak": "`izvori/pretrage/wiki-propusti-2026-10-18/kandidati.json`, bez pregledanih iz `data/provere/wiki.json` (); `nastavak-pregled.py` prebaciti na `ucitaj_bazu()`",
+    "prinos": "srednji: novi spomenici i godine",
+    "obradjeno": "Ceo izvor: uvoz, propusti, nepovezani spomenici, autori, godine i stanja.",
+    "ostaje": "Oko 170 autorovih snimaka za niže vrste (slike sa `Software: Google` se ne koriste) i članci preskočeni kao nesigurni, u istim odlukama.",
     "linkovi": [
       {
         "naziv": "Partisan Memorials Wiki",
@@ -1075,7 +1076,8 @@
       "odluke.json#autori-godine-xiwl-cela-baza-2026-11-11",
       "odluke.json#stanje-xiwl-2026-11-11",
       "odluke.json#provera-xiwl-upisa-2026-11-11",
-      "wiki.json#wiki-propusti*"
+      "wiki.json#wiki-propusti*",
+      "odluke.json#partisan-wiki-nepovezani-2026-12-24"
     ]
   },
   {
@@ -1098,11 +1100,11 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "HeritagePhotogrammetry, Sketchfab",
     "status": "zatvoreno",
-    "prioritet": 7,
+    "prioritet": 12,
     "prinos": "nizak",
     "obradjeno": "Svi modeli, `data/provere/sketchfab.json`",
     "ostaje": "Samo dvosmisleni modeli (`odbaceno` u `data/provere/sketchfab.json`). Model nije dokaz današnjeg stanja, a autor modela nije autor spomenika.",
-    "prviKorak": "Novi modeli profila, prema `izvori/pretrage/wlm-srbija-2026-10-19/sketchfab-uparivanje.json`",
+    "prviKorak": "Novi modeli profila, prema `data/provere/sketchfab.json`",
     "linkovi": [
       {
         "naziv": "HeritagePhotogrammetry",
@@ -1171,7 +1173,7 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Hronologija izlaganja skulpture u Srbiji",
     "status": "delimično",
-    "obradjeno": "Cela kategorija i imenik umetnika; kopije u `izvori/skulptura-hronologija/`",
+    "obradjeno": "Cela kategorija i imenik umetnika",
     "ostaje": "Obnova na Voždovcu i Mitrićevo delo u Užicu. Veza Miše Popovića pogrešno vodi na Slavoljuba Stankovića.",
     "linkovi": [
       {
@@ -1321,30 +1323,33 @@
     "grupa": "Commons i fotografije",
     "naziv": "Galerije Partizanstva",
     "status": "delimično",
-    "prioritet": 1,
-    "prinos": "visok, fotografije",
-    "obradjeno": "Obrađeno.",
-    "ostaje": "59 zapisa bez jasnog kandidata, 63 spomen-ploče, 36 Google slika sa više kandidata i hrvatski sloj bez jedinstvenog para. Gramozna jama: obelisk nije Kalinova skulptura, a godina 1957/1967 je otvorena.",
-    "prviKorak": "Pregled svih kandidata u galeriji uz staru sliku (`izvori/pretrage/partizanstvo-google-izbor-2026-10-20.json`)",
+    "prinos": "visok: natpisi, slike, novi spomenici",
+    "obradjeno": "Ceo sloj: natpisi, autori i godine uz naše zapise, 58 spomenika u Austriji, 77 u Sloveniji i Italiji, slike za zapise bez fotografije.",
+    "ostaje": "Oko 400 manjih obeležja bez našeg zapisa; slike se mogu preuzeti sa sajta, traži preko 500 zahteva. Gramozna jama: obelisk nije Kalinova skulptura, a godina 1957/1967 je otvorena.",
     "dokazi": [
       "fotografije.json#fotografije-partizanstvo-visestruki-2026-10-20",
       "fotografije.json#fotografije-partizanstvo-galerije-2026-10-20",
-      "fotografije.json#fotografije-partizanstvo-google-2026-10-19"
+      "fotografije.json#fotografije-partizanstvo-google-2026-10-19",
+      "odluke.json#partizanstvo-natpisi-2026-12-24",
+      "odluke.json#dopuna-austrija-partizanstvo-2026-12-24",
+      "odluke.json#partizanstvo-novi-spomenici-slovenija-2026-12-24",
+      "odluke.json#partizanstvo-slike-postojecih-2026-12-24"
     ]
   },
   {
     "grupa": "Commons i fotografije",
     "naziv": "Geotagovane fotografije, EŠD šabloni, geosearch i napredna Commons pretraga",
     "status": "zatvoreno",
-    "obradjeno": "Sačuvani rezultati u `izvori/pretrage/`",
+    "obradjeno": "Završeno",
     "ostaje": "Prinos oko 2%; ne ponavljati iste skupove. Upit oko Kraljeva (43.7113, 20.6924) nije uspeo."
   },
   {
     "grupa": "Commons i fotografije",
     "naziv": "Spomeniki, blog Primoža Šmajdeka",
     "status": "delimično",
-    "obradjeno": "Ceo blog u `izvori/spomeniki-blog/objave.json`",
-    "ostaje": "Autori, godine i adrese za zapise sa slikom; spomenici čiji se naziv razlikuje od naslova na blogu.",
+    "prinos": "srednji: autori i godine u Sloveniji",
+    "obradjeno": "Ceo blog: slike, autori i godine za zapise uparene po mestu i nazivu.",
+    "ostaje": "Autori navedeni samo inicijalom ili prezimenom, u odluci.",
     "linkovi": [
       {
         "naziv": "Spomeniki, blog Primoža Šmajdeka",
@@ -1352,7 +1357,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#slovenija-fotografije-blog-2026-12-24"
+      "odluke.json#slovenija-fotografije-blog-2026-12-24",
+      "odluke.json#spomeniki-blog-autori-godine-2026-12-24"
     ]
   },
   {
@@ -1449,9 +1455,9 @@
     "grupa": "Obrada knjiga",
     "naziv": "F — Trajkovski, Преглед на спомениците и спомен-обележјата во СР Македонија, 1986",
     "status": "delimično",
-    "prioritet": 3,
+    "prioritet": 10,
     "prinos": "nizak za tačke",
-    "obradjeno": "Sken u `izvori/knjige/makedonija-1986/`; celo poglavlje spomenika i 20 grobnih jedinica",
+    "obradjeno": "Celo poglavlje spomenika i 20 grobnih jedinica",
     "ostaje": "Grobni deo osim listova 52–55 i ostala poglavlja. Popis je uglavnom zaključen 1975.",
     "prviKorak": "Samo za konkretne sporne identitete, posebno prenos iz stare aleje u Kavadarcima i sa Lopušnika",
     "linkovi": [
@@ -1465,7 +1471,7 @@
     "grupa": "Obrada knjiga",
     "naziv": "Jokić, Drvar grad-heroj 1977",
     "status": "delimično",
-    "obradjeno": "Str. 26–28; `izvori/knjige/jokic-drvar-1977/`",
+    "obradjeno": "Str. 26–28",
     "ostaje": "Ista serija ima još oko 25 neobrađenih vodiča: Bihać 1981, Jajce 1978, Kosovo 1978, Rudo, Šekovići, Kozara, Grmeč, Sutjeska, Petrova gora. Pročitati pre dopune tog grada.",
     "linkovi": [
       {
@@ -1482,7 +1488,7 @@
     "grupa": "Obrada knjiga",
     "naziv": "Grad Užice, *Istorijski i kulturni spomenici 1945–1975*, arhivirani PDF",
     "status": "delimično",
-    "obradjeno": "Ceo; `izvori/knjige/uzice-spomenici-1945-1975/`",
+    "obradjeno": "Ceo",
     "ostaje": "Tekst je bez kvačica. Bez tačke su ostali metalni spomenik partizanskoj koloni na Beloj Zemlji i obeležje u Tatincu.",
     "linkovi": [
       {
@@ -1544,6 +1550,17 @@
     ],
     "dokazi": [
       "lociranje.json#lociranje-prioriteti-2026-10-23-6-elaborati"
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Slike iz sačuvanih knjiga",
+    "status": "zatvoreno",
+    "prinos": "visok, fotografije",
+    "obradjeno": "Sve sačuvane knjige sa slikama: upisane slike sa sigurnim parom.",
+    "dokazi": [
+      "odluke.json#fotografije-iz-knjiga-2026-12-24",
+      "odluke.json#fotografije-iz-knjiga-2-2026-12-24"
     ]
   },
   {
@@ -1794,7 +1811,7 @@
   },
   {
     "grupa": "Crna Gora",
-    "naziv": "OSM (`izvori/osm/cg-spomen-obelezja.json`), Commons kategorije i Google mape (32 mesta)",
+    "naziv": "OSM, Commons kategorije i Google mape (32 mesta)",
     "status": "zatvoreno",
     "obradjeno": "Završeno",
     "ostaje": "Većina OSM objekata nema ime."
@@ -1803,7 +1820,7 @@
     "grupa": "Crna Gora",
     "naziv": "Facebook „Spomenici NOB u Crnoj Gori“",
     "status": "zatvoreno",
-    "obradjeno": "Dostavljene objave, ne cela arhiva; fotografije u `izvori/cg/facebook/`",
+    "obradjeno": "Dostavljene objave, ne cela arhiva",
     "linkovi": [
       {
         "naziv": "Facebook „Spomenici NOB u Crnoj Gori“",
@@ -1860,7 +1877,7 @@
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
-    "naziv": "M. Šimunković, Naslijeđe revolucije (Zaprešić, 2019), `zapresic-naslijede-revolucije/`",
+    "naziv": "M. Šimunković, Naslijeđe revolucije (Zaprešić, 2019)",
     "status": "zatvoreno",
     "obradjeno": "Svih 45 obeležja",
     "ostaje": "Ruševno stanje spomenika u Luci nije upisano, jer vodič nema javni link."
@@ -1914,7 +1931,7 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "UABA Liburnije, galerija",
     "status": "delimično",
-    "obradjeno": "`izvori/pretrage/rijeka-2026-12-24/uaba/`",
+    "obradjeno": "Cela galerija",
     "ostaje": "Bez tačke: Grdi žleb, bolnica „Ljubica“ u Vodičkim grižama i spomenik kraj Pećine.",
     "linkovi": [
       {
@@ -2002,7 +2019,7 @@
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
-    "naziv": "M. Balić, Spomenici… na području općine Osijek (oko 1987) — sken od korisnika, `osijek-balic/`",
+    "naziv": "M. Balić, Spomenici… na području općine Osijek (oko 1987) — sken od korisnika",
     "status": "zatvoreno",
     "obradjeno": "Sve osim ploča",
     "ostaje": "Javnog primerka nema. Koprivna bez tačke."
@@ -2712,10 +2729,12 @@
     "grupa": "Gradovi sa okolinom",
     "naziv": "Nova Varoš",
     "status": "zatvoreno",
-    "obradjeno": "Wiki, OSM, Commons i Popović–Žuma 1981.",
+    "obradjeno": "Popović–Žuma 1981, wiki, OSM, Commons, Varoške novine i putopis na Bljesku.",
     "dokazi": [
-      "odluke.json#dopuna-zapadna-srbija-2026-12-24"
-    ]
+      "odluke.json#dopuna-zapadna-srbija-2026-12-24",
+      "odluke.json#dopuna-nova-varos-i-okolina-2026-12-24"
+    ],
+    "ostaje": "Slike seoskih spomenika (Kokin Brod, Negbina, Draglica, Bela Reka, Bistrica) i mesto biste Slobodana Nikačevića."
   },
   {
     "grupa": "Gradovi sa okolinom",
@@ -2913,6 +2932,76 @@
     "obradjeno": "Wiki, OSM, Commons, odlok Maribora 2026, radovi o Vodnjanštini i južnoj Istri i lokalni portali.",
     "dokazi": [
       "odluke.json#dopuna-pet-gradova-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Priboj",
+    "status": "zatvoreno",
+    "obradjeno": "Popović–Žuma 1981, wiki, OSM, Commons i putopis na Bljesku.",
+    "ostaje": "Slike bista kod „Poliestera“ i Mašinsko-elektrotehničke škole i seoskih česama.",
+    "dokazi": [
+      "odluke.json#dopuna-priboj-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Prijepolje",
+    "status": "zatvoreno",
+    "obradjeno": "Popović–Žuma 1981, wiki, OSM, Commons, Vikipedija i rad o Dolinarovom spomeniku (2025).",
+    "ostaje": "Mesta bista Dauta Musića i Branka Radičevića i slike seoskih spomenika; Muzej u Prijepolju ima popis sa fotografijama.",
+    "dokazi": [
+      "odluke.json#dopuna-prijepolje-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Valjevo",
+    "status": "zatvoreno",
+    "ostaje": "Slike seoskih česama i obeležja, mesta dela njih i potvrda da biste Nade Purić i Miše Pantića stoje.",
+    "obradjeno": "Popović–Žuma 1981, wiki, OSM, Commons, Vikipedija i Kolubarske.",
+    "dokazi": [
+      "odluke.json#dopuna-valjevo-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Mladenovac",
+    "status": "zatvoreno",
+    "ostaje": "Slike seoskih spomenika i tačna mesta bista u školama.",
+    "obradjeno": "Popović–Žuma 1981, wiki, OSM, Commons i Vikipedija.",
+    "dokazi": [
+      "odluke.json#dopuna-mladenovac-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Jablanica",
+    "status": "zatvoreno",
+    "ostaje": "Slike seoskih česama, mesta grobova heroja i potvrda bista.",
+    "obradjeno": "Lebane, Medveđa i Bojnik: Popović–Žuma 1981, wiki, OSM, Commons, Zavod Niš, Turistička organizacija Bojnik.",
+    "dokazi": [
+      "odluke.json#dopuna-jablanica-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Južna Srbija",
+    "status": "zatvoreno",
+    "ostaje": "Slike seoskih česama i nelocirani spomenici Crne Trave i Vladičinog Hana.",
+    "obradjeno": "Vranje, Vladičin Han, Surdulica, Bujanovac, Preševo, Trgovište, Bosilegrad, Vlasotince i Crna Trava: Popović–Žuma 1981, wiki, OSM, Commons.",
+    "dokazi": [
+      "odluke.json#dopuna-juzna-srbija-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Toplica",
+    "status": "zatvoreno",
+    "ostaje": "Slike seoskih spomenika, biste u Blacu i nelocirana obeležja.",
+    "obradjeno": "Prokuplje, Kuršumlija, Blace i Žitorađa: Popović–Žuma 1981, wiki, OSM, Commons.",
+    "dokazi": [
+      "odluke.json#dopuna-toplica-2026-12-24"
     ]
   }
 ]

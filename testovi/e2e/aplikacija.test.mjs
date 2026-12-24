@@ -330,7 +330,7 @@ test('traka prati mapu, važnost i filtere, a prazan predeo je sakriva', async (
   assert.ok(prazno.skrivene)
 })
 
-test('na telefonu gde nema mesta ostaje vazniji spomenik, a izbliza se vide svi', async () => {
+test('gde nema mesta ostaje vazniji spomenik, a izbliza se vide svi', async () => {
   await otvori()
   const skriveni = zum => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
     mapa.setView([44.8, 20.46], ${zum}, {animate: false})
@@ -351,10 +351,31 @@ test('na telefonu gde nema mesta ostaje vazniji spomenik, a izbliza se vide svi'
   assert.equal((await skriveni(15)).broj, 0, 'izbliza se vide svi')
   try {
     await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: 1, mobile: false})
-    assert.equal((await skriveni(12)).broj, 0, 'računar')
+    const racunar = await skriveni(12)
+    assert.ok(racunar.broj > 0 && racunar.broj < racunar.ukupno, 'računar')
+    assert.equal((await skriveni(15)).broj, 0, 'računar izbliza')
   } finally {
     await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
   }
+})
+
+test('spomenik koji se jednom pojavi ne nestaje kad se mapa približi', async () => {
+  await otvori()
+  const nestali = await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
+    const nestali = []
+    ;[[44.879, 18.797], [44.81, 20.46], [41.99, 21.43]].forEach(mesto => {
+      let ranije = []
+      for (let zum = 7; zum <= 16; zum++) {
+        mapa.setView(mesto, zum, {animate: false})
+        const vidljivi = new Set(sve.filter(m => m.oznakaNaMapi?.getElement()))
+        ranije.forEach(m => mapa.getBounds().contains(m.dajPoziciju()) && !vidljivi.has(m) && nestali.push(zum + ' ' + m.spomen.id))
+        ranije = [...vidljivi]
+      }
+    })
+    return nestali
+  })`)
+  assert.deepEqual(nestali, [])
 })
 
 test('dupli dodir na ikonicu zumira mapu bez otvaranja prozora, a jedan dodir ga otvara', async () => {

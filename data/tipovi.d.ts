@@ -1,12 +1,12 @@
 // Tip podataka u data/*.json. Pravila pisanja vrednosti (jezik naziva, pravopis, slike): .claude/skills/spomenici-zetva/references/standard.md.
 // U JS fajlu: /** @type {import('../data/tipovi').Spomenik} */
 
-export type Drzava = 'Slovenia' | 'Croatia' | 'Bosnia and Herzegovina' | 'Serbia' | 'Montenegro' | 'Macedonia' | 'Kosovo' | 'Italy'
+export type Drzava = 'Slovenia' | 'Croatia' | 'Bosnia and Herzegovina' | 'Serbia' | 'Montenegro' | 'Macedonia' | 'Kosovo' | 'Italy' | 'Austria'
 
 export type Vrsta = 'spomenik' | 'spomen-obelezje' | 'spomen-cesma' | 'spomen-park' | 'spomen-groblje' | 'muzej' | 'statua' | 'bista' | 'reljef' | 'spomen-kuca' | 'groblje' | 'spomen-ploca'
 
 /** prazno: nema podatka da spomenik nije očuvan (može biti i nepoznato) */
-export type Stanje = 'rusevine' | 'uklonjen' | 'ostecen' | 'zatvoren'
+export type Stanje = 'rusevine' | 'uklonjen' | 'ostecen' | 'zatvoren' | 'nepoznato'
 
 /** tekst po jeziku interfejsa (opis, naziv posvete ili ture); en samo kad se razlikuje od sh */
 export interface Prevod {

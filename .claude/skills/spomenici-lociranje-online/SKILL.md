@@ -1,6 +1,6 @@
 ---
 name: spomenici-lociranje-online
-description: Metoda za nalaženje tačne lokacije spomenika pretragom na mreži kad sačuvani zbirni izvori (Partisan Memorials Wiki, OSM, Partizanstvo, spomenicinob, knjige) ne daju tačku — kuće heroja, spomen-domovi, seoski spomenici, srušeni i uklonjeni. Koristi ga uvek kad treba „detaljna online pretraga“ za spomenik ili spisak spomenika bez tačne lokacije (`priblizno`), kad korisnik traži „nađi gde je“, „potraži online“, ili kad Google mape po nazivu ne nađu mesto. Dopunjuje skil spomenici-zetva (pravila prema serverima, upis, fotografije).
+description: Metoda za nalaženje tačne lokacije spomenika pretragom na mreži kad zbirni izvori (Partisan Memorials Wiki, OSM, Partizanstvo, spomenicinob, knjige) ne daju tačku — kuće heroja, spomen-domovi, seoski spomenici, srušeni i uklonjeni. Koristi ga uvek kad treba „detaljna online pretraga“ za spomenik ili spisak spomenika bez tačne lokacije (`priblizno`), kad korisnik traži „nađi gde je“, „potraži online“, ili kad Google mape po nazivu ne nađu mesto. Dopunjuje skil spomenici-zetva (pravila prema serverima, upis, fotografije).
 ---
 
 # Lociranje spomenika na mreži
@@ -9,7 +9,7 @@ Cilj je tačka na karti sa izvorom, a ne lista linkova. Pretraga se meri prinoso
 
 ## Pre mreže
 
-Proveri šta već imamo, jer je besplatno: `izvori/xiwl/` (stranica spomenika i stranica sela sa opisom mesta), `izvori/spomenicinob/redovi.json` (adresa), `izvori/osm/`, knjige u `izvori/knjige/`, `data/provere/odluke.json` (raniji tragovi). Opis iz njih („ispred škole“, „u zaseoku X“) je često dovoljan za OSM korak ispod.
+Proveri šta već imamo: `data/provere/odluke.json` (raniji tragovi) i prepise knjiga u `data/knjige/`. Zatim zbirne izvore: Partisan Memorials Wiki (stranica spomenika i stranica sela sa opisom mesta), spomenicinob.info (adresa), OSM i knjige sa linkom u `python -I alati/red.py izvori`. Opis iz njih („ispred škole“, „u zaseoku X“) je često dovoljan za OSM korak ispod.
 
 Stranice susednih zapisa su često bolje od same stavke: wiki stranica stele „pored doma“ ili groblja „ispred škole“ daje tačku i za dom ili školu. Pre mreže proveri sve stranice istog sela, ne samo onu o traženom objektu.
 

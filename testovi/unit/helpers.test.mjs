@@ -2,7 +2,7 @@ import {postaviNavigator} from '../okruzenje.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  normalizuj, escapeHtml, nazivSpomenika, malaSlika, autoriSpomenika, nestao, ruine, mestoUrl, navigacijaUrl, bezbedanLink, naziviIzOpisa,
+  normalizuj, escapeHtml, nazivSpomenika, malaSlika, autoriSpomenika, nestao, ruine, upozoriNaStanje, mestoUrl, navigacijaUrl, bezbedanLink, naziviIzOpisa,
 } from '../../src/utils/helpers.js'
 
 test('linkovi prihvataju samo apsolutne HTTP i HTTPS adrese', () => {
@@ -44,6 +44,8 @@ test('uklonjen spomenik je nestao, a srušen se vodi kao ruševine', () => {
   assert.ok(nestao('uklonjen'))
   assert.ok(ruine('rusevine') && !ruine('uklonjen'))
   assert.ok(!ruine('ostecen') && !ruine(undefined))
+  assert.ok(['uklonjen', 'rusevine', 'nepoznato'].every(upozoriNaStanje))
+  assert.ok(!upozoriNaStanje('ostecen') && !upozoriNaStanje(undefined))
 })
 
 test('mesto otvara Google mesto kad postoji, inače tačku prema uređaju', () => {

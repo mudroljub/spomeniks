@@ -1,5 +1,5 @@
 // @ts-check
-import {imaMis, mapa, naDodir} from './mapa.js'
+import {imaMis, mapa, naDodir, zumSvih} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
 import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
 import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
@@ -57,6 +57,14 @@ export const pomaciPribliznih = spomenici => {
   return pomaci
 }
 
+const najviseUKrugu = 6
+const zlatniUgao = Math.PI * (3 - Math.sqrt(5))
+// velika grupa se slaže gusto oko svoje tačke, jer bi širok krug ličio na stvarni raspored na terenu
+const rasporediGusto = (grupa, pomaci) => grupa.forEach((s, i) => {
+  const poluprecnik = 15 * Math.sqrt(i)
+  pomaci.set(s, [Math.round(poluprecnik * Math.cos(i * zlatniUgao)), Math.round(poluprecnik * Math.sin(i * zlatniUgao))])
+})
+
 const najbliziMetara = 30
 const razmakBliskih = 24 // oko širine ikonice, da se tačni spomenici ne preklapaju
 const metaraPoStepenu = 111320
@@ -91,7 +99,7 @@ export const pomaciBliskih = spomenici => {
   const grupe = new Map()
   tacni.forEach((s, i) => grupe.set(koren(i), [...grupe.get(koren(i)) || [], s]))
   const pomaci = new Map()
-  grupe.forEach(grupa => rasporediUKrug(grupa, pomaci, razmakBliskih, 3))
+  grupe.forEach(grupa => grupa.length > najviseUKrugu ? rasporediGusto(grupa, pomaci) : rasporediUKrug(grupa, pomaci, razmakBliskih, 3))
   return pomaci
 }
 
@@ -139,10 +147,16 @@ export default class Marker {
     return suzeno ? Math.max(razmera, 1) : razmera
   }
 
+  // dok se ikonice proređuju, svaka stoji na svojoj tački
+  pomakNa(zum, suzeno) {
+    return this.pomak && (suzeno || zum >= zumSvih) ? this.pomak : [0, 0]
+  }
+
   osvezi(zum, izabran, pomakSudara = [0, 0], suzeno = false) {
     const razmera = this.razmeraNa(zum, suzeno)
     const oznaka = dajOznaku(this.spomen.id)
-    const pomak = /** @type {[number, number]} */ ([(this.pomak?.[0] || 0) + pomakSudara[0] / razmera, (this.pomak?.[1] || 0) + pomakSudara[1] / razmera])
+    const [dx, dy] = this.pomakNa(zum, suzeno)
+    const pomak = /** @type {[number, number]} */ ([dx + pomakSudara[0] / razmera, dy + pomakSudara[1] / razmera])
     const ikonica = dajIkonicu(this.izgled, razmera, izabran === this, pomak, {priblizno: this.spomen.priblizno, oznaka})
     if (ikonica !== this.element.options.icon) this.element.setIcon(ikonica)
     const sloj = izabran === this ? slojIzabranog : slojSpomenika(this.spomen)
@@ -152,8 +166,7 @@ export default class Marker {
   okvirNaEkranu(zum, suzeno = false) {
     const razmera = this.razmeraNa(zum, suzeno)
     const {x, y} = mapa.latLngToContainerPoint(this.dajPoziciju())
-    const dx = (this.pomak?.[0] || 0) * razmera
-    const dy = (this.pomak?.[1] || 0) * razmera
+    const [dx, dy] = this.pomakNa(zum, suzeno).map(p => p * razmera)
     const sirina = this.izgled.sirina * razmera
     return {
       levo: x + dx - sirina / 2 - senka.levo * razmera - 4,

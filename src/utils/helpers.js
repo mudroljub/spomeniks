@@ -6,6 +6,7 @@ export const naziviStanja = {
   uklonjen: t('uklonjen'),
   ostecen: t('ostecen'),
   zatvoren: t('zatvoren'),
+  nepoznato: t('nepoznato'),
 }
 
 export const bezbedanLink = link => {
@@ -32,6 +33,9 @@ export const autoriSpomenika = ({autor}) => autor ? autor.split(' & ') : []
 export const nestao = stanje => stanje === 'uklonjen'
 
 export const ruine = stanje => stanje === 'rusevine'
+
+/** Putnik možda neće zateći spomenik kakav očekuje. */
+export const upozoriNaStanje = stanje => nestao(stanje) || ruine(stanje) || stanje === 'nepoznato'
 
 // Bez q= Google mape na Androidu ne stavljaju iglu na tačku, pa se kao odredište vidi obližnja radnja.
 export function mestoUrl(spomenik) {

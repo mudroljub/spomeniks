@@ -21,7 +21,7 @@ const praviGrupe = (drzave, autori) => [
     opisi: t('opisiVrsta'), naslovOpisa: t('objasnjenjaVrsta')},
   {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, a])) }, padajuci: true,
     vrednosti: autoriSpomenika},
-  {kljuc: 'stanje', naziv: t('grupaStanje'), opcije: {postoji: t('postoji'), rusevine: t('ruine'), nestao: t('uklonjen')},
+  {kljuc: 'stanje', naziv: t('grupaStanje'), opcije: {postoji: t('postoji'), rusevine: t('rusevine'), nestao: t('uklonjen')},
     vrednosti: s => [nestao(s.stanje) ? 'nestao' : ruine(s.stanje) ? 'rusevine' : 'postoji'],
     znak: o => obelisk(stanjaZnaka[o])},
   {kljuc: 'drzava', naziv: t('grupaDrzava'), get opcije() { return Object.fromEntries(drzave().map(d => [d, nazivDrzave(d)])) },

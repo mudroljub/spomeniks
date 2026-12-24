@@ -25,8 +25,8 @@ export default class Raspored {
     ))
   }
 
-  pomeri(okvir) {
-    for (let r = 0; r <= 96; r += 16) {
+  pomeri(okvir, najdalje = 96) {
+    for (let r = 0; r <= najdalje; r += 16) {
       const koraka = r ? Math.ceil(2 * Math.PI * r / 16) : 1
       for (let i = 0; i < koraka; i++) {
         const ugao = 2 * Math.PI * i / koraka

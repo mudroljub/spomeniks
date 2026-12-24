@@ -14,9 +14,9 @@ Pojedinačni uspeh može otkriti bolji izvor za ceo skup. Pri svakom novom koris
 
 Primer: „Kladuša je naša“ otkrivena je tokom traženja fotografije Bosanske Bojne; lokalni popis je dao i druge imenovane snimke. Pouka je prepoznati zbirku i proveriti njeno preklapanje sa bazom, a ne zaključiti da su svi lokalni sajtovi jednako korisni; aktuelni obuhvat i rezultat tog izvora ostaju u `data/izvori/evidencija.json`.
 
-## Prvo sačuvani podaci, zatim zbirni upit
+## Prvo naši podaci, zatim zbirni upit
 
-Pre nove mrežne pretrage pogledaj obrađene izvore i sporne slučajeve (`python -I alati/red.py izvori`, odnosno `slucajevi`, uz `--trazi <mesto>`). Iskoristi ranije skinute OSM podatke, fotografije i PDF-ove u `izvori/`; raspored je u `izvori/README.md`, a preseljene putanje u `izvori/KONSOLIDACIJA.json`. Stare temp putanje iz istorijskih izveštaja nisu razlog za ponovno preuzimanje. Jednokratnu skriptu sa ugrađenom starom putanjom prilagodi pre pokretanja. Zabeleženi prinos pretrage pomaže izboru sledećeg postupka; ne predstavlja pouzdanost svakog pogotka.
+Pre nove mrežne pretrage pogledaj obrađene izvore i sporne slučajeve (`python -I alati/red.py izvori`, odnosno `slucajevi`, uz `--trazi <mesto>`). Raniji nalazi su u `data/`, a izvor se ponovo preuzima samo kad ima neiskorišćen ostatak. Zabeleženi prinos pretrage pomaže izboru sledećeg postupka; ne predstavlja pouzdanost svakog pogotka.
 
 - Za Commons je glavni put obilazak kategorija NOB spomenika (glavni skil, odeljak Commons); pretraga ispod je dopuna za fotografije sa GPS-om. Za nju koristi `generator=search` sa `prop=coordinates` u istom odgovoru. Kombinuj `deepcat:"World War II memorials in Slovenia"` ili odgovarajuću državu sa `nearcoord:30km,lat,lng` i rečima za NOB. Mreža tačaka ili pokrivanje regiona krugovima smanjuje broj upita u odnosu na svaki spomenik zasebno.
 - Za slovenačke fotografije može se tražiti šablon `Cultural Heritage Slovenia` sa EŠD-om: `hastemplate:"Cultural Heritage Slovenia" insource:/Heritage Slovenia\|(id1|id2|…)\}/`. EŠD je veza ka kandidatu, ne potvrda da fotografija prikazuje pravo delo.
@@ -39,16 +39,16 @@ Sačuvaj izvorni WKT, koordinatni sistem, način transformacije i rezultat u WGS
 
 ## Partizanstvo: zbirni sloj, pa pojedinačni opis
 
-- Prvo potraži već sačuvani odgovor. U ranijim turama korišćeni su `https://partizanstvo.si/api/brief/partisanmemorial/` za slovenački i `https://partizanstvo.si/api/brief/croatianpartisanmemorial/` za hrvatski sloj. Brojevi preuzetih tačaka su istorija u dokumentaciji, ne očekivani današnji obim API-ja.
+- Slojevi su `https://partizanstvo.si/api/brief/partisanmemorial/` za slovenački i `https://partizanstvo.si/api/brief/croatianpartisanmemorial/` za hrvatski sloj. Brojevi preuzetih tačaka su istorija u dokumentaciji, ne očekivani današnji obim API-ja.
 - Zbirni sloj uporedi lokalno sa mapom i radnim spiskom. Izdvoji NOB objekte i moguće duplikate; prag udaljenosti služi za izbor kandidata, ne potvrđuje različit identitet. Ne uvozi ceo sloj automatski.
 - Za odabrane kandidate čitaj `api/full/partisanmemorial/<id>` ili `api/full/croatianpartisanmemorial/<id>`, redom, uz mrežna ograničenja glavnog skila. Proveri posvetu, opis položaja, galeriju i napomene o uklanjanju ili pogrešnim/približnim koordinatama.
 - Partizanstvo ima fotografije za mnoge objekte; koristi ih za svaki naš spomenik bez slike koji ima potvrđen par. Galerija nije u `api/full` ni u HTML-u stranice, nego u `https://partizanstvo.si/api/get_images/?model_name=<sloj>&object_id=<id>` (sa kosom crtom pre `?`): `url`, `thumbnail_url`, `author`, `license` i `source` za svaku fotografiju. Početak imena fajla (npr. `2024_08_13_MK_…`) daje datum snimka i inicijale autora.
 - Prihvati samo potvrđen identitet i tačku. Isti EŠD, naziv i izgled mogu razrešiti postojeći unos; nesaglasna tačka nije razlog da se postojeća koordinata zameni bez novog dokaza. Hrvatski objekat prolazi i proveru opstanka.
 - Sačuvaj odluku i razlog za svaki pregledani kandidat. Preuzeti, ali još nepročitani odgovori ostaju neobrađeni; sledeća tura prvo proverava njih i ranije odluke, umesto ponovnog preuzimanja.
 
-## Partisan Memorials Wiki: lokalna kopija, uparivanje offline
+## Partisan Memorials Wiki: preuzimanje i uparivanje
 
-- Kopija celog wikija je u `izvori/xiwl/deo-*.json` (MediaWiki API, `generator=allpages` sa sadržajem, 50 stranica po zahtevu); dopunjava se sa `python -I izvori/xiwl/preuzmi.py`, koji nastavlja od poslednjeg dela i preskače zaključane stranice (jedna zaključana obara ceo deo). Pre mrežnog upita traži u kopiji.
+- Kad treba više od desetak stranica, preuzmi ceo wiki u privremeni folder: MediaWiki API, `generator=allpages` sa sadržajem, 50 stranica po zahtevu. Zaključana stranica obara ceo deo, pa je preskoči. Za jedno mesto dovoljne su pojedinačne stranice.
 - Šablon `{{Spomenik` ili `{{Man-Made POI` daje `Name`, `Location` (selo), `Coords`, `Built`, `Reference` (često spomenicinob.info), a `Gmap Notes` i `Directions` kažu odakle je tačka: satelit, Street View, stara karta ili procena („Nothing indicated“, „roughly estimated“, „not traceable“).
 - Par sa našim zapisom važi samo uz isto selo, istu vrstu (bista, groblje, česma, ploča, zgrada, spomenik), godinu koja se ne razlikuje i stranicu koja pripada samo jednom zapisu. Jak par: ista godina ili posebna reč naziva (osoba, jedinica, događaj). Opšti nazivi („Spomenik NOB“, „palim borcima“) bez godine nisu dovoljni ako u selu ima više takvih.
 - Utvrđena tačka briše `priblizno`; procenjena tačka samo pomera zapis, a `priblizno` ostaje.

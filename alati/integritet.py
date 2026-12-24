@@ -1,6 +1,6 @@
 import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
-from red import BELESKE, SLUCAJEVI
+from red import BELESKE, EVIDENCIJA_IZVORA, SLUCAJEVI, STATUSI
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI_STANJA, PROVERE_SPOMENIKA, POLJA_PROVERE, u_istaknutima, ucitaj_arhivu, ucitaj_mapu
 sys.stdout.reconfigure(encoding='utf-8')
 istaknuti, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
@@ -10,8 +10,8 @@ autori = json.load(open('data/autori.json', encoding='utf8'))
 posvete = json.load(open('data/posvete.json', encoding='utf8'))
 greske = collections.defaultdict(list)
 VRSTE = {'spomen-park', 'spomenik', 'statua', 'bista', 'reljef', 'spomen-kuca', 'spomen-obelezje', 'spomen-cesma', 'spomen-ploca', 'groblje', 'spomen-groblje', 'muzej'}
-STANJA = {'rusevine', 'uklonjen', 'ostecen', 'zatvoren'}
-DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro', 'Macedonia', 'Kosovo', 'Italy'}
+STANJA = {'rusevine', 'uklonjen', 'ostecen', 'zatvoren', 'nepoznato'}
+DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro', 'Macedonia', 'Kosovo', 'Italy', 'Austria'}
 POZNATA = set(REDOSLED)
 # Ranije proverene celine i pojedinacna obelezja na istoj lokaciji.
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
@@ -202,6 +202,57 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # Toplica, odluke.json#dopuna-toplica-2026-12-24
+    ['zitoradja-spomenik-palim-borcima', 'zitoradja-bista-nikole-kokonjesevica'],
+    ['donja-recica-spomenik-palim-borcima-i-zrtvama-fasi', 'donja-recica-bista-hranislava-dinica-novaka'],
+    ['gornje-grgure-spomen-cesma', 'gornje-grgure-biste-narodnih-heroja-i-boraca'],
+    # južna Srbija, odluke.json#dopuna-juzna-srbija-2026-12-24
+    ['mackatica-spomen-kompleks', 'mackatica-bista-tome-ivanovica-pere-mackatovca', 'mackatica-spomen-cesma-tomi-ivanovicu'],
+    ['crna-trava-bista-aleksandra-stojanovica', 'crna-trava-bista-mirka-sotirovica'],
+    ['suvojnica-spomen-cesma', 'suvojnica-bista-ljubomira-djokica'],
+    ['presevo-bista-abdule-krasnice', 'presevo-bista-dusana-ilica-tojage', 'presevo-spomen-kosturnica'],
+    ['surdulica', 'surdulica-bista-tome-ivanovica-pere-mackatovca', 'surdulica-bista-vasilija-smajevica'],
+    ['vlasotince-spomenik-sinisi-janicu', 'vlasotince-bista-milorada-dimanica', 'vlasotince-bista-dragoljuba-petkovica', 'vlasotince-bista-petra-stankovica-ljube'],
+    ['dobro-polje-spomen-kamen-na-korubama', 'brod-spomen-cesma'],
+    # Donje Konjuvce, Brestovac i Obilić kod Bojnika, odluke.json#dopuna-jablanica-2026-12-24
+    ['donje-konjuvce', 'donje-konjuvce-bista-vojislava-radica', 'donje-konjuvce-bista-djurdjeline-djuke-dinic', 'donje-konjuvce-bista-boska-krstica'],
+    ['brestovac-spomenik-palim-borcima-i-zrtvama-fasisti', 'gornji-brestovac-bista-stojana-ljubica'],
+    ['obilic-spomenik-nob', 'obilic-bista-svetozara-dragovica'],
+    # Dve biste u parku kod opštine u Mladenovcu, odluke.json#dopuna-mladenovac-i-okolina-2026-12-24
+    ['mladenovac-spomen-bista-bozidarki-damnjanovic-mark', 'mladenovac-spomen-bista-milosavu-vlajicu'],
+    # Biste u parku na Jadru i spomenici ispred Doma kulture u Valjevu, odluke.json#dopuna-valjevo-i-okolina-2026-12-24
+    ['valjevo-park-vide-jocic', 'valjevo-bista-milosa-dudica', 'valjevo-bista-zikice-jovanovica-spanca', 'valjevo-bista-milice-pavlovic-dare', 'valjevo-bista-zivana-djurdjevica'],
+    ['valjevo-spanac', 'valjevo-bista-stjepana-filipovica'],
+    # Biste uz spomenik i susedne biste u Sloveniji, odluke.json#partizanstvo-novi-spomenici-slovenija-2026-12-24
+    ['metlika-doprsni-kipi-narodnih-herojev', 'metlika-spomenik-nob'],
+    ['zagorje-doprsni-kipi-herojev', 'konec'],
+    ['zalec-doprsni-kip-ljube-mikus', 'zalec-doprsni-kip-petra-sprajca-jura'],
+    ['ilirska-bistrica-kipa-pehacka-in-benigarja', 'ilirska-bistrica-spomenik-tretji-prekomorski-briga'],
+    # Dva spomenika na crkvenom groblju, odluke.json#dopuna-austrija-partizanstvo-2026-12-24
+    ['sele-spomenik-padlim-partizanom', 'sele-partizanka-z-ranjencem'],
+    # Spomen-park u Kakmužu, odluke.json#partisan-wiki-nepovezani-2026-12-24
+    ['kakmuz-spomen-cesma-dusanu-i-milosu-lazarevicu', 'kakmuz-spomenik-luki-vidakovicu'],
+    # Spomen-plato u Novoj Varoši, odluke.json#dopuna-nova-varos-i-okolina-2026-12-24
+    ['nova-varos-bista-zivka-ljujica',
+     'nova-varos-bista-rodoljuba-stevovica',
+     'nova-varos-bista-hajra-hadzimurtezica',
+     'nova-varos-bista-mirka-cukovica',
+     'nova-varos-bista-jevstatija-karamatijevica',
+     'nova-varos-bista-zecira-musica'],
+    # Aleja neustrašive mladosti na Jabuci, odluke.json#dopuna-prijepolje-i-okolina-2026-12-24
+    ['jabuka-bista-zlate-malakovskog',
+     'jabuka-bista-mate-blazine',
+     'jabuka-bista-lepe-radic',
+     'jabuka-bista-vere-miscevic',
+     'jabuka-bista-save-jovanovica-sirogojna',
+     'jabuka-bista-ganimete-terbesi',
+     'jabuka-bista-dragana-kovacevica',
+     'jabuka-bista-milana-mravlje',
+     'jabuka-bista-slavoljuba-kovica-slave',
+     'jabuka-bista-boska-buhe'],
+    # Dve biste ispred Doma kulture i dve ispred škole u Priboju, odluke.json#dopuna-priboj-i-okolina-2026-12-24
+    ['priboj-bista-dragoljuba-savica', 'priboj-bista-hamdije-kurtalica'],
+    ['novi-priboj-bista-rifata-kocevica', 'novi-priboj-bista-sretena-gudurica'],
     # Biste pored glavnog spomenika u Rovinju, odluke.json#dopuna-pet-gradova-2026-12-24
     ['rovinj', 'rovinj-biste-pina-budicina-i-mattea-benussija'],
     # Trg oslobođenja u Apatinu i dvorište SOU u Đevđeliji, odluke.json#dopuna-djevdjelija-apatin-2026-12-24
@@ -250,11 +301,18 @@ CELINE_NA_ISTOM_MESTU = [
     ['drvar', 'drvar-spomen-park'],
     ['novi-becej', 'novi-becej-spomenik-palim-borcima-nob'],
     ['viskovo', 'viskovo-bista-vitomira-sirole-paje'],
+    ['nova-gorica-bebler', 'nova-gorica-kipi-poveljnikov-bataljona-gregorcic'],
+    ['mavrovi-anovi-bista-na-zlate-malakovski', 'mavrovi-anovi-bista-na-cede-filipovski-dame'],
     ['laze', 'klana-spomenik-palim-borcima'],
     ['cestereg-bista-trive-latinovica', 'cestereg-spomenik-palim-borcima-i-zrtvama-fasistickog-terora'],
     ['leskovac-spomenik-pionirima', 'leskovac-bista-stojana-ljubica', 'leskovac-spomenik-kosti-stamenkovicu'],
     ['gornji-milanovac-spomenik-na-zajednickoj-grobnici', 'gornji-milanovac-spomenik-na-zajednickoj-grobnici-2'],
     ['beograd-dedinje-spomenik-josipu-brozu-titu', 'beograd-dedinje-nosenje-ranjenika', 'beograd-dedinje-ranjeni-kurir'],
+    ('gradiska-spomen-park-slobode', 'gradiska-bista-stevana-dukica', 'gradiska-bista-lepe-radic', 'gradiska-bista-envera-siljka'),
+    ('rogolji-spomenik-palim-borcima-i-zrtvama-fasistick', 'rogolji-bista-stevana-dukica'),
+    ('miljevici-spomenik-palim-borcima-i-zrtvama-fasisti', 'miljevici-bista-mileta-ristica'),
+    ('gornja-gorevnica-spomenik-palim-borcima', 'gornja-gorevnica-spomen-cesma'),
+    ('banatski-despotovac-spomen-park', 'banatski-despotovac-bista-dusana-cubica'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 cir = re.compile('[Ѐ-ӿ]')
@@ -274,7 +332,7 @@ for s in d:
     if not i or not re.fullmatch(r'[a-z0-9-]+', i): greske['los id'].append(i)
     k = s.get('koordinate') or {}
     if not isinstance(k.get('lat'), (int, float)) or not isinstance(k.get('lng'), (int, float)): greske['koordinate'].append(i)
-    elif not (39 <= k['lat'] <= 47.5 and 13 <= k['lng'] <= 23.5) and s.get('drzava') != 'Italy': greske['van mape'].append((i, k))
+    elif not (39 <= k['lat'] <= 47.5 and 13 <= k['lng'] <= 23.5) and s.get('drzava') not in ('Italy', 'Austria'): greske['van mape'].append((i, k))
     if not s.get('mesto'): greske['bez mesta'].append(i)
     if not isinstance(s.get('naziv'), str) or not s['naziv']: greske['bez naziva'].append((i, s.get('naziv')))
     if s.get('vrsta') not in VRSTE: greske['nepoznata vrsta'].append((i, s.get('vrsta')))
@@ -367,6 +425,11 @@ for id, broj in collections.Counter(t.get('id') for t in ture).items():
 slike = {f'slike/spomenici/{f}' for f in os.listdir('slike/spomenici')}
 koriscene = {s.get('slika') for s in d}
 greske['slika koju niko ne koristi'] = sorted(slike - koriscene)
+
+# red.py ređa izvore po statusu, pa nepoznat status obara ispis; testovi rade bez evidencije
+if os.path.exists(EVIDENCIJA_IZVORA):
+    for izvor in json.load(open(EVIDENCIJA_IZVORA, encoding='utf8')):
+        if izvor.get('status') not in STATUSI: greske['evidencija izvora: nepoznat status'].append((izvor.get('naziv'), izvor.get('status')))
 
 # spisak bez lokacije: obavezna polja i lokalne slike; starije stavke imaju samo ime fajla na Vikipediji
 bez = json.load(open('data/van-mape/bez_lokacije.json', encoding='utf8'))

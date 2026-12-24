@@ -129,9 +129,6 @@ const uvekVidljiv = marker => marker === izabran || stanice.has(marker.spomen.id
 
 const vidljiv = marker => suzeno || mapa.getZoom() >= marker.najmanjiZum || uvekVidljiv(marker)
 
-// visina pokriva okrenut telefon
-const maliEkran = matchMedia('(max-width: 599px), (max-height: 599px)')
-
 const najviseSuzenih = 400
 
 const najvazniji = marker => uvekVidljiv(marker) ? -1 : vaznostSpomenika(marker.spomen)
@@ -143,17 +140,49 @@ const sredina = ({levo, desno, gore, dole}) => {
   return {levo: levo + x, desno: desno - x, gore: gore + y, dole: dole - y}
 }
 
-const zumSvih = 15 // odavde se prikazuju svi, da nijedan ne ostane nedostupan
+export const zumSvih = 15 // odavde se prikazuju svi, da nijedan ne ostane nedostupan
 
-/** Na telefonu gde nema mesta za sve ikonice, važniji spomenik ostaje, a ostali se pojave kad se mapa približi. */
-const bezMesta = (tacni, zum) => {
+/**
+ * Gde nema mesta za sve ikonice, spomenici se pojavljuju po važnosti kako se mapa približava.
+ * I skriveni drži mesto pred manje važnim: inače bi kasnije istisnuo već prikazanog, pa bi ovaj nestao pri zumiranju.
+ */
+const bezMesta = (kandidati, zum) => {
   const zauzeto = new Raspored()
-  return new Set([...tacni].sort((a, b) => najvazniji(a) - najvazniji(b)).filter(marker => {
+  const red = marker => najvazniji(marker) + (marker.spomen.priblizno ? 0.5 : 0)
+  return new Set([...kandidati].sort((a, b) => red(a) - red(b)).filter(marker => {
     const okvir = sredina(marker.okvirNaEkranu(zum))
-    if (!uvekVidljiv(marker) && !zauzeto.slobodno(okvir)) return true
+    const skriven = !uvekVidljiv(marker) && !zauzeto.slobodno(okvir)
     zauzeto.dodaj(okvir)
-    return false
+    return skriven
   }))
+}
+
+const najdaljiPomakTacnih = 48 // oko visine ikonice, da spomenik i dalje deluje na svom mestu
+
+/**
+ * Bliski spomenici se na ekranu poklope zavisno od zuma, pa manje važan ustupa mesto, da se svaki može dodirnuti.
+ * Stanica rute ostaje uz svoj broj, a izabrani namerno nema prednost: inače bi ikonice skočile na svaki dodir.
+ */
+const razmakniTacne = (tacni, zum) => {
+  const zauzeto = new Raspored()
+  const red = ({spomen}) => stanice.has(spomen.id) ? 0 : vaznostSpomenika(spomen)
+  return new Map([...tacni]
+    .sort((a, b) => red(a) - red(b))
+    .map(marker => [marker, zauzeto.pomeri(sredina(marker.okvirNaEkranu(zum, suzeno)), najdaljiPomakTacnih)]))
+}
+
+const pomeren = ({levo, desno, gore, dole}, [dx, dy] = [0, 0]) => ({levo: levo + dx, desno: desno + dx, gore: gore + dy, dole: dole + dy})
+
+/** Približni se sklanjaju tačnima, koji ostaju što bliže svom mestu. */
+const razmakni = (naEkranu, zum) => {
+  const tacni = naEkranu.filter(marker => !marker.spomen.priblizno)
+  /** @type {Map<any, any>} */
+  const pomaci = razmakniTacne(tacni, zum)
+  const raspored = new Raspored()
+  tacni.forEach(marker => raspored.dodaj(pomeren(marker.okvirNaEkranu(zum, suzeno), pomaci.get(marker))))
+  naEkranu.filter(marker => marker.spomen.priblizno)
+    .forEach(marker => pomaci.set(marker, raspored.pomeri(marker.okvirNaEkranu(zum, suzeno))))
+  return pomaci
 }
 
 const osvezi = () => {
@@ -168,21 +197,12 @@ const osvezi = () => {
     naEkranu.sort((a, b) => najvazniji(a) - najvazniji(b))
     naEkranu.splice(najviseSuzenih).forEach(ukloni)
   }
-  const proredi = maliEkran.matches && !suzeno && zum < zumSvih
-  const tacni = naEkranu.filter(marker => !marker.spomen.priblizno)
-  const skriveni = proredi ? bezMesta(tacni, zum) : new Set()
-  const raspored = new Raspored()
-  tacni.forEach(marker => skriveni.has(marker) || raspored.dodaj(marker.okvirNaEkranu(zum, suzeno)))
+  const proredi = !suzeno && zum < zumSvih
+  const skriveni = proredi ? bezMesta(naEkranu, zum) : new Set()
+  const pomaci = proredi ? new Map() : razmakni(naEkranu, zum)
   naEkranu.forEach(marker => {
     if (skriveni.has(marker)) return ukloni(marker)
-    let pomak = [0, 0]
-    if (marker.spomen.priblizno) {
-      const okvir = marker.okvirNaEkranu(zum, suzeno)
-      const zauzeto = !raspored.slobodno(okvir)
-      pomak = raspored.pomeri(okvir)
-      if (proredi && zauzeto && !pomak[0] && !pomak[1] && !uvekVidljiv(marker)) return ukloni(marker)
-    }
-    marker.osvezi(zum, izabran, pomak, suzeno)
+    marker.osvezi(zum, izabran, pomaci.get(marker), suzeno)
     sloj.addLayer(marker.element)
   })
 }

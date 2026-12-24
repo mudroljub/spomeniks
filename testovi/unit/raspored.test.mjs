@@ -26,3 +26,15 @@ test('kada nema mesta u krugu od 96 px, oznaka ostaje na svom mestu', () => {
   r.dodaj({levo: -500, gore: -500, desno: 500, dole: 500})
   assert.deepEqual(r.pomeri(okvir(0, 0)), [0, 0])
 })
+
+test('zadata granica pomeraja važi: pokrivena oznaka se odmakne unutar nje, a bez mesta ostaje gde jeste', () => {
+  const r = new Raspored()
+  r.dodaj(okvir(100, 100))
+  const [dx, dy] = r.pomeri(okvir(100, 100), 48)
+  assert.ok(dx || dy)
+  assert.ok(Math.hypot(dx, dy) <= 49, 'najviše 48 px, uz zaokruživanje')
+  const pun = new Raspored()
+  pun.dodaj({levo: -60, gore: -60, desno: 100, dole: 80})
+  assert.deepEqual(pun.pomeri(okvir(0, 0), 48), [0, 0])
+  assert.notDeepEqual(pun.pomeri(okvir(0, 0)), [0, 0])
+})
