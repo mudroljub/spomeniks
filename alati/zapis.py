@@ -107,6 +107,16 @@ def u_istaknutima(s):
 
 
 @zakljucani_podaci()
+def _zameni(privremeni, putanja):
+    """Windows odbija zamenu dok drugi program (OneDrive, antivirus) kratko drži fajl; bez ponavljanja upis baze stane na pola."""
+    for pauza in (0.2, 0.5, 1, 2, 4):
+        try:
+            return os.replace(privremeni, putanja)
+        except PermissionError:
+            time.sleep(pauza)
+    os.replace(privremeni, putanja)
+
+
 def upisi_json(putanja, podaci):
     """Zameni kompletan JSON atomarno, uz UTF-8, CRLF i uvlačenje 2.
 
@@ -126,7 +136,7 @@ def upisi_json(putanja, podaci):
     try:
         with os.fdopen(fd, 'w', encoding='utf-8', newline='') as f:
             f.write(tekst)
-        os.replace(privremeni, putanja)
+        _zameni(privremeni, putanja)
     finally:
         if os.path.exists(privremeni):
             os.unlink(privremeni)

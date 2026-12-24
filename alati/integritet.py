@@ -202,6 +202,8 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # Biste pored glavnog spomenika u Rovinju, odluke.json#dopuna-pet-gradova-2026-12-24
+    ['rovinj', 'rovinj-biste-pina-budicina-i-mattea-benussija'],
     # Trg oslobođenja u Apatinu i dvorište SOU u Đevđeliji, odluke.json#dopuna-djevdjelija-apatin-2026-12-24
     ['apatin-bista-djoke-jovanica', 'apatin-bista-laze-radakovica', 'apatin-bista-zarka-zrenjanina', 'apatin-spomen-obelezija-palim-borcima',
      'kupusina-bista-marka-oreskovica', 'kupusina-bista-mice-radakovica', 'kupusina-bista-rada-koncara', 'kupusina-bista-vukice-mitrovic'],
