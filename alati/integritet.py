@@ -14,6 +14,24 @@ DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro
 POZNATA = set(REDOSLED)
 # Ranije proverene celine i pojedinacna obelezja na istoj lokaciji.
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
+    # Biste uz spomenik, kosturnicu, na groblju ili u krugu iste ustanove dele njihovu tačku,
+    # odluke.json#dopuna-banja-luka-i-okolina-2026-12-24.
+    ('boskovici-spomenik-palim-borcima', 'boskovici-bista-milana-radmana'),
+    ('potkozarje', 'potkozarje-bista-boska-karalica'),
+    ('kotor-varos', 'kotor-varos-bista-rade-licine'),
+    ('delibasino-selo-bista-djure-sabljica', 'delibasino-selo-bista-dr-miroslava-zotovica'),
+    # Biste i skulptura „Iskra slobode“ u Parku heroja NOB, odluke.json#dopuna-nis-i-okolina-2026-12-24.
+    *itertools.combinations((
+        'nis-centar', 'nis-bista-sretena-mladenovica-mike', 'nis-bista-miodraga-stanimirovica-mije', 'nis-bista-stanka-paunovica',
+        'nis-bista-filipa-filipovica', 'nis-bista-filipa-kljajica-fice', 'nis-bista-konrada-zilnika-slobodana'), 2),
+    ('donja-toponica-spomenik-palim-borcima', 'donja-toponica-bista-svetolika-stojanovica-brace'),
+    # Dve biste i obeležje obešenima u parku Musala, odluke.json#dopuna-mostar-i-okolina-2026-12-24.
+    *itertools.combinations((
+        'mostar-spomenik-na-mjestu-vjesanja-alije-rizikala', 'mostar-bista-mladena-balorde', 'mostar-bista-hasana-zahirovica-lace'), 2),
+    # Po dve biste u dvorištu iste škole i bista ispred spomen-kuće, odluke.json#dopuna-kragujevac-i-okolina-2026-12-24.
+    ('kragujevac-bista-mome-stanojlovica', 'kragujevac-bista-zore-radulovic'),
+    ('kragujevac-bista-jovana-popovica', 'kragujevac-bista-josifa-snersona'),
+    ('dulene-spomen-kuca-u-kojoj-je-odrzano-savetovanje', 'dulene-bista-raje-nedeljkovica'),
     # Biste i centralni spomenik u spomen-parku u Kolodvorskoj, biste na Filozofskom fakultetu i dve biste u dvorištu
     # iste škole dele tačku parka, odnosno ustanove, odluke.json#dopuna-glavni-gradovi-2026-12-24.
     *itertools.combinations((

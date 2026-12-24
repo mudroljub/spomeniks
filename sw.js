@@ -52,13 +52,10 @@ const fajlovi = [
   'src/utils/ture.js',
   'src/utils/vaznost.js',
   'src/utils/raspored.js',
-  'slike/obelisk.png',
   'slike/markeri/priblizno.svg',
   'slike/markeri/posecen.svg',
   'slike/markeri/lista.svg',
-  'slike/obelisk-rusevina.png',
-  'slike/obelisk-uklonjen.png',
-  ...['spomen-park', 'spomen-obelezje', 'spomen-cesma', 'spomen-groblje', 'groblje', 'muzej', 'spomen-kuca', 'spomen-ploca', 'reljef', 'bista', 'statua'].flatMap(tip =>
+  ...['spomenik', 'spomen-park', 'spomen-obelezje', 'spomen-cesma', 'spomen-groblje', 'groblje', 'muzej', 'spomen-kuca', 'spomen-ploca', 'reljef', 'bista', 'statua'].flatMap(tip =>
     ['postoji', 'rusevina', 'uklonjen'].map(stanje => `slike/markeri/${tip}-${stanje}.svg`)),
   'slike/ui/lokator.svg',
   'slike/ikone/logo-192.png',

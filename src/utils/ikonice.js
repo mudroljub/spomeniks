@@ -10,6 +10,7 @@ const znackeOznaka = {lista: {slika: 'slike/markeri/lista.svg', velicina: 1.6}, 
 
 const velicinaZnacke = razmera => Math.max(10, Math.round(14 * razmera))
 
+/** @returns {[number, number]} širina i visina */
 export const velicinaSlike = ({sirina, visina}, razmera) =>
   [Math.round((sirina + senka.levo + senka.desno) * razmera), Math.round((visina + senka.dole) * razmera)]
 
@@ -80,13 +81,11 @@ export const visinaObeliska = 34
 export const znakVrste = (vrsta, razmera = 1) =>
   znak(izgledMarkera({vrsta: vrsta === 'istaknut' ? 'spomenik' : vrsta}), Math.round((visineVrsta[vrsta] || visinaObeliska) * razmera))
 
-const velicine = {'spomen-park': [34, 50], 'spomen-groblje': [29, 32], 'spomen-kuca': [34, 38], 'spomen-obelezje': [20, 28], 'spomen-cesma': [24, 30], muzej: [34, 38], groblje: [20, 28], 'spomen-ploca': [22, 16], reljef: [22, 16], bista: [22, 35], statua: [24, 48]}
+const velicine = {spomenik: [14, 50], 'spomen-park': [34, 50], 'spomen-groblje': [29, 32], 'spomen-kuca': [34, 38], 'spomen-obelezje': [20, 28], 'spomen-cesma': [24, 30], muzej: [34, 38], groblje: [20, 28], 'spomen-ploca': [22, 16], reljef: [22, 16], bista: [22, 35], statua: [24, 48]}
 
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'stanje'>} spomenik */
 export const izgledMarkera = ({vrsta, stanje}) => {
   const varijanta = nestao(stanje) ? 'uklonjen' : ruine(stanje) ? 'rusevina' : 'postoji'
-  const velicina = velicine[vrsta]
-  return velicina
-    ? {slika: `slike/markeri/${vrsta}-${varijanta}.svg`, sirina: velicina[0], visina: velicina[1]}
-    : {slika: `slike/obelisk${varijanta === 'postoji' ? '' : '-' + varijanta}.png`, sirina: 14, visina: 50}
+  const [sirina, visina] = velicine[vrsta]
+  return {slika: `slike/markeri/${vrsta}-${varijanta}.svg`, sirina, visina}
 }

@@ -122,7 +122,7 @@ test('legenda, filteri, izbor ture i slojevi mape prate isti prioritet vrsta', a
     const marker = (vrsta, ostalo = {}) => new Marker({id: vrsta, naziv: vrsta, mesto: 'Grad', drzava: 'Serbia', koordinate: {lat: 44, lng: 20}, vrsta, ...ostalo}).element.options.zIndexOffset
     return {
       redosled: nivoiVaznosti,
-      legenda: [...legenda.querySelectorAll('.sadrzaj > div:first-child .stavka')].map(s => s.lastElementChild.textContent),
+      legenda: [...legenda.querySelectorAll('.sadrzaj > div:first-child .stavka b')].map(b => b.textContent),
       naziviLegende: nivoiVaznosti.map(v => t(v)),
       filteri: [...filteri.querySelectorAll('[data-grupa="tip"][data-opcija]')].map(s => s.dataset.opcija),
       izborTure: [...ruta.querySelectorAll('[data-prag]')].map(s => s.dataset.prag),

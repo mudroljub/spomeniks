@@ -9,8 +9,8 @@ test('vrsta i stanje biraju sliku markera, a spomenik ostaje obelisk', () => {
   assert.equal(izgledMarkera({vrsta: 'bista', stanje: 'rusevine'}).slika, 'slike/markeri/bista-rusevina.svg')
   assert.equal(izgledMarkera({vrsta: 'bista', stanje: 'uklonjen'}).slika, 'slike/markeri/bista-uklonjen.svg')
   assert.equal(izgledMarkera({vrsta: 'bista', stanje: 'ostecen'}).slika, 'slike/markeri/bista-postoji.svg')
-  assert.deepEqual(izgledMarkera({vrsta: 'spomenik'}), {slika: 'slike/obelisk.png', sirina: 14, visina: 50})
-  assert.equal(izgledMarkera({vrsta: 'spomenik', stanje: 'rusevine'}).slika, 'slike/obelisk-rusevina.png')
+  assert.deepEqual(izgledMarkera({vrsta: 'spomenik'}), {slika: 'slike/markeri/spomenik-postoji.svg', sirina: 14, visina: 50})
+  assert.equal(izgledMarkera({vrsta: 'spomenik', stanje: 'rusevine'}).slika, 'slike/markeri/spomenik-rusevina.svg')
   assert.equal(izgledMarkera({vrsta: 'groblje'}).slika, 'slike/markeri/groblje-postoji.svg')
   assert.equal(izgledMarkera({vrsta: 'groblje', stanje: 'rusevine'}).slika, 'slike/markeri/groblje-rusevina.svg')
   assert.equal(izgledMarkera({vrsta: 'groblje', stanje: 'uklonjen'}).slika, 'slike/markeri/groblje-uklonjen.svg')
@@ -35,6 +35,6 @@ test('ikonica uključuje senku, a upitnik i značka se dodaju samo kad treba', (
 
 test('znak u legendi ima traženu visinu, a istaknut koristi sliku spomenika', () => {
   assert.match(znak({slika: 'x.svg', sirina: 10, visina: 50}, 25), /height="30"/)
-  assert.match(znakVrste('istaknut'), /slike\/obelisk\.png/)
+  assert.match(znakVrste('istaknut'), /slike\/markeri\/spomenik-postoji\.svg/)
   assert.match(znakVrste('muzej'), /slike\/markeri\/muzej-postoji\.svg/)
 })

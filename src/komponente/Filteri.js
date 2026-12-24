@@ -17,7 +17,8 @@ const stanjaZnaka = {rusevine: 'rusevine', nestao: 'uklonjen'}
 
 const praviGrupe = (drzave, autori) => [
   {kljuc: 'tip', naziv: t('grupaVrste'), opcije: Object.fromEntries(nivoiVaznosti.map(o => [o, t(o)])),
-    vrednosti: s => nivoiVaznosti.filter(o => pripadaVrsti(s, o)), znak: o => znakVrste(o, razmeraZnaka)},
+    vrednosti: s => nivoiVaznosti.filter(o => pripadaVrsti(s, o)), znak: o => znakVrste(o, razmeraZnaka),
+    opisi: t('opisiVrsta'), naslovOpisa: t('objasnjenjaVrsta')},
   {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, a])) }, padajuci: true,
     vrednosti: autoriSpomenika},
   {kljuc: 'stanje', naziv: t('grupaStanje'), opcije: {postoji: t('postoji'), rusevine: t('ruine'), nestao: t('uklonjen')},
@@ -121,6 +122,65 @@ style.textContent = `
     letter-spacing: 0.04em;
     margin: 14px 0 8px;
     text-transform: uppercase;
+  }
+
+  .sa-opisima {
+    align-items: center;
+    display: flex;
+  }
+
+  button.upitnik {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    height: 44px;
+    margin: -14px 0;
+    padding: 0;
+    width: 44px;
+  }
+
+  button.upitnik span {
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    box-sizing: border-box;
+    color: var(--boja);
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    height: 22px;
+    line-height: 20px;
+    margin: auto;
+    width: 22px;
+  }
+
+  button.upitnik[aria-expanded="true"] span {
+    background: var(--boja);
+    border-color: var(--boja);
+    color: #fff;
+  }
+
+  .opisi {
+    background: #f5eee2;
+    border-radius: 12px;
+    color: #333;
+    font-size: 14px;
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 6px 12px;
+  }
+
+  .opisi li {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+  }
+
+  .opisi .znak {
+    flex: none;
+    justify-content: center;
+    width: 24px;
   }
 
   .cipovi {
@@ -286,6 +346,8 @@ export default class Filteri extends HTMLElement {
       const cilj = /** @type {HTMLElement} */ (e.target)
       const cip = cilj.closest('button.cip')
       if (cip) this.obrni(cip.dataset.grupa, cip.dataset.opcija)
+      const upitnik = cilj.closest('button.upitnik')
+      if (upitnik) this.obrniOpise(upitnik.dataset.grupa)
       const polje = cilj.closest('button.polje')
       if (polje) this.otvorenSpisak ? this.zatvoriSpisak() : this.otvoriSpisak(polje.dataset.grupa)
       const opcija = cilj.closest('[role="option"]')
@@ -354,6 +416,12 @@ export default class Filteri extends HTMLElement {
     if (izabrano.has(opcija)) izabrano.delete(opcija)
     else izabrano.add(opcija)
     this.javi()
+  }
+
+  obrniOpise(grupa) {
+    this.otvoreniOpisi = this.otvoreniOpisi === grupa ? null : grupa
+    this.prikaziGrupe()
+    this.sadrzaj.querySelector(`button.upitnik[data-grupa="${grupa}"]`).focus({preventScroll: true})
   }
 
   otvoriSpisak(grupa) {
@@ -449,6 +517,7 @@ export default class Filteri extends HTMLElement {
 
   zatvori() {
     this.otvorenSpisak = null
+    this.otvoreniOpisi = null
     this.panel.hidden = true
   }
 
@@ -490,8 +559,16 @@ export default class Filteri extends HTMLElement {
       </div>`
     }
 
+    const naslov = g => {
+      if (!g.opisi) return `<h3>${g.naziv}</h3>`
+      const otvoreni = this.otvoreniOpisi === g.kljuc
+      return `<h3 class="sa-opisima">${g.naziv}<button class="upitnik" data-grupa="${g.kljuc}" title="${g.naslovOpisa}" aria-label="${g.naslovOpisa}" aria-expanded="${otvoreni}"><span aria-hidden="true">?</span></button></h3>
+        ${otvoreni ? `<ul class="opisi">${Object.entries(g.opcije).map(([opcija, naziv]) =>
+    `<li><span class="znak">${g.znak(opcija)}</span><span><b>${naziv}</b><br>${g.opisi[opcija]}</span></li>`).join('')}</ul>` : ''}`
+    }
+
     this.sadrzaj.innerHTML = this.grupe.map(g => `
-      <h3>${g.naziv}</h3>
+      ${naslov(g)}
       ${g.padajuci ? padajuci(g) : cipovi(g)}
     `).join('')
 

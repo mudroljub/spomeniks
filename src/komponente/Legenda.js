@@ -100,18 +100,36 @@ style.textContent = `
     gap: 10px;
   }
 
+  .vrste {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  .vrste .stavka {
+    align-items: center;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .vrste b {
+    color: #222;
+  }
+
   .ikona {
     display: flex;
     flex: none;
     justify-content: center;
-    width: 20px;
+    width: 28px;
   }
 
   @media (max-width: 599px) {
     .stavke,
     .male-grupe {
       gap: 6px 8px;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vrste {
+      grid-template-columns: 1fr;
     }
 
     .stavka {
@@ -132,11 +150,13 @@ style.textContent = `
 
 const stavka = (znak, naziv) => `<div class="stavka"><span class="ikona">${znak}</span><span>${naziv}</span></div>`
 
-const vrsta = type => stavka(znakVrste(type), t(type))
+const opisi = t('opisiVrsta')
+
+const vrsta = type => stavka(znakVrste(type), `<b>${t(type)}</b><br>${opisi[type]}`)
 
 const vrste = nivoiVaznosti.map(vrsta).join('')
 
-const grupa = ([naslov, stavke]) => `<div><h3>${naslov}</h3><div class="stavke">${stavke}</div></div>`
+const grupa = ([naslov, stavke, klasa = '']) => `<div><h3>${naslov}</h3><div class="stavke ${klasa}">${stavke}</div></div>`
 
 const obelisk = (stanje, oznake) => znak(izgledMarkera({vrsta: 'spomenik', stanje}), visinaObeliska, oznake)
 
@@ -160,7 +180,7 @@ export default class Legenda extends HTMLElement {
     this.panel.innerHTML = `
       <header><span>${t('legenda')}</span><button title="${t('zatvori')}">×</button></header>
       <div class="sadrzaj">
-        ${grupa([t('grupaVrste'), vrste])}
+        ${grupa([t('grupaVrste'), vrste, 'vrste'])}
         <div class="male-grupe">${maleGrupe.map(grupa).join('')}</div>
       </div>
     `

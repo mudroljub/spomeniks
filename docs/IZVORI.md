@@ -387,6 +387,15 @@ Kopije su u `izvori/knjige/` (vidi `izvori/README.md`). Upisani su kao dostupni 
 | Sanja Horvatinčić, **Memorial Sculpture and Architecture in Socialist Yugoslavia**, u *Toward a Concrete Utopia*, MoMA 2018 | Sken od 11 strana bez teksta | Pregledni esej; samo za ciljana pitanja. |
 | **Žena nakon borbe: reprezentacija i djelovanje**, u zborniku *Pojavnost moderne skulpture u Hrvatskoj* | Sken od 24 strane, slab OCR | Ženski likovi i autorke spomenika; nizak prioritet. |
 | Aleksandar Bede, **Visions and Narratives of Large-Scale Projects of Socialist Vojvodina**, *AGG+* 2024, 90–113, [DOI](https://doi.org/10.61892/AGG20240290B) | PDF od 26 strana sa tekstom, `vojvodina-bede-2024/` | Vojvođanski memorijalni kompleksi; ciljano za autore i godine. |
+| V. Vuklis, rad o istoriji spomenika Banjaluke, *Geoadria* 29/2 (2024), 227–258, [PDF](https://hrcak.srce.hr/file/477106) | PDF od 32 strane sa tekstom, `pretrage/banja-luka-2026-12-24/` | Ciljano pročitani delovi o bistama i sudbini spomenika posle 1990; karte 20 obeležja u dodatku nisu obrađene. |
+| *Ratna kronika Splita 1941–1945* (Udruga antifašista Splita, 2011), [spomen-obilježja](https://ratnakronikasplita.vedra.hr/prilozi/spomenici) | Stranica sačuvana u `pretrage/split-2026-12-24/` | Obrađeni svi spomenici, poprsja, mozaici i reljefi u Splitu; 75 spomen-ploča nije obrađeno. |
+| Kino klub Split, [karta antifašističke ture](https://kinoklubsplit.hr/wp-content/uploads/2024/08/Mapa-ture.pdf) (2024) | PDF u `pretrage/split-2026-12-24/` | Korišćena kao potvrda da biste na Bačvicama i dalje stoje. |
+| E. Šegvić, „Kip“, *Kulturna baština* 34 (2007), [PDF](https://hrcak.srce.hr/file/100080) | PDF sa tekstom, `pretrage/split-2026-12-24/` | Pročitani delovi o spomenicima NOB-a u Splitu: autori, godine i premeštanja. |
+| [Partizansko spomen-groblje](https://partizansko.info/), biste i spomenici Mostara (2023–2026) | Stranice u `pretrage/mostar-2026-12-24/` | Obrađeno mesto, stanje i datum otkrivanja mostarskih bista i spomenika Veležovcima; biografije boraca nisu obrađene. |
+| Commons, fotografije autora [Sunce Niš](https://commons.wikimedia.org/wiki/Special:ListFiles/Sunce_Niš) | Spisak 163 fajla u `pretrage/nis-2026-12-24/sunce.json` | Obrađeni spomenici u okolini Niša, Aleksinca i Kruševca. |
+| Partisan Memorials Wiki, fotografije sa Commons-a navedene na stranicama | Spisak u `pretrage/nis-2026-12-24/xiwl-commons-sve.json` | Obrađeno 24.12.2026: 263 spomenika dobilo sliku, 58 bez upotrebljivog snimka (odluka `fotografije-commons-xiwl-2026-12-24`). |
+| Turistička organizacija Kragujevca, [spomenici](https://gtokg.org.rs/spomenici) | Stranica u `pretrage/kragujevac-2026-12-24/` | Obrađeni svi NOB spomenici sa spiska. |
+| Commons, serija „Wiki Šumadija“ autora Ванилица | Spisak 6.447 fajlova u `pretrage/kragujevac-2026-12-24/wiki-sumadija.json` | Obrađeni Kragujevac, Knić i susedna sela; ostaju Rača, Topola, Jagodina i drugi delovi Šumadije. |
 
 ## Održavanje evidencije
 

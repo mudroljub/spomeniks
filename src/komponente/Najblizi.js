@@ -1,7 +1,7 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilPanela, upravljajPanelom} from '../utils/ui.js'
-import {naziviStanja, nazivSpomenika} from '../utils/helpers.js'
+import {malaSlika, naziviStanja, nazivSpomenika} from '../utils/helpers.js'
 import {t} from '../utils/jezik.js'
 
 const brojNajblizih = 10
@@ -67,6 +67,7 @@ style.textContent = `
   }
 
   li button {
+    align-items: center;
     background: none;
     border: none;
     color: inherit;
@@ -76,6 +77,22 @@ style.textContent = `
     gap: 12px;
     padding: 12px 16px;
     text-align: left;
+    width: 100%;
+  }
+
+  .slicica {
+    background: #eee;
+    border-radius: 8px;
+    flex: none;
+    height: 56px;
+    overflow: hidden;
+    width: 56px;
+  }
+
+  .slicica img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
     width: 100%;
   }
 
@@ -157,9 +174,14 @@ export default class Najblizi extends HTMLElement {
   }
 
   praviRed(stavka, metara) {
-    const {mesto, stanje} = stavka.spomenik
+    const {mesto, slika, stanje} = stavka.spomenik
     const red = document.createElement('li')
-    red.innerHTML = '<button><span class="km"></span><span><span class="naziv"></span><span class="opis"></span></span></button>'
+    red.innerHTML = '<button><span class="slicica"></span><span class="km"></span><span><span class="naziv"></span><span class="opis"></span></span></button>'
+    if (slika) {
+      const img = Object.assign(new Image(), {src: malaSlika(slika), alt: ''})
+      img.onerror = () => img.remove()
+      red.querySelector('.slicica').append(img)
+    }
     red.querySelector('.km').textContent = formatirajRazdaljinu(metara)
     const naziv = nazivSpomenika(stavka.spomenik)
     red.querySelector('.naziv').textContent = naziv || mesto
