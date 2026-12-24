@@ -35,14 +35,31 @@ mapa.on('dragstart', () => {
 
 const pragZuma = 40
 let zbirZuma = 0
+let pomerajTockica = L.point(0, 0)
+let frejmPomeranja
+
+const primeniPomerajTockica = () => {
+  const pomeraj = mapa._limitOffset(pomerajTockica.round(), mapa.options.maxBounds)
+  pomerajTockica = L.point(0, 0)
+  frejmPomeranja = undefined
+  if (pomeraj.x || pomeraj.y) mapa.panBy(pomeraj, {animate: false})
+}
 
 mapa.getContainer().addEventListener('wheel', e => {
   e.preventDefault()
   const korak = e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1
-  if (!e.ctrlKey) return mapa.panBy([e.deltaX * korak, e.deltaY * korak], {animate: false})
+  if (!e.ctrlKey) {
+    pomerajTockica = pomerajTockica.add([e.deltaX * korak, e.deltaY * korak])
+    frejmPomeranja ??= requestAnimationFrame(primeniPomerajTockica)
+    return
+  }
 
   zbirZuma += e.deltaY * korak
   if (Math.abs(zbirZuma) < pragZuma) return
+  if (frejmPomeranja !== undefined) {
+    cancelAnimationFrame(frejmPomeranja)
+    primeniPomerajTockica()
+  }
   const tacka = mapa.mouseEventToContainerPoint(e)
   mapa.setZoomAround(tacka, mapa.getZoom() + (zbirZuma < 0 ? 1 : -1))
   zbirZuma = 0
@@ -126,9 +143,13 @@ if (['localhost', '127.0.0.1'].includes(location.hostname)) {
   pisi()
 }
 
+// Leaflet na telefonu inače čeka da se mapa zaustavi, pa se pri prevlačenju vide prazne ivice.
+const ucitajTokomPrevlacenja = {updateWhenIdle: false}
+
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}', {
   attribution: 'Tiles &copy; Esri &mdash; National Geographic, Esri, DeLorme, NAVTEQ, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, iPC',
   maxZoom: 12,
+  ...ucitajTokomPrevlacenja,
 }).addTo(mapa)
 
 L.tileLayer('https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}{r}.png', {
@@ -137,4 +158,5 @@ L.tileLayer('https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}{r}.pn
   maxZoom: 18,
   className: 'izbliza',
   referrerPolicy: 'strict-origin-when-cross-origin',
+  ...ucitajTokomPrevlacenja,
 }).addTo(mapa)

@@ -9,6 +9,8 @@ const razmeraZuma = {6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
 const najveciZumRazmere = 15
 const razmeraVrste = {'spomen-park': 1.25, 'spomen-groblje': 1.25, bista: 0.8, 'spomen-obelezje': 0.6, 'spomen-cesma': 0.7, 'spomen-ploca': 0.6}
 
+const slojIzabranog = 17000 // iznad svih slojeva iz slojSpomenika, ispod brojeva stanica
+
 const ikonice = {}
 const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0], {priblizno = false, oznaka = null} = {}) => {
   const kljuc = [slika, razmera, izabran, dx, dy, priblizno, oznaka].join()
@@ -145,6 +147,8 @@ export default class Marker {
     const pomak = /** @type {[number, number]} */ ([(this.pomak?.[0] || 0) + pomakSudara[0] / razmera, (this.pomak?.[1] || 0) + pomakSudara[1] / razmera])
     const ikonica = dajIkonicu(this.izgled, razmera, izabran === this, pomak, {priblizno: this.spomen.priblizno, oznaka})
     if (ikonica !== this.element.options.icon) this.element.setIcon(ikonica)
+    const sloj = izabran === this ? slojIzabranog : slojSpomenika(this.spomen)
+    if (sloj !== this.element.options.zIndexOffset) this.element.setZIndexOffset(sloj)
   }
 
   okvirNaEkranu(zum, suzeno = false) {

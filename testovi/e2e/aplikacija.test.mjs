@@ -348,6 +348,25 @@ test('svaki brzi dodir na + i − menja zum za jedan', async () => {
   await zum(7)
 })
 
+test('spomenik izabran iz trake je iznad ostalih na mapi dok je izabran', async () => {
+  await otvori()
+  await sacekajTraku()
+  const izaberi = i => izvrsi(`(async () => {
+    const {mapa} = await import('./src/klase/mapa.js')
+    let marker
+    mapa.once('izbor', e => marker = e.marker)
+    document.querySelector('nav-slajder').traka.querySelectorAll('nav-slika button')[${i}].click()
+    window.prethodni = window.izabrani
+    window.izabrani = marker
+  })()`)
+  const sloj = ime => `Number(window.${ime}.element.getElement().style.zIndex)`
+  const najvisi = "Math.max(...[...document.querySelectorAll('.oznaka-spomenika')].map(e => Number(e.style.zIndex)))"
+  await izaberi(0)
+  await sacekaj(`${sloj('izabrani')} === ${najvisi}`, 'prvi izabrani na vrhu')
+  await izaberi(1)
+  await sacekaj(`${sloj('izabrani')} === ${najvisi} && window.prethodni.element.options.zIndexOffset < window.izabrani.element.options.zIndexOffset`, 'novi izabrani na vrhu, prethodni vraćen')
+})
+
 test('traka prikazuje mesto do zuma 11, a naziv spomenika od zuma 12', async () => {
   await otvori()
   const natpis = async () => izvrsi(`(() => {

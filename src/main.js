@@ -128,6 +128,7 @@ const ucitajDodatak = (putanja, prazno) => ucitaj(putanja).catch(greska => {
   return prazno
 })
 
+// Podloga ide prva: na sporoj vezi bi joj ostali spomenici uzeli protok i mapa bi se pojavila sekund kasnije.
 const posleCrtanja = () => new Promise(resi => requestAnimationFrame(() => {
   const slojevi = []
   mapa.eachLayer(sloj => { if (sloj instanceof L.GridLayer && sloj.isLoading()) slojevi.push(sloj) })
