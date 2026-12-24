@@ -159,19 +159,25 @@ const dodajDopune = nove => {
 }
 let javiCrtanje
 const nacrtano = new Promise(resi => javiCrtanje = resi)
-nacrtano.then(() => {
+let javiSve
+const sviSpomenici = new Promise(resi => javiSve = resi)
+const otvorenSpomenik = new Promise(resi => mapa.on('izbor', ({marker}) => marker && resi(marker)))
+
+nacrtano.then(() => ucitajDodatak('data/ture.json', [])).then(ture => {
+  definicijeTura = ture
+  if (spremni) osveziRutu()
+})
+// Na sporoj vezi dopune uzimaju protok spomenicima, pa cekaju da se mapa popuni ili da korisnik otvori spomenik.
+nacrtano.then(() => Promise.race([sviSpomenici, otvorenSpomenik])).then(() => {
   ucitajDodatak('data/autori.json', {}).then(autori => {
     detalji.then(prozor => prozor.postaviAutore(autori))
   })
   ucitajDodatak('data/posvete.json', {}).then(posvete => {
     detalji.then(prozor => prozor.postaviPosvete(posvete))
   })
-  ucitajDodatak('data/ture.json', []).then(ture => {
-    definicijeTura = ture
-    if (spremni) osveziRutu()
-  })
-  ucitajDodatak('data/detalji.json', {}).then(detalji => dodajDopune({detalji}))
-  ucitajDodatak('data/prevodi-en.json', {}).then(prevodi => dodajDopune({prevodi}))
+  const ucitajDetalje = () => ucitajDodatak('data/detalji.json', {}).then(detalji => dodajDopune({detalji}))
+  const ucitajPrevode = () => ucitajDodatak('data/prevodi-en.json', {}).then(prevodi => dodajDopune({prevodi}))
+  return jezik === 'en' ? ucitajPrevode().then(ucitajDetalje) : ucitajDetalje().then(ucitajPrevode)
 })
 addEventListener('hashchange', () => otvoriIzLinka(sveStavke))
 ucitajSpomenike('data/spomenici-istaknuti.json')
@@ -196,7 +202,10 @@ ucitajSpomenike('data/spomenici-istaknuti.json')
       pretraga.dodaj(nove)
       if (!otvoren) otvoriIzLinka(nove)
       document.documentElement.dataset.podaci = 'svi'
-    }).finally(() => pretraga.omoguci())
+    }).finally(() => {
+      pretraga.omoguci()
+      javiSve()
+    })
   })
   .catch(greska => {
     console.error(greska)

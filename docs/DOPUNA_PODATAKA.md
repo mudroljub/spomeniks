@@ -70,6 +70,14 @@ Dopunjeno je 17 zapisa na mapi i jedan bez lokacije (južni Banat, Srem, Obrenov
 
 Dopunjeni su opisi, godine i adrese za opštine Pančevo, Kovačica, Kovin i Opovo, uz ispravku tri podatka koja su u izdvojenom tekstu monografije prešla iz susednog mesta (Dolovo → Vojlovica, Opovo). Bez slobodne slike ostaju Skorenovac, spomenik crvenoarmejcima kod stanice Vojlovica i spomenik streljanim Jevrejima u Deliblatu. [Evidencija](../data/provere/odluke.json#dopuna-pancevo-i-okolina-2026-12-23).
 
+### Prioritetni gradovi — 24.12.2026.
+
+Završeni su, sa okolinom, svi gradovi sa spiska: Beograd, Pančevo, Zagreb, Novi Sad, Sarajevo, Ljubljana, Skoplje, Podgorica, Banja Luka, Split, Niš, Mostar, Kragujevac, Priština, Rijeka, Drvar, Cetinje, Prilep, Osijek, Tuzla, Zenica, Kruševac, Čačak, Subotica, Leskovac, Bitola, Brčko, Prijedor, Bijeljina, Bihać, Šibenik, Jagodina, Kraljevo, Požarevac i Bjelovar. Izvori, nenađeno i dileme su u [evidenciji odluka](../data/provere/odluke.json), pod `dopuna-<grad>-i-okolina-<datum>`.
+
+Sačuvani katalozi (Partisan Memorials Wiki, OSM, spomenicinob.info) i Commons su za ove gradove iscrpljeni; ponovni prolaz ima smisla tek sa novim izvorom. Najviše praznina ostaje kod seoskih obeležja oko Bjelovara, Kraljeva i Jagodine (slike), i bista u Šibeniku i Požarevcu (mesto).
+
+Maribor, Zrenjanin, Zadar, Pula i Karlovac nisu rađeni, jer im nedostaje malo ili za njih nema mnogo tragova.
+
 ### Aktivni red
 
 Polja za proveru (mogu se preklapati po predmetu): autor: 17, godina: 200, opis: 316, puno ime autora: 4.

@@ -1090,19 +1090,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "ernestinovo-spomenik-palim-borcima-i-civilnim-zrtv",
-    "koordinate": {
-      "lat": 45.4516,
-      "lng": 18.65893
-    },
-    "priblizno": true,
-    "mesto": "Ernestinovo",
-    "naziv": "Spomenik palim borcima i civilnim žrtvama",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia"
-  },
-  {
     "id": "habjanovci-bista-ignja-vujnovca",
     "koordinate": {
       "lat": 45.54308,
@@ -1889,7 +1876,12 @@
     },
     "priblizno": true,
     "mesto": "Donji Svračak",
-    "naziv": "Spomenik palim borcima",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "nazivEn": "Monument to fallen fighters and victims of fascism",
+    "opis": {
+      "sh": "Posvećeno dvadeset petorici boraca iz Nedakovca, Gornjeg i Donjeg Svračka, Mavrića i Pestova.",
+      "en": "Dedicated to twenty-five fighters from Nedakovac, Gornji and Donji Svračak, Mavrić and Pestovo."
+    },
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Kosovo"
@@ -2232,7 +2224,13 @@
       "lng": 21.068583
     },
     "mesto": "Obilić",
-    "naziv": "Spomenik",
+    "adresa": "Plato ispred Zadružnog doma",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to Fallen Fighters",
+    "opis": {
+      "sh": "Na spomeniku su bila imena 114 palih iz Obilića i okolnih sela.",
+      "en": "The monument bore the names of 114 fallen from Obilić and nearby villages."
+    },
     "godina": "1956",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
@@ -2260,6 +2258,10 @@
     "priblizno": true,
     "mesto": "Podujevo",
     "naziv": "Spomenik palim borcima",
+    "opis": {
+      "sh": "Na spomeniku su bila imena 148 palih boraca lapskog kraja.",
+      "en": "The monument bore the names of 148 fallen fighters from the Lab region."
+    },
     "godina": "pre 1982",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
@@ -11654,20 +11656,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "gunja-spomenik-palim-borcima-i-sovjetskim-avijatic",
-    "koordinate": {
-      "lat": 44.88793,
-      "lng": 18.82644
-    },
-    "priblizno": true,
-    "mesto": "Gunja",
-    "naziv": "Spomenik palim borcima i sovjetskim avijatičarima",
-    "posveta": "palim borcima i sovjetskim avijatičarima",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia"
-  },
-  {
     "id": "ivankovo-spomen-cesma-palim-borcima-i-civilnim-zrt",
     "koordinate": {
       "lat": 45.28863,
@@ -11919,21 +11907,6 @@
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina"
-  },
-  {
-    "id": "osijek-spomenik-palim-borcima-park-kulture",
-    "koordinate": {
-      "lat": 45.555,
-      "lng": 18.6955
-    },
-    "priblizno": true,
-    "mesto": "Osijek (Park kulture)",
-    "naziv": "Spomenik palim borcima NOR-a i žrtvama fašističkog terora",
-    "godina": "1952",
-    "autor": "Nikola Kečanin",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
   },
   {
     "id": "osijek-spomenik-sloboda-tvornica-secera",
@@ -13858,5 +13831,229 @@
     "stanje": "uklonjen",
     "vrsta": "bista",
     "drzava": "Serbia"
+  },
+  {
+    "id": "bosanski-petrovac-bista-miladina-zorica-garace",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Miladina Zorića Garače",
+    "nazivEn": "Bust of NH Miladin Zorić Garača",
+    "godina": "1976",
+    "posveta": [
+      "Q20310536"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-djurana-kovacevica",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Đurana Kovačevića",
+    "nazivEn": "Bust of NH Đuran Kovačević",
+    "godina": "posle 1985",
+    "posveta": [
+      "Q12747509"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-paneta-djukica-limara",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Paneta Đukića Limara",
+    "nazivEn": "Bust of Pane Đukić Limar",
+    "godina": "pre 1981",
+    "posveta": [
+      "Q20310089"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-nikole-karanovica",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Nikole Karanovića",
+    "nazivEn": "Bust of NH Nikola Karanović",
+    "godina": "posle 1985",
+    "posveta": [
+      "Q8218674"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-svetka-kacara-kace",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Svetka Kačara Kače",
+    "nazivEn": "Bust of NH Svetko Kačar Kačo",
+    "godina": "1977",
+    "posveta": "Svetka Kačara Kače",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-milana-cupa",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Milana Ćupa",
+    "nazivEn": "Bust of NH Milan Ćup",
+    "godina": "1966-1967",
+    "posveta": [
+      "Q12755287"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-vlade-bajica",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Vlade Bajića",
+    "nazivEn": "Bust of NH Vlado Bajić",
+    "godina": "posle 1985",
+    "posveta": [
+      "Q13566351"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-nikole-vojvodica-vojvode",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Nikole Vojvodića Vojvode",
+    "nazivEn": "Bust of NH Nikola Vojvodić Vojvoda",
+    "godina": "1977",
+    "posveta": "Nikola Vojvodić Vojvoda",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-ilije-dosena",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Ilije Došena",
+    "nazivEn": "Bust of NH Ilija Došen",
+    "godina": "posle 1985",
+    "posveta": [
+      "Q4167413"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-drage-djukica",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Drage Đukića",
+    "nazivEn": "Bust of NH Drago Đukić",
+    "godina": "1981",
+    "posveta": "Drago Đukić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-marka-jokica",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Marka Jokića",
+    "nazivEn": "Bust of NH Marko Jokić",
+    "godina": "1977",
+    "posveta": "Marko Jokić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-mirka-kesica-kese",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Mirka Kesića Keše",
+    "nazivEn": "Bust of NH Mirko Kesić Kešo",
+    "godina": "1977",
+    "posveta": "Mirko Kesić Keša",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-pere-kecmana-mukonje",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Pere Kecmana Mukonje",
+    "nazivEn": "Bust of NH Pero Kecman Mukonja",
+    "godina": "1977",
+    "posveta": "Pero Kecman Mukonja",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-mileta-latinovica",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Mileta Latinovića",
+    "nazivEn": "Bust of NH Mile Latinović",
+    "godina": "1977",
+    "posveta": [
+      "Q19610626"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-trive-latinovica-garonje",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Trive Latinovića Garonje",
+    "nazivEn": "Bust of NH Trivo Latinović Garonja",
+    "godina": "1976",
+    "posveta": [
+      "Q12760220"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-drage-mazara",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Drage Mažara",
+    "nazivEn": "Bust of NH Drago Mažar",
+    "godina": "pre 1985",
+    "posveta": [
+      "Q16085769"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bosanski-petrovac-bista-branka-surle",
+    "mesto": "Bosanski Petrovac",
+    "adresa": "Park in town centre",
+    "naziv": "Bista Branka Surle",
+    "nazivEn": "Bust of NH Branko Surla",
+    "godina": "1978",
+    "posveta": "Branko Surla",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
   }
 ]

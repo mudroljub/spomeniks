@@ -14,6 +14,13 @@ DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro
 POZNATA = set(REDOSLED)
 # Ranije proverene celine i pojedinacna obelezja na istoj lokaciji.
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
+    ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-zdravka-celara'),
+    ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-radivoja-rodica'),
+    ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
+    ('bosanski-petrovac-bista-zdravka-celara', 'bosanski-petrovac-bista-radivoja-rodica'),
+    ('bosanski-petrovac-bista-zdravka-celara', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
+    ('bosanski-petrovac-bista-radivoja-rodica', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
+    ('podovi-spomen-kosturnica', 'podovi-spomenik-palim-borcima'),
     # Biste uz spomenik, kosturnicu, na groblju ili u krugu iste ustanove dele njihovu tačku,
     # odluke.json#dopuna-banja-luka-i-okolina-2026-12-24.
     ('boskovici-spomenik-palim-borcima', 'boskovici-bista-milana-radmana'),
@@ -192,6 +199,39 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('samos-bista-velimira-krpeca', 'samos-bista-vojina-papica'),
     ('samos-bista-budimira-zivanova', 'samos-bista-vojina-papica'),
 ]}
+# Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
+CELINE_NA_ISTOM_MESTU = [
+    ['bihac-bista-ante-rukavine', 'bihac-bista-kasima-cehajica', 'bihac-bista-saliha-musanovica', 'bihac-bista-vjekoslava-cubelica', 'bihac-bista-vlade-obradovica',
+     'bihac-partisan-cemetery'],
+    ['bihac-partizansko-obiljezje', 'bihac-spomen-reljef-nob-u-bihacu'],
+    ['bijeljina-bista-dimitrija-lopandica-dika', 'bijeljina-bista-fadila-jahica-spanca', 'bijeljina-bista-hamze-hamzica', 'bijeljina-bista-mirka-filipovica',
+     'bijeljina-bista-rodoljuba-colakovica', 'bijeljina-bista-veljka-lukica-kurjaka', 'bijeljina-bista-veselina-gavrica'],
+    ['bijeljina-bista-radojke-lakic', 'bijeljina-spomenik-palim-ucenicima-i-nastavnicima'],
+    ['bitola-bista-na-josif-hristovski', 'bitola-bista-na-kole-kaninski'],
+    ['bitola-bista-na-mirka-ginova', 'bitola-bista-na-pande-kajzero-park'],
+    ['brcko-bista-ahmeta-kobica', 'brcko-bista-borise-kovacevica-2', 'brcko-bista-branka-kisica-2', 'brcko-bista-hariza-suljica-2', 'brcko-bista-hase-burica',
+     'brcko-bista-ivice-djermanovica', 'brcko-bista-janka-vasica', 'brcko-bista-jelenke-vockic-2', 'brcko-bista-milana-marinkovica', 'brcko-bista-mirka-filipovica',
+     'brcko-bista-naste-nakica', 'brcko-bista-pere-cuskica', 'brcko-bista-petra-kaurinovica', 'brcko-bista-safeta-salihodzica-2', 'brcko-bista-tamare-begovic-2',
+     'brcko-bista-veljka-lukica-kurjaka-2', 'brcko-bista-zaima-musanovica-2', 'brcko-bista-zijaha-salihodzica-2', 'brcko-partisan-cemetery'],
+    ['bukovica-donja-bista-veljka-lukica-kurjaka', 'bukovica-donja-bista-voje-ivanovica-crnogorca', 'bukovica-donja-spomenik-palim-borcima-i-zrtvama-fa'],
+    ['bukvik-gornji-partizansko-groblje', 'gornji-bukvik-bista-janka-vasica', 'gornji-bukvik-bista-jove-pajica', 'gornji-bukvik-bista-naste-nakica',
+     'gornji-bukvik-bista-petra-kaurinovica'],
+    ['cuprija', 'cuprija-memorijalni-reljef-u-cupriji'],
+    ['darda-revolucionarna-omladina-baranje', 'darda-spomenik-nor-crvena-armija'],
+    ['ljubija-bista-drage-lukica', 'ljubija-bista-ivice-antunovica', 'ljubija-bista-toneta-perica', 'ljubija-spomenik-rudarima-poginulim-u-nob-i-20-god'],
+    ['priboj-bista-milutina-smiljkovica', 'priboj-spomenik-nob'],
+    ['prijedor-bista-dusana-egica', 'prijedor-bista-duska-brkovica', 'prijedor-bista-ilije-bursaca', 'prijedor-bista-mikana-marjanovica',
+     'prijedor-bista-muharema-suljanovica', 'prijedor-bista-rade-basica', 'prijedor-bista-steve-rausa', 'prijedor-bista-zdravke-stefanovic',
+     'prijedor-spomenik-borcima-poginulim-u-napadu-na-pr'],
+    ['prilep-bista-na-mice-kozaroski-jandre', 'prilep-bista-na-trajko-boskoski-tarcan', 'prilep-spomenik-na-metodija-andonov-cento'],
+    ['slatina-cacak-bista-andrije-perunicica', 'slatina-spomenik-milici-vucetic-trepusi'],
+    ['velika-grabovnica-bista-borka-stamenkovica', 'velika-grabovnica-bista-stojana-ilica', 'velika-grabovnica-spomenik-palim-borcima-i-zrtvama'],
+    ['zagoni-bista-laze-stojanovica-lazica', 'zagoni-spomenik-na-mjestu-partizanske-radionice'],
+    ['zenica-bista-djordjija-djordja-premovica', 'zenica-bista-franje-hena', 'zenica-bista-melentija-bosnjaka', 'zenica-bista-mirka-davidovica',
+     'zenica-bista-remzije-rebac', 'zenica-bista-todora-butine', 'zenica-spomenik-196-zeljezara-koji-su-ucestvovali', 'zenica-statua-narodnog-heroja-hasana-brkica'],
+    ['zenica-bista-ibrahima-perviza', 'zenica-bista-seada-skrge', 'zenica-bista-tihoslave-ditrih', 'zenica-spomen-park-papirnica'],
+]
+POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 cir = re.compile('[Ѐ-ӿ]')
 
 
