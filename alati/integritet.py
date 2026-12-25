@@ -202,6 +202,8 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # odluke.json#samostalno-praznine-i-adrese-2026-12-25
+    ['beograd-grobnica-narodnih-heroja', 'beograd-milutinovic'],
     # Toplica, odluke.json#dopuna-toplica-2026-12-24
     ['zitoradja-spomenik-palim-borcima', 'zitoradja-bista-nikole-kokonjesevica'],
     ['donja-recica-spomenik-palim-borcima-i-zrtvama-fasi', 'donja-recica-bista-hranislava-dinica-novaka'],
@@ -308,6 +310,12 @@ CELINE_NA_ISTOM_MESTU = [
     ['cestereg-bista-trive-latinovica', 'cestereg-spomenik-palim-borcima-i-zrtvama-fasistickog-terora'],
     ['leskovac-spomenik-pionirima', 'leskovac-bista-stojana-ljubica', 'leskovac-spomenik-kosti-stamenkovicu'],
     ['gornji-milanovac-spomenik-na-zajednickoj-grobnici', 'gornji-milanovac-spomenik-na-zajednickoj-grobnici-2'],
+    # Spomen-park Brdo mira, odluke.json#samostalno-vazniji-ostale-drzave-2026-12-25
+    ['gornji-milanovac', 'gornji-milanovac-spomenik-takovskim-internircima-u',
+     'gornji-milanovac-spomenik-takovcima-stradalim-u-mauthausenu', 'gornji-milanovac-planinska-kuca',
+     'gornji-milanovac-bista-dragomira-drazevica', 'gornji-milanovac-bista-tihomira-matijevica',
+     'gornji-milanovac-bista-svetozara-popovica', 'gornji-milanovac-bista-radovana-grkovica',
+     'gornji-milanovac-bista-desimira-jovovica', 'gornji-milanovac-bista-milutina-lukovica'],
     ['beograd-dedinje-spomenik-josipu-brozu-titu', 'beograd-dedinje-nosenje-ranjenika', 'beograd-dedinje-ranjeni-kurir'],
     ('gradiska-spomen-park-slobode', 'gradiska-bista-stevana-dukica', 'gradiska-bista-lepe-radic', 'gradiska-bista-envera-siljka'),
     ('rogolji-spomenik-palim-borcima-i-zrtvama-fasistick', 'rogolji-bista-stevana-dukica'),
@@ -376,6 +384,17 @@ CELINE_NA_ISTOM_MESTU = [
     # Radovi o Rijeci i Gorskom kotaru (2026-12-25): biste u istom parku; kosturnica i spomenik bolnici su dva objekta
     ('delnice-bista-ivana-lenca', 'delnice-bista-ivanke-trohar', 'delnice-bista-milana-rustanbega', 'delnice-bista-nikole-rackog-koljke', 'delnice-bista-slavka-klobucara', 'delnice-bista-viktora-bubnja', 'delnice-bista-zdenka-petranovica'),
     ('dreznica-javornica-spomen-kosturnica', 'javornica-partizanska-bolnica-7'),
+    # Biste uz spomenik, u istom parku ili ustanovi, odluke.json#samostalno-biste-2026-12-25
+    ('jajce', 'jajce-statua-mose-pijade', 'jajce-bista-josipa-broza-tita', 'jajce-lokomotiva-partizanka'),
+    ('bosanska-krupa-safet-krupic', 'bosanska-krupa-spomen-reljef'),
+    ('rijeka-susak-spomenik-palim-gimnazijalcima', 'rijeka-susak-bista-marka-lenca'),
+    ('belegis', 'belegis-bista-vere-miscevic'),
+    ('kucevo-spomenik-veljku-dugosevicu', 'kucevo-bista-slobodana-jovica', 'kucevo-bista-veljka-dugosevica'),
+    ('medvedja-spomen-park', 'medvedja-bista-zivojina-vukadinovica'),
+    ('negotin-spomen-kosturnica', 'negotin-bista-vere-radosavljevic-nade', 'negotin-bista-ljubomira-nesica', 'negotin-bista-branka-perica'),
+    ('rabrovo-spomenik-palim-borcima-i-zrtvama-fasistick', 'rabrovo-bista-vojislava-bogdanovica', 'rabrovo-bista-boska-vrebalova'),
+    ('crnce-spomen-park', 'crnce-bista-mladena-milenkovica'),
+    ('bijeljina-bista-hamze-hamzica-2', 'bijeljina-bista-vase-jovica-popca', 'bijeljina-bista-mesuda-mujkica', 'bijeljina-bista-mije-kerosevica-guje'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 cir = re.compile('[Ѐ-ӿ]')

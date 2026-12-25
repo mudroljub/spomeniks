@@ -439,9 +439,8 @@
     "grupa": "Stručne evidencije",
     "oblast": "Slovenija — autorska dela",
     "naziv": "MGML, Plečnikovi spomeniki NOB",
-    "status": "nije obrađeno",
-    "obradjeno": "Nije obrađeno.",
-    "ostaje": "Ciljane dopune važnih dela.",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 19 Plečnikovih spomenika NOB iz RNPD-a već imamo sa tačkom; izložba i brošura „Zgodovinska mesta“ ne daju potpun spisak.",
     "linkovi": [
       {
         "naziv": "Plečnikovi spomeniki NOB",
@@ -623,58 +622,50 @@
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Srbija",
-    "status": "nije obrađeno",
-    "ostaje": "Zavodi za Beograd i Vojvodinu, zatim Kragujevac, Kraljevo, Valjevo, Smederevo, Niš i jug/istok.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Opšta smernica bez konkretnog dokumenta; regionalni izvori se vode kao zasebne stavke."
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Hrvatska",
-    "status": "nije obrađeno",
-    "ostaje": "Konzervatorske službe i muzeji Zagreba, Karlovca, Siska, Rijeke, Istre, Osijeka/Slavonije i Dalmacije.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Opšta smernica bez konkretnog dokumenta; regionalni izvori se vode kao zasebne stavke."
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "BiH",
-    "status": "nije obrađeno",
-    "ostaje": "Sarajevo, Mostar/Hercegovina, Banja Luka/Krajina, Bihać/USK, Zenica i srednja Bosna.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Opšta smernica bez konkretnog dokumenta; regionalni izvori se vode kao zasebne stavke."
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Slovenija",
-    "status": "nije obrađeno",
-    "ostaje": "Regionalne jedinice ZVKDS, samo elaborati koji dopunjuju RNPD.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Opšta smernica bez konkretnog dokumenta; regionalni izvori se vode kao zasebne stavke."
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Crna Gora",
-    "status": "nije obrađeno",
-    "ostaje": "Podgorica, Cetinje, Nikšić, Kotor, Bar/Ulcinj i sever; elaborati Uprave za zaštitu kulturnih dobara.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Opšta smernica bez konkretnog dokumenta; regionalni izvori se vode kao zasebne stavke."
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Makedonija",
-    "status": "nije obrađeno",
-    "ostaje": "Skoplje po opštinama, Bitolj, Tetovo/Gostivar, Ohrid/Resen, Veles, Štip/Kočani i Strumica.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Opšta smernica bez konkretnog dokumenta; regionalni izvori se vode kao zasebne stavke."
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Kosovo",
-    "status": "nije obrađeno",
-    "ostaje": "Regionalne ustanove i muzeji za Prištinu, Prizren, Peć, Mitrovicu i Gnjilane.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Opšta smernica bez konkretnog dokumenta; regionalni izvori se vode kao zasebne stavke."
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Italija",
-    "status": "nije obrađeno",
-    "ostaje": "ERPAC i lokalne ustanove Trsta, Gorice i Udina.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Opšta smernica bez konkretnog dokumenta; regionalni izvori se vode kao zasebne stavke."
   },
   {
     "grupa": "Registri i OSM",
@@ -718,7 +709,7 @@
     "naziv": "Popović-Žuma, *Spomenici NOB i revolucije SR Srbije 1941–45* (PDF)",
     "status": "zatvoreno",
     "prinos": "srednji: natpisi u Srbiji",
-    "obradjeno": "Preuzeti spomenici i natpisi, i za mesta sa više sličnih spomenika.",
+    "obradjeno": "Preuzeti spomenici i natpisi, i za mesta sa više sličnih spomenika. Mesta svih bista pročitana 25.12.2026.",
     "ostaje": "Natpisi koji se ne mogu pripisati jednom spomeniku, u odluci popovic-zuma-natpisi-slicni-spomenici-2026-12-25.",
     "linkovi": [
       {
@@ -729,7 +720,8 @@
     "dokazi": [
       "odluke.json#popovic-zuma-1981-uvoz",
       "odluke.json#popovic-zuma-godine-autori-2026-11-11",
-      "odluke.json#popovic-zuma-natpisi-2026-12-24"
+      "odluke.json#popovic-zuma-natpisi-2026-12-24",
+      "odluke.json#samostalno-biste-2026-12-25"
     ],
     "napomena": "Izdvojeni tekst meša susedne stupce i zaglavlja, pa mesto i autora proveriti na skenu strane."
   },
@@ -782,7 +774,7 @@
     "naziv": "S. Makedonija, registar UZKN (PDF, nov. 2024; spisak na mk.wikipedia)",
     "status": "delimično",
     "obradjeno": "Preko wiki spiska",
-    "ostaje": "Tačno mesto za Butel, Veles, Gostivar, Kozle i Glumovo.",
+    "ostaje": "Tačno mesto za Butel, Veles, Gostivar, Kozle i Glumovo. Server nije odgovarao 25.12.2026.",
     "linkovi": [
       {
         "naziv": "PDF, nov. 2024",
@@ -1859,8 +1851,23 @@
     "grupa": "Crna Gora",
     "naziv": "Registar spomen-obilježja Podgorice, knjiga II (2015–2018), `http://stari.podgorica.me/wp-content/uploads/2018/12/REGISTAR-spomen-obilje%C5%BEja-knjiga-II_2015-18.-g..pdf`",
     "status": "nije obrađeno",
-    "obradjeno": "Nije pročitan: server i Internet Archive nisu odgovarali 24.12.2026.",
-    "ostaje": "Najbolji poznat izvor za podgoričke biste i ploče bez lokacije; probati ponovo ili tražiti kopiju od Glavnog grada."
+    "obradjeno": "Nedostupno: gradski server ne odgovara, u Internet Archive nema kopije (24. i 25.12.2026).",
+    "ostaje": "Kopija knjige od Glavnog grada; ne probati ponovo bez nove adrese."
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "CDT, Spomenici u Crnoj Gori 2006–2022",
+    "status": "zatvoreno",
+    "obradjeno": "Pročitan ceo: dva nova spomenika, četiri bez tačke, autori i godine.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://www.cdtmn.org/wp-content/uploads/2023/01/CDT_Spomenici-u-Crnoj-Gori-2006-2022.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#samostalno-crna-gora-cdt-2026-12-25"
+    ]
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
@@ -2075,9 +2082,8 @@
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "V. Puškar, Javni spomenici… u novosadskoj opštini (1994) i Spomenici u Novom Sadu (2014)",
-    "status": "nije obrađeno",
-    "obradjeno": "Nije nađen digitalni primerak",
-    "ostaje": "Otvoreno: biblioteka ili sken; tačna mesta, autori i godine za grad i prigradska sela."
+    "status": "zatvoreno",
+    "obradjeno": "Nema javnog skena; knjige su samo u biblioteci."
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
@@ -2095,9 +2101,8 @@
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "V. Vuklis, istorija spomenika Banjaluke, 2024, PDF",
-    "status": "delimično",
-    "obradjeno": "Biste i sudbina spomenika posle 1990.",
-    "ostaje": "Karte 20 obeležja u dodatku.",
+    "status": "zatvoreno",
+    "obradjeno": "Biste i sudbina spomenika posle 1990; karte 20 obeležja upoređene su sa mapom i potvrđuju naše tačke.",
     "linkovi": [
       {
         "naziv": "PDF",
@@ -2336,25 +2341,22 @@
     "grupa": "Stručne evidencije",
     "oblast": "Srbija — Vojvodina",
     "naziv": "Novosadski katalog ZIMUS (`pretraga.zzzskgns.rs/zimus/index.php`)",
-    "status": "nije obrađeno",
-    "ostaje": "Nedostupno: petlja preusmeravanja.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Nedostupno: petlja preusmeravanja."
   },
   {
     "grupa": "Stručne evidencije",
     "oblast": "Srbija — Beograd",
     "naziv": "`beogradskonasledje.rs/kd/zavod/`",
-    "status": "nije obrađeno",
-    "ostaje": "Nedostupno: postoji samo u Internet arhivi.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Nedostupno: postoji samo u Internet arhivi."
   },
   {
     "grupa": "Stručne evidencije",
     "oblast": "BiH — Sarajevo",
     "naziv": "Baza NOB/NOR/OOR Fonda memorijala",
-    "status": "nije obrađeno",
-    "ostaje": "Pominje je izveštaj Fonda, ali javni kartoni nisu nađeni.",
-    "obradjeno": ""
+    "status": "zatvoreno",
+    "obradjeno": "Javni kartoni nisu nađeni; bazu pominje samo izveštaj Fonda."
   },
   {
     "grupa": "Prolazi dopune",
@@ -3097,11 +3099,11 @@
   {
     "grupa": "Commons i fotografije",
     "naziv": "CCN Images „Refreshing memory“",
-    "status": "delimično",
-    "obradjeno": "Istra bez Pule.",
-    "ostaje": "1.134 fotografije sa oko 440 mesta, najviše u Hrvatskoj, sa nazivom, autorom i godinom: uporediti sa zapisima bez fotografije ili autora. Popis daje /ccn/wp-json/wp/v2/posts?per_page=100&page=N (12 zahteva).",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo spisak upoređen sa zapisima bez fotografije, autora ili godine; pregledana 241 izdvojena fotografija.",
     "dokazi": [
-      "odluke.json#dopuna-istra-2026-12-25"
+      "odluke.json#dopuna-istra-2026-12-25",
+      "odluke.json#samostalno-ccn-2026-12-25"
     ],
     "linkovi": [
       {

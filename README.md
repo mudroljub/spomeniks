@@ -17,6 +17,25 @@ live-server
 PRED OBJAVLJIVANJE
 - ručno postaviti `devMode` na `false`, pokrenuti `node alati/otisak.mjs` i proveriti rad bez interneta pre objave na GitHub Pages-u
 
+SAMOSTALAN RAD (kad korisnik kaže „nastavi sam“)
+
+Koraci idu redom; nastavlja se od prvog nedovršenog. Stanje se ne upisuje ovde, nego ga ispisuje `python -X utf8 -I alati/red.py {lokacije,slike,podaci,slucajevi,izvori}`.
+
+Svi koraci su jednom prošli i svaki nerešen zapis ima upisan razlog, pa se ponavljaju samo uz nov izvor ili trag:
+1. **Bez tačne lokacije**: važniji spomenici, pa biste i reljefi.
+2. **Sporni slučajevi**.
+3. **Praznine kod važnijih**: fotografija, autor, godina, opis, tim redom.
+4. **Stanje iz 2002. u Hrvatskoj**: noviji dokaz obnove ili rušenja; bez njega ostaje godina podatka.
+
+Pravila:
+- rad ide u grupama od 20 do 40 zapisa; posle svake se upisuju podaci, dokazi i razlozi, pa prekid ne gubi ništa
+- potvrđeno se upisuje bez pitanja; sporno ide u `data/provere/slucajevi.json` i rad se nastavlja
+- ako dve grupe zaredom daju manje od trećine rešenih, upisati ishod i preći na sledeći korak
+- na 429, 504 ili captchu preći na korak koji ne koristi taj server; najviše 500 zahteva po serveru u jednom samostalnom radu
+- posle svake grupe `alati/integritet.py` i `git diff --check`, uz poređenje pet nasumičnih upisa sa izvorom; greška u uzorku znači proveru cele grupe
+- ne raditi bez korisnika: izmene aplikacije, trajno brisanje, objavu, slanje na GitHub i kontakt sa vlasnicima izvora
+- izveštaj jednom, na kraju: šta je rešeno, šta nije i šta traži odluku
+
 LOCIRANJE
 - cilj: tačno locirati nelocirane spomenike gde god je moguće, po [pravilima lociranja](.claude/skills/spomenici-zetva/references/lociranje-i-stanje.md#prioritet-i-potvrda-tačke)
 - pouke dosadašnjih tura:
@@ -26,8 +45,6 @@ LOCIRANJE
 - spomen-ploče samo kad ih isti izvor usput reši
 
 IZVORI
-- u folderu `izvori/` ostali su samo sloj Partizanstva i fotografije čitalaca
-- traži odluku korisnika: brisanje izvora bez javnog primerka (`izvori/README.md`) i stavljanje ostatka u git (repo je javan, bez celih knjiga)
 - Ulice istorije (Pančevo i Kovin): tek uz dozvolu udruženja „Pansej“
 
 MOBILNA APLIKACIJA
