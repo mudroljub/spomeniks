@@ -59,6 +59,8 @@ export interface Spomenik {
   slikaPotpis?: string
   /** strana sa koje je slika preuzeta (fajl na Wikimedia Commons, izuzetno fotografija na Google mapi); potpis slike vodi na nju */
   slikaIzvor?: string
+  /** slike istog spomenika iz drugog vremena, za poređenje sa glavnom; samo kad se stanje ili mesto promenilo */
+  poredjenje?: SlikaPoredjenja[]
   /** godina podizanja za prikaz, npr. "1961", "1958-1960" ili "pre 1960" */
   godina?: string
   /** autori spojeni sa „ & “ */
@@ -68,6 +70,21 @@ export interface Spomenik {
   /** Wikidata stavke iz data/posvete.json, npr. ["Q82914"], ili kratak opis posvete bez odgovarajućeg članka. */
   posveta?: string[] | string
   stanje?: Stanje
+  /** godina izvora stanja kad je stariji, pa stanje možda više ne važi; računa je `sacuvaj_bazu` iz data/izvori/izvori-stanja.json */
+  stanjeGodina?: number
+}
+
+export interface SlikaPoredjenja {
+  /** "slike/poredjenje/<id>-<redni broj>.webp" */
+  slika: string
+  /** širina / visina slike */
+  odnos: number
+  /** glavna slika dobija suprotnu oznaku */
+  kada: 'nekad' | 'sad'
+  /** godina ili decenija snimka, npr. "1981" ili "1980-ih"; izostavlja se kad nije poznata */
+  godina?: string
+  potpis: string
+  izvor?: string
 }
 
 /** Geografski obuhvat: drzave, gradski pravougaonik, koridor putovanja ili oblast. */

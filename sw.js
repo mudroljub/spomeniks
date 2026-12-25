@@ -118,7 +118,7 @@ self.addEventListener('message', e => {
 
 const jeMapa = url => url.hostname === 'server.arcgisonline.com'
 const jeMapaIzbliza = url => url.hostname === 'tiles.stadiamaps.com'
-const jeSlika = url => url.origin === location.origin && /\/slike\/(spomenici|male)\//.test(url.pathname)
+const jeSlika = url => url.origin === location.origin && /\/slike\/(spomenici|male|poredjenje)\//.test(url.pathname)
 
 // brise najstarije unose kad ih ima previse
 const skrati = async ime => {

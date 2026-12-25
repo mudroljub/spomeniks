@@ -241,21 +241,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "poljanica-bistricka-spomenik-josipu-prsi",
-    "koordinate": {
-      "lat": 45.901178,
-      "lng": 15.867284
-    },
-    "mesto": "Poljanica Bistranska",
-    "naziv": "Spomenik Josipu Prši",
-    "godina": "1981",
-    "autor": "Dragutin Grgas",
-    "posveta": "Josipu Prši",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
     "id": "bukovica-pri-vodicah-spominska-plosca-francu-sesku",
     "koordinate": {
       "lat": 46.174906,
@@ -1306,34 +1291,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "betina-bista-dragutina-bilica",
-    "koordinate": {
-      "lat": 43.82299,
-      "lng": 15.60455
-    },
-    "priblizno": true,
-    "mesto": "Betina",
-    "naziv": "Bista Dragutina Bilića",
-    "posveta": "Dragutin Bilić",
-    "stanje": "uklonjen",
-    "vrsta": "bista",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "betina-bista-nikole-skevina",
-    "koordinate": {
-      "lat": 43.82299,
-      "lng": 15.60455
-    },
-    "priblizno": true,
-    "mesto": "Betina",
-    "naziv": "Bista Nikole Skevina",
-    "posveta": "Nikola Skevin",
-    "stanje": "uklonjen",
-    "vrsta": "bista",
-    "drzava": "Croatia"
-  },
-  {
     "id": "berak-spomen-obiljezje",
     "koordinate": {
       "lat": 45.23122,
@@ -1575,6 +1532,7 @@
     "priblizno": true,
     "mesto": "Zagreb",
     "naziv": "Bista Andrije Žaje",
+    "autor": "Luka Musulin",
     "posveta": "Andrija Žaja",
     "stanje": "uklonjen",
     "vrsta": "bista",
@@ -1928,10 +1886,16 @@
       "lat": 45.862002,
       "lng": 15.840729
     },
-    "priblizno": true,
     "mesto": "Ivanec",
+    "adresa": "Uz cestu između Ivanca i Jablanovca",
+    "slika": "slike/arhiva/ivanec-spomenik-nob.webp",
+    "slikaPotpis": "M. Šimunković, Naslijeđe revolucije, 2019",
     "naziv": "Spomenik NOB",
-    "godina": "1955",
+    "opis": {
+      "sh": "Na mjestu gdje je 26. kolovoza 1944. obješeno 36 talaca iz zagrebačkih zatvora. Prvi spomenik podignut je 1955, a novi, s brončanim reljefima, 1980. godine. Srušen je 1992.",
+      "en": "On the site where 36 hostages from Zagreb prisons were hanged on 26 August 1944. The first monument was erected in 1955 and a new one, with bronze reliefs, in 1980. It was destroyed in 1992."
+    },
+    "godina": "1980",
     "autor": "Dragutin Grgas",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
@@ -2386,8 +2350,12 @@
       "lat": 42.769583,
       "lng": 22.248444
     },
-    "mesto": "Valmište",
+    "mesto": "Mlačište (Valmište)",
     "naziv": "Spomenik NOB",
+    "opis": {
+      "sh": "Obeležavao je prvi partizanski logor u crnotravskom kraju i osnivanje Crnotravskog odreda 2. avgusta 1942. Razoren je eksplozivom devedesetih; ostale su mermerna ploča i gomila kamenja.",
+      "en": "Marked the first Partisan camp in the Crna Trava area and the formation of the Crna Trava Detachment on 2 August 1942. It was blown up in the 1990s; a marble plaque and a heap of stones remain."
+    },
     "godina": "1951",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
@@ -3379,7 +3347,12 @@
     },
     "priblizno": true,
     "mesto": "Sanski Most",
-    "naziv": "Spomenik NOB",
+    "adresa": "Voćnjak kod vrela Zdene, 3 km od Sanskog Mosta",
+    "naziv": "Spomenik osnivačkoj konferenciji Narodnooslobodilačkog fronta BiH",
+    "opis": {
+      "sh": "Posvećeno osnivačkoj konferenciji Narodnooslobodilačkog fronta Bosne i Hercegovine, održanoj 3. jula 1944.",
+      "en": "Dedicated to the founding conference of the National Liberation Front of Bosnia and Herzegovina, held on 3 July 1944."
+    },
     "godina": "1954",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
@@ -11898,6 +11871,8 @@
     },
     "priblizno": true,
     "mesto": "Osijek (Tvornica šećera)",
+    "slika": "slike/arhiva/osijek-spomenik-sloboda-tvornica-secera.webp",
+    "slikaPotpis": "Balić, oko 1987, str. 287",
     "naziv": "Spomenik „Sloboda“",
     "godina": "1980",
     "autor": "Marijan Sušac",
@@ -14155,6 +14130,585 @@
     "posveta": "Dolores, ćerka Saše Božović, umrla 1942.",
     "stanje": "uklonjen",
     "vrsta": "bista",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "globocec-bista-antuna-blazica-simuna",
+    "koordinate": {
+      "lat": 46.23524,
+      "lng": 16.64764
+    },
+    "priblizno": true,
+    "mesto": "Globočec Ludbreški",
+    "adresa": "Ispred društvenog doma",
+    "naziv": "Bista Antuna Blažića Šimuna",
+    "godina": "1961",
+    "autor": "Vjekoslav Rukljač",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "krasno-spomenik-palim-borcima",
+    "koordinate": {
+      "lat": 44.82229,
+      "lng": 15.04985
+    },
+    "priblizno": true,
+    "mesto": "Krasno",
+    "adresa": "Severno od zadružnog doma, iznad ceste",
+    "naziv": "Spomenik palim borcima",
+    "godina": "1953",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "alan-spomenik-na-vrtlini",
+    "mesto": "Alan",
+    "adresa": "Proplanak Vrtlina, levo od ceste Alan–Senj",
+    "naziv": "Spomenik na Vrtlini",
+    "godina": "1960",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "erdut-spomenik-palim-borcima",
+    "mesto": "Erdut",
+    "naziv": "Spomenik palim borcima NOR-a i žrtvama fašističkog terora",
+    "godina": "1962",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "antunovac-spomenik-palim-borcima",
+    "mesto": "Antunovac",
+    "naziv": "Spomenik palim borcima NOR-a i žrtvama fašističkog terora",
+    "godina": "1960",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "vinkovci-spomenik-mirku-romcevicu",
+    "mesto": "Vinkovci",
+    "naziv": "Spomenik Mirku Romčeviću",
+    "nazivEn": "Monument to Mirko Romčević",
+    "godina": "1973",
+    "posveta": "Mirku Romčeviću",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "kandidati": [
+      {
+        "lat": 45.2990657,
+        "lng": 18.8046881,
+        "izvor": "https://znaci.org/00003/736.php?broj=296",
+        "opis": "Ranija tačka iz aplikacije; naziv i fotografija se odnose na različite objekte. Identitet i povratak nisu potvrđeni."
+      }
+    ]
+  },
+  {
+    "id": "laskovica-spomen-kosturnica-boraca-sjevernodalmati",
+    "mesto": "Laškovica",
+    "adresa": "Raskrižje puta Rupe–Ićevo u Laškovici",
+    "naziv": "Spomen-kosturnica boraca Sjevernodalmatinskog odreda i V. brigade XIX. divizije",
+    "godina": "1954",
+    "posveta": "boraca Sjevernodalmatinskog odreda i V. brigade XIX. divizije",
+    "stanje": "uklonjen",
+    "vrsta": "groblje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "bjelajce-partizansko-groblje",
+    "mesto": "Bjelajce",
+    "naziv": "Partizansko groblje",
+    "nazivEn": "Partisans' cemetery",
+    "stanje": "uklonjen",
+    "vrsta": "groblje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "glavaticevo-zajednicka-grobnica-26-palih-boraca-vi",
+    "mesto": "Glavatičevo",
+    "naziv": "Zajednička grobnica 26 palih boraca VII banijske divizije",
+    "nazivEn": "Collective grave of 26 fallen fighters of the VII Banija Division",
+    "godina": "pre 1978",
+    "stanje": "uklonjen",
+    "vrsta": "groblje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "brcko-spomenik-sabotazi-cisterni-na-putu-za-njemac",
+    "mesto": "Brčko",
+    "adresa": "Confluence of the Brka and the Sava",
+    "naziv": "Spomenik sabotaži cisterni na putu za Njemačku",
+    "nazivEn": "Monument to the sabotage of tankers on their way to Germany",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "bugojno-kosturnica-6-palih-boraca",
+    "mesto": "Bugojno",
+    "adresa": "In courtyard of Slavko Rodić factory",
+    "naziv": "Kosturnica 6 palih boraca",
+    "nazivEn": "Ossuary of 6 fallen fighters",
+    "opis": {
+      "sh": "Kosturnica šest palih boraca nalazila se u dvorištu fabrike „Slavko Rodić“ i zabeležena je 2004. Tačan položaj u fabričkom krugu i današnje stanje nisu potvrđeni.",
+      "en": "The ossuary of six fallen fighters stood in the grounds of the Slavko Rodić factory and was recorded in 2004. Its exact position within the factory grounds and present condition are unconfirmed."
+    },
+    "stanje": "uklonjen",
+    "vrsta": "groblje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "pojezna-spomenik-palim-borcima",
+    "mesto": "Pojezna",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to fallen fighters",
+    "opis": {
+      "sh": "Starije obeležje iz 1951. zamenjeno je pre 2018, a uz noviju verziju dopunjene su pojedinačne spomen-ploče između 2020. i 2023. Ne treba ga mešati sa zasebnim Đuzelovim spomenikom iz 1987.",
+      "en": "The older 1951 memorial was replaced before 2018, with individual memorial plaques added between 2020 and 2023. It should not be confused with Đuzel’s separate 1987 monument."
+    },
+    "godina": "1951",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "vlajici-spomen-obelisk",
+    "mesto": "Vlajići",
+    "naziv": "Spomen-obelisk",
+    "nazivEn": "Memorial obelisk",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "visojevica-kosturnica-partizanskih-boraca-koje-su",
+    "mesto": "Visojevica",
+    "naziv": "Kosturnica partizanskih boraca",
+    "nazivEn": "Ossuary of Partisan fighters",
+    "opis": {
+      "sh": "U kosturnici su sahranjeni partizanski borci koje su ubili četnici 1942.",
+      "en": "The ossuary contains Partisan fighters killed by Chetniks in 1942."
+    },
+    "godina": "1955",
+    "stanje": "uklonjen",
+    "vrsta": "groblje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "medeno-polje-spomenik-palim-borcima",
+    "mesto": "Medeno Polje",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to fallen fighters",
+    "opis": {
+      "sh": "Izvor navodi spomenik podignut pre 1978. u sećanje na 57 palih boraca iz Medenog Polja i okolnih sela. Nije potvrđeno da je to isto obeležje kao spomenik aerodromu.",
+      "en": "The source lists a memorial erected before 1978 to 57 fallen fighters from Medeno Polje and neighbouring villages. Its identity with the airfield memorial has not been established."
+    },
+    "godina": "pre 1978",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "vozuca-spomen-kosturnica-13-palih-boraca",
+    "mesto": "Vozuća",
+    "naziv": "Spomen-kosturnica 13 palih boraca",
+    "nazivEn": "Memorial ossuary of 13 fallen fighters",
+    "godina": "pre 1960",
+    "posveta": "13 palih boraca",
+    "stanje": "uklonjen",
+    "vrsta": "groblje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "capljina-spomenik-zrtvama-fasistickog-terora",
+    "mesto": "Čapljina",
+    "adresa": "Modriča Brdo",
+    "naziv": "Spomenik žrtvama fašističkog terora",
+    "nazivEn": "Monument to Victims of Fascist Terror",
+    "opis": {
+      "sh": "Spomenik Alije Kučukalića iz 1974. na Modriča brdu uništen je 1992. Ruševine nisu isto što i obližnje partizansko groblje; precizan položaj ovog dela nije dovoljno potvrđen.",
+      "en": "Alija Kučukalić’s 1974 memorial on Modriča hill was destroyed in 1992. Its ruins are separate from the nearby partisan cemetery; the exact location of this work is not sufficiently confirmed."
+    },
+    "godina": "1974",
+    "autor": "Alija Kučukalić",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "zavidovici-spomenik-braci-kosoric-koja-su-poginula",
+    "mesto": "Zavidovići",
+    "naziv": "Spomenik braći Kosorić",
+    "nazivEn": "Monument to the Kosorić brothers",
+    "opis": {
+      "sh": "Posvećeno braći Kosorić poginuloj pri oslobođenju Zavidovića.",
+      "en": "Dedicated to the Kosorić brothers who fell during the liberation of Zavidovići."
+    },
+    "godina": "1952",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "zavidovici-spomenik-pripadnicima-xix-bircanske-bri",
+    "mesto": "Zavidovići",
+    "adresa": "Ul. Novo Naselje (former)",
+    "naziv": "Spomenik palim borcima XIX birčanske brigade",
+    "nazivEn": "Monument to fallen fighters of the 19th Birač Brigade",
+    "opis": {
+      "sh": "Posvećeno pripadnicima XIX birčanske brigade palim u oslobođenju Zavidovića.",
+      "en": "Dedicated to members of the 19th Birač Brigade who fell during the liberation of Zavidovići."
+    },
+    "godina": "pre 1960",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "sijekovac-spomen-ploca-narodnom-heroju-dragi-vidos",
+    "mesto": "Sijekovac",
+    "adresa": "Alongside road to Brod",
+    "naziv": "Spomenik Dragi Vidoševiću",
+    "nazivEn": "Drago Vidošević Memorial",
+    "opis": {
+      "sh": "Spomen-obeležje Dragi Vidoševiću imalo je zid sa pločom, bočne stubove i zvezdu iznad natpisa. Nalazilo se uz put prema Brodu; tačan položaj i današnji opstanak nisu potvrđeni.",
+      "en": "The memorial to Drago Vidošević comprised a wall with a plaque, side pillars and a star above the inscription. It stood along the road to Brod; its exact location and present survival are unconfirmed."
+    },
+    "godina": "pre 1963",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "obudovac-spomenik-juriju-kodreu-djordju-mihailovic",
+    "mesto": "Obudovac",
+    "naziv": "Spomenik Juriju Kodreu, Đorđu Mihailoviću i Rajku Vujiću",
+    "nazivEn": "Monument to Jurij Kodre, Đorđe Mihailović and Rajko Vujić",
+    "godina": "1963",
+    "autor": "Marko Mašić",
+    "posveta": "Juriju Kodreu, Đorđu Mihailoviću i Rajku Vujiću.",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "obudovac-spomenik-marku-mitrovicu",
+    "mesto": "Obudovac",
+    "naziv": "Spomenik Marku Mitroviću",
+    "nazivEn": "Monument to Marko Mitrović",
+    "godina": "1963",
+    "autor": "Marko Mašić",
+    "posveta": "Marku Mitroviću",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "zagreb-bista-nade-dimic",
+    "koordinate": {
+      "lat": 45.8064684,
+      "lng": 15.9881704
+    },
+    "mesto": "Zagreb",
+    "adresa": "Ulica Petra i Tome Erdödyja 16, fabrika „Nada Dimić“",
+    "naziv": "Bista Nade Dimić",
+    "nazivEn": "Bust of Nada Dimić",
+    "godina": "1959",
+    "posveta": "Nada Dimić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-bista-rade-koncara-radaus",
+    "koordinate": {
+      "lat": 45.8033,
+      "lng": 15.9325
+    },
+    "priblizno": true,
+    "mesto": "Zagreb",
+    "adresa": "Fallerovo šetalište 22, krug fabrike „Rade Končar“",
+    "naziv": "Bista Rade Končara",
+    "nazivEn": "Bust of Rade Končar",
+    "autor": "Vanja Radauš",
+    "posveta": "Rade Končar",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-bista-rade-koncara-bakic",
+    "koordinate": {
+      "lat": 45.8021105,
+      "lng": 15.9279064
+    },
+    "mesto": "Zagreb",
+    "adresa": "Vinkovačka ulica 1, nekadašnja OŠ „Rade Končar“",
+    "naziv": "Bista Rade Končara",
+    "nazivEn": "Bust of Rade Končar",
+    "godina": "1972",
+    "autor": "Vojin Bakić",
+    "posveta": "Rade Končar",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "lucko-bista-franje-puskarica",
+    "mesto": "Zagreb (Lučko)",
+    "adresa": "Ulica Franje Puškarića 102, park ispred škole",
+    "naziv": "Bista Franje Puškarića",
+    "nazivEn": "Bust of Franjo Puškarić",
+    "posveta": "Franjo Puškarić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-bista-jakse-dugandzica",
+    "koordinate": {
+      "lat": 45.796987,
+      "lng": 15.9376893
+    },
+    "mesto": "Zagreb",
+    "adresa": "Ozaljska 105, krug ZET-a",
+    "naziv": "Bista Jakše Dugandžića",
+    "nazivEn": "Bust of Jakša Dugandžić",
+    "autor": "Vanja Radauš",
+    "posveta": "Jakša Dugandžić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-bista-milana-markovica",
+    "koordinate": {
+      "lat": 45.796987,
+      "lng": 15.9376893
+    },
+    "mesto": "Zagreb",
+    "adresa": "Ozaljska 105, krug ZET-a",
+    "naziv": "Bista Milana Markovića",
+    "nazivEn": "Bust of Milan Marković",
+    "autor": "Vanja Radauš",
+    "posveta": "Milan Marković",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-bista-stjepana-bubanica",
+    "koordinate": {
+      "lat": 45.796987,
+      "lng": 15.9376893
+    },
+    "mesto": "Zagreb",
+    "adresa": "Ozaljska 105, krug ZET-a",
+    "naziv": "Bista Stjepana Bubanića",
+    "nazivEn": "Bust of Stjepan Bubanić",
+    "autor": "Vanja Radauš",
+    "posveta": "Stjepan Bubanić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "jakovlje-bista-ivana-krkaca",
+    "koordinate": {
+      "lat": 45.947146,
+      "lng": 15.848874
+    },
+    "mesto": "Jakovlje",
+    "adresa": "Stubička cesta 2, ispred osnovne škole",
+    "slika": "slike/arhiva/jakovlje-bista-ivana-krkaca.webp",
+    "slikaOdnos": 0.966,
+    "slikaPotpis": "Partizanstvo, CC BY 4.0",
+    "naziv": "Bista Ivana Krkača",
+    "nazivEn": "Bust of Ivan Krkač",
+    "godina": "1986",
+    "autor": "Ratko Petrić",
+    "posveta": "Ivan Krkač",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "osijek-bista-ive-lole-ribara",
+    "koordinate": {
+      "lat": 45.555,
+      "lng": 18.6955
+    },
+    "priblizno": true,
+    "mesto": "Osijek (Tvrđa)",
+    "adresa": "Mali park ispred nekadašnje gimnazije",
+    "slika": "slike/arhiva/osijek-bista-ive-lole-ribara.webp",
+    "slikaPotpis": "Hrženjak, 2002, str. 142",
+    "naziv": "Bista Ive Lole Ribara",
+    "nazivEn": "Bust of Ivo Lola Ribar",
+    "godina": "1956",
+    "autor": "Stjepan Brlošić",
+    "posveta": [
+      "Q1265884"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "osijek-bista-bozidara-maslarica",
+    "koordinate": {
+      "lat": 45.558803,
+      "lng": 18.681058
+    },
+    "priblizno": true,
+    "mesto": "Osijek",
+    "adresa": "Ispred nekadašnjeg Pedagoškog fakulteta",
+    "slika": "slike/arhiva/osijek-bista-bozidara-maslarica.webp",
+    "slikaPotpis": "Balić, oko 1987, str. 288",
+    "naziv": "Bista Božidara Maslarića",
+    "nazivEn": "Bust of Božidar Maslarić",
+    "autor": "Stjepan Brlošić",
+    "posveta": [
+      "Q1254204"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "osijek-bista-josipa-hauka",
+    "koordinate": {
+      "lat": 45.555,
+      "lng": 18.6955
+    },
+    "priblizno": true,
+    "mesto": "Osijek (Donji grad)",
+    "adresa": "Park na Trgu Vladimira Nazora",
+    "slika": "slike/arhiva/osijek-bista-josipa-hauka.webp",
+    "slikaOdnos": 0.787,
+    "slikaPotpis": "Hrženjak, 2002, str. 142",
+    "naziv": "Bista Josipa Hauka",
+    "nazivEn": "Bust of Josip Hauk",
+    "autor": "Stjepan Brlošić",
+    "posveta": "Josip Hauk",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "osijek-bista-milana-stanivukovica",
+    "koordinate": {
+      "lat": 45.555,
+      "lng": 18.6955
+    },
+    "priblizno": true,
+    "mesto": "Osijek (Donji grad)",
+    "adresa": "Krug nekadašnje kasarne u Donjem gradu",
+    "slika": "slike/arhiva/osijek-bista-milana-stanivukovica.webp",
+    "slikaPotpis": "Balić, oko 1987, str. 288",
+    "naziv": "Bista Milana Stanivukovića",
+    "nazivEn": "Bust of Milan Stanivuković",
+    "autor": "Antun Babić",
+    "posveta": [
+      "Q1565533"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "osijek-bista-sare-bertic",
+    "koordinate": {
+      "lat": 45.555,
+      "lng": 18.6955
+    },
+    "priblizno": true,
+    "mesto": "Osijek (Donji grad)",
+    "adresa": "Ispred nekadašnje Mjesne zajednice „Sara Bertić“",
+    "slika": "slike/arhiva/osijek-bista-sare-bertic.webp",
+    "slikaPotpis": "Hrženjak, 2002, str. 143",
+    "naziv": "Bista Sare Bertić",
+    "nazivEn": "Bust of Sara Bertić",
+    "autor": "Vladimir Jokanović",
+    "posveta": "Sara Bertić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "osijek-bista-borisa-kidrica",
+    "koordinate": {
+      "lat": 45.555,
+      "lng": 18.6955
+    },
+    "priblizno": true,
+    "mesto": "Osijek",
+    "adresa": "Ispred nekadašnje Mjesne zajednice „Boris Kidrič“",
+    "naziv": "Bista Borisa Kidriča",
+    "nazivEn": "Bust of Boris Kidrič",
+    "godina": "1976",
+    "autor": "Vladimir Jokanović",
+    "posveta": [
+      "Q192041"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "osijek-bista-jovana-marinkovica",
+    "mesto": "Osijek",
+    "adresa": "Krug tvornice „Mobilia“",
+    "naziv": "Bista Jovana Marinkovića",
+    "nazivEn": "Bust of Jovan Marinković",
+    "autor": "Stjepan Brlošić",
+    "posveta": [
+      "Q15150346"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "osijek-bista-milana-tomljenovica",
+    "koordinate": {
+      "lat": 45.54867,
+      "lng": 18.68642
+    },
+    "mesto": "Osijek",
+    "adresa": "Drinska 14, osnovna škola „Milan Tomljenović“",
+    "naziv": "Bista Milana Tomljenovića",
+    "nazivEn": "Bust of Milan Tomljenović",
+    "autor": "Antun Babić",
+    "posveta": "Milan Tomljenović",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "brod-spomen-cesma",
+    "koordinate": {
+      "lat": 42.851278,
+      "lng": 22.320751
+    },
+    "priblizno": true,
+    "mesto": "Brod",
+    "naziv": "Spomen-česma",
+    "nazivEn": "Memorial Fountain",
+    "opis": {
+      "sh": "Terenski popis iz 2019. u Brodu beleži samo česmu iz Prvog svetskog rata; mesto česme iz 1953. nije poznato.",
+      "en": "The 2019 field survey records only a First World War fountain in Brod; the location of the 1953 fountain is unknown."
+    },
+    "godina": "1953",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-cesma",
     "drzava": "Serbia"
   }
 ]

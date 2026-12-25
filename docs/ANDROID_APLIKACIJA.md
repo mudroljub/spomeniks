@@ -9,7 +9,7 @@ Aplikacija se za Google Play pakuje kao TWA (Trusted Web Activity) i prikazuje s
 
 ## Početni ekran
 
-Logo se vidi na ikoni aplikacije i na početnom ekranu pri pokretanju. Do daljnjeg se na sajtu i u Android izdanjima koristi zeleni logo (korisnik, 24. 12. 2026); ikone u [veb manifestu](../manifest.json) odgovaraju izdanju 1.0.
+Logo se vidi na ikoni aplikacije i na početnom ekranu pri pokretanju. Crveni logo je pripremljen za sajt i sledeće Android izdanje (korisnik, 25. 12. 2026). Ikone za novo izdanje su u [veb manifestu](../manifest.json).
 
 Pri izradi narednog paketa koristiti slike iz važećeg manifesta u poljima **Icon URL** i **Maskable icon URL**. Za objavu treba potvrditi da je `versionCode` veći od poslednjeg otpremljenog, potpisati paket postojećim ključem za otpremanje i proveriti ikonu aplikacije i početni ekran posle instaliranja ažuriranja. [Uputstvo za ažuriranje u PWABuilder-u](https://github.com/pwa-builder/PWABuilder/blob/main/docs/builder/android.md#update-existing-pwa)
 

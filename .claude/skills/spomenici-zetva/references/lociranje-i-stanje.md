@@ -55,6 +55,12 @@ Istorijska uloga zgrade sama po sebi ne potvrđuje muzej, spomen-kuću ni spomen
 
 Ako tačka nije potvrđena, sačuvaj kandidata i razlog u radnom zapisu. Uklonjene objekte traži poslednje; i oni se upisuju kad je tačka poznata. Hrvatske kandidate proveri po postupku opstanka ispod; dozvoljeni obim ispisuje `python -I alati/red.py izvori --trazi opstan`.
 
+### Pre nego što zapis iz Hrvatske dobije tačku
+
+- Uporedi mesto i posvetu sa srušenima, miniranim i uklonjenim u `data/knjige/hrzenjak-2002.json` (`stanjeIzKnjige`), i pod nazivom opštine („Senj, Krasno“). Popisi iz 1970-ih ne govore da spomenik još stoji.
+- Isti spomenik često već ima tačku pod imenom susednog sela: proveri `alati/pretraga.py blizu` pre novog zapisa.
+- OSM objekat sa oznakom `panoramax` ili `image` potvrđuje tačku i daje slobodnu fotografiju. Snimci iz vožnje kroz selo bez takvog objekta skoro nikad ne pokažu spomenik.
+
 ## Traženje i spajanje duplikata
 
 - Poredi oba spiska preko zajedničkih čitača. Kombinuj normalizovan naziv, puno mesto i opštinu, posvetu, autora, fotografiju, blizinu i izvor; ne zahtevaj istu godinu, vrstu ili naziv. Širi poređenje i na različite nazive istog autora i iste posvete. Približne tačke u centru sela nisu dokaz istog objekta, a velika razlika tačaka može biti greška lokacije; istoimena sela proveri prema opštini izvora.

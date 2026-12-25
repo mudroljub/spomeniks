@@ -72,14 +72,15 @@ def zakljucani_podaci(cekaj=30):
     finally:
         _brava_niti.release()
 
-REDOSLED = ['id', 'koordinate', 'priblizno', 'googleCid', 'mesto', 'adresa', 'izvor', 'wiki', 'wikiEn', 'slika', 'slikaOdnos', 'slikaPotpis', 'slikaIzvor',
-            'naziv', 'nazivEn', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanje',
+REDOSLED = ['id', 'koordinate', 'priblizno', 'googleCid', 'mesto', 'adresa', 'izvor', 'wiki', 'wikiEn', 'slika', 'slikaOdnos', 'slikaPotpis', 'slikaIzvor', 'poredjenje',
+            'naziv', 'nazivEn', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanje', 'stanjeGodina',
             'vrsta', 'istaknut', 'drzava']
 # polja za prozor spomenika, pretragu i filtere, koja ne trebaju za crtanje mape; u fajlovima mape ih nema, nego su u DETALJI
-POLJA_DETALJA = ('googleCid', 'adresa', 'wiki', 'wikiEn', 'slikaPotpis', 'slikaIzvor', 'opis', 'godina', 'autor', 'natpis', 'posveta')
+POLJA_DETALJA = ('googleCid', 'adresa', 'wiki', 'wikiEn', 'slikaPotpis', 'slikaIzvor', 'poredjenje', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanjeGodina')
 ISTAKNUTI, OSTALI, BEZ_LOKACIJE, IZVORI = 'data/spomenici-istaknuti.json', 'data/spomenici-ostali.json', 'data/van-mape/bez_lokacije.json', 'data/izvori/izvori.json'
 ARHIVA = 'data/van-mape/arhiva.json'
 IZVORI_STANJA = 'data/izvori/izvori-stanja.json'
+STARO_STANJE_DO = 2015  # stanje iz ovako starog izvora mozda vise ne vazi, pa se uz njega prikazuje godina podatka
 PREVODI_EN, DETALJI = 'data/prevodi-en.json', 'data/detalji.json'
 PROVERE_SPOMENIKA = 'data/provere/provere-spomenika.json'
 POLJA_PROVERE = ('proveraLokacije', 'proveraOpstanka')
@@ -196,10 +197,16 @@ def _ids(*putanje):
     return {s['id'] for putanja in putanje for s in _ucitaj(putanja)}
 
 
+def godina_starog_stanja(s, izvori_stanja):
+    godina = izvori_stanja.get(s['id'], {}).get('godina')
+    return godina if s.get('stanje') and godina and godina <= STARO_STANJE_DO else None
+
+
 # Izvori su samo za alate, pa su u zasebnim fajlovima (ID -> izvor). Putanje se citaju pri svakom pozivu,
 # da izolovana proba (zamena putanja u testu) ne pise u prave podatke.
 def _izdvoj_izvore(zapisi, ostali_ids):
     ids = {s['id'] for s in zapisi} | ostali_ids
+    for s in zapisi: s.pop('stanjeGodina', None)  # izvedeno; ponovo ga racuna sacuvaj_bazu
     for polje, putanja in (('izvor', IZVORI), ('stanjeIzvor', IZVORI_STANJA)):
         izvori = _ucitaj(putanja, {})
         for s in zapisi:
@@ -214,6 +221,9 @@ def sacuvaj_bazu(spomenici):
     ostali_ids = _ids(BEZ_LOKACIJE, ARHIVA)
     _izdvoj_izvore(spomenici, ostali_ids)
     _izdvoj_provere(spomenici, ostali_ids)
+    izvori_stanja = _ucitaj(IZVORI_STANJA, {})
+    for s in spomenici:
+        if godina := godina_starog_stanja(s, izvori_stanja): s['stanjeGodina'] = godina
     osnove, detalji, prevodi = [], {}, {}
     for s in map(poredaj, spomenici):
         detalj = {k: s[k] for k in POLJA_DETALJA if k in s}

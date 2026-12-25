@@ -3,7 +3,7 @@
 # pokretanje iz korena repozitorijuma: python -I alati/bez_metapodataka.py [--upisi]  (bez --upisi samo prebroji)
 import os, struct, sys
 
-FOLDERI = ['slike/spomenici', 'slike/bez-lokacije']
+FOLDERI = ['slike/spomenici', 'slike/bez-lokacije', 'slike/poredjenje']
 VISAK = {b'EXIF', b'XMP '}
 ZASTAVICE = {b'EXIF': 0x08, b'XMP ': 0x04}  # bitovi u VP8X zaglavlju
 

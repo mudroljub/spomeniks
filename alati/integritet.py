@@ -1,7 +1,7 @@
 import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from red import BELESKE, EVIDENCIJA_IZVORA, SLUCAJEVI, STATUSI
-from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI_STANJA, PROVERE_SPOMENIKA, POLJA_PROVERE, u_istaknutima, ucitaj_arhivu, ucitaj_mapu
+from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, u_istaknutima, ucitaj_arhivu, ucitaj_mapu
 sys.stdout.reconfigure(encoding='utf-8')
 istaknuti, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
 d = istaknuti + ostali
@@ -208,6 +208,7 @@ CELINE_NA_ISTOM_MESTU = [
     ['gornje-grgure-spomen-cesma', 'gornje-grgure-biste-narodnih-heroja-i-boraca'],
     # južna Srbija, odluke.json#dopuna-juzna-srbija-2026-12-24
     ['mackatica-spomen-kompleks', 'mackatica-bista-tome-ivanovica-pere-mackatovca', 'mackatica-spomen-cesma-tomi-ivanovicu'],
+    ['bajinci-spomenik-ratnicima-mlacista-i-bajinca', 'mlaciste-bista-sinadina-milenovica', 'mlaciste-bista-aleksandra-sinadinovica'],
     ['crna-trava-bista-aleksandra-stojanovica', 'crna-trava-bista-mirka-sotirovica'],
     ['suvojnica-spomen-cesma', 'suvojnica-bista-ljubomira-djokica'],
     ['presevo-bista-abdule-krasnice', 'presevo-bista-dusana-ilica-tojage', 'presevo-spomen-kosturnica'],
@@ -313,6 +314,68 @@ CELINE_NA_ISTOM_MESTU = [
     ('miljevici-spomenik-palim-borcima-i-zrtvama-fasisti', 'miljevici-bista-mileta-ristica'),
     ('gornja-gorevnica-spomenik-palim-borcima', 'gornja-gorevnica-spomen-cesma'),
     ('banatski-despotovac-spomen-park', 'banatski-despotovac-bista-dusana-cubica'),
+    # Ustanove, mali parkovi i partizanska groblja, odluke.json#lociranje-ustanove-i-parkovi-2026-12-25.
+    ('museum-to-1st-prolet-brigade', 'rudo', 'rudo-bista-filipa-kljajica-fice'),
+    ('trebinje', 'trebinje-bista-asima-zubcevica', 'trebinje-bista-ilije-babica', 'trebinje-bista-ljube-miljanovica', 'trebinje-bista-manojla-benderaca-maje', 'trebinje-bista-milana-zecara', 'trebinje-bista-nikole-ljubibratica', 'trebinje-bista-radovana-sakotica', 'trebinje-bista-riste-vrece', 'trebinje-bista-vase-miskina-crnog'),
+    ('kriva-palanka-spomenik-vera-jocik', 'kriva-planaka'),
+    ('srebrenik', 'srebrenik-bista-ivana-markovica-irca'),
+    ('sjenica', 'sjenica-bista-jezdimira-lovica'),
+    ('bela-palanka-bista-jovana-mitica-djordja', 'bela-palanka-bista-konrada-zilnika-slobodana', 'bela-palanka-bista-ljubomira-zivkovica-spanca', 'bela-palanka-park-heroja'),
+    ('zvornik-skulptura-narodnog-heroja-filipa-kljajica', 'zvornik-spomen-kosturnica'),
+    ('beli-manastir-bista-ernea-kisa', 'beli-manastir-bista-jovana-lazica', 'beli-manastir-bista-sare-bertic', 'beli-manastir-spomen-kosturnica'),
+    ('pale-bista-mihajla-cvore', 'pale-bista-milana-simovica', 'pale-bista-mitra-minica', 'pale-spomen-kosturnica-boraca-s-pala-i-okoline-sa'),
+    ('donji-vakuf', 'donji-vakuf-bista-dusana-rakite', 'donji-vakuf-spomenik-palim-borcima-i-zrtvama-fasis'),
+    ('nevesinje', 'nevesinje-spomenik-blagoju-parovicu', 'nevesinje-spomenik-porodici-colovic'),
+    ('knezevo-bista-dujka-komljenovica', 'knezevo-bista-luke-radetica', 'knezevo-bista-radojke-lakic', 'knezevo-partizansko-groblje'),
+    ('zajecar-bista-ljubomira-nesica', 'zajecar-radosavljevic'),
+    ('nevesinje-bista-dukice-grahovac', 'nevesinje-bista-obrena-ivkovica', 'nevesinje-bista-save-colovica', 'nevesinje-bista-vuka-torovica', 'nevesinje-biste-narodnih-heroja'),
+    ('pazin-bista-giuseppea-budicina-pina', 'pazin-bista-joakima-rakovca', 'pazin-bista-olge-ban', 'pazin-bista-otokara-kersovanija', 'pazin-bista-save-vukelica', 'pazin-bista-vjekoslava-ivancica-didija', 'pazin-spomenik-smrt-fasizmu-sloboda-narodu'),
+    ('bugojno-bista-mahmuta-busatlije', 'bugojno-bista-stipe-djereka', 'bugojno-bista-vojina-paleksica', 'bugojno-spomenik-oslobodiocima'),
+    ('valpovo-bista-djure-salaja', 'valpovo-bista-stjepana-petnjarica-tarzana'),
+    ('sarajevo-trg-oslobodjenja-bista-rodoljuba-colakovica', 'sarajevo-trg-oslobodjenja-bista-veselina-maslese'),
+    ('struga-bista-na-jovo-stefanovski', 'struga-bista-na-petre-gjonceski', 'struga-bista-na-razme-maleski'),
+    ('doboj-bista-ismeta-kapetanovica', 'doboj-bista-josipa-jovanovica', 'doboj-bista-milosa-kupresa', 'doboj-bista-refika-beslagica', 'doboj-bista-sime-lukica', 'doboj-bista-todora-panica', 'doboj-bista-todora-vujasinovica'),
+    ('lukavac-bista-antona-macana', 'lukavac-bista-luke-ostrolucanina', 'lukavac-bista-sejde-karamehmedovica', 'lukavac-bista-veljka-lukica-kurjaka'),
+    ('dubica-bista-avde-cuka', 'dubica-bista-boska-siljegovica', 'dubica-bista-fadila-serica', 'dubica-bista-franje-kluza', 'dubica-bista-jove-bijelica', 'dubica-bista-milana-pilipovica', 'dubica-bista-milana-premasunca', 'dubica-bista-nikole-luketica', 'dubica-bista-nikole-radulovica', 'dubica-bista-skendera-kulenovica', 'dubica-bista-stojana-grujicica'),
+    ('livno-bista-ivana-gorana-kovacica', 'livno-spomenik-na-mjestu-osnivanja-prve-partizansk'),
+    ('srbac-bista-save-vujanovica-zuce', 'srbac-bista-slobodana-mitrova-danka', 'srbac-bista-zdravka-celara'),
+    ('prnjavor-bista-novaka-pivasevica', 'prnjavor-bista-rade-vranjesevic', 'prnjavor-bista-stanka-vukasinovica', 'prnjavor-bista-vida-njezica'),
+    ('maglaj-bista-ibrisima-obralica-brise', 'maglaj-bista-petra-dokica', 'maglaj-bista-sulejmana-omerovica-cara'),
+    ('novi-grad-bista-mice-surlana', 'novi-grad-bista-sime-bjelajca'),
+    # lociranje-ustanove-i-predeli-2026-12-25: različiti predmeti
+    ('gevgelija-bista-na-vaso-karajanov', 'gevgelija-biste-narodnih-heroja'),
+    ('sopotnica-bista-milosava-stikovica', 'sopotnica-spomen-cesma-2'),
+    ('mrkonjic-grad-bista-milje-djukanovic', 'mrkonjic-grad-bista-pavla-dzevera'),
+    # Spomen-dom i spomenik na Debeloj kosi su dva objekta na istom mestu
+    ('debela-kosa-spomen-dom-bratstvo-jedinstvo', 'debela-kosa-spomenik-palim-borcima'),
+    # Istra 2026-12-25: različiti spomenici, potvrđeno natpisima i fotografijama
+    ('buzet', 'buzet-bista-antona-raspora', 'buzet-bista-avgusta-vivode-arsena', 'buzet-bista-ede-nemarnika', 'buzet-bista-josipa-ivancica', 'buzet-bista-nade-dimic', 'buzet-bista-sime-milanovica', 'buzet-bista-vazmoslava-grzalje', 'buzet-bista-vitomira-sirole-paje', 'buzet-bista-zorice-stipancic'),
+    ('oprtalj', 'oprtalj-bista-milana-sorga'),
+    ('novigrad', 'novigrad-bista-irme-bencic'),
+    ('groznjan-spomenik-palim-borcima-i-zrtvama-fasizma', 'groznjan-spomenik-partizanskom-bataljonu'),
+    ('brgudac-spomen-dom', 'brgudac-spomenik-nob'),
+    ('labin-bista-alda-negrija', 'labin-bista-mate-blazine', 'labin-bista-vladimira-svalbe-vida'),
+    # Spomenici sa Partisan Memorials Wiki i Partizanstva (25.12.2026)
+    ('secanj-biste-narodnih-heroja', 'secanj-spomenik-palim-1941-1945'),
+    ('svrackovci-spomen-obelezje-milosu-djuricu', 'svrackovci-spomenik-radisi-filipovicu'),
+    ('husino-partizansko-groblje', 'husino-spomenik-husinskoj-buni'),
+    ('murter-bista-ive-vodopije-srecka', 'murter-spomen-park'),
+    ('potocani-partizansko-groblje', 'potocani-spomenik-palim-borcima'),
+    ('batkusa-spomenik-palim-borcima-i-zrtvama-fasistick', 'batkusa-spomenik-zrtvama-fasistickog-terora'),
+    ('brvnik-bista-ivana-bumbulovica', 'brvnik-bista-mitra-trifunovica-uce', 'brvnik-spomenik-palim-borcima-i-zrtvama-fasisticko'),
+    ('prokosovici-spomenik-palim-borcima-i-zrtvama-fasis', 'prokosovici-spomenik-palim-borcima-nor-a'),
+    ('sitnica-partizansko-groblje', 'sitnica-spomenik-prvom-oslobodjenju-sitnice'),
+    ('srednje-kosturnica-sa-20-palih-partizana', 'srednje-spomen-dom-prve-istocnobosanske-proletersk'),
+    ('dovlici-grobovi-partizanskih-boraca', 'dovlici-zajednicka-grobnica-clanova-porodice-draga'),
+    ('zabok-obelisk', 'zabok-spomenik-palim-borcima'),
+    # Baranja i Zagreb iz knjiga (2026-12-25)
+    ('horvati-spomenik-poginulim-borcima', 'zagreb-horvati-bista-stjepana-bencekovica'),
+    # Jakovlje: obelisk i Radauševa skulptura u istom parku; Pušća: spomenik premešten 2016. uz spomen-grobnicu (vodič 2019)
+    ('jakovlje-skulptura-kost-i-skoljka', 'jakovlje-spomenik-palim-borcima-i-zrtvama'),
+    ('pusca-spomen-grobnica-talaca-iz-pojatna', 'pusca-spomenik-nob'),
+    # Radovi o Rijeci i Gorskom kotaru (2026-12-25): biste u istom parku; kosturnica i spomenik bolnici su dva objekta
+    ('delnice-bista-ivana-lenca', 'delnice-bista-ivanke-trohar', 'delnice-bista-milana-rustanbega', 'delnice-bista-nikole-rackog-koljke', 'delnice-bista-slavka-klobucara', 'delnice-bista-viktora-bubnja', 'delnice-bista-zdenka-petranovica'),
+    ('dreznica-javornica-spomen-kosturnica', 'javornica-partizanska-bolnica-7'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 cir = re.compile('[Ѐ-ӿ]')
@@ -322,6 +385,19 @@ def prevod_u_redu(p):
     """{sh, en?}: neprazni tekstovi bez razmaka na krajevima; en samo kad se razlikuje od sh."""
     return (isinstance(p, dict) and 'sh' in p and set(p) <= {'sh', 'en'} and p.get('en') != p['sh']
             and all(isinstance(v, str) and v.strip() and v == v.strip() for v in p.values()))
+
+
+def poredjenje_u_redu(s):
+    """Slike za poređenje: uz glavnu sliku, sve iz istog vremena (nekad ili sad), lokalne, sa potpisom i odnosom."""
+    p = s['poredjenje']
+    return (bool(s.get('slika')) and isinstance(p, list) and bool(p) and all(isinstance(x, dict) for x in p)
+            and len({x.get('kada') for x in p}) == 1
+            and all({'slika', 'odnos', 'kada', 'potpis'} <= set(x) <= {'slika', 'odnos', 'kada', 'godina', 'potpis', 'izvor'}
+                    and x['slika'] == f"slike/poredjenje/{s['id']}-{n}.webp" and os.path.exists(x['slika'])
+                    and isinstance(x['odnos'], (int, float)) and x['odnos'] > 0 and x['kada'] in ('nekad', 'sad')
+                    and all(isinstance(x[k], str) and x[k].strip() == x[k] != '' for k in ('potpis', 'izvor') if k in x)
+                    and re.fullmatch(r'(19|20)\d\d(-ih)?', x.get('godina', '1941'))
+                    and re.match(r'https://', x.get('izvor', 'https://')) for n, x in enumerate(p, 1)))
 
 
 ids = collections.Counter(s.get('id') for s in d)
@@ -347,6 +423,7 @@ for s in d:
         mala = s['slika'].replace('slike/spomenici/', 'slike/male/')
         if mala != s['slika'] and not os.path.exists(mala): greske['nema male slike (pokreni male_slike.py)'].append((i, mala))
     if s.get('slikaPotpis') and not s.get('slika'): greske['potpis bez slike'].append(i)
+    if 'poredjenje' in s and not poredjenje_u_redu(s): greske['neispravne slike za poredjenje'].append(i)
     if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|www\.google\.com/maps/)\S+', str(s['slikaIzvor']))):
         greske['los izvor slike'].append((i, s['slikaIzvor']))
     if bool(s.get('slika')) != bool(s.get('slikaOdnos')): greske['slika bez odnosa (pokreni slike_odnos.py)'].append(i)
@@ -378,7 +455,7 @@ for s in d:
 for q, p in posvete.items():
     if not isinstance(p, dict) or not prevod_u_redu(p.get('naziv')): greske['posveta: naziv nije {sh, en}'].append(q)
 # registar umesto fotografije koje nema salje jednobojnu sliku; WebP od 400 px sa bilo kakvim sadrzajem je veci od 1 KB
-for folder in ('slike/spomenici', 'slike/bez-lokacije'):
+for folder in ('slike/spomenici', 'slike/bez-lokacije', 'slike/poredjenje'):
     greske['prazna slika'] += [f'{folder}/{f.name}' for f in os.scandir(folder) if f.name.endswith('.webp') and f.stat().st_size < 1000]
 # isto mesto dvaput; priblizne tacke (centar sela) namerno dele isto mesto
 def m(a, b):
@@ -422,8 +499,8 @@ for t in ture:
         greske['tura: los poligon'].append(t.get('naziv'))
 for id, broj in collections.Counter(t.get('id') for t in ture).items():
     if broj > 1: greske['isti id ture'].append(id)
-slike = {f'slike/spomenici/{f}' for f in os.listdir('slike/spomenici')}
-koriscene = {s.get('slika') for s in d}
+slike = {f'{folder}/{f}' for folder in ('slike/spomenici', 'slike/poredjenje') for f in os.listdir(folder)}
+koriscene = {s.get('slika') for s in d} | {p.get('slika') for s in d for p in s.get('poredjenje', ())}
 greske['slika koju niko ne koristi'] = sorted(slike - koriscene)
 
 # red.py ređa izvore po statusu, pa nepoznat status obara ispis; testovi rade bez evidencije
@@ -466,7 +543,10 @@ for i, provere in json.load(open(PROVERE_SPOMENIKA, encoding='utf8')).items():
         if (not isinstance(provera, dict) or not obavezna.issubset(provera)
                 or not all(isinstance(v, str) and v.strip() for v in provera.values())):
             greske['neispravna izdvojena provera'].append((i, polje))
-for i, izvor_stanja in json.load(open(IZVORI_STANJA, encoding='utf8')).items():
+izvori_stanja = json.load(open(IZVORI_STANJA, encoding='utf8'))
+for s in d:
+    if s.get('stanjeGodina') != godina_starog_stanja(s, izvori_stanja): greske['stanjeGodina se ne slaze sa izvorom stanja (sacuvaj_bazu)'].append(s['id'])
+for i, izvor_stanja in izvori_stanja.items():
     if (i not in svi_ids or not zapisi_po_id[i].get('stanje') or not isinstance(izvor_stanja, dict)
             or set(izvor_stanja) != {'naziv', 'godina', 'url'}
             or not isinstance(izvor_stanja.get('naziv'), str) or not izvor_stanja['naziv'].strip()

@@ -1,4 +1,9 @@
 // @ts-check
+import {jezik, t} from './jezik.js'
+import {escapeHtml} from './helpers.js'
+
+const godinaSnimka = godina => jezik === 'en' ? godina.replace('-ih', 's') : godina
+
 export const upravljajPanelom = (panel, zatvori, naziv, dugme) => {
   panel.tabIndex = -1
   panel.setAttribute('role', 'region')
@@ -47,6 +52,48 @@ export const stilZaglavlja = `
     outline: 2px solid var(--boja);
     outline-offset: 3px;
   }
+`
+
+export const stilPoredjenja = `
+  .poredjenje {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 8px;
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .poredjenje button {
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    font: 13px system-ui, sans-serif;
+    height: auto;
+    min-height: 40px;
+    padding: 4px 12px;
+    width: auto;
+  }
+
+  .poredjenje button[aria-pressed="true"] {
+    background: #fffdf8;
+    color: #222;
+  }
+
+  .poredjenje button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+`
+
+/** Prekidač između slika istog spomenika iz različitog vremena; za jednu sliku je prazan.
+ * @param {ReturnType<typeof import('./helpers.js').slikeSpomenika>} slike
+ * @param {number} izabrana */
+export const prekidacSlika = (slike, izabrana) => slike.length < 2 ? '' : `
+  <div class="poredjenje" role="group" aria-label="${t('poredjenjeSlika')}">
+    ${slike.map(({kada, godina}, i) => `<button data-slika="${i}" aria-pressed="${i === izabrana}">${t(kada)}${godina ? ` (${escapeHtml(godinaSnimka(godina))})` : ''}</button>`).join('')}
+  </div>
 `
 
 export const stilPanela = `

@@ -6,18 +6,8 @@ Obrađen izvor sa javnim linkom ovde ne ostaje: dokaz je link u evidenciji. Nova
 
 ## Bez javnog primerka (ne brisati)
 
-- `knjige/osijek-balic/` — M. Balić, spomenici na području općine Osijek (oko 1987), PDF i tekst
-- `knjige/zapresic-naslijede-revolucije/` — M. Šimunković, *Naslijeđe revolucije* (2019), PDF i tekst
 - `fotografije/` — originali fotografija koje su poslali čitaoci
 
-## Zbirke za uparivanje po mestu
+## Nije dovršeno
 
-- `xiwl/` — stranice Partisan Memorials Wiki sa tačkama i opisom mesta
-- `partizanstvo/` — sloj Partizanstva sa opisima i tačkama
-- `osm/` — spomen-obeležja i javni objekti iz OpenStreetMap-a po državama
-- `spomeniki-blog/` — objave bloga Spomeniki (Slovenija) sa autorima i godinama
-- `spomenicinob/redovi.json` — popis BiH sa adresama
-
-## Knjige sa otvorenim pitanjima
-
-U `knjige/`: tekstovi za Popović–Žuma 1981, Jokić 1986, Šibenik 1980, Krapinu 1966 i *Sjećanje je borba* 2014; PDF za Baranju, Hvar, Dimitrovgrad, Drvar, Užice, Rijeku, Senj i Saopštenja 1974.
+- `partizanstvo/` — sloj Partizanstva sa opisima i tačkama; ostale su slike manjih obeležja, spisak je u `parovi-bez-slike.json`

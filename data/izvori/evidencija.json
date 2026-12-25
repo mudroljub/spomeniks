@@ -30,32 +30,29 @@
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "Spomeniki NOB na Ptujskem, Kamra",
-    "status": "nije obrađeno",
-    "prioritet": 13,
+    "status": "zatvoreno",
     "prinos": "nizak, dopune",
-    "ostaje": "Fotografije i identiteti u 16 opština",
-    "prviKorak": "Uzorak podstranica protiv RNPD",
+    "ostaje": "Nema adresa ni koordinata; u kraju nema drugih nelociranih zapisa.",
     "linkovi": [
       {
         "naziv": "Spomeniki NOB na Ptujskem",
         "url": "https://www.kamra.si/digitalne-zbirke/spomeniki-nob-na-ptujskem/"
       }
-    ]
+    ],
+    "obradjeno": "Zbirka i strana Trnovske vasi"
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "Krasniqi, Fushë Kosovë, master 2022",
-    "status": "nije obrađeno",
-    "prioritet": 14,
+    "status": "zatvoreno",
     "prinos": "jedna fotografija",
-    "ostaje": "Slika 4 (str. 14): spomenik partizanima i civilima u Kosovu Polju",
-    "prviKorak": "Proveriti par sa postojećim zapisom",
     "linkovi": [
       {
         "naziv": "Krasniqi, Fushë Kosovë",
         "url": "https://www.researchgate.net/publication/369588174_RIKUALIFIKIMI_I_PEIZAZHIT_URBAN_HISTORIK_TE_FUSHE_KOSOVES"
       }
-    ]
+    ],
+    "obradjeno": "Spomenik u Kosovu Polju već imamo sa tačkom i slobodnom fotografijom."
   },
   {
     "grupa": "Literatura za spomen-groblja",
@@ -70,7 +67,8 @@
         "naziv": "Živanović, grobovi crvenoarmejaca",
         "url": "https://interaffairs.ru/jauthor/material/2650"
       }
-    ]
+    ],
+    "obradjeno": ""
   },
   {
     "grupa": "Stručne evidencije",
@@ -626,49 +624,57 @@
     "grupa": "Ustanove za pretragu",
     "naziv": "Srbija",
     "status": "nije obrađeno",
-    "ostaje": "Zavodi za Beograd i Vojvodinu, zatim Kragujevac, Kraljevo, Valjevo, Smederevo, Niš i jug/istok."
+    "ostaje": "Zavodi za Beograd i Vojvodinu, zatim Kragujevac, Kraljevo, Valjevo, Smederevo, Niš i jug/istok.",
+    "obradjeno": ""
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Hrvatska",
     "status": "nije obrađeno",
-    "ostaje": "Konzervatorske službe i muzeji Zagreba, Karlovca, Siska, Rijeke, Istre, Osijeka/Slavonije i Dalmacije."
+    "ostaje": "Konzervatorske službe i muzeji Zagreba, Karlovca, Siska, Rijeke, Istre, Osijeka/Slavonije i Dalmacije.",
+    "obradjeno": ""
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "BiH",
     "status": "nije obrađeno",
-    "ostaje": "Sarajevo, Mostar/Hercegovina, Banja Luka/Krajina, Bihać/USK, Zenica i srednja Bosna."
+    "ostaje": "Sarajevo, Mostar/Hercegovina, Banja Luka/Krajina, Bihać/USK, Zenica i srednja Bosna.",
+    "obradjeno": ""
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Slovenija",
     "status": "nije obrađeno",
-    "ostaje": "Regionalne jedinice ZVKDS, samo elaborati koji dopunjuju RNPD."
+    "ostaje": "Regionalne jedinice ZVKDS, samo elaborati koji dopunjuju RNPD.",
+    "obradjeno": ""
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Crna Gora",
     "status": "nije obrađeno",
-    "ostaje": "Podgorica, Cetinje, Nikšić, Kotor, Bar/Ulcinj i sever; elaborati Uprave za zaštitu kulturnih dobara."
+    "ostaje": "Podgorica, Cetinje, Nikšić, Kotor, Bar/Ulcinj i sever; elaborati Uprave za zaštitu kulturnih dobara.",
+    "obradjeno": ""
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Makedonija",
     "status": "nije obrađeno",
-    "ostaje": "Skoplje po opštinama, Bitolj, Tetovo/Gostivar, Ohrid/Resen, Veles, Štip/Kočani i Strumica."
+    "ostaje": "Skoplje po opštinama, Bitolj, Tetovo/Gostivar, Ohrid/Resen, Veles, Štip/Kočani i Strumica.",
+    "obradjeno": ""
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Kosovo",
     "status": "nije obrađeno",
-    "ostaje": "Regionalne ustanove i muzeji za Prištinu, Prizren, Peć, Mitrovicu i Gnjilane."
+    "ostaje": "Regionalne ustanove i muzeji za Prištinu, Prizren, Peć, Mitrovicu i Gnjilane.",
+    "obradjeno": ""
   },
   {
     "grupa": "Ustanove za pretragu",
     "naziv": "Italija",
     "status": "nije obrađeno",
-    "ostaje": "ERPAC i lokalne ustanove Trsta, Gorice i Udina."
+    "ostaje": "ERPAC i lokalne ustanove Trsta, Gorice i Udina.",
+    "obradjeno": ""
   },
   {
     "grupa": "Registri i OSM",
@@ -710,10 +716,10 @@
   {
     "grupa": "Registri i OSM",
     "naziv": "Popović-Žuma, *Spomenici NOB i revolucije SR Srbije 1941–45* (PDF)",
-    "status": "delimično",
+    "status": "zatvoreno",
     "prinos": "srednji: natpisi u Srbiji",
-    "obradjeno": "Preuzeti spomenici i 226 natpisa",
-    "ostaje": "Oko 96 natpisa gde u istom mestu ima više sličnih spomenika",
+    "obradjeno": "Preuzeti spomenici i natpisi, i za mesta sa više sličnih spomenika.",
+    "ostaje": "Natpisi koji se ne mogu pripisati jednom spomeniku, u odluci popovic-zuma-natpisi-slicni-spomenici-2026-12-25.",
     "linkovi": [
       {
         "naziv": "PDF",
@@ -1063,10 +1069,10 @@
   {
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Partisan Memorials Wiki",
-    "status": "delimično",
+    "status": "zatvoreno",
     "prinos": "srednji: novi spomenici i godine",
-    "obradjeno": "Ceo izvor: uvoz, propusti, nepovezani spomenici, autori, godine i stanja.",
-    "ostaje": "Oko 170 autorovih snimaka za niže vrste (slike sa `Software: Google` se ne koriste) i članci preskočeni kao nesigurni, u istim odlukama.",
+    "obradjeno": "Ceo izvor: uvoz, tačke, propusti, nepovezani spomenici, autori, godine, stanja i autorovi snimci.",
+    "ostaje": "Stranice bez tačke ili bez dokaza opstanka, u odlukama partisan-wiki-*. Snimci sa `Software: Google` se ne koriste.",
     "linkovi": [
       {
         "naziv": "Partisan Memorials Wiki",
@@ -1130,7 +1136,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#ulice-istorije-provera-dopuna-pancevo-2026-12-23"
+      "odluke.json#ulice-istorije-provera-dopuna-pancevo-2026-12-23",
+      "odluke.json#ulice-istorije-potreba-za-dozvolom-2026-12-25"
     ]
   },
   {
@@ -1325,8 +1332,8 @@
     "naziv": "Galerije Partizanstva",
     "status": "delimično",
     "prinos": "visok: natpisi, slike, novi spomenici",
-    "obradjeno": "Ceo sloj: natpisi, autori i godine uz naše zapise, 58 spomenika u Austriji, 77 u Sloveniji i Italiji, slike za zapise bez fotografije.",
-    "ostaje": "Oko 400 manjih obeležja bez našeg zapisa; slike se mogu preuzeti sa sajta, traži preko 500 zahteva. Gramozna jama: obelisk nije Kalinova skulptura, a godina 1957/1967 je otvorena.",
+    "obradjeno": "Ceo sloj: natpisi, autori i godine uz naše zapise, spomenici u Austriji, Sloveniji i Italiji i ceo hrvatski deo, slike za zapise bez fotografije.",
+    "ostaje": "Gramozna jama: obelisk nije Kalinova skulptura, a godina 1957/1967 je otvorena. Slike manjih obeležja se ne preuzimaju (odluka korisnika, 25.12.2026).",
     "dokazi": [
       "fotografije.json#fotografije-partizanstvo-visestruki-2026-10-20",
       "fotografije.json#fotografije-partizanstvo-galerije-2026-10-20",
@@ -1347,10 +1354,10 @@
   {
     "grupa": "Commons i fotografije",
     "naziv": "Spomeniki, blog Primoža Šmajdeka",
-    "status": "delimično",
+    "status": "zatvoreno",
     "prinos": "srednji: autori i godine u Sloveniji",
     "obradjeno": "Ceo blog: slike, autori i godine za zapise uparene po mestu i nazivu.",
-    "ostaje": "Autori navedeni samo inicijalom ili prezimenom, u odluci.",
+    "ostaje": "Autori navedeni samo inicijalom ili prezimenom; pretraga na mreži nije dala puna imena.",
     "linkovi": [
       {
         "naziv": "Spomeniki, blog Primoža Šmajdeka",
@@ -1385,29 +1392,33 @@
   {
     "grupa": "Obrada knjiga",
     "naziv": "A — Zagreb 1981",
-    "status": "delimično",
-    "obradjeno": "Svih 537 strana, 237 zapisa (`data/knjige/zagreb-1981.json`)",
-    "ostaje": "Sporne adrese, identiteti i zaštitne kategorije.",
-    "napomena": "Rade Končar ima više obeležja kod tvornice i u Voltinom naselju (2.1.30–32); sjedeći Moša Pijade (2.1.35, Proleterskih brigada 68) nije potvrđen par sa `zagreb-pijade`. Za 15 ploča nije pouzdano pročitana zaštitna kategorija; obične ploče ostaju van izbora. Preimenovane ulice ograničavaju lociranje po adresama iz 1981.",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 537 strana, 237 zapisa, upareno sa katalogom iz 2014.",
+    "ostaje": "Zaštitna kategorija 15 ploča nije čitljiva; ploče se ne dodaju.",
     "linkovi": [
       {
         "naziv": "Zagreb 1981",
         "url": "https://znaci.org/00003/679.pdf"
       }
+    ],
+    "dokazi": [
+      "odluke.json#knjige-sporni-2-2026-12-25"
     ]
   },
   {
     "grupa": "Obrada knjiga",
     "naziv": "B — Jokić, Jugoslavija 1986",
-    "status": "delimično",
-    "obradjeno": "Svih 454 strana, 615 pomena (`data/knjige/jokic-1986.json`)",
-    "ostaje": "Sporni pomeni; pomen nije jedinstven objekat.",
-    "napomena": "proveriti konkretne sporne zapise, posebno faze Kadinjače, godine Batine/Grahova, muzejske namene i generičke opise Skoplja, Tetova, Drežnice i Topole. Kapino polje je poređeno sa `niksic-aerodrom` i dopunjen je Vukajlović; 1969/1971 ostaje nerazrešeno. Osnivanje ustanove nije datum podizanja dela.",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 454 strana, 615 pomena; sporni pomeni upareni.",
+    "ostaje": "Devet pomena nema svoj zapis (područja i mesta bez drugog izvora); razlozi su u razlogObrade.",
     "linkovi": [
       {
         "naziv": "Jokić, Jugoslavija 1986",
         "url": "https://znaci.org/00003/920.pdf"
       }
+    ],
+    "dokazi": [
+      "odluke.json#knjige-sporni-2-2026-12-25"
     ]
   },
   {
@@ -1427,23 +1438,25 @@
   {
     "grupa": "Obrada knjiga",
     "naziv": "D — Kozina, Krapina 1966",
-    "status": "delimično",
-    "obradjeno": "Svih 50 strana, 35 zapisa (`data/knjige/krapina-1966.json`)",
-    "ostaje": "Današnji položaj stavki bez lokacije.",
-    "napomena": "Jesenje iz knjige (obelisk, 1952, pred zadružnim domom) nije `cerje-jesenjsko` (skulptura, 1973). Nominativ „Nede Grdenić“ nije potvrđen; nejasni Šemnica, Krničar/str. 34 i natpis Marinaca ostaju u sirovim zapisima. Vinagora: 1946 je stradanje, 1962 podizanje. Istorijska zbirka u Krapini nije potvrđena kao današnja postavka; prvi Overpass pokušaj nije uspeo.",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 50 strana, 35 zapisa, upareno.",
+    "ostaje": "Fabrika u Žutnici nije nađena; nominativ „Nede Grdenić“ nije potvrđen.",
     "linkovi": [
       {
         "naziv": "Kozina, Krapina 1966",
         "url": "https://znaci.org/00003/667.pdf"
       }
+    ],
+    "dokazi": [
+      "odluke.json#knjige-sporni-2-2026-12-25"
     ]
   },
   {
     "grupa": "Obrada knjiga",
     "naziv": "E — Šibenik 1980",
-    "status": "delimično",
+    "status": "zatvoreno",
     "obradjeno": "Svih 471 strana, 199 zapisa (`data/knjige/sibenik-1980.json`)",
-    "ostaje": "Devet spornih pomena.",
+    "ostaje": "Šibenik-Crnica: dva spomenika na jednoj tački; opstanak kosturnice u Vodicama.",
     "napomena": "devet spornih pomena uključuje Pisak/Dubravu, TEF u Crnici, tri objekta u Bilicama, Podorljak, Račiće, Zablaće i školsku ploču na Žirju. Autorski oblici „Alojz Kogavšek“ i „Stevo Bodnarev“ nisu proširivani. Vodice 1965/1971 i monolit/park Šubićevac 1961/1962 nisu izjednačeni. `natpisPotpun: false` nije ceo pročitan natpis.",
     "linkovi": [
       {
@@ -1474,8 +1487,8 @@
     "grupa": "Obrada knjiga",
     "naziv": "Jokić, Drvar grad-heroj 1977",
     "status": "delimično",
-    "obradjeno": "Str. 26–28",
-    "ostaje": "Ista serija ima još oko 25 neobrađenih vodiča: Bihać 1981, Jajce 1978, Kosovo 1978, Rudo, Šekovići, Kozara, Grmeč, Sutjeska, Petrova gora. Pročitati pre dopune tog grada.",
+    "obradjeno": "Drvar, str. 26–28. Iz serije još spiskovi mesta: Šekovići, Bihać, Kozara, Grmeč, Rudo, Sutjeska, Petrova gora, Kosovo. Vodič Titovo Užice (1982) pročitan ceo.",
+    "ostaje": "Jajce 1978 više nije na sajtu. Nepročitani vodiči pokrivaju po jedan spomen-park; otvoriti samo uz dopunu tog mesta.",
     "linkovi": [
       {
         "naziv": "Jokić, Drvar grad-heroj 1977",
@@ -1485,14 +1498,18 @@
         "naziv": "Ista serija",
         "url": "https://www.spomenikdatabase.org/tourist-guides"
       }
+    ],
+    "dokazi": [
+      "odluke.json#lociranje-vodici-spomenici-revolucije-2026-12-25",
+      "odluke.json#radovi-rijeka-gorski-kotar-i-vodic-uzice-2026-12-25"
     ]
   },
   {
     "grupa": "Obrada knjiga",
     "naziv": "Grad Užice, *Istorijski i kulturni spomenici 1945–1975*, arhivirani PDF",
-    "status": "delimično",
+    "status": "zatvoreno",
     "obradjeno": "Ceo",
-    "ostaje": "Tekst je bez kvačica. Bez tačke su ostali metalni spomenik partizanskoj koloni na Beloj Zemlji i obeležje u Tatincu.",
+    "ostaje": "Tekst je bez kvačica. Bez tačke je obeležje u Tatincu.",
     "linkovi": [
       {
         "naziv": "arhivirani PDF",
@@ -1882,15 +1899,20 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "M. Šimunković, Naslijeđe revolucije (Zaprešić, 2019)",
     "status": "zatvoreno",
-    "obradjeno": "Svih 45 obeležja",
-    "ostaje": "Ruševno stanje spomenika u Luci nije upisano, jer vodič nema javni link."
+    "obradjeno": "Svih 45 obeležja: adrese, natpisi, autori, stanje i fotografije",
+    "linkovi": [
+      {
+        "url": "https://www.academia.edu/63673918/",
+        "naziv": "Academia.edu"
+      }
+    ]
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "J. Nedić, Spomenici NOB na području Baranje, 2022 — puni PDF",
-    "status": "delimično",
+    "status": "zatvoreno",
     "obradjeno": "Sve jedinice",
-    "ostaje": "Ploče u Zelenom Polju; Zmajevac/Petrik (nesaglasno stanje); skinute ploče iz Luča i Novog Nevesinja.",
+    "ostaje": "Ploča iz Zelenog Polja i skinute ploče iz Luča i Novog Nevesinja se ne dodaju.",
     "linkovi": [
       {
         "naziv": "puni PDF",
@@ -1898,15 +1920,16 @@
       }
     ],
     "dokazi": [
-      "izvori.json#baranja-2022-nastavak-2026-10-18"
+      "izvori.json#baranja-2022-nastavak-2026-10-18",
+      "odluke.json#knjige-sporni-2-2026-12-25"
     ]
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "M. Anđelković, Spomeničko nasleđe dimitrovgradskog kraja, 2023 — puni PDF",
-    "status": "delimično",
+    "status": "zatvoreno",
     "obradjeno": "Svih 16 obeležja",
-    "ostaje": "Gojin Do (godina), Senokos, nestala Kamenica.",
+    "ostaje": "Gojin Dol je ploča nesigurne godine; ploča iz Kamenice je nestala.",
     "linkovi": [
       {
         "naziv": "puni PDF",
@@ -1914,20 +1937,24 @@
       }
     ],
     "dokazi": [
-      "izvori.json#dimitrovgrad-2023-2026-10-19"
+      "izvori.json#dimitrovgrad-2023-2026-10-19",
+      "odluke.json#knjige-sporni-2-2026-12-25"
     ]
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "J. Raković, Memorijalni spomenici NOB-e u Rijeci i okolici, 2015 — institucionalni fajl",
-    "status": "delimično",
-    "obradjeno": "Jednoznačni redovi tabela 1, 6 i 7",
-    "ostaje": "Kolone tabele 7 su ispremeštane: Cernik (Ivo Lola Ribar), Krnjevo 1952. i 1986, Torpedo. Bista i spomenik Marka Lenca bez tačke.",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo rad i sve tabele.",
     "linkovi": [
       {
-        "naziv": "institucionalni fajl",
-        "url": "https://repository.ffri.uniri.hr/theses/ffri%3A53/show-file/0"
+        "naziv": "trajna poveznica",
+        "url": "https://urn.nsk.hr/urn:nbn:hr:186:338169"
       }
+    ],
+    "dokazi": [
+      "odluke.json#radovi-rijeka-gorski-kotar-i-vodic-uzice-2026-12-25",
+      "odluke.json#rijeka-tabela-spomenika-2026-12-25"
     ]
   },
   {
@@ -1963,20 +1990,22 @@
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "T. Kosanović, Kultura sjećanja Gorskog kotara, 2016 — trajna poveznica",
-    "status": "delimično",
-    "obradjeno": "Glavni spomenici",
-    "ostaje": "Bez tačke: Javornica, diverzija kod Moravica, bista Ivanke Trohar.",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo rad.",
     "linkovi": [
       {
         "naziv": "trajna poveznica",
         "url": "https://urn.nsk.hr/urn:nbn:hr:186:328719"
       }
+    ],
+    "dokazi": [
+      "odluke.json#radovi-rijeka-gorski-kotar-i-vodic-uzice-2026-12-25"
     ]
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "N. Starčić, Antifašistički spomenici na području Vodnjanštine, 2023 — trajna poveznica",
-    "status": "delimično",
+    "status": "zatvoreno",
     "obradjeno": "Svih sedam spomenika",
     "ostaje": "Bez tačke: Dom mladih u Vodnjanu, Spinuza, Barbariga.",
     "linkovi": [
@@ -1989,9 +2018,9 @@
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "M. Kolumbić i M. Petrić, Spomenici NOB-e na otoku Hvaru, 1982 — Hrčak",
-    "status": "delimično",
-    "obradjeno": "Sve osim ploča, `hvar-ppoh/`",
-    "ostaje": "Svirče 1981/1982; bista Đurina u Gdinju (ime nejasno).",
+    "status": "zatvoreno",
+    "obradjeno": "Sve osim ploča",
+    "ostaje": "Bista Đurina u Gdinju (ime nejasno).",
     "linkovi": [
       {
         "naziv": "Hrčak",
@@ -2002,9 +2031,9 @@
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "A. Glavičić, Sjećanja u kamen uklesana I–III (Senj) — I, II, III",
-    "status": "delimično",
-    "obradjeno": "Sve osim ploča, `senj-glavicic/`",
-    "ostaje": "Piramida u Krivom Putu (1952) je možda srušeni zapis iz Hrženjaka. Jablanački Alan bez tačke.",
+    "status": "zatvoreno",
+    "obradjeno": "Sve osim ploča",
+    "ostaje": "Jablanački Alan bez tačke.",
     "linkovi": [
       {
         "naziv": "I",
@@ -2018,14 +2047,17 @@
         "naziv": "III",
         "url": "https://hrcak.srce.hr/128313"
       }
+    ],
+    "dokazi": [
+      "odluke.json#lociranje-senj-i-ptuj-2026-12-25"
     ]
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "M. Balić, Spomenici… na području općine Osijek (oko 1987) — sken od korisnika",
     "status": "zatvoreno",
-    "obradjeno": "Sve osim ploča",
-    "ostaje": "Javnog primerka nema. Koprivna bez tačke."
+    "obradjeno": "Sve osim ploča i pojedinačnih grobova, sa adresama i fotografijama",
+    "ostaje": "Javnog primerka nema."
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
@@ -2130,9 +2162,9 @@
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "EXPEDITIO, procena posleratnih spomenika na Kosovu (RCC, 2019)",
-    "status": "nije obrađeno",
+    "status": "zatvoreno",
     "obradjeno": "Nije pribavljen",
-    "ostaje": "Analize spomenika u Mitrovici, Prištini, Kosovu Polju i Štrpcu.",
+    "ostaje": "Pokriva samo Mitrovicu, Prištinu, Kosovo Polje i Štrpce, čije velike spomenike već imamo sa tačkom.",
     "linkovi": [
       {
         "naziv": "procena posleratnih spomenika na Kosovu",
@@ -2305,21 +2337,24 @@
     "oblast": "Srbija — Vojvodina",
     "naziv": "Novosadski katalog ZIMUS (`pretraga.zzzskgns.rs/zimus/index.php`)",
     "status": "nije obrađeno",
-    "ostaje": "Nedostupno: petlja preusmeravanja."
+    "ostaje": "Nedostupno: petlja preusmeravanja.",
+    "obradjeno": ""
   },
   {
     "grupa": "Stručne evidencije",
     "oblast": "Srbija — Beograd",
     "naziv": "`beogradskonasledje.rs/kd/zavod/`",
     "status": "nije obrađeno",
-    "ostaje": "Nedostupno: postoji samo u Internet arhivi."
+    "ostaje": "Nedostupno: postoji samo u Internet arhivi.",
+    "obradjeno": ""
   },
   {
     "grupa": "Stručne evidencije",
     "oblast": "BiH — Sarajevo",
     "naziv": "Baza NOB/NOR/OOR Fonda memorijala",
     "status": "nije obrađeno",
-    "ostaje": "Pominje je izveštaj Fonda, ali javni kartoni nisu nađeni."
+    "ostaje": "Pominje je izveštaj Fonda, ali javni kartoni nisu nađeni.",
+    "obradjeno": ""
   },
   {
     "grupa": "Prolazi dopune",
@@ -2991,10 +3026,11 @@
     "grupa": "Gradovi sa okolinom",
     "naziv": "Južna Srbija",
     "status": "zatvoreno",
-    "ostaje": "Slike seoskih česama i nelocirani spomenici Crne Trave i Vladičinog Hana.",
-    "obradjeno": "Vranje, Vladičin Han, Surdulica, Bujanovac, Preševo, Trgovište, Bosilegrad, Vlasotince i Crna Trava: Popović–Žuma 1981, wiki, OSM, Commons.",
+    "ostaje": "Slike seoskih česama, nelocirani spomenici Vladičinog Hana i kameni beleg u Darkovačkom Livađu.",
+    "obradjeno": "Vranje, Vladičin Han, Surdulica, Bujanovac, Preševo, Trgovište, Bosilegrad, Vlasotince i Crna Trava: Popović–Žuma 1981, wiki, OSM, Commons; Crna Trava i po radu Z. Cvetkovića (2023).",
     "dokazi": [
-      "odluke.json#dopuna-juzna-srbija-2026-12-24"
+      "odluke.json#dopuna-juzna-srbija-2026-12-24",
+      "odluke.json#dopuna-crna-trava-2026-12-25"
     ]
   },
   {
@@ -3015,6 +3051,63 @@
     "obradjeno": "Sa Tutinom, Sjenicom i Raškom: Popović–Žuma 1981, wiki (delom), OSM i Commons.",
     "dokazi": [
       "odluke.json#dopuna-novi-pazar-i-okolina-2026-12-24"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Istra bez Pule",
+    "status": "zatvoreno",
+    "obradjeno": "Wiki, Partizanstvo, OSM, Hrženjak 2002, sajtovi opština, UABA Liburnije, Bljesak.info i CCN Images.",
+    "dokazi": [
+      "odluke.json#dopuna-istra-2026-12-25"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "V. Bobnjarić-Vučković, Spomenička baština NOB u ludbreškom kraju (2016)",
+    "status": "zatvoreno",
+    "obradjeno": "Svi spomenici, osim ploča",
+    "ostaje": "Tačka spomenika kod mlina u Hrastovljanu.",
+    "linkovi": [
+      {
+        "naziv": "Podravski zbornik 42/2016",
+        "url": "https://hrcak.srce.hr/file/477106"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lociranje-hrvatska-ulicne-slike-2026-12-25"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Panoramax, slobodne ulične slike",
+    "status": "delimično",
+    "obradjeno": "Hrvatska: okolina približnih tačaka važnijih spomenika",
+    "ostaje": "Ostale države; korisno samo uz objekat na karti ili adresu.",
+    "linkovi": [
+      {
+        "naziv": "Panoramax",
+        "url": "https://api.panoramax.xyz/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lociranje-hrvatska-ulicne-slike-2026-12-25"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "CCN Images „Refreshing memory“",
+    "status": "delimično",
+    "obradjeno": "Istra bez Pule.",
+    "ostaje": "1.134 fotografije sa oko 440 mesta, najviše u Hrvatskoj, sa nazivom, autorom i godinom: uporediti sa zapisima bez fotografije ili autora. Popis daje /ccn/wp-json/wp/v2/posts?per_page=100&page=N (12 zahteva).",
+    "dokazi": [
+      "odluke.json#dopuna-istra-2026-12-25"
+    ],
+    "linkovi": [
+      {
+        "naziv": "CCN Images",
+        "url": "https://ccn-images.hr/ccn/category/spomenici-nob-a/"
+      }
     ]
   }
 ]

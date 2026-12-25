@@ -52,7 +52,7 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, a sporne identitete
   - rezerva je `overpass.kumi.systems`;
   - posle greške probaj ponovo samo jednom.
 - **Commons pretraga** (geosearch, cirrussearch) zna da vrati „too busy“; zbirni upiti preko `titles` rade.
-- **Nominatim:** najviše jedan zahtev u sekundi. Dobar je za ulicu, trg ili selo, ali tačka trga nije tačka spomenika.
+- **Nominatim:** najviše jedan zahtev u sekundi. Upit sa ćirilicom ili slovima č, ć, š, ž, đ šalji iz Pythona (`urllib.parse.urlencode`), ne kao argument za `curl` u Git Bash-u: tamo se slova pretvore u upitnike, pa prazan odgovor lažno znači „nije nađeno“. Dobar je za ulicu, trg ili selo, ali tačka trga nije tačka spomenika.
 
 ## Postupci koji rade
 

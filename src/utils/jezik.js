@@ -66,6 +66,9 @@ const tekstovi = {
   vazdusnom: {sh: 'vazdušnom linijom', en: 'as the crow flies'},
   vise: {sh: 'Više', en: 'Read more'},
   foto: {sh: 'Foto', en: 'Photo'},
+  nekad: {sh: 'Nekad', en: 'Then'},
+  sad: {sh: 'Sad', en: 'Now'},
+  poredjenjeSlika: {sh: 'Fotografije nekad i sad', en: 'Photos then and now'},
   slikaSpomenika: {sh: mesto => `Spomenik ${mesto}`, en: mesto => `Monument in ${mesto}`},
   nadjeno: {
     sh: (n, ukupno) => `${n} od ${ukupno} spomenika`,
@@ -81,6 +84,7 @@ const tekstovi = {
   ostecen: {sh: 'Oštećen', en: 'Damaged'},
   zatvoren: {sh: 'Zatvoren', en: 'Closed'},
   nepoznato: {sh: 'Nepoznato', en: 'Unknown'},
+  podatakIz: {sh: godina => `podatak iz ${godina}`, en: godina => `as of ${godina}`},
 
   grupaStanje: {sh: 'Stanje', en: 'Condition'},
   postoji: {sh: 'Očuvan', en: 'Standing'},

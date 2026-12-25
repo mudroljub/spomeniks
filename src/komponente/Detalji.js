@@ -1,8 +1,8 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {navigacijaIkonica} from '../utils/ikonice.js'
-import {stilZaglavlja, stilPanela, upravljajPanelom} from '../utils/ui.js'
-import {mestoUrl, navigacijaUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, bezbedanLink} from '../utils/helpers.js'
+import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
+import {mestoUrl, navigacijaUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
@@ -14,6 +14,7 @@ const style = document.createElement('style')
 style.textContent = `
   ${stilZaglavlja}
   ${stilPanela}
+  ${stilPoredjenja}
   :host {
     font: 16px system-ui, sans-serif;
   }
@@ -202,6 +203,12 @@ style.textContent = `
     overflow: hidden;
     position: relative;
     width: 100%;
+  }
+
+  .slika .poredjenje {
+    left: 6px;
+    position: absolute;
+    top: 6px;
   }
 
   #uvecaj {
@@ -440,6 +447,7 @@ export default class Detalji extends HTMLElement {
   prikazi(marker, izRute) {
     this.marker = marker
     this.izRute = izRute
+    this.prikazanaSlika = marker.spomen.slika
     this.iscrtaj()
     this.panel.hidden = false
     this.oznaciCeoOpis()
@@ -473,8 +481,6 @@ export default class Detalji extends HTMLElement {
     const spomen = this.marker.spomen
     const izRute = this.izRute
     const vise = clanakSpomenika(spomen, jezik)
-    const izvorSlike = bezbedanLink(spomen.slikaIzvor)
-    const potpis = escapeHtml(spomen.slikaPotpis || '')
 
     const naziv = escapeHtml(nazivSpomenika(spomen))
     this.panel.innerHTML = `
@@ -482,7 +488,7 @@ export default class Detalji extends HTMLElement {
       <header>
         <h2>
           <span class="ime">${naziv || escapeHtml(spomen.mesto)}</span>
-          ${spomen.stanje ? `<span class="stanje ${upozoriNaStanje(spomen.stanje) ? 'upozorenje' : ''}">${upozoriNaStanje(spomen.stanje) ? '⚠ ' : ''}${naziviStanja[spomen.stanje]}</span>` : ''}
+          ${spomen.stanje ? `<span class="stanje ${upozoriNaStanje(spomen.stanje) ? 'upozorenje' : ''}">${upozoriNaStanje(spomen.stanje) ? '⚠ ' : ''}${naziviStanja[spomen.stanje]}${spomen.stanjeGodina ? ` (${t('podatakIz', spomen.stanjeGodina)})` : ''}</span>` : ''}
           ${vise ? `<a href="${escapeHtml(vise)}" target="_blank" class="vise">${t('vise')} ›</a>` : ''}
         </h2>
         <button id="zatvori" title="${t('zatvori')}">×</button>
@@ -495,12 +501,7 @@ export default class Detalji extends HTMLElement {
           <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
           <button id="ruta"></button>
         </p>
-        ${spomen.slika ? `
-          <figure class="slika" ${Number(spomen.slikaOdnos) > 0 ? `style="aspect-ratio: ${Number(spomen.slikaOdnos)}"` : ''}>
-            <button id="uvecaj" aria-label="${t('uvecajSliku')}"><img src="${escapeHtml(spomen.slika)}" alt="" onerror="this.closest('figure').remove()"></button>
-            ${spomen.slikaPotpis ? `<figcaption>${t('foto')}: ${izvorSlike ? `<a href="${escapeHtml(izvorSlike)}" target="_blank">${potpis}</a>` : potpis}</figcaption>` : ''}
-          </figure>
-        ` : ''}
+        ${this.praviSliku(spomen)}
         <p class="poseta">
           <span class="oznaka" role="group" aria-label="${t('mojaPoseta')}">
             <button data-oznaka="lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.1 14.41 9.28 21.04 9.66 15.9 13.87 17.58 20.29 12 16.7 6.42 20.29 8.1 13.87 2.96 9.66 9.59 9.28Z" stroke-linejoin="round"/></svg>${t('lista')}</button>
@@ -515,11 +516,7 @@ export default class Detalji extends HTMLElement {
     this.panel.querySelector('#dopuna').addEventListener('click', () => {
       location.href = prijavaUrl(spomen)
     })
-    this.panel.querySelector('#uvecaj')?.addEventListener('click', () => this.uvecanaSlika.prikazi({
-      slika: spomen.slika,
-      naziv: nazivSpomenika(spomen),
-      potpis: spomen.slikaPotpis ? `${t('foto')}: ${spomen.slikaPotpis}` : '',
-    }))
+    this.poveziSliku()
     this.panel.querySelector('#nazad')?.addEventListener('click', () => mapa.fire('otvoriRutu'))
     this.panel.querySelectorAll('[data-oznaka]').forEach(dugme => dugme.addEventListener('click', () =>
       postaviOznaku(spomen.id, dajOznaku(spomen.id) === dugme.dataset.oznaka ? null : dugme.dataset.oznaka)
@@ -529,6 +526,42 @@ export default class Detalji extends HTMLElement {
     )
     this.osveziOznake()
     this.osveziRutu()
+  }
+
+  praviSliku(spomen) {
+    const slike = slikeSpomenika(spomen)
+    if (!slike.length) return ''
+    const izabrana = this.indeksSlike(slike)
+    const {slika, potpis, izvor} = slike[izabrana]
+    const link = bezbedanLink(izvor)
+    // okvir prati najvišu sliku, da se prozor ne pomera pri prebacivanju
+    const odnosi = slike.map(({odnos}) => Number(odnos)).filter(odnos => odnos > 0)
+    return `
+      <figure class="slika" ${odnosi.length ? `style="aspect-ratio: ${Math.min(...odnosi)}"` : ''}>
+        <button id="uvecaj" aria-label="${t('uvecajSliku')}"><img src="${escapeHtml(slika)}" alt="" onerror="${slike.length > 1 ? 'this.hidden = true' : "this.closest('figure').remove()"}"></button>
+        ${prekidacSlika(slike, izabrana)}
+        ${potpis ? `<figcaption>${t('foto')}: ${link ? `<a href="${escapeHtml(link)}" target="_blank">${escapeHtml(potpis)}</a>` : escapeHtml(potpis)}</figcaption>` : ''}
+      </figure>
+    `
+  }
+
+  /** @param {ReturnType<typeof slikeSpomenika>} slike */
+  indeksSlike(slike) {
+    return Math.max(0, slike.findIndex(({slika}) => slika === this.prikazanaSlika))
+  }
+
+  poveziSliku() {
+    const spomen = this.marker.spomen
+    const slike = slikeSpomenika(spomen)
+    this.panel.querySelector('#uvecaj')?.addEventListener('click', () => this.uvecanaSlika.prikazi({
+      slike, izabrana: this.indeksSlike(slike), naziv: nazivSpomenika(spomen),
+    }))
+    this.panel.querySelectorAll('[data-slika]').forEach(dugme => dugme.addEventListener('click', () => {
+      this.prikazanaSlika = slike[Number(dugme.dataset.slika)].slika
+      this.panel.querySelector('.slika').outerHTML = this.praviSliku(spomen)
+      this.poveziSliku()
+      this.panel.querySelector(`[data-slika="${dugme.dataset.slika}"]`).focus({preventScroll: true})
+    }))
   }
 
   postaviAutore(autori) {

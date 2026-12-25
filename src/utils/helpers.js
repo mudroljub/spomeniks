@@ -27,6 +27,19 @@ export const naziviIzOpisa = ({opis}) => Object.values(opis || {}).flatMap(tekst
 
 export const malaSlika = putanja => putanja.replace('slike/spomenici/', 'slike/male/')
 
+/** Glavna slika i slike za poređenje, od starije ka novijoj; bez poređenja slika nema oznaku.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'slika' | 'slikaOdnos' | 'slikaPotpis' | 'slikaIzvor' | 'poredjenje'>} spomenik
+ * @returns {(Omit<import('../../data/tipovi').SlikaPoredjenja, 'kada'> & {kada?: 'nekad' | 'sad'})[]} */
+export const slikeSpomenika = ({slika, slikaOdnos: odnos, slikaPotpis: potpis = '', slikaIzvor: izvor, poredjenje = []}) => {
+  if (!slika) return []
+  const glavna = {slika, odnos, potpis, izvor}
+  if (!poredjenje.length) return [glavna]
+  /** @type {'nekad' | 'sad'} */
+  const kada = poredjenje[0].kada === 'nekad' ? 'sad' : 'nekad'
+  const sve = [{...glavna, kada}, ...poredjenje]
+  return [...sve.filter(s => s.kada === 'nekad'), ...sve.filter(s => s.kada === 'sad')]
+}
+
 /** @param {import('../../data/tipovi').Spomenik} spomenik */
 export const autoriSpomenika = ({autor}) => autor ? autor.split(' & ') : []
 

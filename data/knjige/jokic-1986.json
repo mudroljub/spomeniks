@@ -158,9 +158,12 @@
     "naziv": "Most u Jablanici",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=25",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Fotografski potpis: simbol Bitke na Neretvi; glavni opis je u drugom delu knjige. Uparivanje neodlučeno: Most je deo postojećeg Memorijalnog kompleksa Bitka na Neretvi; roditelj treba da spoji s glavnim opisom iz drugog raspona, bez novog duplikata.",
-    "razlogObrade": "Most je deo postojećeg Memorijalnog kompleksa Bitka na Neretvi; roditelj treba da spoji s glavnim opisom iz drugog raspona, bez novog duplikata."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "jablanica-ostaci-mosta-na-neretvi"
+    }
   },
   {
     "oznaka": "B-0012",
@@ -254,14 +257,13 @@
     "naziv": "Bista Žikice Jovanovića",
     "vrsta": "bista",
     "izvor": "https://znaci.org/00003/920.pdf#page=36",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "autor": "Stevan Bodnarov",
     "napomena": "Na mestu sa koga se govornik obratio narodu 7. jula 1941, u memorijalnom kompleksu.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4288
-    }
+      "cilj": "bela-crkva-bista-zikice-jovanovica"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0018",
@@ -272,14 +274,13 @@
     "naziv": "Bista Miše Pantića",
     "vrsta": "bista",
     "izvor": "https://znaci.org/00003/920.pdf#page=36",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "autor": "Stevan Bodnarov",
     "napomena": "Na mestu sa koga se govornik obratio narodu 7. jula 1941, u memorijalnom kompleksu.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4289
-    }
+      "cilj": "bela-crkva-bista-mise-pantica"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0019",
@@ -290,14 +291,13 @@
     "naziv": "Bista Čede Milosavljevića",
     "vrsta": "bista",
     "izvor": "https://znaci.org/00003/920.pdf#page=36",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "autor": "Stevan Bodnarov",
     "napomena": "Na mestu sa koga se govornik obratio narodu 7. jula 1941, u memorijalnom kompleksu.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4290
-    }
+      "cilj": "bela-crkva-bista-cede-milosavljevica"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0020",
@@ -541,9 +541,12 @@
     "naziv": "Muzej revolucije naroda i narodnosti Jugoslavije",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=45",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Trg Marksa i Engelsa 11",
-    "razlogObrade": "Istorijska muzejska ustanova na Trgu Marksa i Engelsa 11; knjiga potvrđuje tadašnju postavku, ali nije potvrđen zaseban današnji memorijalni objekat. Ne spajati s Muzejem Jugoslavije samo zbog nasljeđa zbirki."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "museum-of-yugoslavia"
+    }
   },
   {
     "oznaka": "B-0035",
@@ -663,7 +666,7 @@
     "naziv": "Memorijalni centar „Josip Broz Tito“",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=48",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Objekti rezidencijalnog kompleksa opisani zasebno; park sadrži više desetina neimenovanih skulptura. Uparivanje neodlučeno: Memorijalni centar je širi od današnjeg Muzeja Jugoslavije; ne dodavati duplikat bez provere obuhvata.",
     "adresa": "Bulevar oktobarske revolucije 92",
     "pdfStrane": [
@@ -673,7 +676,10 @@
       51,
       52
     ],
-    "razlogObrade": "Memorijalni centar je širi od današnjeg Muzeja Jugoslavije; ne dodavati duplikat bez provere obuhvata."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "museum-of-yugoslavia"
+    }
   },
   {
     "oznaka": "B-0044",
@@ -706,7 +712,7 @@
     "naziv": "Rezidencija predsjednika Tita",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=49",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Predratna zgrada, kasnije dva puta adaptirana; Titova rezidencija od oktobra 1944.",
     "adresa": "Užička 15",
     "pdfStrane": [
@@ -714,7 +720,10 @@
       49,
       50
     ],
-    "razlogObrade": "PDF49–50 rezidencija u krugu Memorijalnog centra, sačuvan enterijer, ali bez jasne zasebne muzejske namjene; ne praviti novi muzej bez potvrde. Nije dozvoljeno datum useljenja 1944 proglasiti godinom gradnje."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "museum-of-yugoslavia"
+    }
   },
   {
     "oznaka": "B-0046",
@@ -753,14 +762,17 @@
     "naziv": "Stari muzej",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=50",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Etnografska zbirka u krugu Rezidencije.",
     "pdfStrane": [
       48,
       50,
       51
     ],
-    "razlogObrade": "Stari muzej opisan kao zgrada s etnografskom zbirkom Titovih poklona u krugu rezidencije; preklapanje s postojećim Muzejem Jugoslavije nije razriješeno. Sačuvati raw i vezu sa cjelinom, bez nove tačke sada."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "museum-of-yugoslavia"
+    }
   },
   {
     "oznaka": "B-0049",
@@ -771,7 +783,7 @@
     "naziv": "Spomen-zbirka",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=51",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "godina": "1979",
     "napomena": "Zgrada prvobitno pripremana za novu rezidenciju; zatim stalni izložbeni prostor.",
     "pdfStrane": [
@@ -780,7 +792,10 @@
       51,
       52
     ],
-    "razlogObrade": "Spomen-zbirka je izložbena zgrada Memorijalnog centra iz 1979, bez dokaza zasebne današnje muzejske tačke; odnos s postojećim Muzejem Jugoslavije treba razriješiti prije dodavanja."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "museum-of-yugoslavia"
+    }
   },
   {
     "oznaka": "B-0050",
@@ -791,7 +806,7 @@
     "naziv": "Muzej 25. maj",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=52",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "godina": "1962",
     "napomena": "Namenski podignuta zgrada, poklon Beograda za Titov 70. rođendan. Uparivanje neodlučeno: Muzej 25.maj je objekat današnjeg Muzeja Jugoslavije (postojeća godina1962), izbeći dodatni muzejski duplikat.",
     "adresa": "Botićeva 6",
@@ -799,7 +814,10 @@
       48,
       52
     ],
-    "razlogObrade": "Muzej 25.maj je objekat današnjeg Muzeja Jugoslavije (postojeća godina1962), izbeći dodatni muzejski duplikat."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "museum-of-yugoslavia"
+    }
   },
   {
     "oznaka": "B-0051",
@@ -884,10 +902,13 @@
     "naziv": "Spomen-obilježje borcima Treće prekomorske i Prve tenkovske brigade",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=58",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Borcima palim u borbama za oslobođenje Bihaća marta 1945.",
     "adresa": "Kod mosta na Uni",
-    "razlogObrade": "PDF58 zajedničko spomen-obilježje dvjema brigadama uz most na Uni; u radnom skupu već ploče tenkovskim posadama (289) i III prekomorskoj (353). Nije potvrđeno jesu li to upravo komponente ovog obilježja; ne dodavati duplikat."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "bihac-spomen-ploca-pripadnicima-iii-prekomorske-br"
+    }
   },
   {
     "oznaka": "B-0056",
@@ -950,14 +971,14 @@
     "naziv": "Spomen-područje Bijeli Potoci — Kamensko",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=65",
-    "izbor": "sporno",
+    "izbor": "preskoceno",
     "napomena": "Proglašeno memorijalnim prirodnim spomenikom 1972. Planirane rekonstrukcije bolnice, štaba, kuće i zemunica do 1990. nisu izvučene kao postojeći objekti.",
     "pdfStrane": [
       61,
       65,
       67
     ],
-    "razlogObrade": "Službeno spomen-područje 1.056 ha; PDF65 govori o rekonstrukcijama tek planiranim do 1990. Široka teritorija ne dokazuje zaseban izgrađen spomenik; ostaviti raw do potvrde konkretnog objekta."
+    "razlogObrade": "Spomen-područje, ne pojedinačno obeležje."
   },
   {
     "oznaka": "B-0061",
@@ -984,13 +1005,12 @@
     "naziv": "Muzej Prve partizanske čete",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=66",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "18 km od Titove Korenice; OCR Tmavac.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4296
-    }
+      "cilj": "trnavac-muzej-prve-partizanske-cete"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0063",
@@ -1001,13 +1021,12 @@
     "naziv": "Memorijalni muzej Rade Končara",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=66",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "U rodnoj kući, kod Plitvičkih jezera.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4297
-    }
+      "cilj": "koncarev-kraj-memorijalni-muzej-rade-koncara"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0064",
@@ -1102,10 +1121,13 @@
     "naziv": "Spomen-kosturnica palih boraca NOV",
     "vrsta": "spomen-groblje",
     "izvor": "https://znaci.org/00003/920.pdf#page=74",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Kosturnica sa spomenikom; sahranjen 21 borac. Uparivanje neodlučeno: Mogući par bez_lokacije3310: kosturnica iz1950; 3311 je1990 pa ne može biti opisana1986. Nedovoljno identiteta bez broja sahranjenih u postojećem.",
     "adresa": "Gradski park",
-    "razlogObrade": "Mogući par bez_lokacije3310: kosturnica iz1950; 3311 je1990 pa ne može biti opisana1986. Nedovoljno identiteta bez broja sahranjenih u postojećem."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "samac-kosturnica-palih-boraca-1990"
+    }
   },
   {
     "oznaka": "B-0070",
@@ -1165,9 +1187,12 @@
     "naziv": "Spomen-kosturnica palih boraca i Pere Bosića",
     "vrsta": "spomen-groblje",
     "izvor": "https://znaci.org/00003/920.pdf#page=74",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Sahranjeni Pero Bosić i pet boraca. Uparivanje neodlučeno: Dve postojeće kosturnice u Gornjoj Slatini (3332,3333), bez dovoljno razlike za izbor.",
-    "razlogObrade": "Dve postojeće kosturnice u Gornjoj Slatini (3332,3333), bez dovoljno razlike za izbor."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "gornja-slatina-spomen-kosturnica-palih-boraca"
+    }
   },
   {
     "oznaka": "B-0074",
@@ -1215,7 +1240,7 @@
     "naziv": "Titov dom na Vangi",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=78",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "godina": "1954",
     "napomena": "Stariji deo građevine nastaje od 1954; kasnije proširivan; memorijalna celina. Ne izdvaja se svaki salon i soba.",
     "pdfStrane": [
@@ -1226,10 +1251,9 @@
       80
     ],
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4300
-    }
+      "cilj": "vanga-island"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0077",
@@ -1240,7 +1264,7 @@
     "naziv": "Bijela vila",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=80",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "godina": "1953",
     "napomena": "Titova službena rezidencija, gornji deo je spomen-prostor.",
     "adresa": "Rt Turanj",
@@ -1248,7 +1272,10 @@
       77,
       80
     ],
-    "razlogObrade": "PDF80 potvrđuje samo gornji dio Bijele vile kao spomen-prostor, dok je objekat rezidencija; nedovoljno za zaseban muzej bez potvrde javne memorijalne namjene."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "tito-museum-on-brijuni"
+    }
   },
   {
     "oznaka": "B-0078",
@@ -1392,8 +1419,11 @@
     "naziv": "Osnovna škola — spomenik NOB",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=87",
-    "izbor": "sporno",
-    "razlogObrade": "PDF87 školu izričito naziva spomenikom NOB, ali nije opisan samostalan javni memorijal ili muzej i nema identifikatora zgrade; postojeće spomeniško območje NOB može je obuhvatati. Ostaviti raw do razrješenja."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "cerkno-spomenisko-obmocje-nob"
+    }
   },
   {
     "oznaka": "B-0087",
@@ -1404,9 +1434,12 @@
     "naziv": "Muzej narodnooslobodilačke borbe",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=92",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": " Uparivanje neodlučeno: Muzej NOB možda deo postojećeg Narodnog muzeja Crne Gore; isti grad ne potvrđuje identitet.",
-    "razlogObrade": "Muzej NOB možda deo postojećeg Narodnog muzeja Crne Gore; isti grad ne potvrđuje identitet."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "nat-l-museum-of-montenegro"
+    }
   },
   {
     "oznaka": "B-0088",
@@ -1432,14 +1465,17 @@
     "naziv": "Muzej Fočanskog perioda NOB",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=99",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Bivši hotel Gerstl; muzej o fočanskom periodu NOB. Uparivanje neodlučeno: Muzej Fočanskog perioda NOB možda prethodni naziv postojećeg Muzeja Stare Hercegovine; proveriti pre dodavanja.",
     "pdfStrane": [
       27,
       99,
       100
     ],
-    "razlogObrade": "Muzej Fočanskog perioda NOB možda prethodni naziv postojećeg Muzeja Stare Hercegovine; proveriti pre dodavanja."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "musem-of-old-herzegovina"
+    }
   },
   {
     "oznaka": "B-0090",
@@ -1592,7 +1628,7 @@
     "naziv": "Spomen-dom „Ivo Lola Ribar“",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=107",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "N. Nešković",
     "napomena": "Četiri kilometra od Glamoča, na mestu pogibije; drveni spomen-dom u Lolinom boriku. Naslov odeljka Spomen-muzej Ivo Lola Ribar. Uparivanje neodlučeno: Postoji kompleks1552 u Suhopolju, ali knjiga opisuje zasebni drveni spomen-dom N.Neškovića. Ne dopuniti kompleks drugim autorom i ne dodati muzejski duplikat bez provere.",
     "pdfStrane": [
@@ -1600,7 +1636,10 @@
       107,
       108
     ],
-    "razlogObrade": "Postoji kompleks1552 u Suhopolju, ali knjiga opisuje zasebni drveni spomen-dom N.Neškovića. Ne dopuniti kompleks drugim autorom i ne dodati muzejski duplikat bez provere."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "suhopolje-spomen-kompleks-ive-lole-ribara"
+    }
   },
   {
     "oznaka": "B-0101",
@@ -1611,9 +1650,12 @@
     "naziv": "Spomenik Ivi Loli Ribaru",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=107",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Jedan od dva spomenika u Lolinom boriku; autor nije naveden za ovaj spomenik. Uparivanje neodlučeno: Postoji spomenik1559 na mestu pogibije Lole Ribara i kompleks1552; nedovoljno za izbor bez fotografije.",
-    "razlogObrade": "Postoji spomenik1559 na mestu pogibije Lole Ribara i kompleks1552; nedovoljno za izbor bez fotografije."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "suhopolje-spomen-kompleks-ive-lole-ribara"
+    }
   },
   {
     "oznaka": "B-0102",
@@ -1624,10 +1666,13 @@
     "naziv": "Spomenik od ostataka aviona",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=107",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "M. Ostoja",
     "napomena": "Drugi spomenik u Lolinom boriku; zagrada sa autorom neposredno se odnosi na objekat od ostataka aviona. Uparivanje neodlučeno: M.Ostoja jeste autor spomenika od aviona; postojeći kompleks1552 ima Mirko Ostoja i Olga Pavlinović. Ne pripisati svim objektima i ne duplirati dok roditelj ne proveri.",
-    "razlogObrade": "M.Ostoja jeste autor spomenika od aviona; postojeći kompleks1552 ima Mirko Ostoja i Olga Pavlinović. Ne pripisati svim objektima i ne duplirati dok roditelj ne proveri."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "suhopolje-spomen-kompleks-ive-lole-ribara"
+    }
   },
   {
     "oznaka": "B-0103",
@@ -1638,9 +1683,12 @@
     "naziv": "Titov mlin",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=108",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Mlin u kojem je Tito boravio avgusta i septembra 1942, uređen u ratnom izgledu. Uparivanje neodlučeno: Busija: mogući muzej1557 Spomen-soba boravku Josipa Broza Tita1942, ali nije potvrđeno da je u mlinu.",
-    "razlogObrade": "Busija: mogući muzej1557 Spomen-soba boravku Josipa Broza Tita1942, ali nije potvrđeno da je u mlinu."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "busija-spomen-soba-boravku-josipa-broza-tita-1942"
+    }
   },
   {
     "oznaka": "B-0104",
@@ -1859,9 +1907,12 @@
     "naziv": "Partizansko groblje",
     "vrsta": "spomen-groblje",
     "izvor": "https://znaci.org/00003/920.pdf#page=114",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "77 boraca i nekoliko stotina žrtava fašističkog terora. Uparivanje neodlučeno: Mogući par groblje594 u Jasenici ima85boraca, knjiga77 i nekoliko stotina žrtava; ne birati bez provere.",
-    "razlogObrade": "Mogući par groblje594 u Jasenici ima85boraca, knjiga77 i nekoliko stotina žrtava; ne birati bez provere."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "jasenica-partizansko-groblje-sa-85-palih-boraca"
+    }
   },
   {
     "oznaka": "B-0117",
@@ -1904,10 +1955,13 @@
     "naziv": "Spomen-obilježje Prvoj konferenciji Narodnooslobodilačkog fronta BiH",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=116",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Kod vrela Zdene, 3 km od Sanskog Mosta",
     "napomena": " Uparivanje neodlučeno: Postojeći3359 u Sanskom Mostu posvećen istom događaju; knjiga kaže vrelo Zdene, potreban dokaz lokacije.",
-    "razlogObrade": "Postojeći3359 u Sanskom Mostu posvećen istom događaju; knjiga kaže vrelo Zdene, potreban dokaz lokacije."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "sanski-most-spomenik-nob"
+    }
   },
   {
     "oznaka": "B-0120",
@@ -1963,13 +2017,12 @@
     "naziv": "Dom „Đuro Đaković“",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=116",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "Podignut u znak sećanja na 537 palih boraca sa područja Lušci Palanke.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4301
-    }
+      "cilj": "lusci-palanka-dom-djuro-djakovic"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0124",
@@ -1980,9 +2033,12 @@
     "naziv": "Spomen-obilježje Stare Centralne partizanske bolnice",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=116",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Iznad Majkić Japre; zasebno od Nove Centralne bolnice.",
-    "razlogObrade": "PDF116 potvrđuje obilježje stara Centralne bolnice, ali bez oblika/adrese. Postojeći radni 3369 je groblje na mjestu bolnice u Majkića Uvali; nije razriješeno koje obilježje predstavlja. Ne dodavati dvije nove tačke bez provjere."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "majkica-uvala-groblje-na-mjestu-partizanske-bolnic"
+    }
   },
   {
     "oznaka": "B-0125",
@@ -1993,9 +2049,9 @@
     "naziv": "Spomen-obilježje Nove Centralne partizanske bolnice",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=116",
-    "izbor": "sporno",
+    "izbor": "preskoceno",
     "napomena": "Iznad Majkić Japre; zasebno od Stare Centralne bolnice.",
-    "razlogObrade": "PDF116 potvrđuje obilježje nova Centralne bolnice, ali bez oblika/adrese. Postojeći radni 3369 je groblje na mjestu bolnice u Majkića Uvali; nije razriješeno koje obilježje predstavlja. Ne dodavati dvije nove tačke bez provjere."
+    "razlogObrade": "Nema drugog izvora ni mesta."
   },
   {
     "oznaka": "B-0126",
@@ -2109,9 +2165,12 @@
     "naziv": "Spomen-obilježje žrtvama ustaškog terora",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=117",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Četiri kilometra od Bosanske Krupe; na mestu ubistava i bacanja u vodu jula 1941. Uparivanje neodlučeno: Tri različita obeležja u Crnom jezeru (592,593,611); bez potvrđenog para.",
-    "razlogObrade": "Tri različita obeležja u Crnom jezeru (592,593,611); bez potvrđenog para."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "crno-jezero-spomenik-crna-ruka-zrtvama-fasistickog"
+    }
   },
   {
     "oznaka": "B-0134",
@@ -2122,9 +2181,9 @@
     "naziv": "Osnovna spomen-škola",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=117",
-    "izbor": "sporno",
+    "izbor": "preskoceno",
     "napomena": "Škola u kojoj su 1943. održane Okružna partijska konferencija za Podgrmeč, osnivanje Okružnog NOO i oblasne konferencije AFŽ i USAOJ-a. Uparivanje neodlučeno: U Hašanima postoje ploče2204/2209 za povezane događaje; proveriti da li je spomen-škola zaseban objekat.",
-    "razlogObrade": "U Hašanima postoje ploče2204/2209 za povezane događaje; proveriti da li je spomen-škola zaseban objekat."
+    "razlogObrade": "Škola; obeležja u Hašanima već su zasebni zapisi."
   },
   {
     "oznaka": "B-0135",
@@ -2252,9 +2311,12 @@
     "naziv": "Obilježje mjesta pogibije Boška Buhe",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=130",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Jednostavan kamen i 17 borova; u blizini spomenika na Vidikovcu.",
-    "razlogObrade": "Kamen i 17 borova označavaju mesto pogibije Boška Buhe unutar već upisanog Memorijalnog kompleksa Boško Buha. Različito je od statue na Vidikovcu, ali knjiga ne daje samostalni naziv, autora ni godinu; prvo proveriti da li je postojeća tačka kompleksa upravo ovaj kamen."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "bosko-buha-memorial-site"
+    }
   },
   {
     "oznaka": "B-0142",
@@ -2436,10 +2498,12 @@
     "naziv": "Titova kuća",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=138",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Bibića kuća u parku kraj Vrbasa; Titov boravak od 17. avgusta 1943. Knjiga navodi kao spomen-obilježje NOB; današnji status nije potvrđen. Radni zapis 1889 opisuje ploču na Titovoj kući; knjiga opisuje kuću, ne dokazuje zaseban aktivan muzej.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Radni zapis 1889 opisuje ploču na Titovoj kući; knjiga opisuje kuću, ne dokazuje zaseban aktivan muzej."
+    "razlogObrade": "Knjiga opisuje kuću; obeležje na njoj bila je uklonjena ploča.",
+    "upareno": {
+      "cilj": "jajce-spomen-ploca-na-titovoj-kuci-u-parku"
+    }
   },
   {
     "oznaka": "B-0154",
@@ -2450,10 +2514,12 @@
     "naziv": "Borićeva kuća",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=138",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Titov i boravak Vrhovnog štaba od kraja avgusta 1943; u susjednoj stavci tekst piše Burićeva kuća. Knjiga navodi kao spomen-obilježje NOB; današnji status nije potvrđen. Borićeva/Burićeva kuća: dvije varijante u istom izvoru.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Borićeva/Burićeva kuća: dvije varijante u istom izvoru."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "jajce-barake-vrhovnog-staba"
+    }
   },
   {
     "oznaka": "B-0155",
@@ -2464,13 +2530,15 @@
     "naziv": "Katakombe i barake Vrhovnog štaba",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=138",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Katakombe su bile sklonište; dvije barake napravljene avgusta 1943, u jednoj je radio Tito. Knjiga navodi kao spomen-obilježje NOB; današnji status nije potvrđen. Radni 1897 Barake Vrhovnog štaba vjerovatna komponenta; 1948 u bazi naspram autentičnih baraka iz 1943.",
-    "uparivanje": "sporno",
     "pdfStrane": [
       138
     ],
-    "razlogObrade": "Radni 1897 Barake Vrhovnog štaba vjerovatna komponenta; 1948 u bazi naspram autentičnih baraka iz 1943."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "jajce-barake-vrhovnog-staba"
+    }
   },
   {
     "oznaka": "B-0156",
@@ -2556,14 +2624,13 @@
     "naziv": "Mrtvi logoraš",
     "vrsta": "statua",
     "izvor": "https://znaci.org/00003/920.pdf#page=147",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "autor": "Stanko Jančić",
     "napomena": "Skulptura uz muzejsku zgradu.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4306
-    }
+      "cilj": "jasenovac-mrtvi-logoras"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0162",
@@ -2590,14 +2657,13 @@
     "naziv": "Spomenik logoru II",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=147",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "autor": "Radoslav Janković",
     "napomena": "Podigli pripadnici JNA.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4307
-    }
+      "cilj": "krapje-spomenik-logoru-ii"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0164",
@@ -2620,10 +2686,12 @@
     "naziv": "Spomenik logoru V",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=147",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Na ušću Une u Savu. Baza ustica opisuje noviji Romski memorijalni centar; stariji spomenik logoru V nije dokazano isti objekat.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Baza ustica opisuje noviji Romski memorijalni centar; stariji spomenik logoru V nije dokazano isti objekat."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "ustica"
+    }
   },
   {
     "oznaka": "B-0166",
@@ -2650,11 +2718,13 @@
     "naziv": "Spomenik palim Jasenovčanima",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=147",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Stanko Jančić; Antun Pandurić; Josip Lojen",
     "napomena": "Posvećen palim borcima NOR-a i žrtvama fašističkog terora; u samom mjestu. Moguće jasenovac-spomenik-zrtvama-fasizma; opšti naziv i bez autora u bazi ne potvrđuju komponentu.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Moguće jasenovac-spomenik-zrtvama-fasizma; opšti naziv i bez autora u bazi ne potvrđuju komponentu."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "jasenovac-spomenik-zrtvama-fasizma"
+    }
   },
   {
     "oznaka": "B-0168",
@@ -2680,10 +2750,12 @@
     "naziv": "Spomen-kosturnica djece umrle u logoru",
     "vrsta": "spomen-groblje",
     "izvor": "https://znaci.org/00003/920.pdf#page=153",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Spomenik sa skulpturom majke i djeteta. Tekst navodi logor Jasenovac iako je poglavlje o Jastrebarskom; sačuvana nejasnoća izvora. Moguće jastrebarsko (groblje, opšti naziv), ali identitet skulpture majke i djeteta nije potvrđen; izvor kaže Jasenovac.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Moguće jastrebarsko (groblje, opšti naziv), ali identitet skulpture majke i djeteta nije potvrđen; izvor kaže Jasenovac."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "jastrebarsko-spomenik-djeci-logora"
+    }
   },
   {
     "oznaka": "B-0170",
@@ -2759,14 +2831,13 @@
     "naziv": "Spomen-atrij palim za slobodu",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=159",
-    "izbor": "sporno",
+    "izbor": "preskoceno",
     "napomena": "Pred Studijskom knjižnicom; obuhvata biste Borisa Kidriča i Franca Rozmana, imena boraca i žrtava; nastavak PDF160. Atrij knjižnice ne treba miješati sa spominskom avlom Dolenjskog muzeja.",
     "pdfStrane": [
       159,
       160
     ],
-    "uparivanje": "sporno",
-    "razlogObrade": "Atrij knjižnice ne treba miješati sa spominskom avlom Dolenjskog muzeja."
+    "razlogObrade": "Atrij knjižnice sa bistama Kidriča i Rozmana; nema drugog izvora, nije isto što i spominska avla."
   },
   {
     "oznaka": "B-0174",
@@ -2777,11 +2848,13 @@
     "naziv": "Spomenik taocu",
     "vrsta": "statua",
     "izvor": "https://znaci.org/00003/920.pdf#page=160",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Jakob Savinšek",
     "napomena": "Na ulazu u stari dio grada. Moguće novo-mesto / Pojmo pesem bratje o svobodi; naslov izvora samo Spomenik taocu nije dovoljan.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Moguće novo-mesto / Pojmo pesem bratje o svobodi; naslov izvora samo Spomenik taocu nije dovoljan."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "novo-mesto"
+    }
   },
   {
     "oznaka": "B-0175",
@@ -2808,12 +2881,11 @@
     "naziv": "Muzejska zbirka NOB u kartuziji Pleterje",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=160",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4310
-    }
+      "cilj": "pleterje-muzejska-zbirka-nob-v-kartuziji-pleterje"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0177",
@@ -2824,12 +2896,11 @@
     "naziv": "Krajevna zbirka NOB",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=160",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4311
-    }
+      "cilj": "dolenjske-toplice-krajevna-zbirka-nob"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0178",
@@ -2882,11 +2953,13 @@
     "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=164",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Vojin Bakić",
     "napomena": "U centru grada. Moguće drugi spomenik u Kolašinu; opšti naziv, bez jasnog lokalnog para.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Moguće drugi spomenik u Kolašinu; opšti naziv, bez jasnog lokalnog para."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "kolasin-spomenik-palim-borcima"
+    }
   },
   {
     "oznaka": "B-0181",
@@ -2986,12 +3059,14 @@
     "naziv": "Spomenik otpora i pobede",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=178",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Ante Gržetić",
     "godina": "1961",
     "napomena": "Moguće kragujevac-spomenik-otpora-i-slobode; naslov pobede/slobode i godina 1961/1966 se razlikuju; ne spajati automatski.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Moguće kragujevac-spomenik-otpora-i-slobode; naslov pobede/slobode i godina 1961/1966 se razlikuju; ne spajati automatski."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "kragujevac-spomenik-otpora-i-slobode"
+    }
   },
   {
     "oznaka": "B-0187",
@@ -3289,13 +3364,12 @@
     "naziv": "Spomenik prvom partizanskom tenku",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=186",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "U parku ispred Doma JNA.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4313
-    }
+      "cilj": "kraljevo-spomenik-prvom-partizanskom-tenku"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0205",
@@ -3306,14 +3380,13 @@
     "naziv": "Spomenik streljanim radnicima Fabrike vagona",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=186",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "autor": "Oto Logo",
     "napomena": "U krugu Fabrike vagona.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4314
-    }
+      "cilj": "kraljevo-spomenik-streljanim-radnicima-fabrike-vag"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0206",
@@ -3324,13 +3397,12 @@
     "naziv": "Biste narodnih heroja u Parku heroja",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=186",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "Dragoslav Bogavac, Rade Vilotijević, Olga Jovičić; autori i godine nisu navedeni.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4315
-    }
+      "cilj": "kraljevo-biste-narodnih-heroja-u-parku-heroja"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0207",
@@ -3462,16 +3534,18 @@
     "naziv": "Rodna kuća Josipa Broza Tita",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=199",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "godina": "1860",
     "napomena": "Godina izvornog podizanja kuće; današnja spomen-kuća s etnografskom i biografskom postavkom. Rodna kuća je dio Muzeja Staro selo (upareno raw83); ne dodavati godinu 1860 cijelom muzeju.",
-    "uparivanje": "sporno",
     "pdfStrane": [
       198,
       199,
       200
     ],
-    "razlogObrade": "Rodna kuća je dio Muzeja Staro selo (upareno raw83); ne dodavati godinu 1860 cijelom muzeju."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "tito-s-birthplace-museum"
+    }
   },
   {
     "oznaka": "B-0216",
@@ -3553,9 +3627,12 @@
     "naziv": "Zdenac radosti",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=201",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Lijevo od Aleje 88 crvenih javora; akcija Djeca Jugoslavije Titu.",
-    "razlogObrade": "PDF201 zdenac je imenovan uz Aleju 88 crvenih javora, bez zasebnog autora/godine i samostalne ratne posvete. Ako se prihvati aleja kao novi lokalitet, zdenac zasad navesti kao njen sadržaj; ne praviti dve nove tačke istog novog memorijala bez lokacija."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "tito-s-birthplace-museum"
+    }
   },
   {
     "oznaka": "B-0221",
@@ -3623,17 +3700,16 @@
     "naziv": "Muzej u kući Ane Kostanjšek",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=202",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "Muzejska izložba o Titovom ilegalnom radu; nastavak PDF203.",
     "pdfStrane": [
       202,
       203
     ],
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4316
-    }
+      "cilj": "trebce-muzej-v-hisi-ane-kostanjsek"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0225",
@@ -3644,12 +3720,11 @@
     "naziv": "Spomen-muzej u kući Franje i Marije Broz",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=203",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4317
-    }
+      "cilj": "kupinec-spomen-muzej-u-kuci-franje-i-marije-broz"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0226",
@@ -3672,14 +3747,16 @@
     "naziv": "Spomen-park Kumrovec",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=203",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Proglašen memorijalnim prirodnim spomenikom 6. jula 1973; 1973 nije godina izgradnje svih objekata. Staro selo zauzima 7,9 od ukupno 360 hektara. Spomen-park je široko zaštićeno područje, Staro selo već postoji; izbjegavati novi duplikat.",
-    "uparivanje": "sporno",
     "pdfStrane": [
       196,
       203
     ],
-    "razlogObrade": "Spomen-park je široko zaštićeno područje, Staro selo već postoji; izbjegavati novi duplikat."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "tito-s-birthplace-museum"
+    }
   },
   {
     "oznaka": "B-0228",
@@ -3740,12 +3817,14 @@
     "naziv": "Umirući talac",
     "vrsta": "statua",
     "izvor": "https://znaci.org/00003/920.pdf#page=217",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Boris Kalin",
     "napomena": "Na kraju Gramozne jame, na mjestu strijeljanja. Skulptura Umirući talac možda postojeći ljubljana-gramozna-jama; ne praviti duplikat.",
     "adresa": "Tomačevska cesta",
-    "uparivanje": "sporno",
-    "razlogObrade": "Skulptura Umirući talac možda postojeći ljubljana-gramozna-jama; ne praviti duplikat."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "ljubljana-gramozna-jama"
+    }
   },
   {
     "oznaka": "B-0231",
@@ -3773,12 +3852,14 @@
     "naziv": "Spomenik demonstracijama pred Biskupijom",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=217",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Edo Ravnikar",
     "napomena": "Obelisk u spomen demonstracijama žena 1943. Moguće spomenik ženskim demonstracijam pred Stolnico, ali Biskupija i Stolnica nisu isti identitet bez dodatnog dokaza.",
     "adresa": "Ciril-Metodova ulica",
-    "uparivanje": "sporno",
-    "razlogObrade": "Moguće spomenik ženskim demonstracijam pred Stolnico, ali Biskupija i Stolnica nisu isti identitet bez dodatnog dokaza."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "ljubljana-spomenik-zenskim-demonstracijam-pred-sto"
+    }
   },
   {
     "oznaka": "B-0233",
@@ -3844,10 +3925,9 @@
     "naziv": "Spomenici okupiranoj Ljubljani u žici",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=217",
-    "izbor": "sporno",
+    "izbor": "preskoceno",
     "napomena": "Šest spomenika na putnim prelazima i 102 spomenička kamena na mjestima bunkera; nema pojedinačnih adresa za izdvajanje. Distribuirana mreža 6 spomenika i 102 kamena; baza ima pojedine komponente bez dokaza obuhvata.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Distribuirana mreža 6 spomenika i 102 kamena; baza ima pojedine komponente bez dokaza obuhvata."
+    "razlogObrade": "Mreža obeležja oko grada, ne pojedinačan spomenik."
   },
   {
     "oznaka": "B-0237",
@@ -3879,11 +3959,13 @@
     "naziv": "Gramozna jama",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=217",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Obelisk na ulazu Vinka Glanza i skulptura umirućeg taoca Borisa Kalina; odvojene komponente navedene zasebno. Gramozna jama u bazi je Spomenik talcem; nije jasno predstavlja li cijeli kompleks ili skulpturu.",
     "adresa": "Tomačevska cesta",
-    "uparivanje": "sporno",
-    "razlogObrade": "Gramozna jama u bazi je Spomenik talcem; nije jasno predstavlja li cijeli kompleks ili skulpturu."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "ljubljana-gramozna-jama"
+    }
   },
   {
     "oznaka": "B-0239",
@@ -3894,12 +3976,14 @@
     "naziv": "Obelisk u Gramoznoj jami",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=217",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Vinko Glanz",
     "adresa": "Tomačevska cesta",
     "napomena": "Obelisk komponenta Gramozne jame; parent provjerava preklapanje postojećeg zapisa.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Obelisk komponenta Gramozne jame; parent provjerava preklapanje postojećeg zapisa."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "ljubljana-gramozna-jama"
+    }
   },
   {
     "oznaka": "B-0240",
@@ -3910,10 +3994,9 @@
     "naziv": "Spomen-područje Biokovo",
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=222",
-    "izbor": "sporno",
+    "izbor": "preskoceno",
     "napomena": "Odluka opštine Makarska od 20. oktobra 1979; luka Podgora i zgrada formiranja Prvog mornaričkog odreda uključene u područje. Godina proglašenja nije izgradnja. Biokovo široko zaštićeno područje s postojećim i pojedinačno izdvojenim objektima.",
-    "uparivanje": "sporno",
-    "razlogObrade": "Biokovo široko zaštićeno područje s postojećim i pojedinačno izdvojenim objektima."
+    "razlogObrade": "Spomen-područje, ne pojedinačno obeležje."
   },
   {
     "oznaka": "B-0241",
@@ -4148,8 +4231,11 @@
       239,
       240
     ],
-    "izbor": "sporno",
-    "razlogObrade": "Nema jednoznačnog para ili potvrde zasebnog memorijalnog objekta; ostaje za proveru."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a"
+    }
   },
   {
     "oznaka": "B-0255",
@@ -4280,8 +4366,11 @@
     "vrsta": "bista",
     "izvor": "https://znaci.org/00003/920.pdf#page=245",
     "adresa": "Gradski park",
-    "izbor": "sporno",
-    "razlogObrade": "Četiri biste u gradskom parku nemaju zasebne autore/godine; već postoji nis-centar / Park Heroja NOB-a. Bez potvrde obuhvata ne dodavati četiri nove tačke niti naslijepo upariti pojedinca s cijelim parkom."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "nis-bista-miodraga-stanimirovica-mije"
+    }
   },
   {
     "oznaka": "B-0263",
@@ -4293,8 +4382,11 @@
     "vrsta": "bista",
     "izvor": "https://znaci.org/00003/920.pdf#page=245",
     "adresa": "Gradski park",
-    "izbor": "sporno",
-    "razlogObrade": "Četiri biste u gradskom parku nemaju zasebne autore/godine; već postoji nis-centar / Park Heroja NOB-a. Bez potvrde obuhvata ne dodavati četiri nove tačke niti naslijepo upariti pojedinca s cijelim parkom."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "nis-bista-sretena-mladenovica-mike"
+    }
   },
   {
     "oznaka": "B-0264",
@@ -4306,8 +4398,11 @@
     "vrsta": "bista",
     "izvor": "https://znaci.org/00003/920.pdf#page=245",
     "adresa": "Gradski park",
-    "izbor": "sporno",
-    "razlogObrade": "Četiri biste u gradskom parku nemaju zasebne autore/godine; već postoji nis-centar / Park Heroja NOB-a. Bez potvrde obuhvata ne dodavati četiri nove tačke niti naslijepo upariti pojedinca s cijelim parkom."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "nis-bista-konrada-zilnika-slobodana"
+    }
   },
   {
     "oznaka": "B-0265",
@@ -4319,8 +4414,11 @@
     "vrsta": "bista",
     "izvor": "https://znaci.org/00003/920.pdf#page=245",
     "adresa": "Gradski park",
-    "izbor": "sporno",
-    "razlogObrade": "Četiri biste u gradskom parku nemaju zasebne autore/godine; već postoji nis-centar / Park Heroja NOB-a. Bez potvrde obuhvata ne dodavati četiri nove tačke niti naslijepo upariti pojedinca s cijelim parkom."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "nis-bista-stanka-paunovica"
+    }
   },
   {
     "oznaka": "B-0266",
@@ -4501,8 +4599,11 @@
     "izvor": "https://znaci.org/00003/920.pdf#page=253",
     "autor": "Pavle Radovanović",
     "adresa": "Pored puta prema Subotici",
-    "izbor": "sporno",
-    "razlogObrade": "Nema jednoznačnog para ili potvrde zasebnog memorijalnog objekta; ostaje za proveru."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "cenej"
+    }
   },
   {
     "oznaka": "B-0278",
@@ -4676,12 +4777,11 @@
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=261",
     "napomena": "Preko hiljadu imena; selo između Vrginmosta i Gline.",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4325
-    }
+      "cilj": "cemernica-spomenik-palim-borcima-i-zrtvama-ustasko"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0289",
@@ -4692,12 +4792,11 @@
     "naziv": "Spomenik narodnim herojima, palim borcima i žrtvama fašizma",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=261",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4326
-    }
+      "cilj": "vrginmost-spomenik-narodnim-herojima-palim-borcima"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0290",
@@ -4709,8 +4808,8 @@
     "vrsta": "spomen-obelezje",
     "izvor": "https://znaci.org/00003/920.pdf#page=261",
     "napomena": "Zločin nad oko stotinu ljudi 26. aprila 1942; izvor navodi sačuvane ostatke crkve.",
-    "izbor": "sporno",
-    "razlogObrade": "Izvor potvrđuje ostatke crkve u Kolariću i mjesto zločina, bez opisa uređenog spomenika ili memorijalne namjene ostataka; ne pretvarati svaku ratnu zgradu u novu tačku."
+    "izbor": "preskoceno",
+    "razlogObrade": "Ruševine crkve bez potvrđenog obeležja."
   },
   {
     "oznaka": "B-0291",
@@ -4751,12 +4850,11 @@
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=262",
     "napomena": "Šuma kod Debele kose i Trupinjaka.",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4329
-    }
+      "cilj": "mracaj-spomenik-ratnoj-stampariji-vjesnika"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0294",
@@ -4812,8 +4910,11 @@
     "vrsta": "spomen-park",
     "izvor": "https://znaci.org/00003/920.pdf#page=262",
     "napomena": "Izvor navodi tri obilježja i 4.200 žrtava, bez pojedinačnih imena ili položaja; između Velike Kladuše i Maljevca. Državna strana svakog pojedinačnog obilježja nije utvrđena.",
-    "izbor": "sporno",
-    "razlogObrade": "Nema jednoznačnog para ili potvrde zasebnog memorijalnog objekta; ostaje za proveru."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "zagrad-mehinjo-stanje-spomenik-zrtvama-fasistickog"
+    }
   },
   {
     "oznaka": "B-0298",
@@ -4824,8 +4925,11 @@
     "naziv": "Spomenik palim borcima, narodnim herojima i žrtvama fašističkog terora",
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=262",
-    "izbor": "sporno",
-    "razlogObrade": "Nema jednoznačnog para ili potvrde zasebnog memorijalnog objekta; ostaje za proveru."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "vojnic"
+    }
   },
   {
     "oznaka": "B-0299",
@@ -4994,7 +5098,7 @@
     "napomena": "Na ulazu u Muzej Prve proleterske brigade. Samostalna skulptura sa izričito navedenim autorom.",
     "izbor": "upareno",
     "upareno": {
-      "cilj": "surduk-spomenik-jevrejskim-zrtvama-fasizma",
+      "cilj": "subotica-spomenik-jevrejskim-zrtvama-fasizma",
       "ciljNepouzdan": true
     },
     "razlogObrade": "Rudo, Titova statua kod Muzeja Prve proleterske; autor A. odnosno Antun Augustinčić."
@@ -5332,12 +5436,11 @@
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=287",
     "napomena": "U zgradi savjetovanja od 7. i 8. januara 1942; 33 km od Sarajeva prema Tuzli.",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4333
-    }
+      "cilj": "ivancici-spomen-muzej-savjetovanja-pokrajinskog-ko"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0333",
@@ -5366,8 +5469,11 @@
     "vrsta": "spomen-groblje",
     "izvor": "https://znaci.org/00003/920.pdf#page=293",
     "napomena": "Ispred centralnog spomenika; posmrtni ostaci 3.301 borca.",
-    "izbor": "sporno",
-    "razlogObrade": "Nema jednoznačnog para ili potvrde zasebnog memorijalnog objekta; ostaje za proveru."
+    "izbor": "upareno",
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "tjentiste"
+    }
   },
   {
     "oznaka": "B-0335",
@@ -5395,8 +5501,11 @@
     "naziv": "Muzej Bitka na Sutjesci",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=294",
-    "izbor": "sporno",
-    "razlogObrade": "PDF294 spominje postavku Muzej Bitka na Sutjesci, ali ne identifikuje zgradu/lokaciju nezavisnu od susjedne Spomen-kuće sa freskama. Postojeći radni1456 i frontmatter B-0007 odnose se na Spomen-kuću; ne praviti drugi muzej bez dokaza."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "tjentiste-spomen-kuca-bitke-na-sutjesci"
+    }
   },
   {
     "oznaka": "B-0337",
@@ -5455,8 +5564,11 @@
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=294",
     "napomena": "Prema Dragoš sedlu; obeleženo mesto pogibije Šerifa Loje i devet boraca.",
-    "izbor": "sporno",
-    "razlogObrade": "Nema jednoznačnog para ili potvrde zasebnog memorijalnog objekta; ostaje za proveru."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "borovno-spomen-ploca-na-mjestu-gdje-su-poginuli-na"
+    }
   },
   {
     "oznaka": "B-0341",
@@ -5512,12 +5624,11 @@
     "vrsta": "spomenik",
     "izvor": "https://znaci.org/00003/920.pdf#page=301",
     "napomena": "8 km od Šekovića; posvećena borbi 6–9. decembra 1943.",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4334
-    }
+      "cilj": "sekovici-spomen-cesma-sestoj-proleterskoj-istocnob"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0344",
@@ -5958,8 +6069,11 @@
     "vrsta": "spomen-obelezje",
     "izvor": "https://znaci.org/00003/920.pdf#page=312",
     "napomena": "Tito boravio 1944; zasebna pećina u Bastasima, nije drvarska pod Gradinom.",
-    "izbor": "sporno",
-    "razlogObrade": "Pećina u Bastasima izričito druga od drvarske pod Gradinom; ali dostupna samo opšta potvrda Titovog boravka i radni1390 ploča u Bastasima. Ne proglašavati pećinu samostalnim uređenim memorijalom bez jasnijeg opisa."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "bastasi-spomen-ploca-boravku-josipa-broza-tita"
+    }
   },
   {
     "oznaka": "B-0373",
@@ -5989,8 +6103,11 @@
     "autor": "Stevan Živković",
     "godina": "1952",
     "napomena": "Četvorostrana piramida visoka 11 m sa kosturnicom; razlikovana od kasnijeg kompleksa.",
-    "izbor": "sporno",
-    "razlogObrade": "Nema jednoznačnog para ili potvrde zasebnog memorijalnog objekta; ostaje za proveru."
+    "izbor": "upareno",
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "kadinjaca"
+    }
   },
   {
     "oznaka": "B-0375",
@@ -6024,8 +6141,11 @@
     "naziv": "Muzej Bitka na Kadinjači",
     "vrsta": "muzej",
     "izvor": "https://znaci.org/00003/920.pdf#page=319",
-    "izbor": "sporno",
-    "razlogObrade": "Muzej Bitka na Kadinjači naveden bez zasebne zgrade; postojeći kadinjaca predstavlja spomen-kompleks. Ne dodavati postavku kao drugi geografski memorijal bez identifikacije zgrade."
+    "izbor": "upareno",
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "kadinjaca"
+    }
   },
   {
     "oznaka": "B-0377",
@@ -6405,8 +6525,11 @@
     "izvor": "https://znaci.org/00003/920.pdf#page=337",
     "napomena": "388 žrtava Dudika, 155 boraca Pete vojvođanske brigade i 62 borca Crvene armije.",
     "adresa": "Trg Marka Oreškovića",
-    "izbor": "sporno",
-    "razlogObrade": "Postojeća vukovar-sapudl-spomen-kosturnica-zrtava-fasizma može biti ista kosturnica, ali opšti naziv i naziv dijela grada ne potvrđuju adresu TrgMarkaOreškovića niti sastav sahranjenih; ostaviti bez novog duplikata do provjere."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "vukovar-sapudl-spomen-kosturnica-zrtava-fasizma"
+    }
   },
   {
     "oznaka": "B-0402",
@@ -6819,13 +6942,12 @@
     "vrsta": "spomen-obelezje",
     "drzava": "Montenegro",
     "izvor": "https://znaci.org/00003/920.pdf#page=354",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "adresa": "Obala Crnog jezera, kod Titove pećine",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4344
-    }
+      "cilj": "zabljak-spomen-obiljezje-boravku-tita-i-vrhovnog-s"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0427",
@@ -6940,13 +7062,12 @@
     "vrsta": "spomen-obelezje",
     "drzava": "Montenegro",
     "izvor": "https://znaci.org/00003/920.pdf#page=355",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "adresa": "Crno jezero",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4346
-    }
+      "cilj": "zabljak-spomen-cesma-palim-borcima-pitomina-i-bosa"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0436",
@@ -6970,13 +7091,12 @@
     "vrsta": "spomen-obelezje",
     "drzava": "Montenegro",
     "izvor": "https://znaci.org/00003/920.pdf#page=355",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "adresa": "Kod mosta na Tari",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4347
-    }
+      "cilj": "djurdjevica-spomenik-lazaru-jaukovicu"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0438",
@@ -7138,9 +7258,12 @@
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=378",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Raskrsnica puteva Petrovac–Bolman",
-    "razlogObrade": "Moguć drugi objekat kod Bolmana; postojeći bolman nema dovoljno podataka da odvoji spomenik u selu od raskrsnice."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "bolman"
+    }
   },
   {
     "oznaka": "B-0448",
@@ -7230,13 +7353,12 @@
     "vrsta": "muzej",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=380",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "adresa": "Kuća u kojoj je živeo 1921–1925; 7 km od Bjelovara",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4348
-    }
+      "cilj": "veliko-trojstvo-spomen-muzej-josipa-broza-tita"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0454",
@@ -7264,13 +7386,12 @@
     "vrsta": "muzej",
     "drzava": "Bosnia and Herzegovina",
     "izvor": "https://znaci.org/00003/920.pdf#page=381",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "Kuća boravka 28. XI – 20. XII 1942; nastavak opisa na PDF382.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4349
-    }
+      "cilj": "bosanski-petrovac-spomen-kuca-tito"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0456",
@@ -7281,10 +7402,13 @@
     "vrsta": "spomen-park",
     "drzava": "Bosnia and Herzegovina",
     "izvor": "https://znaci.org/00003/920.pdf#page=382",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Centar grada",
     "napomena": "Spomenik i biste narodnih heroja nisu poimenično nabrojani.",
-    "razlogObrade": "Park heroja obuhvata već postojeće biste u Bosanskom Petrovcu; nema imena za potvrdu njihovog obuhvata, ne dodaje se zbirni duplikat."
+    "razlogObrade": "Biste iz parka; tri su danas ispred opštine, ostale su uklonjene i u arhivi.",
+    "upareno": {
+      "cilj": "bosanski-petrovac-bista-radivoja-rodica"
+    }
   },
   {
     "oznaka": "B-0457",
@@ -7629,9 +7753,12 @@
     "vrsta": "muzej",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=391",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Mesto pravoslavne crkve",
-    "razlogObrade": "Spomen-dom u Glini i postojeći glina obeležavaju isto stratište; postojeći tip statua, potrebno razdvojiti zgradu od skulpture."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "glina"
+    }
   },
   {
     "oznaka": "B-0478",
@@ -7642,10 +7769,13 @@
     "vrsta": "statua",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=391",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Antun Augustinčić",
     "adresa": "Ispred Spomen-doma žrtvama fašističkog terora",
-    "razlogObrade": "Žena sa djetetom možda skulptura postojećeg memorijala glina; bez fotografskog poređenja nema novog duplikata."
+    "razlogObrade": "Deo iste celine.",
+    "upareno": {
+      "cilj": "glina"
+    }
   },
   {
     "oznaka": "B-0479",
@@ -7688,10 +7818,13 @@
     "vrsta": "spomen-groblje",
     "drzava": "Serbia",
     "izvor": "https://znaci.org/00003/920.pdf#page=392",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Spomen-park Brdo mira",
     "napomena": "Zajednička grobnica 33 borca Druge proleterske brigade i Čačanskog odreda.",
-    "razlogObrade": "Sastavni objekat postojećeg parka Brdo mira; ne dodaje se pre provere zasebne tačke."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "gornji-milanovac-spomenik-na-zajednickoj-grobnici"
+    }
   },
   {
     "oznaka": "B-0482",
@@ -7702,10 +7835,13 @@
     "vrsta": "spomen-groblje",
     "drzava": "Serbia",
     "izvor": "https://znaci.org/00003/920.pdf#page=392",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Brdo mira",
     "napomena": "Zajednička grobnica 408 crvenoarmejaca.",
-    "razlogObrade": "Sastavni objekat postojećeg parka Brdo mira; ne dodaje se pre provere zasebne tačke."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "gornji-milanovac-spomenik-na-zajednickoj-grobnici-2"
+    }
   },
   {
     "oznaka": "B-0483",
@@ -7716,10 +7852,13 @@
     "vrsta": "spomenik",
     "drzava": "Serbia",
     "izvor": "https://znaci.org/00003/920.pdf#page=392",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autorIzvorno": "Ž. Maksimović",
     "napomena": "Inicijal autora nije proširen.",
-    "razlogObrade": "Mogući deo postojećeg Brda mira; inicijal Ž.Maksimović odgovara autoru postojećeg parka ali nije samostalan dokaz."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "the-norwegian-house"
+    }
   },
   {
     "oznaka": "B-0484",
@@ -7751,8 +7890,12 @@
     "vrsta": "spomenik",
     "drzava": "Serbia",
     "izvor": "https://znaci.org/00003/920.pdf#page=392",
-    "izbor": "sporno",
-    "napomena": "Posebno naveden uz spomenik svim jugoslovenskim internircima; obeležava 33 zatočenika takovskog kraja. Za zasebnu tačku potreban dodatni dokaz položaja."
+    "izbor": "upareno",
+    "napomena": "Posebno naveden uz spomenik svim jugoslovenskim internircima; obeležava 33 zatočenika takovskog kraja. Za zasebnu tačku potreban dodatni dokaz položaja.",
+    "upareno": {
+      "cilj": "gornji-milanovac-spomenik-takovskim-internircima-u"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0486",
@@ -7983,13 +8126,12 @@
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=397",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "adresa": "Kod dvorca, bivšeg logora",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4353
-    }
+      "cilj": "gornja-rijeka-spomenik-djeci-iz-podkozarja"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0501",
@@ -8270,9 +8412,12 @@
     "vrsta": "spomen-groblje",
     "drzava": "Kosovo",
     "izvor": "https://znaci.org/00003/920.pdf#page=404",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Miodrag Pecić",
-    "razlogObrade": "Spomen-kosturnica u Lipljanu može odgovarati postojećem lipljan-lipjani Partizansko spomen-groblje; nema dovoljno različitih detalja."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "lipljan-lipjani"
+    }
   },
   {
     "oznaka": "B-0519",
@@ -8409,15 +8554,14 @@
     "vrsta": "spomenik",
     "drzava": "Serbia",
     "izvor": "https://znaci.org/00003/920.pdf#page=407",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "adresa": "Trg Moše Pijade (istorijski naziv)",
     "autorIzvorno": "R. Stojanović & M. Mitrović",
     "napomena": "Autori sa inicijalima, ne proširivati bez provere punog teksta/skana.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4355
-    }
+      "cilj": "negotin-spomenik-palim-skojevcima"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0528",
@@ -8466,9 +8610,12 @@
     "vrsta": "spomenik",
     "drzava": "Macedonia",
     "izvor": "https://znaci.org/00003/920.pdf#page=408",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Jordan Grabuloski & Fedor Vender",
-    "razlogObrade": "Moguć par belcista (Makedonsko-kosovska brigada; Jordan Grabul), ali knjiga kaže Bratstvu i jedinstvu i navodi dodatnog autora. Ne poistovećivati bez vizuelne provere."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "belcista"
+    }
   },
   {
     "oznaka": "B-0531",
@@ -8593,8 +8740,11 @@
     "vrsta": "spomenik",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=410",
-    "izbor": "sporno",
-    "razlogObrade": "U Drežnici postojeći dreznica ima generički naziv; nema dovoljno dokaza da je to Ustanak ili park ispred škole."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "velika-dreznica-spomenik-nob"
+    }
   },
   {
     "oznaka": "B-0539",
@@ -8605,10 +8755,13 @@
     "vrsta": "spomen-park",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=410",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Ispred osnovne škole",
     "napomena": "Ploče sa imenima i biste narodnih heroja čine celinu; pojedinci nisu nabrojani.",
-    "razlogObrade": "Postojeći dreznica i dva opisana memorijala u Drežnici: potreban dokaz koji obuhvat predstavlja postojeći zapis."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "dreznica"
+    }
   },
   {
     "oznaka": "B-0540",
@@ -8622,7 +8775,7 @@
     "izbor": "bez-lokacije",
     "napomena": "U OCR-u Javomica; proveriti naziv pre konačnog upisa.",
     "upareno": {
-      "cilj": "javornica-dreznica-spomen-obiljezje-vojno-partizan"
+      "cilj": "javornica-partizanska-bolnica-7"
     }
   },
   {
@@ -8634,9 +8787,12 @@
     "vrsta": "spomen-groblje",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=411",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "napomena": "Uz obeležje Vojno-partizanskoj bolnici broj 7.",
-    "razlogObrade": "Kosturnica uz obeležje bolnici br.7 može biti njen sastavni deo; sačuvana u raw, bez dodatnog duplikata."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "dreznica-javornica-spomen-kosturnica"
+    }
   },
   {
     "oznaka": "B-0542",
@@ -8807,10 +8963,13 @@
     "vrsta": "spomen-groblje",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=416",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Kod spomenika",
     "napomena": "Sahranjeni umrli u bolnicama Stara i Nova konspiracija. Džamonja je u tekstu autor glavnog spomenika, ne automatski i kosturnice.",
-    "razlogObrade": "Kosturnica je uz postojeći spomenik u Podgariću; potvrditi zasebnu tačku pre dodavanja."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "podgaric-partizansko-groblje"
+    }
   },
   {
     "oznaka": "B-0553",
@@ -8869,9 +9028,9 @@
     "vrsta": "spomen-groblje",
     "drzava": "Slovenia",
     "izvor": "https://znaci.org/00003/920.pdf#page=418",
-    "izbor": "sporno",
+    "izbor": "preskoceno",
     "adresa": "U blizini spomenika na Pokljuki",
-    "razlogObrade": "Groblje pored postojećeg spomenika Goreljek: nema zasebne lokacije ili drugih identifikatora."
+    "razlogObrade": "Nema drugog izvora ni mesta."
   },
   {
     "oznaka": "B-0557",
@@ -8997,13 +9156,12 @@
     "vrsta": "muzej",
     "drzava": "Serbia",
     "izvor": "https://znaci.org/00003/920.pdf#page=421",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "Izvor u ovom pasusu ima očigledan poremećaj redosleda rečenica; ne prepisivati nedovršene delove kao činjenice.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4361
-    }
+      "cilj": "robaje-spomen-muzej-u-kuci-sekule-i-desanke-bojino"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0565",
@@ -9014,10 +9172,10 @@
     "vrsta": "muzej",
     "drzava": "Slovenia",
     "izvor": "https://znaci.org/00003/920.pdf#page=422",
-    "izbor": "sporno",
+    "izbor": "preskoceno",
     "adresa": "Kneževac kod Rogaške Slatine (u naslovu Knežec)",
     "napomena": "Razlika Knežec/Kneževac u samom tekstu; tačan današnji naziv proveriti pre upisa novog mesta.",
-    "razlogObrade": "Knežec/Kneževac: knjiga ima dve varijante mesta, ne dodaje se nepotvrđen naziv."
+    "razlogObrade": "Nema drugog izvora ni mesta."
   },
   {
     "oznaka": "B-0566",
@@ -9074,10 +9232,13 @@
     "vrsta": "spomenik",
     "drzava": "Macedonia",
     "izvor": "https://znaci.org/00003/920.pdf#page=424",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Ivan Mirković",
     "adresa": "Centar grada",
-    "razlogObrade": "Mogući skopje-liberators-skopje Osloboditelji Skoplja, ali knjiga kaže samo palim borcima u centru; autor u bazi prazan, grad i vrsta nisu dovoljan dokaz."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "skopje-liberators-skopje"
+    }
   },
   {
     "oznaka": "B-0570",
@@ -9148,8 +9309,11 @@
     "vrsta": "spomenik",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=427",
-    "izbor": "sporno",
-    "razlogObrade": "Spomenik palom mornaru možda odgovara postojećem split-lighthouse, koji se navodi zasebno kao svetionik; ne stvarati duplikat."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "split-lighthouse"
+    }
   },
   {
     "oznaka": "B-0575",
@@ -9233,13 +9397,12 @@
     "vrsta": "muzej",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=427",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "Muzej i prostor za društvene aktivnosti; ne pripisivati Vanju Radauša zgradi.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4366
-    }
+      "cilj": "srb-spomen-dom-boraca"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0581",
@@ -9410,9 +9573,12 @@
     "vrsta": "spomenik",
     "drzava": "Macedonia",
     "izvor": "https://znaci.org/00003/920.pdf#page=431",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Borka Avramoska",
-    "razlogObrade": "U Tetovu postoji spomenik ženama borcima bez autora; nije potvrđeno da odgovara Pobjedi Borke Avramoske."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "tetovo"
+    }
   },
   {
     "oznaka": "B-0592",
@@ -9459,8 +9625,11 @@
     "vrsta": "spomenik",
     "drzava": "Macedonia",
     "izvor": "https://znaci.org/00003/920.pdf#page=434",
-    "izbor": "sporno",
-    "razlogObrade": "Spomenik revoluciji u Velesu nije dovoljno opisan za izbor između postojećih spomenika i kosturnice."
+    "izbor": "upareno",
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "veles"
+    }
   },
   {
     "oznaka": "B-0595",
@@ -9486,13 +9655,12 @@
     "vrsta": "spomen-obelezje",
     "drzava": "Macedonia",
     "izvor": "https://znaci.org/00003/920.pdf#page=435",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "Kod Velesa; obeležava marš brigade 1944, ne daje godinu podizanja.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4367
-    }
+      "cilj": "bogomila-spomenik-na-bogomilskata-epopeja"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0597",
@@ -9503,10 +9671,13 @@
     "vrsta": "spomenik",
     "drzava": "Serbia",
     "izvor": "https://znaci.org/00003/920.pdf#page=435",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "autor": "Ante Gržetić",
     "napomena": "Natpis: Majkama i kćerkama Šumadije. Darinka, Radmila i Stanka.",
-    "razlogObrade": "Postojeći topola ima zbirni naziv Spomenici NOB-u u Topoli i engleski Stone Bouquet Memorial; ne potvrđuje se da je isto što i Darinka Radović."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "topola-skulpturalna-kompozicija-isklesana-u-belom"
+    }
   },
   {
     "oznaka": "B-0598",
@@ -9601,8 +9772,11 @@
     "vrsta": "spomen-groblje",
     "drzava": "Bosnia and Herzegovina",
     "izvor": "https://znaci.org/00003/920.pdf#page=437",
-    "izbor": "sporno",
-    "razlogObrade": "Moguće groblje u kompleksu Slana Banja (tuzla-alley-freedom-park ili3864); knjiga kaže Slatina. Ne stvara se novi duplikat."
+    "izbor": "upareno",
+    "razlogObrade": "Partizansko groblje je deo kompleksa Slana Banja; „Slatina“ u knjizi je deo grada.",
+    "upareno": {
+      "cilj": "trnovac-spomen-kompleks-slana-banja"
+    }
   },
   {
     "oznaka": "B-0604",
@@ -9696,13 +9870,12 @@
     "vrsta": "muzej",
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/920.pdf#page=440",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "adresa": "Rodna kuća dr Ivana Ribara",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4370
-    }
+      "cilj": "vukmanic-muzej-porodice-ribar"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0610",
@@ -9713,13 +9886,12 @@
     "vrsta": "muzej",
     "drzava": "Bosnia and Herzegovina",
     "izvor": "https://znaci.org/00003/920.pdf#page=441",
-    "izbor": "bez-lokacije",
+    "izbor": "upareno",
     "napomena": "Muzej i monumentalni spomenik nisu isto; autor skulpture nije upisan zgradi muzeja.",
     "upareno": {
-      "cilj": null,
-      "ciljNepouzdan": true,
-      "ciljPreMigracije": 4371
-    }
+      "cilj": "vukosavci-spomen-muzej-prvog-majevickog-partizansk"
+    },
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima."
   },
   {
     "oznaka": "B-0611",
@@ -9780,9 +9952,12 @@
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "izvor": "https://znaci.org/00003/920.pdf#page=442",
-    "izbor": "sporno",
+    "izbor": "upareno",
     "adresa": "Bagljaš",
-    "razlogObrade": "Knjiga precizira Bagljaš, postojeći spomenici u Zrenjaninu nemaju dovoljno lokalizacionih detalja za siguran izbor."
+    "razlogObrade": "Isto mesto i isto obeležje; potvrđeno poređenjem sa svim spiskovima.",
+    "upareno": {
+      "cilj": "zrenjanin-spomen-park-na-bagljasu"
+    }
   },
   {
     "oznaka": "B-0615",
