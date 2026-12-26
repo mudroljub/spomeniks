@@ -194,7 +194,7 @@ test('staro stanje se prikazuje uz godinu podatka, bez naziva i linka izvora', a
 })
 
 test('posveta prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', async () => {
-  await otvori('#sarajevo-djuro-djakovic')
+  await otvori('#mravinjac')
   const detalji = "document.querySelector('detalji-spomenika')"
   const prozor = `${detalji}.shadowRoot`
   const red = `[...${prozor}.querySelectorAll('.podaci')].find(p => p.textContent.startsWith('Posvećeno:'))`
@@ -208,7 +208,7 @@ test('posveta prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', a
   })()`)
   assert.equal(await izvrsi(`${red}.textContent`), `Posvećeno: ${opis}`)
   assert.equal(await izvrsi(`${red}.querySelector('a, b')`), null)
-  await otvori('#sarajevo-djuro-djakovic')
+  await otvori('#mravinjac')
   assert.equal(await sacekaj(`${red}?.querySelector('a')?.href`, 'wiki posveta posle opisa'), link)
 })
 
