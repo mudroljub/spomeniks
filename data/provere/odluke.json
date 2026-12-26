@@ -150104,5 +150104,2825 @@
       "logatec-spomenik-borcem-in-talcem": "Fotografija prikazuje samo ivicu kamena.",
       "donja-trnova-spomen-park-pesaljevica-gaj": "Commons ima samo spomenik u centru sela."
     }
+  },
+  {
+    "odluka": "lociranje-bar-spomen-park-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Spomen-park barskim logorašima dobio je tačnu lokaciju na Topolici; ranija tačka je bila centar naselja Rena, oko 1,4 km istočno.",
+    "izvori": [
+      "https://bar.me/novosti/u-baru-svecano-otvoren-spomen-park-na-mjestu-nekadasnjeg-fasistickog-logora/",
+      "https://bar.me/novosti/polozeni-vijenci-u-cast-i-sjecanje-na-stradale-logorase/",
+      "https://bar.me/novosti/polaganjem-vijenaca-na-mjestu-nekadasnjeg-koncentracionog-logora-na-topolici-i-u-spomen-domu-otpocelo-je-svecano-obiljezavanje-24-novembra-dana-opstine-i-dana-oslobodenja-bara/",
+      "https://www.openstreetmap.org/node/9920895912"
+    ],
+    "izmene": {
+      "bar-spomen-park-logorasima": {
+        "pre": {
+          "koordinate": {
+            "lat": 42.0947893,
+            "lng": 19.1114316
+          },
+          "priblizno": true,
+          "adresa": "Naselje Rena, na mestu nekadašnjeg logora",
+          "googleCid": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 42.0949643,
+            "lng": 19.0942363
+          },
+          "priblizno": null,
+          "adresa": "Logor-park na Topolici, uz rečicu Renu, između ulice Branka Čalovića i Novog bulevara",
+          "googleCid": "11759052277087633429"
+        }
+      }
+    },
+    "dokaz": {
+      "bar-spomen-park-logorasima": "Opština Bar: logor i park su na Topolici. Park čine plato sa spomenikom okruženim fontanama, spomenik streljanim logorašima sa imenima (ranije u Popovićima; to je bar-spomenik-nob, prepoznat po opštinskim fotografijama) i betonsko korito logora. Tačka je fontana iz OSM-a, 14 m od bar-spomenik-nob; Google mesto „Koncentracioni Logor Agava“ je na istom platou. Satelitski snimak pokazuje popločan plato uz korito Rene, kao na fotografijama."
+    }
+  },
+  {
+    "odluka": "naziv-bar-strijeljani-logorasi-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Spomenik NOB u Baru preimenovan je po posveti (korisnik, 2026-12-26).",
+    "izvori": [
+      "https://bar.me/novosti/polozeni-vijenci-u-cast-i-sjecanje-na-stradale-logorase/"
+    ],
+    "izmene": {
+      "bar-spomenik-nob": {
+        "pre": {
+          "naziv": "Spomenik NOB",
+          "nazivEn": "WWII Monument"
+        },
+        "posle": {
+          "naziv": "Spomenik strijeljanim logorašima",
+          "nazivEn": "Monument to Executed Camp Prisoners"
+        }
+      }
+    },
+    "dokaz": {
+      "bar-spomenik-nob": "Opština Bar: spomenik strijeljanim logorašima sa imenima žrtava, ranije u Popovićima na mjestu strijeljanja, sada u Logor-parku; ista stela je na našoj fotografiji."
+    }
+  },
+  {
+    "odluka": "spajanje-melnica-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Spomen-park u Melnici je isti spomenik kao onaj sa spiska bez lokacije; spojeni su i ostaju bez lokacije kao spomen-obeležje (korisnik, 2026-12-26).",
+    "izvori": [
+      "https://web.archive.org/web/20260107013737/https://www.xiwl.com/w/index.php/Melnica_-_Spomen_Park",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=94"
+    ],
+    "spojeni": {
+      "melnica-spomen-park": {
+        "u": "melnica-spomenik-palim-1941-1945",
+        "zapis": {
+          "id": "melnica-spomen-park",
+          "koordinate": {
+            "lat": 44.391333,
+            "lng": 21.532333
+          },
+          "priblizno": true,
+          "mesto": "Melnica",
+          "naziv": "Spomen-park",
+          "nazivEn": "Memorial Park",
+          "opis": {
+            "sh": "Posvećeno poginulim borcima NOB i žrtvama fašizma iz Melnice. Memorijalnu celinu čine obelisk sa imenima stradalih, spomen-česma i dodatne ploče.",
+            "en": "Dedicated to fallen Partisan fighters and victims of fascism from Melnica. The memorial site comprises an obelisk listing the fallen, a memorial fountain and additional plaques."
+          },
+          "godina": "1962",
+          "vrsta": "spomen-park",
+          "drzava": "Serbia",
+          "izvor": "https://www.xiwl.com/w/index.php/Melnica_-_Spomen_Park",
+          "proveraLokacije": {
+            "datum": "2026-12-24",
+            "izvor": "Pretraga na mreži, OSM i Partisan Memorials Wiki",
+            "ishod": "bez-nove-potvrde",
+            "napomena": "Partisan Memorials Wiki navodi dva moguća parka: kod raskrsnice i pored doma ispred pošte. OSM nema nijedan memorijal."
+          }
+        }
+      }
+    },
+    "izmene": {
+      "melnica-spomenik-palim-1941-1945": {
+        "pre": {
+          "naziv": "Spomenik palim 1941-1945",
+          "nazivEn": null,
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik palim borcima i žrtvama fašizma",
+          "nazivEn": "Monument to Fallen Fighters and Victims of Fascism",
+          "opis": {
+            "sh": "Obelisk sa imenima 48 palih boraca i 14 žrtava fašizma iz Melnice, u malom parku. Česma je dodata 1968, a dve ploče 1981.",
+            "en": "An obelisk with the names of 48 fallen fighters and 14 victims of fascism from Melnica, in a small park. The fountain was added in 1968 and two plaques in 1981."
+          }
+        }
+      }
+    },
+    "dokaz": {
+      "melnica-spomenik-palim-1941-1945": "Isti dan otkrivanja (7. jul 1962) i isti broj imena (48 boraca i 14 žrtava) u Popović-Žumi i na Partisan Memorials Wiki. Wiki: obelisk oko 2,5 m, česma 1,6 m i dve ploče u malom parku. Približna tačka bez fotografije: raskrsnica (44.391333, 21.532333) ili park pored doma, ispred pošte."
+    }
+  },
+  {
+    "odluka": "arhiviran-muzej-trnavac-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Muzej Prve ženske partizanske čete u Trnavcu sklonjen je sa mape u arhivu (korisnik, 2026-12-26).",
+    "izvori": [
+      "https://snckvrebac.hr/obiljezavanje-godisnjice-formiranja-prve-zenske-partizanske-cete/"
+    ],
+    "arhivirano": [
+      "trnavac-muzej-prve-partizanske-cete"
+    ],
+    "dokaz": {
+      "trnavac-muzej-prve-partizanske-cete": "Muzej ne radi, selo je gotovo napušteno, a zgrada nije locirana, pa putnik nema šta da nađe."
+    }
+  },
+  {
+    "odluka": "obelezja-duplikati-i-mesta-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Spojeno 110 duplikata između spiska bez lokacije i mape; 23 obeležja sa spiska prešlo je na mapu (18 sa tačnim mestom), a tačka je potvrđena ili popravljena za još 6 na mapi.",
+    "izvori": [
+      "https://www.xiwl.com/",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf",
+      "https://www.spomenicinob.info/",
+      "https://www.openstreetmap.org/"
+    ],
+    "spojeni": {
+      "arilje-spomenik-palim-borcima-u-arilju": {
+        "u": "arilje-spomenik-nob",
+        "zapis": {
+          "id": "arilje-spomenik-palim-borcima-u-arilju",
+          "mesto": "Arilje",
+          "wiki": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BF%D0%B0%D0%BB%D0%B8%D0%BC_%D0%B1%D0%BE%D1%80%D1%86%D0%B8%D0%BC%D0%B0_%D1%83_%D0%90%D1%80%D0%B8%D1%99%D1%83",
+          "slika": "slike/bez-lokacije/arilje-spomenik-palim-borcima-u-arilju.webp",
+          "slikaOdnos": 1.333,
+          "slikaPotpis": "ZoranCvetkovic, CC BY-SA 3.0",
+          "naziv": "Spomenik palim borcima u Arilju",
+          "godina": "1964",
+          "autor": "M. Đukić",
+          "posveta": "palim borcima u Arilju",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "natpis": "Читајте наша имена да знате како се зове бесмртност у земљи Срба.",
+          "izvor": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BF%D0%B0%D0%BB%D0%B8%D0%BC_%D0%B1%D0%BE%D1%80%D1%86%D0%B8%D0%BC%D0%B0_%D1%83_%D0%90%D1%80%D0%B8%D1%99%D1%83"
+        }
+      },
+      "bukovce-spomenik-palim-1941-1945": {
+        "u": "bukovce-spomenik-palim-borcima",
+        "zapis": {
+          "id": "bukovce-spomenik-palim-1941-1945",
+          "mesto": "Bukovče",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1947",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=31"
+        }
+      },
+      "dupljane-spomenik-palim-u-oslobodilackim-ratovima": {
+        "u": "dupljane-spomenik-palim-borcima",
+        "zapis": {
+          "id": "dupljane-spomenik-palim-u-oslobodilackim-ratovima",
+          "mesto": "Dupljane",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Liberation Wars Fallen Monument",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "godina": "1951",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=31"
+        }
+      },
+      "radujevac-spomenik-palim-1941-1945": {
+        "u": "radujevac-spomenik-palim-borcima",
+        "zapis": {
+          "id": "radujevac-spomenik-palim-1941-1945",
+          "mesto": "Radujevac",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1946",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=31"
+        }
+      },
+      "smedovac-spomenik-borcima-nor-a-i-zrtvama-fasistic": {
+        "u": "smedovac-spomenik-palim-borcima-i-zrtvama-fasistic",
+        "zapis": {
+          "id": "smedovac-spomenik-borcima-nor-a-i-zrtvama-fasistic",
+          "mesto": "Smedovac",
+          "naziv": "Spomenik NOB",
+          "nazivEn": "WWII memorial",
+          "opis": {
+            "sh": "Posvećeno borcima narodnooslobodilačkog rata i žrtvama fašističkog terora 1941-1945.",
+            "en": "Dedicated to fighters of the People’s Liberation War and victims of fascist terror in 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "godina": "1957",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=31"
+        }
+      },
+      "zarevo-spomenik-zrtvama": {
+        "u": "zarevo-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "zarevo-spomenik-zrtvama",
+          "mesto": "Zarevo",
+          "naziv": "Spomenik žrtvama",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "godina": "1946",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=56"
+        }
+      },
+      "bikinje-spomenik-palim-1941-1945": {
+        "u": "bikinje-spomenik-palim-borcima-i-zrtvama-fasistick",
+        "zapis": {
+          "id": "bikinje-spomenik-palim-1941-1945",
+          "mesto": "Bikinje",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "godina": "1978",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=91"
+        }
+      },
+      "miljevic-spomenik-palim-u-oslobodilackim-ratovima": {
+        "u": "miljevic-spomenik-palim-borcima",
+        "zapis": {
+          "id": "miljevic-spomenik-palim-u-oslobodilackim-ratovima",
+          "mesto": "Miljević",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Liberation Wars Fallen Monument",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "godina": "1975",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=91"
+        }
+      },
+      "porodin-spomenik-palim-u-oslobodilackim-ratovima-1": {
+        "u": "porodin-spomenik-palim-borcima",
+        "zapis": {
+          "id": "porodin-spomenik-palim-u-oslobodilackim-ratovima-1",
+          "mesto": "Porodin",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to the fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "godina": "1977",
+          "autor": "V. Paunović",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=92"
+        }
+      },
+      "orahovac-spomenik-palim-1941-1945": {
+        "u": "orahovac-rahovec",
+        "zapis": {
+          "id": "orahovac-spomenik-palim-1941-1945",
+          "mesto": "Orahovac",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1974",
+          "autor": "S. Asimi",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Kosovo",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=153"
+        }
+      },
+      "secanj-spomenik-palim-borcima-za-oslobodjenje-od-o": {
+        "u": "banatska-dubica-spomenik-palim-borcima-i-zrtvama-f",
+        "zapis": {
+          "id": "secanj-spomenik-palim-borcima-za-oslobodjenje-od-o",
+          "mesto": "Banatska Dubica",
+          "naziv": "Spomenik palim borcima NOB",
+          "nazivEn": "Monument to fallen Partisans",
+          "opis": {
+            "sh": "Posvećeno borcima palim za oslobođenje od okupatora 1941-1945.",
+            "en": "Dedicated to fighters who fell for liberation from the occupiers in 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "godina": "1949",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=140"
+        }
+      },
+      "secanj-spomenik-ziki-bukaceli-sekretaru-sk-kpj-ali": {
+        "u": "banatska-dubica-spomenik-ziki-bukaceli",
+        "zapis": {
+          "id": "secanj-spomenik-ziki-bukaceli-sekretaru-sk-kpj-ali",
+          "mesto": "Banatska Dubica",
+          "naziv": "Spomenik Žiki Bukaceli sekretaru SK KPJ Alibunara",
+          "posveta": "Žiki Bukaceli sekretaru SK KPJ Alibunara",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "U ataru naselja; spomenik Žiki Bukaceli.",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=140"
+        }
+      },
+      "vratarnica-spomenik-palim-1941-1945": {
+        "u": "vratarnica-spomenik-palim-borcima",
+        "zapis": {
+          "id": "vratarnica-spomenik-palim-1941-1945",
+          "mesto": "Vratarnica",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1951",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=24"
+        }
+      },
+      "jalovik-izvor-spomenik-palim-1941-1945": {
+        "u": "jalovik-izvor-spomenik-palim-borcima",
+        "zapis": {
+          "id": "jalovik-izvor-spomenik-palim-1941-1945",
+          "mesto": "Jalovik Izvor",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1949",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=29"
+        }
+      },
+      "osljane-spomenik-palim-1941-1945": {
+        "u": "osljane-spomenik-palim-borcima",
+        "zapis": {
+          "id": "osljane-spomenik-palim-1941-1945",
+          "mesto": "Ošljane",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1955",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=29"
+        }
+      },
+      "sesti-gabar-spomenik-palim-1941-1945": {
+        "u": "sesti-gabar-spomenik-palim-borcima",
+        "zapis": {
+          "id": "sesti-gabar-spomenik-palim-1941-1945",
+          "mesto": "Šesti Gabar",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1951",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=29"
+        }
+      },
+      "konarevo-spomenik-streljanim-borcima-cibkovacke-ce": {
+        "u": "konarevo",
+        "zapis": {
+          "id": "konarevo-spomenik-streljanim-borcima-cibkovacke-ce",
+          "mesto": "Konarevo",
+          "naziv": "Spomenik streljanim borcima Čibkovačke čete i izginulim borcima u NOR-u",
+          "godina": "1977",
+          "autor": "S. Đorđević",
+          "posveta": "streljanim borcima Čibkovačke čete i izginulim borcima u NOR-u",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=47"
+        }
+      },
+      "sirca-spomenik-1941-1945": {
+        "u": "sirca-spomenik-palim-borcima-i-zrtvama-fasistickog",
+        "zapis": {
+          "id": "sirca-spomenik-1941-1945",
+          "mesto": "Sirča",
+          "naziv": "Spomenik 1941-1945",
+          "godina": "1964",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=47"
+        }
+      },
+      "stubal-spomen-beleg": {
+        "u": "stubal-spomenik-palim-borcima",
+        "zapis": {
+          "id": "stubal-spomen-beleg",
+          "mesto": "Stubal",
+          "naziv": "Spomen-beleg",
+          "godina": "1959",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=47"
+        }
+      },
+      "davidovac-spomenik-palim-1941-1945": {
+        "u": "davidovac-spomenik-palim-borcima",
+        "zapis": {
+          "id": "davidovac-spomenik-palim-1941-1945",
+          "mesto": "Davidovac",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1950",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=75"
+        }
+      },
+      "varna-spomenik-palim-1941-1945": {
+        "u": "varna",
+        "zapis": {
+          "id": "varna-spomenik-palim-1941-1945",
+          "mesto": "Varna",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1961",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=77"
+        }
+      },
+      "toponica-spomenik-palim-u-oslobodilackim-ratovima": {
+        "u": "toponica-spomenik-palim-borcima-3",
+        "zapis": {
+          "id": "toponica-spomenik-palim-u-oslobodilackim-ratovima",
+          "mesto": "Toponica",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to the fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "godina": "1970",
+          "autor": "M. Krdžić",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=94"
+        }
+      },
+      "cerova-spomenik-palim-u-oslobodilackim-ratovima-19": {
+        "u": "cerova-spomenik-palim-borcima",
+        "zapis": {
+          "id": "cerova-spomenik-palim-u-oslobodilackim-ratovima-19",
+          "mesto": "Cerova",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to those fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "godina": "1979",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=100"
+        }
+      },
+      "zmajevo-spomenik-palim-1941-1945": {
+        "u": "zmajevo",
+        "zapis": {
+          "id": "zmajevo-spomenik-palim-1941-1945",
+          "mesto": "Zmajevo",
+          "naziv": "Spomenik palim 1941-1945",
+          "autor": "Jovan Gostović",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=127"
+        }
+      },
+      "vrdnik-bronzana-figura-visoka-2": {
+        "u": "vrdnik",
+        "zapis": {
+          "id": "vrdnik-bronzana-figura-visoka-2",
+          "mesto": "Vrdnik",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1951",
+          "autor": "Sava Sandić",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "slika": "slike/bez-lokacije/vrdnik-bronzana-figura-visoka-2.webp",
+          "slikaPotpis": "Ванилица, CC BY-SA 4.0",
+          "slikaOdnos": 0.667,
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=133"
+        }
+      },
+      "novi-becej-spomenik-na-trgu-oslobodjenja-borcima-i": {
+        "u": "novi-becej",
+        "zapis": {
+          "id": "novi-becej-spomenik-na-trgu-oslobodjenja-borcima-i",
+          "mesto": "Novi Bečej",
+          "naziv": "Spomenik na Trgu oslobođenja",
+          "godina": "1946",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "natpis": "Борцима и официрима Црвене армије палим октобра 1944. године у заједничким борбама против фашистичког терора на прелазу Тисе",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=136"
+        }
+      },
+      "hajducica-spomenik-palim-1941-1945": {
+        "u": "hajducica",
+        "zapis": {
+          "id": "hajducica-spomenik-palim-1941-1945",
+          "mesto": "Hajdučica",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1953",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=139"
+        }
+      },
+      "babin-kal-obelisk": {
+        "u": "babin-kal-spomenik-nob",
+        "zapis": {
+          "id": "babin-kal-obelisk",
+          "mesto": "Babin Kal",
+          "naziv": "Obelisk",
+          "godina": "1975",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "U centru naselja",
+          "natpis": "На овом месту 27. маја 1942. године Сврљишко-нишавски одред водио је борбу против недићеваца којима је нанео тешке губитке.",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=68"
+        }
+      },
+      "brlog-spomenik-palim-u-oslobodilackim-ratovima-191": {
+        "u": "brlog-spomenik-palim-borcima",
+        "zapis": {
+          "id": "brlog-spomenik-palim-u-oslobodilackim-ratovima-191",
+          "mesto": "Brlog",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to those fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "godina": "1955",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=72"
+        }
+      },
+      "kamenovo-spomenik-palim-1912-18-i-1941-45": {
+        "u": "kamenovo-spomenik-palim-borcima",
+        "zapis": {
+          "id": "kamenovo-spomenik-palim-1912-18-i-1941-45",
+          "mesto": "Kamenovo",
+          "naziv": "Spomenik palim 1912-18 i 1941-45",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "Na platou ispred Doma kulture",
+          "godina": "1976",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=94"
+        }
+      },
+      "malo-laole-spomenik-palim-borcima-i-i-ii-svetskog": {
+        "u": "malo-laola-spomenik-palim-borcima",
+        "zapis": {
+          "id": "malo-laole-spomenik-palim-borcima-i-i-ii-svetskog",
+          "mesto": "Malo Laole",
+          "naziv": "Spomenik „Palim borcima I i II svetskog rata“",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "godina": "1957",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=94"
+        }
+      },
+      "ranovac-spomenik-palim-u-oslobodilackim-ratovima-1": {
+        "u": "ranovac-spomenik-i-cesma-palim-borcima",
+        "zapis": {
+          "id": "ranovac-spomenik-palim-u-oslobodilackim-ratovima-1",
+          "mesto": "Ranovac",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to the fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "godina": "1972",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=94"
+        }
+      },
+      "stamnica-spomenik-palim-borcima-u-narodnooslobodil": {
+        "u": "stamnica-spomenik-palim-borcima-i-zrtvama-fasistic",
+        "zapis": {
+          "id": "stamnica-spomenik-palim-borcima-u-narodnooslobodil",
+          "mesto": "Stamnica",
+          "naziv": "Spomenik NOB",
+          "nazivEn": "WWII memorial",
+          "opis": {
+            "sh": "Posvećeno borcima palim u narodnooslobodilačkom ratu 1941-1945.",
+            "en": "Dedicated to fighters who fell in the People’s Liberation War in 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "godina": "1961",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=95"
+        }
+      },
+      "zednik-spomenik-palim-1941-1945": {
+        "u": "stari-zednik",
+        "zapis": {
+          "id": "zednik-spomenik-palim-1941-1945",
+          "mesto": "Žednik",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1976",
+          "autor": "Sava Halugin",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "U parku",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=145"
+        }
+      },
+      "zednik-spomenik-palim-1941-1945-2": {
+        "u": "novi-zednik-spomenik-palim-borcima-i-zrtvama-fasis",
+        "zapis": {
+          "id": "zednik-spomenik-palim-1941-1945-2",
+          "mesto": "Žednik",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "U parku, u Novom Žedniku",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=145"
+        }
+      },
+      "gornja-sanica-partizansko-groblje": {
+        "u": "sanica-partizansko-groblje",
+        "zapis": {
+          "id": "gornja-sanica-partizansko-groblje",
+          "mesto": "Gornja Sanica",
+          "naziv": "Partizansko groblje",
+          "nazivEn": "Partisans' cemetery",
+          "godina": "1953",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Between train station and community hall",
+          "izvor": "https://www.spomenicinob.info/kljuc"
+        }
+      },
+      "gornja-sanica-zajednicka-grobnica-zrtava-fasistick": {
+        "u": "gornja-sanica-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "gornja-sanica-zajednicka-grobnica-zrtava-fasistick",
+          "mesto": "Gornja Sanica",
+          "naziv": "Zajednička grobnica žrtava fašističkog terora",
+          "nazivEn": "Collective grave of Victims of Fascist Terror",
+          "godina": "1961",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Cemetery",
+          "opis": {
+            "sh": "Grobnica iz 1961. bila je teško oštećena i sa razbijenom pločom 2017. Obnovljena je sa novim pločama 2023. godine.",
+            "en": "The 1961 grave was badly damaged with a smashed plaque in 2017. It was restored with new plaques in 2023."
+          },
+          "izvor": "https://www.spomenicinob.info/kljuc"
+        }
+      },
+      "gornji-busevic-spomenik-na-mjestu-strijeljanja-35": {
+        "u": "busevic-spomenik-35-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "gornji-busevic-spomenik-na-mjestu-strijeljanja-35",
+          "mesto": "Gornji Bušević",
+          "naziv": "Spomenik na mjestu strijeljanja 35 žrtava fašističkog terora",
+          "nazivEn": "Monument at site of execution of 35 Victims of Fascist Terror",
+          "godina": "1983",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "House of Dušan Stanković (former)",
+          "izvor": "https://www.spomenicinob.info/krupanauni"
+        }
+      },
+      "podgorja-spomenik-nob-2": {
+        "u": "donja-podgorja-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "podgorja-spomenik-nob-2",
+          "mesto": "Podgorja",
+          "naziv": "Spomenik NOB",
+          "nazivEn": "Monument to the NOB",
+          "godina": "1964",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Zmijareva Kuća",
+          "izvor": "https://www.spomenicinob.info/mrkonjicgrad"
+        }
+      },
+      "gornja-podgorja-zajednicka-grobnica-zrtava-fasisti": {
+        "u": "podgorja-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "gornja-podgorja-zajednicka-grobnica-zrtava-fasisti",
+          "mesto": "Gornja Podgorja",
+          "naziv": "Zajednička grobnica žrtava fašističkog terora",
+          "nazivEn": "Collective grave of Victims of Fascist Terror",
+          "godina": "1950",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/mrkonjicgrad"
+        }
+      },
+      "baraci-spomenik-palim-borcima-2": {
+        "u": "donji-baraci-spomenik-palim-borcima",
+        "zapis": {
+          "id": "baraci-spomenik-palim-borcima-2",
+          "mesto": "Baraći",
+          "naziv": "Spomenik palim borcima",
+          "nazivEn": "Monument to fallen fighters",
+          "godina": "1954",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/mrkonjicgrad"
+        }
+      },
+      "prijedor-spomenik-palim-borcima-i-zrtvama-fasistic": {
+        "u": "prijedor-raskovac",
+        "zapis": {
+          "id": "prijedor-spomenik-palim-borcima-i-zrtvama-fasistic",
+          "mesto": "Prijedor",
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
+          "godina": "1974",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Skela, Ul. Muharema Suljanovića",
+          "izvor": "https://www.spomenicinob.info/prijedor"
+        }
+      },
+      "majkic-japra-spomenik-palim-borcima": {
+        "u": "majkic-japra-gornja-spomenik-palim-borcima",
+        "zapis": {
+          "id": "majkic-japra-spomenik-palim-borcima",
+          "mesto": "Majkić Japra",
+          "naziv": "Spomenik palim borcima",
+          "nazivEn": "Monument to fallen fighters",
+          "godina": "1965",
+          "stanje": "ostecen",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/sanskimost"
+        }
+      },
+      "ocaus-spomen-cesma-palim-borcima-v-kozaracke-briga": {
+        "u": "gornji-ocaus-spomen-cesma",
+        "zapis": {
+          "id": "ocaus-spomen-cesma-palim-borcima-v-kozaracke-briga",
+          "mesto": "Očauš",
+          "naziv": "Spomen-česma palim borcima V kozaračke brigade",
+          "nazivEn": "Memorial Fountain: Fallen fighters of the V Kozara Brigade",
+          "godina": "1949",
+          "posveta": "palim borcima V kozaračke brigade",
+          "vrsta": "spomen-cesma",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Close to elementary school",
+          "izvor": "https://www.spomenicinob.info/teslic"
+        }
+      },
+      "donja-cecava-spomenik-palim-borcima-i-zrtvama-fasi": {
+        "u": "cecava",
+        "zapis": {
+          "id": "donja-cecava-spomenik-palim-borcima-i-zrtvama-fasi",
+          "mesto": "Donja Čečava",
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
+          "godina": "1976",
+          "autor": "Dobrivoje Vidić",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Village centre, in front of elementary school",
+          "izvor": "https://www.spomenicinob.info/teslic"
+        }
+      },
+      "vijaka-partizansko-groblje": {
+        "u": "vijaka-gornja-partizansko-groblje",
+        "zapis": {
+          "id": "vijaka-partizansko-groblje",
+          "mesto": "Vijaka",
+          "naziv": "Partizansko groblje",
+          "nazivEn": "Partisans' cemetery",
+          "godina": "1953",
+          "autor": "Edo Negovetić",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Close to community hall",
+          "izvor": "https://www.spomenicinob.info/vares"
+        }
+      },
+      "bocinja-spomenik-palim-borcima-i-zrtvama-fasistick": {
+        "u": "donja-bocinja-spomenik-palim-borcima-i-zrtvama-fas",
+        "zapis": {
+          "id": "bocinja-spomenik-palim-borcima-i-zrtvama-fasistick",
+          "mesto": "Bočinja",
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
+          "godina": "1985",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/maglaj"
+        }
+      },
+      "donji-volar-spomenik-palim-borcima-i-zrtvama-fasis": {
+        "u": "volar-spomenik-palim-borcima-i-zrtvama-fasistickog",
+        "zapis": {
+          "id": "donji-volar-spomenik-palim-borcima-i-zrtvama-fasis",
+          "mesto": "Donji Volar",
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
+          "godina": "1958",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/prijedor"
+        }
+      },
+      "branesci-spomenik-palim-partizanskim-borcima-i-cla": {
+        "u": "branesci-partizansko-groblje",
+        "zapis": {
+          "id": "branesci-spomenik-palim-partizanskim-borcima-i-cla",
+          "mesto": "Branešci",
+          "naziv": "Spomenik palim partizanskim borcima i članovima SKOJ-a",
+          "nazivEn": "Monument to fallen Partisan fighters and SKOJ members",
+          "godina": "1964",
+          "stanje": "ostecen",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Partisans' cemetery",
+          "opis": {
+            "sh": "Centralno obeležje iz 1964. nalazi se na partizanskom delu groblja u Branešcima. Posvećeno je palim partizanima i skojevcima; tekst je jako izbledeo.",
+            "en": "The 1964 central memorial stands in the partisan section of Branešci cemetery. It commemorates fallen partisans and SKOJ members; the inscription is heavily faded."
+          },
+          "izvor": "https://www.spomenicinob.info/celinac"
+        }
+      },
+      "budimlic-japra-zajednicka-grobnica-zrtava-fasistic": {
+        "u": "budimlic-japra-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "budimlic-japra-zajednicka-grobnica-zrtava-fasistic",
+          "mesto": "Budimlić Japra",
+          "naziv": "Zajednička grobnica žrtava fašističkog terora",
+          "nazivEn": "Collective grave of Victims of Fascist Terror",
+          "godina": "1960",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Park beside road leading to Halilovci",
+          "izvor": "https://www.spomenicinob.info/ostraluka"
+        }
+      },
+      "dera-masovna-grobnica-zrtava-fasistickog-terora": {
+        "u": "dera-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "dera-masovna-grobnica-zrtava-fasistickog-terora",
+          "mesto": "Dera",
+          "naziv": "Masovna grobnica žrtava fašističkog terora",
+          "nazivEn": "Mass grave of Victims of Fascist Terror",
+          "godina": "1979",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/prijedor"
+        }
+      },
+      "trnopolje-masovna-grobnica-zrtava-fasistickog-tero": {
+        "u": "trnopolje-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "trnopolje-masovna-grobnica-zrtava-fasistickog-tero",
+          "mesto": "Trnopolje",
+          "naziv": "Masovna grobnica žrtava fašističkog terora",
+          "nazivEn": "Mass grave of Victims of Fascist Terror",
+          "godina": "1969",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/prijedor"
+        }
+      },
+      "gornji-jelovac-masovna-grobnica-zrtava-fasistickog": {
+        "u": "gornji-jelovac-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "gornji-jelovac-masovna-grobnica-zrtava-fasistickog",
+          "mesto": "Gornji Jelovac",
+          "naziv": "Masovna grobnica žrtava fašističkog terora",
+          "nazivEn": "Mass grave of Victims of Fascist Terror",
+          "godina": "1960",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/prijedor"
+        }
+      },
+      "gornji-jelovac-masovna-grobnica-zrtava-fasistickog-2": {
+        "u": "gornji-jelovac",
+        "zapis": {
+          "id": "gornji-jelovac-masovna-grobnica-zrtava-fasistickog-2",
+          "mesto": "Gornji Jelovac",
+          "naziv": "Masovna grobnica žrtava fašističkog terora",
+          "nazivEn": "Mass grave of Victims of Fascist Terror",
+          "godina": "1973",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/prijedor"
+        }
+      },
+      "vlaknica-spomenik-prvoj-krajiskoj-proleterskoj-bri": {
+        "u": "vlaknica-spomenik-partizanima",
+        "zapis": {
+          "id": "vlaknica-spomenik-prvoj-krajiskoj-proleterskoj-bri",
+          "mesto": "Vlaknica",
+          "naziv": "Spomenik Prvoj krajiškoj proleterskoj brigadi",
+          "nazivEn": "Monument to the 1st Krajinan Proletarian Brigade",
+          "godina": "1954",
+          "posveta": "Prvoj krajiškoj proleterskoj brigadi",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/srbac"
+        }
+      },
+      "baljci-zajednicka-grobnica-palih-boraca": {
+        "u": "baljci-spomenik-palim-borcima",
+        "zapis": {
+          "id": "baljci-zajednicka-grobnica-palih-boraca",
+          "mesto": "Baljci",
+          "naziv": "Zajednička grobnica palih boraca",
+          "nazivEn": "Collective grave of fallen fighters",
+          "godina": "1960",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/bileca"
+        }
+      },
+      "bravsko-kosturnica-palih-boraca": {
+        "u": "bravsko",
+        "zapis": {
+          "id": "bravsko-kosturnica-palih-boraca",
+          "mesto": "Bravsko",
+          "naziv": "Kosturnica palih boraca",
+          "nazivEn": "Ossuary of fallen fighters",
+          "godina": "1972",
+          "autor": "Mirko Radulović",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/bosanskipetrovac"
+        }
+      },
+      "dobrnje-spomen-cesma-palim-u-oslobodilackim-ratovi": {
+        "u": "dobrnje-spomen-cesma",
+        "zapis": {
+          "id": "dobrnje-spomen-cesma-palim-u-oslobodilackim-ratovi",
+          "mesto": "Dobrnje",
+          "naziv": "Spomen-česma palim u oslobodilačkim ratovima",
+          "nazivEn": "Memorial fountain to those fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-cesma",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=94"
+        }
+      },
+      "koretiste-spomen-cesma-2": {
+        "u": "koretiste-spomen-cesma",
+        "zapis": {
+          "id": "koretiste-spomen-cesma-2",
+          "mesto": "Koretište",
+          "naziv": "Spomen-česma",
+          "vrsta": "spomen-cesma",
+          "drzava": "Kosovo",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=149"
+        }
+      },
+      "stubik-spomen-cesma-palim-borcima-u-nor-u-1941-194": {
+        "u": "stubik-spomen-cesma",
+        "zapis": {
+          "id": "stubik-spomen-cesma-palim-borcima-u-nor-u-1941-194",
+          "mesto": "Štubik",
+          "naziv": "Spomen-česma palim borcima u NOR-u 1941-1945",
+          "vrsta": "spomen-cesma",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=32"
+        }
+      },
+      "donja-mutnica-zajednicka-grobnica-i-spomenik": {
+        "u": "donja-mutnica-spomen-kosturnica",
+        "zapis": {
+          "id": "donja-mutnica-zajednicka-grobnica-i-spomenik",
+          "mesto": "Donja Mutnica",
+          "naziv": "Zajednička grobnica i spomenik",
+          "vrsta": "groblje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=116"
+        }
+      },
+      "donja-trnova-partizansko-groblje": {
+        "u": "donja-trnova-spomen-groblje",
+        "zapis": {
+          "id": "donja-trnova-partizansko-groblje",
+          "mesto": "Donja Trnova",
+          "naziv": "Partizansko groblje",
+          "nazivEn": "Partisans' cemetery",
+          "godina": "1945",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "opis": {
+            "sh": "Partizansko groblje nastalo je prvim sahranama 1945. Posmrtni ostaci iz okoline prenošeni su i ponovo sahranjivani od 1960. do 1964.",
+            "en": "The Partisan cemetery began with burials in 1945. Remains from the surrounding area were transferred and reinterred between 1960 and 1964."
+          },
+          "izvor": "https://www.spomenicinob.info/ugljevik"
+        }
+      },
+      "gornji-strpci-partizansko-groblje-sa-18-palih-bora": {
+        "u": "strpci-spomenik-palim-borcima-i-zrtvama-fasisticko",
+        "zapis": {
+          "id": "gornji-strpci-partizansko-groblje-sa-18-palih-bora",
+          "mesto": "Gornji Štrpci",
+          "naziv": "Partizansko groblje sa 18 palih boraca",
+          "nazivEn": "Partisans' cemetery with 18 fallen fighters",
+          "godina": "1969",
+          "vrsta": "groblje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/prnjavor"
+        }
+      },
+      "veliki-crljeni-zajednicka-grobnica-u-kojoj-su-sahr": {
+        "u": "veliki-crljeni-spomen-kosturnica",
+        "zapis": {
+          "id": "veliki-crljeni-zajednicka-grobnica-u-kojoj-su-sahr",
+          "mesto": "Veliki Crljeni",
+          "naziv": "Zajednička grobnica boraca vojvođanskih brigada",
+          "nazivEn": "Collective grave of Vojvodina brigade fighters",
+          "opis": {
+            "sh": "U zajedničkoj grobnici sahranjeni su posmrtni ostaci boraca vojvođanskih brigada poginulih u oktobru.",
+            "en": "The collective grave contains the remains of fighters of the Vojvodina brigades killed in October."
+          },
+          "vrsta": "groblje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=19"
+        }
+      },
+      "borovo-polje-spomenik-zrtvama-fasistickog-terora": {
+        "u": "borovo-polje-spomenik-zrtvama-fasistickog-terora-2",
+        "zapis": {
+          "id": "borovo-polje-spomenik-zrtvama-fasistickog-terora",
+          "mesto": "Borovo Polje",
+          "naziv": "Spomenik žrtvama fašističkog terora",
+          "nazivEn": "Monument to Victims of Fascist Terror",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/modrica"
+        }
+      },
+      "bosut-spomenik-palim-1941-1945": {
+        "u": "bosut-spomenik-palim-borcima-i-zrtvama-fasistickog",
+        "zapis": {
+          "id": "bosut-spomenik-palim-1941-1945",
+          "mesto": "Bosut",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "slika": "slike/bez-lokacije/bosut-spomenik-palim-1941-1945.webp",
+          "slikaPotpis": "Ant83, Public domain",
+          "slikaOdnos": 1.333,
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=142"
+        }
+      },
+      "bresje-spomenik-palim-u-oslobodilackim-ratovima-19": {
+        "u": "bresje-spomenik-palim-borcima",
+        "zapis": {
+          "id": "bresje-spomenik-palim-u-oslobodilackim-ratovima-19",
+          "mesto": "Bresje",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to those fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=118"
+        }
+      },
+      "brestovik-spomenik-zrtvama-fasizma-2": {
+        "u": "brestovik-spomenik-zrtvama-fasizma",
+        "zapis": {
+          "id": "brestovik-spomenik-zrtvama-fasizma-2",
+          "mesto": "Brestovik",
+          "naziv": "Spomenik žrtvama fašizma",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Kosovo",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=154"
+        }
+      },
+      "cestin-spomenik-palim-u-oslobodilackim-ratovima-19": {
+        "u": "cestin-spomenik-palim-borcima",
+        "zapis": {
+          "id": "cestin-spomenik-palim-u-oslobodilackim-ratovima-19",
+          "mesto": "Čestin",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to those fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=115"
+        }
+      },
+      "dobra-spomenik-palim-u-oslobodilackim-ratovima-191": {
+        "u": "dobra-spomenik-palim-borcima",
+        "zapis": {
+          "id": "dobra-spomenik-palim-u-oslobodilackim-ratovima-191",
+          "mesto": "Dobra",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to those fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=91"
+        }
+      },
+      "donje-vidovo-spomenik-palim-u-oslobodilackim-ratov": {
+        "u": "donje-vidovo-spomenik-palim-borcima",
+        "zapis": {
+          "id": "donje-vidovo-spomenik-palim-u-oslobodilackim-ratov",
+          "mesto": "Donje Vidovo",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Liberation Wars Fallen Monument",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=116"
+        }
+      },
+      "draginje-spomenik-palim-borcima-1912-1918-i-1941-1": {
+        "u": "draginje-spomenik-palim-borcima",
+        "zapis": {
+          "id": "draginje-spomenik-palim-borcima-1912-1918-i-1941-1",
+          "mesto": "Draginje",
+          "naziv": "Spomenik palim borcima 1912-1918 i 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=82"
+        }
+      },
+      "golubinje-spomenik-palim-1941-1945": {
+        "u": "golubinje-spomenik-palim-borcima",
+        "zapis": {
+          "id": "golubinje-spomenik-palim-1941-1945",
+          "mesto": "Golubinje",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=30"
+        }
+      },
+      "gornje-kolibe-spomenik-nob": {
+        "u": "kolibe-gornje-spomenik-palim-borcima",
+        "zapis": {
+          "id": "gornje-kolibe-spomenik-nob",
+          "mesto": "Gornje Kolibe",
+          "naziv": "Spomenik NOB",
+          "nazivEn": "Monument to the NOB",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/brod"
+        }
+      },
+      "gornje-korminjane-spomenik": {
+        "u": "gornje-korminjane-spomenik-palim-borcima",
+        "zapis": {
+          "id": "gornje-korminjane-spomenik",
+          "mesto": "Gornje Korminjane",
+          "naziv": "Spomenik",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Kosovo",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=151"
+        }
+      },
+      "gornji-prisjan-spomenik-palim-1941-1945": {
+        "u": "gornji-prisjan-spomenik-nob",
+        "zapis": {
+          "id": "gornji-prisjan-spomenik-palim-1941-1945",
+          "mesto": "Gornji Prisjan",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=39"
+        }
+      },
+      "ilicevo-spomenik-palim-u-oslobodilackim-ratovima-1": {
+        "u": "ilicevo-spomenik-palim-borcima-i-zrtvama-fasistick",
+        "zapis": {
+          "id": "ilicevo-spomenik-palim-u-oslobodilackim-ratovima-1",
+          "mesto": "Ilićevo",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Liberation Wars Fallen Monument",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=111"
+        }
+      },
+      "jadranska-lesnica-spomenik-palim-1941-1945": {
+        "u": "jadranska-lesnica-spomenik-palim-borcima-i-zrtvama",
+        "zapis": {
+          "id": "jadranska-lesnica-spomenik-palim-1941-1945",
+          "mesto": "Jadranska Lešnica",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=84"
+        }
+      },
+      "kanjiza-spomenik-palim-1941-1945": {
+        "u": "velebit-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "kanjiza-spomenik-palim-1941-1945",
+          "mesto": "Velebit",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "U parku osnovne škole u Velebitu.",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=133"
+        }
+      },
+      "kiseljevo-spomenik-palim-u-oslobodilackim-ratovima": {
+        "u": "kiseljevo-spomenik-palim-borcima",
+        "zapis": {
+          "id": "kiseljevo-spomenik-palim-u-oslobodilackim-ratovima",
+          "mesto": "Kiseljevo",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Liberation Wars Fallen Monument",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=91"
+        }
+      },
+      "kolare-spomenik-palim-u-oslobodilackim-ratovima-19": {
+        "u": "kolare-spomenik-palim-borcima",
+        "zapis": {
+          "id": "kolare-spomenik-palim-u-oslobodilackim-ratovima-19",
+          "mesto": "Kolare",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Liberation Wars Fallen Monument",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=119"
+        }
+      },
+      "korenita-spomenik-nob": {
+        "u": "korenita-spomenik-borcima-nor-a",
+        "zapis": {
+          "id": "korenita-spomenik-nob",
+          "mesto": "Korenita",
+          "naziv": "Spomenik NOB",
+          "nazivEn": "Monument to the NOB",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/ugljevik"
+        }
+      },
+      "leskovo-spomenik-palim-1941-1945": {
+        "u": "leskovo-spomenik-palim-borcima",
+        "zapis": {
+          "id": "leskovo-spomenik-palim-1941-1945",
+          "mesto": "Leskovo",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=30"
+        }
+      },
+      "ljutice-spomenik-palim-u-oslobodilackim-ratovima-1": {
+        "u": "ljutice-spomenik-palim-borcima",
+        "zapis": {
+          "id": "ljutice-spomenik-palim-u-oslobodilackim-ratovima-1",
+          "mesto": "Ljutice",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Liberation Wars Fallen Monument",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1914-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1914-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=82"
+        }
+      },
+      "malo-krcmare-spomenik-palim-1941-1945": {
+        "u": "malo-krcmare-spomenik-palim-borcima-i-zrtvama-fasi",
+        "zapis": {
+          "id": "malo-krcmare-spomenik-palim-1941-1945",
+          "mesto": "Malo Krčmare",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=117"
+        }
+      },
+      "miroc-spomenik-palim-1941-1945": {
+        "u": "miroc-spomenik-nob",
+        "zapis": {
+          "id": "miroc-spomenik-palim-1941-1945",
+          "mesto": "Miroč",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=30"
+        }
+      },
+      "mokranje-spomenik-palim-1941-1945": {
+        "u": "mokranje-spomenik-palim-borcima",
+        "zapis": {
+          "id": "mokranje-spomenik-palim-1941-1945",
+          "mesto": "Mokranje",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=31"
+        }
+      },
+      "novi-karlovci-spomenik": {
+        "u": "novi-karlovci",
+        "zapis": {
+          "id": "novi-karlovci-spomenik",
+          "mesto": "Novi Karlovci",
+          "naziv": "Spomenik",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=133"
+        }
+      },
+      "opaljenik-spomen-obelezje-na-klekovici": {
+        "u": "opaljenik-spomenik-nob",
+        "zapis": {
+          "id": "opaljenik-spomen-obelezje-na-klekovici",
+          "mesto": "Opaljenik",
+          "naziv": "Spomen-obeležje na Klekovici",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=102"
+        }
+      },
+      "pasuljanske-livade-spomenik-palim-1941-1945": {
+        "u": "pasuljanske-livade-spomenik-nob",
+        "zapis": {
+          "id": "pasuljanske-livade-spomenik-palim-1941-1945",
+          "mesto": "Pasuljanske Livade",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=114"
+        }
+      },
+      "poljanica-spomenik-palim-u-oslobodilackim-ratovima": {
+        "u": "poljanica-spomenik-nob-2",
+        "zapis": {
+          "id": "poljanica-spomenik-palim-u-oslobodilackim-ratovima",
+          "mesto": "Poljanica",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to the fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "godina": "1967",
+          "autor": "S. Petrović & Miodrag Živković",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=85"
+        }
+      },
+      "rudna-glava-spomenik-palim-u-oslobodilackim-ratovi": {
+        "u": "rudna-glava-spomenik-nob",
+        "zapis": {
+          "id": "rudna-glava-spomenik-palim-u-oslobodilackim-ratovi",
+          "mesto": "Rudna Glava",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to the fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=30"
+        }
+      },
+      "strmovo-spomenik-palim-borcima-1941-1945": {
+        "u": "strmovo-spomenik-palim-borcima",
+        "zapis": {
+          "id": "strmovo-spomenik-palim-borcima-1941-1945",
+          "mesto": "Strmovo",
+          "naziv": "Spomenik palim borcima 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=20"
+        }
+      },
+      "subotiste-spomenik-palim-1941-1945": {
+        "u": "subotiste-spomenik-palim-partizanima",
+        "zapis": {
+          "id": "subotiste-spomenik-palim-1941-1945",
+          "mesto": "Subotište",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "slika": "slike/bez-lokacije/subotiste-spomenik-palim-1941-1945.webp",
+          "slikaPotpis": "Јелена Продановић, CC BY-SA 4.0",
+          "slikaOdnos": 1.333,
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=139"
+        }
+      },
+      "sunji-spomenik-nob": {
+        "u": "sunji",
+        "zapis": {
+          "id": "sunji-spomenik-nob",
+          "mesto": "Šunji",
+          "naziv": "Spomenik NOB",
+          "nazivEn": "Monument to the NOB",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/konjic"
+        }
+      },
+      "tomina-spomenik-palim-borcima-i-zrtvama-fasisticko": {
+        "u": "tomina",
+        "zapis": {
+          "id": "tomina-spomenik-palim-borcima-i-zrtvama-fasisticko",
+          "mesto": "Tomina",
+          "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+          "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "izvor": "https://www.spomenicinob.info/sanskimost"
+        }
+      },
+      "trnjane-spomenik-palim-u-oslobodilackim-ratovima-1": {
+        "u": "trnjane-spomenik-palim-borcima",
+        "zapis": {
+          "id": "trnjane-spomenik-palim-u-oslobodilackim-ratovima-1",
+          "mesto": "Trnjane",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to the fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=32"
+        }
+      },
+      "trnovce-spomenik-palim-1941-1945": {
+        "u": "trnovce-spomenik-palim-borcima",
+        "zapis": {
+          "id": "trnovce-spomenik-palim-1941-1945",
+          "mesto": "Trnovče",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1966",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=95"
+        }
+      },
+      "vitovnica-spomenik-palim-borcima-od-1941-1945": {
+        "u": "vitovnica-spomenik-palim-borcima-i-zrtvama-fasisti",
+        "zapis": {
+          "id": "vitovnica-spomenik-palim-borcima-od-1941-1945",
+          "mesto": "Vitovnica",
+          "naziv": "Spomenik „Palim borcima od 1941-1945“",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=94"
+        }
+      },
+      "vrane-spomenik-palim-u-oslobodilackim-ratovima-191": {
+        "u": "vrane-spomenik-zrtvama-ratova",
+        "zapis": {
+          "id": "vrane-spomenik-palim-u-oslobodilackim-ratovima-191",
+          "mesto": "Vrane",
+          "naziv": "Spomenik palim u oslobodilačkim ratovima",
+          "nazivEn": "Monument to the fallen in the liberation wars",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=100"
+        }
+      },
+      "zdrelo-spomenik-palim-1941-1945": {
+        "u": "zdrelo-spomenik-poginulim-borcima",
+        "zapis": {
+          "id": "zdrelo-spomenik-palim-1941-1945",
+          "mesto": "Ždrelo",
+          "naziv": "Spomenik palim 1941-1945",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=94"
+        }
+      },
+      "ranilug-spomenik-borcima-narodnooslobodilackog-rat": {
+        "u": "ranilug-spomenik-palim-borcima",
+        "zapis": {
+          "id": "ranilug-spomenik-borcima-narodnooslobodilackog-rat",
+          "mesto": "Ranilug",
+          "naziv": "Spomenik borcima narodnooslobodilačkog rata",
+          "godina": "1971",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Kosovo",
+          "adresa": "Na platou ispred Doma kulture",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=151"
+        }
+      },
+      "paklestica-spomenik-palim-1941-1945": {
+        "u": "paklestica-spomenik-palim-borcima",
+        "zapis": {
+          "id": "paklestica-spomenik-palim-1941-1945",
+          "mesto": "Pakleštica",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1957",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=72"
+        }
+      },
+      "marina-kutina-spomenik-palim-1941-1945": {
+        "u": "marina-kutina-spomenik-palim-borcima",
+        "zapis": {
+          "id": "marina-kutina-spomenik-palim-1941-1945",
+          "mesto": "Marina Kutina",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1955",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=69"
+        }
+      },
+      "velika-hoca-spomenik-palim-1941-1945": {
+        "u": "velika-hoca-spomenik",
+        "zapis": {
+          "id": "velika-hoca-spomenik-palim-1941-1945",
+          "mesto": "Velika Hoča",
+          "naziv": "Spomenik palim 1941-1945",
+          "godina": "1974",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Kosovo",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=153"
+        }
+      },
+      "koceljevo-spomenik-palim-borcima-u-nob-u-od-1941-1": {
+        "u": "koceljeva-spomen-park",
+        "zapis": {
+          "id": "koceljevo-spomenik-palim-borcima-u-nob-u-od-1941-1",
+          "mesto": "Koceljevo",
+          "naziv": "Spomenik palim borcima u NOB 1941-1945",
+          "godina": "1952",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Serbia",
+          "adresa": "U parku",
+          "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=81"
+        }
+      },
+      "sibosnica-spomenik-zrtvama-fasistickog-terora": {
+        "u": "sibosnica-spomen-park",
+        "zapis": {
+          "id": "sibosnica-spomenik-zrtvama-fasistickog-terora",
+          "mesto": "Šibošnica",
+          "naziv": "Spomenik žrtvama fašističkog terora",
+          "nazivEn": "Monument to Victims of Fascist Terror",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Unutar spomen-parka u Šibošnici; tačka pojedinačnog spomenika nije potvrđena.",
+          "opis": {
+            "sh": "Spomenik unutar parka u Šibošnici posvećen je 128 žrtava fašističkog terora. Razlikuje se od obližnjeg memorijala palim borcima.",
+            "en": "The monument in Šibošnica memorial park commemorates 128 victims of fascist terror. It is separate from the nearby memorial to fallen fighters."
+          },
+          "izvor": "https://www.spomenicinob.info/celic"
+        }
+      },
+      "sibosnica-spomen-obiljezje-palim-borcima-nor-a": {
+        "u": "sibosnica-spomen-park",
+        "zapis": {
+          "id": "sibosnica-spomen-obiljezje-palim-borcima-nor-a",
+          "mesto": "Šibošnica",
+          "naziv": "Spomen-obilježje palim borcima NOR-a",
+          "nazivEn": "Memorial to fallen fighters of the NOR",
+          "stanje": "ostecen",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Unutar spomen-parka u Šibošnici; tačka pojedinačnog memorijala nije potvrđena.",
+          "opis": {
+            "sh": "Memorijal unutar parka u Šibošnici posvećen je 101 palom borcu. Podatak o ranijoj kosturnici pre 1967. ne potvrđuje da je današnja celina iz iste godine.",
+            "en": "The memorial in Šibošnica park commemorates 101 fallen fighters. A record of an earlier ossuary before 1967 does not establish the construction date of the present structure."
+          },
+          "izvor": "https://www.spomenicinob.info/celic"
+        }
+      },
+      "konjuh-spomenik-brojnim-borbama-vodjenim-na-konjuh": {
+        "u": "konjuh-spomenik-nob",
+        "zapis": {
+          "id": "konjuh-spomenik-brojnim-borbama-vodjenim-na-konjuh",
+          "mesto": "Konjuh",
+          "naziv": "Spomenik borbama na Konjuhu",
+          "nazivEn": "Konjuh Battles Monument",
+          "opis": {
+            "sh": "Posvećeno borbama na Konjuhu i oko njega. Obeležje je postojalo pre 1975; katalog navodi kasniju obnovu i manje popravke oko 2017. godine.",
+            "en": "Dedicated to battles on and around Konjuh. The memorial existed before 1975; the catalogue records a later renovation and minor repairs around 2017."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Vrh Konjuha",
+          "godina": "pre 1975",
+          "izvor": "https://www.spomenicinob.info/banovici"
+        }
+      },
+      "lopare-spomenik-58-zrtava-fasistickog-terora-strij": {
+        "u": "veselinovac-spomenik-zrtvama-fasistickog-terora",
+        "zapis": {
+          "id": "lopare-spomenik-58-zrtava-fasistickog-terora-strij",
+          "mesto": "Lopare",
+          "naziv": "Spomenik strijeljanim žrtvama fašističkog terora",
+          "nazivEn": "Executed Victims of Fascist Terror Monument",
+          "opis": {
+            "sh": "Spomenik u sećanje na 58 žrtava fašističkog terora streljanih u junu 1944. godine.",
+            "en": "Dedicated to 58 victims of fascist terror executed in June 1944."
+          },
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "adresa": "Veselinovac",
+          "izvor": "https://www.spomenicinob.info/lopare"
+        }
+      }
+    },
+    "saSpiska": {
+      "brod-spomenik-oslobodjenju-broda": {
+        "id": "brod-spomenik-oslobodjenju-broda",
+        "mesto": "Brod",
+        "naziv": "Spomenik oslobođenju Broda",
+        "nazivEn": "Monument to the Liberation of Brod",
+        "godina": "1949",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Town park"
+      },
+      "drvar-spomenik-palim-borcima-i-zrtvama-fasistickog": {
+        "id": "drvar-spomenik-palim-borcima-i-zrtvama-fasistickog",
+        "mesto": "Drvar",
+        "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+        "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
+        "godina": "pre 1987",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Marija Bursać High School"
+      },
+      "previja-spomenik-palim-borcima-i-zrtvama-fasistick": {
+        "id": "previja-spomenik-palim-borcima-i-zrtvama-fasistick",
+        "mesto": "Previja",
+        "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+        "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
+        "godina": "1980",
+        "stanje": "rusevine",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Nikola Mačkić elementary school"
+      },
+      "kalinovik-spomenik-narodnom-heroju-miladinu-radoje": {
+        "id": "kalinovik-spomenik-narodnom-heroju-miladinu-radoje",
+        "mesto": "Kalinovik",
+        "naziv": "Spomenik narodnom heroju Miladinu Radojeviću",
+        "nazivEn": "Monument to NH Miladin Radojević",
+        "godina": "1951",
+        "posveta": "narodnom heroju Miladinu Radojeviću",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Town park"
+      },
+      "kljuc-spomenik-zrtvama-fasistickog-terora": {
+        "id": "kljuc-spomenik-zrtvama-fasistickog-terora",
+        "mesto": "Ključ",
+        "naziv": "Spomenik žrtvama fašističkog terora",
+        "nazivEn": "Monument to Victims of Fascist Terror",
+        "godina": "pre 1965",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Town park"
+      },
+      "dubica-spomenik-miru": {
+        "id": "dubica-spomenik-miru",
+        "mesto": "Dubica",
+        "naziv": "Spomenik miru",
+        "nazivEn": "Monument to Peace",
+        "godina": "1988",
+        "autor": "Alija Rešić",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Town park"
+      },
+      "crkveno-spomenik-palim-borcima-nob": {
+        "id": "crkveno-spomenik-palim-borcima-nob",
+        "mesto": "Crkveno",
+        "naziv": "Spomenik palim borcima NOB",
+        "nazivEn": "Monument to fallen fighters of the NOB",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Crkveno dvorište",
+        "opis": {
+          "sh": "Posvećeno 25 boraca NOR-a i 20 boraca rata 1992-1995. Prvobitni spomenik NOB uništen je tokom rata 1992-1995, a zamensko obeležje sa obe posvete podignuto je 2018. u crkvenom dvorištu.",
+          "en": "Dedicated to 25 National Liberation War fighters and 20 fighters from the 1992-1995 war. The original WWII memorial was destroyed during the 1992-1995 war, and a replacement bearing both dedications was erected in the churchyard in 2018."
+        }
+      },
+      "konjodor-spomenik-zrtvama-fasistickog-terora": {
+        "id": "konjodor-spomenik-zrtvama-fasistickog-terora",
+        "mesto": "Konjodor",
+        "naziv": "Spomenik žrtvama fašističkog terora",
+        "nazivEn": "Monument to Victims of Fascist Terror",
+        "godina": "1983",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "opis": {
+          "sh": "Spomenik iz 1983. posvećen je petnaestoro žrtava fašističkog terora. Nalazi se kod osnovne škole, među borovima; tačan položaj nije potvrđen.",
+          "en": "The 1983 memorial commemorates fifteen victims of fascist terror. It stands among pine trees near the primary school; its exact location is unconfirmed."
+        },
+        "adresa": "Kod osnovne škole u Konjodoru, među borovima."
+      },
+      "gornja-tuzla-spomenik-palim-borcima-nor-a": {
+        "id": "gornja-tuzla-spomenik-palim-borcima-nor-a",
+        "mesto": "Gornja Tuzla",
+        "naziv": "Spomenik palim borcima NOR-a",
+        "nazivEn": "Monument to fallen fighters of the NOR",
+        "godina": "1951",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "U dvorištu Osnovne škole „Gornja Tuzla“, uz bistu Abdurahmana Saračevića Ace",
+        "opis": {
+          "sh": "Posvećeno palim borcima NOR-a iz Gornje Tuzle. Ploča sa prvobitnog spomenika iz 1951. na Trgu oslobođenja sačuvana je na zamenskom obeležju kod osnovne škole.",
+          "en": "Dedicated to fallen People’s Liberation War fighters from Gornja Tuzla. The plaque from the original 1951 monument on Liberation Square was retained on a replacement memorial at the elementary school."
+        }
+      },
+      "curug-spomen-skola-s-mermernim-plocama": {
+        "id": "curug-spomen-skola-s-mermernim-plocama",
+        "mesto": "Čurug",
+        "naziv": "Spomen-škola s mermernim pločama",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      "simanovci-spomen-skola-palim-1941-1945": {
+        "id": "simanovci-spomen-skola-palim-1941-1945",
+        "mesto": "Šimanovci",
+        "naziv": "Spomen-škola palim 1941-1945",
+        "godina": "1964",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      "plandiste-spomen-skola-koju-je-podiglo-doseljeno-s": {
+        "id": "plandiste-spomen-skola-koju-je-podiglo-doseljeno-s",
+        "mesto": "Plandište",
+        "naziv": "Spomen-škola palim borcima i žrtvama fašizma",
+        "nazivEn": "Memorial school to fallen fighters and victims of fascism",
+        "opis": {
+          "sh": "Spomen-školu su podigli doseljeni stanovnici u sećanje na pale borce i žrtve fašizma iz svog rodnog kraja.",
+          "en": "The memorial school was erected by settlers in memory of fallen fighters and victims of fascism from their home region."
+        },
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      "sopot-spomenik-palim-partizanima-u-blokadi-kosmaj": {
+        "id": "sopot-spomenik-palim-partizanima-u-blokadi-kosmaj",
+        "mesto": "Sopot",
+        "naziv": "Spomenik palim partizanima u blokadi Kosmaja",
+        "godina": "1941",
+        "posveta": [
+          "Q12958901"
+        ],
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "adresa": "Na mesnom groblju"
+      },
+      "babe-spomenik": {
+        "id": "babe-spomenik",
+        "mesto": "Babe",
+        "naziv": "Spomenik Vitomiru Nikoliću",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "nazivEn": "Monument to Vitomir Nikolić",
+        "adresa": "Na mesnom groblju",
+        "opis": {
+          "sh": "Posvećeno Vitomiru Nikoliću, organizatoru Narodnooslobodilačkog pokreta, poginulom 9. decembra 1943. u Stojniku.",
+          "en": "Dedicated to Vitomir Nikolić, an organiser of the National Liberation Movement, killed in Stojnik on 9 December 1943."
+        }
+      },
+      "viskovo-groblje-spomenik-palim-borcima": {
+        "id": "viskovo-groblje-spomenik-palim-borcima",
+        "mesto": "Viškovo",
+        "naziv": "Spomenik palim borcima",
+        "nazivEn": "Monument to Fallen Fighters",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Croatia",
+        "adresa": "Groblje"
+      },
+      "krstur-spomenik": {
+        "id": "krstur-spomenik",
+        "mesto": "Krstur",
+        "naziv": "Spomenik",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "adresa": "Na mesnom groblju",
+        "godina": "1961"
+      },
+      "rogljevo-piramida-na-aliji-obelezava-mesto": {
+        "id": "rogljevo-piramida-na-aliji-obelezava-mesto",
+        "mesto": "Rogljevo",
+        "naziv": "Piramida na Aliji obeležava mesto",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "adresa": "Piramida na Aliji obeležava mesto gde se nalazio punkt za partizanske veze."
+      },
+      "guca-kameni-beleg": {
+        "id": "guca-kameni-beleg",
+        "mesto": "Grab",
+        "naziv": "Kameni beleg",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "natpis": "16. IX 1941. године на овом месту једна чета драгачевских партизана разбила је далеко бројнији и наоружанији одред немачких фашиста.",
+        "slika": "slike/bez-lokacije/guca-kameni-beleg.webp",
+        "slikaPotpis": "Milovan Vulović, Zbornik radova Narodnog muzeja u Čačku 4 (1974)",
+        "adresa": "Na mestu zvanom Karaula",
+        "slikaOdnos": 0.64
+      },
+      "skole-spomen-pojata-na-stevanskim-livadama": {
+        "id": "skole-spomen-pojata-na-stevanskim-livadama",
+        "mesto": "Sikole",
+        "naziv": "Spomen-pojata na Stevanskim livadama",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "adresa": "Stevanske livade, mesto partizanskog logora",
+        "opis": {
+          "sh": "Obeležava partizanski logor u kojem su neprijateljske jedinice u septembru 1941. godine opkolile delove Krajinskog odreda; poginuli su Ljuba Nešić, politički komesar odreda, i deset partizana.",
+          "en": "Marks the Partisan camp where enemy forces surrounded units of the Krajina Detachment in September 1941; the detachment’s political commissar Ljuba Nešić and ten Partisans were killed."
+        }
+      },
+      "mala-crcorija-spomen-obelezje-na-pobedata": {
+        "id": "mala-crcorija-spomen-obelezje-na-pobedata",
+        "mesto": "Мала Црцорија",
+        "adresa": "м.в. Ширина",
+        "naziv": "Спомен-обележје на победата на Третата македонска ударна бригада",
+        "nazivEn": "Memorial to the Victory of the Third Macedonian Strike Brigade",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Macedonia"
+      },
+      "curevo-spomenik-vi-istocnobosanskoj-brigadi": {
+        "id": "curevo-spomenik-vi-istocnobosanskoj-brigadi",
+        "mesto": "Ćurevo",
+        "naziv": "Spomenik VI istočnobosanskoj brigadi",
+        "nazivEn": "Monument to the VI Eastern Bosnian Brigade",
+        "godina": "1952",
+        "posveta": [
+          "Q16761390"
+        ],
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "opis": {
+          "sh": "Spomenik iz 1952. u Igočama posvećen je Šestoj istočnobosanskoj brigadi. Katalog beleži čišćenje i obnovu oko 2023; tačna lokacija nije potvrđena.",
+          "en": "The 1952 memorial at Igoče commemorates the Sixth Eastern Bosnian Brigade. The catalogue records cleaning and restoration around 2023; the exact position is unconfirmed."
+        },
+        "adresa": "Igoče, kod Ćureva; tačna tačka nije potvrđena."
+      },
+      "rakov-dol-piramida-na-talambasu": {
+        "id": "rakov-dol-piramida-na-talambasu",
+        "mesto": "Rakov Dol",
+        "naziv": "Piramida na Talambasu",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia",
+        "adresa": "Piramida na Talambasu. Otkrivena 7. jula 1955. godine. Na ploči je natpis: „Na Talambasu, pored grobova branitelja srpske grude od bugarskih osvajača iz 1913. i",
+        "godina": "1955"
+      },
+      "podgorja-spomenik-nob": {
+        "id": "podgorja-spomenik-nob",
+        "mesto": "Podgorja",
+        "naziv": "Spomenik NOB",
+        "nazivEn": "Monument to the NOB",
+        "godina": "1948",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Ivovac"
+      }
+    },
+    "izmene": {
+      "brod-spomenik-oslobodjenju-broda": {
+        "pre": {
+          "adresa": "Town park"
+        },
+        "posle": {
+          "adresa": "Gradski park"
+        }
+      },
+      "drvar-spomenik-palim-borcima-i-zrtvama-fasistickog": {
+        "pre": {
+          "adresa": "Marija Bursać High School"
+        },
+        "posle": {
+          "adresa": "Kod srednje škole"
+        }
+      },
+      "previja-spomenik-palim-borcima-i-zrtvama-fasistick": {
+        "pre": {
+          "adresa": "Nikola Mačkić elementary school"
+        },
+        "posle": {
+          "adresa": "Kod OŠ „Nikola Mačkić“"
+        }
+      },
+      "kalinovik-spomenik-narodnom-heroju-miladinu-radoje": {
+        "pre": {
+          "adresa": "Town park"
+        },
+        "posle": {
+          "adresa": "Gradski park"
+        }
+      },
+      "kljuc-spomenik-zrtvama-fasistickog-terora": {
+        "pre": {
+          "adresa": "Town park"
+        },
+        "posle": {
+          "adresa": "Gradski park"
+        }
+      },
+      "dubica-spomenik-miru": {
+        "pre": {
+          "adresa": "Town park"
+        },
+        "posle": {
+          "adresa": "Park narodnih heroja"
+        }
+      },
+      "crkveno-spomenik-palim-borcima-nob": {
+        "pre": {},
+        "posle": {}
+      },
+      "konjodor-spomenik-zrtvama-fasistickog-terora": {
+        "pre": {
+          "adresa": "Kod osnovne škole u Konjodoru, među borovima.",
+          "opis": {
+            "sh": "Spomenik iz 1983. posvećen je petnaestoro žrtava fašističkog terora. Nalazi se kod osnovne škole, među borovima; tačan položaj nije potvrđen.",
+            "en": "The 1983 memorial commemorates fifteen victims of fascist terror. It stands among pine trees near the primary school; its exact location is unconfirmed."
+          }
+        },
+        "posle": {
+          "adresa": "Kod osnovne škole, među borovima",
+          "opis": {
+            "sh": "Spomenik iz 1983. posvećen je petnaestoro žrtava fašističkog terora. Nalazi se kod osnovne škole, među borovima.",
+            "en": "The 1983 monument commemorates fifteen victims of fascist terror. It stands by the primary school, among pine trees."
+          }
+        }
+      },
+      "gornja-tuzla-spomenik-palim-borcima-nor-a": {
+        "pre": {},
+        "posle": {}
+      },
+      "curug-spomen-skola-s-mermernim-plocama": {
+        "pre": {
+          "adresa": null,
+          "nazivEn": null
+        },
+        "posle": {
+          "adresa": "OŠ „Đura Jakšić“",
+          "nazivEn": "Memorial School with Marble Plaques"
+        }
+      },
+      "simanovci-spomen-skola-palim-1941-1945": {
+        "pre": {
+          "adresa": null,
+          "nazivEn": null
+        },
+        "posle": {
+          "adresa": "OŠ „Dušan Jerković Uča“",
+          "nazivEn": "Memorial School to the Fallen of 1941–1945"
+        }
+      },
+      "plandiste-spomen-skola-koju-je-podiglo-doseljeno-s": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "OŠ „Dositej Obradović“"
+        }
+      },
+      "sopot-spomenik-palim-partizanima-u-blokadi-kosmaj": {
+        "pre": {
+          "nazivEn": null,
+          "godina": "1941"
+        },
+        "posle": {
+          "nazivEn": "Monument to Partisans Fallen in the Kosmaj Blockade",
+          "godina": null
+        }
+      },
+      "babe-spomenik": {
+        "pre": {},
+        "posle": {}
+      },
+      "viskovo-groblje-spomenik-palim-borcima": {
+        "pre": {},
+        "posle": {}
+      },
+      "krstur-spomenik": {
+        "pre": {
+          "nazivEn": null,
+          "mesto": "Krstur",
+          "naziv": "Spomenik",
+          "opis": null
+        },
+        "posle": {
+          "nazivEn": "Monument to Executed Youth Members",
+          "mesto": "Srpski Krstur",
+          "naziv": "Spomenik streljanim omladincima",
+          "opis": {
+            "sh": "Na groblju su sahranjena tri pripadnika omladinske organizacije koje su fašisti streljali 1942. godine.",
+            "en": "Three members of the youth organization shot by the fascists in 1942 are buried in the cemetery."
+          }
+        }
+      },
+      "rogljevo-piramida-na-aliji-obelezava-mesto": {
+        "pre": {
+          "naziv": "Piramida na Aliji obeležava mesto",
+          "adresa": "Piramida na Aliji obeležava mesto gde se nalazio punkt za partizanske veze.",
+          "opis": null,
+          "nazivEn": null
+        },
+        "posle": {
+          "naziv": "Piramida na Aliji",
+          "adresa": "Vrh Alija, između Rogljeva i Mokranja",
+          "opis": {
+            "sh": "Piramida obeležava mesto na kome se nalazio punkt za partizanske veze.",
+            "en": "The pyramid marks the site of a Partisan liaison point."
+          },
+          "nazivEn": "Pyramid on Alija"
+        }
+      },
+      "guca-kameni-beleg": {
+        "pre": {
+          "nazivEn": null
+        },
+        "posle": {
+          "nazivEn": "Stone Marker"
+        }
+      },
+      "skole-spomen-pojata-na-stevanskim-livadama": {
+        "pre": {
+          "nazivEn": null
+        },
+        "posle": {
+          "nazivEn": "Memorial Barn at Stevanske Livade"
+        }
+      },
+      "mala-crcorija-spomen-obelezje-na-pobedata": {
+        "pre": {},
+        "posle": {}
+      },
+      "curevo-spomenik-vi-istocnobosanskoj-brigadi": {
+        "pre": {
+          "adresa": "Igoče, kod Ćureva; tačna tačka nije potvrđena."
+        },
+        "posle": {
+          "adresa": "Igoče, kod Ćureva"
+        }
+      },
+      "rakov-dol-piramida-na-talambasu": {
+        "pre": {
+          "adresa": "Piramida na Talambasu. Otkrivena 7. jula 1955. godine. Na ploči je natpis: „Na Talambasu, pored grobova branitelja srpske grude od bugarskih osvajača iz 1913. i",
+          "nazivEn": null
+        },
+        "posle": {
+          "adresa": "Vrh Talambas, kod Rakovog Dola",
+          "nazivEn": "Pyramid on Talambas"
+        }
+      },
+      "podgorja-spomenik-nob": {
+        "pre": {},
+        "posle": {}
+      },
+      "arilje-spomenik-nob": {
+        "pre": {
+          "autor": null
+        },
+        "posle": {
+          "autor": "M. Đukić"
+        }
+      },
+      "dupljane-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "smedovac-spomenik-palim-borcima-i-zrtvama-fasistic": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno borcima narodnooslobodilačkog rata i žrtvama fašističkog terora 1941-1945.",
+            "en": "Dedicated to fighters of the People’s Liberation War and victims of fascist terror in 1941-1945."
+          }
+        }
+      },
+      "miljevic-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "porodin-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "orahovac-rahovec": {
+        "pre": {
+          "autor": null,
+          "adresa": null
+        },
+        "posle": {
+          "autor": "S. Asimi",
+          "adresa": "U spomen-parku"
+        }
+      },
+      "banatska-dubica-spomenik-palim-borcima-i-zrtvama-f": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno borcima palim za oslobođenje od okupatora 1941-1945.",
+            "en": "Dedicated to fighters who fell for liberation from the occupiers in 1941-1945."
+          }
+        }
+      },
+      "konarevo": {
+        "pre": {
+          "autor": null,
+          "posveta": null
+        },
+        "posle": {
+          "autor": "S. Đorđević",
+          "posveta": "streljanim borcima Čibkovačke čete i izginulim borcima u NOR-u"
+        }
+      },
+      "toponica-spomenik-palim-borcima-3": {
+        "pre": {
+          "opis": null,
+          "godina": "1977"
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          },
+          "godina": "1970"
+        }
+      },
+      "cerova-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "novi-becej": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "Борцима и официрима Црвене армије палим октобра 1944. године у заједничким борбама против фашистичког терора на прелазу Тисе"
+        }
+      },
+      "babin-kal-spomenik-nob": {
+        "pre": {
+          "natpis": null,
+          "adresa": null
+        },
+        "posle": {
+          "natpis": "На овом месту 27. маја 1942. године Сврљишко-нишавски одред водио је борбу против недићеваца којима је нанео тешке губитке.",
+          "adresa": "U centru naselja"
+        }
+      },
+      "brlog-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "kamenovo-spomenik-palim-borcima": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Na platou ispred Doma kulture"
+        }
+      },
+      "ranovac-spomenik-i-cesma-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "stamnica-spomenik-palim-borcima-i-zrtvama-fasistic": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno borcima palim u narodnooslobodilačkom ratu 1941-1945.",
+            "en": "Dedicated to fighters who fell in the People’s Liberation War in 1941-1945."
+          }
+        }
+      },
+      "stari-zednik": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "U parku"
+        }
+      },
+      "novi-zednik-spomenik-palim-borcima-i-zrtvama-fasis": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "U parku"
+        }
+      },
+      "gornja-sanica-spomenik-zrtvama-fasistickog-terora": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Grobnica iz 1961. bila je teško oštećena i sa razbijenom pločom 2017. Obnovljena je sa novim pločama 2023. godine.",
+            "en": "The 1961 grave was badly damaged with a smashed plaque in 2017. It was restored with new plaques in 2023."
+          }
+        }
+      },
+      "gornji-ocaus-spomen-cesma": {
+        "pre": {
+          "posveta": null,
+          "adresa": null
+        },
+        "posle": {
+          "posveta": "palim borcima V kozaračke brigade",
+          "adresa": "Kod osnovne škole"
+        }
+      },
+      "cecava": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Ispred osnovne škole"
+        }
+      },
+      "vlaknica-spomenik-partizanima": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": "Prvoj krajiškoj proleterskoj brigadi"
+        }
+      },
+      "dobrnje-spomen-cesma": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "donja-trnova-spomen-groblje": {
+        "pre": {
+          "godina": null,
+          "opis": null
+        },
+        "posle": {
+          "godina": "1945",
+          "opis": {
+            "sh": "Partizansko groblje nastalo je prvim sahranama 1945. Posmrtni ostaci iz okoline prenošeni su i ponovo sahranjivani od 1960. do 1964.",
+            "en": "The Partisan cemetery began with burials in 1945. Remains from the surrounding area were transferred and reinterred between 1960 and 1964."
+          }
+        }
+      },
+      "strpci-spomenik-palim-borcima-i-zrtvama-fasisticko": {
+        "pre": {
+          "godina": null
+        },
+        "posle": {
+          "godina": "1969"
+        }
+      },
+      "veliki-crljeni-spomen-kosturnica": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "U zajedničkoj grobnici sahranjeni su posmrtni ostaci boraca vojvođanskih brigada poginulih u oktobru.",
+            "en": "The collective grave contains the remains of fighters of the Vojvodina brigades killed in October."
+          }
+        }
+      },
+      "bresje-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "cestin-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "dobra-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "donje-vidovo-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "ilicevo-spomenik-palim-borcima-i-zrtvama-fasistick": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "velebit-spomenik-zrtvama-fasistickog-terora": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "U parku osnovne škole"
+        }
+      },
+      "kiseljevo-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "kolare-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "ljutice-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1914-1918 i 1941-1945.",
+            "en": "Dedicated to those who fell in the liberation wars of 1914-1918 and 1941-1945."
+          }
+        }
+      },
+      "poljanica-spomenik-nob-2": {
+        "pre": {
+          "godina": null,
+          "opis": null
+        },
+        "posle": {
+          "godina": "1967",
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "rudna-glava-spomenik-nob": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "trnjane-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "trnovce-spomenik-palim-borcima": {
+        "pre": {
+          "godina": null
+        },
+        "posle": {
+          "godina": "1966"
+        }
+      },
+      "vrane-spomenik-zrtvama-ratova": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palima u oslobodilačkim ratovima 1912-1918 i 1941-1945.",
+            "en": "Dedicated to the fallen in the liberation wars of 1912-1918 and 1941-1945."
+          }
+        }
+      },
+      "ranilug-spomenik-palim-borcima": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Na platou ispred Doma kulture"
+        }
+      },
+      "marina-kutina-spomenik-palim-borcima": {
+        "pre": {
+          "godina": "1957"
+        },
+        "posle": {
+          "godina": "1955"
+        }
+      },
+      "mliniste-spomen-voz-prve-partizanske-zeljeznicke-p": {
+        "pre": {
+          "koordinate": {
+            "lat": 44.26224,
+            "lng": 16.84728
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.26219,
+            "lng": 16.8474
+          },
+          "priblizno": null
+        }
+      },
+      "tribalj-spomen-plamen": {
+        "pre": {
+          "koordinate": {
+            "lat": 45.2193,
+            "lng": 14.6795
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 45.21959,
+            "lng": 14.6786
+          },
+          "priblizno": null
+        }
+      },
+      "drmeljevo-spomenik-palim-borcima-iv-banijske-i-vii": {
+        "pre": {
+          "koordinate": {
+            "lat": 45.20054,
+            "lng": 15.81304
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 45.20417,
+            "lng": 15.81395
+          },
+          "priblizno": null
+        }
+      },
+      "meljak-spomenik-palim-neznanim-borcima-u-rozancima": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "cucerje-groblje-spomenik-palim-borcima": {
+        "pre": {
+          "koordinate": {
+            "lat": 45.8927965,
+            "lng": 16.0568554
+          },
+          "priblizno": true
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 45.89296,
+            "lng": 16.05721
+          },
+          "priblizno": null
+        }
+      },
+      "konjuh-spomenik-nob": {
+        "pre": {
+          "naziv": "Spomenik NOB",
+          "nazivEn": "WWII Monument",
+          "opis": null,
+          "godina": null,
+          "adresa": null
+        },
+        "posle": {
+          "naziv": "Spomenik borbama na Konjuhu",
+          "nazivEn": "Konjuh Battles Monument",
+          "opis": {
+            "sh": "Posvećeno borbama na Konjuhu i oko njega. Obeležje je postojalo pre 1975; katalog navodi kasniju obnovu i manje popravke oko 2017. godine.",
+            "en": "Dedicated to battles on and around Konjuh. The memorial existed before 1975; the catalogue records a later renovation and minor repairs around 2017."
+          },
+          "godina": "pre 1975",
+          "adresa": "Vrh Konjuha"
+        }
+      },
+      "bosut-spomenik-palim-borcima-i-zrtvama-fasistickog": {
+        "pre": {
+          "slika": "slike/spomenici/bosut-spomenik-palim-borcima-i-zrtvama-fasistickog.webp",
+          "slikaPotpis": "Selo Bosut u Sremu"
+        },
+        "posle": {
+          "slika": "slike/spomenici/bosut-spomenik-palim-borcima-i-zrtvama-fasistickog.webp",
+          "slikaPotpis": "Ant83, Public domain"
+        }
+      },
+      "subotiste-spomenik-palim-partizanima": {
+        "pre": {
+          "slika": "slike/spomenici/subotiste-spomenik-palim-partizanima.webp",
+          "slikaPotpis": "podaci.com"
+        },
+        "posle": {
+          "slika": "slike/spomenici/subotiste-spomenik-palim-partizanima.webp",
+          "slikaPotpis": "Јелена Продановић, CC BY-SA 4.0"
+        }
+      },
+      "bratac-spomenik-borcima-bratackog-odreda-poginulim": {
+        "pre": {
+          "koordinate": {
+            "lat": 43.241271,
+            "lng": 18.221937
+          },
+          "adresa": "Uz put u Trtinama; tačno mesto nije potvrđeno"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.2294,
+            "lng": 18.21646
+          },
+          "adresa": "Uz put u Trtinama"
+        }
+      },
+      "veselinovac-spomenik-zrtvama-fasistickog-terora": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Spomenik u sećanje na 58 žrtava fašističkog terora streljanih u junu 1944. godine.",
+            "en": "Dedicated to 58 victims of fascist terror executed in June 1944."
+          }
+        }
+      }
+    },
+    "pravilo": "Spojeno samo kad je u istom selu iste opštine u svakom izvoru jedno obeležje te vrste, sa istom godinom, autorom ili natpisom, ili kad godine nema u jednom izvoru. Strana knjige Popović–Žuma proverena je prema opštini wiki stranice. Kod razlike do dve godine, odnosno istog autora (Toponica), zadržana je starija godina.",
+    "dokaz": {
+      "ranilug": "Tekst knjige navodi otkrivanje 29. novembra 1951; 1971. u našem zapisu bila je greška pri unosu.",
+      "prijedor": "Skela, Ulica Muharema Suljanovića prolazi oko 150 m od tačke zapisa prijedor-raskovac; ista godina 1974.",
+      "babin-kal": "Obelisk iz 1975. sa natpisom i wiki „Spomenik NOB“ iz 1975. jedino su obeležje sela u svakom izvoru.",
+      "srpski-krstur": "Zapis „Krstur“ iz odeljka za Novi Kneževac je Srpski Krstur; selo ima jedno mesno groblje.",
+      "osm": {
+        "mliniste": "way/1055279559",
+        "brod": "way/167696019",
+        "drvar": "way/1021403257",
+        "previja": "way/1074758563",
+        "kalinovik": "way/1554798043",
+        "kljuc": "way/1052976789",
+        "dubica": "way/221577687",
+        "crkveno": "way/1429957983",
+        "konjodor": "way/304445504",
+        "curug": "way/764211366",
+        "simanovci": "way/258857552",
+        "plandiste": "way/1559058487",
+        "sopot": "way/182052369",
+        "babe": "way/977621567",
+        "viskovo": "way/150607145",
+        "krstur": "way/645004876",
+        "tribalj": "way/457496634",
+        "drmeljevo": "way/1267208531",
+        "rozanci": "way/407670696",
+        "cucerje": "way/104539313"
+      },
+      "veselinovac": "Katalog navodi adresu Veselinovac, a wiki u tom zaseoku ima jedan spomenik žrtvama fašističkog terora.",
+      "konjuh": "Katalog navodi vrh Konjuha; tačka na mapi je kod vrha i jedino je obeležje na njemu.",
+      "predeli": "Imena sa karte: Alija i Talambas su vrhovi (tačno); Trtine, Karaula, Stevanske livade, Širina, Igoče i Ivovac su zaseoci ili predeli."
+    },
+    "dilema": {
+      "ljig": "Spomenik borcima ljiškog sreza (1951) i Spomenik žrtvama fašizma (1951) mogu biti isti; posvete se razlikuju, nisu spojeni.",
+      "drugovac": "Spomenik palim Drugovčanima i Spomenik žrtvama četničkog masakra, oba 1946; nisu spojeni.",
+      "sanad": "Isti autor Imre Dević, 1958. i 1968; nisu spojeni.",
+      "jasenovo": "Knjiga govori o Jasenovu kod Nove Varoši, zapis na mapi je Jasenovo kod Bele Crkve.",
+      "kovacevac, bosnjane, golubovac, batusa": "Strana knjige ne odgovara opštini wiki stranice; nisu isti.",
+      "rakov-dol": "Zapis „Spomenik NOB“ iz 1955. (wiki) može biti piramida na Talambasu ili na Čuki; nije spojen.",
+      "sikole": "Spomen-pojata može biti deo spomen-doma i muzeja na Stevanskim livadama; nije spojena."
+    }
+  },
+  {
+    "odluka": "arhivirani-zatvoreni-muzeji-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Trajno zatvoreni muzeji i spomen-domovi na čijem mestu nema šta da se vidi sklonjeni su u arhivu (korisnik, 2026-12-26: ono što putnici ne mogu obići nema smisla na mapi).",
+    "izvori": [
+      "https://mdc.s20.novena.hr/files/pdf/Izvjesca/2025/Galerija-umjetnina_2025.pdf",
+      "https://mgk.hr/wp-content/uploads/2025/12/2025_PLAN-RADA-I-RAZVITKA-MGK-2026-2030_potpisan.pdf",
+      "https://www.academia.edu/49450889/Sje%C4%87anje_je_borba_Spomen_obilje%C5%BEja_Narodnooslobodila%C4%8Dke_borbe_i_revolucionarnog_pokreta_na_podru%C4%8Dju_grada_Zagreba",
+      "https://www.spomenicinob.info/tuzla",
+      "https://www.spomenicinob.info/zvornik",
+      "https://www.unipu.hr/images/50020370/2SnK.pdf"
+    ],
+    "arhivirano": [
+      "split-muzej-narodne-revolucije",
+      "zagreb-dubrava-muzej-v-zemaljske-konferencije",
+      "zagreb-memorijalni-muzej-prve-konferencije-kp-hrva",
+      "vukmanic-muzej-porodice-ribar",
+      "veliko-trojstvo-spomen-muzej-josipa-broza-tita",
+      "plane-spomen-dom",
+      "drinjaca-spomen-dom-drugog-majevickog-udarnog-bata"
+    ],
+    "dokaz": {
+      "split-muzej-narodne-revolucije": "Muzej više ne postoji; u zgradi je Galerija umjetnina.",
+      "zagreb-dubrava-muzej-v-zemaljske-konferencije": "Muzej više ne radi, a spomen-ploča je uklonjena.",
+      "zagreb-memorijalni-muzej-prve-konferencije-kp-hrva": "Muzej je zatvoren devedesetih, a spomen-ploča je uklonjena.",
+      "vukmanic-muzej-porodice-ribar": "Građa je uništena ili opljačkana 1991-1995, a kuća nije locirana.",
+      "veliko-trojstvo-spomen-muzej-josipa-broza-tita": "Postavka je zatvorena 1992. i preneta u Bjelovar, a kuća nije tačno locirana.",
+      "plane-spomen-dom": "Dom više nije u funkciji; spomenik pored njega ostaje na mapi.",
+      "drinjaca-spomen-dom-drugog-majevickog-udarnog-bata": "Dom se više ne koristi kao spomen-dom; kosturnica pored njega ostaje na mapi."
+    }
+  },
+  {
+    "odluka": "obelezja-mesta-dopuna-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Tačno mesto za još četiri obeležja: Drinić (škola), Obudovac (mesna zajednica), Dalj (glavna ulica) i Arkanj kod Kovilja (pored čarde).",
+    "izvori": [
+      "https://www.openstreetmap.org/node/10921289344",
+      "https://www.openstreetmap.org/node/3014645492",
+      "https://www.spomenicinob.info/petrovac",
+      "https://www.spomenicinob.info/samac"
+    ],
+    "saSpiska": {
+      "drinic-spomenik-na-mjestu-formiranja-xii-krajiske": {
+        "id": "drinic-spomenik-na-mjestu-formiranja-xii-krajiske",
+        "mesto": "Drinić",
+        "naziv": "Spomenik formiranju XII krajiške brigade",
+        "nazivEn": "XII Krajina Brigade Formation Monument",
+        "opis": {
+          "sh": "Obeležava mesto formiranja XII krajiške brigade.",
+          "en": "Dedicated to site of formation of the XII Krajina Brigade."
+        },
+        "godina": "pre 1986",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Elementary school (former)"
+      },
+      "obudovac-spomenik-palim-borcima-i-zrtvama-fasistic": {
+        "id": "obudovac-spomenik-palim-borcima-i-zrtvama-fasistic",
+        "mesto": "Obudovac",
+        "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+        "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
+        "godina": "1953",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Kod zgrade mesne zajednice",
+        "opis": {
+          "sh": "Posvećeno palim borcima i žrtvama fašističkog terora. Prvobitni spomenik iz 1953. projektovao je Slavko Đojić i izveo Marko Mašić; 1963. zamenjen je novim obeležjem kod zgrade mesne zajednice.",
+          "en": "Dedicated to fallen fighters and victims of fascist terror. Slavko Đojić designed and Marko Mašić built the original 1953 monument; it was replaced in 1963 by a new memorial at the local community office."
+        }
+      }
+    },
+    "izmene": {
+      "drinic-spomenik-na-mjestu-formiranja-xii-krajiske": {
+        "pre": {
+          "adresa": "Elementary school (former)"
+        },
+        "posle": {
+          "adresa": "Kod nekadašnje osnovne škole"
+        }
+      },
+      "obudovac-spomenik-palim-borcima-i-zrtvama-fasistic": {
+        "pre": {},
+        "posle": {}
+      },
+      "dalj-spomenik-palim-borcima": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      },
+      "kovilj-spomenik-nob": {
+        "pre": {
+          "priblizno": true
+        },
+        "posle": {
+          "priblizno": null
+        }
+      }
+    },
+    "dokaz": {
+      "dalj": "Adresa iz knjige (glavna ulica, ispred trgovine) i spomenik na karti 30 m od trgovine se poklapaju.",
+      "kovilj": "Izvor opisuje mesto pored čarde „Na kraj sveta“, a tačka je kod nje."
+    }
   }
 ]

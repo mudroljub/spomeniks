@@ -30,7 +30,8 @@ Memorijal bez imena u OSM-u je kandidat; postaje potvrda tek kad se slaže sa op
 
 - Tačno: ispred poznate škole ili kućnog broja, mali trg ili park, raskrsnica iz opisa.
 - `priblizno`: grobnica u groblju čiji položaj nije poznat (sredina groblja), broj koji nije u OSM-u, krug fabrike.
-- Zatvoren muzej u postojećoj zgradi ide na mapu sa `zatvoren`. Ako zgrada možda više ne stoji, zapis ostaje bez lokacije, sa kućnom tačkom u evidenciji odluka.
+- Spomenik u kasarni ostaje na mapi: postoji i neko može da dođe do njega; ograničen pristup nije razlog za arhivu (korisnik, 2026-12-26).
+- Zatvoren muzej ide na mapu sa `zatvoren` samo ako će se ponovo otvoriti ili na mestu ima šta da se vidi (ploča, bista, mozaik, čuvena kuća); trajno zatvoren bez toga ide u arhivu, jer ga putnik ne može obići (korisnik, 2026-12-26). Ako zgrada možda više ne stoji, zapis ostaje bez lokacije, sa kućnom tačkom u evidenciji odluka.
 
 ## 5. Slike
 

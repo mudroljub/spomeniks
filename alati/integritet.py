@@ -138,8 +138,6 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('jasenovac-museum', 'jasenovac-mrtvi-logoras'),
     ('maoca-spomenik-na-mjestu-smrti-arifa-dervisevica', 'maoca-spomenik-zarobljavanju-768-pripadnika-divizi'),
     ('srpski-krstur-spomenik-palim-borcima', 'srpski-krstur-spomenik-palim-crvenoarmejcima'),
-    ('drinjaca-spomen-kosturnica', 'drinjaca-spomen-dom-drugog-majevickog-udarnog-bata'),
-    ('plane-spomen-dom', 'plane-spomenik-palim-borcima-nor-a'),
     # Zasebne skulpture potvrđene fotografijama i OSM-om u žetvi Hronologije 18.10.2026.
     ('bajina-basta', 'bajina-basta-spomenik-palim-borcima'),
     ('uzice-national-museum', 'uzice-spomenik-poginulima-u-fabrici-oruzja'),
@@ -394,7 +392,13 @@ CELINE_NA_ISTOM_MESTU = [
     ('negotin-spomen-kosturnica', 'negotin-bista-vere-radosavljevic-nade', 'negotin-bista-ljubomira-nesica', 'negotin-bista-branka-perica'),
     ('rabrovo-spomenik-palim-borcima-i-zrtvama-fasistick', 'rabrovo-bista-vojislava-bogdanovica', 'rabrovo-bista-boska-vrebalova'),
     ('crnce-spomen-park', 'crnce-bista-mladena-milenkovica'),
+    # Stela streljanima stoji u spomen-parku, odluke.json#lociranje-bar-spomen-park-2026-12-26
+    ('bar-spomen-park-logorasima', 'bar-spomenik-nob'),
     ('bijeljina-bista-hamze-hamzica-2', 'bijeljina-bista-vase-jovica-popca', 'bijeljina-bista-mesuda-mujkica', 'bijeljina-bista-mije-kerosevica-guje'),
+    # Isti park ili dvorište, odluke.json#obelezja-duplikati-i-mesta-2026-12-26
+    ('dubica-bista-nikole-radulovica', 'dubica-bista-boska-siljegovica', 'dubica-bista-skendera-kulenovica', 'dubica-bista-stojana-grujicica', 'dubica-bista-nikole-luketica', 'dubica-bista-milana-premasunca', 'dubica-bista-milana-pilipovica', 'dubica-bista-avde-cuka', 'dubica-bista-franje-kluza', 'dubica-bista-fadila-serica', 'dubica-bista-jove-bijelica', 'dubica-spomenik-miru'),
+    ('gornja-tuzla-spomenik-palim-borcima-nor-a', 'gornja-tuzla-bista-abdurahmana-saracevica-ace'),
+    ('tribalj', 'tribalj-spomen-plamen'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 cir = re.compile('[Ѐ-ӿ]')
