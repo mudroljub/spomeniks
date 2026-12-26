@@ -15268,5 +15268,70 @@
     "stanje": "zatvoren",
     "vrsta": "muzej",
     "drzava": "Croatia"
+  },
+  {
+    "id": "stolice-partizanski-kurir",
+    "koordinate": {
+      "lat": 44.40342,
+      "lng": 19.32149
+    },
+    "priblizno": true,
+    "mesto": "Brštica",
+    "adresa": "Pored Istorijske kuće",
+    "wiki": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BA%D1%83%D0%BB%D0%BF%D1%82%D1%83%D1%80%D0%B0_%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B8_%D0%BA%D1%83%D1%80%D0%B8%D1%80",
+    "slika": "slike/arhiva/stolice-partizanski-kurir.webp",
+    "slikaOdnos": 0.6,
+    "slikaPotpis": "Pinki, CC0",
+    "naziv": "Partizanski kurir",
+    "godina": "1954",
+    "autor": "Stevan Bodnarov",
+    "posveta": "Savetovanju u Stolicama 26. septembra 1941.",
+    "stanje": "uklonjen",
+    "vrsta": "statua",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "stolice-spomenik-titu-vrhovnom-komandantu",
+    "mesto": "Brštica",
+    "adresa": "Spomen-kompleks Stolice",
+    "naziv": "Spomenik Titu — vrhovnom komandantu",
+    "godina": "1981",
+    "autor": "Antun Augustinčić",
+    "stanje": "uklonjen",
+    "vrsta": "statua",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "zezevica-spomen-grobnica",
+    "koordinate": {
+      "lat": 43.44784,
+      "lng": 16.94832
+    },
+    "priblizno": true,
+    "mesto": "Žeževica",
+    "naziv": "Spomen-grobnica",
+    "nazivEn": "Memorial Tomb",
+    "natpis": "U ovoj grobnici sahranjeno je 13 palih boraca NOR-a, koji dadoše svoje živote za slobodu domovine",
+    "stanje": "rusevine",
+    "vrsta": "spomen-groblje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "cacinci-spomen-grobnica",
+    "koordinate": {
+      "lat": 45.60027,
+      "lng": 17.87409
+    },
+    "priblizno": true,
+    "mesto": "Čačinci",
+    "naziv": "Spomen-grobnica",
+    "nazivEn": "Memorial Tomb",
+    "opis": {
+      "sh": "Zajednička grobnica 35 boraca Podravskog bataljona.",
+      "en": "Common grave of 35 fighters of the Podravina Battalion."
+    },
+    "stanje": "rusevine",
+    "vrsta": "spomen-groblje",
+    "drzava": "Croatia"
   }
 ]
