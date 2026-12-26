@@ -7,7 +7,7 @@ import {t, nazivDrzave} from '../utils/jezik.js'
 import {nivoiVaznosti, pripadaVrsti} from '../utils/vaznost.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
 
-const podrazumevano = {stanje: ['postoji', 'rusevine']}
+const podrazumevano = {stanje: ['postoji', 'rusevine'], period: ['yu', 'postYu']}
 
 const pocetniIzbor = grupe => Object.fromEntries(grupe.map(g => [g.kljuc, new Set(podrazumevano[g.kljuc])]))
 
@@ -19,8 +19,8 @@ const praviGrupe = (drzave, autori) => [
   {kljuc: 'tip', naziv: t('grupaVrste'), opcije: Object.fromEntries(nivoiVaznosti.map(o => [o, t(o)])),
     vrednosti: s => nivoiVaznosti.filter(o => pripadaVrsti(s, o)), znak: o => znakVrste(o, razmeraZnaka),
     opisi: t('opisiVrsta'), naslovOpisa: t('objasnjenjaVrsta')},
-  {kljuc: 'period', naziv: t('grupaPeriod'), opcije: {postYu: t('postYu')},
-    vrednosti: s => postYu(s) ? ['postYu'] : []},
+  {kljuc: 'period', naziv: t('grupaPeriod'), opcije: {yu: t('yu'), postYu: t('postYu')},
+    vrednosti: s => [postYu(s) ? 'postYu' : 'yu']},
   {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, a])) }, padajuci: true,
     vrednosti: autoriSpomenika},
   {kljuc: 'stanje', naziv: t('grupaStanje'), opcije: {postoji: t('postoji'), rusevine: t('rusevine'), nestao: t('uklonjen')},

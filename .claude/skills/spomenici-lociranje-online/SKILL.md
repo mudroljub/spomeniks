@@ -38,11 +38,15 @@ Spomenik se retko opisuje sam; o njemu piše ono čemu je posvećen. Redom:
 
 ## Od teksta do tačke
 
+- Pre mreže uporedi opis sa tačnim zapisima iz istog sela, i kad se zovu uopšteno („Spomenik NOB“): ista godina, autor ili stavka kataloga znači duplikat, a „u partizanskom groblju“ ili „kod spomenika“ preuzima već potvrđenu tačku. Isto ime groblja nije dovoljno: Dubica ima dve kosturnice iz 1953, na pravoslavnom i na muslimanskom groblju.
+- Za celu državu skini jednim Overpass upitom škole, domove, opštine, biblioteke, parkove, crkve i naselja, pa upari lokalno; Google mape koristi samo za ustanove kojih nema na OSM-u. Vrati na mapu samo ono što katalog vodi kao postojeće („Still exists: Yes“).
 - Opis mesta se pretvara u objekat: škola, dom, crkva, groblje, raskršće, zaselak — jedan zbirni Overpass upit za sve stavke, zatim Nominatim za adresu.
 - Ulica u prisvojnom obliku je ista ulica kao zvanični naziv u genitivu (korisnik, 2026-11-09): „Visarionova 3“ je Episkopa Visariona 3, „Pupinova“ Bulevar Mihajla Pupina. Kad Nominatim ne nađe prisvojni oblik, traži osnovu imena (sa titulom ili imenom i prezimenom) i ne beleži to kao dilemu.
 - Fotografija: GPS iz metapodataka (skil žetve) i poređenje sa Street View-om/Google fotografijama mesta.
 - Tačka je tačna kad opis jednoznačno pokazuje na jedan objekat; inače se zapis samo pomera bliže i `priblizno` ostaje.
 - Za potvrđen konkretan predmet u lociranom malom parku ili današnjoj ustanovi primeni [važeći kriterijum preciznosti](../spomenici-zetva/references/lociranje-i-stanje.md#prioritet-i-potvrda-tačke): pojedinačno podnožje nije uslov. Veliki park traži uži položaj. Bliski markeri zahtevaju proveru različitih predmeta; izuzetak integriteta ne potvrđuje lokaciju drugog zapisa niti opravdava spajanje po blizini.
+- Školu, dom ili ambulantu iz opisa koje OSM nema traži na Google mapama po selu. Prihvati samo ustanovu sa imenom iz opisa ili jedinu u tom selu, i proveri kom selu pripada: najbliži rezultat često je u susednom.
+- Pre spajanja po istom mestu i godini pretraži oba ID-ja u `data/provere/slucajevi.json` i `lociranje.json`: par je možda već ispitan i razdvojen.
 - Svaki trag, i neuspeh sa razlogom, upiši u `data/provere/odluke.json`, da se sledeći put ne ponavlja.
 
 ## Prinos

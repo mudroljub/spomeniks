@@ -108,8 +108,8 @@
     "oblast": "Srbija — republički obuhvat",
     "naziv": "RZZSK: Centralni registar i digitalna izdanja / Saopštenja; nasledje.gov.rs",
     "status": "delimično",
-    "obradjeno": "Registar i spiskovi slika i odluka na nasledje.gov.rs upoređeni.",
-    "ostaje": "Sadržaji izdanja; heritage.gov.rs i aplikacija nasledje.gov.rs nisu radili 22.10.",
+    "obradjeno": "Registar i spiskovi slika i odluka na nasledje.gov.rs upoređeni; strane kuća heroja bez tačne lokacije pročitane 26.12.2026.",
+    "ostaje": "Sadržaji izdanja. Strana spomenika na nasledje.gov.rs daje zvaničnu tačku, ali pretrage nema: broj strane daju članci na sr.wikipediji, a sajt traži pauzu od 120 s.",
     "linkovi": [
       {
         "naziv": "Centralni registar",
@@ -126,7 +126,8 @@
     ],
     "dokazi": [
       "odluke.json#rs-registar-kuce-narodnih-heroja-2026-10-22",
-      "odluke.json#rs-nasledje-glavne-slike-kuce-heroja-2026-10-22"
+      "odluke.json#rs-nasledje-glavne-slike-kuce-heroja-2026-10-22",
+      "odluke.json#zavodi-i-registri-2026-12-26"
     ]
   },
   {
@@ -586,7 +587,7 @@
     "oblast": "Kosovo",
     "naziv": "MKRS, službeni indeks lista kulturne baštine pod privremenom zaštitom",
     "status": "nije obrađeno",
-    "obradjeno": "Pristup vraća 403; NOB katalog nije pribavljen.",
+    "obradjeno": "Nedostupno: mkrs-ks.org vraća 403, a cons.rks-gov.net je u izradi (26.12.2026).",
     "ostaje": "Otvorena praznina: javni primerci kod regionalnih ustanova i opština.",
     "linkovi": [
       {
@@ -772,10 +773,14 @@
   {
     "grupa": "Registri i OSM",
     "naziv": "S. Makedonija, registar UZKN (PDF, nov. 2024; spisak na mk.wikipedia)",
-    "status": "delimično",
-    "obradjeno": "Preko wiki spiska",
-    "ostaje": "Tačno mesto za Butel, Veles, Gostivar, Kozle i Glumovo. Server nije odgovarao 25.12.2026.",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo registar (131 strana), sve NOB stavke.",
+    "ostaje": "Bez adrese: Butel, Glumovo, Kozle, kuća NOO u Kičevu, spomenik palim borcima u ulici Ilindenskoj u Skoplju. Zvanični server ne odgovara; čitati kopiju iz arhive.",
     "linkovi": [
+      {
+        "naziv": "kopija PDF-a u Internet Archive",
+        "url": "https://web.archive.org/web/20241227112456/http://uzkn.gov.mk/mk/wp-content/uploads/2024/11/REGISTRIRANO-NEDVIZNO-KULTURNO-NASLEDSTVO-2024-za-web-%D1%84%D0%B8%D0%BD%D0%B0%D0%BB.pdf"
+      },
       {
         "naziv": "PDF, nov. 2024",
         "url": "http://uzkn.gov.mk/mk/wp-content/uploads/2024/11/REGISTRIRANO-NEDVIZNO-KULTURNO-NASLEDSTVO-2024-za-web-%D1%84%D0%B8%D0%BD%D0%B0%D0%BB.pdf"
@@ -786,7 +791,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#uzkn-registar-makedonija"
+      "odluke.json#uzkn-registar-makedonija",
+      "odluke.json#zavodi-i-registri-2026-12-26"
     ]
   },
   {
@@ -1851,7 +1857,7 @@
     "grupa": "Crna Gora",
     "naziv": "Registar spomen-obilježja Podgorice, knjiga II (2015–2018), `http://stari.podgorica.me/wp-content/uploads/2018/12/REGISTAR-spomen-obilje%C5%BEja-knjiga-II_2015-18.-g..pdf`",
     "status": "nije obrađeno",
-    "obradjeno": "Nedostupno: gradski server ne odgovara, u Internet Archive nema kopije (24. i 25.12.2026).",
+    "obradjeno": "Nedostupno: stari gradski domen više ne postoji, na novom sajtu knjige nema, u Internet Archive nema kopije (26.12.2026).",
     "ostaje": "Kopija knjige od Glavnog grada; ne probati ponovo bez nove adrese."
   },
   {
@@ -2342,14 +2348,20 @@
     "oblast": "Srbija — Vojvodina",
     "naziv": "Novosadski katalog ZIMUS (`pretraga.zzzskgns.rs/zimus/index.php`)",
     "status": "zatvoreno",
-    "obradjeno": "Nedostupno: petlja preusmeravanja."
+    "obradjeno": "Nedostupno: petlja preusmeravanja (i 26.12.2026)."
   },
   {
     "grupa": "Stručne evidencije",
     "oblast": "Srbija — Beograd",
     "naziv": "`beogradskonasledje.rs/kd/zavod/`",
     "status": "zatvoreno",
-    "obradjeno": "Nedostupno: postoji samo u Internet arhivi."
+    "obradjeno": "Sajt ponovo radi; spiskovi svih 17 opština pregledani 26.12.2026, bez novih NOB spomenika.",
+    "linkovi": [
+      {
+        "naziv": "beogradskonasledje.rs",
+        "url": "https://beogradskonasledje.rs/"
+      }
+    ]
   },
   {
     "grupa": "Stručne evidencije",
@@ -2357,6 +2369,103 @@
     "naziv": "Baza NOB/NOR/OOR Fonda memorijala",
     "status": "zatvoreno",
     "obradjeno": "Javni kartoni nisu nađeni; bazu pominje samo izveštaj Fonda."
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — Braničevo i Podunavlje",
+    "naziv": "Zavod za zaštitu spomenika kulture Smederevo, karta i strane spomenika",
+    "status": "zatvoreno",
+    "obradjeno": "Sve NOB stavke; karta daje zvanične tačke.",
+    "linkovi": [
+      {
+        "naziv": "spomenicikulture.rs",
+        "url": "https://spomenicikulture.rs/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zavodi-i-registri-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — Šumadija i Pomoravlje",
+    "naziv": "Zavod za zaštitu spomenika kulture Kragujevac, spiskovi po opštinama",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 12 opština; opisi i fotografije, bez tačaka.",
+    "linkovi": [
+      {
+        "naziv": "kulturnonasledje.com",
+        "url": "https://www.kulturnonasledje.com/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zavodi-i-registri-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — zapadna Srbija",
+    "naziv": "Zavod za zaštitu spomenika kulture Kraljevo, spisak spomenika",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo spisak; sve NOB stavke smo već imali.",
+    "linkovi": [
+      {
+        "naziv": "zzskv.rs",
+        "url": "https://zzskv.rs/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zavodi-i-registri-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — Kolubara i Mačva",
+    "naziv": "Zavod za zaštitu spomenika kulture Valjevo",
+    "status": "zatvoreno",
+    "obradjeno": "Sajt pregledan; samo vest o obnovi spomenika u Krniću 2018.",
+    "linkovi": [
+      {
+        "naziv": "vaza.co.rs",
+        "url": "https://vaza.co.rs/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zavodi-i-registri-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Severna Makedonija",
+    "naziv": "zkn.mk, katalog zaštićenog nasleđa sa kartama (Ohrid, Štip, Kočani)",
+    "status": "zatvoreno",
+    "obradjeno": "Sve tri karte; tačke za tri kuće narodnih heroja u Štipu.",
+    "linkovi": [
+      {
+        "naziv": "zkn.mk",
+        "url": "https://zkn.mk/zkn-mapa.html"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zavodi-i-registri-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — republički obuhvat",
+    "naziv": "Vikipedija na srpskom, spiskovi spomenika kulture po okruzima",
+    "status": "zatvoreno",
+    "obradjeno": "Svi okruzi, NOB stavke upoređene sa mapom.",
+    "ostaje": "Tačke greše i do 2 km; za tačnu lokaciju tražiti stranu na nasledje.gov.rs ili kućni broj.",
+    "linkovi": [
+      {
+        "naziv": "spisak",
+        "url": "https://sr.wikipedia.org/wiki/Списак_споменика_културе_у_Србији"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#zavodi-i-registri-2026-12-26"
+    ]
   },
   {
     "grupa": "Prolazi dopune",
@@ -3183,5 +3292,113 @@
         "url": "https://ccn-images.hr/ccn/category/spomenici-nob-a/"
       }
     ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "oblast": "Severna Makedonija",
+    "naziv": "Commons kategorija „Busts in North Macedonia“",
+    "status": "delimično",
+    "obradjeno": "Svih 328 fotografija iz kategorije i 15 gradskih potkategorija upoređeno sa zapisima; dodate biste koje su nedostajale.",
+    "ostaje": "Biste bez čitljivog imena u parku u Resenu i u Vinici; Ana Pockova u Parku Javor (grad nije naveden).",
+    "linkovi": [
+      {
+        "naziv": "Busts in North Macedonia",
+        "url": "https://commons.wikimedia.org/wiki/Category:Busts_in_North_Macedonia"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lokalni-izvori-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Severna Makedonija",
+    "naziv": "Opština Kavadarci: spomenici i spomen-obeležja",
+    "status": "delimično",
+    "obradjeno": "Ceo popis upoređen; upisane biste sa tačnim dvorištem škole ili kuće.",
+    "ostaje": "Biste i spomenici navedeni samo po selu: Vozarci, Sopot, Bohula, Marena, Bojančište, Stragovo, Garnikovo, Palikura.",
+    "linkovi": [
+      {
+        "naziv": "Popis opštine Kavadarci",
+        "url": "https://kavadarci.gov.mk/en/node/3545"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lokalni-izvori-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Srbija",
+    "naziv": "Opština Rakovica: spomenici po mesnim zajednicama",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo popis upoređen sa zapisima; dodata dva obeležja, jedno locirano i jedan duplikat spojen.",
+    "linkovi": [
+      {
+        "naziv": "Popis opštine Rakovica",
+        "url": "https://rakovica.rs/o-rakovici/znamenitosti/spomenici-i-spomen-ploce/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lokalni-izvori-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Hrvatska",
+    "naziv": "Prostorni plan Vojnića (Službeni glasnik 8/2015)",
+    "status": "zatvoreno",
+    "obradjeno": "Popis memorijalnih objekata upoređen; dva nova sa spiskom samo po selu.",
+    "linkovi": [
+      {
+        "naziv": "Službeni glasnik Općine Vojnić",
+        "url": "https://vojnic.hr/wp-content/uploads/2020/10/Sluzbeni-glasnik-Opcine-Vojnic-br.-8-2015.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lokalni-izvori-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Hrvatska",
+    "naziv": "Igor Mrkalj: Spomenici NOR-a Gline i glinskog kraja",
+    "status": "delimično",
+    "obradjeno": "Upoređeni spomenici i biste sa autorima i godinama; uklonjene biste dodate u arhivu.",
+    "ostaje": "Željeznička stanica u Glini (1961), spomenik zakletve na Čavić-brdu (1957) i grob Jose Marjanovića u Velikoj Solini (1952).",
+    "linkovi": [
+      {
+        "naziv": "Mrkalj, PDF",
+        "url": "https://mab.hr/wp-content/uploads/2025/07/Igor_Mrkalj_-_Spomenici_NOR-a_Gline_i_glinskog_kraja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lokalni-izvori-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Bosna i Hercegovina",
+    "naziv": "Zakon Brčko distrikta sa popisom spomenika",
+    "status": "zatvoreno",
+    "obradjeno": "Popis upoređen; locirani Bukvik i dve ploče u Ražljevu.",
+    "linkovi": [
+      {
+        "naziv": "Skupština Brčko distrikta",
+        "url": "https://skupstinabd.ba/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lokalni-izvori-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Srbija i Bosna i Hercegovina",
+    "naziv": "Lokalni popisi dostupni samo u štampi ili preko ustanova",
+    "status": "nije obrađeno",
+    "obradjeno": "Pronađeni samo podaci o izdanjima.",
+    "ostaje": "Leskovac (Zavod Niš i Narodni muzej), Spomenici NOR-a opštine Modriča (2017), Biljezi slobode (Gračanica 1985), Srbac (2014), Živinice (1987).",
+    "linkovi": []
   }
 ]

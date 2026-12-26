@@ -511,14 +511,22 @@ test('filter po vrsti suzi spomenike', async () => {
   assert.ok(Number(await sacekaj(BROJ, 'broj posle filtera')) > 0)
 })
 
-test('filter post-yu ostavlja samo spomenike podignute posle 1991', async () => {
+test('yu i post-yu su na početku uključeni, a isključen period se sakriva', async () => {
   await otvori()
   const pretraga = "document.querySelector('polje-pretraga')"
   await sacekaj(`${pretraga}.stavke?.some(x => x.spomenik.id === 'banja-luka-spomenik-topola-uzasa' && x.spomenik.godina)`, 'detalji spomenika')
   const uRezultatu = id => `${pretraga}.filteri.uRezultatu(${pretraga}.stavke.find(x => x.spomenik.id === '${id}').spomenik)`
-  assert.deepEqual(await izvrsi(`[${uRezultatu('banja-luka-spomenik-topola-uzasa')}, ${uRezultatu('kozara')}]`), [true, true])
-  await izvrsi(`${pretraga}.filteri.izaberi('period', 'postYu')`)
-  assert.deepEqual(await izvrsi(`[${uRezultatu('banja-luka-spomenik-topola-uzasa')}, ${uRezultatu('kozara')}]`), [true, false])
+  await izvrsi(`${pretraga}.filteri.otvori()`)
+  const cip = opcija => `${pretraga}.filteri.sadrzaj.querySelector('.cip[data-grupa="period"][data-opcija="${opcija}"]')`
+  const stanje = () => izvrsi(`[${uRezultatu('banja-luka-spomenik-topola-uzasa')}, ${uRezultatu('kozara')},
+    [...${pretraga}.filteri.sadrzaj.querySelectorAll('.cip[data-grupa="period"][aria-pressed="true"]')].map(c => c.dataset.opcija).join()]`)
+  const bezGodine = () => izvrsi(`${pretraga}.stavke.some(x => !x.spomenik.godina && ${pretraga}.filteri.uRezultatu(x.spomenik))`)
+  const aktivnih = () => izvrsi(`${pretraga}.filteri.brojAktivnih()`)
+  assert.deepEqual([await stanje(), await bezGodine(), await aktivnih()], [[true, true, 'yu,postYu'], true, 0])
+  await izvrsi(`${cip('yu')}.click()`)
+  assert.deepEqual([await stanje(), await bezGodine(), await aktivnih()], [[true, false, 'postYu'], false, 1])
+  await izvrsi(`${cip('yu')}.click(); ${cip('postYu')}.click()`)
+  assert.deepEqual([await stanje(), await bezGodine()], [[false, true, 'yu'], true])
 })
 
 test('spomenik dodat u rutu daje Google link', async () => {

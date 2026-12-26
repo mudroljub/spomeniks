@@ -139,7 +139,7 @@ export interface SpomenikBezLokacije extends Omit<Spomenik, 'koordinate'> {
   kandidati?: Kandidat[]
 }
 
-/** data/van-mape/arhiva.json: zapis koji aplikacija ne prikazuje: uklonjen, a nije istaknut, spomen-park, muzej ni spomenik, ili srušen i neistaknut bez tačne tačke.
+/** data/van-mape/arhiva.json: zapis koji aplikacija ne prikazuje: uklonjen, a nije istaknut, spomen-park, muzej ni spomenik, srušen i neistaknut bez tačne tačke, ili prenamenjen tako da od NOB obeležja nije ostalo ništa.
  * Isti `id` i polja kao Spomenik ili SpomenikBezLokacije, uz obavezno `stanje`; `slika` je u "slike/arhiva/<id>.webp". */
 export type SpomenikArhive = (Spomenik | SpomenikBezLokacije) & {stanje: Stanje}
 
