@@ -1,8 +1,5 @@
 // @ts-check
-import {jezik, t} from './jezik.js'
-import {escapeHtml} from './helpers.js'
-
-const godinaSnimka = godina => jezik === 'en' ? godina.replace('-ih', 's') : godina
+import {t} from './jezik.js'
 
 export const upravljajPanelom = (panel, zatvori, naziv, dugme) => {
   panel.tabIndex = -1
@@ -92,7 +89,7 @@ export const stilPoredjenja = `
  * @param {number} izabrana */
 export const prekidacSlika = (slike, izabrana) => slike.length < 2 ? '' : `
   <div class="poredjenje" role="group" aria-label="${t('poredjenjeSlika')}">
-    ${slike.map(({kada, godina}, i) => `<button data-slika="${i}" aria-pressed="${i === izabrana}">${t(kada)}${godina ? ` (${escapeHtml(godinaSnimka(godina))})` : ''}</button>`).join('')}
+    ${slike.map(({kada}, i) => `<button data-slika="${i}" aria-pressed="${i === izabrana}">${t(kada)}</button>`).join('')}
   </div>
 `
 

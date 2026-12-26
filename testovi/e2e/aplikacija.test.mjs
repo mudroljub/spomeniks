@@ -511,6 +511,16 @@ test('filter po vrsti suzi spomenike', async () => {
   assert.ok(Number(await sacekaj(BROJ, 'broj posle filtera')) > 0)
 })
 
+test('filter post-yu ostavlja samo spomenike podignute posle 1991', async () => {
+  await otvori()
+  const pretraga = "document.querySelector('polje-pretraga')"
+  await sacekaj(`${pretraga}.stavke?.some(x => x.spomenik.id === 'banja-luka-spomenik-topola-uzasa' && x.spomenik.godina)`, 'detalji spomenika')
+  const uRezultatu = id => `${pretraga}.filteri.uRezultatu(${pretraga}.stavke.find(x => x.spomenik.id === '${id}').spomenik)`
+  assert.deepEqual(await izvrsi(`[${uRezultatu('banja-luka-spomenik-topola-uzasa')}, ${uRezultatu('kozara')}]`), [true, true])
+  await izvrsi(`${pretraga}.filteri.izaberi('period', 'postYu')`)
+  assert.deepEqual(await izvrsi(`[${uRezultatu('banja-luka-spomenik-topola-uzasa')}, ${uRezultatu('kozara')}]`), [true, false])
+})
+
 test('spomenik dodat u rutu daje Google link', async () => {
   await otvori('#banja-luka-maslesa')
   await sacekaj("document.querySelector('detalji-spomenika').shadowRoot.querySelector('#ruta')", 'dugme za rutu')

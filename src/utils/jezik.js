@@ -91,6 +91,8 @@ const tekstovi = {
   priblizno: {sh: 'Bez tačne lokacije', en: 'No exact location'},
   grupaPoseta: {sh: 'Moje posete', en: 'My visits'},
   grupaDrzava: {sh: 'Država', en: 'Country'},
+  grupaPeriod: {sh: 'Period', en: 'Period'},
+  postYu: {sh: 'Post-yu', en: 'Post-Yugoslav'},
   grupaAutor: {sh: 'Autor', en: 'Artist'},
   autori: {sh: 'Autori', en: 'Artists'},
   posveta: {sh: 'Posvećeno', en: 'Dedicated to'},

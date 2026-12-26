@@ -12809,21 +12809,6 @@
     "adresa": "Cave close to source of the Lovnica river"
   },
   {
-    "id": "sipovo-spomenik-na-mjestu-masovnog-strijeljanja-zr",
-    "mesto": "Šipovo",
-    "naziv": "Spomenik žrtvama streljanja na Plivi",
-    "nazivEn": "Pliva Execution Victims Monument",
-    "godina": "1989",
-    "autor": "Luka Ilić",
-    "vrsta": "spomenik",
-    "drzava": "Bosnia and Herzegovina",
-    "adresa": "Leva obala Plive, kod benzinske stanice",
-    "opis": {
-      "sh": "Posvećeno žrtvama fašističkog terora na mestu masovnog streljanja uz Plivu. Spomenik Luke Ilića podignut je 1989; posmrtni ostaci žrtava ranije su preneti na partizansko groblje.",
-      "en": "Dedicated to victims of fascist terror at the mass execution site beside the Pliva. Luka Ilić’s monument was erected in 1989; the victims’ remains had previously been transferred to the Partisan cemetery."
-    }
-  },
-  {
     "id": "kozila-spomen-ploca-na-mjestu-formiranja-treceg-kr",
     "mesto": "Kozila",
     "naziv": "Spomen-ploča formiranju Trećeg krajiškog odreda i bolnice",
@@ -29745,22 +29730,6 @@
     ]
   },
   {
-    "id": "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a",
-    "mesto": "Mrkonjić Grad",
-    "naziv": "Muzej I zasjedanja ZAVNOBiH-a",
-    "nazivEn": "Museum of the First ZAVNOBiH Session",
-    "opis": {
-      "sh": "U ovoj zgradi održano je Prvo zasedanje ZAVNOBiH-a 25. novembra 1943; muzej je uređen 1953. godine. Zgrada je obnovljena 2022, ali prema izjavi turističke organizacije iz 2025. još čeka muzejsku postavku.",
-      "en": "This building hosted the First ZAVNOBiH Session on 25 November 1943; it became a museum in 1953. The building was restored in 2022, but according to the local tourist organisation in 2025, it still awaited a museum exhibition."
-    },
-    "godina": "1953",
-    "vrsta": "muzej",
-    "stanje": "zatvoren",
-    "wiki": "https://sh.wikipedia.org/wiki/Muzej_I_zasjedanja_ZAVNOBiH-a_u_Mrkonji%C4%87_Gradu",
-    "drzava": "Bosnia and Herzegovina",
-    "adresa": "Istorijska zgrada Prvog zasedanja; zaseban objekat od Spomen-doma iz 1973."
-  },
-  {
     "id": "novi-grad-sarajevo-spomen-kosturnica",
     "mesto": "Sarajevo (Novi Grad)",
     "naziv": "Spomen-kosturnica žrtava fašističkog terora",
@@ -30527,7 +30496,9 @@
     "mesto": "Nikšić",
     "naziv": "Bista Radoja Dakića",
     "nazivEn": "Bust of Radoje Dakić",
-    "posveta": "Radoje Dakić",
+    "posveta": [
+      "Q1564150"
+    ],
     "vrsta": "bista",
     "drzava": "Montenegro"
   },
@@ -31841,5 +31812,23 @@
     "naziv": "Spomenik na grobu Ali Hajitija-Lionija",
     "vrsta": "spomen-obelezje",
     "drzava": "Kosovo"
+  },
+  {
+    "id": "trnovica-spomenik-palim-borcima",
+    "mesto": "Trnovica",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to Fallen Fighters",
+    "stanje": "ostecen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "brgat-spomenik-zrtvama-fasizma",
+    "mesto": "Brgat",
+    "naziv": "Spomenik žrtvama fašizma",
+    "nazivEn": "Monument to the Victims of Fascism",
+    "stanje": "ostecen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
   }
 ]

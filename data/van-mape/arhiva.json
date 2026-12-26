@@ -27,11 +27,13 @@
       "lng": 18.1125075
     },
     "mesto": "Dubrovnik",
+    "adresa": "Trg boraca, uz zid Staroga grada",
     "slika": "slike/arhiva/dubrovnik.webp",
     "slikaOdnos": 1.493,
     "naziv": "Spomenik palim borcima",
     "nazivEn": "Monument to Fallen Fighters",
     "godina": "1954",
+    "autor": "Frano Kršinić",
     "stanje": "uklonjen",
     "vrsta": "statua",
     "drzava": "Croatia"
@@ -15333,5 +15335,56 @@
     "stanje": "rusevine",
     "vrsta": "spomen-groblje",
     "drzava": "Croatia"
+  },
+  {
+    "id": "niksic-bista-djoka-pavicevica",
+    "mesto": "Nikšić",
+    "adresa": "Ispred nekadašnjeg Doma JNA",
+    "naziv": "Bista Đoka Pavićevića",
+    "nazivEn": "Bust of Đoko Pavićević",
+    "posveta": "Đoko Pavićević",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Montenegro"
+  },
+  {
+    "id": "tetovo-bisti-na-narodni-heroi",
+    "mesto": "Тетово",
+    "adresa": "Градски плоштад",
+    "naziv": "Бисти на народни херои",
+    "nazivEn": "Busts of People’s Heroes",
+    "opis": {
+      "sh": "Biste Todora Cipovskog Merdžana i Đoce Stojčevskog uklonjene su 2005. zbog preuređenja trga. Savez boraca ih je popravio, ali nisu vraćene.",
+      "en": "The busts of Todor Cipovski Merdžan and Đoce Stojčevski were removed in 2005 when the square was redesigned. The veterans’ association repaired them, but they have not been returned."
+    },
+    "posveta": [
+      "Q3406744",
+      "Q3403495"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Macedonia"
+  },
+  {
+    "id": "sabac-spomenik-slavi-kovicu",
+    "koordinate": {
+      "lat": 44.75614,
+      "lng": 19.68969
+    },
+    "mesto": "Šabac",
+    "adresa": "Gradski park, kod Sokolskog doma",
+    "naziv": "Spomenik Slavi Koviću",
+    "nazivEn": "Monument to Slava Ković",
+    "opis": {
+      "sh": "Statua u prirodnoj veličini, posvećena partizanskom kuriru [Slavi Koviću](Q31183976), kome su pre streljanja januara 1942. urezali petokraku na čelo.",
+      "en": "Life-size statue of the Partisan courier [Slava Ković](Q31183976), who had a five-pointed star carved into his forehead before he was shot in January 1942."
+    },
+    "autor": "Jovan Soldatović",
+    "posveta": [
+      "Q31183976"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "statua",
+    "drzava": "Serbia"
   }
 ]

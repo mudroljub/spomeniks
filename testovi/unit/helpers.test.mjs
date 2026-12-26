@@ -2,7 +2,7 @@ import {postaviNavigator} from '../okruzenje.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  normalizuj, escapeHtml, nazivSpomenika, malaSlika, autoriSpomenika, nestao, ruine, upozoriNaStanje, mestoUrl, navigacijaUrl, bezbedanLink, naziviIzOpisa,
+  normalizuj, escapeHtml, nazivSpomenika, malaSlika, autoriSpomenika, nestao, ruine, postYu, upozoriNaStanje, mestoUrl, navigacijaUrl, bezbedanLink, naziviIzOpisa,
 } from '../../src/utils/helpers.js'
 
 test('linkovi prihvataju samo apsolutne HTTP i HTTPS adrese', () => {
@@ -46,6 +46,11 @@ test('uklonjen spomenik je nestao, a srušen se vodi kao ruševine', () => {
   assert.ok(!ruine('ostecen') && !ruine(undefined))
   assert.ok(['uklonjen', 'rusevine', 'nepoznato'].every(upozoriNaStanje))
   assert.ok(!upozoriNaStanje('ostecen') && !upozoriNaStanje(undefined))
+})
+
+test('post-yu je spomenik podignut posle 1991, a bez godine se ne zna', () => {
+  for (const godina of ['1992', '2007', 'posle 1997', '1995-1998']) assert.ok(postYu({godina}), godina)
+  for (const godina of ['1991', '1958-1960', 'pre 2000', 'oko 1981', '1960-ih', undefined]) assert.ok(!postYu({godina}), godina)
 })
 
 test('mesto otvara Google mesto kad postoji, inače tačku prema uređaju', () => {

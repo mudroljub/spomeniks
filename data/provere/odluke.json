@@ -153318,5 +153318,871 @@
       }
     },
     "dilema": "Osečka – Spomen-grobnica (1959, 46.218611, 16.224806) i spomen-kosturnica u Margečanu su na istom groblju; moguće je da je reč o istom spomeniku, ali izvori to ne potvrđuju."
+  },
+  {
+    "odluka": "dopuna-kumanovo-prizren-tetovo-smederevo-niksic-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Kumanovo, Prizren, Tetovo, Smederevo i Nikšić sa okolinom: deset novih spomenika na mapi, dve uklonjene grupe bista u arhivi, tri nove fotografije i dopunjeni nazivi, posvete i stanje. Za Prizren i Smederevo nema novih podataka.",
+    "izvori": [
+      "https://commons.wikimedia.org/wiki/Category:World_War_II_memorials_in_Kumanovo",
+      "https://commons.wikimedia.org/wiki/Category:Busts_in_Kumanovo",
+      "https://glasniidei.mk/?p=12031",
+      "https://kumanovskimuabeti.mk/apostol-toli-zordumis-kumanovskiot-heroj-od-nob/",
+      "https://radiobum.com.mk/?p=3446",
+      "https://montenegrina.net/njegoseva-ulica-niksic-me/",
+      "https://www.standard.co.me/drustvo/ne-moze-se-izjednaciti-onaj-koji-gine-za-svoju-zemlju-sa-onim-koji-je-jeo-sa-tudjeg-vagana",
+      "https://rtnk.me/drustvo/video-obiljezen-dan-skole-ratko-zaric-niksic/",
+      "https://cgo-cce.org/?p=76357",
+      "https://www.openstreetmap.org/node/9086030879",
+      "https://www.openstreetmap.org/way/211260834"
+    ],
+    "noviZapisi": [
+      {
+        "id": "kumanovo-bista-na-magdalena-antova",
+        "koordinate": {
+          "lat": 42.12974,
+          "lng": 21.71837
+        },
+        "mesto": "Куманово",
+        "izvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%BD%D1%81%D0%BA%D0%B8_%D0%BF%D0%B0%D1%80%D0%BA_(01).jpg",
+        "naziv": "Биста на Магдалена Антова",
+        "nazivEn": "Bust of Magdalena Antova",
+        "vrsta": "bista",
+        "drzava": "Macedonia",
+        "adresa": "Соколански парк",
+        "posveta": [
+          "Q12285528"
+        ],
+        "slika": "antova.jpg",
+        "slikaPotpis": "Dandarmkd, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%BD%D1%81%D0%BA%D0%B8_%D0%BF%D0%B0%D1%80%D0%BA_(01).jpg"
+      },
+      {
+        "id": "kumanovo-bista-na-nace-bugjoni",
+        "koordinate": {
+          "lat": 42.12921,
+          "lng": 21.7165
+        },
+        "mesto": "Куманово",
+        "izvor": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A1%D0%A2%D0%A3_%E2%80%9E%D0%9D%D0%B0%D1%86%D0%B5_%D0%91%D1%83%D1%93%D0%BE%D0%BD%D0%B8%E2%80%9C_-_%D0%9A%D1%83%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE_(05).jpg",
+        "naziv": "Биста на Наце Буѓони",
+        "nazivEn": "Bust of Nace Buǵoni",
+        "vrsta": "bista",
+        "drzava": "Macedonia",
+        "adresa": "Кај училиштето „Наце Буѓони“",
+        "posveta": [
+          "Q12287839"
+        ],
+        "slika": "bugoni.jpg",
+        "slikaPotpis": "Dandarmkd, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A1%D0%A2%D0%A3_%E2%80%9E%D0%9D%D0%B0%D1%86%D0%B5_%D0%91%D1%83%D1%93%D0%BE%D0%BD%D0%B8%E2%80%9C_-_%D0%9A%D1%83%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE_(05).jpg"
+      },
+      {
+        "id": "kumanovo-bista-na-toli-zordumis",
+        "koordinate": {
+          "lat": 42.13797,
+          "lng": 21.70368
+        },
+        "mesto": "Куманово",
+        "izvor": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A3_%E2%80%9E%D0%A2%D0%BE%D0%BB%D0%B8_%D0%97%D0%BE%D1%80%D0%B4%D1%83%D0%BC%D0%B8%D1%81%E2%80%9C_-_%D0%9A%D1%83%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE_(05).jpg",
+        "naziv": "Биста на Толи Зордумис",
+        "nazivEn": "Bust of Toli Zordumis",
+        "vrsta": "bista",
+        "drzava": "Macedonia",
+        "adresa": "Кај училиштето „Толи Зордумис“",
+        "opis": {
+          "sh": "Posvećeno Apostolu Toliju Zordumisu, sekretaru SKOJ-a u kumanovskoj gimnaziji, koga je Gestapo streljao u Kruševcu.",
+          "en": "Dedicated to Apostol Toli Zordumis, Communist youth secretary at the Kumanovo gymnasium, shot by the Gestapo in Kruševac."
+        },
+        "slika": "zordumis.jpg",
+        "slikaPotpis": "Dandarmkd, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A3_%E2%80%9E%D0%A2%D0%BE%D0%BB%D0%B8_%D0%97%D0%BE%D1%80%D0%B4%D1%83%D0%BC%D0%B8%D1%81%E2%80%9C_-_%D0%9A%D1%83%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE_(05).jpg"
+      },
+      {
+        "id": "kumanovo-spomenik-na-josip-broz-tito",
+        "koordinate": {
+          "lat": 42.13558,
+          "lng": 21.71943
+        },
+        "mesto": "Куманово",
+        "izvor": "https://www.openstreetmap.org/node/1995790447",
+        "naziv": "Споменик на Јосип Броз Тито",
+        "nazivEn": "Monument to Josip Broz Tito",
+        "vrsta": "spomenik",
+        "drzava": "Macedonia",
+        "adresa": "Плоштад „Јосип Броз Тито“",
+        "wiki": "https://mk.wikipedia.org/wiki/%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%88%D0%BE%D1%81%D0%B8%D0%BF_%D0%91%D1%80%D0%BE%D0%B7-%D0%A2%D0%B8%D1%82%D0%BE_%28%D0%9A%D1%83%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%29",
+        "godina": "2006",
+        "posveta": [
+          "Q9161"
+        ]
+      },
+      {
+        "id": "klecevce-bista-na-vera-kotorka",
+        "koordinate": {
+          "lat": 42.11608,
+          "lng": 21.85152
+        },
+        "mesto": "Клечевце",
+        "izvor": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A3_%E2%80%9E%D0%92%D0%B5%D1%80%D0%B0_%D0%9A%D0%BE%D1%82%D0%BE%D1%80%D0%BA%D0%B0%E2%80%9C_-_%D0%9A%D0%BB%D0%B5%D1%87%D0%B5%D0%B2%D1%86%D0%B5_3.jpg",
+        "naziv": "Биста на Вера Которка",
+        "nazivEn": "Bust of Vera Kotorka",
+        "vrsta": "bista",
+        "drzava": "Macedonia",
+        "adresa": "Двор на училиштето „Вера Которка“",
+        "posveta": [
+          "Q12275095"
+        ],
+        "slika": "kotorka.jpg",
+        "slikaPotpis": "Kiril Simeonovski, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A3_%E2%80%9E%D0%92%D0%B5%D1%80%D0%B0_%D0%9A%D0%BE%D1%82%D0%BE%D1%80%D0%BA%D0%B0%E2%80%9C_-_%D0%9A%D0%BB%D0%B5%D1%87%D0%B5%D0%B2%D1%86%D0%B5_3.jpg"
+      },
+      {
+        "id": "vesala-spomenik-na-nob",
+        "koordinate": {
+          "lat": 42.06231,
+          "lng": 20.84692
+        },
+        "mesto": "Вешала",
+        "izvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%9D%D0%9E%D0%91_%D0%B2%D0%BE_%D0%92%D0%B5%D1%88%D0%B0%D0%BB%D0%B0.jpg",
+        "naziv": "Споменик на НОБ",
+        "nazivEn": "WWII Monument",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Macedonia",
+        "opis": {
+          "sh": "Posvećeno borcima iz sela poginulim u borbi protiv fašizma, većinom u Dalmaciji 1945. Natpis je na albanskom i makedonskom.",
+          "en": "Dedicated to fighters from the village killed in the struggle against fascism, mostly in Dalmatia in 1945. The inscription is in Albanian and Macedonian."
+        },
+        "slika": "vesala.jpg",
+        "slikaPotpis": "Kiril Simeonovski, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%9D%D0%9E%D0%91_%D0%B2%D0%BE_%D0%92%D0%B5%D1%88%D0%B0%D0%BB%D0%B0.jpg"
+      },
+      {
+        "id": "celopek-brvenica-spomenik-na-padnatite-borci",
+        "koordinate": {
+          "lat": 41.93783,
+          "lng": 21.00758
+        },
+        "mesto": "Челопек (Брвеница)",
+        "izvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%B2%D0%BE_%D0%A7%D0%B5%D0%BB%D0%BE%D0%BF%D0%B5%D0%BA.jpg",
+        "naziv": "Споменик на паднатите борци",
+        "nazivEn": "Monument to Fallen Fighters",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Macedonia",
+        "priblizno": true,
+        "godina": "2001",
+        "opis": {
+          "sh": "Posvećeno Albancima iz Čelopeka i Novog Čelopeka poginulim u borbi protiv fašizma 1941–1945. Na zidu su pločice sa imenima.",
+          "en": "Dedicated to Albanians from Čelopek and Novi Čelopek killed in the struggle against fascism in 1941–1945. The wall carries plaques with their names."
+        },
+        "slika": "celopek.jpg",
+        "slikaPotpis": "Kiril Simeonovski, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%B2%D0%BE_%D0%A7%D0%B5%D0%BB%D0%BE%D0%BF%D0%B5%D0%BA.jpg"
+      },
+      {
+        "id": "lesok-spomenik-na-zaginatite-vo-vojnite",
+        "koordinate": {
+          "lat": 42.06687,
+          "lng": 21.02852
+        },
+        "mesto": "Лешок",
+        "izvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%B7%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0%D1%82%D0%B8_%D0%B1%D0%BE%D1%80%D1%86%D0%B8_%D0%B7%D0%B0_%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0.jpg",
+        "naziv": "Споменик на загинатите Лешочани",
+        "nazivEn": "Monument to the Fallen of Lešok",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Macedonia",
+        "adresa": "Двор на Лешочкиот манастир",
+        "godina": "2019",
+        "opis": {
+          "sh": "Posvećeno meštanima poginulim u ratovima od 1903. do 2001, među njima devetorici iz perioda 1941–1944.",
+          "en": "Dedicated to villagers killed in the wars from 1903 to 2001, including nine from 1941–1944."
+        },
+        "slika": "lesok.jpg",
+        "slikaPotpis": "Kiril Simeonovski, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%B7%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0%D1%82%D0%B8_%D0%B1%D0%BE%D1%80%D1%86%D0%B8_%D0%B7%D0%B0_%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0.jpg"
+      },
+      {
+        "id": "niksic-bista-ratka-zarica",
+        "koordinate": {
+          "lat": 42.77988,
+          "lng": 18.95151
+        },
+        "mesto": "Nikšić",
+        "izvor": "https://montenegrina.net/njegoseva-ulica-niksic-me/",
+        "naziv": "Bista Ratka Žarića",
+        "nazivEn": "Bust of Ratko Žarić",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "adresa": "Dvorište OŠ „Ratko Žarić“, Njegoševa 16",
+        "posveta": "Ratko Žarić"
+      },
+      {
+        "id": "niksic-bista-djordjija-premovica",
+        "koordinate": {
+          "lat": 42.7813,
+          "lng": 18.95492
+        },
+        "mesto": "Nikšić",
+        "izvor": "https://montenegrina.net/njegoseva-ulica-niksic-me/",
+        "naziv": "Bista Đorđija Premovića",
+        "nazivEn": "Bust of Đorđije Premović",
+        "vrsta": "bista",
+        "drzava": "Montenegro",
+        "adresa": "Dvorište Pivare Trebjesa, Njegoševa",
+        "posveta": [
+          "Q61127137"
+        ]
+      }
+    ],
+    "izmene": {
+      "orah-spomenik": {
+        "pre": {
+          "naziv": "Споменик",
+          "nazivEn": "Monument",
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null,
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Споменик на НОБ",
+          "nazivEn": "WWII Monument",
+          "slika": "slike/spomenici/orah-spomenik.webp",
+          "slikaPotpis": "Kiril Simeonovski, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%9D%D0%9E%D0%91_%D0%B2%D0%BE_%D0%9E%D1%80%D0%B0%D1%85.jpg",
+          "opis": {
+            "sh": "Posvećeno žrtvama bugarskog fašističkog terora. Podiglo ga je međuopštinsko udruženje civilnih invalida rata iz Kumanova.",
+            "en": "Dedicated to the victims of Bulgarian fascist terror. It was erected by the Kumanovo inter-municipal association of civilian war invalids."
+          }
+        }
+      },
+      "kumanovo-spomenik": {
+        "pre": {
+          "naziv": "Споменик",
+          "nazivEn": "Monument",
+          "slika": "slike/spomenici/kumanovo-spomenik.webp",
+          "slikaPotpis": "Visit Kumanovo",
+          "slikaIzvor": null,
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Споменик на загинатите авијатичари",
+          "nazivEn": "Monument to Fallen Airmen",
+          "slika": "slike/spomenici/kumanovo-spomenik.webp",
+          "slikaPotpis": "RoseBlack2112, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%B7%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0%D1%82%D0%B8%D1%82%D0%B5_%D0%B0%D0%B2%D0%B8%D1%98%D0%B0%D1%82%D0%B8%D1%87%D0%B0%D1%80%D0%B8_%D0%B2%D0%BE_%D0%9A%D1%83%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE.jpg",
+          "opis": {
+            "sh": "Posvećeno petnaestorici jugoslovenskih avijatičara poginulih 6. aprila 1941. u vazdušnoj borbi protiv nemačkih fašista iznad ovog mesta. Podigli su ga pripadnici skopskog vazduhoplovnog garnizona i Savez boraca Kumanova.",
+            "en": "Dedicated to fifteen Yugoslav airmen killed on 6 April 1941 in air combat against German fascist forces above this site. It was erected by the Skopje air force garrison and the Kumanovo veterans’ association."
+          }
+        }
+      },
+      "dobrosane-spomenik": {
+        "pre": {
+          "adresa": null,
+          "naziv": "Споменик",
+          "nazivEn": "Monument",
+          "stanje": "rusevine",
+          "stanjeIzvor": null,
+          "posveta": null,
+          "opis": null
+        },
+        "posle": {
+          "adresa": "Студена Вода",
+          "naziv": "Споменик на Козјачкиот партизански одред",
+          "nazivEn": "Monument to the Kozjak Partisan Detachment",
+          "stanje": "ostecen",
+          "stanjeIzvor": {
+            "naziv": "Glasnik i idei, 2.4.2023.",
+            "godina": 2023,
+            "url": "https://glasniidei.mk/?p=12031"
+          },
+          "posveta": [
+            "Q12283324"
+          ],
+          "opis": {
+            "sh": "Na mestu Studena Voda, odakle je oktobra 1941. na Kozjak krenuo prvi kumanovski partizanski odred. Petokraka sa vrha je uništena.",
+            "en": "At Studena Voda, from where the first Kumanovo Partisan detachment set out for Mount Kozjak in October 1941. The star on top has been destroyed."
+          }
+        }
+      },
+      "malotino-spomenik": {
+        "pre": {
+          "naziv": "Споменик",
+          "nazivEn": "Monument",
+          "posveta": null,
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Споменик на Козјачкиот партизански одред",
+          "nazivEn": "Monument to the Kozjak Partisan Detachment",
+          "posveta": [
+            "Q12283324"
+          ],
+          "opis": {
+            "sh": "Na mestu gde je odred razbijen oktobra 1941. Na ploči su imena poginulih boraca Vaseta Gelevskog, Dimčeta Erebice i Taneta Georgievskog.",
+            "en": "At the site where the detachment was broken up in October 1941. The plaque names the fallen fighters Vase Gelevski, Dimče Erebica and Tane Georgievski."
+          }
+        }
+      },
+      "menkova-koliba": {
+        "pre": {
+          "posveta": null
+        },
+        "posle": {
+          "posveta": [
+            "Q11012425"
+          ]
+        }
+      },
+      "kumanovo-bista-na-pero-georgievski-cico": {
+        "pre": {
+          "posveta": "Pero Georgievski Čičo"
+        },
+        "posle": {
+          "posveta": [
+            "Q12290189"
+          ]
+        }
+      },
+      "kumanovo-kuca-muzej-na-hristijan-todorovski-karpos": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/kumanovo-kuca-muzej-na-hristijan-todorovski-karpos.webp",
+          "slikaPotpis": "IvaZaf, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D1%9C%D0%B0_%D0%BD%D0%B0_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%B8%D1%98%D0%B0%D0%BD_%D0%A2%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8_-_%D0%9A%D0%B0%D1%80%D0%BF%D0%BE%D1%88_(%D0%9A%D1%83%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE).jpg"
+        }
+      },
+      "vratnica-spomenik-na-padnatite-borci": {
+        "pre": {
+          "mesto": "Vratnica"
+        },
+        "posle": {
+          "mesto": "Вратница"
+        }
+      },
+      "zenica-bista-djordjija-djordja-premovica": {
+        "pre": {
+          "posveta": "Đorđije Đorđe Premović"
+        },
+        "posle": {
+          "posveta": [
+            "Q61127137"
+          ]
+        }
+      },
+      "niksic-bista-radoja-dakica": {
+        "pre": {
+          "posveta": "Radoje Dakić"
+        },
+        "posle": {
+          "posveta": [
+            "Q1564150"
+          ]
+        }
+      }
+    },
+    "arhivirano": [
+      "niksic-bista-djoka-pavicevica",
+      "tetovo-bisti-na-narodni-heroi"
+    ],
+    "dokaz": {
+      "kumanovo-spomenik": "Natpis nabraja petnaest avijatičara poginulih 6.4.1941; ista stela na staroj i novoj fotografiji.",
+      "dobrosane-spomenik": "Isti spomenik na fotografiji Studene Vode; natpis prenosi glasniidei.mk. Spomenik stoji, pa nije ruševina.",
+      "malotino-spomenik": "Ploča na fotografiji: 13.10.1941, imena trojice boraca.",
+      "menkova-koliba": "glasniidei.mk pominje i stariju piramidu iz 1948. na istom mestu; nema zasebnu tačku ni fotografiju.",
+      "vesala-spomenik-na-nob": "Natpis: borci iz sela poginuli protiv fašizma, 1945; tačka je GPS fotografije.",
+      "celopek-brvenica-spomenik-na-padnatite-borci": "Natpis na albanskom: borba protiv fašizma 1941–1945, Čelopek 5.1.2001. Fotografija nema GPS, pa je tačka sela.",
+      "lesok-spomenik-na-zaginatite-vo-vojnite": "Devet imena iz 1941–1944; GPS fotografije i OSM čvor se poklapaju.",
+      "niksic-bista-djordjija-premovica": "Dva nezavisna izvora navode dvorište nikšićke pivare; tačka je krug pivare.",
+      "niksic-bista-ratka-zarica": "Dvorište škole (montenegrina.net); RTNK 2.6.2023: polaganje venaca na bistu.",
+      "van obuhvata": "Brvenica (biste iz 1997. i 2015), Tudence i Golema Rečica (2001), Gurgurnica (1973), Čelopek kod Kumanova (1905).",
+      "nereseno": {
+        "niksic-bista-sava-kovacevica": {
+          "sansa": "srednja",
+          "beleska": "RTNK 15.6.2025: cveće je položeno na bistu, pa ona stoji, ali vest ne kaže gde u gradu."
+        },
+        "niksic-bista-radoja-dakica": {
+          "sansa": "srednja",
+          "beleska": "RTNK 18.9.2025: cveće je položeno na bistu, pa ona stoji, ali vest ne kaže gde u gradu."
+        },
+        "smederevo-kameni-beleg": {
+          "sansa": "niža",
+          "beleska": "„Popović–Žuma“ (1981) ga navodi bez položaja; nema ga na OSM-u, Commons-u ni u vestima o komemoracijama. SUBNOR 4.7.2026. polaže vence i na Trgu Nikole Krge (44.66144, 20.93441), ali vest ne opisuje šta tamo stoji."
+        },
+        "smederevo-kameni-beleg-2": {
+          "sansa": "niža",
+          "beleska": "„Popović–Žuma“ (1981) ga navodi bez položaja; nema ga na OSM-u, Commons-u ni u vestima o komemoracijama."
+        },
+        "smederevo-spomen-cesma-posvecena-uspomeni-na-pale": {
+          "sansa": "niža",
+          "beleska": "„Popović–Žuma“ (1981) ga navodi bez položaja; nema ga na OSM-u, Commons-u ni u vestima o komemoracijama."
+        },
+        "prizren-zajednicka-grobnica-i-spomenik-palim-drugo": {
+          "sansa": "niža",
+          "beleska": "„Popović–Žuma“ (1981) ga navodi bez položaja; nema ga na OSM-u, Commons-u ni u vestima o komemoracijama. Opstanak posle 1999. nije potvrđen."
+        },
+        "kumanovo-bista-na-pero-georgievski-cico": {
+          "sansa": "srednja",
+          "beleska": "Fotografija pokazuje bistu uz baštu kafića; nijedan izvor ne navodi ulicu."
+        }
+      }
+    },
+    "dilema": "Spomenik Ljubu Čupiću: montenegrina.net navodi 2018. kao godinu otkrivanja, a skupštinski dokument 2019; zadržana je 2019."
+  },
+  {
+    "odluka": "commons-zamene-istaknuti-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Od istaknutih spomenika čija slika nema slobodnu licencu zamenjene su Grobnica narodnih herojev, Spomen-dom ZAVNOBiH-a i „nekad“ slika Grmeča. Muzej Prvog zasedanja ZAVNOBiH-a je sa fotografijom prešao na mapu.",
+    "izvori": [
+      "https://commons.wikimedia.org/wiki/File:Kor%C4%8Danica_1986.jpg",
+      "https://commons.wikimedia.org/wiki/File:Tombeau_des_h%C3%A9ros_nationaux,_Ljubljana_(2008).jpg",
+      "https://commons.wikimedia.org/wiki/File:Dom_ZAVNOBiH-a.JPG",
+      "https://commons.wikimedia.org/wiki/File:Muzej_ZAVNOBiH-a.JPG"
+    ],
+    "saSpiska": {
+      "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a": {
+        "id": "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a",
+        "mesto": "Mrkonjić Grad",
+        "naziv": "Muzej I zasjedanja ZAVNOBiH-a",
+        "nazivEn": "Museum of the First ZAVNOBiH Session",
+        "opis": {
+          "sh": "U ovoj zgradi održano je Prvo zasedanje ZAVNOBiH-a 25. novembra 1943; muzej je uređen 1953. godine. Zgrada je obnovljena 2022, ali prema izjavi turističke organizacije iz 2025. još čeka muzejsku postavku.",
+          "en": "This building hosted the First ZAVNOBiH Session on 25 November 1943; it became a museum in 1953. The building was restored in 2022, but according to the local tourist organisation in 2025, it still awaited a museum exhibition."
+        },
+        "godina": "1953",
+        "vrsta": "muzej",
+        "stanje": "zatvoren",
+        "wiki": "https://sh.wikipedia.org/wiki/Muzej_I_zasjedanja_ZAVNOBiH-a_u_Mrkonji%C4%87_Gradu",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Istorijska zgrada Prvog zasedanja; zaseban objekat od Spomen-doma iz 1973."
+      }
+    },
+    "izmene": {
+      "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a": {
+        "pre": {
+          "adresa": "Istorijska zgrada Prvog zasedanja; zaseban objekat od Spomen-doma iz 1973.",
+          "slika": null,
+          "slikaPotpis": null,
+          "slikaIzvor": null
+        },
+        "posle": {
+          "adresa": null,
+          "slika": "slike/spomenici/mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a.webp",
+          "slikaPotpis": "Micki, CC BY-SA 3.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Muzej_ZAVNOBiH-a.JPG"
+        }
+      },
+      "ljubljana-grobnica-narodnih-herojev": {
+        "pre": {
+          "slika": "slike/spomenici/ljubljana-grobnica-narodnih-herojev.webp",
+          "slikaPotpis": "Vikipedija, poštena upotreba",
+          "slikaIzvor": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/ljubljana-grobnica-narodnih-herojev.webp",
+          "slikaPotpis": "ICOLEF / visualtravelguide.com, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Tombeau_des_h%C3%A9ros_nationaux,_Ljubljana_(2008).jpg"
+        }
+      },
+      "mrkonjic-grad": {
+        "pre": {
+          "slika": "slike/spomenici/mrkonjic-grad.webp",
+          "slikaPotpis": "Arhivska fotografija Spomen-doma ZAVNOBiH-a",
+          "slikaIzvor": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/mrkonjic-grad.webp",
+          "slikaPotpis": "Micki, CC BY-SA 3.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Dom_ZAVNOBiH-a.JPG"
+        }
+      }
+    },
+    "dokaz": {
+      "bez slobodne zamene": "Commons i sh, sr, hr i en Vikipedija nemaju slobodnu fotografiju: glavna slika za korenica, glamoc i landovica; poredjenje za vukovar, mostar-partisan-cemetery, korenica, jasenica, glamoc i makljen.",
+      "nereseno": {
+        "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a": {
+          "sansa": "srednja",
+          "beleska": "Fotografija prikazuje prizemnu kuću Gašića iz 1896. na uglu; ulica nije navedena na Vikipediji ni Commons-u, a OSM je ne imenuje. Kulturni centar u Svetog Save 1 je drugi objekat."
+        }
+      }
+    }
+  },
+  {
+    "odluka": "dopuna-sabac-dubrovnik-jajce-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Šabac, Dubrovnik i Jajce sa okolinom: dva nova spomenika Slavi Koviću, tačno mesto biste Žike Popovića, spomenik u Šipovu na mapi, dva oštećena spomenika kod Dubrovnika u spisku bez lokacije i dopunjeni natpisi, godine, adrese i posvete.",
+    "izvori": [
+      "https://www.sgd.org.rs/publikacije/globus/34/17_Lj_Grcic.pdf",
+      "https://commons.wikimedia.org/wiki/Category:Busts_in_Šabac",
+      "https://commons.wikimedia.org/wiki/Category:Monuments_and_memorials_in_Bogatić",
+      "https://www.danas.rs/vesti/drustvo/za-velikane-malo-ko-mari/",
+      "https://sr.wikipedia.org/wiki/Славољуб_Слава_Ковић",
+      "http://vrticbogatic.edu.rs/cms/download/177-1252026konkurs.pdf",
+      "https://dubrovnikinsider.hr/udruga-antifasista-dubrovnik-polozila-vijence-marku-marojici-i-poginulim-partizanima/",
+      "https://dubrovnikpress.hr/na-boninovu-polozeni-vijenci-dubrovackim-antifasistima",
+      "https://znaci.org/00003/736.php?broj=70",
+      "https://www.spomenicinob.info/jajce"
+    ],
+    "noviZapisi": [
+      {
+        "id": "sabac-spomenik-slavi-kovicu",
+        "koordinate": {
+          "lat": 44.75614,
+          "lng": 19.68969
+        },
+        "mesto": "Šabac",
+        "adresa": "Gradski park, kod Sokolskog doma",
+        "izvor": "https://www.sgd.org.rs/publikacije/globus/34/17_Lj_Grcic.pdf",
+        "naziv": "Spomenik Slavi Koviću",
+        "nazivEn": "Monument to Slava Ković",
+        "opis": {
+          "sh": "Statua u prirodnoj veličini, posvećena partizanskom kuriru [Slavi Koviću](Q31183976), kome su pre streljanja januara 1942. urezali petokraku na čelo.",
+          "en": "Life-size statue of the Partisan courier [Slava Ković](Q31183976), who had a five-pointed star carved into his forehead before he was shot in January 1942."
+        },
+        "autor": "Jovan Soldatović",
+        "posveta": [
+          "Q31183976"
+        ],
+        "vrsta": "statua",
+        "drzava": "Serbia"
+      },
+      {
+        "id": "bogatic-bista-slave-kovica",
+        "koordinate": {
+          "lat": 44.83657,
+          "lng": 19.48133
+        },
+        "mesto": "Bogatić",
+        "adresa": "Ispred vrtića „Slava Ković“, Janka Veselinovića 3",
+        "izvor": "https://sr.wikipedia.org/wiki/%D0%A1%D0%BB%D0%B0%D0%B2%D0%BE%D1%99%D1%83%D0%B1_%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0_%D0%9A%D0%BE%D0%B2%D0%B8%D1%9B",
+        "naziv": "Bista Slave Kovića",
+        "nazivEn": "Bust of Slava Ković",
+        "posveta": [
+          "Q31183976"
+        ],
+        "vrsta": "bista",
+        "drzava": "Serbia"
+      },
+      {
+        "id": "trnovica-spomenik-palim-borcima",
+        "mesto": "Trnovica",
+        "izvor": "https://znaci.org/00003/736.php?broj=70",
+        "naziv": "Spomenik palim borcima",
+        "nazivEn": "Monument to Fallen Fighters",
+        "stanje": "ostecen",
+        "stanjeIzvor": {
+          "naziv": "Hrženjak, Rušenje antifašističkih spomenika u Hrvatskoj 1990–2000, 2002.",
+          "godina": 2002,
+          "url": "https://znaci.org/00003/736.php?broj=70"
+        },
+        "vrsta": "spomen-obelezje",
+        "drzava": "Croatia"
+      },
+      {
+        "id": "brgat-spomenik-zrtvama-fasizma",
+        "mesto": "Brgat",
+        "izvor": "https://znaci.org/00003/736.php?broj=70",
+        "naziv": "Spomenik žrtvama fašizma",
+        "nazivEn": "Monument to the Victims of Fascism",
+        "stanje": "ostecen",
+        "stanjeIzvor": {
+          "naziv": "Hrženjak, Rušenje antifašističkih spomenika u Hrvatskoj 1990–2000, 2002.",
+          "godina": 2002,
+          "url": "https://znaci.org/00003/736.php?broj=70"
+        },
+        "vrsta": "spomen-obelezje",
+        "drzava": "Croatia"
+      }
+    ],
+    "saSpiska": {
+      "sipovo-spomenik-na-mjestu-masovnog-strijeljanja-zr": {
+        "id": "sipovo-spomenik-na-mjestu-masovnog-strijeljanja-zr",
+        "mesto": "Šipovo",
+        "naziv": "Spomenik žrtvama streljanja na Plivi",
+        "nazivEn": "Pliva Execution Victims Monument",
+        "godina": "1989",
+        "autor": "Luka Ilić",
+        "vrsta": "spomenik",
+        "drzava": "Bosnia and Herzegovina",
+        "adresa": "Leva obala Plive, kod benzinske stanice",
+        "opis": {
+          "sh": "Posvećeno žrtvama fašističkog terora na mestu masovnog streljanja uz Plivu. Spomenik Luke Ilića podignut je 1989; posmrtni ostaci žrtava ranije su preneti na partizansko groblje.",
+          "en": "Dedicated to victims of fascist terror at the mass execution site beside the Pliva. Luka Ilić’s monument was erected in 1989; the victims’ remains had previously been transferred to the Partisan cemetery."
+        }
+      }
+    },
+    "izmene": {
+      "sipovo-spomenik-na-mjestu-masovnog-strijeljanja-zr": {
+        "pre": {},
+        "posle": {}
+      },
+      "sabac-bista-zivorada-popovica": {
+        "pre": {
+          "koordinate": {
+            "lat": 44.75715,
+            "lng": 19.6954
+          },
+          "priblizno": true,
+          "adresa": "Ispred biblioteke „Živorad Popović“",
+          "posveta": "Živorad Popović"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.74717,
+            "lng": 19.69738
+          },
+          "priblizno": null,
+          "adresa": "Park u Ulici Žike Popovića",
+          "posveta": [
+            "Q16085849"
+          ]
+        }
+      },
+      "sabac-bista-nebojse-jerkovica": {
+        "pre": {
+          "adresa": null,
+          "godina": null,
+          "natpis": null,
+          "posveta": "Nebojša Jerković"
+        },
+        "posle": {
+          "adresa": "Skver ispred nekadašnje Nove robne kuće",
+          "godina": "1961",
+          "natpis": "НЕБОЈША ЈЕРКОВИЋ\nКОМАНДАНТ ПОДРИЊСКОГ\nПАРТИЗАНСКОГ ОДРЕДА\n1912–1941",
+          "posveta": [
+            "Q25459947"
+          ]
+        }
+      },
+      "sabac-bista-dobrosava-radosavljevica": {
+        "pre": {
+          "godina": null
+        },
+        "posle": {
+          "godina": "1958"
+        }
+      },
+      "sabac-bista-mike-mitrovica": {
+        "pre": {
+          "godina": null
+        },
+        "posle": {
+          "godina": "1958"
+        }
+      },
+      "bogatic-bista-aleksandra-stankovica": {
+        "pre": {
+          "posveta": "Aleksandar Stanković"
+        },
+        "posle": {
+          "posveta": [
+            "Q25459955"
+          ]
+        }
+      },
+      "bogatic-spomenik-miki-mitrovicu-i-macvanskom-odredu": {
+        "pre": {
+          "adresa": null,
+          "godina": null,
+          "posveta": null,
+          "opis": {
+            "sh": "Posvećeno Miki Mitroviću i palim rukovodiocima Mačvanskog partizanskog odreda.",
+            "en": "Dedicated to Mika Mitrović and the fallen leaders of the Mačva Partisan Detachment."
+          }
+        },
+        "posle": {
+          "adresa": "Ispred zgrade opštine",
+          "godina": "1949",
+          "posveta": [
+            "Q12755265"
+          ],
+          "opis": {
+            "sh": "Posvećeno Miki Mitroviću i palim rukovodiocima Mačvanskog partizanskog odreda. Ispod spomenika je sahranjen Mika Mitrović.",
+            "en": "Dedicated to Mika Mitrović and the fallen leaders of the Mačva Partisan Detachment. Mika Mitrović is buried beneath the monument."
+          }
+        }
+      },
+      "glusci-spomen-kompleks-bubanja": {
+        "pre": {
+          "godina": null,
+          "natpis": null
+        },
+        "posle": {
+          "godina": "1958",
+          "natpis": "На овом месту 29. јуна 1941. г. одржана је окружна конференција КПЈ за округ шабачки на којој је донета одлука о дизању оружаног устанка. 15. јула 1941. г. формиран је Мачвански народно ослободилачки партизански одред"
+        }
+      },
+      "macvanska-mitrovica-spomen-groblje-zrtava-terora-u": {
+        "pre": {
+          "mesto": "Mačvanska Mitrovica",
+          "posveta": null,
+          "opis": null
+        },
+        "posle": {
+          "mesto": "Zasavica II",
+          "posveta": [
+            "Q23894248"
+          ],
+          "opis": {
+            "sh": "Na ovom mestu Nemci su 12. i 13. oktobra 1941. streljali 1.057 zatvorenika šabačkog logora, uglavnom jevrejskih izbeglica iz [Kladovskog transporta](Q23894248). Spomenik izbeglicama sa natpisom na hebrejskom dodat je krajem 2000.",
+            "en": "On 12 and 13 October 1941 German forces shot 1,057 prisoners of the Šabac camp here, mostly Jewish refugees from the [Kladovo transport](Q23894248). The monument to the refugees, inscribed in Hebrew, was added at the end of 2000."
+          }
+        }
+      },
+      "jabuka-bista-slavoljuba-kovica-slave": {
+        "pre": {
+          "posveta": "Slavoljub Ković Slava"
+        },
+        "posle": {
+          "posveta": [
+            "Q31183976"
+          ]
+        }
+      },
+      "dubrovnik-spomen-kosturnica": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Groblje Boninovo"
+        }
+      },
+      "ston-spomenik-palim-borcima-novj": {
+        "pre": {
+          "natpis": null
+        },
+        "posle": {
+          "natpis": "SLAVA BORCIMA\nNARODNO OSLOBODILAČKOG RATA\nPALIM ZA SLOBODU OVOG KRAJA\nSAVEZ BORACA – STON\n1955 GOD."
+        }
+      },
+      "divicani-partizansko-groblje": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "U blizini osnovne škole"
+        }
+      },
+      "krezluk-partizansko-groblje": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Uz glavni put kroz selo"
+        }
+      },
+      "dubrovnik": {
+        "pre": {
+          "autor": null,
+          "adresa": null,
+          "izvor": null,
+          "stanjeIzvor": null
+        },
+        "posle": {
+          "autor": "Frano Kršinić",
+          "adresa": "Trg boraca, uz zid Staroga grada",
+          "izvor": "https://znaci.org/00003/736.php?broj=64",
+          "stanjeIzvor": {
+            "naziv": "Hrženjak, Rušenje antifašističkih spomenika u Hrvatskoj 1990–2000, 2002.",
+            "godina": 2002,
+            "url": "https://znaci.org/00003/736.php?broj=64"
+          }
+        }
+      }
+    },
+    "dokaz": {
+      "sabac-spomenik-slavi-kovicu": "Grčić (Globus 34, str. 236): „u malom parku kod Sokolane“, vajar Soldatović. Danas, 27.3.2007: statua u prirodnoj veličini u istom parku, prefarbana. Tačka je Gradski park uz Sokolski dom (OSM way 84999662).",
+      "bogatic-bista-slave-kovica": "sr.wikipedia: bista ispred Predškolske ustanove; adresa iz dokumenata ustanove, OSM way 684952956.",
+      "sabac-bista-zivorada-popovica": "Commons „MZ Žika Popović, Šabac 002“: „Spomenik i park u ulici Žike Popović“; dugi zeleni pojas između dva kolovoza je park OSM way 1216649217.",
+      "sabac-bista-nebojse-jerkovica": "Grčić: otkrivena 23.10.1961. na skveru ispred Nove robne kuće; natpis sa fotografije.",
+      "bogatic-spomenik-miki-mitrovicu-i-macvanskom-odredu": "Ploča na spomeniku (Commons „Bogatić 003“): jul 1949; Grčić: ispod su posmrtni ostaci Mike Mitrovića.",
+      "macvanska-mitrovica-spomen-groblje-zrtava-terora-u": "Ista celina kao Spomen-obeležje u Zasavici II; Grčić navodi dva spomenika, drugi od 27.12.2000.",
+      "sipovo-spomenik-na-mjestu-masovnog-strijeljanja-zr": "Dve susedne benzinske stanice u Šipovu su na levoj strani Plive; tačka je između njih i ostaje približna.",
+      "ston-spomenik-palim-borcima-novj": "Fotografija iz 2011. pokazuje da stoji; Hrženjak kao uništen navodi spomenik palim borcima i Baldu Mekišiću.",
+      "van obuhvata": "Kuna Konavoska (Miho Pekoč 1921–1942): porodično obeležje sa krstom „za obranu Konavala“, veza sa NOB-om nije potvrđena. Bogatić: skulpture ispred škole i suda nisu NOB. Šabac: spomen-česma je iz Prvog svetskog rata. Zasavica II: spomenik u centru je iz 1914–1918.",
+      "nereseno": {
+        "sabac-bista-nebojse-jerkovica": {
+          "sansa": "viša",
+          "beleska": "Skver ispred nekadašnje Nove robne kuće; na fotografiji je preko puta kladionica. Zgrada robne kuće nije nađena na OSM-u."
+        },
+        "sabac-bista": {
+          "sansa": "niža",
+          "beleska": "Kasarna „Mika Mitrović“ nema oznaku na OSM-u; vojni krug kod Doma vojske je samo pretpostavka."
+        },
+        "krivaja-bista-boska-marinkovica": {
+          "sansa": "niža",
+          "beleska": "OSM u Lipolistu nema park; pominje se samo u „Popović–Žuma“ (1981)."
+        },
+        "bogatic-bista-aleksandra-stankovica": {
+          "sansa": "niža",
+          "beleska": "Grčić i „Popović–Žuma“ navode samo Bogatić (1958); nema je među fotografijama Bogatića na Commons-u."
+        },
+        "dunave-spomen-grobnica-petorice-prvoboraca": {
+          "sansa": "srednja",
+          "beleska": "Venci položeni 27.3.2021, pa obeležje postoji; položaj u selu nije opisan."
+        },
+        "trnovica-spomenik-palim-borcima": {
+          "sansa": "niža",
+          "beleska": "Samo Hrženjak (2002), bez položaja i fotografije."
+        },
+        "brgat-spomenik-zrtvama-fasizma": {
+          "sansa": "niža",
+          "beleska": "Samo Hrženjak (2002); ne zna se ni da li je Gornji ili Donji Brgat."
+        },
+        "divicani-partizansko-groblje": {
+          "sansa": "srednja",
+          "beleska": "„Blizu osnovne škole“; škola je oko 130 m od tačke, a groblje nije ucrtano na OSM-u."
+        },
+        "vinac-partizansko-groblje": {
+          "sansa": "srednja",
+          "beleska": "Postoji (popis iz maja 2019); na OSM-u su tri neimenovana groblja jugoistočno od sela, oko 44.268, 17.286."
+        },
+        "jajce-bista-zvonka-bilana": {
+          "sansa": "vrlo niska",
+          "beleska": "spomenicinob.info: položaj nepoznat; nema traga u vestima ni na Commons-u."
+        },
+        "jajce-bista-slavka-rodica": {
+          "sansa": "vrlo niska",
+          "beleska": "spomenicinob.info: samo „pre 1963“; nema traga u vestima ni na Commons-u."
+        }
+      }
+    }
+  },
+  {
+    "odluka": "sabac-slava-kovic-uklonjen-2026-12-26",
+    "datum": "2026-12-26",
+    "ishod": "Spomenik Slavi Koviću u Šapcu je uklonjen, pa je prebačen sa mape u arhivu.",
+    "izvori": [
+      "https://podrinske.com/sabacki-spomenici/",
+      "https://forum.beobuild.rs/threads/%C5%A0abac.4611/"
+    ],
+    "izmene": {
+      "sabac-spomenik-slavi-kovicu": {
+        "pre": {
+          "stanje": null,
+          "stanjeIzvor": null
+        },
+        "posle": {
+          "stanje": "uklonjen",
+          "stanjeIzvor": {
+            "naziv": "Podrinske, 15.9.2022.",
+            "godina": 2022,
+            "url": "https://podrinske.com/sabacki-spomenici/"
+          }
+        }
+      }
+    },
+    "arhivirano": [
+      "sabac-spomenik-slavi-kovicu"
+    ],
+    "dokaz": {
+      "sabac-spomenik-slavi-kovicu": "Podrinske (15.9.2022): spomenik u parku kod Sokolane „kasnije prefarban i uklonjen“. Beobuild forum (21.4.2020): uklonjen iz parka, verovatno ukraden. Godina uklanjanja nije poznata; Danas ga 27.3.2007. pominje kao postojeći. Fotografija nije nađena na Commons-u, sr.wikipediji ni u vestima."
+    },
+    "dilema": "Podrinske (2022) navodi i ukradenu bistu Vere Blagojević iz Doma omladine; naš zapis sabac-bista-vere-blagojevic je bista u dvorištu biblioteke, pa nije menjan. Nije potvrđeno da li su to dve biste."
   }
 ]

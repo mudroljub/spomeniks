@@ -43,6 +43,10 @@ export const slikeSpomenika = ({slika, slikaOdnos: odnos, slikaPotpis: potpis = 
 /** @param {import('../../data/tipovi').Spomenik} spomenik */
 export const autoriSpomenika = ({autor}) => autor ? autor.split(' & ') : []
 
+/** Podignut posle raspada Jugoslavije; „pre 2000“ to ne potvrđuje.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'godina'>} spomenik */
+export const postYu = ({godina}) => !!godina && !godina.startsWith('pre') && parseInt(godina.match(/\d{4}/)?.[0]) > 1991
+
 export const nestao = stanje => stanje === 'uklonjen'
 
 export const ruine = stanje => stanje === 'rusevine'
