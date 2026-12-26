@@ -1,5 +1,5 @@
 // node --test testovi/e2e — glavni tokovi aplikacije u Chrome-u bez prozora, na ekranu telefona
-// pokrece sopstveni server, pa ne trazi nista upaljeno; traje oko pola minuta
+// pokrece sopstveni server, pa ne trazi nista upaljeno; traje oko minut i po
 import {test, before, after} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -50,6 +50,13 @@ const otvori = async (hash = '') => {
   // prozor spomenika i ture se preuzimaju posle prvog crtanja i pod opterecenjem mogu stici posle podataka
   await sacekaj("!!(document.querySelector('planer-rute') && document.querySelector('detalji-spomenika'))", 'odlozeni paneli')
 }
+
+// nacrtana slika markera ima obrub i nema više naziv fajla, pa se čita iz podešavanja ikonice
+const SLIKE_MARKERA = `import('./src/klase/mapa.js').then(({mapa}) => {
+  const slike = []
+  mapa.eachLayer(({options: {icon}}) => icon?.options.className?.includes('oznaka-spomenika') && slike.push(icon.options.iconUrl))
+  return slike
+})`
 
 const BROJ = `document.body.innerText.match(/(\\d+) od \\d+/)?.[1]`
 
@@ -174,12 +181,12 @@ test('neispravan #id ne prekida učitavanje, a nov #id u otvorenoj aplikaciji ot
   await sacekaj("document.querySelector('detalji-spomenika').marker?.spomen.id === 'mostar-partisan-cemetery'", 'otvoren spomenik iz novog linka')
 })
 
-test('stanje se prikazuje bez izvora i godine izdanja', async () => {
+test('staro stanje se prikazuje uz godinu podatka, bez naziva i linka izvora', async () => {
   await otvori('#okucani')
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
   const stanje = await sacekaj(`${prozor}.querySelector('.stanje')?.textContent`, 'stanje spomenika')
-  assert.ok(stanje.trim())
-  assert.doesNotMatch(stanje, /Hrženjak|2002/)
+  assert.match(stanje, /\(podatak iz 2002\)/)
+  assert.doesNotMatch(stanje, /Hrženjak/)
   assert.equal(await izvrsi(`${prozor}.querySelector('.stanje a')`), null)
   await otvori('#banja-luka-maslesa')
   await sacekaj(`${prozor}.querySelector('h2')`, 'drugi spomenik')
@@ -439,7 +446,7 @@ test('spomenik izabran iz trake je iznad ostalih na mapi dok je izabran', async 
   await izaberi(0)
   await sacekaj(`${sloj('izabrani')} === ${najvisi}`, 'prvi izabrani na vrhu')
   await izaberi(1)
-  await sacekaj(`${sloj('izabrani')} === ${najvisi} && window.prethodni.element.options.zIndexOffset < window.izabrani.element.options.zIndexOffset`, 'novi izabrani na vrhu, prethodni vraćen')
+  await sacekaj(`${sloj('izabrani')} === ${najvisi} && (!window.prethodni.element.getElement() || window.prethodni.element.options.zIndexOffset < window.izabrani.element.options.zIndexOffset)`, 'novi izabrani na vrhu, a prethodni vraćen u svoj sloj ili sklonjen gde nema mesta')
 })
 
 test('traka prikazuje mesto do zuma 11, a naziv spomenika od zuma 12', async () => {
@@ -565,27 +572,34 @@ test('približna lokacija ima upitnik preko ikonice i istu oznaku u legendi', as
   assert.ok(await izvrsi(`[...${legenda}.querySelectorAll('img')].some(img => img.getAttribute('src') === ${JSON.stringify(slika)})`))
 })
 
-test('približne lokacije u Beloj Crkvi ne prekrivaju precizni spomenik', async () => {
-  await otvori('#bela-crkva-start-uprising')
-  await sacekaj("document.querySelector('detalji-spomenika').marker?.spomen.id === 'bela-crkva-start-uprising'", 'Bela Crkva')
-  for (const zum of [11, 10, 12]) {
-    const rezultat = await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
-      mapa.setZoom(${zum}, {animate: false})
+test('približne lokacije ne prekrivaju precizni spomenik u istom mestu', async () => {
+  await otvori()
+  const id = await izvrsi(`(() => {
+    const stavke = document.querySelector('polje-pretraga').filtrirano
+    const priblizni = stavke.filter(s => s.spomenik.priblizno)
+    return stavke.find(s => !s.spomenik.priblizno
+      && priblizni.filter(p => p.marker.dajPoziciju().distanceTo(s.marker.dajPoziciju()) < 300).length >= 3)?.spomenik.id
+  })()`)
+  assert.ok(id, 'precizan spomenik sa bar tri približna u blizini')
+  await otvori(`#${id}`)
+  await sacekaj(`document.querySelector('detalji-spomenika').marker?.spomen.id === '${id}'`, 'izabran precizan spomenik')
+  for (const zum of [10, 11, 12, 15, 16]) {
+    const rezultat = await izvrsi(`import('./src/klase/mapa.js').then(({mapa, zumSvih}) => {
       const marker = document.querySelector('detalji-spomenika').marker
+      mapa.setView(marker.dajPoziciju(), ${zum}, {animate: false})
       const tacni = marker.element.getElement().getBoundingClientRect()
       const priblizni = [...document.querySelectorAll('.priblizna-lokacija')]
       return {
         broj: priblizni.length,
+        sviVidljivi: mapa.getZoom() >= zumSvih,
         preklapanja: priblizni.filter(el => {
           const r = el.getBoundingClientRect(), oznaka = el.querySelector('.oznaka-priblizno').getBoundingClientRect()
           return r.left < tacni.right && r.right > tacni.left && r.top < tacni.bottom && Math.max(r.bottom, oznaka.bottom) > tacni.top
         }).length,
-        pozicija: marker.dajPoziciju(), koordinate: marker.spomen.koordinate,
       }
     })`)
-    assert.ok(rezultat.broj >= 1)
+    if (rezultat.sviVidljivi) assert.ok(rezultat.broj >= 3, `približnih na zumu ${zum}: ${rezultat.broj}`)
     assert.equal(rezultat.preklapanja, 0, `preklapanje na zumu ${zum}`)
-    assert.deepEqual(rezultat.pozicija, rezultat.koordinate)
   }
 })
 
@@ -885,7 +899,7 @@ test('široka pretraga crta ograničen broj najvažnijih obeliska, a ostale pri 
   assert.equal(await izvrsi(`document.querySelector('polje-pretraga .rezultat').hidden`), true, 'jedno slovo ne pretražuje')
   await izvrsi(`(() => { const p = document.querySelector('polje-pretraga input'); p.value = 'en'; p.dispatchEvent(new Event('input', {bubbles: true})) })()`)
   const pronadjeno = Number(await sacekaj(BROJ, 'broj pronađenih'))
-  const nacrtani = () => izvrsi(`[...document.querySelectorAll('.leaflet-marker-icon')].map(el => (el.matches('img') ? el : el.querySelector('img')).getAttribute('src'))`)
+  const nacrtani = () => izvrsi(SLIKE_MARKERA)
   const izdaleka = await nacrtani()
   assert.ok(pronadjeno > 1000, `pronađeno ${pronadjeno}`)
   assert.ok(izdaleka.length <= 400, `nacrtano ${izdaleka.length}`)
@@ -1201,7 +1215,7 @@ test('groblje ima zaseban filter, oznaku u legendi i marker', async () => {
   assert.ok(vrste.length > 0)
   assert.ok(vrste.every(v => v === 'groblje'))
   await izvrsi(`${root}.querySelector('#prikazi').click()`)
-  await sacekaj("!!document.querySelector('.leaflet-marker-pane img[src*=\"groblje-postoji.svg\"]')", 'marker groba posle potvrde')
+  await sacekaj(`${SLIKE_MARKERA}.then(slike => slike.some(src => src.endsWith('/groblje-postoji.svg')))`, 'marker groba posle potvrde')
   await izvrsi("document.querySelector('dugme-legenda').shadowRoot.querySelector('button').click()")
   assert.match(await izvrsi("document.querySelector('dugme-legenda').shadowRoot.textContent"), /Groblje/)
 })

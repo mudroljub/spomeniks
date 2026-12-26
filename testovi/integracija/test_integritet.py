@@ -23,8 +23,9 @@ class IntegritetTest(unittest.TestCase):
             koren = Path(folder)
             for f in ('data/knjige', 'data/provere', 'data/van-mape', 'data/izvori'):
                 (koren / f).mkdir(parents=True)
+            for f in ('slike/spomenici', 'slike/bez-lokacije', 'slike/poredjenje'):
+                (koren / f).mkdir(parents=True)
             slike = koren / 'slike/spomenici'
-            slike.mkdir(parents=True)
             # zapis ide u fajl po pravilu iz zapis.py; bez razvrstavanja svi idu u istaknute, da se proveri greska
             istaknuti = [s for s in zapisi if u_istaknutima(s) or not razvrstaj]
             ostali = [s for s in zapisi if s not in istaknuti]

@@ -1,5 +1,5 @@
 // node testovi/pokreni.mjs [unit|integracija|e2e|sve] [deo naziva testa] (iz korena repozitorijuma)
-// bez argumenta: unit i integracija, za par sekundi; e2e pokreće Chrome bez prozora i traje nekoliko minuta,
+// bez argumenta: unit i integracija, za par sekundi; e2e pokreće Chrome bez prozora i traje oko minut i po,
 // pa se posle male izmene pokreću samo testovi čiji naziv sadrži dati deo, npr. `e2e pretraga`
 import {spawnSync} from 'node:child_process'
 import {readdirSync} from 'node:fs'

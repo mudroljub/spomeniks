@@ -204,7 +204,7 @@ class ZapisTest(unittest.TestCase):
             zapis.sacuvaj_bez_lokacije([])
             self.assertEqual(zapis.ucitaj_bez_lokacije(), [])
             self.assertEqual(zapis.ucitaj_bazu(), [{'id': 'isti-id', 'koordinate': {'lat': 45.1, 'lng': 16.1},
-                                                   'vrsta': 'spomenik', 'stanje': 'uklonjen'}])
+                                                   'vrsta': 'spomenik', 'stanje': 'uklonjen', 'stanjeGodina': 2002}])
             self.assertEqual(json.loads(Path(zapis.IZVORI).read_bytes()), {'isti-id': 'https://example.org/izvor'})
             self.assertEqual(json.loads(Path(zapis.IZVORI_STANJA).read_bytes()), {'isti-id': stanje})
 
