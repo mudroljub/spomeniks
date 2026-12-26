@@ -200,6 +200,18 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # odluke.json#lociranje-po-fotografijama-i-ustanovama-2026-12-26
+    ['taskovici-bista-dusana-taskovica-srecka', 'taskovici-bista-videna-taskovica-mrguda', 'taskovici-spomenik-palim-borcima'],
+    ['secanj-bista-mire-popare', 'secanj-bista-vlade-tomanovica', 'secanj-spomenik-palim-1941-1945'],
+    ['grgurevci-bista-marka-pericina-kamenjara', 'grgurevci-bista-karla-bernasa'],
+    ['pozarevac-bista-boska-vrebalova', 'pozarevac-bista-bozidara-dimitrijevica-kozice', 'pozarevac-bista-cede-vasovica'],
+    # odluke.json#arhiva-pregled-slika-2026-12-26
+    ['vukasinovac-bista', 'vukasinovac-spomenik-palim-borcima'],
+    # odluke.json#lociranje-po-slikama-bez-lokacije-2026-12-26
+    ['mokrin-spomenik-palim-1941-1945', 'mokrin-spomen-ploca-nob'],
+    ['fruska-gora-spomenik-trojici-partizana', 'velika-remeta-spomenik-4-ceti-podunavskog-partizan'],
+    ['dolno-trogerci-spomenik-na-nob', 'gorni-balvan-spomenik-na-nob-2'],
+    ['vrsac-spomenik-slavku-muncanu', 'vrsac-bista-zive-jovanovica'],
     # ture lociranja, odluke.json#bliski-parovi-pregled-2026-12-26
     ['gradacac', 'gradacac-bista-hasana-kikica', 'gradacac-bista-pere-bosica', 'gradacac-bista-josipa-sibera'],
     ['rama-hydro-power-station', 'heljdovi-reljef-revoluciji'],
@@ -454,6 +466,18 @@ POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for
 cir = re.compile('[Ѐ-ӿ]')
 
 
+# Adresa vodi putnika; katastar, rešenja i napomene o proveri pripadaju evidenciji provera.
+BELESKA_U_ADRESI = re.compile(r'(?i)k\. ?č\.|parcela \d|\bKO [A-ZČĆŠŽĐ]|k\.o\.|r(j)?ešenj|prema (katalogu|studiji|izvoru|registru)|u izvoru|ni(je|su) (potvrđ|utvrđ)|\btačk[aeu]\b|Google|\bOSM\b|\b(along|below|beside|near) ')
+
+
+# Opis se čita u prozoru na telefonu; broji se vidljiv tekst, bez Q-oznake linka.
+NAJDUZI_OPIS = 188
+
+
+def predug_opis(p):
+    return isinstance(p, dict) and any(len(re.sub(r'\[([^\]]+)\]\(Q\d+\)', r'\1', str(t))) > NAJDUZI_OPIS for t in p.values())
+
+
 def prevod_u_redu(p):
     """{sh, en?}: neprazni tekstovi bez razmaka na krajevima; en samo kad se razlikuje od sh."""
     return (isinstance(p, dict) and 'sh' in p and set(p) <= {'sh', 'en'} and p.get('en') != p['sh']
@@ -505,6 +529,7 @@ for s in d:
         if polje in s and (not isinstance(s[polje], str) or not re.match(r'https?://', s[polje])): greske['los link'].append((i, polje, s[polje]))
     if s.get('googleCid') and not re.fullmatch(r'\d+', str(s['googleCid'])): greske['los googleCid'].append((i, s['googleCid']))
     if s.get('godina') and not re.fullmatch(r'\d{4}(\s*[-–/]\s*\d{2,4})?|(pre|posle|oko) \d{4}|\d{3}0-ih', str(s['godina'])): greske['cudna godina'].append((i, s['godina']))
+    if BELESKA_U_ADRESI.search(s.get('adresa', '')): greske['adresa nije za putnika (beleska iz izvora)'].append((i, s['adresa']))
     if 'priblizno' in s and s['priblizno'] is not True: greske['priblizno nije true'].append((i, s['priblizno']))
     if 'nazivEn' in s and (not isinstance(s['nazivEn'], str) or not s['nazivEn'] or s['nazivEn'] == s.get('naziv')):
         greske['los engleski naziv'].append((i, s['nazivEn']))
@@ -605,6 +630,7 @@ for s in arhiva:
     if str(s.get('slika', '')).startswith('slike/') and not os.path.exists(s['slika']): greske['arhiva: nema slike'].append((oznaka, s['slika']))
 svi_ids = set(ids) | set(bez_ids) | set(arhiva_ids)
 zapisi_po_id = {s['id']: s for s in d + bez + arhiva if 'id' in s}
+greske['opis duzi od %d znakova' % NAJDUZI_OPIS] += [i for i, s in zapisi_po_id.items() if predug_opis(s.get('opis'))]
 for i, provere in json.load(open(PROVERE_SPOMENIKA, encoding='utf8')).items():
     if (i not in svi_ids or not isinstance(provere, dict) or not provere
             or set(provere) - set(POLJA_PROVERE)):

@@ -367,14 +367,6 @@
       "napomena": "Terenski popis razlikuje staro delo iz 1951 pred domom i zamenski Baotićev memorijal iz 1988 naspram crkve, obnovljen 2001. Ciljani upiti nisu dali geografski uparenu crkvu/mali memorijalni prostor; adresa Opposite church nije sama tačka."
     }
   },
-  "budacka-rijeka-spomenicko-mjesto-cukur": {
-    "proveraLokacije": {
-      "datum": "2026-10-23",
-      "izvor": "https://registar.kulturnadobra.hr/",
-      "ishod": "Potvrđena dopuna položaja ili podataka",
-      "napomena": "Službeni karton 128913, fotografija i geometrija EPSG:3765; položaj samog objekta unutar obuhvata nije izmeren, ostaje približno."
-    }
-  },
   "bukovica-donja-partizansko-groblje-sa-18-palih-bor": {
     "proveraLokacije": {
       "datum": "2026-10-20",
@@ -1098,28 +1090,12 @@
       "napomena": "Wiki deo-0084: obeležje severno od mosta preko Une, zapadno od puta; položaj potvrđen izgledom u Street View i istorijskom kartom. Ne mešati sa obeležjem kod nekadašnjeg doma u Glodini."
     }
   },
-  "ivanovic-jarak-spomenik-zrtvama-fasistickog-terora": {
-    "proveraLokacije": {
-      "datum": "2026-10-23",
-      "izvor": "https://registar.kulturnadobra.hr/",
-      "ishod": "Spojen potvrđeni duplikat",
-      "napomena": "Zadržan ivanovic-jarak-spomenik-zrtvama-fasistickog-terora; dokaz i prethodna polja u izveštaju paketa."
-    }
-  },
   "izbista-spomen-park": {
     "proveraLokacije": {
       "datum": "2026-12-24",
       "izvor": "Pretraga na mreži, OSM i Partisan Memorials Wiki",
       "ishod": "bez-nove-potvrde",
       "napomena": "Pretraga na mreži i OSM (samo škola i centar sela) ne daju park ni crkvu; tačka sa wikija pripada spomeniku iz 1903."
-    }
-  },
-  "jablanac-spomenik-palim-borcima": {
-    "proveraLokacije": {
-      "datum": "2026-11-10",
-      "izvor": "data/provere/lociranje.json#lociranje-redom-53-2026-11-10",
-      "ishod": "bez-nove-potvrde",
-      "napomena": "Stručni članak potvrđuje bronzanu majku sa ranjenim sinom na kamenoj osnovi na obali Jablanca. Ciljana pretraga nije dala noviji georeferencirani karton ili fotografiju iste statue. Stari opis obale nije dovoljno sidro niti dokaz opstanka."
     }
   },
   "jabuka-bista-dragana-kovacevica": {
@@ -1988,14 +1964,6 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 43.3226722, \"lng\": 21.8973689}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
-  "nis-bista-ive-lole-ribara-dom-ucenika": {
-    "proveraLokacije": {
-      "datum": "2026-10-23",
-      "izvor": "Sačuvani OSM/Wiki podaci i pojedinačni dokazi u lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji",
-      "ishod": "približno",
-      "napomena": "{\"izvor\": \"GeoNames RS; postojeća Commons fotografija ustanove\", \"potvrda\": \"Centar Niša; deo Doma učenika u kojem je bista nije potvrđen\", \"identitet\": \"https://commons.wikimedia.org/wiki/File:%D0%98._%D0%9B._%D0%A0%D0%B8%D0%B1%D0%B0%D1%80,_%D0%9D%D0%B8%D1%88.jpg\", \"fotografija\": \"slike/bez-lokacije/nis-bista-ive-lole-ribara-dom-ucenika.webp\"}"
-    }
-  },
   "nis-bista-konrada-zilnika-slobodana": {
     "proveraLokacije": {
       "datum": "2026-10-23",
@@ -2845,14 +2813,6 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 43.64442, \"lng\": 21.87302}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
-  "sombor-biste-narodnih-heroja-ispred-pedagoskog-fak": {
-    "proveraLokacije": {
-      "datum": "2026-10-23",
-      "izvor": "Sačuvani OSM/Wiki podaci i pojedinačni dokazi u lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji",
-      "ishod": "bez-nove-potvrde",
-      "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 45.77274, \"lng\": 19.1147}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
-    }
-  },
   "sremski-mihaljevci-bronzana-figura-spomenik-palim": {
     "proveraLokacije": {
       "datum": "2026-10-26",
@@ -2916,22 +2876,6 @@
       "izvor": "data/provere/fotografije.json#fotografije-identitet-2026-10-26",
       "ishod": "zadrzana-precizna-tacka",
       "napomena": "Potvrđen identitet spojenog duplikata; zadržana postojeća precizna tačka i Google mesto ako postoji. Ovo nije nova potvrda podnožja; prethodna provera približnog duplikata sačuvana je u izveštaju."
-    }
-  },
-  "subotica-bista-djure-pucara-starog": {
-    "proveraLokacije": {
-      "datum": "2026-10-23",
-      "izvor": "Sačuvani OSM/Wiki podaci i pojedinačni dokazi u lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji",
-      "ishod": "bez-nove-potvrde",
-      "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 46.10021, \"lng\": 19.66533}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
-    }
-  },
-  "subotica-bista-ive-lole-ribara": {
-    "proveraLokacije": {
-      "datum": "2026-10-23",
-      "izvor": "Sačuvani OSM/Wiki podaci i pojedinačni dokazi u lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji",
-      "ishod": "bez-nove-potvrde",
-      "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 46.10021, \"lng\": 19.66533}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
   "suplja-lipa-grobnica-palih-boraca-nor-a": {

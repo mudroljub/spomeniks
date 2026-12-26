@@ -1282,7 +1282,23 @@
     ],
     "dokazi": [
       "odluke.json#commons-kategorije-makedonija-2026-10-21",
-      "odluke.json#commons-makedonija-mesta-po-kategorijama-2026-10-21"
+      "odluke.json#commons-makedonija-mesta-po-kategorijama-2026-10-21",
+      "odluke.json#commons-ekspedicije-makedonija-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons: vikiekspedicije po Makedoniji",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 67 ekspedicija i foto-lova: izdvojene i upoređene slike spomenika NOB.",
+    "linkovi": [
+      {
+        "naziv": "Commons: vikiekspedicije po Makedoniji",
+        "url": "https://commons.wikimedia.org/wiki/Category:Wikiexpeditions_in_Macedonia"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#commons-ekspedicije-makedonija-2026-12-26"
     ]
   },
   {
@@ -1383,9 +1399,26 @@
   {
     "grupa": "Commons i fotografije",
     "naziv": "Commons, serija „Wiki Šumadija“ autora Ванилица",
-    "status": "delimično",
-    "obradjeno": "`pretrage/kragujevac-2026-12-24/wiki-sumadija.json`",
-    "ostaje": "Rača, Topola, Jagodina i drugi delovi Šumadije."
+    "status": "zatvoreno",
+    "obradjeno": "Svih 7.841 slika serije i ranije slike istog autora iz zapadne Srbije i Srema.",
+    "dokazi": [
+      "odluke.json#commons-ekspedicije-srbija-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons: vikiekspedicije po Srbiji",
+    "status": "zatvoreno",
+    "obradjeno": "Svih devet ekspedicija (Leskovac, Ljig, Mionica, Gornji Milanovac, Smederevo, Šabac, Dimitrovgrad).",
+    "linkovi": [
+      {
+        "naziv": "Commons: vikiekspedicije po Srbiji",
+        "url": "https://commons.wikimedia.org/wiki/Category:Wikiexpeditions_in_Serbia"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#commons-ekspedicije-srbija-2026-12-26"
+    ]
   },
   {
     "grupa": "Obrada knjiga",
@@ -3400,5 +3433,34 @@
     "obradjeno": "Pronađeni samo podaci o izdanjima.",
     "ostaje": "Leskovac (Zavod Niš i Narodni muzej), Spomenici NOR-a opštine Modriča (2017), Biljezi slobode (Gračanica 1985), Srbac (2014), Živinice (1987).",
     "linkovi": []
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Hrvatska i Bosna i Hercegovina",
+    "naziv": "Hrvatski biografski leksikon, vajari i arhitekti",
+    "status": "delimično",
+    "obradjeno": "Biografije vajara i arhitekata aktivnih posle 1945: autori i godine upareni sa našim zapisima.",
+    "ostaje": "Vajari posle slova M uglavnom još nisu objavljeni u leksikonu; proveriti kad izađu.",
+    "linkovi": [
+      "https://hbl.lzmk.hr/"
+    ],
+    "dokazi": [
+      "odluke.json#autori-biografije-vajara-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Cela Jugoslavija",
+    "naziv": "Vikipedija, biografije vajara i arhitekata",
+    "status": "zatvoreno",
+    "obradjeno": "Članci na sr, sh, hr, bs, sl i mk Vikipediji upareni sa spomenicima, statuama i spomen-parkovima bez autora.",
+    "linkovi": [
+      "https://sr.wikipedia.org/",
+      "https://sh.wikipedia.org/",
+      "https://sl.wikipedia.org/"
+    ],
+    "dokazi": [
+      "odluke.json#autori-biografije-vajara-2026-12-26"
+    ]
   }
 ]

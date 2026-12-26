@@ -75,6 +75,17 @@ class IntegritetTest(unittest.TestCase):
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
                 self.assertIn('opis nije {sh, en}', r.stdout)
 
+    def test_duzina_opisa(self):
+        posvete = {'Q9161': {'naziv': {'sh': 'Josip Broz Tito'}}}
+        s = {**spomenik('test'), 'posveta': ['Q9161']}
+        granica = '[Tito](Q9161)' + 'a' * 184
+        r = self.proveri([{**s, 'opis': {'sh': granica, 'en': '[Tito](Q9161).'}}], posvete=posvete)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        predug = {**s, 'opis': {'sh': '[Tito](Q9161).', 'en': granica + 'a'}}
+        r = self.proveri([predug], posvete=posvete)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('opis duzi od 188', r.stdout)
+
     def test_link_u_opisu(self):
         posvete = {'Q9161': {'naziv': {'sh': 'Josip Broz Tito'}}}
         dobar = {'sh': 'Spomenik [Titu](Q9161).', 'en': 'Monument to [Tito](Q9161).'}

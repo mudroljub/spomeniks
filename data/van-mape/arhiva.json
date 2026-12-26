@@ -1,67 +1,11 @@
 [
   {
-    "id": "opuzen",
-    "koordinate": {
-      "lat": 43.0169255,
-      "lng": 17.5532122
-    },
-    "mesto": "Opuzen",
-    "wiki": "https://sr.wikipedia.org/wiki/Spomenik_Stjepanu_Filipovi%C4%87u_%28Opuzen%29",
-    "slika": "slike/arhiva/opuzen.webp",
-    "slikaOdnos": 1.299,
-    "naziv": "Spomenik Stjepanu Filipoviću",
-    "nazivEn": "Monument to Stjepan Filipović",
-    "godina": "1978",
-    "autor": "Stjepan Gračan",
-    "posveta": [
-      "Q458061"
-    ],
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "dubrovnik",
-    "koordinate": {
-      "lat": 42.6418558,
-      "lng": 18.1125075
-    },
-    "mesto": "Dubrovnik",
-    "adresa": "Trg boraca, uz zid Staroga grada",
-    "slika": "slike/arhiva/dubrovnik.webp",
-    "slikaOdnos": 1.493,
-    "naziv": "Spomenik palim borcima",
-    "nazivEn": "Monument to Fallen Fighters",
-    "godina": "1954",
-    "autor": "Frano Kršinić",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "grubisno-polje",
-    "koordinate": {
-      "lat": 45.702478,
-      "lng": 17.17242
-    },
-    "googleCid": "13914483886102028795",
-    "mesto": "Grubišno Polje",
-    "slika": "slike/arhiva/grubisno-polje.webp",
-    "slikaOdnos": 1.389,
-    "naziv": "Spomenik palim borcima",
-    "nazivEn": "Monument to Fallen Fighters",
-    "godina": "1950",
-    "autor": "Frano Kršinić",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
     "id": "djakovica-gjakova-brotherhood-unity",
     "koordinate": {
       "lat": 42.3842171,
       "lng": 20.4298134
     },
+    "priblizno": true,
     "mesto": "Đakovica",
     "slika": "slike/arhiva/djakovica-gjakova-brotherhood-unity.webp",
     "slikaOdnos": 1.444,
@@ -72,110 +16,6 @@
     "stanje": "uklonjen",
     "vrsta": "statua",
     "drzava": "Kosovo"
-  },
-  {
-    "id": "orahovica",
-    "koordinate": {
-      "lat": 45.5301677,
-      "lng": 17.8776913
-    },
-    "mesto": "Orahovica",
-    "slika": "slike/arhiva/orahovica.webp",
-    "slikaOdnos": 1.527,
-    "naziv": "Spomenik Jovanu „Ivi” Marinkoviću",
-    "nazivEn": "Monument to Jovan \"Ivo\" Marinković",
-    "godina": "1952",
-    "autor": "Vanja Radauš",
-    "posveta": [
-      "Q15150346"
-    ],
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "nova-gradiska",
-    "koordinate": {
-      "lat": 45.2594878,
-      "lng": 17.3803239
-    },
-    "mesto": "Nova Gradiška",
-    "slika": "slike/arhiva/nova-gradiska.webp",
-    "slikaOdnos": 1.527,
-    "naziv": "Spomenik palim borcima",
-    "nazivEn": "Monument to Fallen Fighters",
-    "godina": "1957",
-    "autor": "Antun Augustinčić",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "dugopolje",
-    "koordinate": {
-      "lat": 43.5830189,
-      "lng": 16.5962966
-    },
-    "mesto": "Dugopolje",
-    "slika": "slike/arhiva/dugopolje.webp",
-    "slikaOdnos": 1.394,
-    "naziv": "Spomenik palim borcima",
-    "nazivEn": "Monument to Fallen Fighters",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "imotski",
-    "koordinate": {
-      "lat": 43.445021,
-      "lng": 17.2179993
-    },
-    "mesto": "Imotski",
-    "slika": "slike/arhiva/imotski.webp",
-    "slikaOdnos": 1.556,
-    "naziv": "Spomenik palim borcima Imotske krajine",
-    "nazivEn": "Mon. to Fallen Imotska Krajina Warriors",
-    "godina": "1971",
-    "autor": "Antun Augustinčić",
-    "posveta": "palim borcima Imotske krajine",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "nasice",
-    "koordinate": {
-      "lat": 45.4906863,
-      "lng": 18.093762
-    },
-    "mesto": "Našice",
-    "slika": "slike/arhiva/nasice.webp",
-    "slikaOdnos": 1.544,
-    "naziv": "Spomen-kripta palim borcima",
-    "nazivEn": "Memorial Crypt for Fallen Fighters",
-    "godina": "1950",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "trogir",
-    "koordinate": {
-      "lat": 43.5154029,
-      "lng": 16.2476806
-    },
-    "googleCid": "10954400613045402565",
-    "mesto": "Trogir",
-    "slika": "slike/arhiva/trogir.webp",
-    "slikaOdnos": 1.455,
-    "naziv": "Spomenik palim borcima „Partizan”",
-    "nazivEn": "Mon. to Fallen Fighters, \"Partizan\"",
-    "godina": "1951",
-    "autor": "Ivan Mirković",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
   },
   {
     "id": "plaski",
@@ -189,62 +29,6 @@
     "naziv": "Grobnica palih boraca",
     "nazivEn": "Tomb for Fallen Fighters",
     "godina": "1972",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "slatina-nikola-miljanovic",
-    "koordinate": {
-      "lat": 45.7012507,
-      "lng": 17.702425
-    },
-    "mesto": "Slatina",
-    "slika": "slike/arhiva/slatina-nikola-miljanovic.webp",
-    "slikaOdnos": 1.465,
-    "naziv": "Spomenik Nikoli Miljanoviću",
-    "nazivEn": "Monument to Nikola Miljanović",
-    "godina": "1949",
-    "autor": "Nikola Kečanin",
-    "posveta": [
-      "Q1565291"
-    ],
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "dvor",
-    "koordinate": {
-      "lat": 45.0711772,
-      "lng": 16.376019
-    },
-    "googleCid": "4976377147035805149",
-    "mesto": "Dvor",
-    "slika": "slike/arhiva/dvor.webp",
-    "slikaOdnos": 1.384,
-    "naziv": "Spomenik ustanku",
-    "nazivEn": "Monument to the Uprising",
-    "godina": "1952",
-    "posveta": [
-      "Q142721"
-    ],
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "murter-spomenik-palim-borcima-i-zrtvama-fasisticko",
-    "koordinate": {
-      "lat": 43.82247,
-      "lng": 15.591689
-    },
-    "mesto": "Murter",
-    "slika": "slike/arhiva/murter-spomenik-palim-borcima-i-zrtvama-fasisticko.webp",
-    "slikaPotpis": "SUBNOR Šibenik, 1980",
-    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
-    "godina": "1966",
-    "autor": "Vlade Petković",
     "stanje": "uklonjen",
     "vrsta": "statua",
     "drzava": "Croatia"
@@ -1782,7 +1566,7 @@
       "lng": 19.928194
     },
     "mesto": "Dobrinci",
-    "slika": "slike/bez-lokacije/dobrinci-spomenik-sloboda.webp",
+    "slika": "slike/arhiva/dobrinci-spomenik-sloboda.webp",
     "slikaPotpis": "Dungodung, CC BY-SA 3.0",
     "naziv": "Spomenik Sloboda",
     "godina": "1962",
@@ -1907,8 +1691,8 @@
     "slikaPotpis": "M. Šimunković, Naslijeđe revolucije, 2019",
     "naziv": "Spomenik NOB",
     "opis": {
-      "sh": "Na mjestu gdje je 26. kolovoza 1944. obješeno 36 talaca iz zagrebačkih zatvora. Prvi spomenik podignut je 1955, a novi, s brončanim reljefima, 1980. godine. Srušen je 1992.",
-      "en": "On the site where 36 hostages from Zagreb prisons were hanged on 26 August 1944. The first monument was erected in 1955 and a new one, with bronze reliefs, in 1980. It was destroyed in 1992."
+      "sh": "Ovde je 26. avgusta 1944. obešeno 36 talaca iz zagrebačkih zatvora. Spomenik s bronzanim reljefima iz 1980. srušen je 1992.",
+      "en": "Here, on 26 August 1944, 36 hostages from Zagreb prisons were hanged. The 1980 monument with bronze reliefs was destroyed in 1992."
     },
     "godina": "1980",
     "autor": "Dragutin Grgas",
@@ -2372,8 +2156,8 @@
     "mesto": "Mlačište (Valmište)",
     "naziv": "Spomenik NOB",
     "opis": {
-      "sh": "Obeležavao je prvi partizanski logor u crnotravskom kraju i osnivanje Crnotravskog odreda 2. avgusta 1942. Razoren je eksplozivom devedesetih; ostale su mermerna ploča i gomila kamenja.",
-      "en": "Marked the first Partisan camp in the Crna Trava area and the formation of the Crna Trava Detachment on 2 August 1942. It was blown up in the 1990s; a marble plaque and a heap of stones remain."
+      "sh": "Obeležavao je prvi partizanski logor u crnotravskom kraju i osnivanje Crnotravskog odreda 2. avgusta 1942. Eksploziv ga je razorio 90-ih; ostale su mermerna ploča i gomila kamenja.",
+      "en": "It marked the first Partisan camp in the Crna Trava area and the Crna Trava Detachment’s formation on 2 August 1942. Blown up in the 1990s; a marble plaque and a heap of stones remain."
     },
     "godina": "1951",
     "stanje": "uklonjen",
@@ -2535,22 +2319,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "vukovar-spomenik-nosenje-ranjenika",
-    "koordinate": {
-      "lat": 45.351103,
-      "lng": 19.003008
-    },
-    "mesto": "Vukovar",
-    "slika": "slike/arhiva/vukovar-spomenik-nosenje-ranjenika.webp",
-    "slikaPotpis": "ccn-images.hr",
-    "naziv": "Spomenik „Nošenje ranjenika“",
-    "godina": "1955",
-    "autor": "Antun Augustinčić",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
     "id": "zagreb-spomenik-objesenim-antifasistima",
     "koordinate": {
       "lat": 45.794954,
@@ -2648,8 +2416,8 @@
     "naziv": "Nekadašnje partizansko groblje",
     "nazivEn": "Former Partisan Cemetery",
     "opis": {
-      "sh": "Prvobitna grobnica iza opštine čuvala je posmrtne ostatke 80 boraca i 76 žrtava fašističkog terora; centralno obeležje izradio je Slobodan Lukić. Oštećena je devedesetih, poslednji ostaci obeležja uklonjeni su 2016, a zamenski memorijal podignut je 2006. na drugom mestu.",
-      "en": "The original collective grave behind the municipal building held 80 fighters and 76 victims of fascist terror; Slobodan Lukić designed its central memorial. It was damaged in the 1990s, its last memorial remains were removed in 2016, and a replacement was erected elsewhere in 2006."
+      "sh": "Grobnica 80 boraca i 76 žrtava fašističkog terora iza opštine. Poslednji ostaci obeležja uklonjeni su 2016; zamenski memorijal iz 2006. je drugde.",
+      "en": "A grave of 80 fighters and 76 victims of fascist terror behind the municipal building. Its last memorial remains were removed in 2016; a 2006 replacement stands elsewhere."
     },
     "godina": "pre 1975",
     "autor": "Slobodan Lukić",
@@ -2720,24 +2488,6 @@
     "drzava": "Bosnia and Herzegovina"
   },
   {
-    "id": "grapska-gornja-spomen-cesma-na-mjestu-smrti-petka",
-    "koordinate": {
-      "lat": 44.775462,
-      "lng": 18.06446
-    },
-    "mesto": "Grapska Gornja",
-    "slika": "slike/arhiva/grapska-gornja-spomen-cesma-na-mjestu-smrti-petka.webp",
-    "slikaOdnos": 0.866,
-    "slikaPotpis": "Andrew Lawler, spomenicinob.info",
-    "naziv": "Spomen-česma na mjestu smrti Petka Đurića",
-    "nazivEn": "Fountain to commemorate place of death of Petko Đurić",
-    "godina": "1952",
-    "posveta": "na mjestu smrti Petka Đurića",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-cesma",
-    "drzava": "Bosnia and Herzegovina"
-  },
-  {
     "id": "brijesnica-velika-spomenik-zahvalnosti-xiv-i-xx-sr",
     "koordinate": {
       "lat": 44.72208,
@@ -2769,8 +2519,8 @@
     "naziv": "Skulptura „Desant na Drvar“",
     "nazivEn": "'Desant na Drvar' sculpture",
     "opis": {
-      "sh": "Skulptura Alije Kučukalića iz 1973. bila je desno od ulaza u muzejski park. Obilazak iz septembra 2021. zabeležio je samo postament; obnovljeni muzej nije dokaz povratka skulpture.",
-      "en": "Alija Kučukalić’s 1973 sculpture stood to the right of the museum park entrance. A September 2021 visit recorded only its pedestal; the restored museum does not establish that the sculpture was returned."
+      "sh": "Skulptura „Desant na Drvar“ stajala je desno od ulaza u muzejski park. U septembru 2021. zatečen je samo postament.",
+      "en": "The sculpture stood to the right of the museum park entrance. In September 2021, only its pedestal was found."
     },
     "godina": "1973",
     "autor": "Alija Kučukalić",
@@ -2804,8 +2554,8 @@
     "naziv": "Spomen-česma narodnom heroju Maksimu Kujundžiću",
     "nazivEn": "Fountain to commemorate NH Maksim Kujundžić",
     "opis": {
-      "sh": "Česma iz 1955. posvećena Maksimu Kujundžiću i dalje je služila kao izvor vode, ali je spomen-ploča uklonjena. Kasnija ploča bez potvrđene memorijalne posvete nije dokaz obnove spomenika.",
-      "en": "The 1955 fountain dedicated to Maksim Kujundžić continued to supply water, but its commemorative plaque was removed. A later plaque without a confirmed commemorative dedication does not establish restoration of the memorial."
+      "sh": "Posvećeno narodnom heroju Maksimu Kujundžiću. Česma je i dalje davala vodu, ali je spomen-ploča uklonjena.",
+      "en": "Dedicated to People’s Hero Maksim Kujundžić. The fountain still supplied water, but its commemorative plaque had been removed."
     },
     "godina": "1955",
     "stanje": "uklonjen",
@@ -2966,8 +2716,8 @@
     "naziv": "Spomenik palim borcima s područja Nove Bile",
     "nazivEn": "Monument to fallen fighters from the area of Nova Bila",
     "opis": {
-      "sh": "Spomenik sa grobnicom palih partizana sa područja Nove Bile podignut je 27. jula 1950. kod doma. Uklonjen je, a ranija tačna lokacija nije potvrđena; nije dokazan identitet sa obližnjim memorijalom u Mošunju.",
-      "en": "This monument and collective grave for fallen Partisans from the Nova Bila area was erected at the community hall on 27 July 1950. It has been removed and its exact former site is unconfirmed; identity with the nearby Mošunj memorial has not been established."
+      "sh": "Spomenik i grobnica palih partizana sa područja Nove Bile, podignuti 27. jula 1950. kod doma. Spomenik je uklonjen.",
+      "en": "A monument and grave for fallen Partisans from the Nova Bila area, erected by the community hall on 27 July 1950. It has been removed."
     },
     "godina": "1950",
     "stanje": "uklonjen",
@@ -3044,8 +2794,8 @@
     "naziv": "Spomen-česma sa reljefom",
     "nazivEn": "Memorial fountain with relief",
     "opis": {
-      "sh": "Česma Vasilija Ćetkovića iz 1968. bila je posvećena palim borcima; reljef i zvezda ranije su nestali. Pri obnovi 2020–2023. uklonjeni su i preostali memorijalni elementi i dodata druga posveta, pa se ne vodi kao postojeće obeležje NOB.",
-      "en": "Vasilije Ćetković’s 1968 fountain commemorated fallen fighters; its relief and star had already disappeared. Renovation in 2020–2023 removed the remaining WWII memorial elements and added a different dedication, so it is not treated as a surviving WWII memorial."
+      "sh": "Česma posvećena palim borcima. Reljef i zvezda ranije su nestali, a pri obnovi 2020–2023. uklonjeni su i ostali memorijalni elementi i dodata druga posveta.",
+      "en": "A fountain to fallen fighters. Its relief and star had vanished; renovation in 2020–2023 removed the remaining memorial elements and added a different dedication."
     },
     "godina": "1968",
     "autor": "Vasilije Ćetković",
@@ -3097,8 +2847,8 @@
     "mesto": "Jošavka",
     "naziv": "Spomenik mjestu zarobljavanja Mladena Stojanovića",
     "opis": {
-      "sh": "Nekadašnje obeležje u crkvenoj porti označavalo je zarobljavanje [Mladena Stojanovića](Q1263753). Uklonjeno je; istorijski opis iz 1969. već je predlagao uklanjanje zbog stanja i grešaka u natpisu.",
-      "en": "The former memorial in the churchyard marked the capture of [Mladen Stojanović](Q1263753). It was removed; a 1969 historical account had already proposed removal because of its condition and inscription errors."
+      "sh": "Obeležje u crkvenoj porti, na mestu gde je zarobljen [Mladen Stojanović](Q1263753). Uklonjeno je.",
+      "en": "A memorial in the churchyard marked where [Mladen Stojanović](Q1263753) was captured. It has been removed."
     },
     "godina": "pre 1968",
     "posveta": [
@@ -3227,27 +2977,12 @@
     "naziv": "Spomen-obeležje napadu na garnizon",
     "nazivEn": "Garrison Attack Memorial",
     "opis": {
-      "sh": "Obeležavalo je partizanski napad na garnizon 1943. Ploča iz 1955. kasnije je zamenjena, ali do 2012. od obeležja su ostali samo temelji; nije potvrđen njegov povratak.",
-      "en": "Commemorated the Partisan attack on the garrison in 1943. The 1955 plaque was later replaced, but only the memorial’s foundations remained by 2012; its return has not been confirmed."
+      "sh": "Obeležavalo je partizanski napad na garnizon 1943. Do 2012. od obeležja su ostali samo temelji.",
+      "en": "It commemorated the 1943 Partisan attack on the garrison. By 2012, only the memorial’s foundations remained."
     },
     "godina": "1955",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina"
-  },
-  {
-    "id": "krtova-spomen-cesma-nob",
-    "koordinate": {
-      "lat": 44.575581,
-      "lng": 18.436159
-    },
-    "priblizno": true,
-    "mesto": "Krtova",
-    "naziv": "Spomen-česma NOB",
-    "nazivEn": "Fountain to commemorate the NOB",
-    "godina": "pre 1970",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina"
   },
   {
@@ -3326,8 +3061,8 @@
     "mesto": "Doboj",
     "naziv": "Spomen-obelisk NOB",
     "opis": {
-      "sh": "Obelisk iz 1947. nalazio se unutar dobojske tvrđave. Uklonjen je 1954. ili 1955. na zahtev Republičkog zavoda za zaštitu spomenika, koji ga je smatrao štetnim za tvrđavu.",
-      "en": "The 1947 obelisk stood inside Doboj Fortress. It was removed in 1954 or 1955 at the request of the republic’s monument protection institute, which considered it detrimental to the fortress."
+      "sh": "Obelisk unutar dobojske tvrđave uklonjen je 1954. ili 1955. jer je Republički zavod za zaštitu spomenika smatrao da šteti tvrđavi.",
+      "en": "The obelisk inside Doboj Fortress was removed in 1954 or 1955 because the republic’s monument protection institute considered it detrimental to the fortress."
     },
     "godina": "1947",
     "stanje": "uklonjen",
@@ -3415,8 +3150,8 @@
     "naziv": "Spomen-ploča pozorištu KPJ",
     "nazivEn": "Plaque to the theatre run by the KPJ",
     "opis": {
-      "sh": "Posvećeno pozorištu koje je vodila KPJ od 1919. do 1922. godine. Katalog navodi da je ploča uklonjena do 1971. i pohranjena u muzeju; nije potvrđeno da je vraćena.",
-      "en": "Dedicated to the theatre run by the KPJ from 1919 to 1922. The catalogue reports that the plaque had been removed and stored in a museum by 1971; its return has not been confirmed."
+      "sh": "Posvećeno pozorištu koje je vodila KPJ od 1919. do 1922. Ploča je do 1971. uklonjena i pohranjena u muzeju.",
+      "en": "Dedicated to the theatre run by the Communist Party from 1919 to 1922. By 1971 the plaque had been removed and stored in a museum."
     },
     "godina": "1965",
     "stanje": "uklonjen",
@@ -3481,8 +3216,8 @@
     "naziv": "Bista Moše Pijade",
     "nazivEn": "Bust of Moša Pijade",
     "opis": {
-      "sh": "Bista [Moše Pijade](Q453472) uklonjena je sa postolja kod škole. Izveštaj iz 2019. navodi da čuvanje biste u školskom podrumu nije moglo biti potvrđeno.",
-      "en": "The bust of [Moša Pijade](Q453472) was removed from its school pedestal. A 2019 report could not verify the claim that it was stored in the school basement."
+      "sh": "Bista [Moše Pijade](Q453472) uklonjena je sa postolja kod škole.",
+      "en": "The bust of [Moša Pijade](Q453472) was removed from its pedestal at the school."
     },
     "godina": "pre 1970",
     "autor": "Ostoja Đurić",
@@ -3574,8 +3309,8 @@
     "naziv": "Spomenik žrtvama fašističkog terora",
     "nazivEn": "Monument to Victims of Fascist Terror",
     "opis": {
-      "sh": "Obeležje žrtvama fašističkog terora iz 1949. premešteno je kod Kapetanove kule 1981, a uklonjeno 2013. Katalog beleži da je bilo prelomljeno na dva dela i ostavljeno na Garavicama do 2019. godine.",
-      "en": "The 1949 memorial to victims of fascist terror was moved to Kapetanova kula in 1981 and removed in 2013. The catalogue records it broken into two pieces and left at Garavice by 2019."
+      "sh": "Spomenik žrtvama fašističkog terora premešten je kod Kapetanove kule 1981, a uklonjen 2013. Do 2019. ležao je na Garavicama, prelomljen na dva dela.",
+      "en": "This memorial to victims of fascist terror was moved to Kapetanova Kula in 1981 and removed in 2013. By 2019 it lay at Garavice, broken in two."
     },
     "godina": "1949",
     "stanje": "uklonjen",
@@ -3628,8 +3363,8 @@
     "naziv": "Spomen-ploča NOB",
     "nazivEn": "Memorial plaque",
     "opis": {
-      "sh": "Posvećeno 15 palih boraca i 62 žrtve fašističkog terora. Zgrada zanatskog udruženja u kojoj je ploča stajala srušena je; prema katalogu, ploča se čuva u depou, bez potvrde ponovnog postavljanja.",
-      "en": "Dedicated to 15 fallen fighters and 62 victims of fascist terror. The tradesmen’s guild building that held the plaque was demolished; the catalogue records the plaque in storage, with no confirmed reinstatement."
+      "sh": "U sećanje na 15 palih boraca i 62 žrtve fašističkog terora. Zgrada s pločom je srušena, a ploča je sklonjena u depo.",
+      "en": "In memory of 15 fallen fighters and 62 victims of fascist terror. The building that held the plaque was demolished and the plaque put in storage."
     },
     "godina": "1951",
     "stanje": "uklonjen",
@@ -3643,8 +3378,8 @@
     "naziv": "Spomen-ploča NOB",
     "nazivEn": "Memorial plaque",
     "opis": {
-      "sh": "Posvećeno sedmorici palih boraca i 20 žrtava fašističkog terora. Prema katalogu, ploča je u depou nakon rušenja zgrade zanatskog udruženja; nije potvrđeno da je ponovo postavljena.",
-      "en": "Dedicated to seven fallen fighters and 20 victims of fascist terror. The catalogue records the plaque in storage after demolition of the tradesmen’s guild building; its reinstatement has not been confirmed."
+      "sh": "U sećanje na sedam palih boraca i 20 žrtava fašističkog terora. Zgrada je srušena, a ploča je u depou.",
+      "en": "In memory of seven fallen fighters and 20 victims of fascist terror. The building was demolished and the plaque is in storage."
     },
     "godina": "1953",
     "stanje": "uklonjen",
@@ -3674,8 +3409,8 @@
     "naziv": "Spomen-ploča NOB",
     "nazivEn": "Memorial plaque",
     "opis": {
-      "sh": "Posvećeno palim borcima i žrtvama fašističkog terora. Ploča je uklonjena pre rušenja školske zgrade u oktobru 2021; nije potvrđeno gde se danas nalazi.",
-      "en": "Dedicated to fallen fighters and victims of fascist terror. The plaque was removed before the school building was demolished in October 2021; its present whereabouts have not been confirmed."
+      "sh": "Posvećeno palim borcima i žrtvama fašističkog terora. Ploča je uklonjena pre rušenja škole u oktobru 2021.",
+      "en": "Dedicated to fallen fighters and victims of fascist terror. The plaque was removed before the school was demolished in October 2021."
     },
     "stanje": "uklonjen",
     "vrsta": "spomen-ploca",
@@ -3755,8 +3490,8 @@
     "naziv": "Bista Pavla Vukoje",
     "nazivEn": "Bust of Pavle Vukoja",
     "opis": {
-      "sh": "Bista Pavla Vukoje iz Parka narodnih heroja ukradena je 2008. godine; izvor ne navodi njen povratak.",
-      "en": "The bust of Pavle Vukoja was stolen from the Park of National Heroes in 2008; the source does not report its return."
+      "sh": "Bista Pavla Vukoje ukradena je iz Parka narodnih heroja 2008.",
+      "en": "The bust of Pavle Vukoja was stolen from the Park of National Heroes in 2008."
     },
     "stanje": "uklonjen",
     "vrsta": "bista",
@@ -3769,8 +3504,8 @@
     "naziv": "Bista Jefte Bošnjaka",
     "nazivEn": "Bust of NH Jefto Bošnjak",
     "opis": {
-      "sh": "Bista Jefte Bošnjaka ukradena je nedugo posle 1995. godine. Izvor beleži da je postolje ostalo u Parku narodnih heroja.",
-      "en": "The bust of Jefto Bošnjak was stolen shortly after 1995. The source records that its pedestal remained in the Park of National Heroes."
+      "sh": "Bista Jefte Bošnjaka ukradena je nedugo posle 1995. Postolje je ostalo u Parku narodnih heroja.",
+      "en": "The bust of Jefto Bošnjak was stolen shortly after 1995. Its pedestal remained in the Park of National Heroes."
     },
     "godina": "1973",
     "stanje": "uklonjen",
@@ -4176,8 +3911,8 @@
     "naziv": "Spomen-ploča Prvoj oblasnoj konferenciji SKOJ-a",
     "nazivEn": "First Regional SKOJ Conference Plaque",
     "opis": {
-      "sh": "Posvećeno Prvoj oblasnoj konferenciji SKOJ-a za Bosansku krajinu, održanoj u školi u Bukovači 10. novembra 1942. Kataloški navod SKJ bio je pogrešan; ploča ostaje u arhivi.",
-      "en": "Dedicated to the First Regional Conference of SKOJ for Bosanska Krajina, held in the Bukovača school on 10 November 1942. The catalogue’s reference to SKJ was incorrect; the plaque remains archived."
+      "sh": "Posvećeno Prvoj oblasnoj konferenciji SKOJ-a za Bosansku krajinu, održanoj u školi u Bukovači 10. novembra 1942.",
+      "en": "Dedicated to the First Regional Conference of SKOJ (Young Communists) for Bosanska Krajina, held in the Bukovača school on 10 November 1942."
     },
     "godina": "1949",
     "stanje": "uklonjen",
@@ -4533,8 +4268,8 @@
     "naziv": "Spomen-ploča pogibiji Ismeta Šarića Slobodana",
     "nazivEn": "Plaque marking the death of Ismet Šarić Slobodan",
     "opis": {
-      "sh": "Ploča iz 1948. obeležavala je mesto pogibije Ismeta Šarića Slobodana 1941. Zgrada u nekadašnjoj Ulici Branka Pavlića 34 porušena je između 1995. i 2013; ploča je uklonjena.",
-      "en": "The 1948 plaque marked the place where Ismet Šarić Slobodan was killed in 1941. The building at the former Branka Pavlića 34 address was demolished between 1995 and 2013; the plaque was removed."
+      "sh": "Obeležavala je mesto pogibije Ismeta Šarića Slobodana 1941. Ploča je uklonjena, a zgrada porušena između 1995. i 2013.",
+      "en": "It marked where Ismet Šarić Slobodan was killed in 1941. The plaque was removed, and the building was demolished between 1995 and 2013."
     },
     "godina": "1948",
     "stanje": "uklonjen",
@@ -4610,8 +4345,8 @@
     "naziv": "Spomen-ploča sastanku Moše Pijade i Nurije Pozderca",
     "nazivEn": "Plaque marking the meeting of Moša Pijade and Nurija Pozderac",
     "opis": {
-      "sh": "Ploča iz 1959. obeležavala je sastanak [Moše Pijade](Q453472) i [Nurije Pozderca](Q12756368) u novembru 1942. Zgrada Gradske kafane više ne postoji; ploča je razbijena i ponovo sastavljena, ali joj današnji položaj nije poznat.",
-      "en": "The 1959 plaque commemorated a meeting of [Moša Pijade](Q453472) and [Nurija Pozderac](Q12756368) in November 1942. The town cafe building no longer exists; the plaque was broken and reassembled, but its present location is unknown."
+      "sh": "Obeležavala je sastanak [Moše Pijade](Q453472) i [Nurije Pozderca](Q12756368) u novembru 1942. Kafane više nema; ploča je razbijena pa sastavljena, a ne zna se gde je.",
+      "en": "Marked a November 1942 meeting of [Moša Pijade](Q453472) and [Nurija Pozderac](Q12756368). The cafe is gone; the plaque was broken and reassembled, but its whereabouts are unknown."
     },
     "godina": "1959",
     "posveta": [
@@ -4629,8 +4364,8 @@
     "naziv": "Spomen-dom Druge proleterske brigade",
     "nazivEn": "Memorial hall of the 2nd Proletarian Brigade",
     "opis": {
-      "sh": "Nekadašnji spomen-dom Druge proleterske brigade danas nosi ime Dom kulture „Filip Višnjić“. Muzejska zbirka preneta je u Niš; ovde više nije potvrđena stalna memorijalna postavka.",
-      "en": "The former memorial hall of the Second Proletarian Brigade is now the Filip Višnjić Cultural Centre. Its museum collection was transferred to Niš; a permanent memorial display is no longer confirmed here."
+      "sh": "Nekadašnji spomen-dom brigade danas je Dom kulture „Filip Višnjić“. Muzejska zbirka preneta je u Niš.",
+      "en": "The former brigade memorial hall is now the “Filip Višnjić” Cultural Centre. Its museum collection was moved to Niš."
     },
     "stanje": "uklonjen",
     "vrsta": "spomen-kuca",
@@ -4674,8 +4409,8 @@
     "naziv": "Bista Jusufa Sabljakovića",
     "nazivEn": "Bust of Jusuf Sabljaković",
     "opis": {
-      "sh": "Bista iz 1973. oštećena je vatrenim oružjem tokom rata 1992-1995. U depou je zabeležena 2018, dok je čekala obnovu; povratak na javno mesto nije potvrđen.",
-      "en": "The 1973 bust was damaged by gunfire during the 1992-1995 war. It was recorded in storage awaiting restoration in 2018; its return to a public location is unconfirmed."
+      "sh": "Bista je oštećena vatrenim oružjem tokom rata 1992–1995. Godine 2018. bila je u depou i čekala obnovu.",
+      "en": "The bust was damaged by gunfire during the 1992–1995 war. In 2018 it was in storage awaiting restoration."
     },
     "godina": "1973",
     "stanje": "uklonjen",
@@ -4689,8 +4424,8 @@
     "naziv": "Spomen-ploča palim borcima",
     "nazivEn": "Plaque to commemorate fallen fighters",
     "opis": {
-      "sh": "Ploča palim borcima iz 1985. zabeležena je 2020. odložena napolju, pored školskog igrališta. Nije potvrđeno da je ponovo postavljena.",
-      "en": "The 1985 plaque to fallen fighters was recorded lying outside beside the school playground in 2020. Reinstallation is unconfirmed."
+      "sh": "Posvećeno palim borcima. Ploča je 2020. ležala napolju, pored školskog igrališta.",
+      "en": "Dedicated to fallen fighters. In 2020 the plaque was lying outside, beside the school playground."
     },
     "godina": "1985",
     "stanje": "uklonjen",
@@ -4902,8 +4637,8 @@
     "naziv": "Statua Đure Pucara Starog",
     "nazivEn": "Statue of Đuro Pucar Stari",
     "opis": {
-      "sh": "Statua Vena Jerkovića iz 1984. uklonjena je sa prvobitnog mesta na Alipašinoj i preneta u Historijski muzej BiH. U muzejskoj bašti čuva se kao uklonjeni spomenik, a ne kao ponovo postavljena javna statua.",
-      "en": "Veno Jerković’s 1984 statue was removed from its original location on Alipašina Street and transferred to the History Museum of Bosnia and Herzegovina. It is kept in the museum garden as a removed monument, rather than a reinstated public statue."
+      "sh": "Statua je sa prvobitnog mesta na Alipašinoj preneta u Historijski muzej BiH. Čuva se u muzejskoj bašti kao uklonjeni spomenik.",
+      "en": "The statue was moved from its original spot on Alipašina Street to the History Museum of Bosnia and Herzegovina. It is kept in the museum garden as a removed monument."
     },
     "godina": "1984",
     "autor": "Veno Jerković",
@@ -4955,11 +4690,11 @@
     "naziv": "Spomen-ploča palim učenicima i nastavnicima",
     "nazivEn": "Plaque to fallen students and teachers",
     "opis": {
-      "sh": "Ploča iz 1955. palim učenicima i nastavnicima prema katalogu i dalje je na izvornom mestu u Gimnaziji Obala, ali je zaklonjena stalnom postavkom. Nije dostupna kao vidljivo spomen-obeležje za posetioce.",
-      "en": "According to the catalogue, the 1955 plaque to fallen students and teachers remains in its original place at Gimnazija Obala but is concealed by a permanent display. It is not available as a visible memorial to visitors."
+      "sh": "Posvećeno palim učenicima i nastavnicima. Ploča je i dalje u Gimnaziji Obala, ali je zaklonjena stalnom postavkom i posetioci je ne vide.",
+      "en": "Dedicated to fallen students and teachers. The plaque is still in Gimnazija Obala but is hidden behind a permanent display, out of visitors’ sight."
     },
     "godina": "1955",
-    "stanje": "uklonjen",
+    "stanje": "zatvoren",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina"
   },
@@ -4970,8 +4705,8 @@
     "naziv": "Bista Pere Kosorića",
     "nazivEn": "Bust of NH Pero Kosorić",
     "opis": {
-      "sh": "Bista Pere Kosorića iz 1981, delo Vladimira Herljevića, čuva se u podrumu Gimnazije Obala. Prvobitni postament više ne postoji; povratak biste u javni prostor nije potvrđen.",
-      "en": "Vladimir Herljević’s 1981 bust of Pero Kosorić is kept in the basement of Gimnazija Obala. The original pedestal no longer exists; return to public display is unconfirmed."
+      "sh": "Bista Pere Kosorića čuva se u podrumu Gimnazije Obala. Prvobitni postament više ne postoji.",
+      "en": "The bust of Pero Kosorić is kept in the basement of Gimnazija Obala. Its original pedestal no longer exists."
     },
     "godina": "1981",
     "autor": "Vladimir Herljević",
@@ -5059,8 +4794,8 @@
     "naziv": "Bista Zdravka Čelara",
     "nazivEn": "Bust of Zdravko Čelar",
     "opis": {
-      "sh": "Bista u dvorištu nekadašnje škole Zdravko Čelar bila je teško oštećena 2015, a uklonjena oko 2019. Nema potvrde da je vraćena.",
-      "en": "The bust in the former Zdravko Čelar schoolyard was badly damaged in 2015 and removed around 2019. Its reinstallation has not been confirmed."
+      "sh": "Bista u dvorištu nekadašnje škole „Zdravko Čelar“ teško je oštećena 2015, a uklonjena oko 2019.",
+      "en": "The bust in the former “Zdravko Čelar” schoolyard was badly damaged in 2015 and removed around 2019."
     },
     "posveta": [
       "Q16084284"
@@ -5076,8 +4811,8 @@
     "naziv": "Bista Vlade Šuputa",
     "nazivEn": "Bust of Vlado Šuput",
     "opis": {
-      "sh": "Bronzana bista Drage Handanovića iz 1973. uklonjena je iz dvorišta gimnazije. Na njenom mestu u septembru 2022. postavljena je bista Mihajla Pupina; gipsani Šuput iz 1960. bio je zasebno delo.",
-      "en": "Drago Handanović’s 1973 bronze bust was removed from the gymnasium courtyard. A bust of Mihajlo Pupin replaced it in September 2022; the 1960 plaster Šuput was a separate work."
+      "sh": "Bronzana bista uklonjena je iz dvorišta gimnazije. Na njenom mestu je u septembru 2022. postavljena bista Mihajla Pupina.",
+      "en": "The bronze bust was removed from the gymnasium courtyard. A bust of Mihajlo Pupin replaced it in September 2022."
     },
     "godina": "1973",
     "autor": "Drago Handanović",
@@ -5092,8 +4827,8 @@
     "naziv": "Spomen-ploča formiranju prvog partizanskog odreda",
     "nazivEn": "Plaque marking formation of first Partisan Detachment",
     "opis": {
-      "sh": "Ploča iz 1949. bila je na nekadašnjoj prodavnici. Zgrada je srušena između 2013. i 2017; povratak ploče nije potvrđen.",
-      "en": "The 1949 plaque was attached to a former shop. The building was demolished between 2013 and 2017; the plaque’s reinstallation is unconfirmed."
+      "sh": "Ploča je bila na nekadašnjoj prodavnici. Zgrada je srušena između 2013. i 2017.",
+      "en": "The plaque was on a former shop. The building was demolished between 2013 and 2017."
     },
     "godina": "1949",
     "stanje": "uklonjen",
@@ -5107,8 +4842,8 @@
     "naziv": "Spomen-ploča sastancima NOO-a",
     "nazivEn": "Plaque to commemorate NOO meetings",
     "opis": {
-      "sh": "Ploča sastancima narodnooslobodilačkog odbora bila je na nekadašnjoj prodavnici srušenoj između 2013. i 2017. Nema potvrde da je ploča sačuvana ili vraćena.",
-      "en": "The plaque commemorating People’s Liberation Committee meetings stood on a former shop demolished between 2013 and 2017. Its survival or reinstallation is unconfirmed."
+      "sh": "Ploča sastancima narodnooslobodilačkog odbora bila je na nekadašnjoj prodavnici, srušenoj između 2013. i 2017.",
+      "en": "The plaque marking People’s Liberation Committee meetings was on a former shop, demolished between 2013 and 2017."
     },
     "godina": "pre 1960",
     "stanje": "uklonjen",
@@ -5122,8 +4857,8 @@
     "naziv": "Spomen-ploča palim borcima",
     "nazivEn": "Plaque to commemorate fallen fighters",
     "opis": {
-      "sh": "Ploča iz 1951. uklonjena je sa nekadašnje osnovne škole, od koje su ostale ruševine. Na fasadi je zabeležen samo trag ranije ploče.",
-      "en": "The 1951 plaque was removed from the former elementary school, now a ruin. Only the outline of the former plaque was recorded on the facade."
+      "sh": "Ploča je uklonjena sa nekadašnje osnovne škole, sada u ruševinama. Na fasadi je ostao samo njen trag.",
+      "en": "The plaque was removed from the former elementary school, now a ruin. Only its outline remained on the facade."
     },
     "godina": "1951",
     "stanje": "uklonjen",
@@ -5187,8 +4922,8 @@
     "naziv": "Spomen-ploča učenicima narodnim herojima",
     "nazivEn": "Plaque to former students honoured as People's Heroes",
     "opis": {
-      "sh": "Ploča iz 1955. posvećena bivšim učenicima narodnim herojima preneta je u podrum škole u Ulici popa Ljubina 31. Nema potvrde da je ponovo izložena.",
-      "en": "The 1955 plaque to former students awarded the title of People’s Hero was moved to the school basement at Popa Ljubina 31. Its return to display has not been confirmed."
+      "sh": "Posvećeno bivšim učenicima narodnim herojima. Ploča je preneta u podrum škole u Ulici popa Ljubina 31.",
+      "en": "Dedicated to former students who became People’s Heroes. The plaque was moved to the school basement at Popa Ljubina 31."
     },
     "godina": "1955",
     "autor": "'Feliks'",
@@ -5213,18 +4948,6 @@
     "drzava": "Bosnia and Herzegovina"
   },
   {
-    "id": "kostajnica-spomen-cesma-narodnom-heroju-ismetu-kap",
-    "mesto": "Kostajnica",
-    "adresa": "Close to Partisans' cemetery",
-    "naziv": "Spomen-česma narodnom heroju Ismetu Kapetanoviću",
-    "nazivEn": "Fountain to commemorate NH Ismet Kapetanović",
-    "godina": "1952",
-    "posveta": "narodnom heroju Ismetu Kapetanoviću",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-cesma",
-    "drzava": "Bosnia and Herzegovina"
-  },
-  {
     "id": "kozuhe-spomen-ploca-narodnom-heroju-milosu-kupresu",
     "mesto": "Kožuhe",
     "adresa": "On Community Hall",
@@ -5243,8 +4966,8 @@
     "naziv": "Spomen-ploča NOB",
     "nazivEn": "Memorial plaque",
     "opis": {
-      "sh": "Ploča iz 1981. posvećena palim borcima i žrtvama fašističkog terora uklonjena je sa osnovne škole posle 1998. Moguća veza sa obnovom škole 2004. nije potvrđena.",
-      "en": "The 1981 plaque to fallen fighters and victims of fascist terror was removed from the elementary school after 1998. A possible connection with the school’s 2004 renovation is unconfirmed."
+      "sh": "Posvećeno palim borcima i žrtvama fašističkog terora. Ploča je uklonjena sa osnovne škole posle 1998.",
+      "en": "Dedicated to fallen fighters and victims of fascist terror. The plaque was removed from the elementary school after 1998."
     },
     "godina": "1981",
     "stanje": "uklonjen",
@@ -5258,8 +4981,8 @@
     "naziv": "Spomen-ploča narodnom heroju Dušanu Dugaliću",
     "nazivEn": "Plaque to commemorate NH Dušan Dugalić",
     "opis": {
-      "sh": "Ploča Dušanu Dugaliću bila je postavljena na osnovnoj školi oko 1978. Izvor je beleži kao uklonjenu; nema potvrde da je vraćena.",
-      "en": "The plaque to Dušan Dugalić was installed on the elementary school around 1978. The source records it as removed; reinstallation is unconfirmed."
+      "sh": "Posvećeno narodnom heroju Dušanu Dugaliću. Ploča sa osnovne škole je uklonjena.",
+      "en": "Dedicated to People’s Hero Dušan Dugalić. The plaque on the elementary school has been removed."
     },
     "godina": "oko 1978",
     "stanje": "uklonjen",
@@ -5337,8 +5060,8 @@
     "naziv": "Spomen-ploča zgradi oblasnog komiteta SKOJ-a",
     "nazivEn": "Memorial Plaque: Building of regional SKOJ committee",
     "opis": {
-      "sh": "Ploča oblasnom komitetu SKOJ-a iz 1954. zamenila je stariju ploču iz 1949. Sa nekadašnje adrese Maršala Tita 61 kasnije je uklonjena; nema potvrde da je vraćena.",
-      "en": "The 1954 plaque to the regional SKOJ committee replaced an earlier plaque from 1949. It was later removed from the former address Maršala Tita 61; reinstallation has not been confirmed."
+      "sh": "Ploča oblasnom komitetu SKOJ-a iz 1954. zamenila je stariju iz 1949. Kasnije je uklonjena sa adrese Maršala Tita 61.",
+      "en": "A 1954 plaque to the SKOJ (Young Communists) regional committee replaced one from 1949. It was later removed from the former address Maršala Tita 61."
     },
     "godina": "1949",
     "stanje": "uklonjen",
@@ -5602,8 +5325,8 @@
     "naziv": "Zajednička grobnica palih boraca",
     "nazivEn": "Collective grave of fallen fighters",
     "opis": {
-      "sh": "Zajednička grobnica iz 1949. preko puta hotela Sutjeska sadržala je posmrtne ostatke 840 boraca. Uklonjena je pri gradnji kosturnice 1958; do 1981. od starog objekta nije ostao trag.",
-      "en": "The 1949 communal grave opposite Hotel Sutjeska contained the remains of 840 fighters. It was removed during the construction of the ossuary in 1958; no trace of the old structure survived by 1981."
+      "sh": "Zajednička grobnica preko puta hotela Sutjeska, s ostacima 840 boraca. Uklonjena je pri gradnji kosturnice 1958; do 1981. od nje nije ostalo traga.",
+      "en": "A communal grave opposite Hotel Sutjeska holding the remains of 840 fighters. It was removed when the ossuary was built in 1958; by 1981 no trace of it remained."
     },
     "godina": "1949",
     "stanje": "uklonjen",
@@ -5616,8 +5339,8 @@
     "naziv": "Spomenik Josipu Brozu Titu i Vrhovnom štabu",
     "nazivEn": "Monument to Josip Broz Tito and the Supreme Command",
     "opis": {
-      "sh": "Gradnja spomenika Titu i Vrhovnom štabu započeta je 1986. i napuštena 1989. Nije potvrđen kao završen memorijal za obilazak.",
-      "en": "Construction of the Tito and Supreme Headquarters memorial began in 1986 and was abandoned in 1989. It has not been established as a completed visitor memorial."
+      "sh": "Gradnja spomenika Titu i Vrhovnom štabu započeta je 1986. i napuštena 1989.",
+      "en": "Construction of this memorial to Tito and the Supreme Headquarters began in 1986 and was abandoned in 1989."
     },
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
@@ -6184,8 +5907,8 @@
     "naziv": "Spomen-ploča Titovom sastanku",
     "nazivEn": "Tito’s Meeting Plaque",
     "opis": {
-      "sh": "Posvećeno sastanku koji je održao [Josip Broz Tito](Q9161) u januaru 1942. u kući Milana Đokića. Ploča je prvobitno postavljena 1947, zamenjena 1982, a kuća je uništena 1992. i sačuvani su samo temelji.",
-      "en": "Dedicated to the meeting held by [Josip Broz Tito](Q9161) in January 1942 at Milan Đokić’s house. The plaque was first installed in 1947 and replaced in 1982; the house was destroyed in 1992, leaving only its foundations."
+      "sh": "Posvećeno sastanku koji je [Tito](Q9161) održao u januaru 1942. u kući Milana Đokića. Kuća je uništena 1992. i sačuvani su samo temelji.",
+      "en": "Dedicated to the meeting [Tito](Q9161) held in January 1942 at Milan Đokić’s house. The house was destroyed in 1992, leaving only its foundations."
     },
     "godina": "1947",
     "posveta": [
@@ -7758,8 +7481,8 @@
     "naziv": "Bista Alekse Bojovića Brka",
     "nazivEn": "Bust of Aleksa Bojović Brko",
     "opis": {
-      "sh": "Posvećeno Aleksi Bojoviću Brku; raniju bistu Save Bjeloševića zamenila je 1974. bista Pere Jelisića. Novija bista je nestala, a prema terenskom zapisu ostalo je samo postolje.",
-      "en": "Dedicated to Aleksa Bojović Brko; an earlier bust by Savo Bjelošević was replaced in 1974 by Pero Jelisić’s bust. The newer bust is missing; the field record reports only its pedestal surviving."
+      "sh": "Posvećeno Aleksi Bojoviću Brku. Bista Pere Jelisića, koja je 1974. zamenila raniju, nestala je; ostalo je samo postolje.",
+      "en": "Dedicated to Aleksa Bojović Brko. Pero Jelisić’s bust, which replaced an earlier one in 1974, is missing; only the pedestal remains."
     },
     "godina": "pre 1974",
     "autor": "Pero Jelisić",
@@ -7842,8 +7565,8 @@
     "naziv": "Bista Boriše Kovačevića",
     "nazivEn": "Bust of NH Boriša Kovačević",
     "opis": {
-      "sh": "Posvećeno Boriši Kovačeviću; raniju bistu Save Bjeloševića, nastalu pre 1974, zamenila je 1977. bista Luke Ilića. Novija bista više nije na mestu, a postolje je prema katalogu ostalo.",
-      "en": "Dedicated to Boriša Kovačević; Savo Bjelošević’s earlier bust, made before 1974, was replaced by Luka Ilić’s bust in 1977. The newer bust is missing; the catalogue records its pedestal as surviving."
+      "sh": "Posvećeno Boriši Kovačeviću. Bista Luke Ilića, koja je 1977. zamenila raniju, više nije na mestu; postolje je ostalo.",
+      "en": "Dedicated to Boriša Kovačević. Luka Ilić’s bust, which replaced an earlier one in 1977, is missing; the pedestal remained."
     },
     "godina": "pre 1974",
     "autor": "Luka Ilić",
@@ -7886,8 +7609,8 @@
     "naziv": "Bista Omera Maslića",
     "nazivEn": "Bust of NH Omer Maslić",
     "opis": {
-      "sh": "Bista Omera Maslića, rad Petra Krstića iz 1959, preneta je iz Kolodvorske ulice kod Doma zdravlja „Omer Maslić“ u Bihaćkoj ulici. Ukradena je 2018, a do avgusta 2019. uklonjeno je i postolje.",
-      "en": "Omer Maslić’s bust, made by Petar Krstić in 1959, was relocated from Kolodvorska Street to the Omer Maslić Health Centre on Bihaćka Street. It was stolen in 2018; its pedestal had also been removed by August 2019."
+      "sh": "Bista je iz Kolodvorske ulice preneta kod Doma zdravlja „Omer Maslić“ u Bihaćkoj. Ukradena je 2018, a do avgusta 2019. uklonjeno je i postolje.",
+      "en": "The bust was moved from Kolodvorska Street to the “Omer Maslić” Health Centre on Bihaćka Street. Stolen in 2018; by August 2019 its pedestal was gone too."
     },
     "godina": "1959",
     "autor": "Petar Krstić",
@@ -8426,8 +8149,8 @@
     "naziv": "Spomenik palim borcima NOR-a",
     "nazivEn": "Monument to fallen fighters of the NOR",
     "opis": {
-      "sh": "Spomenik borcima NOR-a podignut je 1980-1982. Na njegovom mestu kasnije je uređen memorijal ratu 1992-1995; nije potvrđeno da su prvobitne ploče ili posveta NOR-u sačuvane.",
-      "en": "The memorial to National Liberation War fighters was built in 1980-1982. A 1992-1995 war memorial later occupied the site; survival of the original plaques or WWII dedication has not been confirmed."
+      "sh": "Posvećeno borcima NOR-a. Na mestu spomenika kasnije je uređen memorijal ratu 1992–1995.",
+      "en": "Dedicated to the fighters of the National Liberation War. A memorial to the 1992–1995 war was later set up on the site."
     },
     "godina": "1980-1982",
     "stanje": "uklonjen",
@@ -8502,8 +8225,8 @@
     "naziv": "Statua Josipa Broza Tita",
     "nazivEn": "Statue of Josip Broz Tito",
     "opis": {
-      "sh": "Statua [Josipa Broza Tita](Q9161), delo Antuna Augustinčića, ranije je bila uz Muzej Prve proleterske brigade u Rudom. Prodata je privatnom kolekcionaru u Srbiji; nije vraćena na prvobitno mesto.",
-      "en": "The statue of [Josip Broz Tito](Q9161), by Antun Augustinčić, formerly stood by the Museum of the 1st Proletarian Brigade in Rudo. It was sold to a private collector in Serbia and has not returned to its original site."
+      "sh": "Statua [Tita](Q9161), delo Antuna Augustinčića, stajala je uz Muzej Prve proleterske brigade. Prodata je privatnom kolekcionaru u Srbiji.",
+      "en": "Antun Augustinčić’s statue of [Tito](Q9161) stood by the Museum of the 1st Proletarian Brigade. It was sold to a private collector in Serbia."
     },
     "autor": "Antun Augustinčić",
     "posveta": [
@@ -9242,8 +8965,8 @@
     "naziv": "Spomenik na mjestu formiranja bataljona „Mihovil Tomić“",
     "nazivEn": "Monument commemorating place of formation of the Mihovil Tomić Battalion",
     "opis": {
-      "sh": "Obeležje formiranja bataljona „Mihovil Tomić“ postojalo je pre 1965. Zamenjeno je 1984. obližnjim spomenikom kod kafane Lovac, koji je izradio kamenorezac Sabit iz Jablanice. Zamenski spomenik uklonjen je pre 1997.",
-      "en": "The memorial to the formation of the Mihovil Tomić Battalion existed before 1965. In 1984 it was replaced nearby at the Lovac café by a monument made by Sabit, a stonemason from Jablanica. The replacement was removed before 1997."
+      "sh": "Posvećeno formiranju bataljona „Mihovil Tomić“. Obeležje je 1984. zamenjeno spomenikom kod kafane Lovac, a i on je uklonjen pre 1997.",
+      "en": "Dedicated to the formation of the “Mihovil Tomić” Battalion. In 1984 the memorial was replaced by one at the Lovac café, itself removed before 1997."
     },
     "godina": "pre 1965",
     "stanje": "uklonjen",
@@ -9257,8 +8980,8 @@
     "naziv": "Bista Boriše Kovačevića",
     "nazivEn": "Bust of NH Boriša Kovačević",
     "opis": {
-      "sh": "Bista Boriše Kovačevića iz 1959. prvobitno je stajala kod gimnazije, a 1985-1987. preneta je u gradski park. Nova bista Spaha Ćefe postavljena je kod gimnazije 1987; obe su uklonjene pre 1997.",
-      "en": "The 1959 bust of Boriša Kovačević originally stood at the grammar school and was moved to the town park in 1985-1987. Spaho Čefo’s new bust was erected at the school in 1987; both were removed before 1997."
+      "sh": "Bista je od gimnazije preneta u gradski park 1985–1987, a kod škole je 1987. postavljena nova bista Spaha Ćefe. Obe su uklonjene pre 1997.",
+      "en": "The bust was moved from the grammar school to the town park in 1985–1987, and Spaho Čefo’s new bust was put up at the school in 1987. Both were removed before 1997."
     },
     "godina": "1959",
     "stanje": "uklonjen",
@@ -9432,8 +9155,8 @@
     "naziv": "Bista Vlade Šegrta",
     "nazivEn": "Bust of NH Vlado Šegrt",
     "opis": {
-      "sh": "Bista Vlade Šegrta prvi put je postavljena 12. oktobra 2016. u gradskom parku i ukradena u noći pred 16. oktobar. Izvor beleži da je nedostajala i u septembru 2021; njen povratak nije potvrđen.",
-      "en": "Vlado Šegrt’s bust was first installed in the town park on 12 October 2016 and stolen before 16 October. The source records it as still missing in September 2021; its return has not been confirmed."
+      "sh": "Bista je postavljena 12. oktobra 2016. i ukradena pre 16. oktobra. Ni u septembru 2021. nije bila vraćena.",
+      "en": "The bust was installed on 12 October 2016 and stolen before 16 October. It was still missing in September 2021."
     },
     "godina": "2016",
     "stanje": "uklonjen",
@@ -9856,8 +9579,8 @@
     "naziv": "Spomen-ploča prvom oslobođenju Višegrada",
     "nazivEn": "Plaque commemorating the first Liberation of Višegrad",
     "opis": {
-      "sh": "Obeležava prvo oslobođenje Višegrada 1943. Katalog navodi 1956, dok je na ploči bila 1957; nakon rušenja gimnazije polomljena ploča ležala je oko 2010. u blizini starog mosta.",
-      "en": "Commemorates the first liberation of Višegrad in 1943. The catalogue gives 1956 while the plaque bore 1957; after the grammar school was demolished, the broken plaque lay near the old bridge around 2010."
+      "sh": "Obeležava prvo oslobođenje Višegrada 1943. Posle rušenja gimnazije, polomljena ploča ležala je oko 2010. blizu starog mosta.",
+      "en": "Commemorates the first liberation of Višegrad in 1943. After the grammar school was demolished, the broken plaque lay near the old bridge around 2010."
     },
     "godina": "1956",
     "stanje": "uklonjen",
@@ -10103,8 +9826,8 @@
     "naziv": "Bista Janka Balorde",
     "nazivEn": "Bust of Janko Balorda",
     "opis": {
-      "sh": "Gipsani primerak biste Janka Balorde, delo Ranka Milanovića, poklonjen je školi „Hazim Šabanović“ između 1981. i 1984. i zabeležen u školskom podrumu 2018. To je zaseban primerak od uništene biste iz gradskog parka; nije potvrđeno javno izlaganje.",
-      "en": "This plaster bust of Janko Balorda by Ranko Milanović was donated to Hazim Šabanović School between 1981 and 1984 and recorded in its basement in 2018. It is separate from the destroyed town-park bust; public display has not been confirmed."
+      "sh": "Gipsani primerak biste, delo Ranka Milanovića, čuvao se 2018. u podrumu škole „Hazim Šabanović“. Zaseban je od uništene biste iz gradskog parka.",
+      "en": "A plaster bust by Ranko Milanović, kept in 2018 in the basement of Hazim Šabanović School. It is separate from the destroyed bust in the town park."
     },
     "godina": "1981-1984",
     "autor": "Ranko Milanović",
@@ -10131,8 +9854,8 @@
     "naziv": "Spomen-ploča Ognjenu Prici",
     "nazivEn": "Ognjen Prica Memorial Plaque",
     "opis": {
-      "sh": "Ploča Ognjenu Prici iz 1953. bila je na kući u kojoj je odrastao. Posle rušenja kuće sedamdesetih čuvana je u podrumu Zavičajnog muzeja; nije potvrđeno ponovno postavljanje.",
-      "en": "The 1953 plaque to Ognjen Prica stood on his childhood home. After the house was demolished in the 1970s, it was stored in the local museum’s basement; reinstallation has not been confirmed."
+      "sh": "Ploča je bila na kući u kojoj je odrastao Ognjen Prica. Posle rušenja kuće 70-ih čuvana je u podrumu Zavičajnog muzeja.",
+      "en": "The plaque was on Ognjen Prica’s childhood home. After the house was demolished in the 1970s, it was stored in the local museum’s basement."
     },
     "godina": "1953",
     "stanje": "uklonjen",
@@ -10491,8 +10214,8 @@
     "naziv": "Bista Vladimira Nazora",
     "nazivEn": "Bust of Vladimir Nazor",
     "opis": {
-      "sh": "Bista [Vladimira Nazora](Q380529), rad Franje Ledera iz 1950, postavljena je u školi 1962. Pre 1985. zamenjena je drugim primerkom, dok je original prema pregledu iz 2018. bio u depou; nije potvrđeno javno izlaganje.",
-      "en": "Franjo Leder’s 1950 bust of [Vladimir Nazor](Q380529) was installed at the school in 1962. It was replaced with another bust before 1985, while the original was recorded in storage in 2018; public display is unconfirmed."
+      "sh": "Bista [Vladimira Nazora](Q380529) postavljena je u školi 1962. Pre 1985. zamenjena je drugim primerkom, a original je 2018. bio u depou.",
+      "en": "The bust of [Vladimir Nazor](Q380529) was installed at the school in 1962. It was replaced by another before 1985; the original was in storage in 2018."
     },
     "godina": "1950",
     "autor": "Franjo Leder",
@@ -10510,8 +10233,8 @@
     "naziv": "Bista Vladimira Nazora",
     "nazivEn": "Bust of Vladimir Nazor",
     "opis": {
-      "sh": "Zamenski primerak biste [Vladimira Nazora](Q380529) postavljen je ispred škole pre 1985, umesto ranije Lederove biste. Bista je kasnije nestala, dok je postolje ostalo; autor zamenskog primerka nije potvrđen.",
-      "en": "This replacement bust of [Vladimir Nazor](Q380529) was installed outside the school before 1985, succeeding Leder’s earlier bust. It later disappeared while the pedestal remained; the replacement’s sculptor is unconfirmed."
+      "sh": "Zamenska bista [Vladimira Nazora](Q380529), postavljena ispred škole pre 1985. Kasnije je nestala, a postolje je ostalo.",
+      "en": "A replacement bust of [Vladimir Nazor](Q380529), placed outside the school before 1985. It later disappeared, while the pedestal remained."
     },
     "godina": "pre 1985",
     "posveta": [
@@ -10581,8 +10304,8 @@
     "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
     "nazivEn": "Fallen Fighters and Victims of Fascist Terror Memorial",
     "opis": {
-      "sh": "Zajednička grobnica iz 1956. zamenjena je 1961. spomenikom Stanislava Mišića palim borcima i žrtvama fašističkog terora. Spomenik je srušen 1992; izvor beleži samo tragove temelja, bez potvrđene tačne lokacije.",
-      "en": "The 1956 collective grave was replaced in 1961 by Stanislav Mišić’s monument to fallen fighters and victims of fascist terror. The monument was destroyed in 1992; the source records only traces of its foundations, without a confirmed precise location."
+      "sh": "Posvećeno palim borcima i žrtvama fašističkog terora. Spomenik iz 1961. srušen je 1992; od njega su ostali tragovi temelja.",
+      "en": "Dedicated to fallen fighters and victims of fascist terror. The 1961 monument was destroyed in 1992, leaving traces of its foundations."
     },
     "godina": "1956",
     "autor": "Stanislav Mišić",
@@ -11258,22 +10981,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "brestik-spomen-dom-i-spomenik-prvoj-proleterskoj-b",
-    "koordinate": {
-      "lat": 45.22566,
-      "lng": 16.19516
-    },
-    "priblizno": true,
-    "mesto": "Brestik",
-    "slika": "slike/arhiva/brestik-spomen-dom-i-spomenik-prvoj-proleterskoj-b.webp",
-    "slikaPotpis": "ccn-images.hr",
-    "naziv": "Spomen-dom i spomenik Prvoj proleterskoj banijskoj četi",
-    "posveta": "i spomenik Prvoj proleterskoj banijskoj četi",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-kuca",
-    "drzava": "Croatia"
-  },
-  {
     "id": "buzeta-spomenik-palim-borcima-i-civilnim-zrtvama",
     "koordinate": {
       "lat": 45.26491,
@@ -11757,19 +11464,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "nova-gradiska-spomenik-s-grobnicom-narodnih-heroja",
-    "koordinate": {
-      "lat": 45.25992,
-      "lng": 17.38269
-    },
-    "priblizno": true,
-    "mesto": "Nova Gradiška",
-    "naziv": "Spomenik s grobnicom narodnih heroja i palih boraca",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia"
-  },
-  {
     "id": "matuzici-spomenik-palim-borcima-nob",
     "koordinate": {
       "lat": 44.696835,
@@ -11780,8 +11474,8 @@
     "naziv": "Spomenik palim borcima NOB",
     "nazivEn": "Monument to fallen fighters of the NOB",
     "opis": {
-      "sh": "Spomenik Drage Handanovića i Petra Vajdića iz 1984. potpuno je uništen. Na njegovom mestu izgrađena je ambulanta; nema potvrde obnove.",
-      "en": "Drago Handanović and Petar Vajdić’s 1984 memorial was completely destroyed. A clinic was built on its site; restoration has not been confirmed."
+      "sh": "Spomenik palim borcima potpuno je uništen, a na njegovom mestu izgrađena je ambulanta.",
+      "en": "This memorial to fallen fighters was completely destroyed, and a clinic was built on its site."
     },
     "godina": "1984",
     "autor": "Drago Handanović & Petar Vajdić",
@@ -11806,22 +11500,6 @@
     "godina": "1961",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina"
-  },
-  {
-    "id": "livno-skulptura-nosenje-ranjenika",
-    "koordinate": {
-      "lat": 43.823525,
-      "lng": 17.004099
-    },
-    "priblizno": true,
-    "mesto": "Livno",
-    "naziv": "Skulptura „Nošenje ranjenika“",
-    "nazivEn": "'Carrying the Wounded' sculpture",
-    "godina": "1952",
-    "autor": "Antun Augustinčić",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
     "drzava": "Bosnia and Herzegovina"
   },
   {
@@ -11972,8 +11650,8 @@
     "naziv": "Spomen-kuća Hamze Hamzića",
     "nazivEn": "Hamzo Hamzić Memorial House",
     "opis": {
-      "sh": "U rodnoj kući Hamze Hamzića nalazila se spomen-soba, od 1982. pod okriljem Muzeja Semberije. Prema katalogu, zgrada je srušena.",
-      "en": "Hamzo Hamzić’s birthplace housed a memorial room, under the Semberija Museum’s care from 1982. According to the catalogue, the building has been demolished."
+      "sh": "U rodnoj kući Hamze Hamzića bila je spomen-soba, od 1982. pod okriljem Muzeja Semberije. Zgrada je srušena.",
+      "en": "Hamzo Hamzić’s birthplace housed a memorial room, under the Semberija Museum’s care from 1982. The building has been demolished."
     },
     "stanje": "uklonjen",
     "vrsta": "spomen-kuca",
@@ -12045,8 +11723,8 @@
     "naziv": "Bista Spasoja Dragovića",
     "nazivEn": "Bust of NH Spasoje Dragović",
     "opis": {
-      "sh": "Bista Spasoja Dragovića bila je ispred osnovne škole i postojala pre 1981. Uništena je početkom 1990-ih; nije potvrđena njena obnova.",
-      "en": "The bust of Spasoje Dragović stood outside the elementary school before 1981. It was destroyed in the early 1990s; its restoration has not been confirmed."
+      "sh": "Bista Spasoja Dragovića, ispred osnovne škole, uništena je početkom 90-ih.",
+      "en": "The bust of Spasoje Dragović outside the elementary school was destroyed in the early 1990s."
     },
     "godina": "pre 1981",
     "stanje": "uklonjen",
@@ -12116,8 +11794,8 @@
     "naziv": "Spomenik NOB",
     "nazivEn": "Monument to the NOB",
     "opis": {
-      "sh": "Spomenik NOB iz 1949. stajao je ispred stare opštinske zgrade. Srušen je pre 2010; nije potvrđen njegov prenos ili obnova.",
-      "en": "The 1949 National Liberation Struggle memorial stood outside the former municipal building. It was destroyed before 2010; its relocation or restoration has not been confirmed."
+      "sh": "Spomenik NOB ispred stare opštinske zgrade srušen je pre 2010.",
+      "en": "The monument to the liberation struggle outside the former municipal building was destroyed before 2010."
     },
     "godina": "1949",
     "stanje": "uklonjen",
@@ -12333,8 +12011,8 @@
     "naziv": "Spomenik partizanskom aerodromu",
     "nazivEn": "Monument to Partisan airbase",
     "opis": {
-      "sh": "Nekadašnje obeležje partizanskom aerodromu napravljeno je 1957. od avionskog krila u kasarni Rajlovac. Uništeno je pre 2009. godine; tačan nekadašnji položaj u krugu kasarne nije potvrđen.",
-      "en": "The former Partisan airfield memorial was made from an aircraft wing in 1957 at Rajlovac Barracks. It was destroyed before 2009; its exact former position within the barracks is unconfirmed."
+      "sh": "Obeležje partizanskom aerodromu od avionskog krila, iz 1957, u kasarni Rajlovac. Uništeno je pre 2009.",
+      "en": "A memorial to the Partisan airfield, made from an aircraft wing in 1957 at Rajlovac Barracks. It was destroyed before 2009."
     },
     "godina": "1957",
     "stanje": "uklonjen",
@@ -12569,8 +12247,8 @@
     "naziv": "Spomenik neznanom junaku",
     "nazivEn": "Monument to the Unknown Hero",
     "opis": {
-      "sh": "Statua neznanog partizana Ive Despić-Simonović stajala je na postolju ranijeg spomenika kralju Aleksandru, čiji je autor bio Lojze Dolinar. Najverovatnije je nastala početkom pedesetih i slučajno je uništena pri uklanjanju između maja 1963. i juna 1967.",
-      "en": "Iva Despić-Simonović’s statue of an unknown Partisan stood on the pedestal of an earlier King Alexander monument by Lojze Dolinar. Probably made in the early 1950s, it was accidentally destroyed during removal between May 1963 and June 1967."
+      "sh": "Statua neznanog partizana na postolju ranijeg spomenika kralju Aleksandru. Slučajno je uništena pri uklanjanju između maja 1963. i juna 1967.",
+      "en": "A statue of an unknown Partisan on the pedestal of an earlier King Alexander monument. It was accidentally destroyed during removal between May 1963 and June 1967."
     },
     "autor": "Iva Despić-Simonović",
     "stanje": "uklonjen",
@@ -12683,8 +12361,8 @@
     "naziv": "Bista Mirka Filipovića",
     "nazivEn": "Bust of NH Mirko Filipović",
     "opis": {
-      "sh": "Prvobitna bista Mirka Filipovića iz 1971, delo Milovana Krstića, stajala je kod nekadašnje osnovne škole. Katalog beleži da je zamenjena; zasebna bista iz 2008. nalazi se kod Doma kulture.",
-      "en": "Milovan Krstić’s original 1971 bust of Mirko Filipović stood by the former primary school. The catalogue records it as replaced; a separate 2008 bust stands by the community hall."
+      "sh": "Prvobitna bista Mirka Filipovića kod nekadašnje osnovne škole zamenjena je. Zasebna bista iz 2008. stoji kod Doma kulture.",
+      "en": "The original bust of Mirko Filipović by the former primary school was replaced. A separate 2008 bust stands by the community hall."
     },
     "godina": "1971",
     "autor": "Milovan Krstić",
@@ -12703,8 +12381,8 @@
     "naziv": "Spomen-obilježje civilima koje su ubile ustaške snage",
     "nazivEn": "Memorial to civilians killed by Ustasha forces",
     "opis": {
-      "sh": "Spomenik iz 1961. kod jame uništen je 1992; ostali su platforma i razbacani delovi. Tačan položaj ostataka nije potvrđen, pa prethodna procenjena tačka nije predstavljena kao precizna lokacija.",
-      "en": "The 1961 memorial by the pit was destroyed in 1992, leaving a platform and scattered fragments. The exact position of the remains is unconfirmed, so the former estimated point is not presented as an exact location."
+      "sh": "Posvećeno civilima koje su ubile ustaške snage. Spomenik kod jame uništen je 1992; ostali su platforma i razbacani delovi.",
+      "en": "Dedicated to civilians killed by Ustaša forces. The memorial by the pit was destroyed in 1992, leaving a platform and scattered fragments."
     },
     "godina": "1961",
     "stanje": "rusevine",
@@ -12722,8 +12400,8 @@
     "naziv": "Spomen-česma palim borcima",
     "nazivEn": "Fountain to commemorate fallen fighters",
     "opis": {
-      "sh": "Od spomen-česme kod izvora Markovac sačuvana je oštećena konstrukcija, dok je ploča uništena između 1995. i 2016. Tačan položaj nije potvrđen; prethodna tačka bila je pretpostavka sa stare karte izvora.",
-      "en": "The memorial fountain at Markovac spring survives as a damaged structure, while its plaque was destroyed between 1995 and 2016. Its exact position is unconfirmed; the former point was an inference from an old map of springs."
+      "sh": "Posvećeno palim borcima. Od česme kod izvora Markovac ostala je oštećena konstrukcija; ploča je uništena između 1995. i 2016.",
+      "en": "Dedicated to fallen fighters. The fountain at Markovac spring survives as a damaged structure; its plaque was destroyed between 1995 and 2016."
     },
     "godina": "pre 1962",
     "stanje": "rusevine",
@@ -12743,67 +12421,14 @@
     "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
     "nazivEn": "Monument to fallen fighters and Victims of Fascist Terror",
     "opis": {
-      "sh": "Spomenik Cvijetina Savića i Salka Grabovca iz 1987. bio je posvećen petorici palih boraca i dvadesetorici civilnih žrtava. Uništen je pre 2006; ostaci temelja zabeleženi su ispred škole.",
-      "en": "Cvijetin Savić and Salko Grabovac’s 1987 memorial commemorated five fallen fighters and twenty civilian victims. It was destroyed before 2006; foundation remains were recorded in front of the school."
+      "sh": "U sećanje na pet palih boraca i dvadeset civilnih žrtava. Spomenik je uništen pre 2006; ostaci temelja viđeni su ispred škole.",
+      "en": "In memory of five fallen fighters and twenty civilian victims. The memorial was destroyed before 2006; remains of its foundations were recorded in front of the school."
     },
     "godina": "1987",
     "autor": "Cvijetin Savić & Salko Grabovac",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina"
-  },
-  {
-    "id": "karlovac",
-    "koordinate": {
-      "lat": 45.4926686,
-      "lng": 15.5525015
-    },
-    "googleCid": "9880287513768483133",
-    "mesto": "Karlovac",
-    "slika": "slike/arhiva/karlovac.webp",
-    "slikaOdnos": 1.32,
-    "naziv": "Spomenik antifašizmu",
-    "nazivEn": "Monument to Fallen Fighters",
-    "godina": "1955",
-    "autor": "Vanja Radauš & Drago Ibler",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "stolac",
-    "koordinate": {
-      "lat": 43.0835386,
-      "lng": 17.9590791
-    },
-    "mesto": "Stolac",
-    "slika": "slike/arhiva/stolac.webp",
-    "slikaOdnos": 1.562,
-    "naziv": "Spomenik palim borcima",
-    "nazivEn": "Monument to Fallen Fighters",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Bosnia and Herzegovina"
-  },
-  {
-    "id": "korenica-center",
-    "koordinate": {
-      "lat": 44.745895,
-      "lng": 15.7053997
-    },
-    "mesto": "Korenica (centar)",
-    "slika": "slike/arhiva/korenica-center.webp",
-    "slikaOdnos": 1.439,
-    "naziv": "Spomenik Marku Oreškoviću",
-    "nazivEn": "Monument to Marko Orešković",
-    "godina": "1952",
-    "autor": "Vanja Radauš",
-    "posveta": [
-      "Q1264428"
-    ],
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Croatia"
   },
   {
     "id": "crevarska-strana-spomen-obiljezje-na-mjestu-ustask",
@@ -12813,22 +12438,6 @@
     },
     "mesto": "Crevarska Strana",
     "naziv": "Spomen-obilježje na mjestu ustaškog mučilišta",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia"
-  },
-  {
-    "id": "perna-spomenik-palim-borcima-i-civilnim-zrtvama",
-    "koordinate": {
-      "lat": 45.2878607,
-      "lng": 15.8685953
-    },
-    "googleCid": "7571802725779143848",
-    "mesto": "Perna",
-    "slika": "slike/arhiva/perna-spomenik-palim-borcima-i-civilnim-zrtvama.webp",
-    "slikaOdnos": 2.222,
-    "slikaPotpis": "Google Maps",
-    "naziv": "Spomenik palim borcima i civilnim žrtvama",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia"
@@ -12844,40 +12453,6 @@
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia"
-  },
-  {
-    "id": "glamoc-spomenik-nob-sa-statuom-majke-i-djeteta",
-    "koordinate": {
-      "lat": 44.044709,
-      "lng": 16.849365
-    },
-    "mesto": "Glamoč",
-    "naziv": "Spomenik NOB",
-    "nazivEn": "National Liberation Struggle Memorial",
-    "opis": {
-      "sh": "Spomenik Marijana Kockovića iz 1961. uništen je 1995. ili kasnije. Plato je potom iskorišćen za mural glamočkog kola; originalna figura više nije na mestu.",
-      "en": "Marijan Kocković’s 1961 monument was destroyed in 1995 or later. Its platform was subsequently reused for a mural of the Glamoč kolo dance; the original figure is no longer in place."
-    },
-    "godina": "1961",
-    "autor": "Marijan Kocković",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Bosnia and Herzegovina"
-  },
-  {
-    "id": "konjic-spomenik-ustanku",
-    "koordinate": {
-      "lat": 43.65362,
-      "lng": 17.960644
-    },
-    "mesto": "Konjic",
-    "naziv": "Spomenik ustanku",
-    "nazivEn": "Monument to the Uprising",
-    "godina": "1961",
-    "autor": "Pavao Perić",
-    "stanje": "uklonjen",
-    "vrsta": "statua",
-    "drzava": "Bosnia and Herzegovina"
   },
   {
     "id": "bastasi-spomenik-palim-borcima-i-zrtvama-fasistick-2",
@@ -12899,8 +12474,8 @@
     "naziv": "Spomenik narodnom heroju Đuri Pucaru Starom",
     "nazivEn": "Monument to NH Đuro Pucar Stari",
     "opis": {
-      "sh": "Katalog ga beleži kao nekadašnje obeležje Đuri Pucaru Starom. Današnji „Novotravnički čekić“ obnovljen je i u martu 2025. dobio je novu ploču o industrijskoj prošlosti grada, bez ranije lične posvete.",
-      "en": "The catalogue records it as a former memorial to Đuro Pucar Stari. The present “Novi Travnik Hammer” was restored and received a new plaque about the town’s industrial past in March 2025, without the former personal dedication."
+      "sh": "Nekada obeležje Đuri Pucaru Starom. Obnovljeni „Novotravnički čekić“ dobio je u martu 2025. ploču o industrijskoj prošlosti grada, bez te posvete.",
+      "en": "Once a memorial to Đuro Pucar Stari. The restored “Novi Travnik Hammer” received a plaque in March 2025 about the town’s industrial past, without that dedication."
     },
     "godina": "posle 1980",
     "stanje": "uklonjen",
@@ -12935,8 +12510,8 @@
     "naziv": "Spomen-kompleks Ranka Šipke",
     "nazivEn": "Ranko Šipka Memorial Complex",
     "opis": {
-      "sh": "Memorijal sa kosturnicom i bistom Ranka Šipke postojao je uz most pre 1965. Uklonjen je; na nekadašnjoj parceli od 2011. građen je hotel, a bista je već pre 1997. bila uništena.",
-      "en": "A memorial with an ossuary and Ranko Šipka’s bust stood beside the bridge before 1965. It has been removed; hotel construction began on the former plot in 2011, and the bust had already been destroyed before 1997."
+      "sh": "Memorijal s kosturnicom i bistom Ranka Šipke uz most je uklonjen. Bista je uništena pre 1997, a od 2011. na parceli je građen hotel.",
+      "en": "A memorial with an ossuary and Ranko Šipka’s bust by the bridge has been removed. The bust was destroyed before 1997; hotel construction on the plot began in 2011."
     },
     "godina": "pre 1965",
     "stanje": "uklonjen",
@@ -13365,8 +12940,8 @@
     "naziv": "Spomenik NOB",
     "nazivEn": "Monument to the NOB",
     "opis": {
-      "sh": "Memorijalna celina Đurice Manojlovića ranije je bila u kasarni Slaviša Vajner Čiča, a potom kod stadiona Slavija. Prostor je preuređen početkom 2020. bez vidljive memorijalne funkcije; zasebna bista Slaviše Vajnera nije vraćena.",
-      "en": "Đurica Manojlović’s memorial site was formerly within the Slaviša Vajner Čiča barracks and later by the Slavija stadium. The site was remodelled in early 2020 without a visible commemorative function; the separate bust of Slaviša Vajner was not restored."
+      "sh": "Memorijalna celina, ranije u kasarni, pa kod stadiona Slavija. Prostor je početkom 2020. preuređen bez vidljive memorijalne funkcije.",
+      "en": "A memorial site once within a barracks, later by the Slavija stadium. It was remodelled in early 2020 with no visible commemorative function."
     },
     "autor": "Đurica Manojlović",
     "stanje": "uklonjen",
@@ -14285,8 +13860,8 @@
     "naziv": "Kosturnica 6 palih boraca",
     "nazivEn": "Ossuary of 6 fallen fighters",
     "opis": {
-      "sh": "Kosturnica šest palih boraca nalazila se u dvorištu fabrike „Slavko Rodić“ i zabeležena je 2004. Tačan položaj u fabričkom krugu i današnje stanje nisu potvrđeni.",
-      "en": "The ossuary of six fallen fighters stood in the grounds of the Slavko Rodić factory and was recorded in 2004. Its exact position within the factory grounds and present condition are unconfirmed."
+      "sh": "Kosturnica šest palih boraca u dvorištu fabrike „Slavko Rodić“. Postojala je 2004.",
+      "en": "An ossuary of six fallen fighters in the grounds of the “Slavko Rodić” factory. It was still there in 2004."
     },
     "stanje": "uklonjen",
     "vrsta": "groblje",
@@ -14335,8 +13910,8 @@
     "naziv": "Spomenik palim borcima",
     "nazivEn": "Monument to fallen fighters",
     "opis": {
-      "sh": "Izvor navodi spomenik podignut pre 1978. u sećanje na 57 palih boraca iz Medenog Polja i okolnih sela. Nije potvrđeno da je to isto obeležje kao spomenik aerodromu.",
-      "en": "The source lists a memorial erected before 1978 to 57 fallen fighters from Medeno Polje and neighbouring villages. Its identity with the airfield memorial has not been established."
+      "sh": "U sećanje na 57 palih boraca iz Medenog Polja i okolnih sela.",
+      "en": "In memory of 57 fallen fighters from Medeno Polje and neighbouring villages."
     },
     "godina": "pre 1978",
     "stanje": "uklonjen",
@@ -14361,8 +13936,8 @@
     "naziv": "Spomenik žrtvama fašističkog terora",
     "nazivEn": "Monument to Victims of Fascist Terror",
     "opis": {
-      "sh": "Spomenik Alije Kučukalića iz 1974. na Modriča brdu uništen je 1992. Ruševine nisu isto što i obližnje partizansko groblje; precizan položaj ovog dela nije dovoljno potvrđen.",
-      "en": "Alija Kučukalić’s 1974 memorial on Modriča hill was destroyed in 1992. Its ruins are separate from the nearby partisan cemetery; the exact location of this work is not sufficiently confirmed."
+      "sh": "Spomenik na Modriča brdu uništen je 1992. Njegove ruševine nisu isto što i obližnje partizansko groblje.",
+      "en": "The memorial on Modriča hill was destroyed in 1992. Its ruins are separate from the nearby Partisan cemetery."
     },
     "godina": "1974",
     "autor": "Alija Kučukalić",
@@ -14406,8 +13981,8 @@
     "naziv": "Spomenik Dragi Vidoševiću",
     "nazivEn": "Drago Vidošević Memorial",
     "opis": {
-      "sh": "Spomen-obeležje Dragi Vidoševiću imalo je zid sa pločom, bočne stubove i zvezdu iznad natpisa. Nalazilo se uz put prema Brodu; tačan položaj i današnji opstanak nisu potvrđeni.",
-      "en": "The memorial to Drago Vidošević comprised a wall with a plaque, side pillars and a star above the inscription. It stood along the road to Brod; its exact location and present survival are unconfirmed."
+      "sh": "Zid s pločom, bočnim stubovima i zvezdom iznad natpisa, uz put prema Brodu. Nije poznato da li još postoji.",
+      "en": "A wall with a plaque, side pillars and a star above the inscription, along the road to Brod. It may no longer exist."
     },
     "godina": "pre 1963",
     "stanje": "uklonjen",
@@ -14731,8 +14306,8 @@
     "naziv": "Spomen-česma",
     "nazivEn": "Memorial Fountain",
     "opis": {
-      "sh": "Terenski popis iz 2019. u Brodu beleži samo česmu iz Prvog svetskog rata; mesto česme iz 1953. nije poznato.",
-      "en": "The 2019 field survey records only a First World War fountain in Brod; the location of the 1953 fountain is unknown."
+      "sh": "Nije poznato gde je česma iz 1953. U Brodu je 2019. nađena samo česma iz Prvog svetskog rata.",
+      "en": "The location of the 1953 fountain is unknown. In 2019 only a First World War fountain was found in Brod."
     },
     "godina": "1953",
     "stanje": "nepoznato",
@@ -14750,8 +14325,8 @@
     "naziv": "Krajevna zbirka NOB",
     "nazivEn": "Local National Liberation Struggle Collection",
     "opis": {
-      "sh": "Zbirka Dolenjskog muzeja, otvorena 1957, prikazivala je razvoj narodnooslobodilačkog pokreta u Dolenjskim Toplicama i okolini kroz predmete, dokumente i fotografije boraca i žrtava. Današnji opstanak i dostupnost ove istorijske postavke nisu potvrđeni.",
-      "en": "Opened in 1957 as a branch of the Dolenjski Museum, this collection presented the local Partisan movement through objects, documents and photographs of fighters and victims. The survival and current accessibility of this historical exhibition have not been confirmed."
+      "sh": "Zbirka o narodnooslobodilačkom pokretu u ovom kraju, s predmetima, dokumentima i fotografijama boraca i žrtava. Nije poznato da li još postoji.",
+      "en": "A collection on the local Partisan movement, with objects, documents and photos of fighters and victims. It may no longer exist."
     },
     "godina": "1957",
     "stanje": "zatvoren",
@@ -15112,8 +14687,8 @@
     "naziv": "Muzej Prve ženske partizanske čete",
     "nazivEn": "First Women’s Partisan Company Museum",
     "opis": {
-      "sh": "Nekadašnji muzej bio je posvećen Prvoj ženskoj partizanskoj četi, formiranoj u Trnavcu 25. avgusta 1942. od 74 partizanke. Otvoren je 1977, ali više ne radi i ne treba ga planirati kao muzej dostupan za obilazak.",
-      "en": "The former museum was dedicated to the First Women’s Partisan Company, formed in Trnavac on 25 August 1942 with 74 women. It opened in 1977 but no longer operates and should not be planned as an accessible museum visit."
+      "sh": "Muzej o Prvoj ženskoj partizanskoj četi, formiranoj u Trnavcu 25. avgusta 1942. od 74 partizanke. Više ne radi.",
+      "en": "A museum on the First Women’s Partisan Company, formed in Trnavac on 25 August 1942 with 74 women. It no longer operates."
     },
     "godina": "1977",
     "stanje": "zatvoren",
@@ -15131,8 +14706,8 @@
     "naziv": "Spomen-dom Drugog majevičkog udarnog bataljona",
     "nazivEn": "Memorial Hall of the 2nd Majevica Assault Battalion",
     "opis": {
-      "sh": "Spomen-dom Drugog majevičkog udarnog bataljona podignut je 1979. i imao je memorijalnu izložbu. Više se ne koristi za tu namenu; rad muzejske postavke i javni pristup nisu potvrđeni.",
-      "en": "The Second Majevica Assault Battalion memorial hall was built in 1979 and housed a memorial exhibition. It is no longer used for that purpose; a functioning exhibition and public access are unconfirmed."
+      "sh": "Spomen-dom s memorijalnom izložbom, posvećen Drugom majevičkom udarnom bataljonu. Više se ne koristi za tu namenu.",
+      "en": "A memorial hall with an exhibition dedicated to the Second Majevica Assault Battalion. It is no longer used for that purpose."
     },
     "godina": "1979",
     "stanje": "zatvoren",
@@ -15149,8 +14724,8 @@
     "naziv": "Spomen-dom",
     "nazivEn": "Memorial Hall",
     "opis": {
-      "sh": "Namenski spomen-dom iz 1982. stoji uz memorijal palim borcima NOR-a. Prema katalogu, više nije u funkciji.",
-      "en": "The purpose-built 1982 memorial hall stands beside the monument to fallen National Liberation War fighters. The catalogue records that it is no longer in use."
+      "sh": "Namenski spomen-dom uz memorijal palim borcima NOR-a. Više nije u funkciji.",
+      "en": "A purpose-built memorial hall beside the monument to fighters fallen in the National Liberation War. It is no longer in use."
     },
     "godina": "1982",
     "stanje": "zatvoren",
@@ -15172,8 +14747,8 @@
     "naziv": "Spomen-kuća Josipa Broza Tita",
     "nazivEn": "Josip Broz Tito Memorial House",
     "opis": {
-      "sh": "U kući u kojoj je [Josip Broz Tito](Q9161) živeo 1921-1925. otvoren je 1980. spomen-muzej o njegovom životu i radu u bjelovarskom kraju. Postavka je zatvorena 1992, a predmeti preneti u Gradski muzej Bjelovar.",
-      "en": "The house where [Josip Broz Tito](Q9161) lived in 1921–1925 became a memorial museum in 1980, presenting his life and work in the Bjelovar area. The exhibition closed in 1992 and its objects were transferred to Bjelovar City Museum."
+      "sh": "U kući gde je [Tito](Q9161) živeo 1921–1925. bio je muzej o njegovom radu u bjelovarskom kraju. Zatvoren je 1992, a predmeti preneti u Gradski muzej Bjelovar.",
+      "en": "The house where [Tito](Q9161) lived in 1921–1925 was a museum of his work in the Bjelovar area. It closed in 1992; its objects were moved to Bjelovar City Museum."
     },
     "godina": "1980",
     "posveta": [
@@ -15197,8 +14772,8 @@
     "naziv": "Spomen-kuća obitelji Ribar",
     "nazivEn": "Ribar Family Memorial House",
     "opis": {
-      "sh": "U rodnoj kući Ivana Ribara bio je muzej o njegovom životu i radu i o sinovima Jurici i Ivi Loli, sa dokumentima i ličnim predmetima porodice. Muzejska građa je najvećim delom uništena ili opljačkana 1991-1995, a spomen-kuća nije aktivno muzejsko mesto.",
-      "en": "Ivan Ribar’s birthplace housed a museum about his life and work and those of his sons Jurica and Ivo Lola, with family documents and personal belongings. Most of the collection was destroyed or looted in 1991–1995, and the memorial house is no longer an active museum site."
+      "sh": "U rodnoj kući Ivana Ribara bio je muzej o njemu i sinovima Jurici i Ivi Loli. Građa je najvećim delom uništena ili opljačkana 1991–1995.",
+      "en": "Ivan Ribar’s birthplace housed a museum about him and his sons Jurica and Ivo Lola. Most of the collection was destroyed or looted in 1991–1995."
     },
     "godina": "1968",
     "stanje": "zatvoren",
@@ -15263,8 +14838,8 @@
     "naziv": "Muzej narodne revolucije",
     "nazivEn": "Museum of the People’s Revolution",
     "opis": {
-      "sh": "Osnovan je 1956, a stalnu postavku u obnovljenoj zgradi stare bolnice dobio je 1980. Muzej više ne postoji; u zgradi je od 2009. Galerija umjetnina.",
-      "en": "Founded in 1956, it received a permanent exhibition in the restored old hospital building in 1980. The museum no longer exists; since 2009 the building has housed the Gallery of Fine Arts."
+      "sh": "Muzej osnovan 1956. dobio je 1980. stalnu postavku u staroj bolnici. Više ne postoji; od 2009. u zgradi je Galerija umjetnina.",
+      "en": "Founded in 1956, the museum got a permanent exhibition in the old hospital in 1980. It no longer exists; since 2009 the building has been an art gallery."
     },
     "godina": "1980",
     "stanje": "zatvoren",
@@ -15542,6 +15117,41 @@
     "posveta": "Narodni heroj Stojan Komljenović Ćoka",
     "stanje": "uklonjen",
     "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "podvinje-spomenik-palim-borcima",
+    "mesto": "Podvinje",
+    "adresa": "Središte",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to Fallen Fighters",
+    "godina": "1957",
+    "autor": "Stjepan Brlošić",
+    "stanje": "uklonjen",
+    "vrsta": "statua",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "stari-perkovci-spomenik-palim-borcima",
+    "mesto": "Stari Perkovci",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to Fallen Fighters",
+    "godina": "1975",
+    "autor": "Šimo Klaić",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zaton-nin-spomenik-palim-borcima",
+    "mesto": "Zaton",
+    "adresa": "Kod Nina",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to Fallen Fighters",
+    "godina": "1981",
+    "autor": "Stjepan Gračan",
+    "stanje": "uklonjen",
+    "vrsta": "statua",
     "drzava": "Croatia"
   }
 ]
