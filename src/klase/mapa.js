@@ -1,8 +1,8 @@
 // @ts-check
 import {dajOznaku, promene} from '../utils/oznake.js'
 import Raspored from '../utils/raspored.js'
-import {dajRutu, promeneRute} from '../utils/ruta.js'
-import {vaznostSpomenika} from '../utils/vaznost.js'
+import {dajNaziv, dajRutu, promeneRute} from '../utils/ruta.js'
+import {prioritetPrikaza, vaznostSpomenika} from '../utils/vaznost.js'
 
 const link = (adresa, ime) => `© <a href="${adresa}" target="_blank" rel="noopener">${ime}</a>`
 
@@ -96,30 +96,13 @@ mapa.zoomControl.getContainer().addEventListener('click', ({target}) => {
   if (animiraZum && dugme) zapamceniKoraci += dugme.matches('.leaflet-control-zoom-in') ? 1 : -1
 }, true)
 
-const cekanjeDuplogDodira = 300
-export const imaMis = matchMedia('(hover: hover)').matches
-const jeMis = ({pointerType}) => pointerType ? pointerType === 'mouse' : imaMis
-let odlozenaRadnja
-mapa.on('dblclick', () => clearTimeout(odlozenaRadnja))
-
-/**
- * Dupli dodir zumira mapu i kad prst padne na ikonicu, pa radnja na dodir čeka da se vidi da drugog dodira nema.
- * @param {any} oznaka Leaflet marker
- * @param {() => void} radnja
- */
-export const naDodir = (oznaka, radnja) => oznaka
-  .on('click', ({originalEvent}) => {
-    clearTimeout(odlozenaRadnja)
-    if (jeMis(originalEvent)) radnja()
-    else odlozenaRadnja = setTimeout(radnja, cekanjeDuplogDodira)
-  })
-  .on('dblclick', e => jeMis(e.originalEvent) || mapa.fire('dblclick', e))
-
 mapa.createPane('korisnik').style.zIndex = 650
 
 const sloj = L.layerGroup().addTo(mapa)
 let markeri = []
-let suzeno = false
+/** Isključeni filterima; ne vide se, ali i dalje drže mesto, da se na njemu ne bi pojavili dotad skriveni. */
+let iskljuceni = []
+let uPretrazi = false
 let izabran = null
 let stanice = new Set(dajRutu())
 
@@ -127,11 +110,21 @@ const ukloni = marker => marker.slojevi.forEach(s => sloj.removeLayer(s))
 
 const uvekVidljiv = marker => marker === izabran || stanice.has(marker.spomen.id) || Boolean(dajOznaku(marker.spomen.id))
 
-const vidljiv = marker => suzeno || mapa.getZoom() >= marker.najmanjiZum || uvekVidljiv(marker)
+/**
+ * Uz izabranu turu mapa prikazuje samo njene stanice. Pretraga i tada prikazuje svoje rezultate,
+ * a ruta koju korisnik sam sastavlja (bez naziva) ne sklanja ništa, da bi mogao da bira sledeću stanicu.
+ */
+export const vanTure = marker => !uPretrazi && stanice.size > 0 && Boolean(dajNaziv()) && !stanice.has(marker.spomen.id)
 
-const najviseSuzenih = 400
+const vidljiv = marker => vanTure(marker) ? marker === izabran
+  : uPretrazi || mapa.getZoom() >= marker.najmanjiZum || uvekVidljiv(marker)
 
-const najvazniji = marker => uvekVidljiv(marker) ? -1 : vaznostSpomenika(marker.spomen)
+const najviseRasirenih = 30 // toliko rezultata pretrage stane na ekran telefona bez proređivanja
+
+const najvazniji = marker => uvekVidljiv(marker) ? -1 : prioritetPrikaza(marker.spomen)
+
+// među jednako važnima odlučuje id, da izbor ne zavisi od toga šta je filterima isključeno
+const poVaznosti = (a, b) => najvazniji(a) - najvazniji(b) || (a.spomen.id < b.spomen.id ? -1 : 1)
 
 // blago preklapanje ivica ne smeta, pa se poredi samo sredina ikonice
 const sredina = ({levo, desno, gore, dole}) => {
@@ -140,7 +133,18 @@ const sredina = ({levo, desno, gore, dole}) => {
   return {levo: levo + x, desno: desno - x, gore: gore + y, dole: dole - y}
 }
 
+const telefon = matchMedia('(max-width: 599px)')
+const razmakNaTelefonu = 6
+
+const saRazmakom = ({levo, desno, gore, dole}) => ({
+  levo: levo - razmakNaTelefonu, desno: desno + razmakNaTelefonu, gore: gore - razmakNaTelefonu, dole: dole + razmakNaTelefonu,
+})
+
+// na malom ekranu ni ivice ikonica ne smeju da se dodiruju, da mapa ostane pregledna, a svaka ikonica laka za dodir
+const potrebnoMesto = okvir => telefon.matches ? saRazmakom(okvir) : sredina(okvir)
+
 export const zumSvih = 15 // odavde se prikazuju svi, da nijedan ne ostane nedostupan
+export const zumPribliznih = 13 // odavde se prikazuju svi približni, da vozač na vreme vidi da su u blizini
 
 /**
  * Gde nema mesta za sve ikonice, spomenici se pojavljuju po važnosti kako se mapa približava.
@@ -148,9 +152,8 @@ export const zumSvih = 15 // odavde se prikazuju svi, da nijedan ne ostane nedos
  */
 const bezMesta = (kandidati, zum) => {
   const zauzeto = new Raspored()
-  const red = marker => najvazniji(marker) + (marker.spomen.priblizno ? 0.5 : 0)
-  return new Set([...kandidati].sort((a, b) => red(a) - red(b)).filter(marker => {
-    const okvir = sredina(marker.okvirNaEkranu(zum))
+  return new Set([...kandidati].sort(poVaznosti).filter(marker => {
+    const okvir = potrebnoMesto(marker.okvirNaEkranu(zum))
     const skriven = !uvekVidljiv(marker) && !zauzeto.slobodno(okvir)
     zauzeto.dodaj(okvir)
     return skriven
@@ -163,46 +166,53 @@ const najdaljiPomakTacnih = 48 // oko visine ikonice, da spomenik i dalje deluje
  * Bliski spomenici se na ekranu poklope zavisno od zuma, pa manje važan ustupa mesto, da se svaki može dodirnuti.
  * Stanica rute ostaje uz svoj broj, a izabrani namerno nema prednost: inače bi ikonice skočile na svaki dodir.
  */
-const razmakniTacne = (tacni, zum) => {
+const razmakniTacne = (tacni, zum, rasireno) => {
   const zauzeto = new Raspored()
   const red = ({spomen}) => stanice.has(spomen.id) ? 0 : vaznostSpomenika(spomen)
   return new Map([...tacni]
     .sort((a, b) => red(a) - red(b))
-    .map(marker => [marker, zauzeto.pomeri(sredina(marker.okvirNaEkranu(zum, suzeno)), najdaljiPomakTacnih)]))
+    .map(marker => [marker, zauzeto.pomeri(sredina(marker.okvirNaEkranu(zum, rasireno)), najdaljiPomakTacnih)]))
 }
 
 const pomeren = ({levo, desno, gore, dole}, [dx, dy] = [0, 0]) => ({levo: levo + dx, desno: desno + dx, gore: gore + dy, dole: dole + dy})
 
-/** Približni se sklanjaju tačnima, koji ostaju što bliže svom mestu. */
-const razmakni = (naEkranu, zum) => {
-  const tacni = naEkranu.filter(marker => !marker.spomen.priblizno)
-  /** @type {Map<any, any>} */
-  const pomaci = razmakniTacne(tacni, zum)
+const jePriblizan = marker => Boolean(marker.spomen.priblizno)
+
+/**
+ * Približni se sklanjaju tačnima, koji ostaju što bliže svom mestu.
+ * @param {Map<any, any>} pomaciTacnih
+ */
+const skloniPriblizne = (naEkranu, zum, pomaciTacnih, rasireno) => {
+  const pomaci = new Map(pomaciTacnih)
   const raspored = new Raspored()
-  tacni.forEach(marker => raspored.dodaj(pomeren(marker.okvirNaEkranu(zum, suzeno), pomaci.get(marker))))
-  naEkranu.filter(marker => marker.spomen.priblizno)
-    .forEach(marker => pomaci.set(marker, raspored.pomeri(marker.okvirNaEkranu(zum, suzeno))))
+  naEkranu.filter(marker => !jePriblizan(marker))
+    .forEach(marker => raspored.dodaj(pomeren(marker.okvirNaEkranu(zum, rasireno), pomaci.get(marker))))
+  naEkranu.filter(jePriblizan)
+    .forEach(marker => pomaci.set(marker, raspored.pomeri(marker.okvirNaEkranu(zum, rasireno))))
   return pomaci
 }
 
 const osvezi = () => {
   const granice = mapa.getBounds().pad(0.15)
   const zum = mapa.getZoom()
+  const dolazi = marker => vidljiv(marker) && granice.contains(marker.dajPoziciju())
   const naEkranu = []
   markeri.forEach(marker => {
-    if (!vidljiv(marker) || !granice.contains(marker.dajPoziciju())) return ukloni(marker)
+    if (!dolazi(marker)) return ukloni(marker)
     naEkranu.push(marker)
   })
-  if (suzeno && naEkranu.length > najviseSuzenih) {
-    naEkranu.sort((a, b) => najvazniji(a) - najvazniji(b))
-    naEkranu.splice(najviseSuzenih).forEach(ukloni)
-  }
-  const proredi = !suzeno && zum < zumSvih
-  const skriveni = proredi ? bezMesta(naEkranu, zum) : new Set()
-  const pomaci = proredi ? new Map() : razmakni(naEkranu, zum)
-  naEkranu.forEach(marker => {
-    if (skriveni.has(marker)) return ukloni(marker)
-    marker.osvezi(zum, izabran, pomaci.get(marker), suzeno)
+  // malo rezultata pretrage prikazuje se bez izuzetka, a mnogo kao i inače: gde nema mesta, po važnosti
+  const rasireno = uPretrazi && naEkranu.length <= najviseRasirenih
+  const proredi = !rasireno && zum < zumSvih
+  const sviPriblizni = !proredi || zum >= zumPribliznih
+  const mesta = proredi ? [...naEkranu, ...iskljuceni.filter(dolazi)] : []
+  const skriveni = bezMesta(sviPriblizni ? mesta.filter(marker => !jePriblizan(marker)) : mesta, zum)
+  skriveni.forEach(ukloni)
+  const vidljivi = naEkranu.filter(marker => !skriveni.has(marker))
+  const pomaciTacnih = proredi ? new Map() : razmakniTacne(vidljivi.filter(marker => !jePriblizan(marker)), zum, rasireno)
+  const pomaci = sviPriblizni ? skloniPriblizne(vidljivi, zum, pomaciTacnih, rasireno) : pomaciTacnih
+  vidljivi.forEach(marker => {
+    marker.osvezi(zum, izabran, pomaci.get(marker), rasireno)
     sloj.addLayer(marker.element)
   })
 }
@@ -219,11 +229,15 @@ mapa.on('izbor', ({marker}) => {
   osvezi()
 })
 
-export const postaviMarkere = (noviMarkeri, jeSuzeno) => {
+/**
+ * @param {boolean} traziSe rezultati se vide i sa daljine sa koje se inače još ne prikazuju
+ */
+export const postaviMarkere = (noviMarkeri, traziSe, noviIskljuceni) => {
   const ostaju = new Set(noviMarkeri)
   markeri.forEach(marker => ostaju.has(marker) || ukloni(marker))
   markeri = noviMarkeri
-  suzeno = jeSuzeno
+  uPretrazi = traziSe
+  iskljuceni = noviIskljuceni
   osvezi()
 }
 

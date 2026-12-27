@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {existsSync, readFileSync} from 'node:fs'
 import {jeClanak, clanakSpomenika} from '../../src/utils/clanci.js'
 import {sastaviTure} from '../../src/utils/ture.js'
-import {zumVrste, podrazumevaniPrag} from '../../src/utils/vaznost.js'
+import {zumVrste, pocetneVrsteTura} from '../../src/utils/vaznost.js'
 import {izgledMarkera} from '../../src/utils/ikonice.js'
 import {naziviStanja} from '../../src/utils/helpers.js'
 import {nazivDrzave} from '../../src/utils/jezik.js'
@@ -29,9 +29,9 @@ test('svi izabrani linkovi prolaze proveru, a Topovske šupe imaju članak iz no
   assert.equal(clanakSpomenika(biografija), undefined)
 })
 
-test('svaka tura ima stanice pri podrazumevanom pragu, a njen članak je pravi članak', () => {
+test('svaka tura ima stanice pri početnom izboru vrsta, a njen članak je pravi članak', () => {
   const definicije = procitaj('data/ture.json')
-  const ture = sastaviTure(definicije, baza, podrazumevaniPrag)
+  const ture = sastaviTure(definicije, baza, pocetneVrsteTura)
   assert.equal(ture.length, definicije.length)
   for (const tura of ture) {
     assert.ok(tura.spomenici.length > 0, `${tura.id}: tura bez stanica`)

@@ -171084,5 +171084,521 @@
         }
       }
     }
+  },
+  {
+    "odluka": "dopuna-inostranstvo-2026-12-27",
+    "datum": "2026-12-27",
+    "ishod": "Mađarska i Grčka su uvedene kao države. Dodato je šest spomenika jugoslovenskim borcima i žrtvama Drugog svetskog rata: Barč, Beremend, Šarvar, Solun (samo spomenik na Partizanskom groblju na Zejtinliku), Sansepolkro i Rim (korisnik, 2026-12-27). U Bugarskoj nije nađen nijedan; za Albaniju registar iz 2007. navodi sahranjene partizane u Tirani, Skadru, Korči i Valoni, ali obeležja nisu potvrđena.",
+    "dilema": "Beremend: tačan položaj i fotografija nisu nađeni; opština daje samo adresu Vöröspuszta, pa je tačka centar naselja. Zejtinlik: Politika navodi 126 interniraca iz logora kod Soluna, a putopis 250 zarobljenika sa broda potopljenog 27. maja 1941, pa broj nije u opisu; autor i godina nisu poznati. Rim: izvori navode različit broj sahranjenih (25, 61, više od 100). Šarvar: tačka je određena poređenjem fotografija sa satelitskim snimkom.",
+    "izvori": [
+      "https://odbrana.mod.gov.rs/specijalniprilog/20/020_039_Srpski%20vojni%20memorijali%20u%20inostranstvu.pdf",
+      "https://www.politika.rs/sr/clanak/329414/Memorijali-srpskim-junacima-balkanskih-ratova-i-Velikog-rata",
+      "https://www.pietredellamemoria.it/pietre/sacrario-commemorativo-dei-caduti-jugoslavi-in-italia-sansepolcro-ar/",
+      "https://wp.beremend.hu/emlekmuvek/",
+      "https://www.openstreetmap.org/node/11428790726",
+      "https://www.spomenikdatabase.org/post/10-amazing-yugoslav-era-monuments-built-around-the-world",
+      "https://www.meridiano13.it/spomenik-di-sansepolcro-sacrario-degli-slavi/",
+      "https://barcsibarangolo.hu/en/historical-sites/war-memorial/",
+      "https://www.vaol.hu/helyi-kozelet/2025/09/sarvar-internalt-szerbek-es-szlovenek-emlekezete",
+      "https://honvedelem.hu/hirek/hazai-hirek/koszoruzas-a-harkanyi-bolgar-es-a-beremendi-delszlav-katonatemetoben.html",
+      "https://galetovaputesestvija.com/zejtinlik/?sr_pismo=lat"
+    ],
+    "noviZapisi": [
+      {
+        "id": "roma-jugoslovenska-spomen-kosturnica",
+        "koordinate": {
+          "lat": 42.0191304,
+          "lng": 12.4890919
+        },
+        "mesto": "Roma (Prima Porta)",
+        "izvor": "https://www.spomenikdatabase.org/post/10-amazing-yugoslav-era-monuments-built-around-the-world",
+        "slika": "slike/spomenici/roma-jugoslovenska-spomen-kosturnica.webp",
+        "slikaPotpis": "Denkovic, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Spomen_Kosturnica_u_Rimu.jpg",
+        "naziv": "Jugoslovenska spomen-kosturnica u Rimu",
+        "nazivEn": "Yugoslav Memorial Ossuary in Rome",
+        "opis": {
+          "sh": "Posvećeno borcima narodnooslobodilačkog rata poginulim, umrlim i nestalim u Italiji. Njihovi posmrtni ostaci su u kripti ispod spomenika, na groblju Prima Porta.",
+          "en": "Dedicated to fighters of the People’s Liberation War who were killed, died or went missing in Italy. Their remains lie in the crypt beneath it, in Prima Porta cemetery."
+        },
+        "godina": "1978",
+        "autor": "Ljubomir Denković & Savo Subotin",
+        "natpis": "JUGOSLOVENIMA\nBORCIMA NARODNOOSLOBODILAČKOG RATA POGINULIM, UMRLIM I NESTALIM NA TERITORIJI REPUBLIKE ITALIJE\n1941 - 1945\nZAHVALNA DOMOVINA\nSOCIJALISTIČKA FEDERATIVNA REPUBLIKA JUGOSLAVIJA",
+        "vrsta": "spomenik",
+        "drzava": "Italy"
+      },
+      {
+        "id": "sansepolcro-jugoslovenska-spomen-kosturnica",
+        "koordinate": {
+          "lat": 43.574626,
+          "lng": 12.132536
+        },
+        "mesto": "Sansepolcro",
+        "izvor": "https://www.meridiano13.it/spomenik-di-sansepolcro-sacrario-degli-slavi/",
+        "slika": "slike/spomenici/sansepolcro-jugoslovenska-spomen-kosturnica.webp",
+        "slikaPotpis": "Gianni Galleri, Meridiano 13",
+        "naziv": "Jugoslovenska spomen-kosturnica u Sansepolkru",
+        "nazivEn": "Yugoslav Memorial Ossuary in Sansepolcro",
+        "opis": {
+          "sh": "Posvećeno Jugoslovenima umrlim u italijanskim logorima i partizanima poginulim u Italiji. U kripti na gradskom groblju nalazi se 446 urni.",
+          "en": "Dedicated to Yugoslavs who died in Italian camps and partisans killed in Italy. The crypt in the town cemetery holds 446 urns."
+        },
+        "godina": "1973",
+        "autor": "Jovan Kratohvil",
+        "natpis": "JUGOSLOVENIMA PALIM, UMRLIM I NESTALIM DALEKO OD DOMOVINE 1941-1945 U ZNAK VEČNE ZAHVALNOSTI\nSOCIJALISTIČKA FEDERATIVNA REPUBLIKA JUGOSLAVIJA 1973\n\nSPOMEN-KOSTURNICA JUGOSLOVENA PALIH, UMRLIH I NESTALIH 1941-1945 SANSEPOLKRO",
+        "vrsta": "spomenik",
+        "drzava": "Italy"
+      },
+      {
+        "id": "barcs-spomenik-palim-vojnicima",
+        "koordinate": {
+          "lat": 45.9587583,
+          "lng": 17.4637528
+        },
+        "mesto": "Barcs",
+        "izvor": "https://barcsibarangolo.hu/en/historical-sites/war-memorial/",
+        "slika": "slike/spomenici/barcs-spomenik-palim-vojnicima.webp",
+        "slikaPotpis": "Globetrotter19, CC BY-SA 3.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Hősök-Platz,_Kriegerdenkmal,_NW,_2022_Barcs.jpg",
+        "naziv": "Spomenik sovjetskim, bugarskim i jugoslovenskim vojnicima",
+        "nazivEn": "Monument to Soviet, Bulgarian and Yugoslav Soldiers",
+        "opis": {
+          "sh": "Posvećeno vojnicima poginulim oko Barča u Drugom svetskom ratu, sahranjenim u zajedničkoj grobnici pored obeliska. Crvena zvezda sa vrha uklonjena je posle promene vlasti.",
+          "en": "Dedicated to soldiers killed around Barcs in World War II and buried in a common grave beside the obelisk. The red star on top was removed after the change of regime."
+        },
+        "godina": "1969",
+        "autor": "Lajos Bognár",
+        "natpis": "Örök dicsőség Barcs község felszabadító harcaiban elesett jugoszláv hősöknek",
+        "vrsta": "spomenik",
+        "drzava": "Hungary"
+      },
+      {
+        "id": "sarvar-spomen-groblje-interniraca",
+        "koordinate": {
+          "lat": 47.255872,
+          "lng": 16.922512
+        },
+        "mesto": "Sárvár",
+        "izvor": "https://www.vaol.hu/helyi-kozelet/2025/09/sarvar-internalt-szerbek-es-szlovenek-emlekezete",
+        "slika": "slike/spomenici/sarvar-spomen-groblje-interniraca.webp",
+        "slikaPotpis": "Orbán Róbert, vaol.hu",
+        "naziv": "Spomen-groblje jugoslovenskih interniraca",
+        "nazivEn": "Memorial Cemetery of Yugoslav Internees",
+        "opis": {
+          "sh": "Posvećeno Srbima iz Bačke i Slovencima umrlim u logoru u Šarvaru od 1941. do 1945. Od 752 sahranjena, dve trećine su deca mlađa od 15 godina.",
+          "en": "Dedicated to Serbs from Bačka and Slovenes who died in the Sárvár camp between 1941 and 1945. Of the 752 buried here, two thirds are children under 15."
+        },
+        "godina": "1972",
+        "autor": "Mihály Németh",
+        "vrsta": "spomen-groblje",
+        "drzava": "Hungary"
+      },
+      {
+        "id": "beremend-jugoslovensko-vojnicko-groblje",
+        "koordinate": {
+          "lat": 45.7850914,
+          "lng": 18.4360371
+        },
+        "priblizno": true,
+        "mesto": "Beremend",
+        "adresa": "Zaselak Vöröspuszta, oko 2 km od centra",
+        "izvor": "https://honvedelem.hu/hirek/hazai-hirek/koszoruzas-a-harkanyi-bolgar-es-a-beremendi-delszlav-katonatemetoben.html",
+        "naziv": "Jugoslovensko vojničko groblje",
+        "nazivEn": "Yugoslav Military Cemetery",
+        "opis": {
+          "sh": "Posvećeno jugoslovenskim vojnicima, većinom palim u martu 1945. u borbama oko Beremenda, tokom poslednje velike nemačke protivofanzive.",
+          "en": "Dedicated to Yugoslav soldiers, most of them killed in March 1945 in the fighting around Beremend, during the last major German counter-offensive."
+        },
+        "vrsta": "spomen-groblje",
+        "drzava": "Hungary"
+      },
+      {
+        "id": "solun-zejtinlik-partizansko-groblje",
+        "koordinate": {
+          "lat": 40.654426,
+          "lng": 22.932911
+        },
+        "mesto": "Solun (Zejtinlik)",
+        "izvor": "https://galetovaputesestvija.com/zejtinlik/?sr_pismo=lat",
+        "slika": "slike/spomenici/solun-zejtinlik-partizansko-groblje.webp",
+        "slikaPotpis": "Galetova putešestvija",
+        "naziv": "Spomenik na Partizanskom groblju",
+        "nazivEn": "Monument at the Partisan Cemetery, Thessaloniki",
+        "opis": {
+          "sh": "Posvećeno jugoslovenskim zarobljenicima i internircima stradalim u Drugom svetskom ratu. Nalazi se između srpskog i ruskog groblja iz Prvog svetskog rata.",
+          "en": "Dedicated to Yugoslav prisoners and internees who died in World War II. It stands between the Serbian and Russian cemeteries of World War I."
+        },
+        "vrsta": "spomenik",
+        "drzava": "Greece"
+      }
+    ]
+  },
+  {
+    "odluka": "cerkno-vrsta-2026-12-27",
+    "datum": "2026-12-27",
+    "ishod": "Spomeniško območje NOB u Cerknu je spomen-ploča, a ne spomen-park (korisnik, 27.12.2026): opis navodi zgrade označene pločama, bez uređenog prostora, a slika je ploča sa tekstom.",
+    "izvori": [
+      "https://eid.gov.si/S/4806"
+    ],
+    "izmene": {
+      "cerkno-spomenisko-obmocje-nob": {
+        "pre": {
+          "vrsta": "spomen-park"
+        },
+        "posle": {
+          "vrsta": "spomen-ploca"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "dopuna-vlasina-2026-12-27",
+    "datum": "2026-12-27",
+    "ishod": "Vlasina: dopunjeno osam spomenika na mapi (opisi, natpisi, stanje, slobodna fotografija), ispravljena vrsta spomenika Ćićku u Vlasini Rid i dodata bista na karauli Palja u spisak bez lokacije.",
+    "izvori": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=42",
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=43",
+      "https://sr.wikipedia.org/wiki/Спомен-комплекс_на_Игралишту",
+      "https://sr.wikipedia.org/wiki/Спомен-чесма_палим_борцима_НОР-а_и_ЖФТ_у_Власина_Риду",
+      "https://sr.wikipedia.org/wiki/Спомен-чесма_палим_борцима_Првог_и_Другог_светског_рата",
+      "https://zenodo.org/records/21290954",
+      "https://zenodo.org/records/21354096"
+    ],
+    "izmene": {
+      "vlasina-rid-spomen-cesma-ratku-pavlovicu": {
+        "pre": {
+          "naziv": "Spomen-česma Ratku Pavloviću",
+          "nazivEn": "Memorial Fountain to Ratko Pavlović",
+          "vrsta": "spomen-cesma",
+          "posveta": "Ratko Pavlović",
+          "opis": null
+        },
+        "posle": {
+          "naziv": "Spomenik Ratku Pavloviću Ćićku",
+          "nazivEn": "Monument to Ratko Pavlović Ćićko",
+          "vrsta": "spomen-obelezje",
+          "posveta": [
+            "Q133713"
+          ],
+          "opis": {
+            "sh": "Posvećeno narodnom heroju [Ratku Pavloviću Ćićku](Q133713), komandantu Drugog južnomoravskog odreda, poginulom u aprilu 1943. kod Crne Trave. Na ploči je njegov portret, a natpis je izbledeo.",
+            "en": "Dedicated to People’s Hero [Ratko Pavlović Ćićko](Q133713), commander of the 2nd South Morava Detachment, killed near Crna Trava in April 1943. The plaque bears his portrait; the text has faded."
+          }
+        }
+      },
+      "vlasina-rid-spomen-cesma": {
+        "pre": {
+          "slikaPotpis": "Heritage Pravec – Surdulica",
+          "slikaIzvor": null,
+          "opis": {
+            "sh": "Posvećeno palim borcima narodnooslobodilačkog rata i žrtvama fašističkog terora.",
+            "en": "Dedicated to fallen fighters of the People’s Liberation War and victims of fascist terror."
+          },
+          "natpis": null
+        },
+        "posle": {
+          "slikaPotpis": "Fivewhoper, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Spomen_česma_pačim_borcima_NOR-a_i_ŽFT_u_Vlasina_Ridu.jpg",
+          "opis": {
+            "sh": "Posvećeno jedanaestorici palih boraca i žrtava fašističkog terora iz sela. Nalazi se kod skretanja sa glavnog puta za Vlasinu Rid.",
+            "en": "Dedicated to eleven villagers, fallen fighters and victims of fascist terror. It stands at the turn-off from the main road to Vlasina Rid."
+          },
+          "natpis": "Палим борцима и жртвама фашистичког терора у II светском рату од 1941-1945. год.\nМитровић Душан\nЈанковић Милан\nЉубисављевић Стојан\nВукановић Милован\nЦветковић Владисав\nВукановић Стојанча\nПејић Стамен\nВукановић Братислав\nВучковић Војислав\nМиливојевић Михајло\nРашић Милан\nПодижу грађани села Власина Рид 4. VII 1954. г."
+        }
+      },
+      "vlasina-okruglica-spomen-cesma": {
+        "pre": {
+          "opis": null,
+          "natpis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palim borcima iz sela, od kojih je devet poginulo na Sremskom frontu.",
+            "en": "Dedicated to the village’s fallen fighters, nine of whom were killed on the Syrmian Front."
+          },
+          "natpis": "У знак захвалности и сећање на пале борце у Народно-ослободилачкој борби од 1941-1945 године.\n7 јула 1952 год.\nНарод села Власина-Округлица"
+        }
+      },
+      "vlasina-stojkoviceva-spomen-cesma": {
+        "pre": {
+          "opis": {
+            "sh": "Spomen-česma iz 1989. u centru sela, posvećena borcima palim u Prvom i Drugom svetskom ratu.",
+            "en": "Memorial fountain from 1989 in the village center, dedicated to fighters killed in WWI and WWII."
+          },
+          "natpis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno meštanima palim u ratovima 1912–1918. i 1941–1945. Imena su na bočnim pločama, a česma je preko puta Zadružnog doma.",
+            "en": "Dedicated to villagers who fell in the wars of 1912–1918 and 1941–1945. Their names are on the side plaques; the fountain is across from the cooperative hall."
+          },
+          "natpis": "Спомен чесма ратницима и борцима 1. и 2. светског рата\nЗахвални грађани месне заједнице\n1989. Власина Стојковићева"
+        }
+      },
+      "vlasina-rid-spomen-kompleks-na-igralistu": {
+        "pre": {
+          "opis": {
+            "sh": "Spomen-kompleks palima u NOR-u na obali Vlasinskog jezera, sa binom za manifestacije.",
+            "en": "Memorial complex to those killed in WWII on the shore of Lake Vlasina, with a stage for events."
+          },
+          "posveta": null,
+          "stanje": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palim borcima NOR-a. Pored bine na obali jezera stajale su biste [Ratka Pavlovića Ćićka](Q133713), Meta Bajraktarija, [Karpoša](Q1289578) i [Ramiza Sadikua](Q1568696), kojih više nema.",
+            "en": "Dedicated to fallen fighters. Busts of [Ratko Pavlović Ćićko](Q133713), Meto Bajraktari, [Karpoš](Q1289578) and [Ramiz Sadiku](Q1568696) once stood by the lakeside stage but are now gone."
+          },
+          "posveta": [
+            "Q133713",
+            "Q1289578",
+            "Q1568696"
+          ],
+          "stanje": "ostecen"
+        }
+      },
+      "bozica-spomen-cesma": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno četvorici poginulih boraca, čija su imena na ploči.",
+            "en": "Dedicated to four fallen fighters, whose names are on the plaque."
+          }
+        }
+      },
+      "gornje-romanovce-spomen-cesma": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno palim borcima iz sela.",
+            "en": "Dedicated to the village’s fallen fighters."
+          }
+        }
+      },
+      "klisura-spomenik-ljubcetu-barmovu": {
+        "pre": {
+          "opis": null,
+          "posveta": "Ljubčetu Barmovu"
+        },
+        "posle": {
+          "opis": {
+            "sh": "Na mestu gde su bugarski fašisti streljali zarobljenog partizanskog komesara.",
+            "en": "At the site where Bulgarian fascists shot the captured partisan commissar."
+          },
+          "posveta": null
+        }
+      },
+      "vlasina-okruglica-spomenik-ratku-pavlovicucicku": {
+        "pre": {
+          "adresa": null,
+          "posveta": "Ratko Pavlović Ćićko"
+        },
+        "posle": {
+          "adresa": "U parku osnovne škole",
+          "posveta": [
+            "Q133713"
+          ]
+        }
+      }
+    },
+    "noviZapisi": [
+      {
+        "id": "palja-bista-zikice-jovanovica-spanca",
+        "mesto": "Palja",
+        "adresa": "Karaula na granici sa Bugarskom",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=43",
+        "naziv": "Bista Žikice Jovanovića Španca",
+        "nazivEn": "Bust of Žikica Jovanović Španac",
+        "autor": "Oto Logo",
+        "posveta": [
+          "Q1280992"
+        ],
+        "vrsta": "bista",
+        "drzava": "Serbia"
+      }
+    ],
+    "dokaz": {
+      "vlasina-rid-spomen-cesma-ratku-pavlovicu": "3D model „споменик Ћићку, Власина - Рид“ na istoj tački prikazuje kameni blok sa pločom i portretom, bez česme.",
+      "vlasina-okruglica-spomen-cesma": "Natpis pročitan sa snimka 3D modela; devet poginulih na Sremskom frontu po knjizi, str. 83."
+    },
+    "dilema": {
+      "vlasina-okruglica-spomenik-ratku-pavlovicucicku": "Knjiga navodi spomenik Ćićku u parku škole u Vlasini Okruglici (1969), a na mapi je spomenik Ćićku u Vlasini Rid (1966). Nije potvrđeno da li je to isti spomenik."
+    },
+    "odbaceno": "Česma kod Valjavice (1952) je delo omladinske radne akcije, ne spomenik NOB. Obične česme i ploče iz knjige (Topli Do, Vlasina Stojkovićeva) ispod su praga.",
+    "nenadjeno": "Studija zaštite ratnih memorijala opštine Surdulica (heritagepravec-surdulica.org, A10-02.pdf) zabranjuje automatsko čitanje. Fotografije česme i belega u Klisuri i česme na Vardeniku."
+  },
+  {
+    "odluka": "dopuna-surdulica-studija-2026-12-27",
+    "datum": "2026-12-27",
+    "ishod": "Obrađena prezentacija „Споменици - сведочанство…“ (Interreg, Surdulica–Pravec, 50 strana), koju je preuzeo korisnik: sedam dopunjenih, dva nova na mapi, dva u spisku bez lokacije.",
+    "izvori": [
+      "https://heritagepravec-surdulica.org/DRead/uploads/SajtoviDownloads/A10-02.pdf"
+    ],
+    "izmene": {
+      "kijevac-spomen-cesma": {
+        "pre": {
+          "koordinate": {
+            "lat": 42.717833,
+            "lng": 22.233194
+          },
+          "priblizno": true,
+          "adresa": null,
+          "opis": null,
+          "natpis": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 42.7064043,
+            "lng": 22.1867026
+          },
+          "priblizno": null,
+          "adresa": "Kod Zadružnog doma",
+          "opis": {
+            "sh": "Posvećeno palim borcima i žrtvama fašističkog terora 1941–1945. i ratnicima 1912–1918. iz Kijevca i okoline.",
+            "en": "Dedicated to fallen fighters and victims of fascist terror of 1941–1945 and soldiers of 1912–1918 from Kijevac and its surroundings."
+          },
+          "natpis": "Палим борцима и жртвама фашистичког терора у НОР-у 1941-1945г. и ратницима 1912-1918г. са подручја М.З. Кијевац.\n5.9.1981г."
+        }
+      },
+      "jelasnica-spomenik-palim-borcima": {
+        "pre": {
+          "opis": null
+        },
+        "posle": {
+          "opis": {
+            "sh": "Posvećeno ratnicima palim 1912–1918. i 1941–1945. Kamen sa krstom nalazi se u porti crkve Presvete Bogorodice.",
+            "en": "Dedicated to soldiers fallen in 1912–1918 and 1941–1945. The stone with a cross stands in the yard of the Church of the Most Holy Mother of God."
+          }
+        }
+      },
+      "surdulica-bista-tome-ivanovica-pere-mackatovca": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/surdulica-bista-tome-ivanovica-pere-mackatovca.webp",
+          "slikaPotpis": "Heritage Pravec – Surdulica"
+        }
+      },
+      "surdulica-bista-vasilija-smajevica": {
+        "pre": {
+          "slika": null,
+          "slikaPotpis": null,
+          "natpis": null
+        },
+        "posle": {
+          "slika": "slike/spomenici/surdulica-bista-vasilija-smajevica.webp",
+          "slikaPotpis": "Heritage Pravec – Surdulica",
+          "natpis": "Василије Васа Смајевић\n1913-1973"
+        }
+      },
+      "bozica-spomen-cesma": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Kod škole"
+        }
+      },
+      "gornje-romanovce-spomen-cesma": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Kod škole"
+        }
+      },
+      "stajkovce-spomen-cesma": {
+        "pre": {
+          "adresa": null
+        },
+        "posle": {
+          "adresa": "Iznad osnovne škole"
+        }
+      }
+    },
+    "noviZapisi": [
+      {
+        "id": "strezimirovci-bista-ratka-pavlovica-cicka",
+        "koordinate": {
+          "lat": 42.79829,
+          "lng": 22.44377
+        },
+        "priblizno": true,
+        "mesto": "Strezimirovci",
+        "izvor": "https://heritagepravec-surdulica.org/DRead/uploads/SajtoviDownloads/A10-02.pdf#page=34",
+        "slika": "slike/spomenici/strezimirovci-bista-ratka-pavlovica-cicka.webp",
+        "slikaPotpis": "Heritage Pravec – Surdulica",
+        "naziv": "Bista Ratka Pavlovića Ćićka",
+        "nazivEn": "Bust of Ratko Pavlović Ćićko",
+        "opis": {
+          "sh": "Posvećeno narodnom heroju [Ratku Pavloviću Ćićku](Q133713), komandantu Drugog južnomoravskog odreda, poginulom u aprilu 1943. kod Crne Trave.",
+          "en": "Dedicated to People’s Hero [Ratko Pavlović Ćićko](Q133713), commander of the 2nd South Morava Detachment, killed near Crna Trava in April 1943."
+        },
+        "natpis": "Народни херој\nРатко Павловић-Ћићко\n1913-1943",
+        "posveta": [
+          "Q133713"
+        ],
+        "vrsta": "bista",
+        "drzava": "Serbia"
+      },
+      {
+        "id": "surdulica-spomen-obelezje-porodici-ristic",
+        "koordinate": {
+          "lat": 42.691387,
+          "lng": 22.17751
+        },
+        "mesto": "Surdulica",
+        "adresa": "U gradskom parku",
+        "izvor": "https://heritagepravec-surdulica.org/DRead/uploads/SajtoviDownloads/A10-02.pdf#page=26",
+        "slika": "slike/spomenici/surdulica-spomen-obelezje-porodici-ristic.webp",
+        "slikaPotpis": "Heritage Pravec – Surdulica",
+        "naziv": "Spomen-obeležje porodici Ristić",
+        "nazivEn": "Memorial to the Ristić Family",
+        "opis": {
+          "sh": "Posvećeno porodicama Ristić iz Gornje Kozarnice: 13 članova, od toga šestoro dece do 12 godina, ubile su i spalile bugarska policija i vojska 19–20. marta 1943.",
+          "en": "Dedicated to the Ristić families of Gornja Kozarnica: 13 people, six of them children under 13, were killed and burned by Bulgarian police and troops on 19–20 March 1943."
+        },
+        "godina": "1985",
+        "natpis": "На овом месту била је Горња Козарница. Дана 19/20 марта 1943 г. бугарска фашистичка полиција и војска поубијала је, а затим убијене, рањене и преостале живе чланове породица Ристића спалила:\nРистић Ризе Драгутин 42 г.\nРистић Петра Велика 40 г.\nРистић Драгутина Стојанка 17 г.\nРистић Драгутина Верица 12 г.\nРистић Ризе Петар 31 г.\nРистић Стојана Милева 31 г.\nРистић Петра Живка 11 г.\nРистић Петра Станимир 7 г.\nРистић Петра Милан 3 г.\nРистић Петра Олга 2 г.\nРистић Ризе Сима 26 г.\nРистић Алексе Радмила 32 г.\nРистић Симе Александар 1,5 г.\n13. септембра 1985 г.\nОпштински одбор СУБНОР-а Сурдулица",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      {
+        "id": "vlasina-stojkoviceva-bista-mirka-jovanovica",
+        "mesto": "Vlasina Stojkovićeva",
+        "izvor": "https://heritagepravec-surdulica.org/DRead/uploads/SajtoviDownloads/A10-02.pdf#page=30",
+        "naziv": "Bista Mirka Jovanovića",
+        "nazivEn": "Bust of Mirko Jovanović",
+        "vrsta": "bista",
+        "drzava": "Serbia"
+      },
+      {
+        "id": "danjino-selo-spomenik",
+        "mesto": "Danjino Selo",
+        "izvor": "https://heritagepravec-surdulica.org/DRead/uploads/SajtoviDownloads/A10-02.pdf#page=38",
+        "naziv": "Spomenik",
+        "nazivEn": "Monument",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      }
+    ],
+    "dokaz": {
+      "kijevac-spomen-cesma": "UTM 34N iz studije (N 4728895, E 597186); ranija tačka bila je kod spomenika iz Prvog svetskog rata, oko 4 km dalje. Preračun potvrđuju česma u Suvojnici i spomenik u Jelašnici, čije se tačke poklapaju sa našim.",
+      "palja-bista-zikice-jovanovica-spanca": "Bistu na Paljskoj karauli navodi i studija."
+    },
+    "dilema": {
+      "surdulica-bista-tome-ivanovica-pere-mackatovca": "Studija navodi otkrivanje 5. septembra 1980, a knjiga Popović–Žuma 1972; ostaje starija godina.",
+      "vlasina-okruglica-spomenik-ratku-pavlovicucicku": "Studija u opštini navodi samo jedan spomenik Ćićku, u Vlasini Rid, pa je zapis za Okruglicu verovatno isti spomenik.",
+      "vlasina-rid-spomen-kompleks-na-igralistu": "Studija i dalje navodi biste Ćićka, Karpoša i Ramiza Sadikua u Vlasini Rid, a sr Vikipedija da ih više nema.",
+      "klisura-spomen-cesma": "Studija je smešta na put za Strezimirovce; naša tačka je u selu.",
+      "strezimirovci-bista-ratka-pavlovica-cicka": "Mesto biste u selu nije poznato; OSM stela 10815938531 je sa bugarske strane granice."
+    },
+    "odbaceno": "Spomenici iz Prvog svetskog rata i NATO bombardovanja, ploče na domovima i kućama i obična česma u Donjem Toplom Dolu."
   }
 ]

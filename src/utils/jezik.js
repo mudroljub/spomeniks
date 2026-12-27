@@ -26,8 +26,13 @@ const jednina = n => n % 10 === 1 && n % 100 !== 11
 const malo = n => [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)
 
 const tekstovi = {
-  pragVaznosti: {sh: 'Prag važnosti', en: 'Importance threshold'},
-  praznaAutomatskaTura: {sh: 'Za ovaj prag važnosti nema spomenika u turi.', en: 'No monuments in this tour at this importance level.'},
+  vrste: {sh: 'Vrste', en: 'Types'},
+  prikaziVrste: {sh: 'Prikaži', en: 'Show'},
+  nijednaVrsta: {sh: 'Nijedna vrsta', en: 'No types'},
+  nijednaDrzava: {sh: 'Nijedna država', en: 'No countries'},
+  jugoslavija: {sh: 'Jugoslavija', en: 'Yugoslavia'},
+  okolneDrzave: {sh: 'Okolne države', en: 'Neighbouring countries'},
+  praznaAutomatskaTura: {sh: 'Za izabrane vrste nema spomenika u turi.', en: 'This tour has no monuments of the selected types.'},
   prijavaNaslov: {sh: 'Dodaj spomenik', en: 'Add a monument'},
   prijavaDopuna: {sh: 'Dopuna podataka', en: 'Monument update'},
   dopuniPodatke: {sh: 'Dopuni podatke', en: 'Update details'},
@@ -48,10 +53,10 @@ const tekstovi = {
     en: 'If you like, add a missing monument to Google Maps, then send its link. If it is already there, just share its location.',
   },
   navigacija: {sh: 'Navigacija', en: 'Navigate'},
-  mesto: {sh: 'Mapa', en: 'Map'},
-  dodajURutu: {sh: 'U rutu', en: 'Add to route'},
-  vecURuti: {sh: 'U ruti', en: 'In your route'},
-  trenutnaRuta: {sh: 'Trenutna ruta', en: 'Current route'},
+  mesto: {sh: 'Google mapa', en: 'Google Maps'},
+  dodajURutu: {sh: 'Dodaj u turu', en: 'Add to tour'},
+  vecURuti: {sh: 'U turi', en: 'In your tour'},
+  trenutnaRuta: {sh: 'Trenutna tura', en: 'Current tour'},
   izaberiTuru: {sh: 'Izaberi turu', en: 'Choose a tour'},
   lista: {sh: 'Želim posetiti', en: 'Want to visit'},
   posetio: {sh: 'Posećeno', en: 'Visited'},
@@ -154,18 +159,19 @@ const tekstovi = {
   grupaPosetaJednina: {sh: 'Moja poseta', en: 'My visit'},
   nestao: {sh: 'Uklonjen — nema šta da se vidi', en: 'Removed — nothing left to see'},
 
-  predlozeneRute: {sh: 'Predložene rute', en: 'Suggested routes'},
+  predlozeneRute: {sh: 'Predložene ture', en: 'Suggested tours'},
   praznaRuta: {
-    sh: 'Još nema stanica. Dodaj spomenike dugmetom <b>U rutu</b> u njihovim detaljima ili izaberi neku od predloženih ruta.',
-    en: 'No stops yet. Add monuments with <b>Add to route</b> in their details, or pick one of the suggested routes.',
+    sh: 'Još nema stanica. Dodaj spomenike dugmetom <b>Dodaj u turu</b> u njihovim detaljima ili izaberi neku od predloženih tura.',
+    en: 'No stops yet. Add monuments with <b>Add to tour</b> in their details, or pick one of the suggested tours.',
   },
   redosled: {sh: 'Optimizuj redosled', en: 'Optimize order'},
-  ukloniRutu: {sh: 'Ukloni rutu', en: 'Remove route'},
+  ukloniRutu: {sh: 'Ukloni turu', en: 'Remove tour'},
   googleMape: {sh: 'Otvori u Google mapama', en: 'Open in Google Maps'},
   ogranicenje: {
     sh: n => `Google mape primaju samo prvih ${n} stanica.`,
     en: n => `Google Maps accepts only the first ${n} stops.`,
   },
+  opisIstaknutih: {sh: 'Remek-dela jugoslovenskog brutalizma', en: 'Masterpieces of Yugoslav brutalism'},
   stanice: {
     sh: n => `${n} ${malo(n) ? 'stanice' : 'stanica'}`,
     en: n => `${n} stop${n === 1 ? '' : 's'}`,
@@ -196,6 +202,8 @@ const drzave = {
   Austria: 'Austrija',
   'Bosnia and Herzegovina': 'Bosna i Hercegovina',
   Croatia: 'Hrvatska',
+  Greece: 'Grčka',
+  Hungary: 'Mađarska',
   Italy: 'Italija',
   Kosovo: 'Kosovo',
   Macedonia: 'Makedonija',
@@ -207,3 +215,12 @@ const drzave = {
 export const domaciNazivDrzave = drzava => drzave[drzava] || drzava
 
 export const nazivDrzave = drzava => jezik === 'sh' ? domaciNazivDrzave(drzava) : drzava
+
+const jugoslovenske = ['Bosnia and Herzegovina', 'Croatia', 'Kosovo', 'Macedonia', 'Montenegro', 'Serbia', 'Slovenia']
+const poNazivu = spisak => spisak.sort((a, b) => nazivDrzave(a).localeCompare(nazivDrzave(b)))
+
+/** Sve države sa mape, za filtere. */
+export const grupeDrzava = [
+  {naziv: t('jugoslavija'), drzave: poNazivu([...jugoslovenske])},
+  {naziv: t('okolneDrzave'), drzave: poNazivu(Object.keys(drzave).filter(d => !jugoslovenske.includes(d)))},
+]

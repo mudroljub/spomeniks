@@ -1,5 +1,5 @@
 // @ts-check
-import {vaznostVrste, vaznostSpomenika} from './vaznost.js'
+import {medjuVrstama, vaznostSpomenika} from './vaznost.js'
 
 const kmPoStepenu = 111.195
 
@@ -39,21 +39,21 @@ const proveriOblast = oblast => {
 /**
  * @param {import('../../data/tipovi').Spomenik[]} spomenici
  * @param {import('../../data/tipovi').OblastTure} oblast
- * @param {string} prag
+ * @param {string[]} vrste
  */
-export const izaberiStanice = (spomenici, oblast, prag) => {
+export const izaberiStanice = (spomenici, oblast, vrste) => {
   const uOblasti = proveriOblast(oblast)
   return spomenici
-    .filter(s => vaznostSpomenika(s) <= vaznostVrste[prag] && uOblasti(s))
+    .filter(s => medjuVrstama(s, vrste) && uOblasti(s))
     .sort((a, b) => vaznostSpomenika(a) - vaznostSpomenika(b) || a.id.localeCompare(b.id))
 }
 
 /**
  * @param {import('../../data/tipovi').DefinicijaTure[]} definicije
  * @param {import('../../data/tipovi').Spomenik[]} spomenici
- * @param {string} vaznost
+ * @param {string[]} vrste
  * @returns {import('../../data/tipovi').Tura[]}
  */
-export const sastaviTure = (definicije, spomenici, vaznost) => definicije.map(({id, naziv, wiki, oblast, prag}) => ({
-  id, naziv, wiki, spomenici: izaberiStanice(spomenici, oblast, prag ?? vaznost).map(s => s.id),
+export const sastaviTure = (definicije, spomenici, vrste) => definicije.map(({id, naziv, wiki, oblast, prag}) => ({
+  id, naziv, wiki, spomenici: izaberiStanice(spomenici, oblast, prag ? [prag] : vrste).map(s => s.id),
 }))

@@ -9,7 +9,8 @@ import './komponente/Legenda.js'
 import './komponente/Prijava.js'
 import './komponente/Lokator.js'
 import {jezik, t} from './utils/jezik.js'
-import {mapa, postaviMarkere} from './klase/mapa.js'
+import {mapa, postaviMarkere, vanTure} from './klase/mapa.js'
+import {dajNaziv, dajRutu, promeneRute, turaIzLinka, upisiTuruUAdresu} from './utils/ruta.js'
 import {vaznostSpomenika} from './utils/vaznost.js'
 import {pratiIzdanje} from './utils/azuriranje.js'
 import {devMode} from './utils/podesavanja.js'
@@ -40,7 +41,25 @@ const ruta = prvoCrtanje.then(() => uvezi('./komponente/Ruta.js')).then(({defaul
   najblizi.before(planer)
   return planer
 })
-const osveziRutu = () => ruta.then(planer => planer.postavi(sveStavke, definicijeTura, potpuniPodaci))
+let mapaPomerena = false
+mapa.once('movestart', () => { mapaPomerena = true })
+// Uz sačuvanu turu mapa ne prikazuje ništa drugo, pa bi na početnom položaju mogla da ostane prazna.
+const pokaziSacuvanuTuru = planer => {
+  const ucitano = planer.stanice().length
+  if (!mapaPomerena && dajNaziv() && ucitano && (potpuniPodaci || ucitano === dajRutu().length)) planer.pokaziTuru(false)
+}
+let trazenaTura = turaIzLinka()
+const osveziRutu = () => ruta.then(planer => {
+  planer.postavi(sveStavke, definicijeTura, potpuniPodaci)
+  if (!trazenaTura) return pokaziSacuvanuTuru(planer)
+  if (!potpuniPodaci || !definicijeTura.length) return
+  planer.otvoriTuru(trazenaTura)
+  trazenaTura = ''
+  upisiTuruUAdresu()
+})
+promeneRute.addEventListener('promena', () => {
+  if (!location.hash || turaIzLinka()) upisiTuruUAdresu()
+})
 const slajder = new Slajder([])
 document.querySelector('#slajder-okvir').appendChild(slajder)
 let filtriraneStavke = []
@@ -76,7 +95,7 @@ const otvoriIzLinka = stavke => {
 const osveziSlajder = () => {
   const granice = mapa.getBounds()
   const stavke = filtriraneStavke
-    .filter(({marker, dajSliku}) => dajSliku && granice.contains(marker.dajPoziciju()))
+    .filter(({marker, dajSliku}) => dajSliku && !vanTure(marker) && granice.contains(marker.dajPoziciju()))
     .sort((a, b) => vaznostSpomenika(a.spomenik) - vaznostSpomenika(b.spomenik) || (a.spomenik.id < b.spomenik.id ? -1 : a.spomenik.id > b.spomenik.id ? 1 : 0))
   slajder.postavi(stavke.map(({dajSliku}) => dajSliku), mapa.getZoom())
 }
@@ -101,13 +120,17 @@ mapa.on('moveend', () => {
   }, 150)
 })
 
-const render = (stavke, suzeno, imaUslova) => {
+const osveziSlajderAkoMiruje = () => {
+  if (mapaSePomera) return
+  otkaziSlajder()
+  osveziSlajder()
+}
+promeneRute.addEventListener('promena', osveziSlajderAkoMiruje)
+
+const render = ({stavke, trazi, iskljucene, imaUslova}) => {
   filtriraneStavke = stavke
-  postaviMarkere(stavke.map(({marker}) => marker), suzeno)
-  if (!mapaSePomera) {
-    otkaziSlajder()
-    osveziSlajder()
-  }
+  postaviMarkere(stavke.map(({marker}) => marker), trazi, iskljucene.map(({marker}) => marker))
+  osveziSlajderAkoMiruje()
   najblizi.postavi(stavke, imaUslova)
 }
 
@@ -179,7 +202,11 @@ nacrtano.then(() => Promise.race([sviSpomenici, otvorenSpomenik])).then(() => {
   const ucitajPrevode = () => ucitajDodatak('data/prevodi-en.json', {}).then(prevodi => dodajDopune({prevodi}))
   return jezik === 'en' ? ucitajPrevode().then(ucitajDetalje) : ucitajDetalje().then(ucitajPrevode)
 })
-addEventListener('hashchange', () => otvoriIzLinka(sveStavke))
+addEventListener('hashchange', () => {
+  trazenaTura = turaIzLinka()
+  if (!trazenaTura) otvoriIzLinka(sveStavke)
+  else if (spremni) osveziRutu()
+})
 ucitajSpomenike('data/spomenici-istaknuti.json')
   .then(spomenici => {
     const prve = spomenici.map(spomenik => praviStavku(spomenik))

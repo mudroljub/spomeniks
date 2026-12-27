@@ -1,7 +1,7 @@
 // Tip podataka u data/*.json. Pravila pisanja vrednosti (jezik naziva, pravopis, slike): .claude/skills/spomenici-zetva/references/standard.md.
 // U JS fajlu: /** @type {import('../data/tipovi').Spomenik} */
 
-export type Drzava = 'Slovenia' | 'Croatia' | 'Bosnia and Herzegovina' | 'Serbia' | 'Montenegro' | 'Macedonia' | 'Kosovo' | 'Italy' | 'Austria'
+export type Drzava = 'Slovenia' | 'Croatia' | 'Bosnia and Herzegovina' | 'Serbia' | 'Montenegro' | 'Macedonia' | 'Kosovo' | 'Italy' | 'Austria' | 'Hungary' | 'Greece'
 
 export type Vrsta = 'spomenik' | 'spomen-obelezje' | 'spomen-cesma' | 'spomen-park' | 'spomen-groblje' | 'muzej' | 'statua' | 'bista' | 'reljef' | 'spomen-kuca' | 'groblje' | 'spomen-ploca'
 
@@ -32,7 +32,7 @@ export interface Spomenik {
   priblizno?: boolean
   /** mesto, „Grad (deo grada)“, npr. "Beograd (Banjica)" */
   mesto: string
-  /** konkretan opis položaja ili adresa (npr. „Ispred osnovne škole“), na jeziku izvora; prikazuje se u prozoru spomenika */
+  /** konkretan opis položaja ili adresa (npr. „Ispred osnovne škole“), na jeziku izvora; u prozoru spomenika samo uz `priblizno` */
   adresa?: string
   /** domaći naziv, na jeziku i pismu države; bez poznatog imena samo vrsta („Spomenik“, „Spomen-ploča“) */
   naziv: string
@@ -108,7 +108,7 @@ export interface DefinicijaTure {
   naziv: {sh: string, en: string}
   oblast: OblastTure
   wiki?: string
-  /** stalni prag za ture koje bi inace imale stotine stanica (cela drzava, obala) */
+  /** stalan izbor umesto korisnikovih vrsta, za ture koje bi inace imale stotine stanica (cela drzava, obala) */
   prag?: 'istaknut'
   /** grupa na spisku tura kad nije prva drzava oblasti: pokrajina sa svojim glavnim stabom u NOB */
   grupa?: 'Vojvodina'

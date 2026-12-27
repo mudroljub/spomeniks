@@ -3,11 +3,13 @@ import {mapa} from '../klase/mapa.js'
 import {stilPanela, upravljajPanelom} from '../utils/ui.js'
 import {nestao, ruine, postYu, autoriSpomenika, normalizuj, escapeHtml} from '../utils/helpers.js'
 import {dajOznaku, promene} from '../utils/oznake.js'
-import {t, nazivDrzave} from '../utils/jezik.js'
-import {nivoiVaznosti, pripadaVrsti} from '../utils/vaznost.js'
+import {t, nazivDrzave, grupeDrzava} from '../utils/jezik.js'
+import {nivoiVaznosti, vrsteSpomenika} from '../utils/vaznost.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
+import IzborVrsta from './IzborVrsta.js'
+import VisestrukiIzbor from './VisestrukiIzbor.js'
 
-const podrazumevano = {stanje: ['postoji', 'rusevine'], period: ['yu', 'postYu']}
+const podrazumevano = {tip: nivoiVaznosti, drzava: grupeDrzava.flatMap(({drzave}) => drzave), stanje: ['postoji', 'rusevine'], period: ['yu', 'postYu']}
 
 const pocetniIzbor = grupe => Object.fromEntries(grupe.map(g => [g.kljuc, new Set(podrazumevano[g.kljuc])]))
 
@@ -15,19 +17,19 @@ const razmeraZnaka = 0.6
 const obelisk = (stanje, oznake) => znak(izgledMarkera({vrsta: 'spomenik', stanje}), Math.round(visinaObeliska * razmeraZnaka), oznake)
 const stanjaZnaka = {rusevine: 'rusevine', nestao: 'uklonjen'}
 
-const praviGrupe = (drzave, autori) => [
+const praviGrupe = autori => [
   {kljuc: 'tip', naziv: t('grupaVrste'), opcije: Object.fromEntries(nivoiVaznosti.map(o => [o, t(o)])),
-    vrednosti: s => nivoiVaznosti.filter(o => pripadaVrsti(s, o)), znak: o => znakVrste(o, razmeraZnaka),
-    opisi: t('opisiVrsta'), naslovOpisa: t('objasnjenjaVrsta')},
-  {kljuc: 'period', naziv: t('grupaPeriod'), opcije: {yu: t('yu'), postYu: t('postYu')},
-    vrednosti: s => [postYu(s) ? 'postYu' : 'yu']},
+    vrednosti: vrsteSpomenika, znak: o => znakVrste(o, razmeraZnaka),
+    opisi: t('opisiVrsta'), naslovOpisa: t('objasnjenjaVrsta'),
+    praznoJeNista: true},
   {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, a])) }, padajuci: true,
     vrednosti: autoriSpomenika},
+  {kljuc: 'drzava', naziv: t('grupaDrzava'), vrednosti: s => [s.drzava], praznoJeNista: true},
+  {kljuc: 'period', naziv: t('grupaPeriod'), opcije: {yu: t('yu'), postYu: t('postYu')},
+    vrednosti: s => [postYu(s) ? 'postYu' : 'yu']},
   {kljuc: 'stanje', naziv: t('grupaStanje'), opcije: {postoji: t('postoji'), rusevine: t('rusevine'), nestao: t('uklonjen')},
     vrednosti: s => [nestao(s.stanje) ? 'nestao' : ruine(s.stanje) ? 'rusevine' : 'postoji'],
     znak: o => obelisk(stanjaZnaka[o])},
-  {kljuc: 'drzava', naziv: t('grupaDrzava'), get opcije() { return Object.fromEntries(drzave().map(d => [d, nazivDrzave(d)])) },
-    vrednosti: s => [s.drzava]},
   {kljuc: 'poseta', naziv: t('grupaPoseta'), opcije: {lista: t('lista'), posetio: t('posetio')},
     vrednosti: s => [dajOznaku(s.id)],
     znak: o => obelisk(undefined, {oznaka: o})},
@@ -38,10 +40,7 @@ const lenjo = racunaj => {
   return () => vrednost ??= racunaj()
 }
 
-const grupeZa = stavke => praviGrupe(
-  lenjo(() => [...new Set(stavke.map(({spomenik}) => spomenik.drzava))].sort((a, b) => nazivDrzave(a).localeCompare(nazivDrzave(b)))),
-  lenjo(() => praviAutore(stavke)),
-)
+const grupeZa = stavke => praviGrupe(lenjo(() => praviAutore(stavke)))
 
 const praviAutore = stavke => {
   const brojDela = {}
@@ -334,10 +333,25 @@ export default class Filteri extends HTMLElement {
     this.panel.hidden = true
     this.panel.innerHTML = `
       <header>${t('filteri')}<button id="zatvori" title="${t('zatvori')}">×</button></header>
-      <div class="grupe"></div>
+      <div class="grupe">${this.grupe.map(({kljuc}) => `<div data-odeljak="${kljuc}"><div class="naslov"></div><div class="izbor"></div></div>`).join('')}</div>
       <footer><button id="ponisti">${t('obrisiSve')}</button><button id="prikazi"></button></footer>
     `
     this.sadrzaj = this.panel.querySelector('.grupe')
+    this.izborVrsta = new IzborVrsta()
+    this.izborDrzava = new VisestrukiIzbor({
+      naziv: t('grupaDrzava'),
+      prazno: t('nijednaDrzava'),
+      grupe: grupeDrzava.map(({naziv, drzave}) => ({naziv, opcije: drzave.map(d => ({kljuc: d, naziv: nazivDrzave(d)}))})),
+    })
+    // ne iscrtavaju se iznova, da pri izboru ne izgube fokus i položaj spiska
+    this.visestruki = {tip: this.izborVrsta, drzava: this.izborDrzava}
+    Object.entries(this.visestruki).forEach(([kljuc, izbor]) => {
+      izbor.addEventListener('promena', e => {
+        this.izbor[kljuc] = new Set(/** @type {CustomEvent} */ (e).detail)
+        this.javi()
+      })
+      this.odeljak(kljuc, '.izbor').append(izbor)
+    })
     this.panel.querySelector('#zatvori').addEventListener('click', () => this.zatvori())
     this.panel.querySelector('#ponisti').addEventListener('click', () => this.ponisti())
     this.panel.querySelector('#prikazi').addEventListener('click', () => {
@@ -375,6 +389,10 @@ export default class Filteri extends HTMLElement {
     })
   }
 
+  odeljak(kljuc, deo) {
+    return this.panel.querySelector(`[data-odeljak="${kljuc}"] ${deo}`)
+  }
+
   dodaj(stavke) {
     this.grupe = grupeZa(stavke)
     if (!this.panel.hidden) this.prikaziGrupe()
@@ -387,7 +405,7 @@ export default class Filteri extends HTMLElement {
   }
 
   odgovara(spomenik, ...osim) {
-    return this.grupe.every(g => osim.includes(g.kljuc) || !this.izbor[g.kljuc].size ||
+    return this.grupe.every(g => osim.includes(g.kljuc) || (!g.praznoJeNista && !this.izbor[g.kljuc].size) ||
       g.vrednosti(spomenik).some(v => this.izbor[g.kljuc].has(v)))
   }
 
@@ -399,6 +417,12 @@ export default class Filteri extends HTMLElement {
     return this.odgovara(spomenik, ...this.izuzetak())
   }
 
+  /** Korisnik traži nešto određeno. Isključivanje pojedinih opcija nije traženje, pa samo sklanja njihove spomenike. */
+  trazi() {
+    const {autor, poseta, tip} = this.izbor
+    return autor.size > 0 || poseta.size > 0 || tip.size === 1
+  }
+
   naPocetku(kljuc) {
     const pocetno = podrazumevano[kljuc] || []
     const izabrano = this.izbor[kljuc]
@@ -406,7 +430,8 @@ export default class Filteri extends HTMLElement {
   }
 
   brojAktivnih() {
-    return this.grupe.reduce((zbir, {kljuc}) => {
+    return this.grupe.reduce((zbir, {kljuc, praznoJeNista}) => {
+      if (praznoJeNista) return zbir + Number(!this.naPocetku(kljuc))
       const pocetno = podrazumevano[kljuc] || []
       const izabrano = this.izbor[kljuc]
       return zbir + [...izabrano].filter(o => !pocetno.includes(o)).length + pocetno.filter(o => !izabrano.has(o)).length
@@ -520,16 +545,21 @@ export default class Filteri extends HTMLElement {
   zatvori() {
     this.otvorenSpisak = null
     this.otvoreniOpisi = null
+    Object.values(this.visestruki).forEach(izbor => izbor.zatvori())
     this.panel.hidden = true
   }
 
   prikaziGrupe() {
     const izuzetak = this.izuzetak()
-    const opcije = g => {
+    const prebroj = g => {
       const brojevi = new Map()
       for (const {spomenik} of this.osnova)
         if (this.odgovara(spomenik, g.kljuc, ...izuzetak))
           for (const v of g.vrednosti(spomenik)) brojevi.set(v, (brojevi.get(v) || 0) + 1)
+      return brojevi
+    }
+    const opcije = g => {
+      const brojevi = prebroj(g)
       return Object.entries(g.opcije).map(([opcija, naziv]) => ({
         opcija, naziv, broj: brojevi.get(opcija) || 0, izabran: this.izbor[g.kljuc].has(opcija),
       }))
@@ -569,10 +599,12 @@ export default class Filteri extends HTMLElement {
     `<li><span class="znak">${g.znak(opcija)}</span><span><b>${naziv}</b><br>${g.opisi[opcija]}</span></li>`).join('')}</ul>` : ''}`
     }
 
-    this.sadrzaj.innerHTML = this.grupe.map(g => `
-      ${naslov(g)}
-      ${g.padajuci ? padajuci(g) : cipovi(g)}
-    `).join('')
+    this.grupe.forEach(g => {
+      this.odeljak(g.kljuc, '.naslov').innerHTML = naslov(g)
+      const izbor = this.visestruki[g.kljuc]
+      if (izbor) izbor.postavi([...this.izbor[g.kljuc]], prebroj(g))
+      else this.odeljak(g.kljuc, '.izbor').innerHTML = g.padajuci ? padajuci(g) : cipovi(g)
+    })
 
     const ukupno = this.osnova.filter(({spomenik}) => this.uRezultatu(spomenik)).length
     this.panel.querySelector('#prikazi').textContent = t('prikazi', ukupno)

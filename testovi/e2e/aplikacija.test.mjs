@@ -4,7 +4,7 @@ import {test, before, after} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {otvoriPregledac, pokreniServer, sleep} from '../../alati/pregledac.mjs'
-import {nivoiVaznosti} from '../../src/utils/vaznost.js'
+import {nivoiVaznosti, pocetneVrsteTura} from '../../src/utils/vaznost.js'
 
 let pregledac, server
 const greske = []
@@ -51,6 +51,15 @@ const otvori = async (hash = '') => {
   await sacekaj("!!(document.querySelector('planer-rute') && document.querySelector('detalji-spomenika'))", 'odlozeni paneli')
 }
 
+// dodiruje samo redove čiji izbor treba promeniti, kao korisnik
+const izaberiVrste = (vlasnik, vrste) => izvrsi(`{
+  const spisak = document.querySelector('${vlasnik}').izborVrsta.shadowRoot
+  for (const vrsta of ${JSON.stringify(nivoiVaznosti)}) {
+    const red = spisak.querySelector('[data-opcija="' + vrsta + '"]')
+    if ((red.getAttribute('aria-selected') === 'true') !== ${JSON.stringify(vrste)}.includes(vrsta)) red.click()
+  }
+}`)
+
 // nacrtana slika markera ima obrub i nema više naziv fajla, pa se čita iz podešavanja ikonice
 const SLIKE_MARKERA = `import('./src/klase/mapa.js').then(({mapa}) => {
   const slike = []
@@ -76,24 +85,24 @@ test('mapa prikazuje obeliske', async () => {
   await otvori()
   assert.ok(await izvrsi("document.querySelectorAll('.leaflet-marker-pane img').length") > 0)
   const poruka = "document.querySelector('planer-rute').shadowRoot.querySelector('#prazna')"
-  assert.equal(await izvrsi(`${poruka}.querySelector('b')?.textContent`), 'U rutu')
+  assert.equal(await izvrsi(`${poruka}.querySelector('b')?.textContent`), 'Dodaj u turu')
   assert.ok(!(await izvrsi(`${poruka}.textContent`)).includes('<b>'))
 })
 
-test('istaknuto groblje zadržava ikonicu i ulazi u oba filtera i najviši prag ture', async () => {
+test('istaknuto groblje zadržava ikonicu i ulazi u oba filtera i turu istaknutih', async () => {
   await otvori('#mostar-partisan-cemetery')
   const rezultat = await izvrsi(`(async () => {
     const s = document.querySelector('planer-rute').stavke.get('mostar-partisan-cemetery').spomenik
     const {izgledMarkera} = await import('./src/utils/ikonice.js')
-    const {pripadaVrsti, najmanjiZum} = await import('./src/utils/vaznost.js')
+    const {vrsteSpomenika, najmanjiZum} = await import('./src/utils/vaznost.js')
     const {izaberiStanice} = await import('./src/utils/ture.js')
     return {vrsta: s.vrsta, istaknut: s.istaknut, ikonica: izgledMarkera(s).slika,
-      zum: najmanjiZum(s), 'spomen-groblje': pripadaVrsti(s, 'spomen-groblje'), istaknuti: pripadaVrsti(s, 'istaknut'),
-      uTuri: izaberiStanice([s], {drzave: [s.drzava]}, 'istaknut').length,
+      zum: najmanjiZum(s), filteri: vrsteSpomenika(s),
+      uTuri: izaberiStanice([s], {drzave: [s.drzava]}, ['istaknut']).length,
       marker: document.querySelector('detalji-spomenika').marker.izgled.slika}
   })()`)
   assert.deepEqual(rezultat, {vrsta: 'spomen-groblje', istaknut: true, ikonica: 'slike/markeri/spomen-groblje-postoji.svg',
-    zum: 0, 'spomen-groblje': true, istaknuti: true, uTuri: 1, marker: 'slike/markeri/spomen-groblje-postoji.svg'})
+    zum: 0, filteri: ['istaknut', 'spomen-groblje'], uTuri: 1, marker: 'slike/markeri/spomen-groblje-postoji.svg'})
 })
 
 test('oznake vrsta prate UI nazive i sve njihove ikonice postoje', async () => {
@@ -124,16 +133,14 @@ test('legenda, filteri, izbor ture i slojevi mape prate isti prioritet vrsta', a
     const {t} = await import('./src/utils/jezik.js')
     const {default: Marker} = await import('./src/klase/Marker.js')
     const legenda = document.querySelector('dugme-legenda').shadowRoot
-    const filteri = document.querySelector('panel-filteri').shadowRoot
-    const ruta = document.querySelector('planer-rute').shadowRoot
+    const vrste = selektor => [...document.querySelector(selektor).izborVrsta.shadowRoot.querySelectorAll('li')].map(o => o.dataset.opcija)
     const marker = (vrsta, ostalo = {}) => new Marker({id: vrsta, naziv: vrsta, mesto: 'Grad', drzava: 'Serbia', koordinate: {lat: 44, lng: 20}, vrsta, ...ostalo}).element.options.zIndexOffset
     return {
       redosled: nivoiVaznosti,
       legenda: [...legenda.querySelectorAll('.sadrzaj > div:first-child .stavka b')].map(b => b.textContent),
       naziviLegende: nivoiVaznosti.map(v => t(v)),
-      filteri: [...filteri.querySelectorAll('[data-grupa="tip"][data-opcija]')].map(s => s.dataset.opcija),
-      izborTure: [...ruta.querySelectorAll('[data-prag]')].map(s => s.dataset.prag),
-      brojevi: [...ruta.querySelectorAll('[data-prag] .nivo')].map(s => s.textContent),
+      filteri: vrste('panel-filteri'),
+      izborTure: vrste('planer-rute'),
       slojevi: nivoiVaznosti.map(v => marker(v === 'istaknut' ? 'spomenik' : v, {istaknut: v === 'istaknut'})),
       priblizan: marker('spomen-groblje', {priblizno: true}),
     }
@@ -142,7 +149,6 @@ test('legenda, filteri, izbor ture i slojevi mape prate isti prioritet vrsta', a
   assert.deepEqual(prikaz.legenda, prikaz.naziviLegende)
   assert.deepEqual(prikaz.filteri, prikaz.redosled)
   assert.deepEqual(prikaz.izborTure, prikaz.redosled)
-  assert.deepEqual(prikaz.brojevi, ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'])
   assert.ok(prikaz.slojevi.every((sloj, i) => i === 0 || prikaz.slojevi[i - 1] > sloj))
   assert.ok(prikaz.priblizan < prikaz.slojevi.at(-1))
 })
@@ -184,13 +190,29 @@ test('neispravan #id ne prekida učitavanje, a nov #id u otvorenoj aplikaciji ot
 test('staro stanje se prikazuje uz godinu podatka, bez naziva i linka izvora', async () => {
   await otvori('#okucani')
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
-  const stanje = await sacekaj(`${prozor}.querySelector('.stanje')?.textContent`, 'stanje spomenika')
+  const stanje = await sacekaj(`${prozor}.querySelector('.stanje')?.textContent.match(/.*\\(.*/)?.[0]`, 'stanje spomenika sa godinom iz detalja')
   assert.match(stanje, /\(podatak iz 2002\)/)
   assert.doesNotMatch(stanje, /Hrženjak/)
   assert.equal(await izvrsi(`${prozor}.querySelector('.stanje a')`), null)
   await otvori('#banja-luka-maslesa')
   await sacekaj(`${prozor}.querySelector('h2')`, 'drugi spomenik')
   assert.equal(await izvrsi(`${prozor}.querySelector('.stanje a')?.textContent || ''`), '')
+})
+
+test('opis položaja se prikazuje samo uz približnu lokaciju', async () => {
+  await otvori('#kosmaj')
+  const redovi = await izvrsi(`(() => {
+    const d = document.querySelector('detalji-spomenika'), marker = d.marker, original = marker.spomen
+    const imaAdresu = priblizno => {
+      marker.spomen = {...original, adresa: 'Ispred osnovne škole', priblizno}
+      d.prikazi(marker)
+      return [...d.shadowRoot.querySelectorAll('.podaci')].some(p => p.textContent === 'Ispred osnovne škole')
+    }
+    try {
+      return {tacna: imaAdresu(undefined), priblizna: imaAdresu(true)}
+    } finally {marker.spomen = original; d.prikazi(marker)}
+  })()`)
+  assert.deepEqual(redovi, {tacna: false, priblizna: true})
 })
 
 test('posveta prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', async () => {
@@ -201,13 +223,14 @@ test('posveta prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', a
   const link = await sacekaj(`${red}?.querySelector('a')?.href`, 'wiki posveta')
   assert.match(link, /wikipedia\.org/)
   const opis = 'Za 52 omladinca strijeljana 23. jula 1944. <b>bez oznaka</b> & drugove.'
-  await izvrsi(`(() => {
+  // čita se u istom koraku, jer kasnija dopuna detalja vraća izvornu posvetu
+  const izmenjena = await izvrsi(`(() => {
     const d = ${detalji}
     d.marker.spomen.posveta = ${JSON.stringify(opis)}
     d.prikazi(d.marker)
+    return {tekst: ${red}.textContent, elemenata: ${red}.querySelectorAll('a, b').length}
   })()`)
-  assert.equal(await izvrsi(`${red}.textContent`), `Posvećeno: ${opis}`)
-  assert.equal(await izvrsi(`${red}.querySelector('a, b')`), null)
+  assert.deepEqual(izmenjena, {tekst: `Posvećeno: ${opis}`, elemenata: 0})
   await otvori('#mravinjac')
   assert.equal(await sacekaj(`${red}?.querySelector('a')?.href`, 'wiki posveta posle opisa'), link)
 })
@@ -257,6 +280,8 @@ test('pretraga suzi spomenike', async () => {
 
 test('traka se osvezi jednom posle touchpad pokreta i ceka zavrsetak prevlacenja', async () => {
   await otvori()
+  // detalji i prevodi stižu posle svih spomenika i sami osveže traku
+  await sacekaj(`['godina', 'nazivEn'].every(polje => document.querySelector('polje-pretraga').stavke.some(({spomenik}) => spomenik[polje]))`, 'detalji i prevodi')
   await sacekajTraku()
   await izvrsi(`(()=>{
     const s=document.querySelector('nav-slajder')
@@ -366,6 +391,30 @@ test('gde nema mesta ostaje vazniji spomenik, a izbliza se vide svi', async () =
   }
 })
 
+test('na telefonu se prikazane ikonice ne dodiruju i svaka stoji na svom mestu', async () => {
+  await otvori()
+  const {broj, preklopljeni, pomereni} = await izvrsi(`import('./src/klase/mapa.js').then(({mapa, zumPribliznih}) => {
+    const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
+    const preklopljeni = [], pomereni = []
+    let broj = 0
+    for (let zum = 7; zum < 15; zum++) {
+      mapa.setView([44.8, 20.46], zum, {animate: false})
+      const vidljivi = sve.filter(m => m.oznakaNaMapi?.getElement() && (!m.spomen.priblizno || zum < zumPribliznih)).map(m => ({m, o: m.okvirNaEkranu(zum)}))
+      broj += vidljivi.length
+      vidljivi.forEach(({m, o: a}, i) => {
+        if (!m.oznakaNaMapi.getLatLng().equals(m.dajPoziciju()) || m.pomakNa(zum, false).some(Boolean)) pomereni.push(m.spomen.id)
+        vidljivi.slice(i + 1).forEach(({m: n, o: b}) => {
+          if (a.desno > b.levo && a.levo < b.desno && a.dole > b.gore && a.gore < b.dole) preklopljeni.push([zum, m.spomen.id, n.spomen.id].join(' '))
+        })
+      })
+    }
+    return {broj, preklopljeni, pomereni}
+  })`)
+  assert.ok(broj > 0)
+  assert.deepEqual(preklopljeni, [])
+  assert.deepEqual(pomereni, [])
+})
+
 test('spomenik koji se jednom pojavi ne nestaje kad se mapa približi', async () => {
   await otvori()
   const nestali = await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
@@ -385,31 +434,56 @@ test('spomenik koji se jednom pojavi ne nestaje kad se mapa približi', async ()
   assert.deepEqual(nestali, [])
 })
 
-test('dupli dodir na ikonicu zumira mapu bez otvaranja prozora, a jedan dodir ga otvara', async () => {
+const dodirni = async tacke => {
+  await pregledac.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: tacke})
+  await pregledac.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
+}
+
+test('dodir na ikonicu odmah otvara prozor, bez čekanja na drugi dodir', async () => {
   await otvori()
-  const ikonica = () => izvrsi(`(() => {
+  const cilj = await izvrsi(`(() => {
     const slike = [...document.querySelectorAll('.leaflet-marker-pane img')].map(img => ({img, r: img.getBoundingClientRect()}))
     const {r} = slike.find(({img, r}) => r.top > 250 && r.bottom < 550 && r.left > 80 && r.right < 310 && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === img)
+    document.addEventListener('click', () => { window.otvorenNaDodir = !document.querySelector('detalji-spomenika').panel.hidden }, {once: true})
     return {x: r.x + r.width / 2, y: r.y + r.height / 2}
   })()`)
-  const dodirni = async ({x, y}) => {
-    await pregledac.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]})
+  await dodirni([cilj])
+  await sacekaj("'otvorenNaDodir' in window", 'klik posle dodira')
+  assert.equal(await izvrsi('window.otvorenNaDodir'), true)
+})
+
+test('brz drugi dodir pored ikonice ne zatvara tek otvoren prozor, a kasniji ga zatvara', async () => {
+  await otvori('#mostar-partisan-cemetery')
+  const otvoren = "!document.querySelector('detalji-spomenika').panel.hidden"
+  const klik = "import('./src/klase/mapa.js').then(({mapa}) => { mapa.fire('click'); return " + otvoren + ' })'
+  const odmah = `import('./src/klase/mapa.js').then(({mapa}) => {
+    mapa.fire('izbor', {marker: document.querySelector('detalji-spomenika').marker})
+    mapa.fire('click')
+    return ${otvoren}
+  })`
+  assert.equal(await izvrsi(odmah), true)
+  await sleep(800)
+  assert.equal(await izvrsi(klik), false)
+})
+
+test('štipanje prozora i trake ne uvećava stranicu, pa prozor ostaje na ekranu', async () => {
+  await otvori('#mostar-partisan-cemetery')
+  const rastegni = async y => {
+    const prsti = r => [{x: 195 - r, y, id: 0}, {x: 195 + r, y, id: 1}]
+    await pregledac.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: prsti(30)})
+    for (let r = 42; r <= 150; r += 12) {
+      await pregledac.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: prsti(r)})
+      await sleep(16)
+    }
     await pregledac.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
+    await sleep(300)
+    return izvrsi('visualViewport.scale')
   }
-  const zum = () => izvrsi("import('./src/klase/mapa.js').then(({mapa}) => mapa.getZoom())")
-  const otvoren = () => izvrsi("!!document.querySelector('detalji-spomenika').marker")
-
-  const pre = await zum()
-  const cilj = await ikonica()
-  await dodirni(cilj)
-  await sleep(80)
-  await dodirni(cilj)
-  await sleep(1000)
-  assert.equal(await zum(), pre + 1)
-  assert.equal(await otvoren(), false)
-
-  await dodirni(await ikonica())
-  await sacekaj("!!document.querySelector('detalji-spomenika').marker", 'prozor posle jednog dodira')
+  assert.equal(await rastegni(700), 1)
+  await izvrsi("import('./src/klase/mapa.js').then(({mapa}) => { mapa.fire('izbor', {marker: null}) })")
+  assert.equal(await rastegni(800), 1)
+  // Safari ne poštuje maximum-scale, pa ga tamo zadržava touch-action
+  assert.equal(await izvrsi('getComputedStyle(document.documentElement).touchAction'), 'pan-x pan-y')
 })
 
 test('svaki brzi dodir na + i − menja zum za jedan', async () => {
@@ -500,15 +574,126 @@ test('pretraga nalazi i uklonjen spomenik, koji je bez pretrage sakriven, a filt
   await izvrsi("document.querySelector('panel-filteri').zatvori()")
 })
 
-test('filter po vrsti suzi spomenike', async () => {
+test('filter po vrsti prima više vrsta odjednom, a na početku je svaka uključena', async () => {
   await otvori()
   await izvrsi("document.querySelector('polje-pretraga .dugme-filteri').click()")
-  const filteri = "[...document.querySelectorAll('*')].find(e => e.shadowRoot?.querySelector('.grupe')).shadowRoot"
-  await sacekaj(`${filteri}.querySelector('button.cip')`, 'čipovi filtera')
-  await izvrsi(`${filteri}.querySelector('button.cip').click()`)
-  assert.equal(await izvrsi(`${filteri}.querySelector('button.cip').getAttribute('aria-pressed')`), 'true')
-  await izvrsi(`${filteri}.querySelector('#prikazi').click()`)
+  const filteri = "document.querySelector('panel-filteri')"
+  const izbor = `${filteri}.izborVrsta`
+  const dodirni = vrsta => izvrsi(`${izbor}.shadowRoot.querySelector('[data-opcija="${vrsta}"]').click()`)
+  const prikazane = () => izvrsi("[...new Set(document.querySelector('polje-pretraga').filtrirano.map(s => s.spomenik.vrsta))].sort()")
+  const tekst = () => izvrsi(`${izbor}.dugme.querySelector('.tekst').textContent`)
+  assert.deepEqual(await izvrsi(`[...${izbor}.shadowRoot.querySelectorAll('li')].map(o => o.getAttribute('aria-selected'))`), nivoiVaznosti.map(() => 'true'))
+  assert.equal(await izvrsi(`${filteri}.brojAktivnih()`), 0)
+  const sve = await prikazane()
+  await izvrsi(`${izbor}.dugme.click()`)
+  await dodirni('statua')
+  const statue = await izvrsi("document.querySelector('polje-pretraga').filtrirano.map(s => s.spomenik).filter(s => s.vrsta === 'statua').map(s => s.istaknut === true)")
+  assert.ok(statue.every(Boolean), 'ostaju samo istaknute statue, jer pripadaju i istaknutima')
+  assert.equal(await izvrsi(`${filteri}.brojAktivnih()`), 1)
+  await izaberiVrste('panel-filteri', ['statua', 'bista'])
+  assert.deepEqual(await prikazane(), ['bista', 'statua'])
+  assert.equal(await tekst(), 'Statua, Bista')
+  assert.equal(await izvrsi(`${izbor}.spisak.hidden`), false, 'spisak ostaje otvoren za sledeći izbor')
+  await dodirni('statua')
+  assert.deepEqual(await prikazane(), ['bista'])
+  await dodirni('bista')
+  assert.deepEqual(await prikazane(), [], 'bez izabrane vrste nema spomenika')
+  assert.equal(await tekst(), 'Nijedna vrsta')
+  await izvrsi(`${filteri}.panel.querySelector('#ponisti').click()`)
+  assert.deepEqual(await prikazane(), sve)
+  await dodirni('bista')
+  await izvrsi(`${filteri}.panel.querySelector('header').click()`)
+  assert.equal(await izvrsi(`${izbor}.spisak.hidden`), true, 'dodir pored zatvara spisak')
+  await izvrsi(`${filteri}.panel.querySelector('#prikazi').click()`)
   assert.ok(Number(await sacekaj(BROJ, 'broj posle filtera')) > 0)
+})
+
+test('filter po državi prima više država, a grupe se uključuju jednim dodirom', async () => {
+  await otvori()
+  await sacekaj("document.documentElement.dataset.podaci==='svi'", 'svi spomenici')
+  await izvrsi("document.querySelector('polje-pretraga .dugme-filteri').click()")
+  const filteri = "document.querySelector('panel-filteri')"
+  const izbor = `${filteri}.izborDrzava`
+  const dodirni = red => izvrsi(`${izbor}.shadowRoot.querySelector('${red}').click()`)
+  const drzave = () => izvrsi("[...new Set(document.querySelector('polje-pretraga').filtrirano.map(s => s.spomenik.drzava))].sort()")
+  const tekst = () => izvrsi(`${izbor}.dugme.querySelector('.tekst').textContent`)
+  const aktivnih = () => izvrsi(`${filteri}.brojAktivnih()`)
+  const jugoslavija = ['Bosnia and Herzegovina', 'Croatia', 'Kosovo', 'Macedonia', 'Montenegro', 'Serbia', 'Slovenia']
+  const sve = await izvrsi(`[...new Set(${filteri}.osnova.map(s => s.spomenik.drzava))].sort()`)
+  assert.deepEqual(await drzave(), sve, 'svaka država iz podataka je na spisku i uključena')
+  assert.deepEqual([await tekst(), await aktivnih()], ['Jugoslavija, Okolne države', 0])
+
+  await izvrsi(`${izbor}.dugme.click()`)
+  await dodirni('[data-grupa="1"]')
+  assert.deepEqual(await drzave(), jugoslavija)
+  assert.deepEqual([await tekst(), await aktivnih()], ['Jugoslavija', 1])
+  await dodirni('[data-grupa="0"]')
+  assert.deepEqual([await drzave(), await tekst()], [[], 'Nijedna država'])
+  await dodirni('[data-opcija="Slovenia"]')
+  await dodirni('[data-opcija="Italy"]')
+  assert.deepEqual(await drzave(), ['Italy', 'Slovenia'])
+  assert.deepEqual([await tekst(), await aktivnih()], ['Slovenija, Italija', 1])
+  assert.equal(await izvrsi(`${izbor}.shadowRoot.querySelector('[data-grupa="0"]').classList.contains('delimicno')`), true)
+  assert.equal(await izvrsi(`${izbor}.spisak.hidden`), false, 'spisak ostaje otvoren za sledeći izbor')
+  await dodirni('[data-grupa="0"]')
+  assert.deepEqual(await drzave(), [...jugoslavija, 'Italy'].sort(), 'delimična grupa se dopunjava')
+  await izvrsi(`${filteri}.panel.querySelector('#ponisti').click()`)
+  assert.deepEqual(await drzave(), sve)
+})
+
+test('isključivanje bilo koje opcije filtera samo sklanja spomenike sa mape', async () => {
+  await otvori()
+  await sacekaj("document.documentElement.dataset.podaci==='svi'", 'svi spomenici')
+  await izvrsi("document.querySelector('polje-pretraga .dugme-filteri').click()")
+  const {visak, sklonjeno} = await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    const pretraga = document.querySelector('polje-pretraga')
+    const {filteri} = pretraga
+    const vidljivi = () => new Set(pretraga.stavke.filter(({marker}) => mapa.hasLayer(marker.element)).map(({spomenik}) => spomenik.id))
+    const pocetno = Object.fromEntries(Object.entries(filteri.izbor).map(([grupa, opcije]) => [grupa, [...opcije]]))
+    const visak = []
+    let sklonjeno = 0
+    for (const zum of [7, 9, 11, 12, 13, 15]) {
+      mapa.setView([44.8, 17.2], zum, {animate: false})
+      const pre = vidljivi()
+      for (const [grupa, opcije] of Object.entries(pocetno)) for (const opcija of opcije) {
+        filteri.obrni(grupa, opcija)
+        const posle = vidljivi()
+        const novi = [...posle].filter(id => !pre.has(id))
+        if (novi.length) visak.push([zum, grupa, opcija, novi.length])
+        sklonjeno += pre.size - posle.size
+        filteri.obrni(grupa, opcija)
+      }
+    }
+    return {visak, sklonjeno}
+  })`)
+  assert.deepEqual(visak, [])
+  assert.ok(sklonjeno > 0)
+})
+
+test('kad ostane samo jedna vrsta, vidi se i izdaleka', async () => {
+  await otvori()
+  await sacekaj("document.documentElement.dataset.podaci==='svi'", 'svi spomenici')
+  await izvrsi("document.querySelector('polje-pretraga .dugme-filteri').click()")
+  const premalih = () => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => document.querySelector('polje-pretraga').stavke
+    .filter(({marker}) => mapa.hasLayer(marker.element) && mapa.getZoom() < marker.najmanjiZum).length)`)
+  assert.equal(await premalih(), 0)
+  await izaberiVrste('panel-filteri', ['bista'])
+  assert.ok(await premalih() > 0)
+})
+
+test('izbor vrsta radi tastaturom, a Escape zatvara samo spisak', async () => {
+  await otvori()
+  await izvrsi("document.querySelector('polje-pretraga .dugme-filteri').click()")
+  const filteri = "document.querySelector('panel-filteri')"
+  const izbor = `${filteri}.izborVrsta`
+  const taster = key => izvrsi(`${izbor}.shadowRoot.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: '${key}', bubbles: true, composed: true, cancelable: true}))`)
+  await izvrsi(`${izbor}.dugme.click()`)
+  await taster(' ')
+  await taster('ArrowDown')
+  await taster('Enter')
+  assert.deepEqual(await izvrsi(`${izbor}.izabrane`), nivoiVaznosti.slice(2))
+  await taster('Escape')
+  assert.deepEqual(await izvrsi(`[${izbor}.spisak.hidden, ${filteri}.panel.hidden, ${izbor}.shadowRoot.activeElement === ${izbor}.dugme]`), [true, false, true])
 })
 
 test('yu i post-yu su na početku uključeni, a isključen period se sakriva', async () => {
@@ -527,6 +712,26 @@ test('yu i post-yu su na početku uključeni, a isključen period se sakriva', a
   assert.deepEqual([await stanje(), await bezGodine(), await aktivnih()], [[true, false, 'postYu'], false, 1])
   await izvrsi(`${cip('yu')}.click(); ${cip('postYu')}.click()`)
   assert.deepEqual([await stanje(), await bezGodine()], [[false, true, 'yu'], true])
+})
+
+test('dugmad u prozoru spomenika staju u jedan red i na najužem telefonu', async () => {
+  const dugme = "document.querySelector('detalji-spomenika').shadowRoot.querySelector('#ruta')"
+  const redova = () => izvrsi(`new Set([...${dugme}.parentElement.children].map(d => Math.round(d.getBoundingClientRect().top))).size`)
+  try {
+    for (const jezik of ['sh', 'en']) {
+      await otvori(`?jezik=${jezik}#avala`)
+      await sacekaj(`!!${dugme}`, 'dugme za turu')
+      for (const width of [320, 360]) {
+        await pregledac.send('Emulation.setDeviceMetricsOverride', {width, height: 700, deviceScaleFactor: 2, mobile: true})
+        assert.equal(await redova(), 1, `${jezik}, ${width}, nije dodat`)
+        await izvrsi(`${dugme}.click()`)
+        assert.equal(await redova(), 1, `${jezik}, ${width}, dodat`)
+        await izvrsi(`${dugme}.click()`)
+      }
+    }
+  } finally {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
+  }
 })
 
 test('spomenik dodat u rutu daje Google link', async () => {
@@ -581,6 +786,7 @@ test('približna lokacija ima upitnik preko ikonice i istu oznaku u legendi', as
     const oznaka = el.querySelector('.oznaka-priblizno').getBoundingClientRect()
     return oznaka.top < ikonica.bottom && oznaka.bottom <= ikonica.bottom && oznaka.left >= ikonica.left && oznaka.right <= ikonica.right
   })()`))
+  await izvrsi("import('./src/klase/mapa.js').then(({mapa, zumSvih}) => void mapa.setView(document.querySelector('detalji-spomenika').marker.dajPoziciju(), zumSvih, {animate: false}))")
   await izvrsi(`${detalji}.querySelector('#zatvori').click()`)
   await izvrsi("document.querySelector('.priblizna-lokacija').click()")
   await sacekaj(`${detalji}.querySelector('.mesto')?.textContent.includes('(bez tačne lokacije)') && !${detalji}.querySelector('#panel').hidden`, 'otvaranje tačke')
@@ -601,15 +807,15 @@ test('približne lokacije ne prekrivaju precizni spomenik u istom mestu', async 
   assert.ok(id, 'precizan spomenik sa bar tri približna u blizini')
   await otvori(`#${id}`)
   await sacekaj(`document.querySelector('detalji-spomenika').marker?.spomen.id === '${id}'`, 'izabran precizan spomenik')
-  for (const zum of [10, 11, 12, 15, 16]) {
-    const rezultat = await izvrsi(`import('./src/klase/mapa.js').then(({mapa, zumSvih}) => {
+  for (const zum of [10, 11, 12, 13, 14, 15, 16]) {
+    const rezultat = await izvrsi(`import('./src/klase/mapa.js').then(({mapa, zumPribliznih}) => {
       const marker = document.querySelector('detalji-spomenika').marker
       mapa.setView(marker.dajPoziciju(), ${zum}, {animate: false})
       const tacni = marker.element.getElement().getBoundingClientRect()
       const priblizni = [...document.querySelectorAll('.priblizna-lokacija')]
       return {
         broj: priblizni.length,
-        sviVidljivi: mapa.getZoom() >= zumSvih,
+        sviVidljivi: mapa.getZoom() >= zumPribliznih,
         preklapanja: priblizni.filter(el => {
           const r = el.getBoundingClientRect(), oznaka = el.querySelector('.oznaka-priblizno').getBoundingClientRect()
           return r.left < tacni.right && r.right > tacni.left && r.top < tacni.bottom && Math.max(r.bottom, oznaka.bottom) > tacni.top
@@ -688,13 +894,13 @@ test('svaka stanica ima direktnu navigaciju nezavisnu od cele ture', async () =>
   assert.equal(poslednji.searchParams.get('destination'), `${podaci.at(-2).koordinate.lat},${podaci.at(-2).koordinate.lng}`)
 })
 
-test('podrazumevani prag je statua i svaka vrsta je zasebna opcija', async () => {
+test('ture na početku imaju važnije vrste do statua, a svaka vrsta je zasebna opcija', async () => {
   await izvrsi("localStorage.removeItem('spomenici-prag-tura')")
   await otvori()
   const ruta = "document.querySelector('planer-rute').shadowRoot"
-  assert.equal(await izvrsi("document.querySelector('planer-rute').pragVaznosti"), 'statua')
-  assert.match(await izvrsi(`${ruta}.querySelector('#prag-vaznosti').textContent`), /Statua/)
-  const opcije = await izvrsi(`[...${ruta}.querySelectorAll('[data-prag]')].map(o=>({value:o.dataset.prag,label:o.textContent,znak:Boolean(o.querySelector('img'))}))`)
+  const izbor = "document.querySelector('planer-rute').izborVrsta"
+  assert.deepEqual(await izvrsi(`${izbor}.izabrane`), pocetneVrsteTura)
+  const opcije = await izvrsi(`[...${izbor}.shadowRoot.querySelectorAll('li')].map(o=>({value:o.dataset.opcija,label:o.textContent,znak:Boolean(o.querySelector('img'))}))`)
   assert.ok(opcije.every(o => o.znak), 'svaka opcija ima znak sa mape')
   assert.deepEqual(opcije.map(o => o.value), nivoiVaznosti)
   assert.ok(opcije.every(o => !o.label.includes('/')))
@@ -707,33 +913,41 @@ test('podrazumevani prag je statua i svaka vrsta je zasebna opcija', async () =>
   await izvrsi("import('./src/utils/ruta.js').then(m=>m.postaviRutu([]))")
 })
 
-test('prag važnosti menja celu automatsku turu i pamti izbor bez ograničenja broja stanica', async () => {
+test('izbor vrsta menja celu automatsku turu i pamti izbor bez ograničenja broja stanica', async () => {
   await otvori()
   const ruta = "document.querySelector('planer-rute').shadowRoot"
-  const prag = "document.querySelector('planer-rute').pragVaznosti"
-  const postaviPrag = vrsta => izvrsi(`{const r=${ruta};r.querySelector('#prag-vaznosti').click();r.querySelector('[data-prag="${vrsta}"]').click()}`)
   const izaberi = naziv => izvrsi(`${ruta}.querySelector('[data-kartica="ture"]').click(),[...${ruta}.querySelectorAll('#spisak-tura li')].find(li=>li.querySelector('.ime').textContent===${JSON.stringify(naziv)}).querySelector('button').click()`)
   await izvrsi(`${ruta}.querySelector('#dugme').click()`)
   await izvrsi(`${ruta}.querySelector('[data-kartica="ture"]').click()`)
   const imena = await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura .ime')].map(e=>e.textContent)`)
   assert.ok(imena.includes('Beograd u NOB'), 'tura sa dovoljnim brojem stanica se nudi')
-  // tura sa stalnim pragom umesto broja stanica navodi prag
-  assert.ok(await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura .opis')].filter(o=>o.textContent!=='Istaknuti spomenik').every(o=>parseInt(o.textContent)>=3)`))
-  assert.ok(await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura li')].some(li=>li.querySelector('.ime').textContent==='Jugoslavija u NOB'&&li.querySelector('.opis').textContent==='Istaknuti spomenik')`))
-  await postaviPrag('spomen-ploca')
+  assert.ok(await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura .opis')].every(o=>parseInt(o.textContent)>=3)`))
+  // tura sa stalnim izborom stoji iznad izbora vrsta i on je ne menja
+  const stalna = () => izvrsi(`[...${ruta}.querySelectorAll('#stalne-ture li')].map(li=>[li.querySelector('.ime').textContent,li.querySelector('.opis').textContent])`)
+  const jugoslavija = [['Jugoslavija u NOB', 'Remek-dela jugoslovenskog brutalizma']]
+  assert.deepEqual(await stalna(), jugoslavija)
+  assert.ok(await izvrsi(`${ruta}.querySelector('#stalne-ture').getBoundingClientRect().bottom <= ${ruta}.querySelector('#vrste-ture').getBoundingClientRect().top`))
+  const slike = selektor => izvrsi(`[...${ruta}.querySelectorAll('${selektor} img')].map(i=>i.getAttribute('src'))`)
+  const prvaSlika = 'slike/male/1st-avnoj-session-museum.webp'
+  assert.ok((await slike('#spisak-tura')).includes(prvaSlika), 'tura po državi zadržava sliku svog prvog spomenika')
+  assert.ok(!(await slike('#stalne-ture')).includes(prvaSlika))
+  await izaberiVrste('planer-rute', [])
+  assert.deepEqual(await stalna(), jugoslavija)
+  assert.equal(await izvrsi(`${ruta}.querySelectorAll('#spisak-tura li').length`), 0)
+  await izaberiVrste('planer-rute', nivoiVaznosti)
   await izaberi('Beograd u NOB')
   const svi = await izvrsi("import('./src/utils/ruta.js').then(m=>m.dajRutu())")
   assert.ok(svi.length > 10, 'sve stanice, uključujući one posle desete')
   assert.equal(await izvrsi(`${ruta}.querySelectorAll('#stanice li').length`), svi.length)
-  await postaviPrag('istaknut')
+  await izaberiVrste('planer-rute', ['istaknut'])
   const istaknuti = await izvrsi("import('./src/utils/ruta.js').then(m=>m.dajRutu())")
   assert.ok(istaknuti.length > 0 && istaknuti.length < svi.length)
   assert.ok(istaknuti.every(id => svi.includes(id)))
   assert.ok(await izvrsi(`import('./src/utils/ruta.js').then(m=>m.dajRutu().every(id=>document.querySelector('planer-rute').stavke.get(id).spomenik.istaknut===true))`))
   await otvori()
-  assert.equal(await izvrsi(prag), 'istaknut')
+  assert.deepEqual(await izvrsi("document.querySelector('planer-rute').izborVrsta.izabrane"), ['istaknut'])
   assert.deepEqual(new Set(await izvrsi("import('./src/utils/ruta.js').then(m=>m.dajRutu())")), new Set(istaknuti))
-  await postaviPrag('spomen-ploca')
+  await izaberiVrste('planer-rute', nivoiVaznosti)
   // Prava gradska tura može dobiti istaknut spomenik dopunom baze.
   await izvrsi(`(() => {
     const r = document.querySelector('planer-rute')
@@ -746,20 +960,118 @@ test('prag važnosti menja celu automatsku turu i pamti izbor bez ograničenja b
   })()`)
   await izaberi('Probna tura')
   assert.equal(await izvrsi(`${ruta}.querySelectorAll('#stanice li').length`), 3)
-  await postaviPrag('istaknut')
+  await izaberiVrste('planer-rute', ['istaknut'])
   assert.equal(await izvrsi(`${ruta}.querySelectorAll('#stanice li').length`), 0)
   assert.deepEqual(await izvrsi("import('./src/utils/ruta.js').then(m=>m.dajRutu())"), [])
   assert.equal(await izvrsi("import('./src/utils/ruta.js').then(m=>m.dajTuruId())"), 'test-prazna-tura')
   assert.equal(await izvrsi(`${ruta}.querySelector('#prazna').hidden`), false)
-  assert.equal(await izvrsi(`${ruta}.querySelector('#vaznost').hidden`), false)
-  await postaviPrag('spomen-ploca')
+  assert.equal(await izvrsi(`${ruta}.querySelector('#vrste-ture').hidden`), false)
+  await izaberiVrste('planer-rute', nivoiVaznosti)
   assert.equal(await izvrsi(`${ruta}.querySelectorAll('#stanice li').length`), 3)
   await izvrsi("import('./src/utils/ruta.js').then(m=>m.ukloniIzRute(m.dajRutu()[0]))")
   const rucna = await izvrsi("import('./src/utils/ruta.js').then(m=>m.dajRutu())")
-  await postaviPrag('istaknut')
+  await izaberiVrste('planer-rute', ['istaknut'])
   assert.deepEqual(await izvrsi("import('./src/utils/ruta.js').then(m=>m.dajRutu())"), rucna, 'ručno izmenjena ruta se čuva')
-  await postaviPrag('spomenik')
+  await izvrsi("localStorage.removeItem('spomenici-prag-tura')")
   await izvrsi("import('./src/utils/ruta.js').then(m=>m.postaviRutu([]))")
+})
+
+test('uz izabranu turu na mapi i traci ostaju samo njene stanice, a ručna ruta ne sklanja ništa', async () => {
+  await otvori()
+  const stanje = () => izvrsi(`(async () => {
+    const {mapa} = await import('./src/klase/mapa.js')
+    const {dajRutu} = await import('./src/utils/ruta.js')
+    mapa.setView([44.81, 20.46], 12, {animate: false})
+    await new Promise(r => setTimeout(r, 400))
+    const ruta = new Set(dajRutu())
+    const nacrtani = document.querySelector('polje-pretraga').stavke.map(s => s.marker).filter(m => m.oznakaNaMapi?.getElement()).map(m => m.spomen.id)
+    const slike = document.querySelector('nav-slajder').slike.map(dajSliku => dajSliku().spomen.id)
+    return {nacrtano: nacrtani.length, van: nacrtani.filter(id => !ruta.has(id)).length, slika: slike.length, slikaVan: slike.filter(id => !ruta.has(id)).length}
+  })()`)
+  const ruta = "import('./src/utils/ruta.js')"
+  const pre = await stanje()
+  assert.ok(pre.van > 0 && pre.slikaVan > 0)
+
+  await izvrsi(`${ruta}.then(m => m.dodajURutu('avala'))`)
+  assert.ok((await stanje()).van > 0, 'uz ručnu rutu ostaju i drugi spomenici')
+  await izvrsi(`${ruta}.then(m => m.postaviRutu([]))`)
+
+  const planer = "document.querySelector('planer-rute').shadowRoot"
+  await izvrsi(`${planer}.querySelector('#dugme').click()`)
+  await izvrsi(`[...${planer}.querySelectorAll('#spisak-tura li')].find(li => li.querySelector('.ime').textContent === 'Beograd u NOB').querySelector('button').click()`)
+  const tura = await stanje()
+  assert.ok(tura.nacrtano > 0 && tura.slika > 0)
+  assert.deepEqual([tura.van, tura.slikaVan], [0, 0])
+  await izvrsi(`${ruta}.then(m => m.ukloniIzRute(m.dajRutu()[0]))`)
+  assert.equal((await stanje()).van, 0, 'i izmenjena tura ostaje sama na mapi')
+
+  await izvrsi("document.querySelector('polje-pretraga').filteri.izaberi('tip', 'spomen-ploca')")
+  assert.ok((await stanje()).van > 0, 'filter prikazuje svoje rezultate i uz turu')
+  await izvrsi("document.querySelector('polje-pretraga').ponisti()")
+  assert.equal((await stanje()).van, 0)
+
+  await izvrsi(`${planer}.querySelector('#isprazni').click()`)
+  assert.deepEqual(await stanje(), pre, 'posle uklanjanja rute sve se vraća')
+})
+
+test('aplikacija se otvara na sačuvanoj turi, a link na spomenik ima prednost', async () => {
+  await otvori()
+  const planer = "document.querySelector('planer-rute').shadowRoot"
+  await izvrsi(`${planer}.querySelector('#dugme').click()`)
+  await izvrsi(`[...${planer}.querySelectorAll('#spisak-tura li')].find(li => li.querySelector('.ime').textContent === 'Primorska u NOB').querySelector('button').click()`)
+  await otvori()
+  const stanje = () => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    const stanice = document.querySelector('planer-rute').stanice()
+    return {stanica: stanice.length, naEkranu: stanice.filter(({marker}) => mapa.getBounds().contains(marker.dajPoziciju())).length}
+  })`)
+  const sacuvana = await stanje()
+  assert.ok(sacuvana.stanica > 0)
+  assert.equal(sacuvana.naEkranu, sacuvana.stanica)
+  await otvori('#mostar-partisan-cemetery')
+  assert.equal((await stanje()).naEkranu, 0)
+  assert.equal(await izvrsi("document.querySelector('detalji-spomenika').marker.spomen.id"), 'mostar-partisan-cemetery')
+  await izvrsi("import('./src/utils/ruta.js').then(m => m.postaviRutu([]))")
+})
+
+test('svaka gotova tura ima svoj link', async () => {
+  const drina = 'serbia-and-bosnia-along-the-drina'
+  const stanje = () => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    const planer = document.querySelector('planer-rute')
+    const stanice = planer.stanice()
+    return {hash: location.hash, tura: JSON.parse(localStorage.getItem('spomenici-ruta'))?.turaId, stanica: stanice.length,
+      sveNaEkranu: stanice.every(({marker}) => mapa.getBounds().contains(marker.dajPoziciju()))}
+  })`)
+  const proveri = async (id, opis) => {
+    await sacekaj(`JSON.parse(localStorage.getItem('spomenici-ruta'))?.turaId === '${id}'`, opis)
+    const {stanica, ...ostalo} = await stanje()
+    assert.deepEqual(ostalo, {hash: `#tura=${id}`, tura: id, sveNaEkranu: true}, opis)
+    assert.ok(stanica > 0)
+  }
+  await otvori(`#tura=${drina}`)
+  await proveri(drina, 'link otvara turu')
+
+  await otvori('#tura=primorska')
+  await proveri('primorska', 'link ima prednost nad sačuvanom turom')
+  await izvrsi(`location.hash = '#tura=${drina}'`)
+  await proveri(drina, 'link promenjen u otvorenoj aplikaciji')
+
+  await izvrsi("document.querySelector('planer-rute').stanice()[0].marker.otvoriProzor()")
+  assert.ok(!(await stanje()).hash.startsWith('#tura='), 'otvoren spomenik ima svoj link')
+  await izvrsi("document.querySelector('detalji-spomenika').sakrij()")
+  assert.equal((await stanje()).hash, `#tura=${drina}`)
+
+  await izvrsi("import('./src/utils/ruta.js').then(m => m.postaviRutu([]))")
+  assert.equal((await stanje()).hash, '')
+  await otvori('#tura=nepostojeca')
+  await sacekaj("location.hash === ''", 'nepoznata tura se ne zadržava u adresi')
+  assert.equal((await stanje()).stanica, 0)
+
+  await otvori()
+  const planer = "document.querySelector('planer-rute').shadowRoot"
+  await izvrsi(`${planer}.querySelector('#dugme').click()`)
+  await izvrsi(`[...${planer}.querySelectorAll('#spisak-tura li')].find(li => li.querySelector('.ime').textContent === 'Primorska u NOB').querySelector('button').click()`)
+  assert.equal((await stanje()).hash, '#tura=primorska', 'izbor sa spiska upisuje link u adresu')
+  await izvrsi("import('./src/utils/ruta.js').then(m => m.postaviRutu([]))")
 })
 
 test('uklanjanje rute otvara predložene rute', async () => {
@@ -911,6 +1223,36 @@ test('U blizini posle lociranja nudi najbliže spomenike redom i otvara izabrani
   }
 })
 
+test('filteri ne pomeraju mapu, a filtrirane ikonice se ne preklapaju', async () => {
+  await otvori()
+  const rezultat = await izvrsi(`(async () => {
+    const {mapa} = await import('./src/klase/mapa.js')
+    const p = document.querySelector('polje-pretraga')
+    const polozaj = () => [mapa.getZoom(), mapa.getCenter().lat, mapa.getCenter().lng].join()
+    const pregled = async (zum, vrsta) => {
+      mapa.setView([44.8, 20.46], zum, {animate: false})
+      const pre = polozaj()
+      p.filteri.otvori()
+      p.filteri.izaberi('tip', vrsta)
+      p.filteri.panel.querySelector('#prikazi').click()
+      await new Promise(r => setTimeout(r, 500))
+      const vidljivi = p.stavke.map(s => s.marker).filter(m => m.oznakaNaMapi?.getElement())
+      const okviri = vidljivi.map(m => m.okvirNaEkranu(zum))
+      const ishod = {
+        isto: polozaj() === pre,
+        samoVrsta: vidljivi.length > 0 && vidljivi.every(m => m.spomen.vrsta === vrsta),
+        preklopljenih: okviri.filter((a, i) => okviri.slice(i + 1).some(b => a.desno > b.levo && a.levo < b.desno && a.dole > b.gore && a.gore < b.dole)).length,
+      }
+      p.ponisti()
+      return ishod
+    }
+    return [await pregled(12, 'statua'), await pregled(7, 'spomen-obelezje')]
+  })()`)
+  assert.equal(rezultat[0].isto, true, 'mapa ostaje gde je bila')
+  assert.equal(rezultat[0].samoVrsta, true)
+  assert.deepEqual(rezultat[1], {isto: true, samoVrsta: true, preklopljenih: 0})
+})
+
 test('široka pretraga crta ograničen broj najvažnijih obeliska, a ostale pri približavanju', async () => {
   await otvori()
   await izvrsi(`(() => { const p = document.querySelector('polje-pretraga'); p.polje.value = 'k'; p.pretrazi() })()`)
@@ -920,7 +1262,7 @@ test('široka pretraga crta ograničen broj najvažnijih obeliska, a ostale pri 
   const nacrtani = () => izvrsi(SLIKE_MARKERA)
   const izdaleka = await nacrtani()
   assert.ok(pronadjeno > 1000, `pronađeno ${pronadjeno}`)
-  assert.ok(izdaleka.length <= 400, `nacrtano ${izdaleka.length}`)
+  assert.ok(izdaleka.length > 0 && izdaleka.length <= 100, `nacrtano ${izdaleka.length}`)
   assert.ok(!izdaleka.some(src => src.includes('spomen-ploca')), 'ploče ne potiskuju važnije spomenike')
   await izvrsi("import('./src/klase/mapa.js').then(({mapa}) => void mapa.setView([44.81, 20.46], 14, {animate: false}))")
   assert.ok((await nacrtani()).some(src => src.includes('spomen-ploca')), 'izbliza se vide i ploče')
@@ -980,34 +1322,30 @@ test('brzo kucanje pretražuje jednom posle zastoja, a Enter odmah', async () =>
   assert.equal(await izvrsi('window.pretraga'), 2, 'odložena pretraga se ne ponavlja posle Enter-a')
 })
 
-test('Prikazi odmah obradi poslednji unos i pomeri mapu na nove rezultate', async () => {
+test('Enter odmah obradi poslednji unos, čuva zum i vodi do najbližeg rezultata samo kad ga nema na ekranu', async () => {
   await otvori()
-  const rezultat = await izvrsi(`(async()=>{
-    const p=document.querySelector('polje-pretraga'),{mapa}=await import('./src/klase/mapa.js')
-    p.polje.value='Tjentište';p.pretrazi();p.filteri.otvori()
-    p.polje.value='Kozara';p.polje.dispatchEvent(new Event('input',{bubbles:true}))
-    const original=mapa.fitBounds
-    let pozvano=0,poklapanje=false
-    mapa.fitBounds=function(granice,...opcije){
-      pozvano++
-      const kozara=document.querySelector('planer-rute').stavke.get('kozara').marker.dajPoziciju()
-      poklapanje=granice.contains(kozara)
-      return original.call(this,granice,...opcije)
+  const [vidljiv, dalek, bez] = await izvrsi(`(async () => {
+    const {mapa} = await import('./src/klase/mapa.js')
+    const p = document.querySelector('polje-pretraga')
+    const trazi = async tekst => {
+      mapa.setView([44.8, 20.46], 12, {animate: false})
+      const pre = mapa.getCenter()
+      p.polje.value = tekst
+      p.polje.dispatchEvent(new Event('input', {bubbles: true}))
+      p.polje.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}))
+      const odmah = p.odlozena === undefined
+      const ids = p.filtrirano.map(s => s.spomenik.id)
+      const najblizi = Math.min(...p.filtrirano.map(s => pre.distanceTo(s.marker.dajPoziciju())))
+      await new Promise(r => setTimeout(r, 800))
+      return {odmah, ids, zum: mapa.getZoom(), pomereno: Math.round(pre.distanceTo(mapa.getCenter())), najblizi: Math.round(najblizi)}
     }
-    try {
-      p.filteri.panel.querySelector('#prikazi').click()
-      const odmah={pozvano,poklapanje,ids:p.filtrirano.map(s=>s.spomenik.id),odlozena:p.odlozena!==undefined}
-      await new Promise(r=>setTimeout(r,400))
-      return {odmah,pozvanoKasnije:pozvano,idsKasnije:p.filtrirano.map(s=>s.spomenik.id)}
-    }finally{mapa.fitBounds=original}
+    return [await trazi('Beograd'), await trazi('Kozara'), await trazi('xqxqxq')]
   })()`)
-  assert.equal(rezultat.odmah.pozvano, 1)
-  assert.equal(rezultat.odmah.poklapanje, true, 'mapa obuhvata Kozaru')
-  assert.ok(rezultat.odmah.ids.includes('kozara'))
-  assert.ok(!rezultat.odmah.ids.includes('tjentiste'))
-  assert.equal(rezultat.odmah.odlozena, false)
-  assert.equal(rezultat.pozvanoKasnije, 1)
-  assert.deepEqual(rezultat.idsKasnije, rezultat.odmah.ids)
+  for (const ishod of [vidljiv, dalek, bez]) assert.deepEqual([ishod.odmah, ishod.zum], [true, 12])
+  assert.equal(vidljiv.pomereno, 0, 'rezultat na ekranu ne pomera mapu')
+  assert.ok(dalek.ids.includes('kozara'))
+  assert.ok(dalek.pomereno > 0 && Math.abs(dalek.pomereno - dalek.najblizi) < 200, `pomereno ${dalek.pomereno}, najbliži ${dalek.najblizi}`)
+  assert.deepEqual([bez.ids.length, bez.pomereno], [0, 0])
 })
 
 // rad bez signala postoji samo u objavljenoj aplikaciji, pa ga test ukljucuje zamenom podesavanja;
@@ -1226,9 +1564,9 @@ test('groblje ima zaseban filter, oznaku u legendi i marker', async () => {
   await sacekaj("document.documentElement.dataset.podaci==='svi'", 'ucitani svi grobovi')
   await izvrsi("document.querySelector('polje-pretraga .dugme-filteri').click()")
   const root = "document.querySelector('panel-filteri').shadowRoot"
-  const cip = `${root}.querySelector('[data-grupa="tip"][data-opcija="groblje"]')`
-  assert.match(await izvrsi(`${cip}.textContent`), /Groblje/)
-  await izvrsi(`${cip}.click()`)
+  const opcija = `${root}.querySelector('izbor-vrsta').shadowRoot.querySelector('[data-opcija="groblje"]')`
+  assert.match(await izvrsi(`${opcija}.textContent`), /Groblje/)
+  await izaberiVrste('panel-filteri', ['groblje'])
   const vrste = await izvrsi("document.querySelector('polje-pretraga').filtrirano.map(s=>s.spomenik.vrsta)")
   assert.ok(vrste.length > 0)
   assert.ok(vrste.every(v => v === 'groblje'))
@@ -1236,6 +1574,17 @@ test('groblje ima zaseban filter, oznaku u legendi i marker', async () => {
   await sacekaj(`${SLIKE_MARKERA}.then(slike => slike.some(src => src.endsWith('/groblje-postoji.svg')))`, 'marker groba posle potvrde')
   await izvrsi("document.querySelector('dugme-legenda').shadowRoot.querySelector('button').click()")
   assert.match(await izvrsi("document.querySelector('dugme-legenda').shadowRoot.textContent"), /Groblje/)
+})
+
+test('pločice mape se preklapaju, da između njih ne ostane bela linija', async () => {
+  await otvori()
+  await sacekaj("document.querySelectorAll('img.leaflet-tile-loaded').length > 3", 'učitane pločice')
+  const preklopi = await izvrsi(`(() => {
+    const okviri = [...document.querySelectorAll('img.leaflet-tile-loaded')].map(p => p.getBoundingClientRect())
+    return okviri.flatMap(a => okviri.filter(b => b.top === a.top && b.left > a.left && b.left - a.left < 300).map(b => a.right - b.left))
+  })()`)
+  assert.ok(preklopi.length > 0)
+  assert.ok(preklopi.every(preklop => preklop >= 0.9), String(preklopi))
 })
 
 test('bez grešaka u aplikaciji', () => {

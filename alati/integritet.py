@@ -11,7 +11,7 @@ posvete = json.load(open('data/posvete.json', encoding='utf8'))
 greske = collections.defaultdict(list)
 VRSTE = {'spomen-park', 'spomenik', 'statua', 'bista', 'reljef', 'spomen-kuca', 'spomen-obelezje', 'spomen-cesma', 'spomen-ploca', 'groblje', 'spomen-groblje', 'muzej'}
 STANJA = {'rusevine', 'uklonjen', 'ostecen', 'zatvoren', 'nepoznato'}
-DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro', 'Macedonia', 'Kosovo', 'Italy', 'Austria'}
+DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro', 'Macedonia', 'Kosovo', 'Italy', 'Austria', 'Hungary', 'Greece'}
 POZNATA = set(REDOSLED)
 # Ranije proverene celine i pojedinacna obelezja na istoj lokaciji.
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
@@ -265,7 +265,7 @@ CELINE_NA_ISTOM_MESTU = [
     ['crna-trava-bista-aleksandra-stojanovica', 'crna-trava-bista-mirka-sotirovica'],
     ['suvojnica-spomen-cesma', 'suvojnica-bista-ljubomira-djokica'],
     ['presevo-bista-abdule-krasnice', 'presevo-bista-dusana-ilica-tojage', 'presevo-spomen-kosturnica'],
-    ['surdulica', 'surdulica-bista-tome-ivanovica-pere-mackatovca', 'surdulica-bista-vasilija-smajevica'],
+    ['surdulica', 'surdulica-bista-tome-ivanovica-pere-mackatovca', 'surdulica-bista-vasilija-smajevica', 'surdulica-spomen-obelezje-porodici-ristic'],
     ['vlasotince-spomenik-sinisi-janicu', 'vlasotince-bista-milorada-dimanica', 'vlasotince-bista-dragoljuba-petkovica', 'vlasotince-bista-petra-stankovica-ljube'],
     ['dobro-polje-spomen-kamen-na-korubama', 'brod-spomen-cesma'],
     # Donje Konjuvce, Brestovac i Obilić kod Bojnika, odluke.json#dopuna-jablanica-2026-12-24

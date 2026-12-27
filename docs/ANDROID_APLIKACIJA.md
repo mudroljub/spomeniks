@@ -5,7 +5,7 @@ Aplikacija se za Google Play pakuje kao TWA (Trusted Web Activity) i prikazuje s
 ## Stanje (22. 12. 2026)
 
 - Izdanje 1.0 je odobreno za zatvoreno testiranje, staza „testeri“ je aktivna i upisano je 25 testera. Čeka se da se bar 12 prijavi preko poslatog linka, od kada teče 14 dana: `https://play.google.com/apps/testing/io.github.mudroljub.spomeniks`. Računaju se samo oni koji instaliraju aplikaciju i ostanu prijavljeni svih 14 dana. Dalji koraci su u TODO odeljku README-a.
-- Rad bez interneta za sada ne treba (korisnik): `devMode` ostaje uključen i ne koči objavu na Play-u. Posle njegovog isključivanja svaka izmena podataka traži nov otisak izdanja.
+- Rad bez interneta uključuje se pre javnog izlaska na Play (korisnik, 27. 12. 2026); do tada `devMode` ostaje uključen. Posle njegovog isključivanja svaka izmena podataka traži nov otisak izdanja.
 
 ## Početni ekran
 

@@ -184,7 +184,8 @@ export default class Pretraga extends HTMLElement {
 
     this.filteri = document.body.appendChild(new Filteri(stavke))
     this.filteri.addEventListener('promena', () => this.pretrazi())
-    this.filteri.addEventListener('potvrda', () => this.potvrdi())
+    // filteri menjaju samo koje se ikonice vide; do rezultata van ekrana vodi Enter u polju
+    this.filteri.addEventListener('potvrda', () => this.obradiOdlozeno())
 
     this.dugme.addEventListener('click', () => this.filteri.otvori())
     this.polje.addEventListener('input', () => {
@@ -196,7 +197,7 @@ export default class Pretraga extends HTMLElement {
       if (e.key !== 'Enter') return
       this.potvrdi()
     })
-    this.pocetnih = stavke.filter(({spomenik}) => this.filteri.odgovara(spomenik)).length
+    this.zapamtiPocetne()
     this.pretrazi()
   }
 
@@ -214,8 +215,13 @@ export default class Pretraga extends HTMLElement {
   dodaj(nove) {
     this.stavke = [...this.stavke, ...nove]
     this.filteri.dodaj(this.stavke)
-    this.pocetnih = this.stavke.filter(({spomenik}) => this.filteri.odgovara(spomenik)).length
+    this.zapamtiPocetne()
     this.pretrazi()
+  }
+
+  // prikaz bez ijedne izmene filtera
+  zapamtiPocetne() {
+    this.pocetne = this.stavke.filter(({spomenik}) => this.filteri.odgovara(spomenik))
   }
 
   pripremiTekstove(od = 0) {
@@ -244,23 +250,37 @@ export default class Pretraga extends HTMLElement {
     const pronadjeno = fraza ? this.stavke.filter(stavka => this.tekst(stavka).includes(fraza)) : this.stavke
     this.filteri.postaviOsnovu(pronadjeno, Boolean(fraza))
     this.filtrirano = pronadjeno.filter(({spomenik}) => this.filteri.uRezultatu(spomenik))
-    const suzeno = this.filtrirano.length < this.pocetnih
-    this.osveziPrikaz(suzeno)
-    this.callback(this.filtrirano, suzeno, Boolean(fraza || this.filteri.brojAktivnih()))
+    this.osveziPrikaz(this.filtrirano.length < this.pocetne.length)
+    const trazi = Boolean(fraza) || this.filteri.trazi()
+    const prikazane = new Set(this.filtrirano)
+    this.callback({
+      stavke: this.filtrirano,
+      trazi,
+      iskljucene: trazi ? [] : this.pocetne.filter(stavka => !prikazane.has(stavka)),
+      imaUslova: Boolean(fraza || this.filteri.brojAktivnih()),
+    })
+  }
+
+  obradiOdlozeno() {
+    if (this.odlozena !== undefined) this.pretrazi()
   }
 
   potvrdi() {
-    if (this.odlozena !== undefined) this.pretrazi()
+    this.obradiOdlozeno()
     this.polje.blur()
-    if (!this.filtrirano.length) return
+    this.pokaziNajblizi()
+  }
+
+  // zum i položaj bira korisnik; mapa se pomera samo kad na ekranu nema nijednog rezultata
+  pokaziNajblizi() {
     const gore = this.getBoundingClientRect().bottom
-    const levo = mapa.zoomControl.getContainer().getBoundingClientRect().right
-    const dole = mapa.getSize().y - document.querySelector('#dugmad-dole').getBoundingClientRect().top
-    mapa.fitBounds(L.latLngBounds(this.filtrirano.map(({marker}) => marker.dajPoziciju())), {
-      paddingTopLeft: [levo + 20, gore + 20],
-      paddingBottomRight: [30, dole + 20],
-      maxZoom: 11,
-    })
+    const dole = document.querySelector('#dugmad-dole').getBoundingClientRect().bottom
+    const {x: sirina} = mapa.getSize()
+    const naEkranu = ({x, y}) => x >= 0 && x <= sirina && y >= gore && y <= dole
+    const pozicije = this.filtrirano.map(({marker}) => marker.dajPoziciju())
+    if (!pozicije.length || pozicije.some(pozicija => naEkranu(mapa.latLngToContainerPoint(pozicija)))) return
+    const udaljenost = pozicija => mapa.getCenter().distanceTo(pozicija)
+    mapa.panTo(pozicije.reduce((najbliza, pozicija) => udaljenost(pozicija) < udaljenost(najbliza) ? pozicija : najbliza))
   }
 
   ponisti() {

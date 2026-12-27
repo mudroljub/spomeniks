@@ -1,10 +1,9 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
-import {navigacijaIkonica} from '../utils/ikonice.js'
 import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
-import {mestoUrl, navigacijaUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink} from '../utils/helpers.js'
+import {mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
-import {uRuti, dodajURutu, ukloniIzRute, promeneRute} from '../utils/ruta.js'
+import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
 import {prijavaUrl} from '../utils/prijava.js'
 import {clanakSpomenika} from '../utils/clanci.js'
@@ -388,6 +387,9 @@ style.textContent = `
   }
 `
 
+// Mapa se pri otvaranju pomeri, pa brz drugi dodir na ikonicu padne pored nje i zatvorio bi tek otvoren prozor.
+const zastitaOdZatvaranja = 700
+
 const pokaziNaMapi = (marker, panel) => {
   const velicina = mapa.getSize()
   const okvir = panel.getBoundingClientRect()
@@ -420,6 +422,7 @@ export default class Detalji extends HTMLElement {
     this.panel.id = 'panel'
     this.panel.hidden = true
 
+    this.otvorenU = 0
     this.autori = {}
     this.posvete = {}
 
@@ -430,7 +433,7 @@ export default class Detalji extends HTMLElement {
       () => nazivSpomenika(this.marker?.spomen || {}), () => mapa.getContainer())
 
     mapa.on('izbor', ({marker, izRute}) => marker ? this.prikazi(marker, izRute) : this.sakrij())
-    mapa.on('click', () => this.marker && mapa.fire('izbor', {marker: null}))
+    mapa.on('click', () => this.marker && performance.now() - this.otvorenU > zastitaOdZatvaranja && mapa.fire('izbor', {marker: null}))
     promene.addEventListener('promena', () => this.marker && this.osveziOznake())
     promeneRute.addEventListener('promena', () => this.marker && this.osveziRutu())
     const prosiri = e => {
@@ -446,6 +449,7 @@ export default class Detalji extends HTMLElement {
 
   prikazi(marker, izRute) {
     this.marker = marker
+    this.otvorenU = performance.now()
     this.izRute = izRute
     this.prikazanaSlika = marker.spomen.slika
     this.iscrtaj()
@@ -497,8 +501,7 @@ export default class Detalji extends HTMLElement {
         <p class="mesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4.5l8.5 7M6 9.5V19.5h12V9.5M10 19.5v-5h4v5"/></svg>${[naziv ? escapeHtml(spomen.mesto) : '', escapeHtml(nazivDrzave(spomen.drzava || ''))].filter(Boolean).join(', ')}${spomen.priblizno ? ` (${t('priblizno').toLocaleLowerCase()})` : ''}${spomen.godina ? ` · ${escapeHtml(spomen.godina)}` : ''}</p>
         ${this.redoviPodataka(spomen).map(red => `<p class="podaci">${red}</p>`).join('')}
         <p class="akcije">
-          <a href="${escapeHtml(navigacijaUrl(spomen.koordinate))}" target="_blank" class="glavna ikona">${navigacijaIkonica}${t('navigacija')}</a>
-          <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
+          <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="glavna ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
           <button id="ruta"></button>
         </p>
         ${this.praviSliku(spomen)}
@@ -598,7 +601,9 @@ export default class Detalji extends HTMLElement {
   }
 
   redoviPodataka(spomen) {
-    return [escapeHtml(spomen.adresa || ''), this.praviAutore(spomen), this.praviPosvetu(spomen), this.praviOpis(spomen)].filter(Boolean)
+    // do tačne lokacije vodi mapa, pa opis položaja pomaže samo uz približnu
+    const polozaj = spomen.priblizno ? escapeHtml(spomen.adresa || '') : ''
+    return [polozaj, this.praviAutore(spomen), this.praviPosvetu(spomen), this.praviOpis(spomen)].filter(Boolean)
   }
 
   osveziPodatke() {
@@ -644,7 +649,7 @@ export default class Detalji extends HTMLElement {
   sakrij() {
     this.marker = null
     this.panel.hidden = true
-    history.replaceState(null, '', location.pathname + location.search)
+    upisiTuruUAdresu()
   }
 
   osveziOznake() {

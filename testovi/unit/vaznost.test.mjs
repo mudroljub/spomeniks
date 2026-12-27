@@ -1,11 +1,19 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {zumVrste, zumPoVaznosti, vaznostVrste, nivoiVaznosti} from '../../src/utils/vaznost.js'
+import {zumVrste, zumPoVaznosti, vaznostVrste, nivoiVaznosti, prioritetPrikaza, najmanjiZum} from '../../src/utils/vaznost.js'
 
 test('izvorna važnost počinje od jedan i daje jedinstvene uzastopne prioritete', () => {
   assert.equal(vaznostVrste.istaknut, 1)
   assert.deepEqual(nivoiVaznosti.map(v => vaznostVrste[v]), Array.from({length: nivoiVaznosti.length}, (_, i) => i + 1))
+})
+
+test('spomenik bez precizne lokacije dolazi posle svih preciznih i ne pojavljuje se pre njih', () => {
+  const precizni = nivoiVaznosti.map(v => ({vrsta: v === 'istaknut' ? 'spomenik' : v, istaknut: v === 'istaknut'}))
+  for (const priblizan of precizni.map(s => ({...s, priblizno: true}))) for (const precizan of precizni) {
+    assert.ok(prioritetPrikaza(priblizan) > prioritetPrikaza(precizan))
+    assert.ok(najmanjiZum(priblizan) >= najmanjiZum(precizan))
+  }
 })
 
 test('sama promena važnosti određuje redosled, slojeve i zum, uključujući jedanaesti nivo', async () => {

@@ -128,7 +128,7 @@ test('dodavanje postojeće ili uklanjanje nepoznate stanice ne menja automatsku 
   assert.equal(localStorage.getItem('spomenici-ruta'), pre)
 })
 
-test('prazna automatska tura zadržava izbor za kasniju promenu praga', async () => {
+test('prazna automatska tura zadržava izbor za kasniju promenu vrsta', async () => {
   izaberiTuru({id: 'tura', naziv: {sh: 'Putovanje', en: 'Journey'}, spomenici: []})
   const nova = await import('../../src/utils/ruta.js?prazna-automatska')
   assert.deepEqual(nova.dajRutu(), [])

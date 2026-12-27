@@ -29,6 +29,8 @@ const fajlovi = [
   'src/klase/mapa.js',
   'src/komponente/Detalji.js',
   'src/komponente/Filteri.js',
+  'src/komponente/IzborVrsta.js',
+  'src/komponente/VisestrukiIzbor.js',
   'src/komponente/Jezik.js',
   'src/komponente/Legenda.js',
   'src/komponente/Prijava.js',

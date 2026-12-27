@@ -1,20 +1,20 @@
 // @ts-check
-import {mapa, naDodir} from '../klase/mapa.js'
-import {navigacijaIkonica, znakVrste} from '../utils/ikonice.js'
+import {mapa} from '../klase/mapa.js'
+import {navigacijaIkonica} from '../utils/ikonice.js'
 import {stilZaglavlja, stilPanela, upravljajPanelom} from '../utils/ui.js'
 import {naziviStanja, nazivSpomenika, malaSlika, navigacijaUrl, bezbedanLink} from '../utils/helpers.js'
 import {t, jezik, nazivDrzave} from '../utils/jezik.js'
 import {dajRutu, dajNaziv, dajWiki, dajTuruId, postaviRutu, izaberiTuru, ukloniIzRute, pomeri, promeneRute} from '../utils/ruta.js'
 import {sastaviTure} from '../utils/ture.js'
-import {nivoiVaznosti, vaznostVrste, razresiPrag} from '../utils/vaznost.js'
+import {razresiVrste} from '../utils/vaznost.js'
 import {ucitajIzSkladista, sacuvajUSkladiste} from '../utils/skladiste.js'
+import IzborVrsta from './IzborVrsta.js'
 
 const najviseZaGoogle = 10
 const najmanjeStanica = 3
 const grupeSpiska = ['Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Montenegro', 'Serbia', 'Vojvodina', 'Kosovo', 'Macedonia']
 const siroko = matchMedia('(min-width: 600px)')
-const kljucPraga = 'spomenici-prag-tura'
-const ucitajPrag = () => razresiPrag(ucitajIzSkladista(kljucPraga))
+const kljucVrsta = 'spomenici-prag-tura' // naziv iz vremena praga, da se zadrži raniji izbor korisnika
 
 const style = document.createElement('style')
 style.textContent = `
@@ -278,91 +278,23 @@ style.textContent = `
     text-transform: uppercase;
   }
 
-  #vaznost {
+  #vrste-ture {
+    align-items: flex-start;
     border-bottom: 1px solid #eee;
     display: flex;
-    align-items: center;
     gap: 12px;
     padding: 12px 16px;
   }
 
-  #vaznost span {
+  #vrste-ture span {
+    flex: none;
     font-size: 14px;
-    flex-shrink: 0;
+    line-height: 44px;
   }
 
-  .izbor-praga {
+  #vrste-ture izbor-vrsta {
     flex: 1;
     min-width: 0;
-    position: relative;
-  }
-
-  #prag-vaznosti {
-    align-items: center;
-    background: #fffdf8;
-    border: 1px solid var(--boja);
-    border-radius: 6px;
-    color: #333;
-    cursor: pointer;
-    display: flex;
-    font: inherit;
-    gap: 8px;
-    min-height: 44px;
-    padding: 4px 8px;
-    width: 100%;
-  }
-
-  #prag-vaznosti .strelica {
-    margin-left: auto;
-  }
-
-  #prag-vaznosti[aria-expanded="true"] .strelica {
-    transform: rotate(180deg);
-  }
-
-  #opcije-praga {
-    background: #fffdf8;
-    border: 1px solid #c9bfb0;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    left: 0;
-    list-style: none;
-    margin: 4px 0 0;
-    max-height: 60vh;
-    overflow-y: auto;
-    padding: 4px;
-    position: absolute;
-    right: 0;
-    z-index: 2;
-  }
-
-  #opcije-praga [role="option"] {
-    align-items: center;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 8px;
-  }
-
-  #opcije-praga [aria-selected="true"] {
-    background: #ece2d4;
-  }
-
-  #opcije-praga [role="option"]:focus-visible {
-    outline: 2px solid var(--boja);
-    outline-offset: -2px;
-  }
-
-  .znak {
-    display: flex;
-    justify-content: center;
-    width: 24px;
-  }
-
-  .nivo {
-    color: #888;
   }
 `
 
@@ -408,24 +340,20 @@ const najkraciRedosled = (polaziste, tacke) => {
 
 const prevedi = naziv => naziv?.[jezik] ?? naziv
 
-const rimskeJedinice = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX']
-/** @param {number} broj */
-const rimskiBroj = broj => 'X'.repeat(Math.floor(broj / 10)) + rimskeJedinice[broj % 10]
-const nazivPraga = vrsta => `${t(vrsta)} <span class="nivo">${rimskiBroj(vaznostVrste[vrsta])}</span>`
-
 const otvoriStanicu = marker => mapa.fire('izbor', {marker, izRute: true})
 
-const praviBroj = (marker, broj) => naDodir(L
+const praviBroj = (marker, broj) => L
   .marker(marker.dajPoziciju(), {
     icon: L.divIcon({className: 'broj-stanice', html: broj, iconSize: [22, 22], iconAnchor: [-2, 20]}),
     zIndexOffset: 20000, // iznad svih slojeva iz slojSpomenika
-  }), () => otvoriStanicu(marker))
+  })
+  .on('click', () => otvoriStanicu(marker))
 
 export default class Ruta extends HTMLElement {
   constructor() {
     super()
     this.stavke = new Map()
-    this.pragVaznosti = ucitajPrag()
+    this.vrste = razresiVrste(ucitajIzSkladista(kljucVrsta))
     this.linija = L.polyline([], {className: 'linija-rute', weight: 3, dashArray: '6 8', interactive: false})
     this.brojevi = L.layerGroup().addTo(mapa)
 
@@ -445,15 +373,8 @@ export default class Ruta extends HTMLElement {
         </div>
         <button id="zatvori" title="${t('zatvori')}">×</button>
       </header>
-      <div id="vaznost">
-        <span id="naslov-praga">${t('pragVaznosti')}</span>
-        <div class="izbor-praga">
-          <button id="prag-vaznosti" aria-haspopup="listbox" aria-expanded="false" aria-controls="opcije-praga" aria-labelledby="naslov-praga prag-vaznosti"></button>
-          <ul id="opcije-praga" role="listbox" aria-labelledby="naslov-praga" hidden>${nivoiVaznosti.map(vrsta =>
-            `<li role="option" data-prag="${vrsta}" tabindex="-1"><span class="znak">${znakVrste(vrsta, 0.6)}</span>${nazivPraga(vrsta)}</li>`
-          ).join('')}</ul>
-        </div>
-      </div>
+      <div id="stalne-ture"></div>
+      <div id="vrste-ture"><span>${t('prikaziVrste')}</span></div>
       <div id="planer" role="tabpanel">
         <p class="uvod" id="prazna">${t('praznaRuta')}</p>
         <p class="alati">
@@ -473,8 +394,10 @@ export default class Ruta extends HTMLElement {
       </div>
     `
     this.lista = this.panel.querySelector('#stanice')
-    this.prikaziPrag()
-    this.povesiIzborPraga()
+    this.izborVrsta = new IzborVrsta()
+    this.izborVrsta.postavi(this.vrste)
+    this.izborVrsta.addEventListener('promena', e => this.postaviVrste(/** @type {CustomEvent} */ (e).detail))
+    this.panel.querySelector('#vrste-ture').append(this.izborVrsta)
     this.panel.querySelector('#zatvori').addEventListener('click', () => this.panel.hidden = true)
     this.panel.querySelectorAll('[data-kartica]').forEach(kartica =>
       kartica.addEventListener('click', () => this.prikaziKarticu(kartica.dataset.kartica))
@@ -500,52 +423,11 @@ export default class Ruta extends HTMLElement {
     })
   }
 
-  prikaziPrag() {
-    const opcija = this.panel.querySelector(`[data-prag="${this.pragVaznosti}"]`)
-    this.panel.querySelectorAll('[data-prag]').forEach(o => o.setAttribute('aria-selected', String(o === opcija)))
-    this.panel.querySelector('#prag-vaznosti').innerHTML = `${opcija.innerHTML}<span class="strelica" aria-hidden="true">▾</span>`
-  }
-
-  otvoriPrag(otvoren) {
-    this.panel.querySelector('#opcije-praga').hidden = !otvoren
-    this.panel.querySelector('#prag-vaznosti').setAttribute('aria-expanded', String(otvoren))
-    if (otvoren) this.panel.querySelector('[data-prag][aria-selected="true"]').focus()
-  }
-
-  postaviPrag(vrsta) {
-    this.pragVaznosti = vrsta
-    sacuvajUSkladiste(kljucPraga, vrsta)
-    this.prikaziPrag()
+  postaviVrste(vrste) {
+    this.vrste = vrste
+    sacuvajUSkladiste(kljucVrsta, JSON.stringify(vrste))
+    this.izborVrsta.postavi(vrste)
     this.osveziTure()
-  }
-
-  povesiIzborPraga() {
-    const dugme = this.panel.querySelector('#prag-vaznosti')
-    const spisak = this.panel.querySelector('#opcije-praga')
-    dugme.addEventListener('click', () => this.otvoriPrag(spisak.hidden))
-    spisak.addEventListener('click', e => {
-      const opcija = /** @type {HTMLElement} */ (e.target).closest('[data-prag]')
-      if (!opcija) return
-      this.otvoriPrag(false)
-      dugme.focus()
-      this.postaviPrag(opcija.dataset.prag)
-    })
-    spisak.addEventListener('keydown', e => {
-      const cilj = /** @type {HTMLElement} */ (e.target)
-      const opcije = [...spisak.querySelectorAll('[data-prag]')]
-      const korak = {ArrowDown: 1, ArrowUp: -1}[e.key]
-      if (korak) opcije[(opcije.indexOf(cilj) + korak + opcije.length) % opcije.length].focus()
-      if (e.key === 'Enter' || e.key === ' ') cilj.click()
-      if (e.key === 'Escape') {
-        e.stopPropagation()
-        this.otvoriPrag(false)
-        dugme.focus()
-      }
-      if (korak || ['Enter', ' ', 'Escape'].includes(e.key)) e.preventDefault()
-    })
-    this.panel.addEventListener('click', e => {
-      if (!spisak.hidden && !/** @type {HTMLElement} */ (e.target).closest('.izbor-praga')) this.otvoriPrag(false)
-    })
   }
 
   postavi(stavke, ture, potpuni = true) {
@@ -560,7 +442,7 @@ export default class Ruta extends HTMLElement {
     if (!this.panel.hidden && this.kartica === 'ture') this.osveziSpisakTura()
     const definicija = this.definicije.find(d => d.id === dajTuruId())
     if (definicija && this.potpuniPodaci) {
-      const [aktivna] = sastaviTure([definicija], this.spomenici(), this.pragVaznosti)
+      const [aktivna] = sastaviTure([definicija], this.spomenici(), this.vrste)
       izaberiTuru({...aktivna, spomenici: this.redosledTure(aktivna.spomenici)})
     }
     this.prikazi()
@@ -572,31 +454,30 @@ export default class Ruta extends HTMLElement {
 
   osveziSpisakTura() {
     this.spisakZastareo = false
-    const ture = sastaviTure(this.definicije, this.spomenici(), this.pragVaznosti)
+    const ture = sastaviTure(this.definicije, this.spomenici(), this.vrste)
     this.prikaziSpisakTura(ture.filter(tura => tura.spomenici.length >= najmanjeStanica))
   }
 
   prikaziSpisakTura(ponudjene) {
     const iskorisceneSlike = new Set()
-    const definicije = new Map(this.definicije.map(d => [d.id, d.oblast]))
+    const definicije = new Map(this.definicije.map(d => [d.id, d]))
     const grupe = new Map(this.definicije.map(d => [d.id, d.grupa ?? d.oblast.drzave[0]]))
-    const cela = tura => {
-      const oblast = definicije.get(tura.id)
-      return oblast.drzave.length > 1 && !(oblast.mesta || oblast.granice || oblast.putanja || oblast.poligon)
-    }
+    const stalna = tura => Boolean(definicije.get(tura.id).prag)
     const spisak = clanovi => {
       const ol = document.createElement('ol')
       ol.append(...clanovi.map(tura => this.praviTuru(tura, iskorisceneSlike)))
       return ol
     }
     const naslov = tekst => Object.assign(document.createElement('h3'), {textContent: tekst})
-    const jugoslavija = ponudjene.filter(cela)
     const poDrzavama = grupeSpiska.flatMap(drzava => {
-      const uDrzavi = ponudjene.filter(tura => !cela(tura) && grupe.get(tura.id) === drzava)
-      const gradovi = uDrzavi.filter(tura => definicije.get(tura.id).mesta)
+      const uDrzavi = ponudjene.filter(tura => !stalna(tura) && grupe.get(tura.id) === drzava)
+      const gradovi = uDrzavi.filter(tura => definicije.get(tura.id).oblast.mesta)
       return uDrzavi.length ? [naslov(nazivDrzave(drzava)), spisak([...uDrzavi.filter(tura => !gradovi.includes(tura)), ...gradovi])] : []
     })
-    this.panel.querySelector('#spisak-tura').replaceChildren(...jugoslavija.length ? [spisak(jugoslavija)] : [], ...poDrzavama)
+    this.panel.querySelector('#spisak-tura').replaceChildren(...poDrzavama)
+    // stoje iznad izbora vrsta, jer on na njih ne utiče; prave se poslednje, da sliku prvo izaberu ture po državama
+    const stalne = ponudjene.filter(stalna)
+    this.panel.querySelector('#stalne-ture').replaceChildren(...stalne.length ? [spisak(stalne)] : [])
   }
 
   stanice() {
@@ -617,8 +498,9 @@ export default class Ruta extends HTMLElement {
   }
 
   osveziKartice() {
-    const stalniPrag = this.definicije?.find(d => d.id === dajTuruId())?.prag
-    this.panel.querySelector('#vaznost').hidden = this.kartica === 'planer' && (!dajTuruId() || Boolean(stalniPrag))
+    const stalanIzbor = this.definicije?.find(d => d.id === dajTuruId())?.prag
+    this.panel.querySelector('#stalne-ture').hidden = this.kartica !== 'ture'
+    this.panel.querySelector('#vrste-ture').hidden = this.kartica === 'planer' && (!dajTuruId() || Boolean(stalanIzbor))
     const broj = this.stanice().length
     this.panel.querySelectorAll('[data-kartica]').forEach(kartica => {
       const izabrana = kartica.dataset.kartica === this.kartica
@@ -697,14 +579,29 @@ export default class Ruta extends HTMLElement {
     if (slika) red.querySelector('.tura').prepend(Object.assign(new Image(), {src: malaSlika(slika), alt: '', loading: 'lazy'}))
     red.querySelector('.ime').textContent = prevedi(naziv)
     const opisMesta = mesta.slice(0, 4).join(', ') + (mesta.length > 4 ? '…' : '')
-    const prag = this.definicije.find(d => d.id === id)?.prag
-    red.querySelector('.opis').textContent = prag ? t(prag) : t('stanice', clanovi.length) + (opisMesta ? `: ${opisMesta}` : '')
-    red.querySelector('button').addEventListener('click', () => {
-      izaberiTuru({id, naziv, spomenici: this.redosledTure(spomenici), wiki})
-      this.prikaziKarticu('planer')
-      this.pokaziTuru()
-    })
+    const samoIstaknuti = this.definicije.find(d => d.id === id)?.prag
+    red.querySelector('.opis').textContent = samoIstaknuti ? t('opisIstaknutih') : t('stanice', clanovi.length) + (opisMesta ? `: ${opisMesta}` : '')
+    red.querySelector('button').addEventListener('click', () => this.izaberi({id, naziv, spomenici, wiki}))
     return red
+  }
+
+  /**
+   * @param {import('../../data/tipovi').Tura} tura
+   * @param {boolean} [animiraj]
+   */
+  izaberi(tura, animiraj) {
+    izaberiTuru({...tura, spomenici: this.redosledTure(tura.spomenici)})
+    this.prikaziKarticu('planer')
+    if (tura.spomenici.length) this.pokaziTuru(animiraj)
+  }
+
+  /** @param {string} id */
+  otvoriTuru(id) {
+    const definicija = this.definicije.find(d => d.id === id)
+    if (!definicija) return
+    mapa.fire('izbor', {marker: null})
+    this.panel.hidden = false
+    this.izaberi(sastaviTure([definicija], this.spomenici(), this.vrste)[0], false)
   }
 
   redosledTure(spomenici) {
@@ -713,14 +610,16 @@ export default class Ruta extends HTMLElement {
     return this.usmeri([spomenici[0], ...najkraciRedosled(tacke[0], tacke.slice(1)).map(i => spomenici[i + 1])])
   }
 
-  pokaziTuru() {
+  /** @param {boolean} [animiraj] */
+  pokaziTuru(animiraj = true) {
     if (!siroko.matches) this.panel.hidden = true
-    const desno = siroko.matches ? mapa.getSize().x - this.panel.getBoundingClientRect().left : 0
+    const desno = siroko.matches && !this.panel.hidden ? mapa.getSize().x - this.panel.getBoundingClientRect().left : 0
     const dole = mapa.getSize().y - this.dugme.getBoundingClientRect().top
     mapa.fitBounds(this.linija.getBounds(), {
       paddingTopLeft: [30, 80],
       paddingBottomRight: [desno + 30, dole + 20],
       maxZoom: 16,
+      ...animiraj ? {} : {animate: false},
     })
   }
 

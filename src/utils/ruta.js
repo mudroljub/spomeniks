@@ -46,6 +46,22 @@ export const dajNaziv = () => ruta.naziv
 export const dajWiki = () => ruta.wiki
 export const dajTuruId = () => ruta.turaId
 
+const oznakaTure = '#tura='
+
+/** Id gotove ture iz linka; ostali linkovi vode na spomenik. */
+export const turaIzLinka = () => {
+  if (!location.hash.startsWith(oznakaTure)) return ''
+  try {
+    return decodeURIComponent(location.hash.slice(oznakaTure.length))
+  } catch {
+    return ''
+  }
+}
+
+/** Dok je otvoren spomenik, adresa vodi na njega, a inače na izabranu gotovu turu. */
+export const upisiTuruUAdresu = () =>
+  history.replaceState(null, '', location.pathname + location.search + (ruta.turaId ? oznakaTure + encodeURIComponent(ruta.turaId) : ''))
+
 export const postaviRutu = spomenici => zameni(spomenici.length ? {...ruta, spomenici} : prazna)
 
 export const izaberiTuru = ({id, naziv, spomenici, wiki = ''}) => zameni({turaId: id, naziv, spomenici, wiki})

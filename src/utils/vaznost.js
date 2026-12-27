@@ -27,17 +27,41 @@ const najnizaVaznost = Math.max(...Object.values(vaznostVrste))
 export const vaznostSpomenika = spomenik => vaznostVrste[spomenik.istaknut ? 'istaknut' : spomenik.vrsta]
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'priblizno'>} spomenik */
 export const slojSpomenika = spomenik => spomenik.priblizno ? -10000 : (najnizaVaznost - vaznostSpomenika(spomenik)) * 1000
-/** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik */
-export const najmanjiZum = spomenik => zumVaznosti(vaznostSpomenika(spomenik))
-/** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik */
-export const pripadaVrsti = (spomenik, izbor) => izbor === 'istaknut' ? spomenik.istaknut === true : spomenik.vrsta === izbor
-export const podrazumevaniPrag = 'statua'
+/** Spomenik bez precizne lokacije dolazi posle svih preciznih, jer ga putnik teže nalazi.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'priblizno'>} spomenik */
+export const prioritetPrikaza = spomenik => vaznostSpomenika(spomenik) + (spomenik.priblizno ? najnizaVaznost : 0)
+/** Približni se pojavljuju tek kad i najmanje važni precizni, inače bi ih ovi pri zumiranju istisnuli.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'priblizno'>} spomenik */
+export const najmanjiZum = spomenik => zumVaznosti(prioritetPrikaza(spomenik))
+/** Istaknut spomenik pripada i svojoj vrsti.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik
+ * @returns {string[]} */
+export const vrsteSpomenika = spomenik => spomenik.istaknut ? ['istaknut', spomenik.vrsta] : [spomenik.vrsta]
+/** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik
+ * @param {string[]} vrste */
+export const medjuVrstama = (spomenik, vrste) => vrsteSpomenika(spomenik).some(vrsta => vrste.includes(vrsta))
 
-export const razresiPrag = vrednost => {
+const vrsteDo = vrsta => nivoiVaznosti.slice(0, nivoiVaznosti.findIndex(nivo => nivo === vrsta) + 1)
+/** Početni izbor za ture; sa svim vrstama bi imale i po nekoliko stotina stanica. */
+export const pocetneVrsteTura = vrsteDo('statua')
+
+const izStarogPraga = vrednost => {
   const stariNazivi = {lokalni: 'spomen-obelezje', kompleks: 'spomen-park', 'spomen-grob': 'groblje', ploca: 'spomen-ploca'}
   const stariZumovi = {0: 'istaknut', 8: 'muzej', 9: 'statua', 10: 'bista', 11: 'spomen-obelezje', 12: 'spomen-ploca'}
-  if (Object.hasOwn(stariNazivi, vrednost)) return stariNazivi[vrednost]
-  if (nivoiVaznosti.includes(vrednost)) return vrednost
-  if (vrednost == null || vrednost === '') return podrazumevaniPrag
-  return stariZumovi[Number(vrednost)] ?? podrazumevaniPrag
+  return vrsteDo(stariNazivi[vrednost] ?? stariZumovi[vrednost] ?? vrednost)
+}
+
+const izSpiska = vrednost => {
+  try {
+    const sacuvane = JSON.parse(vrednost)
+    return nivoiVaznosti.filter(vrsta => sacuvane.includes(vrsta))
+  } catch { return [] }
+}
+
+/** Sačuvan izbor vrsta za ture, a bez njega početni; ranije se čuvala samo najmanje važna vrsta (prag), pa ona znači i sve važnije.
+ * @param {string | null} vrednost
+ * @returns {string[]} */
+export const razresiVrste = vrednost => {
+  const vrste = vrednost?.startsWith('[') ? izSpiska(vrednost) : izStarogPraga(vrednost)
+  return vrste.length ? vrste : pocetneVrsteTura
 }

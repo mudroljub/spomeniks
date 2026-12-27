@@ -1,5 +1,5 @@
 // @ts-check
-import {imaMis, mapa, naDodir, zumSvih} from './mapa.js'
+import {mapa, zumSvih} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
 import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
 import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
@@ -37,6 +37,8 @@ const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0]
   ikonice[kljuc] = ikonica
   return ikonica
 }
+
+const imaMis = matchMedia('(hover: hover)').matches
 
 const razmakKruga = 14
 const rasporediUKrug = (grupa, pomaci, razmak = razmakKruga, uKrugu = 4) => grupa.length > 1 && grupa.forEach((s, i) => {
@@ -131,7 +133,7 @@ export default class Marker {
           icon: dajIkonicu(this.izgled, 1, false, this.pomak, {priblizno: this.spomen.priblizno}),
           zIndexOffset: slojSpomenika(this.spomen),
         })
-      naDodir(this.oznakaNaMapi, () => this.otvoriProzor())
+        .on('click', () => this.otvoriProzor())
       if (imaMis) this.oznakaNaMapi.bindTooltip(() => opis(this.spomen), {direction: 'top', className: 'naziv-spomenika'})
     }
     return this.oznakaNaMapi
@@ -141,21 +143,21 @@ export default class Marker {
     return this.oznakaNaMapi ? [this.oznakaNaMapi] : []
   }
 
-  // u suženoj pretrazi ikonice se ne smanjuju po zumu i vrsti, da se svaki rezultat vidi
-  razmeraNa(zum, suzeno = false) {
+  // kad je rezultata pretrage malo, ikonice se ne smanjuju po zumu i vrsti, da se svaki vidi
+  razmeraNa(zum, rasireno = false) {
     const razmera = (razmeraZuma[Math.min(zum, najveciZumRazmere)] || 1) * this.razmera
-    return suzeno ? Math.max(razmera, 1) : razmera
+    return rasireno ? Math.max(razmera, 1) : razmera
   }
 
   // dok se ikonice proređuju, svaka stoji na svojoj tački
-  pomakNa(zum, suzeno) {
-    return this.pomak && (suzeno || zum >= zumSvih) ? this.pomak : [0, 0]
+  pomakNa(zum, rasireno) {
+    return this.pomak && (rasireno || zum >= zumSvih) ? this.pomak : [0, 0]
   }
 
-  osvezi(zum, izabran, pomakSudara = [0, 0], suzeno = false) {
-    const razmera = this.razmeraNa(zum, suzeno)
+  osvezi(zum, izabran, pomakSudara = [0, 0], rasireno = false) {
+    const razmera = this.razmeraNa(zum, rasireno)
     const oznaka = dajOznaku(this.spomen.id)
-    const [dx, dy] = this.pomakNa(zum, suzeno)
+    const [dx, dy] = this.pomakNa(zum, rasireno)
     const pomak = /** @type {[number, number]} */ ([dx + pomakSudara[0] / razmera, dy + pomakSudara[1] / razmera])
     const ikonica = dajIkonicu(this.izgled, razmera, izabran === this, pomak, {priblizno: this.spomen.priblizno, oznaka})
     if (ikonica !== this.element.options.icon) this.element.setIcon(ikonica)
@@ -163,10 +165,10 @@ export default class Marker {
     if (sloj !== this.element.options.zIndexOffset) this.element.setZIndexOffset(sloj)
   }
 
-  okvirNaEkranu(zum, suzeno = false) {
-    const razmera = this.razmeraNa(zum, suzeno)
+  okvirNaEkranu(zum, rasireno = false) {
+    const razmera = this.razmeraNa(zum, rasireno)
     const {x, y} = mapa.latLngToContainerPoint(this.dajPoziciju())
-    const [dx, dy] = this.pomakNa(zum, suzeno).map(p => p * razmera)
+    const [dx, dy] = this.pomakNa(zum, rasireno).map(p => p * razmera)
     const sirina = this.izgled.sirina * razmera
     return {
       levo: x + dx - sirina / 2 - senka.levo * razmera - 4,
