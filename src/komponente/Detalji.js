@@ -1,7 +1,7 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
-import {adresaAutora, autorIzAdrese, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink} from '../utils/helpers.js'
+import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
@@ -36,17 +36,6 @@ style.textContent = `
       max-height: calc(100% - var(--visina-slajdera) - var(--dno) - 80px);
       right: auto;
       width: 360px;
-    }
-  }
-
-  @media (max-width: 899px) {
-    :host([prikaz-autora]) #panel {
-      border-radius: 12px 12px 0 0;
-      bottom: 0;
-      left: 0;
-      max-height: var(--visina-spiska-autora);
-      right: 0;
-      width: auto;
     }
   }
 
@@ -448,7 +437,6 @@ export default class Detalji extends HTMLElement {
     this.panel.hidden = true
 
     this.otvorenU = 0
-    this.prikazAutora = Boolean(autorIzAdrese())
     this.posvete = {}
 
     this.attachShadow({mode: 'open'})
@@ -477,13 +465,12 @@ export default class Detalji extends HTMLElement {
     this.otvorenU = performance.now()
     this.izRute = izRute
     this.prikazanaSlika = marker.spomen.slika
-    this.toggleAttribute('prikaz-autora', this.prikazAutora)
     this.iscrtaj()
     this.panel.hidden = false
     this.oznaciCeoOpis()
     this.panel.scrollTop = 0
     history.replaceState(null, '', `#${encodeURIComponent(marker.spomen.id)}`)
-    if (this.panel.getBoundingClientRect().top < mapa.getContainer().getBoundingClientRect().bottom) pokaziNaMapi(marker, this.panel)
+    pokaziNaMapi(marker, this.panel)
   }
 
   // dopuna podataka ne zatvara opis i natpis koje je korisnik već otvorio
@@ -528,7 +515,7 @@ export default class Detalji extends HTMLElement {
         ${this.redoviPodataka(spomen).map(red => `<p class="podaci">${red}</p>`).join('')}
         <p class="akcije">
           <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="glavna ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
-          ${spomen.bezLokacije || this.prikazAutora ? '' : '<button id="ruta"></button>'}
+          ${spomen.bezLokacije ? '' : '<button id="ruta"></button>'}
         </p>
         ${this.praviSliku(spomen)}
         <p class="poseta">
@@ -670,8 +657,7 @@ export default class Detalji extends HTMLElement {
   sakrij() {
     this.marker = null
     this.panel.hidden = true
-    if (this.prikazAutora) history.replaceState(null, '', location.pathname + location.search)
-    else upisiTuruUAdresu()
+    upisiTuruUAdresu()
   }
 
   osveziOznake() {

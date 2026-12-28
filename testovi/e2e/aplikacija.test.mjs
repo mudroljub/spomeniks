@@ -1901,7 +1901,7 @@ test('stranica autora prikazuje sva dela izvan konteksta ture', async () => {
     const root = "document.querySelector('stranica-autora').shadowRoot"
     await sacekaj(`${root}.querySelectorAll('#dela li').length`, 'katalog autora')
     assert.equal(await izvrsi(`${root}.querySelector('h1').textContent`), autor)
-    const radovi = await izvrsi(`[...${root}.querySelectorAll('#dela li')].map(li => [li.dataset.id, Boolean(li.querySelector('button'))])`)
+    const radovi = await izvrsi(`[...${root}.querySelectorAll('#dela li')].map(li => [li.dataset.id, Boolean(li.querySelector('a'))])`)
     assert.deepEqual(radovi.filter(([, naMapi]) => naMapi).map(([id]) => id).sort(), locirani.sort())
     assert.deepEqual(radovi.filter(([, naMapi]) => !naMapi).map(([id]) => id).sort(), bezLokacije.sort())
     assert.match(await izvrsi(`${root}.querySelector('[data-id="${bezLokacije[0]}"]').textContent`), /Bez lokacije/)
@@ -1911,16 +1911,24 @@ test('stranica autora prikazuje sva dela izvan konteksta ture', async () => {
     await sacekaj(`!${root}.querySelector('#vise-o-autoru').hidden`, 'spoljni link autora')
     assert.equal(await izvrsi(`${root}.querySelector('#vise-o-autoru').href`), 'https://en.wikipedia.org/wiki/Antun_Augustin%C4%8Di%C4%87')
 
-    await sacekaj("!!document.querySelector('detalji-spomenika')", 'detalji dela autora')
-    await izvrsi(`${root}.querySelector('[data-id="${delo}"] button').click()`)
-    assert.equal(await izvrsi("document.querySelector('detalji-spomenika').marker.spomen.id"), delo)
+    const linkDela = `${root}.querySelector('[data-id="${delo}"] a')`
+    assert.equal(await izvrsi(`${linkDela}.href`), `${server.adresa}#${delo}`)
+    await izvrsi(`${linkDela}.click()`)
+    await sacekaj(`document.querySelector('detalji-spomenika')?.marker?.spomen.id === '${delo}'`, 'detalji dela autora')
     assert.deepEqual(await izvrsi(linkoviAutora), linkovi)
-    await izvrsi(`${detalji}.querySelector('#zatvori').click()`)
-    assert.deepEqual(await izvrsi(`[location.hash, JSON.parse(localStorage.getItem('spomenici-ruta'))]`), ['', tura])
+    assert.deepEqual(await izvrsi(`[location.search, location.hash, JSON.parse(localStorage.getItem('spomenici-ruta'))]`), ['', '#' + delo, tura])
   } finally {
     await izvrsi("localStorage.removeItem('spomenici-ruta')")
     await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
   }
+})
+
+test('stara adresa dela na stranici autora vodi na standardne detalje spomenika', async () => {
+  const id = 'vrnjacka-banja-spomenik-ustanicki-logor-vrnjackog'
+  const upit = new URLSearchParams({autor: 'Bogdan Bogdanović', jezik: 'en'})
+  await pregledac.send('Page.navigate', {url: `${server.adresa}?${upit}#${id}`})
+  await sacekaj(`document.querySelector('detalji-spomenika')?.marker?.spomen.id === '${id}'`, 'otvoren spomenik iz stare adrese autora')
+  assert.equal(await izvrsi('location.href'), `${server.adresa}?jezik=en#${id}`)
 })
 
 test('zadrzane posvete i ture ne blokiraju mapu i naknadno dopune otvorene detalje', async () => {

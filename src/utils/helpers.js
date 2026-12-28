@@ -45,6 +45,13 @@ export const autoriSpomenika = ({autor}) => autor ? autor.split(' & ') : []
 
 export const autorIzAdrese = () => new URLSearchParams(location.search).get('autor')?.trim() || ''
 
+export const adresaMape = (id = '') => {
+  const adresa = new URL(location.href)
+  adresa.searchParams.delete('autor')
+  adresa.hash = encodeURIComponent(id)
+  return adresa.href
+}
+
 export const adresaAutora = ime => {
   const parametri = new URLSearchParams({autor: ime})
   const jezikIzAdrese = new URLSearchParams(location.search).get('jezik')

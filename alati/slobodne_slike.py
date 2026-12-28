@@ -2,6 +2,7 @@
 
 python -I alati/slobodne_slike.py skupi <skup.json> "Busts in Serbia" [...] [--dubina 1]   # Commons kategorije: opisi, autori, licence i GPS svih fajlova
 python -I alati/slobodne_slike.py skupi <skup.json> --trazi "intitle:panoramio intitle:spomenik"   # Commons pretraga
+python -I alati/slobodne_slike.py skupi <skup.json> --naslov "Spomenik palim" "Споменик"       # svi Commons fajlovi čiji naziv tako počinje; radi i kad je pretraga „too busy“
 node alati/flickr.mjs <skup.json> trazi|grupa|autor|foto ...                                     # Flickr pretraga, grupa ili pojedinačne fotografije
 python -I alati/slobodne_slike.py upari <skup.json> [--vrsta bista] [--slabi]              # spomenici bez slike i fajlovi koji im odgovaraju
 python -I alati/slobodne_slike.py novi <skup.json>                                         # fajlovi koji ne liče ni na jedan naš zapis
@@ -73,7 +74,7 @@ def sacuvaj_skup(putanja, skup):
 
 def skupi(a):
     skup = ucitaj_skup(a.skup)
-    red = collections.deque([('kat', k.removeprefix('Category:'), a.dubina) for k in a.kategorije] + [('upit', u, 0) for u in a.trazi])
+    red = collections.deque([('kat', k.removeprefix('Category:'), a.dubina) for k in a.kategorije] + [('upit', u, 0) for u in a.trazi] + [('naslov', n, 0) for n in a.naslov])
     vidjeno = set()
     while red:
         vrsta, ime, dubina = red.popleft()
@@ -90,6 +91,8 @@ def skupi(a):
             continue
         if vrsta == 'kat':
             izvor, pauza = {'generator': 'categorymembers', 'gcmtitle': 'Category:' + ime, 'gcmtype': 'file', 'gcmlimit': '50'}, PAUZA
+        elif vrsta == 'naslov':
+            izvor, pauza = {'generator': 'allimages', 'gaiprefix': ime, 'gailimit': '50'}, PAUZA
         else:
             izvor, pauza = {'generator': 'search', 'gsrsearch': ime, 'gsrnamespace': '6', 'gsrlimit': '50'}, PAUZA_PRETRAGE
         nastavak, broj = {}, 0
@@ -258,6 +261,7 @@ if __name__ == '__main__':
         if ime == 'skupi':
             k.add_argument('kategorije', nargs='*')
             k.add_argument('--trazi', nargs='+', default=[])
+            k.add_argument('--naslov', nargs='+', default=[])
             k.add_argument('--dubina', type=int, default=0)
         elif ime == 'upari':
             k.add_argument('--vrsta', nargs='+')

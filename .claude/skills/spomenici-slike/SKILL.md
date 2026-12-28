@@ -79,6 +79,13 @@ Deo slika nikad nije prebačen na Commons. Na sr, sh, hr, bs i mk Vikipediji tra
 
 Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-<ime>`), a iz adrese koju daje `imageinfo` prvo skloni sve od `?`; inače server vraća 400, pa ubrzo 429.
 
+### Naslovi po početku
+
+`skupi … --naslov "Spomenik palim"` lista sve fajlove čiji naziv tako počinje. Ne zavisi od pretrage, a nalazi slike van kategorija. Početak razlikuje pismo i jezik: `Spomenik`, `Споменик`, `Spomen`, `Спомен`, `Bista`, `Биста`, `Partizansk`. Ceo „Spomenik“ ima oko 5.700 fajlova (115 zahteva), pa prvo uži počeci.
+
+- Parovi po imenu mesta često su spomenici iz drugih ratova: pre upisa pročitaj natpis u punoj veličini.
+- Vajar se u nazivu fajla skoro nikad ne navodi, pa traženje po vajaru ovde ne daje rezultate.
+
 ## Flickr
 
 - `trazi` čita Flickr-ovu pretragu sa filterom slobodnih licenci, bez naloga i ključa. Korisno: `antifašistički spomenik`, `spomenik palim borcima`, `partisan memorial <ostrvo ili oblast>`, `spomenik ww2 yugoslavia`.
@@ -109,6 +116,6 @@ Pretraga Flickr-a i opšta pretraga mreže po imenu vajara nisu dale slike.
 
 - Alatke same prave pauze: Commons 6 s između zahteva i 10 s između pretraga, 3 s između slika i Flickr strana. Ne pokreći dve alatke ka istom serveru istovremeno.
 - Na 401, 403, 429, prijavu ili captcha stani; urađeno je sačuvano. Na 429 nastavi istom komandom posle bar 10 minuta. Odbijanje se ne zaobilazi drugim User-Agentom ili proksijem.
-- „Too busy“ na pretrazi izgleda kao nula pogodaka: proveri polje `error`, pa pređi na kategorije ili tačne naslove.
+- „Too busy“ na pretrazi izgleda kao nula pogodaka: proveri polje `error`, pa pređi na `--naslov` ili kategorije.
 - Registar može umesto fotografije poslati jednobojnu sliku; integritet je prijavljuje kao „prazna slika“.
 - Ostala [pravila prema serverima](../spomenici-zetva/SKILL.md#pravila-prema-serverima) važe i ovde.

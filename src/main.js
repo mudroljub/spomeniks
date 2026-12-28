@@ -14,7 +14,7 @@ import {dajNaziv, dajRutu, promeneRute, turaIzLinka, upisiTuruUAdresu} from './u
 import {vaznostSpomenika} from './utils/vaznost.js'
 import {pratiIzdanje} from './utils/azuriranje.js'
 import {devMode} from './utils/podesavanja.js'
-import {autoriSpomenika, autorIzAdrese} from './utils/helpers.js'
+import {adresaMape, autoriSpomenika, autorIzAdrese} from './utils/helpers.js'
 
 document.documentElement.lang = jezik
 
@@ -257,10 +257,8 @@ const pokreniStranicuAutora = async ime => {
   const {default: StranicaAutora} = await uvezi('./komponente/StranicaAutora.js')
   const stranica = document.body.appendChild(new StranicaAutora(ime))
   mapa.invalidateSize({pan: false})
-  javiPrvoCrtanje()
 
   ucitajDodatak('data/autori.json', {}).then(autori => stranica.postaviSpoljniLink(autori[ime]))
-  ucitajPosvete()
   try {
     const [istaknuti, ostali, bezLokacije, detaljiDela, prevodi] = await Promise.all([
       ucitajSpomenike('data/spomenici-istaknuti.json'),
@@ -275,11 +273,15 @@ const pokreniStranicuAutora = async ime => {
     dopuni(bezLokacije)
     const pripadaAutoru = s => autoriSpomenika(s).includes(ime)
     const locirani = spomenici.filter(pripadaAutoru)
+    const id = idIzLinka()
+    if (id && locirani.some(spomenik => spomenik.id === id)) {
+      location.replace(adresaMape(id))
+      return
+    }
     const pomaci = pomaciPribliznih(locirani)
     const bliski = pomaciBliskih(locirani)
     const stavke = locirani.map(spomenik => ({spomenik, marker: new Marker(spomenik, pomaci.get(spomenik) ?? bliski.get(spomenik))}))
     stranica.postaviDela([...stavke, ...bezLokacije.filter(pripadaAutoru).map(spomenik => ({spomenik}))])
-    if (location.hash) otvoriIzLinka(stavke)
     document.documentElement.dataset.podaci = 'svi'
   } catch (greska) {
     console.error(greska)

@@ -3,6 +3,8 @@ import io
 import json
 from pathlib import Path
 import sys
+import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import urllib.parse
@@ -64,6 +66,16 @@ class SlobodneSlikeTest(unittest.TestCase):
                             'File:Bez strane.jpg': fajl}}
         zapisi = [{'slikaIzvor': strana + 'Stara%20slika.jpg'}, {}]
         self.assertEqual(list(slobodne_slike.neiskorisceni(skup, zapisi)), ['File:Nova slika.jpg'])
+
+    def test_skupljanje_po_pocetku_naziva(self):
+        strana = {'title': 'File:Spomenik palim.jpg', 'imageinfo': [{'url': 'u', 'descriptionurl': 's', 'user': 'Autor'}]}
+        with tempfile.TemporaryDirectory() as folder, patch.object(slobodne_slike, 'zahtev', return_value={'query': {'pages': [strana]}}) as zahtev:
+            putanja = str(Path(folder) / 'skup.json')
+            slobodne_slike.skupi(SimpleNamespace(skup=putanja, kategorije=[], trazi=[], naslov=['Spomenik pal'], dubina=0))
+            skup = slobodne_slike.ucitaj_skup(putanja)
+        self.assertEqual(zahtev.call_args.args[0]['gaiprefix'], 'Spomenik pal')
+        self.assertEqual(skup['gotovo'], ['naslov:Spomenik pal'])
+        self.assertEqual(skup['fajlovi']['File:Spomenik palim.jpg']['autor'], 'Autor')
 
     def test_greska_umanjene_slike_ponavlja_zahtev_bez_sirine(self):
         odgovori = [{'error': {'code': 'urlparamnormal'}}, {'query': {'pages': []}}]

@@ -211,7 +211,7 @@ CELINE_NA_ISTOM_MESTU = [
     # odluke.json#arhiva-pregled-slika-2026-12-26
     ['vukasinovac-bista', 'vukasinovac-spomenik-palim-borcima'],
     # odluke.json#lociranje-po-slikama-bez-lokacije-2026-12-26
-    ['mokrin-spomenik-palim-1941-1945', 'mokrin-spomen-ploca-nob'],
+    ['mokrin-spomenik-palim-1941-1945', 'mokrin-spomen-ploca-nob', 'mokrin-spomenik-radi-trnicu'],
     ['fruska-gora-spomenik-trojici-partizana', 'velika-remeta-spomenik-4-ceti-podunavskog-partizan'],
     ['dolno-trogerci-spomenik-na-nob', 'gorni-balvan-spomenik-na-nob-2'],
     ['vrsac-spomenik-slavku-muncanu', 'vrsac-bista-zive-jovanovica'],
@@ -219,6 +219,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('lezimir-spomenik-4-ceti-fruskogorskog-partizansk', 'lezimir-spomenik-6-istocnobosanskoj-brigadi'),
     # dva dela istog parka, odluke.json#lociranje-statue-spomenici-preostali-2026-12-28
     ('zaton-memorijalni-zid-palim-borcima-i-zrtvama-fasi', 'zaton-spomenik-borcima-narodne-revolucije-i-zrtvam'),
+    # stela i bista, odluke.json#slike-commons-naslovi-2026-12-28
+    ('prilep-carsija-bista-na-dusko-naumoski', 'prilep-korzo-padnati-borci'),
     # ture lociranja, odluke.json#bliski-parovi-pregled-2026-12-26
     ['gradacac', 'gradacac-bista-hasana-kikica', 'gradacac-bista-pere-bosica', 'gradacac-bista-josipa-sibera'],
     ['rama-hydro-power-station', 'heljdovi-reljef-revoluciji'],
@@ -639,6 +641,7 @@ for s in arhiva:
 svi_ids = set(ids) | set(bez_ids) | set(arhiva_ids)
 zapisi_po_id = {s['id']: s for s in d + bez + arhiva if 'id' in s}
 greske['opis duzi od %d znakova' % NAJDUZI_OPIS] += [i for i, s in zapisi_po_id.items() if predug_opis(s.get('opis'))]
+greske['polozaj nije na latinici'] += [i for i, s in zapisi_po_id.items() if cir.search(s.get('polozaj', ''))]
 greske['polozaj duzi od %d znakova' % NAJDUZI_POLOZAJ] += [i for i, s in zapisi_po_id.items() if len(s.get('polozaj', '')) > NAJDUZI_POLOZAJ]
 for i, provere in json.load(open(PROVERE_SPOMENIKA, encoding='utf8')).items():
     if (i not in svi_ids or not isinstance(provere, dict) or not provere

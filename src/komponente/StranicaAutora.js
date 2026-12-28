@@ -1,6 +1,6 @@
 // @ts-check
 import {mapa, postaviMarkere} from '../klase/mapa.js'
-import {bezbedanLink, escapeHtml, malaSlika, nazivSpomenika, naziviStanja} from '../utils/helpers.js'
+import {adresaMape, bezbedanLink, escapeHtml, malaSlika, nazivSpomenika, naziviStanja} from '../utils/helpers.js'
 import {jezik, nazivDrzave, t} from '../utils/jezik.js'
 
 const style = `
@@ -81,18 +81,15 @@ const style = `
     min-height: 52px;
     padding: 8px 0;
     text-align: left;
+    text-decoration: none;
     width: 100%;
   }
 
-  button.delo {
-    cursor: pointer;
-  }
-
-  button.delo:hover strong {
+  a.delo:hover strong {
     text-decoration: underline;
   }
 
-  button.delo:focus-visible {
+  a.delo:focus-visible {
     outline: 2px solid var(--boja);
     outline-offset: -2px;
   }
@@ -129,20 +126,17 @@ const prikaziDelo = ({spomenik, marker}) => {
   const opis = `${slika ? `<img src="${escapeHtml(slika)}" alt="" loading="lazy" decoding="async">` : ''}
     <span class="opis"><strong>${escapeHtml(naziv)}</strong><span class="mesto">${escapeHtml(podaci)}</span></span>`
   return `<li data-id="${escapeHtml(spomenik.id)}">${marker
-    ? `<button class="delo" type="button">${opis}</button>`
+    ? `<a class="delo" href="${escapeHtml(adresaMape(spomenik.id))}">${opis}</a>`
     : `<div class="delo">${opis}</div>`}</li>`
 }
 
 export default class StranicaAutora extends HTMLElement {
   constructor(ime) {
     super()
-    const mapaUrl = new URL(location.href)
-    mapaUrl.searchParams.delete('autor')
-    mapaUrl.hash = ''
     this.attachShadow({mode: 'open'}).innerHTML = `
       <style>${style}</style>
       <header>
-        <a class="povratak" href="${escapeHtml(mapaUrl.href)}"><span aria-hidden="true">←&nbsp;</span>${t('mapaSpomenika')}</a>
+        <a class="povratak" href="${escapeHtml(adresaMape())}"><span aria-hidden="true">←&nbsp;</span>${t('mapaSpomenika')}</a>
         <h1>${escapeHtml(ime)}</h1>
         <div class="podaci">
           <output>${t('ucitavanjeDelaAutora')}</output>
@@ -153,14 +147,6 @@ export default class StranicaAutora extends HTMLElement {
     `
     this.spisak = this.shadowRoot.querySelector('#dela')
     this.broj = this.shadowRoot.querySelector('output')
-    this.markeri = new Map()
-    this.spisak.addEventListener('click', e => {
-      const dugme = e.target instanceof Element && e.target.closest('button')
-      if (!dugme) return
-      const marker = this.markeri.get(dugme.closest('li').dataset.id)
-      mapa.setView(marker.dajPoziciju(), Math.max(11, mapa.getZoom()), {animate: false})
-      marker.otvoriProzor()
-    })
   }
 
   postaviSpoljniLink(url) {
@@ -173,12 +159,11 @@ export default class StranicaAutora extends HTMLElement {
 
   /** @param {Delo[]} dela */
   postaviDela(dela) {
-    this.markeri = new Map(dela.filter(delo => delo.marker).map(({spomenik, marker}) => [spomenik.id, marker]))
     this.broj.textContent = dela.length ? t('brojSpomenika', dela.length) : t('nemaDelaAutora')
     this.spisak.innerHTML = [...dela].sort((a, b) => Number(Boolean(b.marker)) - Number(Boolean(a.marker))
       || nazivSpomenika(a.spomenik).localeCompare(nazivSpomenika(b.spomenik), jezik)).map(prikaziDelo).join('')
 
-    const markeri = [...this.markeri.values()]
+    const markeri = dela.flatMap(({marker}) => marker ? [marker] : [])
     postaviMarkere(markeri, true, [])
     if (markeri.length) mapa.fitBounds(markeri.map(marker => marker.dajPoziciju()), {padding: [32, 42], maxZoom: 13, animate: false})
   }
