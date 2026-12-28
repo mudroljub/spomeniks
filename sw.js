@@ -38,6 +38,7 @@ const fajlovi = [
   'src/komponente/Najblizi.js',
   'src/komponente/Pretraga.js',
   'src/komponente/Ruta.js',
+  'src/komponente/SpisakBezLokacije.js',
   'src/komponente/Slajder.js',
   'src/komponente/Slika.js',
   'src/komponente/UvecanaSlika.js',

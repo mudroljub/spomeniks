@@ -119,7 +119,8 @@ style.textContent = `
     font-weight: bold;
   }
 
-  .mesto svg {
+  .mesto svg,
+  .podaci > svg {
     color: #888;
     height: 16px;
     margin-right: 5px;
@@ -140,6 +141,7 @@ style.textContent = `
 
   .opis {
     align-items: flex-end;
+    color: #000;
     cursor: pointer;
     display: flex;
     gap: 4px;
@@ -415,6 +417,10 @@ const unutarGranica = pomeraj => {
   )
 }
 
+const ikonicaReda = crtez => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${crtez}</svg>`
+const kucica = ikonicaReda('<path d="M3.5 11.5 12 4.5l8.5 7M6 9.5V19.5h12V9.5M10 19.5v-5h4v5"/>')
+const osoba = ikonicaReda('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>')
+
 export default class Detalji extends HTMLElement {
   constructor() {
     super()
@@ -498,7 +504,7 @@ export default class Detalji extends HTMLElement {
         <button id="zatvori" title="${t('zatvori')}">×</button>
       </header>
       <div class="sadrzaj">
-        <p class="mesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4.5l8.5 7M6 9.5V19.5h12V9.5M10 19.5v-5h4v5"/></svg>${[naziv ? escapeHtml(spomen.mesto) : '', escapeHtml(nazivDrzave(spomen.drzava || ''))].filter(Boolean).join(', ')}${spomen.priblizno ? ` (${t('priblizno').toLocaleLowerCase()})` : ''}${spomen.godina ? ` · ${escapeHtml(spomen.godina)}` : ''}</p>
+        <p class="mesto">${kucica}${[naziv ? escapeHtml(spomen.mesto) : '', escapeHtml(nazivDrzave(spomen.drzava || ''))].filter(Boolean).join(', ')}${spomen.godina ? ` · ${escapeHtml(spomen.godina)}` : ''}</p>
         ${this.redoviPodataka(spomen).map(red => `<p class="podaci">${red}</p>`).join('')}
         <p class="akcije">
           <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="glavna ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
@@ -581,7 +587,7 @@ export default class Detalji extends HTMLElement {
         ? `<a href="${escapeHtml(link)}" target="_blank">${escapeHtml(ime)}</a>`
         : escapeHtml(ime)
     }).join(' & ')
-    return `${t(autori.length > 1 ? 'autori' : 'grupaAutor')}: ${imena}`
+    return `${osoba}${t(autori.length > 1 ? 'autori' : 'grupaAutor')}: ${imena}`
   }
 
   postaviPosvete(posvete) {
@@ -600,10 +606,14 @@ export default class Detalji extends HTMLElement {
     if (tekst && tekst.scrollHeight <= tekst.clientHeight + 1) opis.classList.add('ceo')
   }
 
+  // do tačne lokacije vodi mapa, pa opis položaja pomaže samo uz približnu
+  praviPolozaj({priblizno, polozaj}) {
+    if (!priblizno) return ''
+    return polozaj ? `${escapeHtml(polozaj)} (${t('bezGeolokacije').toLocaleLowerCase()})` : t('bezGeolokacije')
+  }
+
   redoviPodataka(spomen) {
-    // do tačne lokacije vodi mapa, pa opis položaja pomaže samo uz približnu
-    const polozaj = spomen.priblizno ? escapeHtml(spomen.adresa || '') : ''
-    return [polozaj, this.praviAutore(spomen), this.praviPosvetu(spomen), this.praviOpis(spomen)].filter(Boolean)
+    return [this.praviPolozaj(spomen), this.praviAutore(spomen), this.praviPosvetu(spomen), this.praviOpis(spomen)].filter(Boolean)
   }
 
   osveziPodatke() {

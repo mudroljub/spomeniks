@@ -86,6 +86,13 @@ class IntegritetTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('opis duzi od 188', r.stdout)
 
+    def test_duzina_polozaja(self):
+        r = self.proveri([{**spomenik('test'), 'polozaj': 'a' * 95}])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = self.proveri([{**spomenik('test'), 'polozaj': 'a' * 96}])
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('polozaj duzi od 95', r.stdout)
+
     def test_link_u_opisu(self):
         posvete = {'Q9161': {'naziv': {'sh': 'Josip Broz Tito'}}}
         dobar = {'sh': 'Spomenik [Titu](Q9161).', 'en': 'Monument to [Tito](Q9161).'}

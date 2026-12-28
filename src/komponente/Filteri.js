@@ -1,6 +1,6 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
-import {stilPanela, upravljajPanelom} from '../utils/ui.js'
+import {stilBocnogPanela, upravljajPanelom} from '../utils/ui.js'
 import {nestao, ruine, postYu, autoriSpomenika, normalizuj, escapeHtml} from '../utils/helpers.js'
 import {dajOznaku, promene} from '../utils/oznake.js'
 import {t, nazivDrzave, grupeDrzava} from '../utils/jezik.js'
@@ -9,7 +9,7 @@ import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.j
 import IzborVrsta from './IzborVrsta.js'
 import VisestrukiIzbor from './VisestrukiIzbor.js'
 
-const podrazumevano = {tip: nivoiVaznosti, drzava: grupeDrzava.flatMap(({drzave}) => drzave), stanje: ['postoji', 'rusevine'], period: ['yu', 'postYu']}
+const podrazumevano = {tip: nivoiVaznosti, drzava: grupeDrzava.flatMap(({drzave}) => drzave), lokacija: ['tacna', 'priblizna'], stanje: ['postoji', 'rusevine'], period: ['yu', 'postYu']}
 
 const pocetniIzbor = grupe => Object.fromEntries(grupe.map(g => [g.kljuc, new Set(podrazumevano[g.kljuc])]))
 
@@ -25,6 +25,8 @@ const praviGrupe = autori => [
   {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, a])) }, padajuci: true,
     vrednosti: autoriSpomenika},
   {kljuc: 'drzava', naziv: t('grupaDrzava'), vrednosti: s => [s.drzava], praznoJeNista: true},
+  {kljuc: 'lokacija', naziv: t('grupaLokacija'), opcije: {tacna: t('tacnaLokacija'), priblizna: t('priblizno'), bez: t('bezLokacije')},
+    vrednosti: s => [!s.koordinate ? 'bez' : s.priblizno ? 'priblizna' : 'tacna'], praznoJeNista: true},
   {kljuc: 'period', naziv: t('grupaPeriod'), opcije: {yu: t('yu'), postYu: t('postYu')},
     vrednosti: s => [postYu(s) ? 'postYu' : 'yu']},
   {kljuc: 'stanje', naziv: t('grupaStanje'), opcije: {postoji: t('postoji'), rusevine: t('rusevine'), nestao: t('uklonjen')},
@@ -50,65 +52,16 @@ const praviAutore = stavke => {
 
 const style = document.createElement('style')
 style.textContent = `
-  ${stilPanela}
-  :host {
-    font: 16px system-ui, sans-serif;
-  }
-
-  #panel {
-    background: #fffdf8;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    max-height: 85%;
-    padding-bottom: var(--dno);
-    z-index: 1001;
-  }
-
-  #panel[hidden] {
-    display: none;
-  }
-
-  @media (min-width: 600px) {
-    #panel {
-      border-radius: 12px;
-      bottom: auto;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-      left: auto;
-      max-height: calc(100% - var(--visina-slajdera) - var(--dno) - 80px);
-      right: 10px;
-      top: calc(60px + var(--vrh));
-      width: 400px;
-    }
-  }
-
-  header, footer {
-    align-items: center;
-    display: flex;
-    flex: none;
-    justify-content: space-between;
-    padding: 4px 4px 4px 16px;
-  }
-
-  header {
-    border-bottom: 1px solid #e5ddd0;
-    font-weight: bold;
-  }
+  ${stilBocnogPanela}
 
   footer {
+    align-items: center;
     border-top: 1px solid #e5ddd0;
+    display: flex;
+    flex: none;
     gap: 8px;
+    justify-content: space-between;
     padding: 10px 16px;
-  }
-
-  #zatvori {
-    background: none;
-    border: none;
-    color: #555;
-    cursor: pointer;
-    font-size: 28px;
-    height: 44px;
-    width: 44px;
   }
 
   .grupe {
@@ -419,8 +372,8 @@ export default class Filteri extends HTMLElement {
 
   /** Korisnik traži nešto određeno. Isključivanje pojedinih opcija nije traženje, pa samo sklanja njihove spomenike. */
   trazi() {
-    const {autor, poseta, tip} = this.izbor
-    return autor.size > 0 || poseta.size > 0 || tip.size === 1
+    const {autor, poseta, tip, lokacija} = this.izbor
+    return autor.size > 0 || poseta.size > 0 || tip.size === 1 || (lokacija.has('priblizna') && !lokacija.has('tacna'))
   }
 
   naPocetku(kljuc) {

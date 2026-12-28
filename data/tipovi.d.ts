@@ -33,7 +33,7 @@ export interface Spomenik {
   /** mesto, „Grad (deo grada)“, npr. "Beograd (Banjica)" */
   mesto: string
   /** konkretan opis položaja ili adresa (npr. „Ispred osnovne škole“), na jeziku izvora; u prozoru spomenika samo uz `priblizno` */
-  adresa?: string
+  polozaj?: string
   /** domaći naziv, na jeziku i pismu države; bez poznatog imena samo vrsta („Spomenik“, „Spomen-ploča“) */
   naziv: string
   /** engleski naziv, samo kad se razlikuje od domaćeg; aplikacija ga preuzima samo na engleskom */

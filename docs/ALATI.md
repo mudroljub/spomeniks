@@ -19,6 +19,7 @@ Alati koji uvoze `zapis.py` takođe zahtevaju `node` na PATH-u: pri učitavanju 
 | `google_slike.mjs <izlaz.json>` | Za spomenike bez slike sa Google id-om pamti adresu glavne fotografije sa Google mapa. |
 | `bez_metapodataka.py`, `male_slike.py`, `slike_odnos.py` | Čišćenje metapodataka, male slike i odnos širine/visine; redosled i komande su u [skilu provere](../.claude/skills/spomenici-provera/SKILL.md#obrada-novih-slika). |
 | `naselja_osm.json` | Naselja iz OSM-a, za polje `mesto`. |
+| `server.py` | Lokalni server za razvoj bez automatskog osvežavanja (`npm start`). |
 | `snimi.mjs <izlaz.png> [js] [ms]` | Snimak aplikacije na ekranu telefona. |
 | `merenje.mjs [url]` | Brzina aplikacije na sporom telefonu i sporoj vezi. |
 | `pregledac.mjs` | Zajednički kod za upravljanje Chrome-om, za `snimi.mjs`, `merenje.mjs` i e2e testove. Chrome traži na uobičajenim mestima, a drugu putanju prima iz promenljive `CHROME`. |

@@ -116,8 +116,8 @@ const uvekVidljiv = marker => marker === izabran || stanice.has(marker.spomen.id
  */
 export const vanTure = marker => !uPretrazi && stanice.size > 0 && Boolean(dajNaziv()) && !stanice.has(marker.spomen.id)
 
-const vidljiv = marker => vanTure(marker) ? marker === izabran
-  : uPretrazi || mapa.getZoom() >= marker.najmanjiZum || uvekVidljiv(marker)
+const vidljiv = (marker, zum) => vanTure(marker) ? marker === izabran
+  : uPretrazi || zum >= marker.najmanjiZum || uvekVidljiv(marker)
 
 const najviseRasirenih = 30 // toliko rezultata pretrage stane na ekran telefona bez proređivanja
 
@@ -160,6 +160,20 @@ const bezMesta = (kandidati, zum) => {
   }))
 }
 
+/**
+ * Zum samo dodaje spomenike: približni bi pri uvećanju nestao čim mu se prikaže tačan sused,
+ * pa se skriven vraća ako je imao mesta na nekom manjem zumu.
+ */
+const zadrzani = (skriveni, kandidati, zum) => {
+  const ostaju = new Set()
+  for (let raniji = zum - 1; raniji >= mapa.getMinZoom() && ostaju.size < skriveni.size; raniji--) {
+    const tadasnji = kandidati.filter(marker => vidljiv(marker, raniji))
+    const tadaSkriveni = bezMesta(tadasnji, raniji)
+    tadasnji.forEach(marker => skriveni.has(marker) && !tadaSkriveni.has(marker) && ostaju.add(marker))
+  }
+  return ostaju
+}
+
 const najdaljiPomakTacnih = 48 // oko visine ikonice, da spomenik i dalje deluje na svom mestu
 
 /**
@@ -182,12 +196,12 @@ const jePriblizan = marker => Boolean(marker.spomen.priblizno)
  * Približni se sklanjaju tačnima, koji ostaju što bliže svom mestu.
  * @param {Map<any, any>} pomaciTacnih
  */
-const skloniPriblizne = (naEkranu, zum, pomaciTacnih, rasireno) => {
+const skloniPriblizne = (naEkranu, sklanjaSe, zum, pomaciTacnih, rasireno) => {
   const pomaci = new Map(pomaciTacnih)
   const raspored = new Raspored()
-  naEkranu.filter(marker => !jePriblizan(marker))
+  naEkranu.filter(marker => !sklanjaSe(marker))
     .forEach(marker => raspored.dodaj(pomeren(marker.okvirNaEkranu(zum, rasireno), pomaci.get(marker))))
-  naEkranu.filter(jePriblizan)
+  naEkranu.filter(sklanjaSe)
     .forEach(marker => pomaci.set(marker, raspored.pomeri(marker.okvirNaEkranu(zum, rasireno))))
   return pomaci
 }
@@ -195,7 +209,7 @@ const skloniPriblizne = (naEkranu, zum, pomaciTacnih, rasireno) => {
 const osvezi = () => {
   const granice = mapa.getBounds().pad(0.15)
   const zum = mapa.getZoom()
-  const dolazi = marker => vidljiv(marker) && granice.contains(marker.dajPoziciju())
+  const dolazi = marker => vidljiv(marker, zum) && granice.contains(marker.dajPoziciju())
   const naEkranu = []
   markeri.forEach(marker => {
     if (!dolazi(marker)) return ukloni(marker)
@@ -206,11 +220,15 @@ const osvezi = () => {
   const proredi = !rasireno && zum < zumSvih
   const sviPriblizni = !proredi || zum >= zumPribliznih
   const mesta = proredi ? [...naEkranu, ...iskljuceni.filter(dolazi)] : []
-  const skriveni = bezMesta(sviPriblizni ? mesta.filter(marker => !jePriblizan(marker)) : mesta, zum)
+  const kandidati = sviPriblizni ? mesta.filter(marker => !jePriblizan(marker)) : mesta
+  const skriveni = bezMesta(kandidati, zum)
+  const vraceni = zadrzani(skriveni, kandidati, zum)
+  vraceni.forEach(marker => skriveni.delete(marker))
   skriveni.forEach(ukloni)
   const vidljivi = naEkranu.filter(marker => !skriveni.has(marker))
   const pomaciTacnih = proredi ? new Map() : razmakniTacne(vidljivi.filter(marker => !jePriblizan(marker)), zum, rasireno)
-  const pomaci = sviPriblizni ? skloniPriblizne(vidljivi, zum, pomaciTacnih, rasireno) : pomaciTacnih
+  const sklanjaSe = sviPriblizni ? jePriblizan : marker => vraceni.has(marker)
+  const pomaci = skloniPriblizne(vidljivi, sklanjaSe, zum, pomaciTacnih, rasireno)
   vidljivi.forEach(marker => {
     marker.osvezi(zum, izabran, pomaci.get(marker), rasireno)
     sloj.addLayer(marker.element)

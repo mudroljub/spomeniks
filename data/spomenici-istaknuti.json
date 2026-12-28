@@ -33,9 +33,9 @@
 {"id":"jasenica","koordinate":{"lat":44.8031064,"lng":16.2583129},"mesto":"Jasenica","slikaOdnos":1.778,"naziv":"Muzej Podgrmeča i spomen-česma","stanje":"rusevine","vrsta":"muzej","istaknut":true,"drzava":"Bosnia and Herzegovina"},
 {"id":"prilep","koordinate":{"lat":41.3343038,"lng":21.5545342},"mesto":"Прилеп","slikaOdnos":1.498,"naziv":"Могила на непобедените","vrsta":"spomen-groblje","istaknut":true,"drzava":"Macedonia"},
 {"id":"glamoc","koordinate":{"lat":44.0723075,"lng":16.8205547},"mesto":"Glamoč","slikaOdnos":1.667,"naziv":"Spomenik Ivi Loli Ribaru","stanje":"ostecen","vrsta":"spomenik","istaknut":true,"drzava":"Bosnia and Herzegovina"},
-{"id":"sarajevo-vraca-park","koordinate":{"lat":43.8445717,"lng":18.3995365},"mesto":"Sarajevo","slikaOdnos":1.498,"naziv":"Spomen-park Vraca","vrsta":"spomen-park","istaknut":true,"drzava":"Bosnia and Herzegovina"},
-{"id":"landovica","koordinate":{"lat":42.254872,"lng":20.6819419},"mesto":"Landovica","slikaOdnos":1.556,"naziv":"Spomenik bratstvu i jedinstvu","stanje":"uklonjen","vrsta":"spomenik","istaknut":true,"drzava":"Kosovo"},
-{"id":"brstica","koordinate":{"lat":44.4034215,"lng":19.32149},"mesto":"Brštica","slikaOdnos":1.77,"naziv":"Spomen-kompleks Stolice","vrsta":"spomen-park","istaknut":true,"drzava":"Serbia"},
+{"id":"sarajevo-vraca-park","koordinate":{"lat":43.8445717,"lng":18.3995365},"mesto":"Sarajevo","slikaOdnos":1.498,"naziv":"Spomen-park Vraca","stanje":"ostecen","vrsta":"spomen-park","istaknut":true,"drzava":"Bosnia and Herzegovina"},
+{"id":"landovica","koordinate":{"lat":42.254872,"lng":20.6819419},"mesto":"Landovica","slikaOdnos":1.515,"naziv":"Spomenik bratstvu i jedinstvu","stanje":"uklonjen","vrsta":"spomenik","istaknut":true,"drzava":"Kosovo"},
+{"id":"brstica","koordinate":{"lat":44.4034215,"lng":19.32149},"mesto":"Brštica","slikaOdnos":1.333,"naziv":"Spomen-kompleks Stolice","vrsta":"spomen-park","istaknut":true,"drzava":"Serbia"},
 {"id":"makljen","koordinate":{"lat":43.8426414,"lng":17.5970958},"mesto":"Makljen","slikaOdnos":1.498,"naziv":"Spomenik bitke za ranjenike","stanje":"rusevine","vrsta":"spomenik","istaknut":true,"drzava":"Bosnia and Herzegovina"},
 {"id":"zabljak","koordinate":{"lat":43.1559809,"lng":19.1231266},"mesto":"Žabljak","slikaOdnos":1.333,"naziv":"Spomenik žrtvama fašizma","vrsta":"spomenik","istaknut":true,"drzava":"Montenegro"},
 {"id":"sajmiste","koordinate":{"lat":44.8127986,"lng":20.4456393},"mesto":"Beograd (Staro sajmište)","slikaOdnos":0.667,"naziv":"Spomenik žrtvama logora Sajmište","vrsta":"spomenik","istaknut":true,"drzava":"Serbia"},
@@ -61,7 +61,7 @@
 {"id":"belgrade","koordinate":{"lat":44.8107202,"lng":20.485441},"mesto":"Beograd","slikaOdnos":1.333,"naziv":"Groblje oslobodilaca Beograda","vrsta":"spomen-groblje","istaknut":true,"drzava":"Serbia"},
 {"id":"ljubljana-grobnica-narodnih-herojev","koordinate":{"lat":46.0515195,"lng":14.5005506},"mesto":"Ljubljana","slikaOdnos":1.498,"naziv":"Grobnica narodnih herojev","vrsta":"spomenik","istaknut":true,"drzava":"Slovenia"},
 {"id":"stip-partisan-s-necropolis","koordinate":{"lat":41.7385003,"lng":22.1987967},"mesto":"Штип","slikaOdnos":1.498,"naziv":"Меморијален комплекс на паднатите борци на Револуцијата","vrsta":"spomen-groblje","istaknut":true,"drzava":"Macedonia"},
-{"id":"sremska-mitrovitca","koordinate":{"lat":44.9769577,"lng":19.6032793},"mesto":"Sremska Mitrovica","slikaOdnos":1.77,"naziv":"Spomen-groblje","vrsta":"spomen-groblje","istaknut":true,"drzava":"Serbia"},
+{"id":"sremska-mitrovitca","koordinate":{"lat":44.9769577,"lng":19.6032793},"mesto":"Sremska Mitrovica","slikaOdnos":1.498,"naziv":"Spomen-groblje","vrsta":"spomen-groblje","istaknut":true,"drzava":"Serbia"},
 {"id":"avala","koordinate":{"lat":44.6887928,"lng":20.5140309},"mesto":"Avala","slikaOdnos":1.498,"naziv":"Spomenik sovjetskim ratnim veteranima","vrsta":"spomenik","istaknut":true,"drzava":"Serbia"},
 {"id":"vlasotince","koordinate":{"lat":42.9628693,"lng":22.132786},"mesto":"Vlasotince","slikaOdnos":1.498,"naziv":"Spomenik revolucionarnoj borbi","vrsta":"spomenik","istaknut":true,"drzava":"Serbia"},
 {"id":"veles","koordinate":{"lat":41.7233705,"lng":21.7893221},"mesto":"Велес","slikaOdnos":1.504,"naziv":"Спомен-костурница во Велес","vrsta":"spomenik","istaknut":true,"drzava":"Macedonia"},
@@ -74,5 +74,5 @@
 {"id":"prijepolje","koordinate":{"lat":43.3840126,"lng":19.6383964},"mesto":"Prijepolje","slikaOdnos":1.333,"naziv":"Spomenik Prijepoljskoj bici","vrsta":"statua","istaknut":true,"drzava":"Serbia"},
 {"id":"tito-square-in-velenje","koordinate":{"lat":46.3590607,"lng":15.1145418},"mesto":"Velenje (Titov trg)","slikaOdnos":1.498,"naziv":"Spomenik Titu","vrsta":"statua","istaknut":true,"drzava":"Slovenia"},
 {"id":"sarajevo-vjecna-vatra","koordinate":{"lat":43.8588115,"lng":18.4218717},"mesto":"Sarajevo","slikaOdnos":1.504,"naziv":"Vječna vatra","vrsta":"spomenik","istaknut":true,"drzava":"Bosnia and Herzegovina"},
-{"id":"novi-travnik","koordinate":{"lat":44.1963416,"lng":17.6910167},"mesto":"Novi Travnik","slikaOdnos":1.77,"naziv":"Nekropola žrtvama fašizma","vrsta":"spomen-groblje","istaknut":true,"drzava":"Bosnia and Herzegovina"}
+{"id":"novi-travnik","koordinate":{"lat":44.1963416,"lng":17.6910167},"mesto":"Novi Travnik","slikaOdnos":1.375,"naziv":"Nekropola žrtvama fašizma","vrsta":"spomen-groblje","istaknut":true,"drzava":"Bosnia and Herzegovina"}
 ]

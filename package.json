@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "python -I -B alati/server.py",
     "otisak": "node alati/otisak.mjs",
     "otisak:provera": "node alati/otisak.mjs --proveri",
     "test": "node testovi/pokreni.mjs",

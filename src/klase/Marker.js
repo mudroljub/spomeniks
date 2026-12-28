@@ -167,7 +167,7 @@ export default class Marker {
 
   okvirNaEkranu(zum, rasireno = false) {
     const razmera = this.razmeraNa(zum, rasireno)
-    const {x, y} = mapa.latLngToContainerPoint(this.dajPoziciju())
+    const {x, y} = mapa.project(this.dajPoziciju(), zum)
     const [dx, dy] = this.pomakNa(zum, rasireno).map(p => p * razmera)
     const sirina = this.izgled.sirina * razmera
     return {

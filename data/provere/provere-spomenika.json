@@ -55,6 +55,14 @@
       "napomena": "Upiti za Banjevce–Kašić i Matu Sunića nisu dali lociran karton NOB spomenika. Savremeni spomenik Borislavu Bakoviću kod crkve odnosi se na rat1990-ih i nije upotrebljen kao zamena. Dva naselja i dalje nisu razrešena užom adresom."
     }
   },
+  "baraci-spomenik-kod-grujica-jame": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "spojen sa postojećim spomenikom kod Baraća",
+      "napomena": "Popis Mrkonjić Grada i monografija Baraća potvrđuju isti spomenik kod Grujića jame. Ranija alternativna tačka bila je centroid sela iz kataloga. Zadržan je postojeći zapis Baraći na mapi, a godina pogibije u njegovom opisu ispravljena je na oktobar 1942. Položaj aktuelne tačke nije iznova meren."
+    }
+  },
   "bela-crkva-spomenik-na-zajednickoj-grobnici": {
     "proveraLokacije": {
       "datum": "2026-10-23",
@@ -357,6 +365,14 @@
       "izvor": "https://digitalizacija-zzsknis.rs/wp-content/uploads/2025/02/Memorijali_Leskovac.pdf",
       "ishod": "Pribli?na lokacija proverena; podno?je nije potvr?eno",
       "napomena": "Karton PDF278: stara ?kola/vrti? i fotografija biste. Kro?nje zaklanjaju postament; nije zamenjena ta?kom zgrade."
+    }
+  },
+  "brezovaca-spomenik-prvoj-akciji-igmanskog-partizan": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "precizirana lokacija male celine",
+      "napomena": "Odluka navodi dve različite memorijalne stavke u istom malom prostoru. Geometrija zajedničkog zaštićenog obuhvata daje odredište uz kosturnicu. Posebno podnožje obeliska nije mereno. Stari marker bio je oko 71 m severnije."
     }
   },
   "brvnik-spomenik-palim-borcima-i-zrtvama-fasisticko": {
@@ -1032,6 +1048,14 @@
       "izvor": "https://www.spomenicinob.info/bosanskakrupa",
       "ishod": "provereno",
       "napomena": "Wiki deo-0077: spomenik kod raskrsnice u Gudavcu, vidljiv u Street View i označen na karti iz 1975. Katalog ga vodi pod Donjom Suvajom; ispravljeno selo i tačka."
+    }
+  },
+  "hadzici-spomenik-andjelku-lazeticu": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "bez potvrđene tačke",
+      "napomena": "Terenski popis beleži 1983. i moguću ploču, bez adrese. Spisak Muzeja žrtava genocida potvrđuje identitet i mesto pogibije, ali ne locira obeležje."
     }
   },
   "idjos-bista-milivoja-omorca": {
@@ -2021,9 +2045,10 @@
   },
   "novi-grad-sarajevo-spomen-kosturnica": {
     "proveraLokacije": {
-      "datum": "2026-10-20",
-      "izvor": "spomenicinob.info i sačuvani Partisan Memorials Wiki; dopunske pretrage gde su dozvoljene",
-      "ishod": "Opis već dostupnog izvora izričito kaže da tačka možda predstavlja ruševinu zgrade, bez potvrde kosturnice; groblje bez slike nije dodatno istraživano na mreži."
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "potvrđena današnja kosturnica posle prenosa",
+      "napomena": "Mitropolija dokumentuje osvećenje nove kosturnice 7. septembra 2021, ekshumaciju 15. oktobra i polaganje ostataka 16. oktobra u porti Svetog Nikolaja. Septembarska fotografija pokazuje grobnicu neposredno uz crkvu. Fotografija natpisa na staroj kosturnici potvrđuje 1954. i obnovu 2007, a oktobarski snimak je pokazuje u Perivoju u vreme ekshumacije. Tihić daje Gradac i nekadašnje imanje Veljka Vasića. Tačan položaj i stanje stare građevine posle tog datuma ostaju otvoreni."
     }
   },
   "novi-kozarci-bista-ive-lole-ribara": {
@@ -2200,14 +2225,6 @@
       "ishod": "povučena nepotvrđena tačka",
       "razlog": "Nije potvrđeno zasebno groblje na ovoj tački; moguće je da je opis vezan za obližnje stratište Vrnograč-Poljice.; Nije potvrđeno zasebno groblje na ovoj tački; moguće je da je opis vezan za obližnje stratište Vrnograč-Poljice.",
       "izvestaj": "data/provere/odluke.json#spomenicinob-detaljno-3665-4103-2026-10-20"
-    }
-  },
-  "poljice-spomenik-palim-borcima-nor-a": {
-    "proveraLokacije": {
-      "datum": "2026-11-10",
-      "izvor": "data/provere/lociranje.json#lociranje-redom-53-2026-11-10",
-      "ishod": "bez-nove-potvrde",
-      "napomena": "Terenski popis potvrđuje delo i beleženje maja 2024. Nađena je imenovana bivša stanica Poljice u Poljicama Popovo; njen GPS ne određuje automatski spomenik 70 m severnije. Savremeni rezultati Petrovog Poljica odnose se na borce poginule 1995, drugi objekat."
     }
   },
   "ponikovica-bista-miodraga-milovanovica-luneta": {
@@ -2436,6 +2453,14 @@
       "ishod": "Katalog nema adresu ni fotografiju; dopunska pretraga nalazi istoimeno kulturno društvo, ali ne potvrđuje bistu na tački sela."
     }
   },
+  "rakovica-spomenik-napadu-na-aerodrom-rajlovac": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "precizniji trag; bez tačke",
+      "napomena": "Tihić (str. 333–334) razlikuje obelisk kod ulaza aerodroma, podignut 4. jula, i kameni kvadar na Raskršću u Stanjevcu, podignut 17. maja 1959. Današnji položaj i opstanak kvadra još nisu potvrđeni."
+    }
+  },
   "rijeka-spomenik-palim-borcima": {
     "proveraLokacije": {
       "datum": "2026-10-20",
@@ -2540,12 +2565,76 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 45.20317, \"lng\": 20.77501}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
+  "sarajevo-dzidzikovac-spomen-ploca-na-mjestu-radnic": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "ishod": "posveta van obuhvata mape",
+      "napomena": "Tihić (stavka 27, str. 321) beleži da ploča iz 1955. obeležava gradnju Radničkog doma 1911. Terenski popis navodi Alipašinu 11; KONS vodi zgradu Radničkog doma (Kinoteku) na Alipašinoj 19. Dokumentovana posveta je gradnja doma 1911."
+    }
+  },
+  "sarajevo-ferhadija-spomen-ploca-narodnom-heroju-ri": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "potvrđena tačka",
+      "napomena": "Stručni rad Lawlera navodi sačuvan reljef na današnjoj zgradi UNIQA i sliku iz januara 2020 (sl. 5b, str. 165 zbornika). Opština potvrđuje Obalu Kulina bana 19 i istu zgradu nekadašnjeg đačkog doma. Na OSM poligonu UNIQA upisan je broj 18; dokumentovana adresa ima prednost."
+    }
+  },
+  "sarajevo-grbavica-mala-partizanka": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
+      "ishod": "identifikovano obeležje, povratak na javnu površinu otvoren",
+      "napomena": "Mirha Šabanović (str. 218–219) opisuje i prikazuje kameni portret male partizanke u prednjem delu parka Ljupka Antunovića. Opštinski izvod iz septembra 2026. vodi je kao obeležje NOB-a u parku Boško Buha. Izveštaj iz marta 2026. potvrđuje pomeranje skulptura zbog gradilišta, ali ne navodi pojedinačne figure. Ni mesto posle radova ni javni pristup tom delu nisu potvrđeni."
+    }
+  },
   "sarajevo-grbavica-statua-boska-buhe": {
     "proveraLokacije": {
-      "datum": "2026-11-10",
-      "izvor": "data/provere/lociranje.json#lociranje-redom-53-2026-11-10",
-      "ishod": "bez-nove-potvrde",
-      "napomena": "Terenska evidencija izričito kaže da statua nije pronađena u martu 2017. Vest 6.3.2026. beleži pomeranje drugih skulptura u zoni gradilišta bivšeg Doma pionira; ne dokazuje povratak ove statue. Nema potvrde lokacije niti osnova za automatsko stanje uklonjen."
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
+      "ishod": "nova potvrda drugog portreta u istom parku",
+      "napomena": "Terenski popis iz 2017. nije našao statuu Boška Buhe. Foto-karton Mirhe Šabanović i opštinski tabelarni izvod identifikuju Malu partizanku. Izveštaj o izmeštanju ne nabraja figure poimence. Ova potvrda ne dokazuje položaj statue Boška Buhe niti opravdava njeno preimenovanje."
+    }
+  },
+  "sarajevo-kosevo-grobovi-partizanskih-boraca-i-zrta": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "približno odredište uz potvrđen deo groblja Lav",
+      "napomena": "Tihić opisuje glavnu grupu grobova ispod skulpture lava. Pokop potvrđuje identitet groblja, terenski popis beleži grobove u januaru 2020, a noviji izveštaj pominje oko 30 grobova boraca palih pri oslobođenju Sarajeva. Marker je orijentir kod skulpture, položaj pojedinačnih grobova treba proveriti po grobnim parcelama."
+    }
+  },
+  "sarajevo-kovacici-spomen-kosturnica-sa-posmrtnim-o": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
+      "ishod": "odvojene kosturnice potvrđene, identitet pojedinačne tačke otvoren",
+      "napomena": "Dokumentacija nominacije potvrđuje četiri obeležja žrtvama fašizma i veliku aškenasku kosturnicu za prenete ukope. Izjava komisije razlikuje posebno spomen-obeležje pored velike kosturnice, ali ga ne vezuje natpisom za dvadeset streljanih. Za identifikaciju i tačku traži se plan sa legendom ili fotografija natpisa."
+    }
+  },
+  "sarajevo-kovacici-spomen-ploca-na-mjestu-sastanaka": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "ishod": "potvrđena tačka",
+      "napomena": "Terenski popis (januar 2020) beleži novu ploču iz 1975. na istoj adresi kao onu iz 1951. OSM ucrtava zgradu na broju 20."
+    }
+  },
+  "sarajevo-logavina-spomen-ploca-ilegalnoj-stamparij": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "potvrđena istorijska fasada, današnji broj otvoren",
+      "napomena": "Tihić i vodič navode kuću Ismeta Šabića, nekada Porodice Foht 47. Dokumentovana je promena imena ulice u Čadordžinu, kao i prenos imena Porodice Foht na drugu ulicu. Povezivanje kućnog broja i dokaz novijeg opstanka ploče još nedostaju."
+    }
+  },
+  "sarajevo-marijin-dvor-spomen-ploca-odluci-kpj-o-po": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "ishod": "potvrđena tačka",
+      "napomena": "Terenski popis beleži ploču u septembru 2025. na adresi Kralja Tvrtka 8. OSM označava broj 8 na zgradi i na adresnoj tački. Memoar učesnika potvrđuje da je sastanak Mesnog komiteta 13. jula nastavljen u toj ulici."
     }
   },
   "sarajevo-pofalici-bista-vase-miskina-crnog-2": {
@@ -2556,20 +2645,60 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 43.8543857, \"lng\": 18.3877906}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
+  "sarajevo-pofalici-spomen-ploca-clanovima-pofalicko": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
+      "ishod": "potvrđena istorijska adresa, fasada otvorena",
+      "napomena": "Terenski popis razlikuje metalnu ploču kluba iz 1956. i granitnu ploču borcima i žrtvama iz 1957. Katastarski list i rasprava o budžetu povezuju adresu 16 sa nekadašnjim domom i prostorijama kluba. Potvrđen je isti kompleks, dok sada treba prepoznati kojem delu zgrade pripadaju ploče zbog nesaglasne numeracije."
+    }
+  },
+  "sarajevo-pofalici-spomen-ploca-marijanu-barunu": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
+      "ishod": "potvrđena istorijska adresa bez novog dokaza opstanka",
+      "napomena": "Ploča iz 1959. vezana je za Kolodvorsku 4 i terenskim obilaskom iz januara 2020. nije nađena. Opštinski izvodi za tu adresu potvrđuju biste, bez pomena ploče Marijanu Barunu. Položaj i stanje ostaju otvoreni."
+    }
+  },
+  "sarajevo-pofalici-spomen-ploca-narodnom-heroju-vas": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
+      "ishod": "reljef odvojen od potvrđenih bisti, bez dokaza opstanka",
+      "napomena": "Terenski popis opisuje bronzani portret iznad ploče u unutrašnjosti. Izvod za vijeće potvrđuje skupinu od pet obnovljenih bisti na Kolodvorskoj, ali ne daje novu potvrdu o ploči sa reljefom. Spoljašnja bista Vase Miskina i unutrašnji reljef su zasebni predmeti."
+    }
+  },
+  "sarajevo-pofalici-spomen-ploca-palim-borcima-i-zrt": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
+      "ishod": "potvrđena istorijska parcela, nesaglasna današnja numeracija",
+      "napomena": "Opštinski izvod iz 2026. navodi ploče NOR-a u Humskoj. Katastar iz 2009. vodi bivši Dom SSRN pod brojem 16; plan 145-17 daje parcelu 1859 kraj Orašačke, a drugi list vodi i 2197/2 pod istom adresom. Savremena karta i opštinski registar za susedne prostorije MZ navode broj 18. Tačka je i dalje orijentir dok se ne potvrdi isti zid."
+    }
+  },
+  "sarajevo-skenderija-spomen-ploca-osnivanju-prolete": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "ishod": "posveta van obuhvata mape",
+      "napomena": "Popis beleži ploču iz 1955. na Čobaniji 2, a društvo i njegova monografija daju 1905. kao godinu osnivanja. Članovi jesu učestvovali u NOB-u, ali dokumentovana posveta ove ploče je osnivanje društva."
+    }
+  },
   "sarajevo-stari-grad-groblje-hambina-carina": {
     "proveraLokacije": {
-      "datum": "2026-10-20",
-      "izvor": "https://www.spomenicinob.info/",
-      "ishod": "bez potvrđene tačke",
-      "napomena": "Wiki daje samo pretpostavljeno pojedinačno grobno mesto; postojeća tačka nije potvrda položaja tri partizanska groba.; Wiki daje samo pretpostavljeno pojedinačno grobno mesto; postojeća tačka nije potvrda položaja tri partizanska groba.; Naslov obuhvata konkretne grobove, ne celo muslimansko groblje."
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "spojen duplikat grobova na Hambinoj carini",
+      "napomena": "Isti predmet čine grobovi trojice boraca i ilegalaca na muslimanskom groblju Hambina carina. Zadržani su opis, nerešena tačka i ranija provera; položaj pojedinačnih grobova nije potvrđen."
     }
   },
   "sarajevo-stari-grad-spomen-grobnica": {
     "proveraLokacije": {
-      "datum": "2026-10-20",
-      "izvor": "https://www.spomenicinob.info/",
-      "ishod": "bez potvrđene tačke",
-      "napomena": "Wiki navodi vrlo verovatnu lokaciju, ne potvrđenu; generična grobnica bez slike ne dobija precizan marker.; Wiki navodi vrlo verovatnu lokaciju, ne potvrđenu; generična grobnica bez slike ne dobija precizan marker.; Identitet dva nepoznata borca i izvorni položaj."
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "spojen duplikat groba na Ravnama",
+      "napomena": "Terenski popis i već postojeći zapis daju dva nepoznata borca, Ravne, nekadašnji dom Unioninvesta i stanje u julu 2022. Stručni pregled navodi dom Unioninvesta kao jedan od više objekata na Trebeviću bez parcele. Zadržan je stariji zapis s opisom i kandidatom, a tačka ostaje nepotvrđena."
     }
   },
   "sarajevo-trg-oslobodjenja-bista-rodoljuba-colakovica": {
@@ -2588,12 +2717,52 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 43.85846, \"lng\": 18.42375}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
+  "sarajevo-trg-oslobodjenja-bista-vladimira-valtera": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "ishod": "potvrđena zgrada, pristup nije proveren",
+      "napomena": "Terenski popis beleži bistu u oktobru 2020. unutar Centralne banke, Maršala Tita 25; postoje i druge Valterove biste na mapi. Nabavka iz 2026. odnosi se na budući Muzej novca u prizemlju; nema potvrde da je bista u muzejskom prostoru ili vidljiva posetiocima."
+    }
+  },
+  "sarajevo-trg-oslobodjenja-spomen-ploca-odluci-kpj": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "ishod": "potvrđen opstanak ploče, pristup nije proveren",
+      "napomena": "Terenski popis beleži ploču u junu 2024. na prvom spratu Musale 5. Kantonalni registar potvrđuje stambenu zgradu 5–7. Nema potvrde da posetilac može da uđe; Čusto u starijem radu navodi broj 1, pa te adrese ne spajamo bez potvrde."
+    }
+  },
+  "sarajevo-trg-oslobodjenja-spomen-ploca-postanskim": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "ishod": "potvrđena tačka",
+      "napomena": "Tihić smešta ploču u aulu. Terenski popis beleži da je ploča u Glavnoj pošti u julu 2018, posle obnove zgrade. BH Pošta i sada navodi javnu poslovnicu na istoj adresi. Tačka vodi u tu zgradu."
+    }
+  },
   "sarajevo-vraca-grobnica-narodnih-heroja": {
     "proveraLokacije": {
-      "datum": "2026-10-23",
-      "izvor": "Sačuvani OSM/Wiki podaci i pojedinačni dokazi u lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji",
-      "ishod": "bez-nove-potvrde",
-      "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 43.844125, \"lng\": 18.398925}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "precizirana tačka",
+      "napomena": "Situacioni plan parka označava grobnicu brojem 8. Kružna kamena celina sa prizmom prepoznata je na snimku Esri World Imagery, između terasa i tvrđave. Upisan je centar kruga."
+    }
+  },
+  "sarajevo-vratnik-spomen-ploca-boravku-narodnog-her": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "potvrđena tačka",
+      "napomena": "Katalog opisuje uklesani portret na zidu vatrogasnog doma i navodi da je posvećen članu i rukovodiocu društva, a ne boravku na tom mestu. Opštinski popis potvrđuje isto delo na istoj zgradi."
+    }
+  },
+  "sarajevo-vratnik-spomen-ploca-ulasku-xvi-muslimans": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "potvrđena tačka",
+      "napomena": "Tihić opisuje raniju ploču na zidu kapije; opštinska objava iz 2017. potvrđuje ploču oslobodiocima kod iste kapije, a opštinski popis iz 2023. ponovo beleži obilježje. Tačka vodi do same kapi-kule."
     }
   },
   "sarbanovac-spomen-cesma-2": {
@@ -2911,6 +3080,14 @@
       "izvestaj": "docs/PROVERA_RUSENJA_HRVATSKA.md#provera-49-hrvatskih-unosa-2026-10-16"
     }
   },
+  "tarcin-spomenik-palim-bolnickim-radnicima": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "potvrđen opstanak; bez tačke",
+      "napomena": "Terenski popis navodi obilazak u februaru 2024. Hadžička toponimija sužava predeo Ragalj iznad Korče, ali ne pokazuje obeležje. Za marker je potrebna mikrolokacija ili trasiran prilaz."
+    }
+  },
   "teocak": {
     "proveraLokacije": {
       "datum": "2026-10-20",
@@ -2997,6 +3174,30 @@
       "izvor": "Sačuvani OSM/Wiki podaci i pojedinačni dokazi u lociranje.json#lociranje-prioriteti-2026-10-23-3-vazniji",
       "ishod": "bez-nove-potvrde",
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 44.536828, \"lng\": 18.687944}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [{\"naslov\": \"Tuzla - Slana Banja Memorial Complex\", \"tekst\": \"{{Spomenik Page Header\\n |  Spomenik Name = \\\"Slana Banja\\\" Memorial Complex\\n | Header Picture = Tuzla_Slana Banja01.jpg\\n}}\\n\\n= Basic Info =\\n{{Spomenik\\n |        Name = Monument to the brigades and the detachments who liberated Tuzla in 1943\\n |    Location = [[Tuzla]]\\n | Municipality = Tuzla\\n | Adm. Entity = Tuzla Canton\\n |     Country = Bosnia\\n |      Coords = 44.53858,18.68578\\n |       Image = 2021_Tuzla_SlanaBanja09.jpg\\n |        Size = 25 X 4.6 m\\n |    Material = Concrete\\n |       Style = Abstract\\n |   Condition = renovated\\n |    Designer = Ismet Mujezinović\\n |       Built = 1959\\n | Interesting = Medium\\n |   Reference = www.bastina.ba/index.php/19-zavod/vijesti-2014/228-memorijalni-kompleks-slana-banja\\n}}\\n== Notes ==\\n* Wikipedia captioned the picture on the site for [https://en.wikipedia.org/wiki/Tuzla Tuzla] as a WWII monument, but according to [http://en.tracesofwar.com/article/89267/Memorial-Involved-Army-Units.htm Traces of War], it is not WWII-related . According to [https://www.bastina.ba/index.php/19-zavod/vijesti-2014/228-memorijalni-kompleks-slana-banja a local site with info on the park], the wall is a monument to the brigades and the detachments that liberated Tuzla in 1943 and therefore WWII related. Anyway, it is an interesting design. There is no mention of a year on the monument, only plaques with the names of the \\\"brigades\\\".\\n* Modifications undertaken at numerous points, including 1968, 1969 and post-1995. Elements include: Communal grave; Plaque to commemorate 687 fallen fighters; 'Sloboda' monument; monument to the liberators of Tuzla, monument to Victims of Fascist Terror; monument to commemorate the 50th anniversary of the KPJ; Alley of Freedom. (https://www.spomenicinob.info/tuzla)\\n* Designers (probably of different objects: [[Ismet Mujezinović]], [[Dragiša Trifković]] and [[Pero Jelisić]]. (https://www.spomenicinob.info/tuzla)\\n* The monument has recently been renovated: the wall is painted white, and the mosaic has more colours\\n\\n<br><br>\\n\\n= Physical aspects: Objects, Style, Shape & Materials =\\n\\n== Objects ==\\n* According to the main source, in the park there is also a Partisan cemetery with 687 marble slabs ([https://frame.goglasi.com/frame?eid=83883294 pics of old postcard here] and [https://frame.goglasi.com/frame?eid=83919274 here]), [https://www.google.com/maps/@44.5368847,18.6880404,3a,37.5y,126.5h,99.95t/data=!3m8!1e1!3m6!1sAF1QipOpUh6FrsZD0fd3rnc9Y3EFfJVm0to8a2DVb-M!2e10!3e11!6shttps:%2F%2Flh5.googleusercontent.com%2Fp%2FAF1QipOpUh6FrsZD0fd3rnc9Y3EFfJVm0to8a2DVb-M%3Dw203-h100-k-no-pi-10-ya5.999995-ro-0-fo100!7i8192!8i4096 360 view of current situation and busts], [https://www.google.com/maps/@44.5368464,18.6884141,3a,75y,38.49h,109.95t/data=!3m8!1e1!3m6!1sAF1QipMahsz1NgZ1DdQDuexdTbr4X_RnhMO36NJntHRX!2e10!3e11!6shttps:%2F%2Flh5.googleusercontent.com%2Fp%2FAF1QipMahsz1NgZ1DdQDuexdTbr4X_RnhMO36NJntHRX%3Dw203-h100-k-no-pi-0-ya277-ro0-fo100!7i8192!8i4096 another 360 view] and [https://www.google.com/maps/@44.5369111,18.688842,3a,75y,32.58h,95.22t/data=!3m8!1e1!3m6!1sAF1QipPiizmsCxL9UzWBJGmTsW06C5Ys4OvDPXrmmYXB!2e10!3e11!6shttps:%2F%2Flh5.googleusercontent.com%2Fp%2FAF1QipPiizmsCxL9UzWBJGmTsW06C5Ys4OvDPXrmmYXB%3Dw203-h100-k-no-pi-20-ya76.99999-ro-0-fo100!7i7200!8i3600 one of the cemetery], a joint tomb to unknown fighters of the liberation of Tuzla in WWII, and two monuments to victims of fascist terror measuring 3.2 X 1.4 m. Unclear which object described is which element shown in the imagery\\n\\n{{Object Table\\n | Custom Caption = \\n | Table Rows =\\n{{Object Row\\n |           Image = Tuzla_Slana Banja01.jpg\\n |     Object Name = Main Object\\n |     Description = Sharply edged wall with plaques and a huge mosaic in front, both in red and white in 2016\\n |            Size = 25 X 4.6 m\\n |       Condition = renovated\\n |        Material = concrete\\n |           Notes = recently renovated and painted white\\n}}\\n{{Object Row\\n |           Image = Tuzla_Slana Banja02.jpg\\n |     Object Name = Mosaic\\n |     Description = Mosaic on the pavement in front of the wall\\n |            Size = ca. 30m2\\n |       Condition = renovated\\n |        Material = pavement\\n |           Notes = recently renovated in different colors\\n}}\\n{{Object Row\\n |           Image = 2021_Tuzla_SlanaBanja02.jpg\\n |     Object Name = Memorial Wall\\n |     Description = smaller wall to the right of the entrance\\n |            Size = 8 X 1.64 m\\n |       Condition = renovated\\n |        Material = marble\\n |           Notes = recently renovated, the bulletin board is supposed to be removed. In 2021 white-washed without any inscriptions or plaques\\n}}\\n{{Object Row\\n |           Image = 2021_Tuzla_SlanaBanja16.jpg\\n |     Object Name = Partisan cemetery\\n |     Description = 687 marble slabs\\n |            Size = ca. 40m2\\n |       Condition = fair\\n |        Material = Stone\\n |           Notes = \\n}}\\n{{Object Row\\n |           Image = 2021_Tuzla_SlanaBanja31.jpg\\n |     Object Name = 'Sloboda' monument\\n |     Description = Grey stone slab with a relief showing humanoid figures and war scenes\\n |            Size = ca. 4m tall\\n |       Condition = fair\\n |        Material = Stone\\n |           Notes = \\n}}\\n{{Object Row\\n |           Image = 2021_Tuzla_SlanaBanja26.jpg\\n |     Object Name = Communal grave\\n |     Description = Semi-circular low wall of grey cemented stones with a grey plaque engraved in black\\n |            Size = ca. 5m2\\n |       Condition = Good\\n |        Material = Stone\\n |           Notes = \\n}}\\n{{Object Row\\n |           Image = 2021_Tuzla_SlanaBanja35.jpg\\n |     Object Name = Monument to the Liberators of Tuzla\\n |     Description = Roughly hewn triangular rock with inscription in black\\n |            Size = ca. 1m tall\\n |       Condition = Good\\n |        Material = Stone\\n |           Notes = \\n}}\\n{{Object Row\\n |           Image = 2021_Tuzla_SlanaBanja23.jpg\\n |     Object Name = Monument to Victims of Fascist Terror\\n |     Description = Two grey stone slabs with three black plaques engraved with the names of the victims, placed upon a smaller foot\\n |            Size = 3.2 X 1.4 m\\n |       Condition = Fair\\n |        Material = Stone\\n |           Notes = \\n}}\\n{{Object Row\\n |           Image = 2021_Tuzla_SlanaBanja10.jpg\\n |     Object Name = Monument to commemorate the 50th anniversary of the KPJ\\n |     Description = Roughly hewn white-washed rock with bronze ornament and lettering\\n |            Size = ca. 1.5m\\n |       Condition = Fair\\n |        Material = Stone\\n |           Notes = Corner slightly damaged and repaired\\n}}\\n{{Object Row\\n |           Image = 2021_Tuzla_SlanaBanja42.jpg\\n |     Object Name = Alley of Freedom with Busts\\n |     Description = Several busts of national heroes\\n |            Size = ca. 1.5m tall each\\n |       Condition = good\\n |        Material = Stone\\n |           Notes = \\n}}\\n}}\\n\\n== Style & Shape ==\\n\\n== Materials ==\\n\\n{{Material List\\n |Caption=Materials of {{PAGENAME}}\\n | Concrete\\n | Stone Tiles\\n | Marble\\n}}\\n\\n= Location & Directions =\\n{{Location\\n |        Latitude = 44.53858\\n |       Longitude = 18.68578\\n |      Directions = Close to the city center, in the memorial park. However, the busstation is ca. 30 min walk from the center of town. Buses do stop near the center though.\\n |      Gmap Notes = Marked on 1 1975 map. Googlemaps clearly shows the site, and marks the \\\"newer\\\" Memorials. Streetview shows the monument, but it has obviously been \\\"renovated' since I visited it: the monument has been painted white, and the mosaic is more colourful\\n | Streetview Link = https://www.google.com/maps/@44.5383771,18.6855797,3a,75y,57.23h,73.96t/data=!3m7!1e1!3m5!1sAF1QipMR2sgQzCj2Jch_TAmIHm9-tQoggI-xWOXg4rs7!2e10!3e11!7i7200!8i3600\\n |  Seperate Entry = \\n | Other Map Links = https://www.topografskakarta.com/jugo/download/srb_25/tuzla_12/tz_12.html\\n | Other Map Notes = 1975 map\\n}}\\n\\n= History and Background =\\n\\n== Commemoration ==\\n* Wikipedia captioned the picture on the site for [https://en.wikipedia.org/wiki/Tuzla Tuzla] as a WWII monument, but according to [http://en.tracesofwar.com/article/89267/Memorial-Involved-Army-Units.htm Traces of War], it is not WWII-related . According to [https://www.bastina.ba/index.php/19-zavod/vijesti-2014/228-memorijalni-kompleks-slana-banja a local site with info on the park], the wall is a monument to the [[Partisan Brigades in Bosnia|brigades]] and the [[Partisan Detachments]] that liberated Tuzla in 1943 and therefore WWII related. Anyway, it is an interesting design. There is no mention of a year on the monument, only plaques with the names of the \\\"brigades\\\".\\n* According to the main source, in the park there is also a Partisan cemetery with 687 marble slabs, a joint tomb to unknown fighters of the liberation of Tuzla in WWII, and two monuments to victims of fascist terror measuring 3.2 X 1.4 m\\n\\n== Design, build and condition ==\\n\\n{{Condition Table\\n | Custom Caption = \\n | Table Rows =\\n{{Condition Row\\n |   Year = 1959\\n |   Date = \\n |  Event = built\\n |  Notes = \\n}}\\n{{Condition Row\\n |   Year = 1968\\n |   Date = \\n |  Event = Modifications and alterations\\n |  Notes = Elements added?\\n}}\\n{{Condition Row\\n |   Year = 1969\\n |   Date = \\n |  Event = Modifications and alterations\\n |  Notes = Elements added?\\n}}\\n{{Condition Row\\n |   Year = Post-1995\\n |   Date = \\n |  Event = Modifications and alterations\\n |  Notes = Elements added?\\n}}\\n{{Condition Row\\n |   Year = between 2015 and 2018\\n |   Date = \\n |  Event = Repainted in a different colour scheme\\n |  Notes = \\n}}\\n}}\\n\\n= Gallery =\\n* External Links to pics:\\n** [https://www.facebook.com/188327324551151/photos/a.188527267864490/188527721197778/ fb historical pic]\\n** [https://www.facebook.com/188327324551151/photos/a.188527267864490/425746527475895/ fb historical pic]\\n** [https://www.facebook.com/188327324551151/photos/a.188541037863113/254443604606189/ fb historical pic]\\n** [https://www.facebook.com/188327324551151/photos/a.188541037863113/256034037780479/ fb historical pic]\\n** [https://bastina.ba/wp-content/uploads/2014/04/SDC13151.JPG bastina.ba 2014]\\n** [https://bastina.ba/wp-content/uploads/2014/04/SDC13150.JPG bastina.ba 2014]\\n** [https://bastina.ba/wp-content/uploads/2014/04/SDC13169.JPG bastina.ba 2014]\\n** [https://bastina.ba/wp-content/uploads/2014/04/SDC13170.JPG bastina.ba 2014]\\n** [https://bastina.ba/wp-content/uploads/2014/04/SDC13175.JPG bastina.ba 2014]\\n** [https://i.imgur.com/TWh6OZs.jpeg Spomenik Database Map]\\n** [https://www.facebook.com/photo/?fbid=451186335630405&set=pcb.2596539653749406 fb 2019]\\n** [https://www.facebook.com/photo?fbid=451186388963733&set=pcb.2596539653749406 fb 2019]\\n** [https://www.facebook.com/photo?fbid=451186475630391&set=pcb.2596539653749406 fb 2019]\\n** [https://www.facebook.com/photo?fbid=451186435630395&set=pcb.2596539653749406 fb 2019]\\n** [https://www.facebook.com/photo?fbid=10229398786809496&set=gm.8770241616379148&idorvanity=129383347131728 fb 2023] - reconstruction of text\\n* Commons\\n[[File:Tuzla Massacre memorial complex.jpg|200px]]\\n\\n\\n{{Gallery\\n | Custom Caption = Memorial Slana Banja 2021\\n | Table Rows =\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja01.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja02.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja03.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja04.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja05.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja06.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja08.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja07.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja09.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja10.jpg\\n |    Caption 2 = \\n |      Image 3 = \\n |    Caption 3 = \\n |      Image 4 = \\n |    Caption 4 = \\n}}\\n}}\\n\\n\\n{{Gallery\\n | Custom Caption = Slana Banja 2015\\n | Table Rows =\\n{{Image Row\\n |      Image 1 = Tuzla_Slana Banja01.jpg\\n |    Caption 1 = \\n |      Image 2 = Tuzla_Slana Banja02.jpg\\n |    Caption 2 = \\n |      Image 3 = Tuzla_Slana Banja03.jpg\\n |    Caption 3 = \\n |      Image 4 = Tuzla_Slana Banja04.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = Tuzla_Slana Banja08.jpg\\n |    Caption 1 = \\n |      Image 2 = Tuzla_Slana Banja05.jpg\\n |    Caption 2 = Monument to recent war\\n |      Image 3 = Tuzla_Slana Banja06.jpg\\n |    Caption 3 = Monument to recent war\\n |      Image 4 = Tuzla_Slana Banja07.jpg\\n |    Caption 4 = Monument to recent war\\n}}\\n}}\\n\\n\\n{{Gallery\\n | Custom Caption = Partisan Cemetery, busts & memorials\\n | Table Rows =\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja35.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja32.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja30.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja26.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja23.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja24.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja27.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja28.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja34.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja31.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja29.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja14.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja11.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja12.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja13.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja15.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja16.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja17.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja18.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja19.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja20.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja21.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja22.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja25.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja33.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja36.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja37.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja38.jpg\\n |    Caption 4 = \\n}}\\n{{Image Row\\n |      Image 1 = 2021_Tuzla_SlanaBanja39.jpg\\n |    Caption 1 = \\n |      Image 2 = 2021_Tuzla_SlanaBanja40.jpg\\n |    Caption 2 = \\n |      Image 3 = 2021_Tuzla_SlanaBanja41.jpg\\n |    Caption 3 = \\n |      Image 4 = 2021_Tuzla_SlanaBanja42.jpg\\n |    Caption 4 = \\n}}\\n}}\\n\\n= References, links & furter reading =\\n* [[:Special:Whatlinkshere/{{PAGENAME}}|Links to this page]]\\n* https://bastina.ba/memorijalni-kompleks-slana-banja\\n* http://en.tracesofwar.com/article/89267/Memorial-Involved-Army-Units.htm\\n* http://en.tracesofwar.com/article/89266/Bosnian-War-Memorial-Tuzla.htm\\n* https://www.spomenicinob.info/tuzla\\n* https://www.facebook.com/groups/129383347131728/posts/2596539653749406/\\n* [https://www.facebook.com/edvin.kuc/posts/pfbid0roBcq69DDizrZ3v54JQRNe9uogdk23bGUQQKsQWodTDSQcsD2JksJ4KEAm9se6A6l fb 2022]\\n* https://www.spomenikdatabase.org/map-directory\", \"koordinate\": {\"lat\": 44.53858, \"lng\": 18.68578}, \"fajl\": \"https://www.xiwl.com/w/index.php/Tuzla_-_Slana_Banja_Memorial_Complex\", \"metara\": 260, \"zajednickeOsnove\": [\"banja\", \"slana\"]}], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
+    }
+  },
+  "trnovo-spomen-ploca-bataljonu-ranko-divljan": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "potvrđen istorijski kontekst, bez tačke",
+      "napomena": "Terenski popis daje 1965. bez adrese i podataka o opstanku. Ratni izveštaj vezuje omladinsku četu bataljona za Trnovo, ali ne daje kuću ili lokaciju same ploče."
+    }
+  },
+  "trnovo-spomen-ploca-kuci-narodnog-heroja-borise-ko": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "potvrđena lokacija policijske stanice",
+      "napomena": "Terenski popis ploču iz 1949. vodi kao postojeću kod policijske stanice u Trnovu (RS), uz staru adresu Jahorinskog partizanskog odreda 4. OSM označava stanicu na broju 105, a druga karta potvrđuje istu zgradu. Na terenskom popisu nema datuma ni podatka o tačnoj strani zgrade."
+    }
+  },
+  "trnovo-spomen-ploca-kuci-u-kojoj-su-se-borci-odmar": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "potvrđena lokacija zgrade opštine",
+      "napomena": "Terenski popis ploču iz 1972. vodi kao postojeću na lokaciji zgrade Opštine Trnovo (RS); navodi i staru adresu Jahorinskog partizanskog odreda 54. Opština i javna nabavka potvrđuju zgradu u Trnovskog bataljona 86, koju OSM locira. Vreme terenskog popisa i tačan zid nisu navedeni."
     }
   },
   "trojvrh-spomenicko-mjesto": {
@@ -3102,6 +3303,14 @@
       "izvor": "data/provere/lociranje.json#lociranje-redom-53-2026-11-10",
       "ishod": "bez-nove-potvrde",
       "napomena": "Terenski popis daje novi uži trag Stanovići, uz glavni put, i razlikuje spomenik iz1963 od groblja u Puharinama. Izvor navodi još jednog nepoznatog koautora; nije izmišljen. Bez uparene karte platoa nema tačke."
+    }
+  },
+  "veliko-polje-igman-spomen-piramida-na-mjestu-smrti": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "ishod": "potvrđena tačka",
+      "napomena": "Središte malog četvorougla koji odluka posebno navodi za piramidu; konverzija iz MGI 1901 / Balkans zone 6 (EPSG:3908). Ispravka u 92/15 menja samo katastarski navod na k.č. 1639, bez izmene koordinata. Terenski popis navodi obnovu 2023. Dva druga obeležja na Velikom polju udaljena su više od 300 m od te tačke."
     }
   },
   "vezicevo-spomen-cesma": {
@@ -3320,6 +3529,14 @@
       "izvor": "data/provere/lociranje.json#lociranje-redom-53-2026-11-10",
       "ishod": "potvrdjena-tacka-objekta",
       "napomena": "Stručni rad Wandering Monuments of Zenica (2024/2025), str.194 i sl.5, potvrđuje prenetu statuu u parku pred direkcijom. Spomenik Database daje tačku upravo tog memorijalnog parka 44°12′44.2″,17°54′28.4″ i navodi Hasana Brkića. Prihvaćena locirana određena celina, ne izmereno podnožje. Nije korišćen stari Metalurški institut."
+    }
+  },
+  "zovik-spomen-ploca-prvom-oruzanom-napadu-igmanskog": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "ishod": "potvrđen trag stare pruge, bez potvrde ploče",
+      "napomena": "Katalog vezuje ploču iz 1982. za ostatke starog železničkog mosta. Derviš Jasika dokumentuje uskotračnu prugu u Donjem Zoviku kod Krupe; dostupna fotografija pruge ne pokazuje koje ostatke nosi popis niti sadašnje stanje ploče."
     }
   },
   "zrenjanin-bista-zarka-turinskog": {

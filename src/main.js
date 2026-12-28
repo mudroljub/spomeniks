@@ -213,7 +213,7 @@ ucitajSpomenike('data/spomenici-istaknuti.json')
     sveStavke = prve
     spremni = true
     osveziRutu()
-    pretraga = document.body.appendChild(new Pretraga(prve, render))
+    pretraga = document.body.appendChild(new Pretraga(prve, render, () => ucitajDodatak('data/van-mape/bez_lokacije.json', [])))
     const otvoren = otvoriIzLinka(prve)
     requestAnimationFrame(javiPrvoCrtanje)
     posleCrtanja().then(javiCrtanje)

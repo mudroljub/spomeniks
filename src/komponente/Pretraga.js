@@ -1,5 +1,6 @@
 // @ts-check
 import Filteri from './Filteri.js'
+import SpisakBezLokacije from './SpisakBezLokacije.js'
 import {mapa} from '../klase/mapa.js'
 import {naziviIzOpisa, normalizuj} from '../utils/helpers.js'
 import {t, domaciNazivDrzave} from '../utils/jezik.js'
@@ -157,12 +158,20 @@ const praviTekst = spomenik => normalizuj([
 ].join(' '))
 
 export default class Pretraga extends HTMLElement {
-  constructor(stavke, callback) {
+  /**
+   * @param {any[]} stavke
+   * @param {Function} callback
+   * @param {() => Promise<any[]>} ucitajBezLokacije spomenici koji ne mogu na mapu; preuzimaju se tek kad korisnik otvori filtere
+   */
+  constructor(stavke, callback, ucitajBezLokacije) {
     super()
     this.stavke = stavke
     this.tekstovi = new Map()
     this.callback = callback
     this.filtrirano = stavke
+    this.ucitajBezLokacije = ucitajBezLokacije
+    this.bezLokacije = []
+    this.filtriranoBezLokacije = []
 
     this.polje = document.createElement('input')
     this.polje.id = 'pretraga'
@@ -179,15 +188,23 @@ export default class Pretraga extends HTMLElement {
 
     this.rezultat = document.createElement('div')
     this.rezultat.className = 'rezultat'
-    this.rezultat.innerHTML = `<span><span class="broj"></span><button>${t('obrisi')}</button></span>`
-    this.rezultat.querySelector('button').addEventListener('click', () => this.ponisti())
+    this.rezultat.innerHTML = `<span><span class="broj"></span><button class="bez-lokacije"></button><button class="obrisi">${t('obrisi')}</button></span>`
+    this.rezultat.querySelector('.obrisi').addEventListener('click', () => this.ponisti())
+    this.rezultat.querySelector('.bez-lokacije').addEventListener('click', () => this.otvoriSpisak())
 
+    this.spisak = document.body.appendChild(new SpisakBezLokacije())
     this.filteri = document.body.appendChild(new Filteri(stavke))
     this.filteri.addEventListener('promena', () => this.pretrazi())
     // filteri menjaju samo koje se ikonice vide; do rezultata van ekrana vodi Enter u polju
-    this.filteri.addEventListener('potvrda', () => this.obradiOdlozeno())
+    this.filteri.addEventListener('potvrda', () => {
+      this.obradiOdlozeno()
+      if (this.saBezLokacije()) this.otvoriSpisak()
+    })
 
-    this.dugme.addEventListener('click', () => this.filteri.otvori())
+    this.dugme.addEventListener('click', () => {
+      this.filteri.otvori()
+      this.preuzmiBezLokacije()
+    })
     this.polje.addEventListener('input', () => {
       clearTimeout(this.odlozena)
       this.odlozena = setTimeout(() => this.pretrazi(), odlaganjePretrage)
@@ -219,6 +236,24 @@ export default class Pretraga extends HTMLElement {
     this.pretrazi()
   }
 
+  // neuspelo preuzimanje se ponavlja pri sledećem otvaranju filtera
+  async preuzmiBezLokacije() {
+    if (this.bezLokacije.length || this.preuzima) return
+    this.preuzima = true
+    // poneka stavka ima nepotvrđenu tačku, ali se do potvrde ne prikazuje na mapi
+    this.bezLokacije = (await this.ucitajBezLokacije()).map(({koordinate, ...spomenik}) => ({spomenik}))
+    this.preuzima = false
+    this.pretrazi()
+  }
+
+  saBezLokacije() {
+    return this.filteri.izbor.lokacija.has('bez')
+  }
+
+  otvoriSpisak() {
+    this.spisak.otvori(this.filtriranoBezLokacije.map(({spomenik}) => spomenik))
+  }
+
   // prikaz bez ijedne izmene filtera
   zapamtiPocetne() {
     this.pocetne = this.stavke.filter(({spomenik}) => this.filteri.odgovara(spomenik))
@@ -245,11 +280,16 @@ export default class Pretraga extends HTMLElement {
   pretrazi() {
     clearTimeout(this.odlozena)
     this.odlozena = undefined
+    this.spisak.zatvori()
     const unos = normalizuj(this.polje.value)
     const fraza = unos.length >= najmanjeSlova ? unos : ''
-    const pronadjeno = fraza ? this.stavke.filter(stavka => this.tekst(stavka).includes(fraza)) : this.stavke
-    this.filteri.postaviOsnovu(pronadjeno, Boolean(fraza))
-    this.filtrirano = pronadjeno.filter(({spomenik}) => this.filteri.uRezultatu(spomenik))
+    const nadji = stavke => fraza ? stavke.filter(stavka => this.tekst(stavka).includes(fraza)) : stavke
+    const pronadjeno = nadji(this.stavke)
+    const pronadjenoBezLokacije = nadji(this.bezLokacije)
+    this.filteri.postaviOsnovu([...pronadjeno, ...pronadjenoBezLokacije], Boolean(fraza))
+    const uRezultatu = ({spomenik}) => this.filteri.uRezultatu(spomenik)
+    this.filtrirano = pronadjeno.filter(uRezultatu)
+    this.filtriranoBezLokacije = pronadjenoBezLokacije.filter(uRezultatu)
     this.osveziPrikaz(this.filtrirano.length < this.pocetne.length)
     const trazi = Boolean(fraza) || this.filteri.trazi()
     const prikazane = new Set(this.filtrirano)
@@ -296,7 +336,12 @@ export default class Pretraga extends HTMLElement {
     const broj = this.dugme.querySelector('.broj-filtera')
     broj.hidden = !aktivnih
     broj.textContent = String(aktivnih)
-    this.rezultat.hidden = !suzeno
+    const bezLokacije = this.saBezLokacije()
+    this.rezultat.hidden = !suzeno && !bezLokacije
+    this.rezultat.querySelector('.broj').hidden = !suzeno
+    const dugmeSpiska = this.rezultat.querySelector('.bez-lokacije')
+    dugmeSpiska.hidden = !bezLokacije
+    dugmeSpiska.textContent = `${t('bezLokacije')}: ${this.filtriranoBezLokacije.length}`
     this.rezultat.querySelector('.broj').textContent = t('nadjeno', this.filtrirano.length, this.stavke.length)
   }
 }

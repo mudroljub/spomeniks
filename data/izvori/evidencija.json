@@ -2609,8 +2609,19 @@
   {
     "grupa": "Gradovi sa okolinom",
     "naziv": "Sarajevo",
-    "status": "zatvoreno",
-    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+    "status": "delimično",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons iscrpljeni u prethodnom prolazu. Pregledano 20 stavki Tihićevog kataloga i deset konkretnih predmeta iz grada i bliže okoline; uključeni opštinski popis Starog Grada i odluka KONS-a o Igmanskom maršu. Druga tura obuhvatila još deset zapisa i registre Novog Sarajeva; na mapu je dodato pet ploča. Treća tura proverila je deset predmeta, od kojih su četiri dobila odredište na mapi, a tri duplikata su spojena. Izvorna provera u Novom Sarajevu razjasnila je tri neodređena predmeta iz registra imovine i potvrdila identitet Male partizanke.",
+    "ostaje": "Preostale stavke Tihićevog kataloga, pojedinačni opštinski i stručni kartoni te noviji dokazi o stanju i pristupu.",
+    "dokazi": [
+      "lociranje.json#sarajevo-tihic-proba-20-2026-12-28",
+      "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "odluke.json#sarajevo-i-okolina-dopuna-2026-12-28",
+      "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "odluke.json#sarajevo-druga-dopuna-2026-12-28",
+      "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
+      "odluke.json#sarajevo-treca-dopuna-2026-12-28",
+      "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28"
+    ]
   },
   {
     "grupa": "Gradovi sa okolinom",
@@ -3463,6 +3474,135 @@
     ],
     "dokazi": [
       "odluke.json#autori-biografije-vajara-2026-12-26"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Sarajevo",
+    "naziv": "Smail Tihić, Kataloški pregled spomen-obilježja grada Sarajeva (1974)",
+    "status": "delimično",
+    "obradjeno": "Proba od 20 stavki iz grupa ploča i obeliska; dopune i razlike su upisane uz postojeće zapise.",
+    "ostaje": "Ostatak ploča i obeliska, biste, grobnice i kosturnice. Za lokaciju i stanje istorijski opis upariti sa novijim dokazima.",
+    "linkovi": [
+      {
+        "naziv": "Muzej Sarajeva, javni PDF",
+        "url": "https://www.muzejsarajeva.ba/wp-content/uploads/2025/11/Prilozi-4-Smail-Tihic.pdf"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#sarajevo-tihic-proba-20-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Sarajevo i Igman",
+    "naziv": "KONS, grupa spomenika Igmanskom maršu (67/15 i 92/15)",
+    "status": "delimično",
+    "obradjeno": "Pročitana odluka za deset obeležja i ispravka za piramidu. Poređene koordinate za Vogošću, Gubavac, Osjek i Veliko polje; primenjeni dokazi za piramidu i zajedničku malu celinu na Brezovači.",
+    "ostaje": "Pojedinačna provera dva druga obeležja na Velikom polju i detalja uz dokumentovane položaje; ne pripisivati službeni obuhvat pogrešnom predmetu.",
+    "linkovi": [
+      {
+        "naziv": "Odluka 67/15",
+        "url": "https://www.sluzbenilist.ba/page/akt/SSbha6rRibM%3D"
+      },
+      {
+        "naziv": "Ispravka 92/15",
+        "url": "https://www.sluzbenilist.ba/page/akt/d55AV9FvT54%3D"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28",
+      "odluke.json#sarajevo-i-okolina-dopuna-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Sarajevo",
+    "naziv": "Općina Novo Sarajevo, Registar kulturnih objekata i spomenika (2023)",
+    "status": "delimično",
+    "obradjeno": "U registru imovine prepoznati Vraca, Historijski muzej, Titova statua, spomenik železničarima i ploča na zgradi MZ Donji Pofalići. Dve ploče i kućni broj potvrđuju terenski popis i registar poslovnih prostora. Proverom novijeg opštinskog izvoda utvrđeno je da se obeležja kod Veterinarskog fakulteta, pošte Malta i ploča u Velešićima 80 odnose na rat 1992–1995.",
+    "ostaje": "Pojedinačni kartoni i fotografije za stavke Drugog svetskog rata gde izvodi ne daju položaj ili današnje stanje.",
+    "linkovi": [
+      {
+        "naziv": "Opštinski registar kulturnih objekata i spomenika",
+        "url": "https://novosarajevo.ba/userfiles/doc/files/3_11_2023/9.pdf#page=2"
+      },
+      {
+        "naziv": "Registar poslovnih prostora (2025)",
+        "url": "https://novosarajevo.ba/userfiles/doc/files/files/23/Registar%20poslovnih%20prostora-15_08_2025.pdf#page=5"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#sarajevo-i-okolina-lociranje-drugi-2026-12-28",
+      "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Sarajevo",
+    "naziv": "Mitropolija dabrobosanska, osvećenje i prenos kosturnice u Reljevu (2021)",
+    "status": "zatvoreno",
+    "obradjeno": "Pročitana oba izveštaja i pregledane fotografije stare i nove kosturnice. Potvrđeni osvećenje i prenos ostataka 2021. godine.",
+    "linkovi": [
+      {
+        "naziv": "Osvećenje nove kosturnice",
+        "url": "https://www.mitropolijadabrobosanska.org/vijest1920.html"
+      },
+      {
+        "naziv": "Ekshumacija i ponovna sahrana",
+        "url": "https://www.mitropolijadabrobosanska.org/vijest1947.html"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
+    "naziv": "Goražde",
+    "status": "delimično",
+    "obradjeno": "spomenicinob.info, OSM, Commons, Google mape i lokalni sajtovi.",
+    "ostaje": "Stranice Partisan Memorials Wiki za Potrkušu, Vitkoviće, Ilovaču i Ustikolinu, kad sajt ponovo bude dostupan; fotografije biste Alije Hodžića i obeležja na mostu.",
+    "dokazi": [
+      "odluke.json#dopuna-gorazde-i-okolina-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Sarajevo",
+    "naziv": "Novo Sarajevo, Informacija o stanju spomen-obilježja (septembar 2026)",
+    "status": "delimično",
+    "obradjeno": "Pregledana tabela od 44 stavke iz izvoda materijala za 16. sednicu Općinskog vijeća, tačka 12. Upareni kartoni za Humsku, Kolodvorsku i park Boško Buha; tri neodređene stavke registra imovine iz 2023. razjašnjene prema posveti i periodu.",
+    "ostaje": "Izvorni opštinski prilog od 12 strana i pojedinačne evidencije stanja, naročito saglasnost i potvrda ponovnog postavljanja kamenih skulptura kod Dječije kuće.",
+    "linkovi": [
+      {
+        "naziv": "Objavljeni izvod materijala za vijeće sa tabelom",
+        "url": "https://www.prijavi-problem.ba/novo-sarajevo/vijece/informacija-o-stanju-spomen-obiljezja-novo-sarajevo"
+      },
+      {
+        "naziv": "Registar kulturnih objekata i spomenika (2023)",
+        "url": "https://novosarajevo.ba/userfiles/doc/files/3_11_2023/9.pdf#page=2"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "BiH — Sarajevo",
+    "naziv": "Novo Sarajevo I, katastarski prilozi za Dom SSRN u Humskoj 16 (2009)",
+    "status": "delimično",
+    "obradjeno": "Pregledani planovi 125-12 i 145-17. Katastar potvrđuje više parcela nekadašnjeg doma i vezu Humske 16 sa parcelom 1859 kod Orašačke.",
+    "ostaje": "Potvrditi sadašnju fasadu sa pločama, po fotografiji ili kartonu objekta, zbog nesaglasne numeracije i više parcela.",
+    "linkovi": [
+      {
+        "naziv": "Sken opštinskog katastra, OHR",
+        "url": "https://www.ohr.int/stateproperty/DOCS/NOVO-SARAJEVO/10.pdf#page=4"
+      }
+    ],
+    "dokazi": [
+      "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28"
     ]
   }
 ]

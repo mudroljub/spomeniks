@@ -8,11 +8,12 @@ test('izvorna važnost počinje od jedan i daje jedinstvene uzastopne prioritete
   assert.deepEqual(nivoiVaznosti.map(v => vaznostVrste[v]), Array.from({length: nivoiVaznosti.length}, (_, i) => i + 1))
 })
 
-test('spomenik bez precizne lokacije dolazi posle svih preciznih i ne pojavljuje se pre njih', () => {
+test('spomenik bez precizne lokacije pojavljuje se sa svojom vrstom, ali ustupa mesto svim preciznim', () => {
   const precizni = nivoiVaznosti.map(v => ({vrsta: v === 'istaknut' ? 'spomenik' : v, istaknut: v === 'istaknut'}))
-  for (const priblizan of precizni.map(s => ({...s, priblizno: true}))) for (const precizan of precizni) {
-    assert.ok(prioritetPrikaza(priblizan) > prioritetPrikaza(precizan))
-    assert.ok(najmanjiZum(priblizan) >= najmanjiZum(precizan))
+  for (const s of precizni) {
+    const priblizan = {...s, priblizno: true}
+    assert.equal(najmanjiZum(priblizan), najmanjiZum(s))
+    assert.ok(precizni.every(precizan => prioritetPrikaza(priblizan) > prioritetPrikaza(precizan)))
   }
 })
 

@@ -199,24 +199,24 @@ test('staro stanje se prikazuje uz godinu podatka, bez naziva i linka izvora', a
   assert.equal(await izvrsi(`${prozor}.querySelector('.stanje a')?.textContent || ''`), '')
 })
 
-test('opis položaja se prikazuje samo uz približnu lokaciju', async () => {
+test('opis položaja i napomena bez geolokacije prikazuju se samo uz približnu lokaciju', async () => {
   await otvori('#kosmaj')
   const redovi = await izvrsi(`(() => {
     const d = document.querySelector('detalji-spomenika'), marker = d.marker, original = marker.spomen
-    const imaAdresu = priblizno => {
-      marker.spomen = {...original, adresa: 'Ispred osnovne škole', priblizno}
+    const prikaz = (priblizno, polozaj) => {
+      marker.spomen = {...original, polozaj, priblizno}
       d.prikazi(marker)
-      return [...d.shadowRoot.querySelectorAll('.podaci')].some(p => p.textContent === 'Ispred osnovne škole')
+      return [...d.shadowRoot.querySelectorAll('.podaci')].map(p => p.textContent).find(tekst => /škole|geolokacije/.test(tekst))
     }
     try {
-      return {tacna: imaAdresu(undefined), priblizna: imaAdresu(true)}
+      return [prikaz(false, 'Ispred osnovne škole') ?? null, prikaz(true, 'Ispred osnovne škole'), prikaz(true)]
     } finally {marker.spomen = original; d.prikazi(marker)}
   })()`)
-  assert.deepEqual(redovi, {tacna: false, priblizna: true})
+  assert.deepEqual(redovi, [null, 'Ispred osnovne škole (bez geolokacije)', 'Bez geolokacije'])
 })
 
 test('posveta prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', async () => {
-  await otvori('#mravinjac')
+  await otvori('#kocani')
   const detalji = "document.querySelector('detalji-spomenika')"
   const prozor = `${detalji}.shadowRoot`
   const red = `[...${prozor}.querySelectorAll('.podaci')].find(p => p.textContent.startsWith('Posvećeno:'))`
@@ -231,7 +231,7 @@ test('posveta prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', a
     return {tekst: ${red}.textContent, elemenata: ${red}.querySelectorAll('a, b').length}
   })()`)
   assert.deepEqual(izmenjena, {tekst: `Posvećeno: ${opis}`, elemenata: 0})
-  await otvori('#mravinjac')
+  await otvori('#kocani')
   assert.equal(await sacekaj(`${red}?.querySelector('a')?.href`, 'wiki posveta posle opisa'), link)
 })
 
@@ -420,7 +420,10 @@ test('spomenik koji se jednom pojavi ne nestaje kad se mapa približi', async ()
   const nestali = await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
     const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
     const nestali = []
-    ;[[44.879, 18.797], [44.81, 20.46], [41.99, 21.43]].forEach(mesto => {
+    // kod ovih približnih se pri uvećanju pojavi tačan sused, pa im oduzme mesto
+    const priblizni = ['postira-bista-vladimira-nazora', 'jalovik-bista-dragoljuba-jovicica-u-rodnom-mestu', 'josanica-bista-jovana-serbanovica', 'visnjevac-bista-ilije-lubarde']
+    const mesta = sve.filter(m => priblizni.includes(m.spomen.id)).map(m => m.dajPoziciju())
+    ;[[44.879, 18.797], [44.81, 20.46], [41.99, 21.43], ...mesta].forEach(mesto => {
       let ranije = []
       for (let zum = 7; zum <= 16; zum++) {
         mapa.setView(mesto, zum, {animate: false})
@@ -656,6 +659,7 @@ test('isključivanje bilo koje opcije filtera samo sklanja spomenike sa mape', a
       mapa.setView([44.8, 17.2], zum, {animate: false})
       const pre = vidljivi()
       for (const [grupa, opcije] of Object.entries(pocetno)) for (const opcija of opcije) {
+        if (opcija === 'tacna') continue // tada korisnik traži samo približne, pa se vide i izdaleka
         filteri.obrni(grupa, opcija)
         const posle = vidljivi()
         const novi = [...posle].filter(id => !pre.has(id))
@@ -679,6 +683,39 @@ test('kad ostane samo jedna vrsta, vidi se i izdaleka', async () => {
   assert.equal(await premalih(), 0)
   await izaberiVrste('panel-filteri', ['bista'])
   assert.ok(await premalih() > 0)
+})
+
+test('filter po lokaciji prikazuje samo približne i izdaleka, a one bez lokacije kao spisak', async () => {
+  await otvori()
+  await sacekaj("document.documentElement.dataset.podaci==='svi'", 'svi spomenici')
+  const pretraga = "document.querySelector('polje-pretraga')"
+  await izvrsi(`${pretraga}.querySelector('.dugme-filteri').click()`)
+  await sacekaj(`${pretraga}.bezLokacije.length > 0`, 'spisak bez lokacije')
+  const cip = opcija => `${pretraga}.filteri.sadrzaj.querySelector('.cip[data-grupa="lokacija"][data-opcija="${opcija}"]')`
+  assert.deepEqual(await izvrsi(`['tacna', 'priblizna', 'bez'].map(o => ${pretraga}.filteri.izbor.lokacija.has(o))`), [true, true, false])
+  assert.equal(await izvrsi(`${pretraga}.rezultat.hidden`), true)
+
+  await izvrsi(`${cip('tacna')}.click()`)
+  assert.deepEqual(await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    const vidljivi = ${pretraga}.stavke.filter(({marker}) => mapa.hasLayer(marker.element))
+    return [vidljivi.length > 0, vidljivi.every(({spomenik}) => spomenik.priblizno), vidljivi.some(({marker}) => mapa.getZoom() < marker.najmanjiZum)]
+  })`), [true, true, true])
+
+  await izvrsi(`${cip('priblizna')}.click(); ${cip('bez')}.click()`)
+  const ukupno = await izvrsi(`fetch('data/van-mape/bez_lokacije.json').then(o => o.json()).then(s => s.length)`)
+  assert.equal(await izvrsi(`${pretraga}.filtrirano.length`), 0)
+  await izaberiVrste('panel-filteri', ['statua', 'spomenik'])
+  const ocekivano = await izvrsi(`${pretraga}.bezLokacije.filter(({spomenik: s}) => ['statua', 'spomenik'].includes(s.vrsta)).length`)
+  assert.ok(ocekivano > 0 && ocekivano < ukupno)
+  await izvrsi(`${pretraga}.filteri.panel.querySelector('#prikazi').click()`)
+  const spisak = "document.querySelector('spisak-bez-lokacije').panel"
+  assert.deepEqual(await izvrsi(`[${spisak}.hidden, ${spisak}.querySelectorAll('li').length, ${pretraga}.filteri.panel.hidden]`), [false, ocekivano, true])
+  await izvrsi(`${spisak}.querySelector('#zatvori').click()`)
+  assert.equal(await izvrsi(`${spisak}.hidden`), true)
+  await izvrsi(`${pretraga}.rezultat.querySelector('.bez-lokacije').click()`)
+  assert.equal(await izvrsi(`${spisak}.hidden`), false)
+  await izvrsi(`${pretraga}.rezultat.querySelector('.obrisi').click()`)
+  assert.deepEqual(await izvrsi(`[${pretraga}.rezultat.hidden, ${pretraga}.filtrirano.length > 0]`), [true, true])
 })
 
 test('izbor vrsta radi tastaturom, a Escape zatvara samo spisak', async () => {
@@ -776,7 +813,7 @@ test('prijava otvara pripremljen mejl, a dopuna uključuje postojeći spomenik',
 test('približna lokacija ima upitnik preko ikonice i istu oznaku u legendi', async () => {
   await otvori('#kikinda-sumica-spomenik-nob')
   const detalji = "document.querySelector('detalji-spomenika').shadowRoot"
-  await sacekaj(`${detalji}.querySelector('.mesto')?.textContent.includes('(bez tačne lokacije)')`, 'napomena o približnoj lokaciji')
+  await sacekaj(`${detalji}.querySelector('.podaci')?.textContent.toLowerCase().includes('bez geolokacije')`, 'napomena o približnoj lokaciji')
   assert.ok(await izvrsi("document.querySelector('.priblizna-lokacija.izabran img').getBoundingClientRect().height") > 20)
   const slika = await izvrsi("document.querySelector('.priblizna-lokacija.izabran .oznaka-priblizno').getAttribute('src')")
   assert.equal(await izvrsi("document.querySelector('.priblizna-lokacija.izabran .oznaka-priblizno').getBoundingClientRect().width"), 8)
@@ -789,7 +826,7 @@ test('približna lokacija ima upitnik preko ikonice i istu oznaku u legendi', as
   await izvrsi("import('./src/klase/mapa.js').then(({mapa, zumSvih}) => void mapa.setView(document.querySelector('detalji-spomenika').marker.dajPoziciju(), zumSvih, {animate: false}))")
   await izvrsi(`${detalji}.querySelector('#zatvori').click()`)
   await izvrsi("document.querySelector('.priblizna-lokacija').click()")
-  await sacekaj(`${detalji}.querySelector('.mesto')?.textContent.includes('(bez tačne lokacije)') && !${detalji}.querySelector('#panel').hidden`, 'otvaranje tačke')
+  await sacekaj(`${detalji}.querySelector('.podaci')?.textContent.toLowerCase().includes('bez geolokacije') && !${detalji}.querySelector('#panel').hidden`, 'otvaranje tačke')
   await izvrsi(`${detalji}.querySelector('#zatvori').click()`)
   const legenda = "document.querySelector('dugme-legenda').shadowRoot"
   await izvrsi(`${legenda}.querySelector('#dugme').click()`)
@@ -1174,7 +1211,7 @@ test('naziv, natpis i imena autora prikazuju HTML kao tekst, a ne kao elemente',
       const natpis=d.shadowRoot.querySelector('.natpis p')
       const autor=d.shadowRoot.querySelector('.podaci')
       return {tekst,natpis:natpis.textContent,autor:autor.textContent,naslov:naslov.textContent,
-        umetnutihElemenata:naslov.querySelectorAll('img').length+natpis.children.length+autor.children.length}
+        umetnutihElemenata:naslov.querySelectorAll('img').length+natpis.children.length+autor.querySelectorAll(':not(svg, svg *)').length}
     } finally {marker.spomen=original;d.prikazi(marker)}
   })()`)
   assert.equal(rezultat.natpis, rezultat.tekst)

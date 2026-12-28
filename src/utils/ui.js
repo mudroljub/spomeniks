@@ -103,3 +103,58 @@ export const stilPanela = `
     right: 0;
   }
 `
+
+/** Panel koji se na širokom ekranu otvara desno, ispod pretrage. */
+export const stilBocnogPanela = `
+  ${stilPanela}
+  :host {
+    font: 16px system-ui, sans-serif;
+  }
+
+  #panel {
+    background: #fffdf8;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-height: 85%;
+    padding-bottom: var(--dno);
+    z-index: 1001;
+  }
+
+  #panel[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 600px) {
+    #panel {
+      border-radius: 12px;
+      bottom: auto;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      left: auto;
+      max-height: calc(100% - var(--visina-slajdera) - var(--dno) - 80px);
+      right: 10px;
+      top: calc(60px + var(--vrh));
+      width: 400px;
+    }
+  }
+
+  header {
+    align-items: center;
+    border-bottom: 1px solid #e5ddd0;
+    display: flex;
+    flex: none;
+    font-weight: bold;
+    justify-content: space-between;
+    padding: 4px 4px 4px 16px;
+  }
+
+  #zatvori {
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    font-size: 28px;
+    height: 44px;
+    width: 44px;
+  }
+`

@@ -23,6 +23,7 @@ STATUSI = ('delimično', 'nije obrađeno', 'zatvoreno')
 VAZNOST = {'spomen-park': 8, 'muzej': 8, 'spomenik': 8, 'spomen-groblje': 7, 'statua': 7, 'reljef': 6, 'spomen-kuca': 5}
 VAZNOST_ISTAKNUTOG = 10
 DELA = {'spomenik', 'statua', 'reljef'}  # pojedinačna dela: za podatke i slike samo istaknuta, sa autorom ili sa člankom
+PRVI_ZA_LOCIRANJE = {'spomenik', 'statua'}
 STRUCNI_IZVORI = ('hrcak.srce.hr', 'academia.edu', 'registar.kulturnadobra.hr', 'eid.gov.si', 'uzkn.gov.mk', 'nasledje.gov.rs')
 IZVORI_SLIKA = ('spomenikdatabase.org', 'partizanstvo.si', 'commons.wikimedia.org')
 POGRESNI_AUTORI = {'poginulim', 'i', '■palim', 'ipoginulim', 'autentično'}  # ostaci pogrešnog prepisa
@@ -111,7 +112,7 @@ def red_lokacija(izvori):
         for s in zapisi:
             if not (s.get('istaknut') or s['vrsta'] in VAZNOST): continue
             b = zabelezeno.get(s['id'])
-            yield (SANSE.index(b['sansa'] if b else 'nije procenjena'), not b, -vaznost(s)), s, [skup]
+            yield (s['vrsta'] not in PRVI_ZA_LOCIRANJE, SANSE.index(b['sansa'] if b else 'nije procenjena'), not b, -vaznost(s)), s, [skup]
 
 
 def evidencija(ids):

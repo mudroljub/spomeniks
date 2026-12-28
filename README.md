@@ -9,7 +9,8 @@ Visit: [mudroljub.github.io/spomeniks](https://mudroljub.github.io/spomeniks/)
 ## Development
 
 ```
-live-server
+live-server   # osvežava stranicu posle svake izmene
+npm start     # bez automatskog osvežavanja, http://localhost:8000
 ```
 
 ## TODO
