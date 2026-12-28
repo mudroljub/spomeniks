@@ -40,12 +40,27 @@ export const slikeSpomenika = ({slika, slikaOdnos: odnos, slikaPotpis: potpis = 
   return [...sve.filter(s => s.kada === 'nekad'), ...sve.filter(s => s.kada === 'sad')]
 }
 
-/** @param {import('../../data/tipovi').Spomenik} spomenik */
+/** @param {Pick<import('../../data/tipovi').Spomenik, 'autor'>} spomenik */
 export const autoriSpomenika = ({autor}) => autor ? autor.split(' & ') : []
+
+export const autorIzAdrese = () => new URLSearchParams(location.search).get('autor')?.trim() || ''
+
+export const adresaAutora = ime => {
+  const parametri = new URLSearchParams({autor: ime})
+  const jezikIzAdrese = new URLSearchParams(location.search).get('jezik')
+  if (jezikIzAdrese) parametri.set('jezik', jezikIzAdrese)
+  return `?${parametri}`
+}
 
 /** Podignut posle raspada Jugoslavije; „pre 2000“ to ne potvrđuje.
  * @param {Pick<import('../../data/tipovi').Spomenik, 'godina'>} spomenik */
-export const postYu = ({godina}) => !!godina && !godina.startsWith('pre') && parseInt(godina.match(/\d{4}/)?.[0]) > 1991
+export const postYu = ({godina}) => {
+  const unos = godina?.trim().toLowerCase()
+  if (!unos || unos.startsWith('pre')) return false
+  const prvaGodina = Number(unos.match(/\d{4}/)?.[0])
+  const najranijaGodina = unos.startsWith('posle ') ? prvaGodina + 1 : prvaGodina
+  return najranijaGodina >= 1991
+}
 
 export const nestao = stanje => stanje === 'uklonjen'
 

@@ -1,0 +1,56 @@
+# Pravila za fotografije
+
+## Izbor i upis
+
+- **Commons je podrazumevani izvor slika** (korisnik, 2026-12-26), i za glavnu sliku i za `poredjenje`: prvo traži na Commons-u, pa među slobodnim fajlovima na sh, sr, hr i en Vikipediji. Slika sa Spomenik Database ili drugog sajta bez slobodne licence uzima se samo kad slobodne nema. Postojeće se ne menjaju masovno, nego pojedinačno, na zahtev korisnika ili usput kad se nađe slobodna slika istog spomenika iz istog vremena.
+- **Prioritet dopune fotografija** (korisnik, 2026-10-20): prednost imaju umetnička dela i sadržajne memorijalne celine: `spomen-park`, `muzej`, `spomenik`, `statua`, `bista` i prethodno potvrđena sadržajna spomen-groblja sa značajnim spomenicima, skulpturama ili bistama. Obična groblja, jednostavni grobovi, `spomen-obelezje` i `spomen-ploca` ostaju niži prioritet. Postojeća vrsta `spomen-groblje` sama po sebi nije dokaz važnosti: prvo proveri da li zapis predstavlja celu memorijalnu celinu, konkretno umetničko delo ili jednostavan grob, po standardu zapisa. Ne prelazi automatski na niže vrste kada se iscrpe važnije.
+- Svaka nova fotografija prolazi pregled u montaži:
+  `magick montage -label '%t' <fajlovi> -tile 5x3 -geometry 220x165+3+3 pregled.png`, pa pogledaj sliku.
+- **Odbacuje se:**
+  - fotografija bez vidljivog spomenika (pejzaž, zgrada, crkva, automobil, životinje);
+  - kolaž;
+  - fotografija sa čovekom u prvom planu;
+  - drugo mesto;
+  - natpis koji pokazuje drugi rat, npr. ploča udruženja solunskih dobrovoljaca.
+- Grafiti nisu razlog za odbacivanje: nisu ozbiljno oštećenje i lako se čiste (korisnik, 2026-10-21).
+- **Posle nalaska slike proveri vrstu** (korisnik, 2026-12-28): uporedi ono što se na slici vidi sa [definicijama vrsta](../../spomenici-zetva/references/standard.md) i odmah ispravi `vrsta`, u oba smera; naziv iz knjige („Spomenik…“) nije dokaz vrste. Po potrebi uskladi i naziv.
+- **Obrada posle upisa:** prati [zajednički redosled iz skila provere](../../spomenici-provera/SKILL.md#obrada-novih-slika).
+- **Fotografija se uvek kopira kod nas, nikad samo link** (korisnik, 2026-10-17): u `slike/spomenici/<id>.webp`, sa `slikaPotpis` i `slikaOdnos`; original se ne čuva.
+- **Fotografija spomenika koji nemamo nikad se ne ignoriše** (korisnik, 2026-10-19): ona je dovoljan povod za nov zapis, makar bez lokacije, sa nazivom i mestom iz opisa fotografije ili kategorije. Izuzetak su spomen-ploče: one su ispod praga značaja. Pojedinačan grob prelazi prag samo kad ima statuu ili spomenik, a ne samo nadgrobnu ploču. Grob sa bistom u groblju koje već imamo na mapi (npr. Novo groblje i Aleja narodnih heroja) ne dobija poseban marker; samostalan grob sa bistom van takvog groblja dobija.
+- **Spomenik se nikad ne dodaje bez fotografije ako fotografija postoji** (korisnik, 2026-10-17). Uzima se i kad licenca nije poznata (čitaoci novina, forum, knjiga, sajt): mala rezolucija (400 px) uz navođenje izvora je poštena upotreba. Potpis je „Autor, licenca“, a bez poznate licence „Autor, izvor“ (npr. „Čitalac Vijesti, StoryMap Mapa spomenika NOB“); bez posebnih fajlova sa licencama.
+- Prazno nebo i višak se seku pre umanjivanja na 400 px.
+- **Sličica 3D modela je zamena dok nema fotografije** (korisnik, 2026-10-19): slike sa potpisom „HeritagePhotogrammetry, CC BY 4.0“ su prikazi modela sa Sketchfab-a, ne fotografije. Prava fotografija spomenika ima prednost i zamenjuje sličicu modela čim se nađe.
+- `slikaIzvor` prima strane fajlova na Commons-u i lokalnim Vikipedijama, fotografija na Flickr-u i Google mapa; link bloga, novina ili knjige ide u evidenciju odluka.
+
+## Google mape
+
+**Google mape nisu dozvoljen izvor fotografija** (korisnik, 2026-10-20; potvrđeno 2026-10-21): fotografije korisnika Google mapa nemaju licencu za ponovnu objavu i više se ne preuzimaju, ni direktno ni preko sajtova koji ih prenose. Postojeće Google fotografije menjaju se slobodnom zamenom kad se ona nađe, a tek onda se stara uklanja; spomenik ne ostavljaj bez slike tokom zamene. **Izuzetak: Beograd i okolina** (korisnik, 2026-12-22): kad nema slobodne slike, uzmi malu (400 px) i sa Google mapa ili lokalnog sajta kao privremenu poštenu upotrebu, sa imenom autora u `slikaPotpis`, linkom u `slikaIzvor` i osnovom u `odluke.json`. Ime autora je obavezno za svaku novu Google sliku („Ime, Google Maps“; korisnik, 2026-12-23); za ranije slike sa potpisom „Google Maps“ autori se ne traže bez novog naloga.
+
+## Identitet
+
+- Isti heroj ima biste u više mesta. Ime nije dovoljno: mesto mora biti u opisu ili natpisu, ili se slika slaže sa tačkom.
+- Pre upisa uporedi sa drugim našim bistama iste ličnosti; slika možda pripada zapisu koji je već ima.
+- Portret heroja i rodna kuća nisu slika biste.
+- Blizina GPS-a ne potvrđuje identitet: mogu biti crkva, drugi rat ili susedno delo u parku.
+
+Pouka iz Izbišta (9.11.2026): naslov Commons fajla i njegova kategorija mogu pogrešno navoditi NOB. Fotografije `Споменик на НОБ во Избишта.jpg` i `Споменик на НОБ во Избишта 2.jpg` imaju čitljiv natpis o borbi 31.1.1903. i Ilindenskom ustanku; njihova bliska GPS tačka nije dokaz položaja našeg NOB memorijala. Pre preuzimanja slike ili koordinata pogledaj delo i natpis, uporedi događaj, oblik i okolinu; ako se ne slažu, sačuvaj odbačeni par i razlog da se isti pogrešan trag ne ponavlja.
+
+Jedna fotografija na dva zapisa ispravna je samo kad se na njoj vide oba spomenika (dve biste jedna do druge). Inače je dodeljena pogrešnom susedu ili su zapisi duplikat: uporedi nazive, natpis i tačke, pa ukloni sliku ili spoji zapise.
+
+Proveri natpis, oblik i okolinu konkretnog objekta. GPS i ime fajla služe kao kandidati; nesaglasnost sa opisom znači da tačka još nije potvrđena. Ne preuzimaj automatski opis slike kao činjenicu.
+
+## Tačka sa fotografije
+
+GPS fotografije je tačka snimka, ne objekta; kategorija fajla (npr. „AVNOJ Museum, Jajce“) i adresa iz izvora potvrđuju mesto. Bez GPS-a tačka je centar mesta, uz opis položaja; [kad je dovoljna za tačku spomenika](../../spomenici-zetva/references/lociranje-i-stanje.md#prioritet-i-potvrda-tačke).
+
+Kod metapodataka razlikuj stvarne GPSLatitude/GPSLongitude od samog `GPSVersionID`, koji ne daje položaj. Više slika istog autora sa istom tačkom nije više nezavisnih merenja. Za ovakvu grupu koristi zbirni Commons upit za koordinate, opis i metapodatke, pa preuzmi samo potrebne snimke. Geografsko poreklo tačke i obuhvat prostora ocenjuju se prema [pravilima lociranja](../../spomenici-zetva/references/lociranje-i-stanje.md#prioritet-i-potvrda-tačke).
+
+Koordinate fotografije često označavaju mesto fotografa, ne spomenika. Proveri poreklo koordinata: isti GPS prepisan iz EXIF-a na Commons i drugi sajt nije dva nezavisna dokaza; ni jednaka Wikidata/Commons tačka nije nužno nezavisna potvrda. Razlikuj potvrdu objekta i njegove namene od potvrde tačke i današnjeg opstanka.
+
+## Licenca i datum
+
+Kod prenete galerije proveri autora i licencu u izvornom zapisu fotografije. Podrazumevana oznaka galerije ne nadjačava izvornu licencu: Partizanstvo ume da navede CC BY 4.0, a izvorni Commons CC BY-SA 3.0/4.0. Potpis i uslove prenesi iz izvora. Kad dozvola nije poznata, slika se ipak objavljuje u maloj rezoluciji uz navođenje izvora, po [pravilu iznad](#izbor-i-upis); nejasno poreklo (čija je fotografija, koji objekat prikazuje) treba razrešiti pre upisa.
+
+Datum učitavanja na Commons, izmene stranice ili metapodatka `updated` nije datum snimanja. Za Panoramax proveri izvorni zapis `/api/pictures/<id>`, `properties.datetime`, autora i licencu, pa tek onda fotografiju iz `assets`. Na Commons-u razlikuj datum fotografije od istorije učitavanja. Ako datum snimanja nije poznat, tako ga i zabeleži; EXIF je pomoćni, ne nepogrešiv dokaz.
+
+Dokaz opstanka može ostati samo veza u izveštaju; nije potrebno objaviti svaku pregledanu fotografiju niti zameniti raniji izvor podataka.

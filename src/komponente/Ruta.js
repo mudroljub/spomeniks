@@ -486,7 +486,7 @@ export default class Ruta extends HTMLElement {
 
   otvori() {
     if (!siroko.matches) mapa.fire('izbor', {marker: null})
-    this.prikaziKarticu(this.stanice().length ? 'planer' : 'ture')
+    this.prikaziKarticu(dajNaziv() || this.stanice().length ? 'planer' : 'ture')
     this.panel.hidden = false
   }
 
@@ -512,8 +512,9 @@ export default class Ruta extends HTMLElement {
 
   prikazi() {
     const stanice = this.stanice()
+    const naziv = dajNaziv()
     this.dugme.hidden = false
-    this.dugme.textContent = stanice.length ? `${t('trenutnaRuta')} · ${stanice.length}` : t('izaberiTuru')
+    this.dugme.textContent = stanice.length ? `${t('trenutnaRuta')} · ${stanice.length}` : t(naziv ? 'trenutnaRuta' : 'izaberiTuru')
     this.osveziKartice()
 
     this.linija.setLatLngs(stanice.map(({marker}) => marker.dajPoziciju()))
@@ -530,17 +531,17 @@ export default class Ruta extends HTMLElement {
     ogranicenje.textContent = t('ogranicenje', najviseZaGoogle)
     this.panel.querySelector('#prazna').hidden = stanice.length > 0
     this.panel.querySelector('#prazna').innerHTML = t(dajTuruId() ? 'praznaAutomatskaTura' : 'praznaRuta')
-    this.panel.querySelector('#ime-rute').textContent = prevedi(dajNaziv())
-    this.panel.querySelector('#naslov-rute').hidden = !dajNaziv()
+    this.panel.querySelector('#ime-rute').textContent = prevedi(naziv)
+    this.panel.querySelector('#naslov-rute').hidden = !naziv
     const wiki = /** @type {HTMLAnchorElement} */ (this.panel.querySelector('#wiki-rute'))
     const wikiLink = bezbedanLink(dajWiki())
     wiki.hidden = !wikiLink
     if (wikiLink) wiki.href = wikiLink
     else wiki.removeAttribute('href')
-    this.panel.querySelector('#nazad').hidden = !dajNaziv()
-    this.panel.querySelector('.alati').hidden = !stanice.length
+    this.panel.querySelector('#nazad').hidden = !naziv
+    this.panel.querySelector('.alati').hidden = !naziv && !stanice.length
     this.panel.querySelector('footer').hidden = !stanice.length
-    this.panel.querySelector('#redosled').hidden = stanice.length < 3 || Boolean(dajNaziv())
+    this.panel.querySelector('#redosled').hidden = stanice.length < 3 || Boolean(naziv)
   }
 
   praviRed({spomenik, marker}, i, ukupno) {

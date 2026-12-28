@@ -1,7 +1,7 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
-import {mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink} from '../utils/helpers.js'
+import {adresaAutora, autorIzAdrese, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
@@ -36,6 +36,17 @@ style.textContent = `
       max-height: calc(100% - var(--visina-slajdera) - var(--dno) - 80px);
       right: auto;
       width: 360px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    :host([prikaz-autora]) #panel {
+      border-radius: 12px 12px 0 0;
+      bottom: 0;
+      left: 0;
+      max-height: var(--visina-spiska-autora);
+      right: 0;
+      width: auto;
     }
   }
 
@@ -126,6 +137,13 @@ style.textContent = `
     margin-right: 5px;
     vertical-align: -2px;
     width: 16px;
+  }
+
+  /* čioda ispunjava ceo okvir, pa je manja da bi izgledala veliko kao ostale ikonice */
+  .podaci > .cioda {
+    height: 14px;
+    margin: 0 6px 0 1px;
+    width: 14px;
   }
 
   .sadrzaj > .podaci {
@@ -417,10 +435,10 @@ const unutarGranica = pomeraj => {
   )
 }
 
-const ikonicaReda = crtez => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${crtez}</svg>`
+const ikonicaReda = (crtez, klasa = '') => `<svg class="${klasa}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${crtez}</svg>`
 const kucica = ikonicaReda('<path d="M3.5 11.5 12 4.5l8.5 7M6 9.5V19.5h12V9.5M10 19.5v-5h4v5"/>')
 const osoba = ikonicaReda('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>')
-const ciodaSaUpitnikom = ikonicaReda('<path d="M12 22s-7.5-6.4-7.5-12.3a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22Z"/><path d="M9.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M12 14v.01"/>')
+const ciodaSaUpitnikom = ikonicaReda('<path d="M12 22s-7.5-6.4-7.5-12.3a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22Z"/><path d="M9.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M12 14v.01"/>', 'cioda')
 
 export default class Detalji extends HTMLElement {
   constructor() {
@@ -430,7 +448,7 @@ export default class Detalji extends HTMLElement {
     this.panel.hidden = true
 
     this.otvorenU = 0
-    this.autori = {}
+    this.prikazAutora = Boolean(autorIzAdrese())
     this.posvete = {}
 
     this.attachShadow({mode: 'open'})
@@ -459,12 +477,13 @@ export default class Detalji extends HTMLElement {
     this.otvorenU = performance.now()
     this.izRute = izRute
     this.prikazanaSlika = marker.spomen.slika
+    this.toggleAttribute('prikaz-autora', this.prikazAutora)
     this.iscrtaj()
     this.panel.hidden = false
     this.oznaciCeoOpis()
     this.panel.scrollTop = 0
     history.replaceState(null, '', `#${encodeURIComponent(marker.spomen.id)}`)
-    pokaziNaMapi(marker, this.panel)
+    if (this.panel.getBoundingClientRect().top < mapa.getContainer().getBoundingClientRect().bottom) pokaziNaMapi(marker, this.panel)
   }
 
   // dopuna podataka ne zatvara opis i natpis koje je korisnik već otvorio
@@ -509,7 +528,7 @@ export default class Detalji extends HTMLElement {
         ${this.redoviPodataka(spomen).map(red => `<p class="podaci">${red}</p>`).join('')}
         <p class="akcije">
           <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="glavna ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
-          ${spomen.bezLokacije ? '' : '<button id="ruta"></button>'}
+          ${spomen.bezLokacije || this.prikazAutora ? '' : '<button id="ruta"></button>'}
         </p>
         ${this.praviSliku(spomen)}
         <p class="poseta">
@@ -574,20 +593,11 @@ export default class Detalji extends HTMLElement {
     }))
   }
 
-  postaviAutore(autori) {
-    this.autori = autori
-    this.osveziPodatke()
-  }
-
   praviAutore(spomen) {
     const autori = autoriSpomenika(spomen)
     if (!autori.length) return ''
-    const imena = autori.map(ime => {
-      const link = bezbedanLink(this.autori[ime])
-      return link
-        ? `<a href="${escapeHtml(link)}" target="_blank">${escapeHtml(ime)}</a>`
-        : escapeHtml(ime)
-    }).join(' & ')
+    const imena = autori.map(ime =>
+      `<a href="${escapeHtml(adresaAutora(ime))}" target="_blank" rel="noopener">${escapeHtml(ime)}</a>`).join(' & ')
     return `${osoba}${t(autori.length > 1 ? 'autori' : 'grupaAutor')}: ${imena}`
   }
 
@@ -610,7 +620,7 @@ export default class Detalji extends HTMLElement {
   // do tačne lokacije vodi mapa, pa opis položaja pomaže samo uz približnu
   praviPolozaj({priblizno, polozaj}) {
     if (!priblizno) return ''
-    return polozaj ? `${escapeHtml(polozaj)} (${t('bezGeolokacije').toLocaleLowerCase()})` : ciodaSaUpitnikom + t('bezGeolokacije')
+    return ciodaSaUpitnikom + (polozaj ? `${escapeHtml(polozaj)} (${t('bezGeolokacije').toLocaleLowerCase()})` : t('bezPolozaja'))
   }
 
   redoviPodataka(spomen) {
@@ -660,7 +670,8 @@ export default class Detalji extends HTMLElement {
   sakrij() {
     this.marker = null
     this.panel.hidden = true
-    upisiTuruUAdresu()
+    if (this.prikazAutora) history.replaceState(null, '', location.pathname + location.search)
+    else upisiTuruUAdresu()
   }
 
   osveziOznake() {

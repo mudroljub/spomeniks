@@ -206,6 +206,8 @@ def godina_starog_stanja(s, izvori_stanja):
 # da izolovana proba (zamena putanja u testu) ne pise u prave podatke.
 def _izdvoj_izvore(zapisi, ostali_ids):
     ids = {s['id'] for s in zapisi} | ostali_ids
+    # provera pre prvog upisa, da greska ne ostavi izvore i mapu neusaglasene
+    if lose := [s['id'] for s in zapisi if not isinstance(s.get('stanjeIzvor', {}), dict)]: raise ValueError(f'stanjeIzvor mora biti {{naziv, godina, url}}: {lose}')
     for s in zapisi: s.pop('stanjeGodina', None)  # izvedeno; ponovo ga racuna sacuvaj_bazu
     for polje, putanja in (('izvor', IZVORI), ('stanjeIzvor', IZVORI_STANJA)):
         izvori = _ucitaj(putanja, {})

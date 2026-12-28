@@ -193,6 +193,14 @@ class ZapisTest(unittest.TestCase):
             for put in (zapis.IZVORI, zapis.IZVORI_STANJA, zapis.PROVERE_SPOMENIKA):
                 self.assertEqual(json.loads(Path(put).read_bytes()), {})
 
+    def test_izvor_stanja_koji_nije_recnik_se_odbija_pre_upisa(self):
+        zapisi = [{'id': 'a', 'izvor': 'https://example.org', 'stanjeIzvor': 'https://example.org/stanje'}]
+        with self.izolovana_baza(), zapis.zakljucani_podaci():
+            with self.assertRaisesRegex(ValueError, 'stanjeIzvor'):
+                zapis._izdvoj_izvore(zapisi, set())
+            self.assertFalse(Path(zapis.IZVORI).exists())
+            self.assertFalse(Path(zapis.IZVORI_STANJA).exists())
+
     def test_prelazak_na_mapu_cuva_id_izvor_i_stanje(self):
         stanje = {'naziv': 'Hrzenjak', 'godina': 2002, 'url': 'https://example.org/knjiga'}
         with self.izolovana_baza(), zapis.zakljucani_podaci():

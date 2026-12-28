@@ -3,6 +3,7 @@ import {dajOznaku, promene} from '../utils/oznake.js'
 import Raspored from '../utils/raspored.js'
 import {dajNaziv, dajRutu, promeneRute} from '../utils/ruta.js'
 import {prioritetPrikaza, vaznostSpomenika} from '../utils/vaznost.js'
+import {autorIzAdrese} from '../utils/helpers.js'
 
 const link = (adresa, ime) => `© <a href="${adresa}" target="_blank" rel="noopener">${ime}</a>`
 
@@ -17,10 +18,11 @@ export const autoriMape = [
   ].join(' '),
 ]
 
+const prikazAutora = Boolean(autorIzAdrese())
 const konfigMape = {
   attributionControl: false,
   zoom: 7,
-  minZoom: 6,
+  minZoom: prikazAutora ? 4 : 6,
   center: [44.341667, 17.269444],
   scrollWheelZoom: false,
   maxBounds: [
@@ -104,20 +106,14 @@ let markeri = []
 let iskljuceni = []
 let uPretrazi = false
 let izabran = null
-let stanice = new Set(dajRutu())
+let otvorenIzLinka = null
+let stanice = new Set(prikazAutora ? [] : dajRutu())
 
 const ukloni = marker => marker.slojevi.forEach(s => sloj.removeLayer(s))
 
 const uvekVidljiv = marker => marker === izabran || stanice.has(marker.spomen.id) || Boolean(dajOznaku(marker.spomen.id))
 
-/**
- * Uz izabranu turu mapa prikazuje samo njene stanice. Pretraga i tada prikazuje svoje rezultate,
- * a ruta koju korisnik sam sastavlja (bez naziva) ne sklanja ništa, da bi mogao da bira sledeću stanicu.
- */
-export const vanTure = marker => !uPretrazi && stanice.size > 0 && Boolean(dajNaziv()) && !stanice.has(marker.spomen.id)
-
-const vidljiv = (marker, zum) => vanTure(marker) ? marker === izabran
-  : uPretrazi || zum >= marker.najmanjiZum || uvekVidljiv(marker)
+const vidljiv = (marker, zum) => uPretrazi || zum >= marker.najmanjiZum || uvekVidljiv(marker)
 
 const najviseRasirenih = 30 // toliko rezultata pretrage stane na ekran telefona bez proređivanja
 
@@ -215,9 +211,13 @@ const osvezi = () => {
     if (!dolazi(marker)) return ukloni(marker)
     naEkranu.push(marker)
   })
+  if (otvorenIzLinka && !markeri.includes(otvorenIzLinka)) {
+    if (!prikazAutora && dajNaziv() && dolazi(otvorenIzLinka)) naEkranu.push(otvorenIzLinka)
+    else ukloni(otvorenIzLinka)
+  }
   // malo rezultata pretrage prikazuje se bez izuzetka, a mnogo kao i inače: gde nema mesta, po važnosti
   const rasireno = uPretrazi && naEkranu.length <= najviseRasirenih
-  const proredi = !rasireno && zum < zumSvih
+  const proredi = !prikazAutora && !rasireno && zum < zumSvih
   const sviPriblizni = !proredi || zum >= zumPribliznih
   const mesta = proredi ? [...naEkranu, ...iskljuceni.filter(dolazi)] : []
   const kandidati = sviPriblizni ? mesta.filter(marker => !jePriblizan(marker)) : mesta
@@ -237,12 +237,13 @@ const osvezi = () => {
 
 mapa.on('moveend', osvezi)
 promene.addEventListener('promena', osvezi)
-promeneRute.addEventListener('promena', () => {
+if (!prikazAutora) promeneRute.addEventListener('promena', () => {
   stanice = new Set(dajRutu())
-  osvezi()
 })
 
-mapa.on('izbor', ({marker}) => {
+mapa.on('izbor', ({marker, izvor}) => {
+  if (otvorenIzLinka && !markeri.includes(otvorenIzLinka)) ukloni(otvorenIzLinka)
+  otvorenIzLinka = izvor === 'link' ? marker : null
   izabran = marker
   osvezi()
 })

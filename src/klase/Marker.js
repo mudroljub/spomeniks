@@ -5,7 +5,7 @@ import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonic
 import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
 import {najmanjiZum, slojSpomenika} from '../utils/vaznost.js'
 
-const razmeraZuma = {6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
+const razmeraZuma = {4: 0.4, 5: 0.45, 6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
 const najveciZumRazmere = 15
 const razmeraVrste = {'spomen-park': 1.25, 'spomen-groblje': 1.25, bista: 0.8, 'spomen-obelezje': 0.6, 'spomen-cesma': 0.7, 'spomen-ploca': 0.6}
 
@@ -182,7 +182,8 @@ export default class Marker {
     return this.pozicija
   }
 
-  otvoriProzor() {
-    mapa.fire('izbor', {marker: this})
+  /** @param {string} [izvor] */
+  otvoriProzor(izvor) {
+    mapa.fire('izbor', {marker: this, izvor})
   }
 }

@@ -16,7 +16,7 @@ Standard zapisa (polja, nazivi, vrste, obuhvat) je u `references/standard.md`. N
 Na istim fajlovima istovremeno radi više agenata, pa se podaci čitaju i upisuju samo zajedničkim funkcijama iz `alati/zapis.py`, nikad ručnim `json.dump` u fajlove podataka:
 
 - **Spomenici na mapi** su u `data/spomenici-istaknuti.json` (tačno locirani, vidljivi na početnom zumu 7) i `data/spomenici-ostali.json`; `data/spomeniks.json` više ne postoji. Detalji za prozor, pretragu i filtere su u `data/detalji.json`, a engleski nazivi u `data/prevodi-en.json`; zajedničke funkcije ih spajaju i razdvajaju same. Ceo spisak daje `ucitaj_bazu()`, a `sacuvaj_bazu(spisak)` sam stavlja svaki zapis u pravi fajl. U Node-u čita `ucitajBazu()` iz `alati/baza.mjs`.
-- **Spisak bez lokacije** (`data/van-mape/bez_lokacije.json`) upisuje `sacuvaj_bez_lokacije(spisak)`. Svaka stavka ima trajan `id`, jedinstven zajedno sa mapom, koji zadržava kad pređe na mapu (`alati/prebaci.py`); veze iz knjiga i izveštaja (`cilj`, `radniId`) pokazuju na taj ID i ne pomeraju se. Obavezno je i `naselje`, tačka naselja za prikaz uz filter „Bez lokacije i slike“; [pravilo](references/standard.md).
+- **Spisak bez lokacije** (`data/van-mape/bez_lokacije.json`) upisuje `sacuvaj_bez_lokacije(spisak)`. Svaka stavka ima trajan `id`, jedinstven zajedno sa mapom, koji zadržava kad pređe na mapu (`alati/prebaci.py`); veze iz knjiga i izveštaja (`cilj`, `radniId`) pokazuju na taj ID i ne pomeraju se. Obavezno je i `naselje`, tačka naselja za prikaz uz filter „Nepoznata lokacija“; [pravilo](references/standard.md).
 - **Arhiva** (`data/van-mape/arhiva.json`) čuva cele zapise koje aplikacija ne prikazuje, sa istim trajnim ID-jem, izvorima i proverama; čita je `ucitaj_arhivu()`, a upisuje `sacuvaj_arhivu(spisak)`. Aplikacija je ne učitava; služi za proveru podataka i da se arhivirano ne unese ponovo, pa je `alati/pretraga.py` pretražuje zajedno sa mapom i spiskom bez lokacije.
 - **Izvor** zapisa se ne čuva u zapisu: alati ga upišu u polje `izvor`, a funkcije za upis ga premeste u `data/izvori/izvori.json` (ID → URL).
 - **Zamke pri upisu:** `sacuvaj_bazu` i ostale funkcije za čuvanje izdvajaju `izvor` i `stanjeIzvor` iz prosleđenih zapisa (menjaju ih), pa te vrednosti pročitaj pre upisa; pre pravljenja slike `slike/spomenici/<id>.webp` proveri da zapis već nema sliku, da se postojeća ne pregazi. Pri prebacivanju između mape, spiska bez lokacije i arhive prvo sačuvaj odredište, pa polazište: upis briše izdvojene izvore i provere za ID koji tada nije ni u jednom spisku.
@@ -28,10 +28,10 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, a sporne identitete
 
 - [Dopuna jednog grada](references/dopuna-grada.md): kad korisnik traži da se dopune spomenici celog grada ili opštine (slike, lokacije, stanje, duplikati); redosled rada od popisa do provere.
 - [Lociranje, identitet i stanje](references/lociranje-i-stanje.md): pre prebacivanja radnog unosa na mapu ili razrešavanja starih podataka; pri traženju i spajanju duplikata, naročito sa različitim godinama; odeljak o literaturi pri traženju knjiga, monografija i podataka o grobljima.
-- [Zbirne pretrage i fotografije](references/pretrage-i-fotografije.md): pri radu sa Partizanstvo API-jem, drugim izvorima, licencama i poreklom koordinata ili datumom snimka.
+- [Zbirne pretrage](references/pretrage-i-fotografije.md): pri radu sa Partizanstvo API-jem, hrvatskim registrom, wikijem, knjigama i drugim izvorima.
 - [Autori i posvete](references/autori-i-posvete.md): pri dopunjavanju autora i povezivanju sa Wikidatom.
 
-**Pri nastavku lociranja** prvo proveri [pouke iz deset lokacija](references/lociranje-i-stanje.md#pouke-iz-provere-deset-lokacija-9112026): primenu novog kriterijuma na stare ishode, razliku parka i celog kompleksa i izbor odredišta van zgrada. Identitet slike proverava se i po natpisu, ne samo po naslovu Commons fajla; [primer pogrešnog uparivanja](references/pretrage-i-fotografije.md#identitet-fotografije-pre-preuzimanja-tačke).
+**Pri nastavku lociranja** prvo proveri [pouke iz deset lokacija](references/lociranje-i-stanje.md#pouke-iz-provere-deset-lokacija-9112026): primenu novog kriterijuma na stare ishode, razliku parka i celog kompleksa i izbor odredišta van zgrada. Identitet slike proverava se i po natpisu, ne samo po naslovu Commons fajla; [primer pogrešnog uparivanja](../spomenici-slike/references/pravila-za-fotografije.md#identitet).
 
 **Izbor paketa za lociranje:** spomenici i memorijalne celine imaju prednost nad bistama; važnost se kombinuje sa konkretnim izgledima za nalaženje. Ne biraj novi paket bisti samo radi lakšeg rezultata dok postoje izgledni važniji kandidati; [pravilo prioriteta](references/lociranje-i-stanje.md#prioritet-i-potvrda-tačke).
 
@@ -45,14 +45,13 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, a sporne identitete
   - kad postoji zbirni upit, koristi se on: Wikimedia `titles=` i Commons `prop=coordinates|imageinfo` do 50 naslova; duge liste idu POST-om, jer GET vraća 414.
 - **Greške:** na 429, 504 ili captcha odmah stani. Nastavi tek posle duže pauze, sporije, ili lakšim upitom (npr. po državama).
 - **Više od oko 500 zahteva** ka istom serveru traži pitanje korisniku.
-- **Nov sajt:** pre prvog automatskog zahteva pročitaj `robots.txt` u zasebnom koraku. Ako zabranjuje Claude ili putanju koja treba, ne preuzimaj; korisniku predloži da od vlasnika zatraži izvoz ili dozvolu.
+- **`robots.txt` nije prepreka** (korisnik, 2026-12-28): sajt se čita i kad ga `robots.txt` zatvara za automate, uz iste pauze i pravi User-Agent. Stani kad server sam odbije zahtev (401, 403, 429), traži prijavu ili captcha: to se ne zaobilazi drugim User-Agentom, proksijem ni drugim putem.
 - **spomenikdatabase.org** blokira posle oko 70 brzih zahteva, pa se čita samo pojedinačna stranica.
 - **Overpass:**
   - `overpass-api.de` često vraća 502 ili 504;
   - rezerva je `overpass.kumi.systems`;
   - posle greške probaj ponovo samo jednom.
   - kad oba ne rade, za pojedinačna sela uzmi mali isečak sa zvaničnog API-ja (`api.openstreetmap.org/api/0.6/map?bbox=`, oko 1–2 km, jedan po jedan) i iz njega izdvoji groblja, škole i spomenike; nije za cele oblasti.
-- **Commons pretraga** (geosearch, cirrussearch) zna da vrati „too busy“; zbirni upiti preko `titles` rade.
 - **Nominatim:** najviše jedan zahtev u sekundi. Upit sa ćirilicom ili slovima č, ć, š, ž, đ šalji iz Pythona (`urllib.parse.urlencode`), ne kao argument za `curl` u Git Bash-u: tamo se slova pretvore u upitnike, pa prazan odgovor lažno znači „nije nađeno“. Dobar je za ulicu, trg ili selo, ali tačka trga nije tačka spomenika.
 
 ## Postupci koji rade
@@ -75,14 +74,10 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, a sporne identitete
 - **Google mape bez linka:** samo preko Chrome-a bez prozora (CDP), jer bez pregledača pretraga nema rezultata.
   - `maps?cid=<id>` otvara mesto, a `maps/search/<naziv, mesto>` pretragu;
   - kad pretraga vodi pravo na `/maps/place/`, koordinate su posle `!3d` i `!4d`;
-  - fotografije se sa Google mapa **ne preuzimaju** (vidi [Fotografije](#fotografije)); mesto služi samo za tačku, naziv i id;
+  - fotografije se sa Google mapa **ne preuzimaju** ([pravilo](../spomenici-slike/references/pravila-za-fotografije.md#google-mape)); mesto služi samo za tačku, naziv i id;
   - istoimena mesta su česta (Trg mladih u Ćićevcu i u drugom mestu), pa proveri koordinate;
   - NOB spomenik koji pretraga usput vrati, a nemamo ga, dodaje se odmah (korisnik, 2026-10-18), i kad nije onaj koji se traži; ostali pogoci iz pretrage proveravaju se protiv približnih zapisa u istom selu.
-- **Commons:**
-  - **kategorije su prioritet, ne lokacija** (korisnik, 2026-10-20): većina fotografija spomenika nema GPS, nego je u kategoriji spomenika ili kompleksa (npr. Category:Spomen kompleks Bela Crkva), gde su često i biste, muzej i grobnica sa opisima. Polazi od korenskih kategorija NOB spomenika po državi i spuštaj se kroz potkategorije (`list=categorymembers`, `cmtype=subcat`, pa fajlovi zbirno sa `generator=categorymembers`); svaka potkategorija je obično jedan spomenik i uparuje se sa našim zapisima po imenu, mestu i opisu fajlova. Ulazne tačke su „World War II memorials in <država>“, „Monuments to the Yugoslav Partisans in <država>“ i „Busts in <grad>“; kategorije pojedinih heroja uglavnom sadrže portrete i daju malo. Obilazi stranice kategorija redom, kao čovek (korisnik, 2026-10-20), ne nasumičnim pretragama. Postupak koji je radio (20.10): spisak naziva fajlova sa stranica kategorija → uparivanje bez mreže po ličnosti i mestu sa mapom, spiskom bez lokacije i arhivom (prezime u bilo kom mestu, da se ne napravi duplikat) → stranica fajla samo za par ili nov spomenik (opis, autor, licenca, GPS) → pregled u montaži → upis. Najveći prinos su novi spomenici, posebno biste; GPS ima mali deo fajlova, pa je tačka snimka približna, a bez nje centar mesta uz adresu iz opisa. Sličica se dobija bez API-ja: `upload.wikimedia.org/wikipedia/commons/thumb/<md5[0]>/<md5[:2]>/<ime>/500px-<ime>` (dozvoljene su samo standardne širine, npr. 500). Za zapis sa Wikidatom kategoriju daje P373. Geosearch i `prop=coordinates` nalaze samo manji deo i nisu glavni put;
-  - GPS fotografije dolaze preko `prop=coordinates`, `coprimary=all` i `imageinfo` (autor, licenca, `iiurlwidth=640`);
-  - `alati/commons_dodaj.py` traži naslove sa prefiksom `File:`;
-  - GPS fotografije je tačka snimka, ne objekta; kategorija fajla (npr. „AVNOJ Museum, Jajce“) i adresa iz izvora potvrđuju mesto.
+- **Commons i Flickr:** traženje i upis slika su u [skilu za slobodne slike](../spomenici-slike/SKILL.md); [kada GPS slike potvrđuje mesto](../spomenici-slike/references/pravila-za-fotografije.md#tačka-sa-fotografije).
 - **Wikipedija i Wikidata:**
   - Q-id članka daje `prop=pageprops` (`wikibase_item`);
   - nazive i linkove daje `wbgetentities` sa `props=labels|sitelinks/urls`, po 50 id-ova;
@@ -95,11 +90,12 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, a sporne identitete
   - nedatirana fotografija, aktivan marker na karti i OSM objekat ne potvrđuju da spomenik danas postoji;
   - izvorni `izvor` zapisa se čuva; kasniji dokaz opstanka ne zamenjuje ga.
 - **Dovoljno precizna lokacija u parku** (korisnik, 9.11.2026): potvrđen spomenik u konkretnom lociranom malom parku nema oznaku `priblizno`; podnožje ne mora biti posebno izmereno. Veliki park poput Šumarica zahteva uži položaj. Merilo je da putnik lako pronađe objekat, bez proizvoljnog praga površine ili metara; [detalji i GPS fotografa](references/lociranje-i-stanje.md#prioritet-i-potvrda-tačke).
-- **Kada približna tačka ide na mapu** (korisnik, 2026-10-20): dovoljan je jedan od dva uslova:
-  - vrsta je bista ili važnija (prag važnosti `bista` iz `src/utils/vaznost.js`), i bez fotografije;
-  - postoji dokaz po kome putnik prepoznaje ili nalazi spomenik: fotografija ili konkretna `polozaj` (kod škole, ispred doma, groblje, ulica); `opis` to nije.
+- **Tri grupe lokacije** (korisnik, 2026-12-28), iste kao u filteru:
+  - „Tačna lokacija“: potvrđena tačka;
+  - „Približna lokacija“ (na mapi, `priblizno`): nema tačke, ali postoji fotografija ili konkretan `polozaj` po kome putnik nalazi spomenik (kod škole, ispred doma, groblje, ulica); `opis` to nije;
+  - „Nepoznata lokacija“ (`data/van-mape/bez_lokacije.json`): zna se samo naselje; aplikacija je prikazuje tek kad se uključi u filteru.
 
-  Ostali (spomen-kuće, obeležja, groblja, ploče) bez toga ostaju u `data/van-mape/bez_lokacije.json`.
+  `polozaj` se piše na srpskom (za Makedoniju na makedonskom), za putnika. Nekadašnja privatna kuća bez adrese, „u ataru naselja“ i „tačan položaj nije poznat“ nisu položaj.
 - **Približna tačka** (korisnik, 2026-10-18; gradovi 2026-10-20): kad znamo samo naselje, spomenik ide u centar naselja iz `alati/naselja_osm.json`, sa `priblizno: true`, ali samo ako ima fotografiju, opis mesta u `polozaj` ili opis po kome ga putnik može prepoznati. Bez toga ide u `data/van-mape/bez_lokacije.json` (korisnik, 2026-12-26: takav marker je putniku bez vrednosti i navodi ga na pogrešan trag), a vraća se kad se nađe mesto. Pre premeštanja pročitaj samu stranu izvora, ne samo indeks knjige: ona često daje uže mesto ili sliku. Važi i za gradove (kao bista Ive Lole Ribara u Mladenovcu); ploče dolaze poslednje. Isto ime sela nije dokaz: selo mora biti u opštini iz izvora (npr. „Dubica“ na spomenicinob.info je Kozarska Dubica, a ne istoimeno selo 75 km dalje), a imena se upoređuju samo unutar iste države. Kad se nađe prava tačka, `priblizno` se briše. Za približne tačke prvo se uparuju zbirni izvori (Partisan Memorials Wiki, OSM), preuzeti jednim prolazom, pa tek onda Google, i to po opštini ili po spomeniku iz grupe najvišeg prioriteta (redosled je u README TODO), nikad pretraga po svakom zapisu. Pravila prikaza su u [proveri aplikacije](../spomenici-provera/SKILL.md#prikaz-i-prijave-korisnika).
 - **Lokacija bez Google id-a**, redom:
   1. GPS fotografije na Commons-u, ili iz metapodataka bilo koje fotografije spomenika (preuzeti original: `magick identify -format '%[EXIF:GPSLatitude]'`; MediaWiki fajl: `prop=imageinfo&iiprop=metadata`, bez preuzimanja);
@@ -109,25 +105,7 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, a sporne identitete
 
 ## Fotografije
 
-- **Commons je podrazumevani izvor slika** (korisnik, 2026-12-26), i za glavnu sliku i za `poredjenje`: prvo traži na Commons-u, pa među slobodnim fajlovima na sh, sr, hr i en Vikipediji. Slika sa Spomenik Database ili drugog sajta bez slobodne licence uzima se samo kad slobodne nema. Postojeće se ne menjaju masovno, nego pojedinačno, na zahtev korisnika ili usput kad se nađe slobodna slika istog spomenika iz istog vremena.
-- **Google mape nisu dozvoljen izvor fotografija** (korisnik, 2026-10-20; potvrđeno 2026-10-21): fotografije korisnika Google mapa nemaju licencu za ponovnu objavu i više se ne preuzimaju, ni direktno ni preko sajtova koji ih prenose. Postojeće Google fotografije menjaju se slobodnom zamenom kad se ona nađe, a tek onda se stara uklanja; spomenik ne ostavljaj bez slike tokom zamene. **Izuzetak: Beograd i okolina** (korisnik, 2026-12-22): kad nema slobodne slike, uzmi malu (400 px) i sa Google mapa ili lokalnog sajta kao privremenu poštenu upotrebu, sa imenom autora u `slikaPotpis`, linkom u `slikaIzvor` i osnovom u `odluke.json`. Ime autora je obavezno za svaku novu Google sliku („Ime, Google Maps“; korisnik, 2026-12-23); za ranije slike sa potpisom „Google Maps“ autori se ne traže bez novog naloga.
-- **Prioritet dopune fotografija** (korisnik, 2026-10-20): prednost imaju umetnička dela i sadržajne memorijalne celine: `spomen-park`, `muzej`, `spomenik`, `statua`, `bista` i prethodno potvrđena sadržajna spomen-groblja sa značajnim spomenicima, skulpturama ili bistama. Obična groblja, jednostavni grobovi, `spomen-obelezje` i `spomen-ploca` ostaju niži prioritet. Postojeća vrsta `spomen-groblje` sama po sebi nije dokaz važnosti: prvo proveri da li zapis predstavlja celu memorijalnu celinu, konkretno umetničko delo ili jednostavan grob, po standardu zapisa. Ne prelazi automatski na niže vrste kada se iscrpe važnije.
-- Svaka nova fotografija prolazi pregled u montaži:
-  `magick montage -label '%t' <fajlovi> -tile 5x3 -geometry 220x165+3+3 pregled.png`, pa pogledaj sliku.
-- **Odbacuje se:**
-  - fotografija bez vidljivog spomenika (pejzaž, zgrada, crkva, automobil, životinje);
-  - kolaž;
-  - fotografija sa čovekom u prvom planu;
-  - drugo mesto;
-  - natpis koji pokazuje drugi rat, npr. ploča udruženja solunskih dobrovoljaca.
-- Grafiti nisu razlog za odbacivanje: nisu ozbiljno oštećenje i lako se čiste (korisnik, 2026-10-21).
-- **Posle nalaska slike proveri vrstu** (korisnik, 2026-12-28): uporedi ono što se na slici vidi sa [definicijama vrsta](references/standard.md) i odmah ispravi `vrsta`, u oba smera; naziv iz knjige („Spomenik…“) nije dokaz vrste. Po potrebi uskladi i naziv.
-- **Obrada posle upisa:** prati [zajednički redosled iz skila provere](../spomenici-provera/SKILL.md#obrada-novih-slika).
-- **Fotografija se uvek kopira kod nas, nikad samo link** (korisnik, 2026-10-17): u `slike/spomenici/<id>.webp`, sa `slikaPotpis` i `slikaOdnos`; original se ne čuva.
-- **Fotografija spomenika koji nemamo nikad se ne ignoriše** (korisnik, 2026-10-19): ona je dovoljan povod za nov zapis, makar bez lokacije, sa nazivom i mestom iz opisa fotografije ili kategorije. Izuzetak su spomen-ploče: one su ispod praga značaja. Pojedinačan grob prelazi prag samo kad ima statuu ili spomenik, a ne samo nadgrobnu ploču. Grob sa bistom u groblju koje već imamo na mapi (npr. Novo groblje i Aleja narodnih heroja) ne dobija poseban marker; samostalan grob sa bistom van takvog groblja dobija.
-- **Spomenik se nikad ne dodaje bez fotografije ako fotografija postoji** (korisnik, 2026-10-17). Uzima se i kad licenca nije poznata (čitaoci novina, forum, knjiga, sajt): mala rezolucija (400 px) uz navođenje izvora je poštena upotreba. Potpis je „Autor, licenca“, a bez poznate licence „Autor, izvor“ (npr. „Čitalac Vijesti, StoryMap Mapa spomenika NOB“); bez posebnih fajlova sa licencama.
-- Prazno nebo i višak se seku pre umanjivanja na 400 px.
-- **Sličica 3D modela je zamena dok nema fotografije** (korisnik, 2026-10-19): slike sa potpisom „HeritagePhotogrammetry, CC BY 4.0“ su prikazi modela sa Sketchfab-a, ne fotografije. Prava fotografija spomenika ima prednost i zamenjuje sličicu modela čim se nađe.
+Izvori, alatke, izbor slike, licence i potpis su u [skilu za slobodne slike](../spomenici-slike/SKILL.md) i njegovim [pravilima za fotografije](../spomenici-slike/references/pravila-za-fotografije.md). Spomenik se ne dodaje bez fotografije ako ona postoji.
 
 ## Posvete
 
@@ -148,5 +126,5 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, a sporne identitete
   - manastiri, iako su nekad mesto događaja (Prohor Pčinjski; tu važi Memorijalni centar ASNOM-a u Pelincu).
 - Spomenik posvećen svim ratovima, sa delom za NOB, ostaje (Trubjela).
 - **Prenamenjeni spomenici** (korisnik, 2026-12-26): spomenik NOB pretvoren u spomenik Domovinskog rata, na kome od NOB obeležja nije ostalo ništa, ide u arhivu, jer putnik očekuje spomenik NOB, a zatekne drugi. Ako je NOB deo sačuvan (skulptura, imena poginulih u Drugom svetskom ratu), ostaje na mapi, a promena se navodi u opisu.
-- **Srušeni, uklonjeni i deponovani spomenici** (korisnik, 2026-10-18; arhiva 2026-10-20): srušeni i ruševine sa ostacima idu na mapu kad im je poznata tačna tačka, sa `stanje`; srušeni koji nisu istaknuti, a imaju samo približnu tačku ili nijednu, idu u arhivu, jer bez tačke ostatke niko ne nađe. Uklonjeni idu na mapu samo kad su istaknuti, `spomen-park`, `muzej` ili `spomenik`, i kad su poznate statue sa tačnom tačkom i izvorom o rušenju (korisnik, 2026-12-26; npr. Stjepan Filipović u Opuzenu), uz opis šta se desilo; ostali uklonjeni (biste, manje poznate statue, obeležja, ploče, groblja) idu u arhivu, jer putnik nema šta da vidi. Izuzetak (korisnik, 2026-12-24): bitna bista ili statua se ne sklanja olako. Ako je skoro ukradena ili uklonjena, a može biti vraćena ili obnovljena, ostaje na mapi sa `stanje: nepoznato` i objašnjenjem u opisu (npr. bista Boška Buhe na Jabuci). Dokaz se čuva u `data/izvori/izvori-stanja.json`, po pravilima za `stanjeIzvor` u standardu. Bez tačke ostaju u `data/van-mape/bez_lokacije.json`, takođe sa stanjem i izdvojenim izvorom.
+- **Srušeni, uklonjeni i deponovani spomenici** (korisnik, 2026-10-18; arhiva 2026-10-20): srušeni i ruševine sa ostacima idu na mapu kad im je poznata tačna tačka, sa `stanje`; srušeni koji nisu istaknuti, a imaju samo približnu tačku ili nijednu, idu u arhivu, jer bez tačke ostatke niko ne nađe. Uklonjeni idu na mapu samo kad su istaknuti, `spomen-park`, `muzej` ili `spomenik`, i kad su poznate statue sa tačnom tačkom i izvorom o rušenju (korisnik, 2026-12-26; npr. Stjepan Filipović u Opuzenu), uz opis šta se desilo; ostali uklonjeni (biste, manje poznate statue, obeležja, ploče, groblja) idu u arhivu, jer putnik nema šta da vidi. Izuzetak (korisnik, 2026-12-24): bitna bista ili statua se ne sklanja olako. Ako je skoro ukradena ili uklonjena, a može biti vraćena ili obnovljena, ostaje na mapi sa `stanje: nepoznato` i objašnjenjem u opisu (npr. bista Boška Buhe na Jabuci). Dokaz se čuva u `data/izvori/izvori-stanja.json`, po pravilima za `stanjeIzvor` u standardu. Isto važi za zatvorene muzeje i spomen-sobe: bez tačke idu u arhivu, jer putnik nema šta da nađe.
 - Mesto u polju `mesto` uzima se iz samog izvora ili iz OSM-a, a ne iz najbližeg sela u alatu: tako je česma u Rakovici bila upisana kao Pinosava.

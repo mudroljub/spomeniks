@@ -529,7 +529,7 @@ for s in d:
         if mala != s['slika'] and not os.path.exists(mala): greske['nema male slike (pokreni male_slike.py)'].append((i, mala))
     if s.get('slikaPotpis') and not s.get('slika'): greske['potpis bez slike'].append(i)
     if 'poredjenje' in s and not poredjenje_u_redu(s): greske['neispravne slike za poredjenje'].append(i)
-    if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|www\.google\.com/maps/)\S+', str(s['slikaIzvor']))):
+    if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|(sr|sh|hr|bs|mk|sl)\.wikipedia\.org/wiki/[^/\s:]+:|www\.flickr\.com/photos/|www\.google\.com/maps/)\S+', str(s['slikaIzvor']))):
         greske['los izvor slike'].append((i, s['slikaIzvor']))
     if bool(s.get('slika')) != bool(s.get('slikaOdnos')): greske['slika bez odnosa (pokreni slike_odnos.py)'].append(i)
     if 'izvor' in s: greske['izvor u bazi (pripada data/izvori/izvori.json)'].append(i)
@@ -665,7 +665,7 @@ for j, s in enumerate(bez):
     oznaka = (s.get('id'), s.get('naziv'), s.get('mesto'))
     if not isinstance(s.get('naziv'), str) or not s['naziv'] or not s.get('mesto'): greske['bez lokacije: bez naziva ili mesta'].append(oznaka)
     if s.get('slika'): greske['bez lokacije: ima sliku, pa ide na mapu (alati/prebaci.py, priblizno)'].append(oznaka)
-    # uz filter „Bez lokacije i slike“ aplikacija ga prikazuje kod naselja; bez ove tacke se ne bi video
+    # uz filter „Nepoznata lokacija“ aplikacija ga prikazuje kod naselja; bez ove tacke se ne bi video
     tacka = s.get('naselje') or {}
     if not all(isinstance(tacka.get(k), (int, float)) for k in ('lat', 'lng')): greske['bez lokacije: nema tacke naselja (naselje: {lat, lng})'].append(oznaka)
     if 'izvor' in s: greske['izvor u spisku bez lokacije (pripada data/izvori/izvori.json)'].append(oznaka)

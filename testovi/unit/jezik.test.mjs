@@ -8,10 +8,10 @@ test('domaći jezik pregledača daje srpskohrvatski', () => {
 })
 
 test('broj spomenika prati padež jednine i množine', () => {
-  assert.equal(t('prikazi', 1), 'Prikaži 1 spomenik')
-  assert.equal(t('prikazi', 21), 'Prikaži 21 spomenik')
-  assert.equal(t('prikazi', 11), 'Prikaži 11 spomenika')
-  assert.equal(t('prikazi', 5), 'Prikaži 5 spomenika')
+  assert.equal(t('brojSpomenika', 1), '1 spomenik')
+  assert.equal(t('brojSpomenika', 21), '21 spomenik')
+  assert.equal(t('brojSpomenika', 11), '11 spomenika')
+  assert.equal(t('brojSpomenika', 5), '5 spomenika')
 })
 
 test('broj stanica koristi paucal za 2–4, osim 12–14', () => {

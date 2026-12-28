@@ -3,6 +3,7 @@ import Filteri from './Filteri.js'
 import {mapa} from '../klase/mapa.js'
 import {naziviIzOpisa, normalizuj} from '../utils/helpers.js'
 import {t, domaciNazivDrzave} from '../utils/jezik.js'
+import {dajNaziv, dajRutu} from '../utils/ruta.js'
 
 const style = document.createElement('style')
 style.textContent = `
@@ -47,12 +48,16 @@ style.textContent = `
     width: 36px;
   }
 
-  polje-pretraga :disabled {
+  polje-pretraga[aria-busy] :disabled {
     cursor: progress;
   }
 
   polje-pretraga .dugme-filteri:disabled {
     color: #aaa;
+  }
+
+  polje-pretraga:not([aria-busy]) .dugme-filteri:disabled {
+    cursor: default;
   }
 
   polje-pretraga .ucitava {
@@ -168,6 +173,8 @@ export default class Pretraga extends HTMLElement {
     this.tekstovi = new Map()
     this.callback = callback
     this.filtrirano = stavke
+    this.nazivTure = ''
+    this.upitNaMapi = ''
     this.ucitajBezLokacije = ucitajBezLokacije
     this.bezLokacije = []
     /** @type {Promise<void> | undefined} */
@@ -193,8 +200,6 @@ export default class Pretraga extends HTMLElement {
 
     this.filteri = document.body.appendChild(new Filteri(stavke))
     this.filteri.addEventListener('promena', () => this.pretrazi())
-    // filteri menjaju samo koje se ikonice vide; do rezultata van ekrana vodi Enter u polju
-    this.filteri.addEventListener('potvrda', () => this.obradiOdlozeno())
 
     this.dugme.addEventListener('click', () => {
       this.filteri.otvori()
@@ -218,10 +223,32 @@ export default class Pretraga extends HTMLElement {
   }
 
   omoguci() {
-    this.polje.disabled = this.dugme.disabled = false
+    this.polje.disabled = false
     this.removeAttribute('aria-busy')
-    this.polje.placeholder = `🔍 ${t('pretraga', this.stavke.length)}`
-    this.polje.setAttribute('aria-label', t('pretraga', this.stavke.length))
+    this.osveziOpseg()
+  }
+
+  osveziOpseg() {
+    this.dugme.disabled = this.polje.disabled || Boolean(this.nazivTure)
+    if (this.polje.disabled) return
+    const opis = this.nazivTure ? t('pretragaTure') : t('pretraga', this.stavke.length)
+    this.polje.placeholder = `🔍 ${opis}`
+    this.polje.setAttribute('aria-label', opis)
+  }
+
+  osveziTuru() {
+    const naziv = dajNaziv()
+    const nazivTure = typeof naziv === 'string' ? naziv : naziv.sh
+    if (nazivTure === this.nazivTure) return
+    if (nazivTure) {
+      if (!this.nazivTure) this.upitNaMapi = this.polje.value
+      this.polje.value = ''
+      if (!this.filteri.panel.hidden) this.filteri.zatvori()
+    } else {
+      this.polje.value = this.upitNaMapi
+    }
+    this.nazivTure = nazivTure
+    this.osveziOpseg()
   }
 
   dodaj(nove) {
@@ -260,7 +287,7 @@ export default class Pretraga extends HTMLElement {
   osveziDopune() {
     this.tekstovi.clear()
     this.filteri.dodaj(this.stavke)
-    if (normalizuj(this.polje.value).length >= najmanjeSlova) this.pretrazi()
+    this.pretrazi()
   }
 
   tekst(stavka) {
@@ -272,29 +299,35 @@ export default class Pretraga extends HTMLElement {
   pretrazi() {
     clearTimeout(this.odlozena)
     this.odlozena = undefined
+    this.osveziTuru()
     const unos = normalizuj(this.polje.value)
     const fraza = unos.length >= najmanjeSlova ? unos : ''
     const nadji = stavke => fraza ? stavke.filter(stavka => this.tekst(stavka).includes(fraza)) : stavke
+    if (this.nazivTure) {
+      const idStanica = new Set(dajRutu())
+      const stanice = this.stavke.filter(({spomenik}) => idStanica.has(spomenik.id))
+      this.filtrirano = nadji(stanice)
+      this.osveziPrikaz(this.filtrirano.length !== stanice.length, stanice.length)
+      this.callback({stavke: this.filtrirano, trazi: Boolean(fraza), iskljucene: [], imaUslova: Boolean(fraza)})
+      return
+    }
     const pronadjeno = nadji([...this.stavke, ...this.bezLokacije])
     this.filteri.postaviOsnovu(pronadjeno, Boolean(fraza))
     this.filtrirano = pronadjeno.filter(({spomenik}) => this.filteri.uRezultatu(spomenik))
     const trazi = Boolean(fraza) || this.filteri.trazi()
     const prikazane = new Set(this.filtrirano)
-    this.osveziPrikaz(this.filtrirano.length !== this.pocetne.length || this.pocetne.some(stavka => !prikazane.has(stavka)))
+    const ukupno = this.stavke.length + (this.filteri.izbor.lokacija.has('bez') ? this.bezLokacije.length : 0)
+    this.osveziPrikaz(this.filtrirano.length !== this.pocetne.length || this.pocetne.some(stavka => !prikazane.has(stavka)), ukupno)
     this.callback({
       stavke: this.filtrirano,
       trazi,
-      iskljucene: trazi ? [] : this.pocetne.filter(stavka => !prikazane.has(stavka)),
+      iskljucene: trazi || this.filteri.bezTacnih() ? [] : this.pocetne.filter(stavka => !prikazane.has(stavka)),
       imaUslova: Boolean(fraza || this.filteri.brojAktivnih()),
     })
   }
 
-  obradiOdlozeno() {
-    if (this.odlozena !== undefined) this.pretrazi()
-  }
-
   potvrdi() {
-    this.obradiOdlozeno()
+    if (this.odlozena !== undefined) this.pretrazi()
     this.polje.blur()
     this.pokaziNajblizi()
   }
@@ -313,19 +346,20 @@ export default class Pretraga extends HTMLElement {
 
   ponisti() {
     this.polje.value = ''
-    this.filteri.ponisti()
+    if (this.nazivTure) this.pretrazi()
+    else this.filteri.ponisti()
   }
 
-  osveziPrikaz(suzeno) {
-    const aktivnih = this.filteri.brojAktivnih()
-    this.dugme.title = aktivnih ? `${t('filteri')} · ${aktivnih}` : t('filteri')
+  osveziPrikaz(suzeno, ukupno) {
+    const aktivnih = this.nazivTure ? 0 : this.filteri.brojAktivnih()
+    this.dugme.title = this.nazivTure ? t('filteriCeleMape') : aktivnih ? `${t('filteri')} · ${aktivnih}` : t('filteri')
     this.dugme.setAttribute('aria-label', this.dugme.title)
     this.dugme.classList.toggle('aktivno', aktivnih > 0)
     const broj = this.dugme.querySelector('.broj-filtera')
     broj.hidden = !aktivnih
     broj.textContent = String(aktivnih)
     this.rezultat.hidden = !suzeno
-    this.rezultat.querySelector('.broj').textContent = t('nadjeno', this.filtrirano.length, this.stavke.length + (this.filteri.izbor.lokacija.has('bez') ? this.bezLokacije.length : 0))
+    this.rezultat.querySelector('.broj').textContent = t('nadjeno', this.filtrirano.length, ukupno)
   }
 }
 

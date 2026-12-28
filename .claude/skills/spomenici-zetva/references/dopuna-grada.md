@@ -35,12 +35,7 @@ Memorijal bez imena u OSM-u je kandidat; postaje potvrda tek kad se slaže sa op
 
 ## 5. Slike
 
-- Prvo slobodne: kategorija grada na Commons-u, zatim oznake `wikimedia_commons` i `panoramax` na OSM objektima. Slika iz knjige (400 px, sa potpisom) dolazi tek kad slobodne nema.
-- Slike iz PDF-a vadi sa `pdfimages -png` po strani; pozadine strana su iste veličine i odbacuju se. Pre upisa pregledaj sve u jednoj montaži, a natpise čitaj iz uvećanog isečka. Nečitljiv deo natpisa se ne dopunjuje.
-
-- Commons pretraga slobodnim tekstom vraća „too busy“ kao nula pogodaka; proveri polje `error`, pa pređi na kategorije i tačne naslove.
-- Registar može umesto fotografije poslati jednobojnu sliku; integritet je prijavljuje kao „prazna slika“.
-- `slikaIzvor` prima samo Commons i Google; link bloga, novina ili knjige ide u evidenciju odluka.
+Prvo slobodne: kategorija grada na Commons-u, zatim oznake `wikimedia_commons` i `panoramax` na OSM objektima. Slika iz knjige dolazi tek kad slobodne nema. Postupak i pravila su u [skilu za slobodne slike](../../spomenici-slike/SKILL.md).
 
 ## 6. Jedan upis
 

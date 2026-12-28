@@ -1,15 +1,15 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
-import {stilBocnogPanela, upravljajPanelom} from '../utils/ui.js'
+import {stilBocnogPanela, stilBrojaOpcije, upravljajPanelom} from '../utils/ui.js'
 import {nestao, ruine, postYu, autoriSpomenika, normalizuj, escapeHtml} from '../utils/helpers.js'
 import {dajOznaku, promene} from '../utils/oznake.js'
 import {t, nazivDrzave, grupeDrzava} from '../utils/jezik.js'
-import {nivoiVaznosti, vrsteSpomenika} from '../utils/vaznost.js'
+import {nivoiVaznosti, vrstaNaMapi} from '../utils/vaznost.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
 import IzborVrsta from './IzborVrsta.js'
 import VisestrukiIzbor from './VisestrukiIzbor.js'
 
-const podrazumevano = {tip: nivoiVaznosti, drzava: grupeDrzava.flatMap(({drzave}) => drzave), lokacija: ['tacna', 'priblizna'], stanje: ['postoji', 'rusevine'], period: ['yu', 'postYu']}
+const podrazumevano = {tip: nivoiVaznosti, drzava: grupeDrzava.flatMap(({drzave}) => drzave), lokacija: ['tacna', 'priblizna'], stanje: ['postoji', 'rusevine'], period: ['sve']}
 
 const pocetniIzbor = grupe => Object.fromEntries(grupe.map(g => [g.kljuc, new Set(podrazumevano[g.kljuc])]))
 
@@ -19,16 +19,16 @@ const stanjaZnaka = {rusevine: 'rusevine', nestao: 'uklonjen'}
 
 const praviGrupe = autori => [
   {kljuc: 'tip', naziv: t('grupaVrste'), opcije: Object.fromEntries(nivoiVaznosti.map(o => [o, t(o)])),
-    vrednosti: vrsteSpomenika, znak: o => znakVrste(o, razmeraZnaka),
+    vrednosti: s => [vrstaNaMapi(s)], znak: o => znakVrste(o, razmeraZnaka),
     opisi: t('opisiVrsta'), naslovOpisa: t('objasnjenjaVrsta'),
-    praznoJeNista: true},
+    brojiKaoJedan: true},
   {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, a])) }, padajuci: true,
     vrednosti: autoriSpomenika},
-  {kljuc: 'drzava', naziv: t('grupaDrzava'), vrednosti: s => [s.drzava], praznoJeNista: true},
-  {kljuc: 'lokacija', naziv: t('grupaLokacija'), opcije: {tacna: t('tacnaLokacija'), priblizna: t('priblizno'), bez: t('bezLokacije')},
-    vrednosti: s => [s.bezLokacije ? 'bez' : s.priblizno ? 'priblizna' : 'tacna'], praznoJeNista: true},
-  {kljuc: 'period', naziv: t('grupaPeriod'), opcije: {yu: t('yu'), postYu: t('postYu')},
-    vrednosti: s => [postYu(s) ? 'postYu' : 'yu']},
+  {kljuc: 'drzava', naziv: t('grupaDrzava'), vrednosti: s => [s.drzava], brojiKaoJedan: true},
+  {kljuc: 'lokacija', naziv: t('grupaLokacija'), opcije: {tacna: t('tacnaLokacija'), priblizna: t('pribliznaLokacija'), bez: t('bezLokacije')},
+    vrednosti: s => [s.bezLokacije ? 'bez' : s.priblizno ? 'priblizna' : 'tacna'], brojiKaoJedan: true},
+  {kljuc: 'period', naziv: t('grupaPeriod'), opcije: {sve: t('sviPeriodi'), yu: t('yu'), postYu: t('postYu')},
+    vrednosti: s => ['sve', postYu(s) ? 'postYu' : 'yu'], brojiKaoJedan: true},
   {kljuc: 'stanje', naziv: t('grupaStanje'), opcije: {postoji: t('postoji'), rusevine: t('rusevine'), nestao: t('uklonjen')},
     vrednosti: s => [nestao(s.stanje) ? 'nestao' : ruine(s.stanje) ? 'rusevine' : 'postoji'],
     znak: o => obelisk(stanjaZnaka[o])},
@@ -53,6 +53,7 @@ const praviAutore = stavke => {
 const style = document.createElement('style')
 style.textContent = `
   ${stilBocnogPanela}
+  ${stilBrojaOpcije}
 
   footer {
     align-items: center;
@@ -143,18 +144,21 @@ style.textContent = `
     gap: 8px;
   }
 
+  button.cip, .periodi {
+    border-radius: 18px;
+    min-height: 36px;
+  }
+
   button.cip {
     align-items: center;
     background: white;
     border: 1px solid #c9bfb0;
-    border-radius: 18px;
     color: #333;
     cursor: pointer;
     display: inline-flex;
     font: inherit;
     font-size: 15px;
     gap: 6px;
-    min-height: 36px;
     padding: 6px 12px;
   }
 
@@ -168,11 +172,67 @@ style.textContent = `
     color: #fff;
   }
 
-  button.cip:disabled {
+  button.cip .broj {
+    margin-inline-start: 0;
+  }
+
+  button.cip[aria-pressed="true"] .broj {
+    color: #fff;
+    opacity: 0.85;
+  }
+
+  button.cip[aria-disabled="true"] {
     opacity: 0.4;
   }
 
-  button.polje, input {
+  .periodi {
+    background: #fff;
+    border: 1px solid #c9bfb0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    overflow: hidden;
+  }
+
+  .periodi label {
+    align-items: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    font-size: 15px;
+    justify-content: center;
+    line-height: 1.2;
+    padding: 4px 8px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .periodi label:not(:first-of-type) {
+    border-inline-start: 1px solid #c9bfb0;
+  }
+
+  .radio-period {
+    clip-path: inset(50%);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+  }
+
+  .radio-period:checked + label {
+    background: var(--boja);
+    color: #fff;
+  }
+
+  .radio-period:focus-visible + label {
+    outline: 2px solid var(--boja);
+    outline-offset: -2px;
+  }
+
+  .radio-period:checked:focus-visible + label {
+    outline-color: #fff;
+  }
+
+  button.polje, .spisak input {
     background: white;
     border: 1px solid #c9bfb0;
     border-radius: 18px;
@@ -185,12 +245,58 @@ style.textContent = `
     width: 100%;
   }
 
+  .red-autora {
+    --sirina-ponistavanja: 44px;
+    --sirina-strelice: 16px;
+    position: relative;
+  }
+
   button.polje {
     align-items: center;
     cursor: pointer;
     display: flex;
+    gap: 8px;
     justify-content: space-between;
+    min-height: 44px;
+    min-width: 0;
     text-align: left;
+  }
+
+  .izabrani-autor {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .red-autora:has(.ponisti-autora:not([hidden])) .izabrani-autor {
+    margin-inline-end: var(--sirina-ponistavanja);
+  }
+
+  button.polje .strelica {
+    flex: none;
+    inline-size: var(--sirina-strelice);
+    text-align: center;
+  }
+
+  button.ponisti-autora {
+    background: none;
+    border: none;
+    border-radius: 18px;
+    color: #333;
+    cursor: pointer;
+    font: inherit;
+    font-size: 24px;
+    inline-size: var(--sirina-ponistavanja);
+    inset-block: 0;
+    inset-inline-end: calc(15px + var(--sirina-strelice));
+    line-height: 1;
+    padding: 0;
+    position: absolute;
+  }
+
+  button.ponisti-autora:focus-visible {
+    outline: 2px solid var(--boja);
+    outline-offset: -4px;
   }
 
   button.polje[aria-expanded="true"] .strelica {
@@ -220,8 +326,13 @@ style.textContent = `
     cursor: pointer;
     display: flex;
     font-size: 15px;
+    gap: 8px;
     min-height: 44px;
     padding: 6px 10px;
+  }
+
+  [role="option"][hidden] {
+    display: none;
   }
 
   [role="option"].aktivna {
@@ -232,6 +343,10 @@ style.textContent = `
   @media (hover: hover) {
     button.polje:hover {
       border-color: #9c8f7d;
+    }
+
+    button.ponisti-autora:hover {
+      color: var(--boja);
     }
 
     [role="option"]:hover {
@@ -246,9 +361,8 @@ style.textContent = `
     padding: 12px 10px;
   }
 
-  .broj {
-    margin-left: 4px;
-    opacity: 0.7;
+  [data-odeljak="lokacija"] .broj {
+    min-inline-size: 5ch;
   }
 
   #ponisti {
@@ -261,17 +375,6 @@ style.textContent = `
     text-decoration: underline;
   }
 
-  #prikazi {
-    background: var(--boja);
-    border: none;
-    border-radius: 20px;
-    color: #fff;
-    cursor: pointer;
-    flex: 1;
-    font: inherit;
-    max-width: 260px;
-    min-height: 44px;
-  }
 `
 
 export default class Filteri extends HTMLElement {
@@ -287,13 +390,30 @@ export default class Filteri extends HTMLElement {
     this.panel.innerHTML = `
       <header>${t('filteri')}<button id="zatvori" title="${t('zatvori')}">×</button></header>
       <div class="grupe">${this.grupe.map(({kljuc}) => `<div data-odeljak="${kljuc}"><div class="naslov"></div><div class="izbor"></div></div>`).join('')}</div>
-      <footer><button id="ponisti">${t('obrisiSve')}</button><button id="prikazi"></button></footer>
+      <footer><button id="ponisti">${t('resetFiltera')}</button><output class="broj" id="broj-rezultata"></output></footer>
     `
     this.sadrzaj = this.panel.querySelector('.grupe')
-    this.izborVrsta = new IzborVrsta()
+    const ponistiAutora = escapeHtml(t('ponistiAutora'))
+    this.odeljak('autor', '.izbor').innerHTML = `
+      <div class="padajuci">
+        <div class="red-autora">
+          <button class="polje" data-grupa="autor" aria-haspopup="listbox" aria-controls="spisak-autor" aria-expanded="false">
+            <span class="izabrani-autor"></span><span class="strelica" aria-hidden="true">▾</span>
+          </button>
+          <button class="ponisti-autora" aria-label="${ponistiAutora}" title="${ponistiAutora}" hidden>×</button>
+        </div>
+        <div class="spisak" hidden>
+          <input type="search" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="true"
+            aria-controls="spisak-autor" aria-label="${t('traziAutora')}" placeholder="${t('traziAutora')}">
+          <ul role="listbox" id="spisak-autor" aria-label="${t('grupaAutor')}"></ul>
+          <p class="prazno" hidden>${t('nemaAutora')}</p>
+        </div>
+      </div>`
+    this.izborVrsta = new IzborVrsta(true)
     this.izborDrzava = new VisestrukiIzbor({
       naziv: t('grupaDrzava'),
       prazno: t('nijednaDrzava'),
+      sazetakSvih: t('sveDrzave'),
       grupe: grupeDrzava.map(({naziv, drzave}) => ({naziv, opcije: drzave.map(d => ({kljuc: d, naziv: nazivDrzave(d)}))})),
     })
     // ne iscrtavaju se iznova, da pri izboru ne izgube fokus i položaj spiska
@@ -305,22 +425,31 @@ export default class Filteri extends HTMLElement {
       })
       this.odeljak(kljuc, '.izbor').append(izbor)
     })
+    for (const g of this.grupe) {
+      if (g.padajuci || this.visestruki[g.kljuc]) continue
+      const izbor = this.odeljak(g.kljuc, '.izbor')
+      if (g.kljuc === 'period') {
+        izbor.innerHTML = `<div class="periodi" role="radiogroup" aria-label="${escapeHtml(g.naziv)}">${Object.entries(g.opcije).map(([opcija, naziv]) => `
+          <input class="radio-period" type="radio" name="period" id="period-${opcija}" value="${opcija}" ${opcija === 'sve' ? 'checked' : ''}>
+          <label for="period-${opcija}">${escapeHtml(naziv)}</label>`).join('')}</div>`
+      } else {
+        izbor.innerHTML = `<div class="cipovi">${Object.entries(g.opcije).map(([opcija, naziv]) =>
+          `<button class="cip" data-grupa="${g.kljuc}" data-opcija="${escapeHtml(opcija)}">${g.znak ? `<span class="znak">${g.znak(opcija)}</span>` : ''}${escapeHtml(naziv)}<span class="broj"></span></button>`).join('')}</div>`
+      }
+    }
     this.panel.querySelector('#zatvori').addEventListener('click', () => this.zatvori())
     this.panel.querySelector('#ponisti').addEventListener('click', () => this.ponisti())
-    this.panel.querySelector('#prikazi').addEventListener('click', () => {
-      this.zatvori()
-      this.dispatchEvent(new Event('potvrda'))
-    })
+    this.odeljak('autor', '.ponisti-autora').addEventListener('click', () => this.izaberiAutora(''))
     this.sadrzaj.addEventListener('click', e => {
       const cilj = /** @type {HTMLElement} */ (e.target)
       const cip = cilj.closest('button.cip')
-      if (cip) this.obrni(cip.dataset.grupa, cip.dataset.opcija)
+      if (cip instanceof HTMLButtonElement && cip.getAttribute('aria-disabled') !== 'true') this.obrni(cip.dataset.grupa, cip.dataset.opcija)
       const upitnik = cilj.closest('button.upitnik')
       if (upitnik) this.obrniOpise(upitnik.dataset.grupa)
       const polje = cilj.closest('button.polje')
       if (polje) this.otvorenSpisak ? this.zatvoriSpisak() : this.otvoriSpisak(polje.dataset.grupa)
       const opcija = cilj.closest('[role="option"]')
-      if (opcija) this.izaberiSaSpiska(opcija)
+      if (opcija instanceof HTMLElement) this.izaberiAutora(opcija.dataset.opcija)
     })
     this.panel.addEventListener('click', e => {
       if (this.otvorenSpisak && !/** @type {HTMLElement} */ (e.target).closest('.padajuci')) this.zatvoriSpisak()
@@ -329,7 +458,12 @@ export default class Filteri extends HTMLElement {
       const novi = /** @type {HTMLElement | null} */ (e.relatedTarget)
       if (this.otvorenSpisak && novi && !novi.closest('.padajuci')) this.zatvoriSpisak()
     })
-    this.sadrzaj.addEventListener('input', e => this.filtrirajSpisak(/** @type {HTMLInputElement} */ (e.target).value))
+    this.sadrzaj.addEventListener('input', e => {
+      if (e.target instanceof HTMLInputElement && e.target.matches('.spisak input')) this.filtrirajSpisak(e.target.value)
+    })
+    this.sadrzaj.addEventListener('change', e => {
+      if (e.target instanceof HTMLInputElement && e.target.name === 'period' && e.target.checked) this.izaberi('period', e.target.value)
+    })
     this.sadrzaj.addEventListener('keydown', e => this.tasterSpiska(e))
 
     this.attachShadow({mode: 'open'})
@@ -348,7 +482,6 @@ export default class Filteri extends HTMLElement {
 
   dodaj(stavke) {
     this.grupe = grupeZa(stavke)
-    if (!this.panel.hidden) this.prikaziGrupe()
   }
 
   postaviOsnovu(stavke, pretraga) {
@@ -358,7 +491,7 @@ export default class Filteri extends HTMLElement {
   }
 
   odgovara(spomenik, ...osim) {
-    return this.grupe.every(g => osim.includes(g.kljuc) || (!g.praznoJeNista && !this.izbor[g.kljuc].size) ||
+    return this.grupe.every(g => osim.includes(g.kljuc) || (!podrazumevano[g.kljuc] && !this.izbor[g.kljuc].size) ||
       g.vrednosti(spomenik).some(v => this.izbor[g.kljuc].has(v)))
   }
 
@@ -372,8 +505,13 @@ export default class Filteri extends HTMLElement {
 
   /** Korisnik traži nešto određeno. Isključivanje pojedinih opcija nije traženje, pa samo sklanja njihove spomenike. */
   trazi() {
-    const {autor, poseta, tip, lokacija} = this.izbor
-    return autor.size > 0 || poseta.size > 0 || tip.size === 1 || (lokacija.size > 0 && !lokacija.has('tacna'))
+    const {autor, poseta, tip} = this.izbor
+    return autor.size > 0 || poseta.size > 0 || tip.size === 1
+  }
+
+  /** Tačni tada nisu predmet interesovanja, pa ne treba da drže mesto onima bez lokacije. */
+  bezTacnih() {
+    return !this.izbor.lokacija.has('tacna')
   }
 
   naPocetku(kljuc) {
@@ -383,8 +521,8 @@ export default class Filteri extends HTMLElement {
   }
 
   brojAktivnih() {
-    return this.grupe.reduce((zbir, {kljuc, praznoJeNista}) => {
-      if (praznoJeNista) return zbir + Number(!this.naPocetku(kljuc))
+    return this.grupe.reduce((zbir, {kljuc, brojiKaoJedan}) => {
+      if (brojiKaoJedan) return zbir + Number(!this.naPocetku(kljuc))
       const pocetno = podrazumevano[kljuc] || []
       const izabrano = this.izbor[kljuc]
       return zbir + [...izabrano].filter(o => !pocetno.includes(o)).length + pocetno.filter(o => !izabrano.has(o)).length
@@ -392,6 +530,7 @@ export default class Filteri extends HTMLElement {
   }
 
   obrni(grupa, opcija) {
+    if (grupa === 'period') return this.izaberi(grupa, opcija)
     const izabrano = this.izbor[grupa]
     if (izabrano.has(opcija)) izabrano.delete(opcija)
     else izabrano.add(opcija)
@@ -408,12 +547,12 @@ export default class Filteri extends HTMLElement {
     this.sadrzaj.querySelector(`button.upitnik[data-grupa="${grupa}"]`).focus({preventScroll: true})
   }
 
-  otvoriSpisak(grupa) {
+  otvoriSpisak(grupa, saTastature = false) {
     this.otvorenSpisak = grupa
     this.prikaziGrupe()
     this.sadrzaj.querySelector('.spisak').scrollIntoView({block: 'nearest'})
-    this.sadrzaj.querySelector('[role="option"][aria-selected="true"]').scrollIntoView({block: 'nearest'})
-    if (matchMedia('(pointer: fine)').matches) this.sadrzaj.querySelector('.spisak input').focus()
+    this.sadrzaj.querySelector('[role="option"][aria-selected="true"]')?.scrollIntoView({block: 'nearest'})
+    if (saTastature || matchMedia('(pointer: fine)').matches) this.sadrzaj.querySelector('.spisak input').focus()
   }
 
   zatvoriSpisak() {
@@ -425,19 +564,26 @@ export default class Filteri extends HTMLElement {
     this.sadrzaj.querySelector(`button.polje[data-grupa="${grupa}"]`).focus({preventScroll: true})
   }
 
-  izaberiSaSpiska(opcija) {
-    const grupa = this.otvorenSpisak
+  izaberiAutora(autor) {
     this.otvorenSpisak = null
-    this.izaberi(grupa, opcija.dataset.opcija)
-    this.vratiFokus(grupa)
+    this.izaberi('autor', autor)
+    this.vratiFokus('autor')
   }
 
-  filtrirajSpisak(tekst) {
-    const trazeno = normalizuj(tekst.trim())
+  /**
+   * @param {string} tekst
+   * @param {string} [prethodna]
+   */
+  filtrirajSpisak(tekst, prethodna) {
+    const reci = normalizuj(tekst).trim().split(/\s+/).filter(Boolean)
     const opcije = [...this.sadrzaj.querySelectorAll('[role="option"]')]
-    opcije.forEach(o => o.hidden = !normalizuj(o.dataset.naziv).includes(trazeno))
-    this.sadrzaj.querySelector('.prazno').hidden = opcije.some(o => !o.hidden)
-    this.oznaciAktivnu(trazeno ? opcije.find(o => !o.hidden) : null)
+    for (const opcija of opcije) {
+      const naziv = normalizuj(opcija.dataset.naziv)
+      opcija.hidden = !reci.every(rec => naziv.includes(rec))
+    }
+    const vidljive = opcije.filter(o => !o.hidden)
+    this.sadrzaj.querySelector('.prazno').hidden = vidljive.length > 0
+    this.oznaciAktivnu(vidljive.find(o => o.dataset.opcija === prethodna) ?? (reci.length ? vidljive[0] : null))
   }
 
   oznaciAktivnu(opcija) {
@@ -450,7 +596,7 @@ export default class Filteri extends HTMLElement {
   tasterSpiska(e) {
     if (e.target.matches('button.polje') && e.key === 'ArrowDown' && !this.otvorenSpisak) {
       e.preventDefault()
-      return this.otvoriSpisak(e.target.dataset.grupa)
+      return this.otvoriSpisak(e.target.dataset.grupa, true)
     }
     if (!e.target.matches('.spisak input')) return
     const vidljive = [...this.sadrzaj.querySelectorAll('[role="option"]:not([hidden])')]
@@ -464,7 +610,7 @@ export default class Filteri extends HTMLElement {
     }
     if (e.key === 'Enter' && aktivna) {
       e.preventDefault()
-      this.izaberiSaSpiska(aktivna)
+      this.izaberiAutora(aktivna.dataset.opcija)
     }
     if (e.key === 'Escape') {
       e.preventDefault()
@@ -476,6 +622,7 @@ export default class Filteri extends HTMLElement {
   }
 
   izaberi(grupa, opcija) {
+    if (grupa === 'period' && opcija !== 'yu' && opcija !== 'postYu') opcija = 'sve'
     const izabrano = this.izbor[grupa]
     izabrano.clear()
     if (opcija) izabrano.add(opcija)
@@ -522,30 +669,42 @@ export default class Filteri extends HTMLElement {
       }))
     }
 
-    const cipovi = g => `<div class="cipovi">${opcije(g).map(({opcija, naziv, broj, izabran}) =>
-      `<button class="cip" data-grupa="${g.kljuc}" data-opcija="${escapeHtml(opcija)}" aria-pressed="${izabran}"
-        ${!broj && !izabran ? 'disabled' : ''}>${g.znak ? `<span class="znak">${g.znak(opcija)}</span>` : ''}${escapeHtml(naziv)}<span class="broj">${broj}</span></button>`).join('')}</div>`
+    const osveziCipove = g => {
+      const brojevi = prebroj(g)
+      for (const cip of this.odeljak(g.kljuc, '.cipovi').querySelectorAll('button')) {
+        const opcija = cip.dataset.opcija
+        const broj = brojevi.get(opcija) || 0
+        const izabran = this.izbor[g.kljuc].has(opcija)
+        const nedostupan = !izabran && broj === 0
+        cip.setAttribute('aria-pressed', String(izabran))
+        cip.setAttribute('aria-disabled', String(nedostupan))
+        // Preskoči nedostupnu opciju pri sledećem Tabu, uz zadržavanje trenutnog fokusa.
+        cip.tabIndex = nedostupan ? -1 : 0
+        cip.querySelector('.broj').textContent = String(broj)
+      }
+    }
 
-    const stavka = (g, i, opcija, naziv, izabran, broj = '') =>
-      `<li role="option" id="opcija-${g.kljuc}-${i}" data-opcija="${escapeHtml(opcija)}" data-naziv="${escapeHtml(naziv)}" aria-selected="${izabran}">${escapeHtml(naziv)}<span class="broj">${broj}</span></li>`
-
-    const padajuci = g => {
+    const prikaziAutore = g => {
+      const kontrola = this.odeljak(g.kljuc, '.padajuci')
+      const spisak = kontrola.querySelector('.spisak')
+      const unos = spisak.querySelector('input')
       const otvoren = this.otvorenSpisak === g.kljuc
       const izabran = [...this.izbor[g.kljuc]][0]
-      return `<div class="padajuci">
-        <button class="polje" data-grupa="${g.kljuc}" aria-haspopup="listbox" aria-expanded="${otvoren}">
-          ${izabran ? escapeHtml(izabran) : t('sviAutori')}<span class="strelica" aria-hidden="true">▾</span>
-        </button>
-        ${otvoren ? `<div class="spisak">
-          <input type="search" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="true"
-            aria-controls="spisak-${g.kljuc}" aria-label="${t('traziAutora')}" placeholder="${t('traziAutora')}">
-          <ul role="listbox" id="spisak-${g.kljuc}" aria-label="${g.naziv}">
-            ${stavka(g, 0, '', t('sviAutori'), !izabran)}
-            ${opcije(g).filter(o => o.broj || o.izabran).map((o, i) => stavka(g, i + 1, o.opcija, o.naziv, o.izabran, o.broj)).join('')}
-          </ul>
-          <p class="prazno" hidden>${t('nemaAutora')}</p>
-        </div>` : ''}
-      </div>`
+      kontrola.querySelector('button.polje').setAttribute('aria-expanded', String(otvoren))
+      kontrola.querySelector('.izabrani-autor').textContent = izabran || t('sviAutori')
+      kontrola.querySelector('.ponisti-autora').hidden = !izabran
+      spisak.toggleAttribute('hidden', !otvoren)
+      const redovi = spisak.querySelector('ul')
+      if (!otvoren) {
+        unos.value = ''
+        unos.removeAttribute('aria-activedescendant')
+        redovi.replaceChildren()
+        return
+      }
+      const prethodna = /** @type {HTMLElement | null} */ (redovi.querySelector('.aktivna'))?.dataset.opcija
+      const autori = opcije(g).filter(o => o.broj || o.izabran)
+      this.osveziRedoveAutora(redovi, autori)
+      this.filtrirajSpisak(unos.value, prethodna)
     }
 
     const naslov = g => {
@@ -560,11 +719,51 @@ export default class Filteri extends HTMLElement {
       this.odeljak(g.kljuc, '.naslov').innerHTML = naslov(g)
       const izbor = this.visestruki[g.kljuc]
       if (izbor) izbor.postavi([...this.izbor[g.kljuc]], prebroj(g))
-      else this.odeljak(g.kljuc, '.izbor').innerHTML = g.padajuci ? padajuci(g) : cipovi(g)
+      else if (g.padajuci) prikaziAutore(g)
+      else if (g.kljuc === 'period') {
+        for (const radio of this.odeljak(g.kljuc, '.periodi').querySelectorAll('input')) {
+          radio.checked = this.izbor.period.has(radio.value)
+        }
+      } else osveziCipove(g)
     })
 
     const ukupno = this.osnova.filter(({spomenik}) => this.uRezultatu(spomenik)).length
-    this.panel.querySelector('#prikazi').textContent = t('prikazi', ukupno)
+    const rezultat = this.panel.querySelector('#broj-rezultata')
+    const tekst = t('brojSpomenika', ukupno)
+    if (rezultat.textContent !== tekst) rezultat.textContent = tekst
+  }
+
+  /**
+   * @param {HTMLUListElement} spisak
+   * @param {{opcija: string, naziv: string, broj: number, izabran: boolean}[]} autori
+   */
+  osveziRedoveAutora(spisak, autori) {
+    const postojeci = new Map(Array.from(spisak.querySelectorAll('li'), red => [red.dataset.opcija, red]))
+    const kljucevi = new Set(autori.map(({opcija}) => opcija))
+    for (const [opcija, red] of postojeci) {
+      if (!kljucevi.has(opcija)) red.remove()
+    }
+
+    // Zadrži red pod mišem i kad se između pritiska i otpuštanja osveži broj spomenika.
+    let sledeci = spisak.firstElementChild
+    for (const [i, {opcija, naziv, broj, izabran}] of autori.entries()) {
+      let red = postojeci.get(opcija)
+      if (!red) {
+        red = document.createElement('li')
+        red.tabIndex = -1
+        red.setAttribute('role', 'option')
+        red.dataset.opcija = opcija
+        red.dataset.naziv = naziv
+        const oznaka = document.createElement('span')
+        oznaka.className = 'broj'
+        red.append(naziv, oznaka)
+      }
+      red.id = `opcija-autor-${i}`
+      red.setAttribute('aria-selected', String(izabran))
+      red.querySelector('.broj').textContent = String(broj)
+      if (red !== sledeci) spisak.insertBefore(red, sledeci)
+      sledeci = red.nextElementSibling
+    }
   }
 }
 

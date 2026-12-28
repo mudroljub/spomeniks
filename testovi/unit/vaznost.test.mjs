@@ -13,6 +13,7 @@ test('spomenik bez precizne lokacije pojavljuje se sa svojom vrstom, ali ustupa 
   for (const s of precizni) {
     const priblizan = {...s, priblizno: true}
     assert.equal(najmanjiZum(priblizan), najmanjiZum(s))
+    assert.equal(najmanjiZum({...priblizan, bezLokacije: true}), najmanjiZum(s))
     assert.ok(precizni.every(precizan => prioritetPrikaza(priblizan) > prioritetPrikaza(precizan)))
   }
 })
@@ -34,5 +35,5 @@ test('sama promena važnosti određuje redosled, slojeve i zum, uključujući je
     assert.ok(m.slojSpomenika({...s, priblizno: true}) < m.slojSpomenika(s))
   }
   assert.equal(m.zumVrste['spomen-ploca'], 8)
-  assert.equal(m.zumVrste['spomen-park'], 12)
+  assert.equal(m.zumVrste['spomen-park'], 14)
 })

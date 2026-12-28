@@ -710,7 +710,7 @@
     "naziv": "Popović-Žuma, *Spomenici NOB i revolucije SR Srbije 1941–45* (PDF)",
     "status": "zatvoreno",
     "prinos": "srednji: natpisi u Srbiji",
-    "obradjeno": "Preuzeti spomenici i natpisi, i za mesta sa više sličnih spomenika. Mesta svih bista pročitana 25.12.2026.",
+    "obradjeno": "Preuzeti spomenici i natpisi, i za mesta sa više sličnih spomenika. Mesta svih bista pročitana 25.12.2026. Pregledane i sve fotografije 28.12.2026.",
     "ostaje": "Natpisi koji se ne mogu pripisati jednom spomeniku, u odluci popovic-zuma-natpisi-slicni-spomenici-2026-12-25.",
     "linkovi": [
       {
@@ -722,7 +722,8 @@
       "odluke.json#popovic-zuma-1981-uvoz",
       "odluke.json#popovic-zuma-godine-autori-2026-11-11",
       "odluke.json#popovic-zuma-natpisi-2026-12-24",
-      "odluke.json#samostalno-biste-2026-12-25"
+      "odluke.json#samostalno-biste-2026-12-25",
+      "odluke.json#slike-popovic-zuma-2026-12-28"
     ],
     "napomena": "Izdvojeni tekst meša susedne stupce i zaglavlja, pa mesto i autora proveriti na skenu strane."
   },
@@ -1226,6 +1227,23 @@
   },
   {
     "grupa": "Commons i fotografije",
+    "naziv": "Lokalne slike na sr, sh i hr Vikipediji (kojih nema na Commons-u)",
+    "status": "zatvoreno",
+    "obradjeno": "Pregledane 43 izdvojene slike i nazivi svih slika u člancima o 264 vajara; većina prikazuje spomenike koji već imaju sliku.",
+    "linkovi": [
+      {
+        "naziv": "Ante Despot, sh Vikipedija",
+        "url": "https://sh.wikipedia.org/wiki/Ante_Despot"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#slike-lokalne-vikipedije-2026-12-28",
+      "odluke.json#slike-lokalne-vikipedije-2-2026-12-28",
+      "odluke.json#slike-iz-clanaka-o-vajarima-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
     "naziv": "Commons: Monuments to the People's Heroes of Yugoslavia",
     "status": "zatvoreno",
     "obradjeno": "Obrađeno.",
@@ -1424,7 +1442,7 @@
     "grupa": "Obrada knjiga",
     "naziv": "A — Zagreb 1981",
     "status": "zatvoreno",
-    "obradjeno": "Svih 537 strana, 237 zapisa, upareno sa katalogom iz 2014.",
+    "obradjeno": "Svih 537 strana, 237 zapisa, upareno sa katalogom iz 2014. Popis ima fotografiju uz svaki karton; zapisi na mapi koje obuhvata imaju sliku.",
     "ostaje": "Zaštitna kategorija 15 ploča nije čitljiva; ploče se ne dodaju.",
     "linkovi": [
       {
@@ -1433,14 +1451,15 @@
       }
     ],
     "dokazi": [
-      "odluke.json#knjige-sporni-2-2026-12-25"
+      "odluke.json#knjige-sporni-2-2026-12-25",
+      "odluke.json#slika-zagreb-1981-2026-12-28"
     ]
   },
   {
     "grupa": "Obrada knjiga",
     "naziv": "B — Jokić, Jugoslavija 1986",
     "status": "zatvoreno",
-    "obradjeno": "Svih 454 strana, 615 pomena; sporni pomeni upareni.",
+    "obradjeno": "Svih 454 strana, 615 pomena; sporni pomeni upareni. Fotografije (strane 13–28 i 357–372) prikazuju samo poznate celine koje već imaju sliku.",
     "ostaje": "Devet pomena nema svoj zapis (područja i mesta bez drugog izvora); razlozi su u razlogObrade.",
     "linkovi": [
       {
@@ -1486,7 +1505,7 @@
     "grupa": "Obrada knjiga",
     "naziv": "E — Šibenik 1980",
     "status": "zatvoreno",
-    "obradjeno": "Svih 471 strana, 199 zapisa (`data/knjige/sibenik-1980.json`)",
+    "obradjeno": "Svih 471 strana, 199 zapisa (`data/knjige/sibenik-1980.json`). Preuzete fotografije svih zapisa bez slike; četiri spomenika iz arhive nisu dobila sliku.",
     "ostaje": "Šibenik-Crnica: dva spomenika na jednoj tački; opstanak kosturnice u Vodicama.",
     "napomena": "devet spornih pomena uključuje Pisak/Dubravu, TEF u Crnici, tri objekta u Bilicama, Podorljak, Račiće, Zablaće i školsku ploču na Žirju. Autorski oblici „Alojz Kogavšek“ i „Stevo Bodnarev“ nisu proširivani. Vodice 1965/1971 i monolit/park Šubićevac 1961/1962 nisu izjednačeni. `natpisPotpun: false` nije ceo pročitan natpis.",
     "linkovi": [
@@ -1494,6 +1513,9 @@
         "naziv": "Šibenik 1980",
         "url": "https://znaci.org/00003/905.pdf"
       }
+    ],
+    "dokazi": [
+      "odluke.json#slike-sibenik-1980-2026-12-28"
     ]
   },
   {
@@ -1501,7 +1523,7 @@
     "naziv": "F — Trajkovski, Преглед на спомениците и спомен-обележјата во СР Македонија, 1986",
     "status": "zatvoreno",
     "prinos": "nizak za tačke",
-    "obradjeno": "Spomenici, grobovi, česme, muzeji i spomen-kuće; imenik palih boraca nema spomenike",
+    "obradjeno": "Spomenici, grobovi, česme, muzeji i spomen-kuće; imenik palih boraca nema spomenike. Pregledane i sve fotografije (listovi 92–120).",
     "ostaje": "Popis je uglavnom zaključen 1975, pa opstanak nije potvrđen.",
     "linkovi": [
       {
@@ -1511,7 +1533,8 @@
     ],
     "dokazi": [
       "odluke.json#trajkovski-1986-cesme-muzeji-2026-12-24",
-      "odluke.json#trajkovski-1986-grobovi-list-56-2026-12-24"
+      "odluke.json#trajkovski-1986-grobovi-list-56-2026-12-24",
+      "odluke.json#slike-trajkovski-1986-dopuna-2026-12-28"
     ]
   },
   {
@@ -2001,7 +2024,8 @@
     "dokazi": [
       "odluke.json#radovi-rijeka-gorski-kotar-i-vodic-uzice-2026-12-25",
       "odluke.json#rijeka-tabela-spomenika-2026-12-25"
-    ]
+    ],
+    "napomena": "Fotografije iz rada nisu pregledane: repozitorijum traži proveru „nisam robot“ (28.12.2026), pa PDF treba da preuzme korisnik; bez slike je 25 zapisa iz ovog rada i 12 iz rada ffri:53."
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
@@ -2065,21 +2089,24 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "M. Kolumbić i M. Petrić, Spomenici NOB-e na otoku Hvaru, 1982 — Hrčak",
     "status": "zatvoreno",
-    "obradjeno": "Sve osim ploča",
+    "obradjeno": "Sve osim ploča. Upisani i opisi mesta 28.12.2026; fotografije prikazuju samo spomenike koji već imaju sliku.",
     "ostaje": "Bista Đurina u Gdinju (ime nejasno).",
     "linkovi": [
       {
         "naziv": "Hrčak",
         "url": "https://hrcak.srce.hr/126460"
       }
+    ],
+    "dokazi": [
+      "odluke.json#hvar-senj-polozaji-i-slike-2026-12-28"
     ]
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "A. Glavičić, Sjećanja u kamen uklesana I–III (Senj) — I, II, III",
     "status": "zatvoreno",
-    "obradjeno": "Sve osim ploča",
-    "ostaje": "Jablanački Alan bez tačke.",
+    "obradjeno": "Sve osim ploča. Upisani i opisi mesta i obe fotografije spomenika bez slike 28.12.2026.",
+    "ostaje": "",
     "linkovi": [
       {
         "naziv": "I",
@@ -2095,7 +2122,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#lociranje-senj-i-ptuj-2026-12-25"
+      "odluke.json#lociranje-senj-i-ptuj-2026-12-25",
+      "odluke.json#hvar-senj-polozaji-i-slike-2026-12-28"
     ]
   },
   {
@@ -3357,6 +3385,50 @@
     ]
   },
   {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons: pretraga po naslovu (intitle:spomenik/споменик, NOB, borcima, padlim, паднатите) i Panoramio",
+    "status": "delimično",
+    "obradjeno": "28.12.2026: opisi oko 2.900 fajlova upoređeni sa spomenicima bez slike, a nepoznati pregledani.",
+    "ostaje": "intitle:partizansko groblje, intitle:partisan memorial, intitle:споменик погинулим, intitle:биста.",
+    "linkovi": [
+      {
+        "naziv": "Commons: Busts in Serbia",
+        "url": "https://commons.wikimedia.org/wiki/Category:Busts_in_Serbia"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#slobodne-slike-commons-flickr-2026-12-28",
+      "odluke.json#nove-biste-commons-flickr-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Flickr: grupa 907256@N24 i pretraga slobodnih licenci",
+    "status": "delimično",
+    "obradjeno": "28.12.2026: 666 fotografija grupe i oko 50 upita na srpskohrvatskom i engleskom; upisane potvrđene slike sa slobodnom licencom.",
+    "ostaje": "Autor inappropriate_monuments (Slovenija).",
+    "linkovi": [
+      {
+        "naziv": "Flickr grupa",
+        "url": "https://www.flickr.com/groups/907256@N24/pool/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#slobodne-slike-commons-flickr-2026-12-28",
+      "odluke.json#slike-flickr-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Google slike, filter Creative Commons: „spomenik nob“",
+    "status": "zatvoreno",
+    "obradjeno": "28.12.2026: svih 384 rezultata; gotovo sve su kopije sa Commons-a (PICRYL, SnappyGoat) i OSM tačke (Mapcarta).",
+    "ostaje": "Ne ponavljati; umesto toga direktno Commons i Flickr.",
+    "dokazi": [
+      "odluke.json#srusene-iz-osm-u-arhivu-2026-12-28"
+    ]
+  },
+  {
     "grupa": "Akademski portali i regionalni katalozi",
     "oblast": "Severna Makedonija",
     "naziv": "Opština Kavadarci: spomenici i spomen-obeležja",
@@ -3603,6 +3675,71 @@
     ],
     "dokazi": [
       "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija — Vojvodina",
+    "naziv": "Atelje Soldatović, spisak dela u slobodnom prostoru",
+    "status": "zatvoreno",
+    "prinos": "autori, godine i pet novih bista i spomenika",
+    "obradjeno": "Svih 117 stavki i katalog iz 1991; dela van NOB nisu upisivana.",
+    "linkovi": [
+      {
+        "naziv": "Atelje Soldatović",
+        "url": "https://jovan.soldatovic.org/u-slobodnom-prostoru/"
+      },
+      {
+        "naziv": "Katalog 1991, str. 7",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2023/10/Jovan-Soldatovic-GSLU-Nis-1991-hronologijaizlaganja.pdf#page=11"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#soldatovic-sajt-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Srbija",
+    "naziv": "Ministarstvo prosvete, otvoreni podaci: lokacije osnovnih škola",
+    "status": "zatvoreno",
+    "obradjeno": "28.12.2026: 4.656 lokacija upoređeno sa školama iz opisa koje OSM i Google nemaju.",
+    "ostaje": "Nema koordinate, a seoska odeljenja vodi na adresi matične škole; koristiti samo za naziv i postojanje škole.",
+    "linkovi": [
+      {
+        "naziv": "Portal otvorenih podataka",
+        "url": "https://opendata.mpn.gov.rs/otvoreni-podaci/osnovno-obrazovanje.html"
+      }
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Sve države",
+    "naziv": "Škole i domovi iz opisa položaja (OSM zbirno, pa Google mape)",
+    "status": "zatvoreno",
+    "prinos": "175 tačnih lokacija",
+    "obradjeno": "28.12.2026: svi približni spomenici čiji opis pokazuje na jednu školu ili dom; uz to 227 pojedinačnih pretraga na Google mapama.",
+    "ostaje": "Preostale ustanove nemaju ni OSM ni Google; ne ponavljati bez novog izvora.",
+    "dokazi": [
+      "odluke.json#zgrade-osm-2026-12-28",
+      "odluke.json#zgrade-google-osm-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Stručne evidencije",
+    "oblast": "Bosna i Hercegovina, Hrvatska",
+    "naziv": "Katalog Marijana Kockovića (Gliptoteka HAZU, 2013)",
+    "status": "zatvoreno",
+    "prinos": "slika i naziv spomenika u Glamoču",
+    "obradjeno": "Popis javnih spomenika na str. 84–85 i fotografije na str. 8–13; ostale spomenike već imamo.",
+    "linkovi": [
+      {
+        "naziv": "Katalog",
+        "url": "https://gliptoteka.hazu.hr/files/file/pdf/2013/Kockovic-katalog.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#glamoc-zbjeg-2026-12-28"
     ]
   }
 ]

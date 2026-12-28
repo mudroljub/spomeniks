@@ -46,7 +46,53 @@ h1 {
 }
 
 #mapa {
+  position: relative;
   z-index: 0;
+}
+
+body.prikaz-autora {
+  --visina-slajdera: 0px;
+  --ispod-pretrage: var(--vrh);
+  --visina-spiska-autora: 46dvh;
+  --sirina-spiska-autora: 0px;
+}
+
+.prikaz-autora > h1, .prikaz-autora #slajder-okvir {
+  display: none;
+}
+
+.prikaz-autora #mapa {
+  height: auto;
+  inset: 0 var(--sirina-spiska-autora) var(--visina-spiska-autora) 0;
+  position: absolute;
+}
+
+.prikaz-autora #dugmad-dole {
+  bottom: calc(var(--visina-spiska-autora) + 8px);
+  right: calc(var(--sirina-spiska-autora) + 8px);
+}
+
+stranica-autora {
+  bottom: 0;
+  height: var(--visina-spiska-autora);
+  left: 0;
+  position: fixed;
+  right: 0;
+  z-index: 1;
+}
+
+@media (min-width: 900px) {
+  body.prikaz-autora {
+    --sirina-spiska-autora: 380px;
+    --visina-spiska-autora: 0px;
+  }
+
+  stranica-autora {
+    height: auto;
+    left: auto;
+    top: 0;
+    width: var(--sirina-spiska-autora);
+  }
 }
 
 .leaflet-container .leaflet-tile {

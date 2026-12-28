@@ -50,9 +50,10 @@ test('tura sadrži samo izabrane vrste, a bez izabrane vrste je prazna', () => {
   assert.deepEqual(izabrane([]), [])
   assert.deepEqual(izabrane(nivoiVaznosti), nivoiVaznosti)
   assert.deepEqual(izabrane(pocetneVrsteTura), nivoiVaznosti.slice(0, nivoiVaznosti.indexOf('statua') + 1))
-  assert.equal(nivoiVaznosti[nivoiVaznosti.indexOf('bista') + 1], 'reljef')
-  assert.equal(nivoiVaznosti[nivoiVaznosti.indexOf('reljef') + 1], 'spomen-kuca')
+  assert.equal(nivoiVaznosti[nivoiVaznosti.indexOf('bista') + 1], 'spomen-kuca')
   assert.equal(nivoiVaznosti[nivoiVaznosti.indexOf('spomen-kuca') + 1], 'spomen-obelezje')
+  assert.equal(nivoiVaznosti[nivoiVaznosti.indexOf('spomen-obelezje') + 1], 'reljef')
+  assert.equal(nivoiVaznosti[nivoiVaznosti.indexOf('reljef') + 1], 'spomen-cesma')
   for (let i = 1; i < nivoiVaznosti.length; i++) {
     const prethodni = spomenik('prethodni', nivoiVaznosti[i - 1], {istaknut: i === 1})
     const sledeci = spomenik('sledeci', nivoiVaznosti[i])

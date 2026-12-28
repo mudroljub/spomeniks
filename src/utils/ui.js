@@ -51,6 +51,22 @@ export const stilZaglavlja = `
   }
 `
 
+export const stilBrojaOpcije = `
+  .broj {
+    color: #595959;
+    flex: none;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: normal;
+    margin-inline-start: auto;
+    text-align: end;
+  }
+
+  .broj:empty {
+    display: none;
+  }
+`
+
 export const stilPoredjenja = `
   .poredjenje {
     background: rgba(0, 0, 0, 0.55);

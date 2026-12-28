@@ -1,0 +1,114 @@
+---
+name: spomenici-slike
+description: Traženje, provera i upis slobodnih fotografija u projektu Spomenici — mapa dokazano korisnih izvora (Wikimedia Commons sa Panoramiom, Flickr, Partizanstvo, wikiji i lokalni sajtovi, stare knjige), alatke alati/slobodne_slike.py i alati/flickr.mjs (skupljanje, uparivanje sa spomenicima bez slike, pregled, upis), pravila o licencama, potpisu i izboru slike, i pauze koje ne izazivaju blokadu. Koristi ga uvek kad treba slika, autor slike, licenca ili GPS sa fotografije, kad se traže slike za biste ili druge spomenike bez fotografije, zamena za neslobodnu sliku ili novi spomenici sa fotografija, ili kad Commons ili Flickr vrati 429 ili „too busy“.
+---
+
+# Slobodne slike
+
+Pre prvog upisa pročitaj [pravila za fotografije](references/pravila-za-fotografije.md): izbor slike, potpis, Google mape, identitet i datum snimka.
+
+## Postupak
+
+Commons i Flickr idu preko dve alatke, ne preko novih skripti. Obe pune isti `skup.json` u privremenom folderu, van projekta, i posle prekida nastavljaju istom komandom.
+
+1. **Šta je već obrađeno:** `python -I alati/red.py izvori --trazi Commons` (ili `Flickr`). Spomenike bez slike ispisuje `python -I alati/red.py slike`.
+2. **Skupi:** `python -I alati/slobodne_slike.py skupi <skup.json> "Busts in Serbia" --dubina 1` ili `--trazi "intitle:…"`; za Flickr `node alati/flickr.mjs <skup.json> trazi "spomenik NOB"`. Jedan zahtev ka Commons-u daje opis, autora, licencu i GPS za 50 slika, pa strane fajlova ne otvaraj pojedinačno.
+3. **Upari:** `slobodne_slike.py upari <skup.json> [--vrsta bista]`. Ocena 3 je ime i mesto, 2 je ime i tačka snimka; `--slabi` dodaje samo ime ili samo tačku. Opšti naziv („palim borcima“) i ocena 3 daju i lažne parove iz sela sličnog imena.
+4. **Novi:** `slobodne_slike.py novi <skup.json>` ispisuje slike koje ne liče ni na jedan zapis sa mape, spiska bez lokacije ili arhive. Tu su i biste koje imamo bez slike, jer naziv fajla često ima samo selo i broj, a ime piše na postolju.
+5. **Pregled:** `slobodne_slike.py pregled <skup.json> <folder> "File:…"` pravi `pregled.png`. Pogledaj svaku sliku i uvećaj postolje: natpis potvrđuje ličnost i ispravlja naše ime.
+6. **Licenca sa Flickr-a:** `node alati/flickr.mjs <skup.json> foto <autor>/<id>` čita licencu, datum, opis i tačku. Pokreni samo za izabrane; bez toga ih `upisi` odbija.
+7. **Upis:** `slobodne_slike.py upisi <skup.json> <posao.json>` upisuje sliku, potpis i link, prebacuje zapis sa spiska bez lokacije na mapu i beleži dokaz u `odluke.json`. Zatim [obrada novih slika](../spomenici-provera/SKILL.md#obrada-novih-slika) i [provera vrste](references/pravila-za-fotografije.md#izbor-i-upis).
+8. **Evidencija:** obrađenu kategoriju ili upit upiši u `data/izvori/evidencija.json`, grupa „Commons i fotografije“.
+
+Nov spomenik sa geotagovane slike dodaje `alati/commons_dodaj.py` (naslovi sa prefiksom `File:`).
+
+## Izvori
+
+Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](references/pravila-za-fotografije.md#izbor-i-upis).
+
+| Izvor | Šta daje |
+| --- | --- |
+| **Commons** | najviše slika, uz autora, licencu i često GPS; ima i arhivu ugašenog Panoramija |
+| **Partizanstvo** | najviše slika posle Commons-a, za Sloveniju i Hrvatsku, CC BY 4.0; [galerija preko API-ja](../spomenici-zetva/references/pretrage-i-fotografije.md#partizanstvo-zbirni-sloj-pa-pojedinačni-opis) |
+| **Flickr** | malo slika, ali spomenika kojih drugde nema, posebno sa ostrva i iz manjih mesta |
+| **Partisan Memorials Wiki** | BiH, uz [proveru porekla slike](../spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-preuzimanje-i-uparivanje) |
+| **Spomeniki blog**, **spomenicinob.info**, blogovi na Blogspot-u, Wikiloc | bez slobodne licence, 400 px |
+| **Lokalni i stručni sajtovi** | subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare |
+| **Stare knjige i katalozi** | spomenici kojih na mreži nema i izgled pre rušenja |
+
+Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Commons-u i Flickr-u.
+
+Kad sajt van tabele da upotrebljivu sliku našeg spomenika, dodaj ga ovde; neproveren sajt ide samo u evidenciju izvora.
+
+## Commons
+
+### Kategorije
+
+**Kategorije su prioritet, ne lokacija** (korisnik, 2026-10-20): većina slika nema GPS, nego je u kategoriji spomenika ili kompleksa (npr. `Spomen kompleks Bela Crkva`), gde su često i biste, muzej i grobnica sa opisima. Obilazi ih redom, kao čovek (korisnik, 2026-10-20), ne nasumičnim pretragama; potkategorija je obično jedan spomenik. Najveći prinos su novi spomenici, posebno biste.
+
+Koren je `World War II memorials in Yugoslavia`; pod njim su države i dve zbirne kategorije.
+
+| Ulaz | Šta daje |
+| --- | --- |
+| `Monuments to the People's Heroes of Yugoslavia` | biste i spomenici heroja iz svih republika; najveći prinos za biste |
+| `Busts in <država>` | biste, i predratne i strane; pod njom gradovi |
+| `Monuments to the Yugoslav Partisans in Serbia`, `… Croatia`, `… Bosnia and Herzegovina` | spomenici i celine; postoje samo za ove tri države |
+| `Monuments to the Slovene Partisans`, `World War II memorials in Slovenia` | Slovenija |
+| `World War II memorials in <država>` | sve države; za Makedoniju, Crnu Goru i Kosovo jedini ulaz osim bista |
+| `Monuments to the Yugoslav Partisans outside Yugoslavia` | okolne države |
+| `Statues in <država>`, `Statues of Josip Broz Tito` | statue; većina nije iz NOB |
+| kategorija heroja (Wikidata P373) | uglavnom portreti; korisna samo kad ima „spomenik“ ili „bista“ u nazivu fajla |
+| kategorija grada ili sela | slike koje niko nije svrstao u spomenike |
+
+Za ime države koristi engleski naziv sa Commons-a: `Serbia`, `Croatia`, `Bosnia and Herzegovina`, `North Macedonia`, `Montenegro`, `Slovenia`, `Kosovo`. Pre nagađanja naziva proveri da kategorija postoji: prazan rezultat znači i pogrešno ime.
+
+### Pretraga
+
+Nalazi fajlove van kategorija. Ćirilica i latinica su odvojeni upiti, kao i padeži. Uz `skupi … --trazi`:
+
+- `intitle:spomenik intitle:borcima`, `intitle:spomenik intitle:NOB`, `intitle:spomenik intitle:padlim`, `intitle:споменик intitle:НОБ`, `intitle:споменик intitle:борцима`, `intitle:споменик intitle:паднатите`;
+- `intitle:"narodnog heroja"`, `intitle:"народном хероју"`, `intitle:"narodni heroj"`;
+- Panoramio: `intitle:panoramio intitle:spomenik`; naslov je često pogrešan ili opšti, a GPS ima većina;
+- `intitle:bust Serbia`; za druge države ne daje skoro ništa. Samo `intitle:bista` ne pokreći: vraća hiljade stranih fajlova;
+- Slovenija: `intitle:"doprsni kip"`, a po EŠD-u `hastemplate:"Cultural Heritage Slovenia" insource:/Heritage Slovenia\|(id1|id2|…)\}/`. EŠD je veza ka kandidatu, ne potvrda da slika prikazuje pravo delo;
+- oblast bez kategorije: `deepcat:"World War II memorials in Slovenia"` sa `nearcoord:30km,lat,lng` i rečima za NOB. Mreža krugova troši manje upita nego spomenik po spomenik. Geosearch i `prop=coordinates` nalaze samo manji deo i nisu glavni put.
+
+### Lokalne Vikipedije
+
+Deo slika nikad nije prebačen na Commons. Na sr, sh, hr, bs i mk Vikipediji traži u prostoru fajlova (`list=search`, `srnamespace=6`) sa prefiksom `local:` (npr. `local: spomenik`); bez njega svi pogoci su sa Commons-a. Licencu proveri na strani fajla: poštena upotreba nije slobodna.
+
+Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-<ime>`), a iz adrese koju daje `imageinfo` prvo skloni sve od `?`; inače server vraća 400, pa ubrzo 429.
+
+## Flickr
+
+- `trazi` čita Flickr-ovu pretragu sa filterom slobodnih licenci, bez naloga i ključa. Korisno: `antifašistički spomenik`, `spomenik palim borcima`, `partisan memorial <ostrvo ili oblast>`, `spomenik ww2 yugoslavia`.
+- `grupa 907256@N24` lista grupu posvećenu partizanskim spomenicima, bez obzira na licencu.
+- Kad slika odgovara, pogledaj i ostale slike istog autora (`autor <ime iz adrese>`): `tomislavmedak` (Dugi otok i okolna ostrva), `dfsmith` (Lastovo), `70619264@N00` (Varvarin).
+- Slika bez slobodne licence dobija potpis „Autor, Flickr“ i dolazi u obzir samo kad slobodne nema.
+
+## Stare knjige
+
+Slike iz knjiga i kataloga su rezerva: 400 px, a u potpisu knjiga i godina („Spomenici NOB na području Baranje (2022)“). Prepisi su u `data/knjige/`, a pregledana izdanja u evidenciji izvora. Pregledaj ih i po slikama, ne samo po tekstu.
+
+- Kreni od zapisa bez slike: `data/izvori/izvori.json` za njih čuva link `…pdf#page=N`, pa se zna na kojim stranama knjige treba gledati. Knjiga ranije obrađena po tekstu može imati desetine neiskorišćenih fotografija.
+- Skenirana knjiga daje celu stranu kao jednu sliku. Strane sa fotografijama nađi na umanjenim prikazima (`pdftoppm -scale-to 260 -gray`): na njima je bar 4% površine mnogo tamnije od papira. Fotografiju zatim iseci sa strane u punoj veličini.
+- Potpis ispod slike često ima samo ime mesta. Kad mesto ima više spomenika, par potvrđuju natpis na slici ili opis na istoj strani; bez toga slika ostaje neupisana.
+- Slike iz PDF-a vadi sa `pdfimages -png` po strani; pozadine strana su iste veličine i odbacuju se. Pre upisa pregledaj sve u jednoj montaži, a natpise čitaj iz uvećanog isečka. Nečitljiv deo natpisa se ne dopunjuje.
+- Stara knjiga ne dokazuje da spomenik još stoji; [pravilo o opstanku](../spomenici-zetva/SKILL.md#postupci-koji-rade).
+
+## Po autoru
+
+Za spomenik bez slike kome znamo autora:
+
+- **Članak o vajaru na sh, sr i hr Vikipediji**, sa galerijom: slike su često postavljene samo lokalno, bez Commons-a, a tekst opisuje mesto i spomenike koje nemamo. Galeriju i odeljke o delima čitaj celi.
+- **Katalog izložbe i sajt vajara**: prikazuju i spomenike kojih više nema i one bez ijedne slike na mreži.
+
+Pretraga Flickr-a i opšta pretraga mreže po imenu vajara nisu dale slike.
+
+## Pauze i greške
+
+- Alatke same prave pauze: Commons 6 s između zahteva i 10 s između pretraga, 3 s između slika i Flickr strana. Ne pokreći dve alatke ka istom serveru istovremeno.
+- Na 401, 403, 429, prijavu ili captcha stani; urađeno je sačuvano. Na 429 nastavi istom komandom posle bar 10 minuta. Odbijanje se ne zaobilazi drugim User-Agentom ili proksijem.
+- „Too busy“ na pretrazi izgleda kao nula pogodaka: proveri polje `error`, pa pređi na kategorije ili tačne naslove.
+- Registar može umesto fotografije poslati jednobojnu sliku; integritet je prijavljuje kao „prazna slika“.
+- Ostala [pravila prema serverima](../spomenici-zetva/SKILL.md#pravila-prema-serverima) važe i ovde.

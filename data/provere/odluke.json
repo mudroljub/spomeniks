@@ -179943,5 +179943,2813 @@
       "sarajevo-grbavica-mala-partizanka"
     ],
     "dilema": "Tačka nije centar naselja nego opštine, susednog mesta ili kraja: sopalj-spomenik-borbi-na-soplju-i-zrtvama-na-sutin, vladaje-spomenik-palim-1941-1945, zlatinci-spomenik-na-nob, jama-spomenik-povjerenistvu-ck-kph-za-slavoniju"
+  },
+  {
+    "odluka": "maglic-spojene-ploce-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Dva zapisa o ploči na vrhu Maglića spojena; tačka je vrh Maglića iz OSM-a.",
+    "izvori": [
+      "https://www.openstreetmap.org/node/1097245507",
+      "https://commons.wikimedia.org/wiki/File:Plaque_on_the_summit_of_Maglič_(3887464262).jpg"
+    ],
+    "dokaz": "Isti naziv, posveta, godina 1973. i mesto (vrh); fotografija je snimljena na vrhu.",
+    "spojeni": {
+      "maglic-mountain-spomen-ploca-bici-na-sutjesci": "izgori-spomen-ploca-na-vrhu-maglica"
+    },
+    "uklonjeniZapisi": [
+      {
+        "id": "maglic-mountain-spomen-ploca-bici-na-sutjesci",
+        "naselje": {
+          "lat": 43.281,
+          "lng": 18.7331
+        },
+        "mesto": "Maglić",
+        "polozaj": "Summit",
+        "naziv": "Spomen-ploča bici na Sutjesci",
+        "nazivEn": "Plaque to commemorate the Battle of Sutjeska",
+        "godina": "1973",
+        "posveta": [
+          "Q1419973"
+        ],
+        "vrsta": "spomen-ploca",
+        "drzava": "Bosnia and Herzegovina",
+        "izvor": "https://www.spomenicinob.info/foca"
+      }
+    ]
+  },
+  {
+    "odluka": "jabuka-bista-dolores-spojena-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Zapis iz Jokića spojen sa arhiviranom, uklonjenom bistom.",
+    "dokaz": "Ista bista devojčice Dolores u Memorijalnom kompleksu Boško Buha.",
+    "spojeni": {
+      "jabuka-bista-dolores": "jabuka-bista-devojcice-dolores"
+    },
+    "uklonjeniZapisi": [
+      {
+        "id": "jabuka-bista-dolores",
+        "naselje": {
+          "lat": 43.3488,
+          "lng": 19.5146
+        },
+        "mesto": "Jabuka",
+        "naziv": "Bista Dolores",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://znaci.org/00003/920.pdf#page=131"
+      }
+    ]
+  },
+  {
+    "odluka": "nesigurni-spomenici-u-obelezja-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Vrsta promenjena iz spomenik u spomen-obelezje.",
+    "razlog": "Nalog korisnika: naziv „Spomenik“ nije dokaz vrste; bez slike, autora ili opisa podrazumeva se spomen-obeležje.",
+    "ids": [
+      "donje-bazije-palim-borcima-i-civilnim-zrtvama",
+      "komic-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "srinjine-ipalim-borcima-i-civilnim-zrtvama",
+      "bast-borcima-i-civilnim-zrtvama",
+      "bijela-gora-spomenik-zrtvama-fasizma",
+      "brist-u-spomen-nob-e-i-poginulih-boraca",
+      "brocice-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "celina-palim-borcima-nor-a",
+      "djakovica-spomenik-zrtvama-fasizma-obesenim-antifasistima",
+      "gornja-obrijez-spomenik-palim-borcima-i-zrtvama-fa",
+      "ilok-spomenik-zrtvama-drugog-svjetskog-rata-iteks",
+      "jabuka-spomenik-palim-borcima-i-zrtvama-u-dva-svje",
+      "kascerga-spomenik-palim-borcima",
+      "kozjaca-poginu-im-borcim-a-siljakovma-kozlaca",
+      "ljesnica-spomenik-palim-borcima-i-zrtvama-rata",
+      "nis-spomenik-palim-1941-1945-u-krugu-lozionice",
+      "nis-spomenik-palim-1941-1945-u-krugu-pogona-na-crv",
+      "oriovcic-spomenik-nob-u",
+      "paklenica-novska-spomenik-palim-borcima-i-zrtvama",
+      "stefanje-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "trijepac-spomenik-palim-borcima",
+      "velika-ostrna-enik-zrtvama-fasizma",
+      "virje-spomenik-palim-borcima-i-zrtvama-fasistickog",
+      "zeci-spomenik-borcima-i-zrtvama-fasistickog-terora",
+      "ilici-vrelo-mreznice-spomen-obiljezje-umrlim-borci"
+    ]
+  },
+  {
+    "odluka": "nestali-bez-tacke-u-arhivu-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Srušeni, uklonjeni i zatvoreni zapisi bez lokacije prebačeni u arhivu.",
+    "razlog": "Korisnik: za putnika su beskorisni; postojeće pravilo za srušene bez tačke.",
+    "ids": [
+      "bijeljina-muzej-crvena-pravda",
+      "capljina-spomen-soba-palim-borcima",
+      "drvar-spomen-kosturnica-oko-1200-zrtava-fasisticko",
+      "busija-spomen-soba-boravku-josipa-broza-tita-1942",
+      "ilidza-spomen-ploca-na-mjestu-rodjenja-narodnog-he",
+      "jajce-barake-vrhovnog-staba",
+      "kakanj-spomen-soba-rudija-cajavca",
+      "milosevac-spomen-soba-palih-boraca-i-zrtava-fasist",
+      "gornje-hrasno-spomen-ploca-zrtvama-fasistickog-ter",
+      "lusci-palanka-rodno-mjesto-sime-miljusa",
+      "siroki-brijeg-spomen-ploca-oslobodjenju-sirokog-br",
+      "mokronoge-spomen-ploca-zrtvama-fasistickog-terora",
+      "zedni-vrh-spomenik-na-mjestu-strijeljanja-40-ranje",
+      "pec-muzej-narodnooslobodilacke-borbe",
+      "beograd-muzej-saniteta-nob",
+      "ivanci-spomenik-nob",
+      "pasuljanske-livade-spomenik-partizanskom-odredu",
+      "zvecevo-spomenik-ljubici-i-vladimiru-trifunovicu",
+      "surmanci-spomenik-zrtvama-fasistickog-terora",
+      "hutovo-spomenik-zrtvama-fasistickog-terora-2",
+      "gostovici-spomenik-zrtvama-fasistickog-terora",
+      "bibici-spomenik-mihajlu-bjelakovicu",
+      "dubnica-spomenik-palim-borcima",
+      "mitrovici-spomen-cesma",
+      "nova-topola-spomenik",
+      "poplat-grobnica-zrtava-fasistickog-terora",
+      "sisin-hrast-nearljubija-spomenik-nob",
+      "zegulja-poplat-spomenik-nob",
+      "masline-spomenik-zrtvama-fasistickog-terora"
+    ],
+    "izvori": [
+      "https://pejatourism.org/?p=60"
+    ]
+  },
+  {
+    "odluka": "slike-dodeljene-drugom-spomeniku-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Uklonjene slike koje prikazuju susedni spomenik; dva dvostruka zapisa spojena.",
+    "dokaz": {
+      "zdrelo-spomen-park-posvecen-jovanu-serbanovicu": "Slika je susedni spomenik poginulim borcima; o parku postoji samo Popović–Žuma, bez mesta u selu.",
+      "natalinci-bista-milana-blagojevica": "Commons opisuje spomen-park sa grobom, a ova bista (Bodnarov, 1965) stoji kod škole.",
+      "sarengrad-spomenik-nob": "Slika i autor Kolacio pripadaju partizanskom groblju; OSM ovde vodi obelisk.",
+      "tovarnik-spomen-kosturnica": "Fotografija sa GPS-om prikazuje spomenik oslobodiocima, 650 m dalje; kosturnica je zaseban OSM čvor 14358145498.",
+      "korcula-spomen-ploca-partizanima": "Ista ploča i fotografija kao u Kućištu; tačka je bila položaj fotografa.",
+      "natalinci-spomenik-na-grobu-milana-blagojevica": "Grob i bista su u spomen-parku koji je već na mapi."
+    },
+    "spojeni": {
+      "natalinci-spomenik-na-grobu-milana-blagojevica": "natalinci-spomen-park",
+      "korcula-spomen-ploca-partizanima": "kuciste-palim-borcima"
+    },
+    "uklonjeniZapisi": [
+      {
+        "id": "natalinci-spomenik-na-grobu-milana-blagojevica",
+        "koordinate": {
+          "lat": 44.25383,
+          "lng": 20.80484
+        },
+        "priblizno": true,
+        "mesto": "Natalinci",
+        "slika": "slike/spomenici/natalinci-spomenik-na-grobu-milana-blagojevica.webp",
+        "slikaOdnos": 0.693,
+        "slikaPotpis": "Ванилица, CC BY-SA 4.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Wiki_Šumadija_V_Natalinci_559.jpg",
+        "naziv": "Spomenik na grobu Milana Blagojevića",
+        "nazivEn": "Monument on the Grave of Milan Blagojević",
+        "vrsta": "bista",
+        "drzava": "Serbia",
+        "izvor": "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=121"
+      },
+      {
+        "id": "korcula-spomen-ploca-partizanima",
+        "koordinate": {
+          "lat": 42.9598333,
+          "lng": 17.1396667
+        },
+        "mesto": "Korčula",
+        "slika": "slike/spomenici/korcula-spomen-ploca-partizanima.webp",
+        "slikaOdnos": 1.333,
+        "slikaPotpis": "Quahadi Añtó 13:08, 13 October 2012 (UTC), CC BY-SA 3.0",
+        "slikaIzvor": "https://commons.wikimedia.org/wiki/File:Spomen-ploča,_Kućište_4882.jpg",
+        "naziv": "Spomen-ploča partizanima",
+        "nazivEn": "Memorial Plaque to the Partisans",
+        "vrsta": "spomen-ploca",
+        "drzava": "Croatia",
+        "izvor": "https://commons.wikimedia.org/wiki/File%3ASpomen-plo%C4%8Da%2C_Ku%C4%87i%C5%A1te_4882.jpg"
+      }
+    ]
+  },
+  {
+    "odluka": "sljivovica-kosturnica-vrsta-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Vrsta promenjena u spomen-obeležje.",
+    "dokaz": "Korisnik: kosturnica u Šljivovici nije spomenik.",
+    "izmene": {
+      "sljivovica-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "tacne-lokacije-kuca-i-reljefa-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Tačna mesta na Google mapama ili u OSM-u, po imenu, jedinoj ustanovi u selu ili kućnom broju.",
+    "ids": [
+      "rodna-kuca-narodnog-heroja-zarko-zrenjanin",
+      "kuca-narodnog-heroja-tihomir-matijevic",
+      "malo-golovode-bista-miloja-zakica",
+      "malo-golovode-spomen-kuca-u-kojoj-je-1912",
+      "donja-gorevnica-spomen-kuca",
+      "belanovica-spomen-kuca-u-kojoj-je-1919",
+      "slavkovica-spomen-dom-s-reljefnom-kompozicijom-kon",
+      "dragolj-spomen-kuca-u-kojoj-je-1910",
+      "cacak-reljef",
+      "strpci-reljef-nob",
+      "prijedor-reljef-mire-cikote",
+      "visoko-reljef-resada-saletovica"
+    ],
+    "dokaz": {
+      "rodna-kuca-narodnog-heroja-zarko-zrenjanin": "Google mape i spisak spomenika kulture (SK 1466) na 10 m.",
+      "malo-golovode-spomen-kuca-u-kojoj-je-1912": "Google: „Porodična kuća Miloja Zakića“; bista stoji ispred nje.",
+      "donja-gorevnica-spomen-kuca": "Google: „Muzej partizanske bolnice“.",
+      "belanovica-spomen-kuca-u-kojoj-je-1919": "Google: „Sestre Pavlović, rodna kuća“.",
+      "slavkovica-spomen-dom-s-reljefnom-kompozicijom-kon": "Jedini dom u selu; na 39 m od spomenika palima.",
+      "dragolj-spomen-kuca-u-kojoj-je-1910": "Google: „Kuća narodnog heroja Dušana Dugalića“, 6CFX+VX.",
+      "cacak-reljef": "Kućni broj u OSM-u.",
+      "strpci-reljef-nob": "Google: „Društveni dom Štrpci“.",
+      "prijedor-reljef-mire-cikote": "Google: fabrika „Mira“, Petra Petrovića Njegoša 4a.",
+      "visoko-reljef-resada-saletovica": "Zgrada grada Visoko u OSM-u."
+    }
+  },
+  {
+    "odluka": "nepouzdana-mesta-razresena-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Tri zapisa bila su drugi put upisani spomenici i spojena su.",
+    "spojeno": {
+      "zlatinci-spomenik-na-nob": "pelince-spomenik-na-nob",
+      "vladaje-spomenik-palim-1941-1945": "gostilje",
+      "kicevo-kukja-na-nob": "kicevo-mus-western-macedonia"
+    },
+    "dokaz": {
+      "zlatinci-spomenik-na-nob": "Obe fotografije (Vikiekspedicija Kozjačija 068 i 069) opisane su „Zlatinci, Pelince“ i snimljene sa 14 s razmaka.",
+      "vladaje-spomenik-palim-1941-1945": "Iste stepenice, stubovi i obelisk; posvećen žiteljima Gostilja i okolnih sela.",
+      "kicevo-kukja-na-nob": "Zgrada muzeja je kuća u kojoj je u septembru 1943. bio Glavni štab (mk.wikipedia).",
+      "sopalj-spomenik-borbi-na-soplju-i-zrtvama-na-sutin": "Tačka je pomerena na put Tribunj–Dazlina, oko 4 km od magistrale; i dalje približna.",
+      "grab-spomen-grobnica-palih-boraca": "Izvor izričito navodi Grab kod Bijelog Polja."
+    }
+  },
+  {
+    "odluka": "kosturnice-pravilo-vrste-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Kosturnica je podrazumevano groblje; statua, reljef, spomenik ili spomen-groblje samo kad to pokazuje glavni deo ili uređena celina. Spomen-obeležje se za kosturnice ne koristi.",
+    "dokaz": "Korisnik prihvatio predlog posle pregleda svih 238 kosturnica na mapi i slika kosturnica upisanih kao groblje, spomen-obeležje i spomen-groblje.",
+    "izmene": {
+      "lovrec": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "prkos-lasinjski-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "grbavci-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "pilica-spomen-kosturnica-palih-boraca": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "bijela-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "brajici-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "donji-andrijevci-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "grabovo-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "kula-norinska-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "valpovo-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "aleksinac-2": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "donja-dubica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "dobric": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "stara-gradiska-spomenik-zrtvama-logora-i-kosturnic": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "bjelovar-fenor-spomen-kosturnica-150-boraca-palih": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "bjelovar-sajmiste-spomen-kosturnica-nob-kapela": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "koprivnica-kusticev-breg-spomen-kosturnica-palim-b": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "kriz-gornji-spomen-kosturnica-palim-boricma-nor-a": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "pozega-spomen-kosturnica-palim-oslobodiocima-grada": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "rakovica-spomen-kosturnica-palim-borcima-nob-a-i-c": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "slunj-spomen-kosturnica-nob": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "reljef"
+        }
+      },
+      "velika-spomen-kosturnica-poginulih-boraca-nor-a": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "velika-trnovitica-spomen-kosturnica-palim-borcima": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "pasjak-nob": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "rosci-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "bijelo-brdo-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "groblje"
+        },
+        "posle": {
+          "vrsta": "statua"
+        }
+      },
+      "piskera-spomenik-nob": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "gornji-milanovac-spomenik-na-zajednickoj-grobnici": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "gornji-milanovac-spomenik-na-zajednickoj-grobnici-2": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "studenci-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "margecan-spomen-kosturnica-palih-boraca": {
+        "pre": {
+          "vrsta": "spomen-groblje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "pokupsko-palim-borcima-kraja": {
+        "pre": {
+          "vrsta": "spomen-groblje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "mikleus-kosturnica-sa-spomenikom-na-pravoslavnom-g": {
+        "pre": {
+          "vrsta": "spomen-groblje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "kastel-sucurac-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "nova-varos-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "groznjan-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-groblje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "stolac-spomen-kosturnica-palih-boraca": {
+        "pre": {
+          "vrsta": "groblje"
+        },
+        "posle": {
+          "vrsta": "statua"
+        }
+      },
+      "sljivovica-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      },
+      "ilok-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomen-obelezje"
+        },
+        "posle": {
+          "vrsta": "groblje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "dotrscina-rugvica-srebrenica-pelince-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Dve tačne lokacije, jedan nov spomenik, dva spojena duplikata i ispravljena slika.",
+    "ids": [
+      "zagreb-dotrscina-spomenik-zagrepcanima-poginulim-u-nob",
+      "zagreb-dotrscina-spomenik-revolucionarima-1919-1941",
+      "zagreb-dotrscina-ruzic",
+      "rugvica-u-cast-posavskog-odreda",
+      "karaboja",
+      "pelince",
+      "sljivovica-spomen-kosturnica",
+      "grizane-spomenik-palim-borcima"
+    ],
+    "spojeno": {
+      "srebrenica-reljef-strijeljanim-zrtvama-fasistickog": "karaboja",
+      "pelince-2": "pelince"
+    },
+    "dokaz": {
+      "zagreb-dotrscina-spomenik-zagrepcanima-poginulim-u-nob": "Spomenik Database: N45°50'47.9\", E16°01'27.5\"; fotografija istog zida sa reljefom.",
+      "zagreb-dotrscina-spomenik-revolucionarima-1919-1941": "Spomenik Database: N45°51'02.2\", E16°01'30.8\", autor i godina i na en.wikipedia.",
+      "zagreb-dotrscina-ruzic": "Ranija fotografija (Dotrscina_spomenik_1a.jpg) prikazuje Bakićevu skulpturu na ulazu; Ružićev je stub sa pticama.",
+      "rugvica-u-cast-posavskog-odreda": "Stara škola je današnja ambulanta, Staroškolska 1 (OSM node 11800621273); spomenik je u njenom dvorištu.",
+      "karaboja": "Fotografija sa Google mapa prikazuje reljef u Srebrenici, a spomenicinob.info navodi jedan takav reljef u gradu.",
+      "pelince": "Obe fotografije prikazuju ista tri betonska bloka na kružnom platou; plato se na satelitskom snimku vidi samo uz put R1207, na tački drugog zapisa.",
+      "sljivovica-spomen-kosturnica": "Pomereno na zaselak Sainovina (OSM relation 8026755); i dalje približno.",
+      "grizane-spomenik-palim-borcima": "Pomereno na neimenovanu skulpturu u centru (OSM node 3359480653), pored Matkovićevog spomenika žrtvama; i dalje približno."
+    },
+    "dilema": "Reljef Koste Angelija Radovanija: kod nas 1991, Spomenik Database navodi da je završen 1989, a postavljen 1993."
+  },
+  {
+    "odluka": "slike-bista-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Slike bista koje ih nisu imale, posle poređenja ličnosti i mesta.",
+    "ids": [
+      "cetinje-bista-jovana-tomasevica",
+      "ladjevci-bista-dragana-djokovica-uce",
+      "prilep-mogila-bista-na-mirce-acev",
+      "novi-knezevac-bista-spasoja-stejica",
+      "aleksinac-bista-momcila-popovica-ozrena",
+      "konjic-bista-maksima-kujundzica",
+      "sarajevo-hrasno-bista-ivana-gorana-kovacica",
+      "banja-luka-cajavec",
+      "kakanj-bista-rudija-cajavca",
+      "bar-spanac",
+      "gracanica-bista-josipa-broza-tita",
+      "travnik-tito",
+      "ankaran-bebler",
+      "buzet-bista-vitomira-sirole-paje",
+      "split-bista-rade-koncara",
+      "hrvatini-doprsni-kip-alesa-beblerja",
+      "podzemelj-doprsni-kip-janeza-marentica",
+      "stara-zaga-doprsni-kip-lada-ambrozica-novljana",
+      "lebane-bista",
+      "nis-bista-milke-protic-line",
+      "nis-bista-jelisavete-andrejevic-anete",
+      "biljaca-bista",
+      "arandjelovac-bista-milana-ilica-cice",
+      "negotin-bista-branka-perica",
+      "negotin-bista-ljubomira-nesica",
+      "natalinci-bista-milana-blagojevica",
+      "presevo-bista-abdule-krasnice"
+    ],
+    "dokaz": {
+      "cetinje-bista-jovana-tomasevica": "Commons: Cetinje, kategorija Monuments in Cetinje.",
+      "ladjevci-bista-dragana-djokovica-uce": "Commons: bista ispred osnovne škole u Lađevcima, sedamdesete.",
+      "prilep-mogila-bista-na-mirce-acev": "Commons: Prilep; nije bista kod gimnazije, koja je belo poprsje na visokom kamenom postolju.",
+      "novi-knezevac-bista-spasoja-stejica": "Commons, sa GPS tačkom snimka i čitljivim natpisom.",
+      "aleksinac-bista-momcila-popovica-ozrena": "Isto poprsje, stub i rebrasto postolje kao na sličici 3D modela, koju prava fotografija zamenjuje.",
+      "konjic-bista-maksima-kujundzica": "Potpis slike imenuje bistu Maksima Kujundžića, a članak kaže da je ponovo postavljena u Konjicu (2020). https://radiosarajevo.ba/vijesti/bosna-i-hercegovina/bista-narodnog-heroja-kujundzica-ponovo-postavljena-u-konjicu/384618",
+      "sarajevo-hrasno-bista-ivana-gorana-kovacica": "Ime je na postamentu, a članak kaže da je bista vraćena u dvorište OŠ Hrasno. https://sarajevski.ba/otkrivena-obnovljena-bista-ivana-gorana-kovacica/42590",
+      "banja-luka-cajavec": "Krug fabrike „Rudi Čajavec“ i Ulica Jovana Dučića su oko naše tačke (OSM čvor 8949538404). https://www.nezavisne.com/novosti/banjaluka/Znate-li-ko-je-bio-Rudi-Cajavec-i-gdje-se-nalazi-njegova-bista-u-Banjaluci/993402",
+      "kakanj-bista-rudija-cajavca": "Potpis slike: bista Rudija Čajevca ispred Muzeja Kaknja. https://www.klix.ba/magazin/zanimljivosti/kakanjci-se-prisjecaju-slavnog-sugradjanina-rudija-cajavca-legendarnog-avijaticara/210402043",
+      "bar-spanac": "Ime je na postamentu; tekst kaže da je bista ispred Doma kulture u Baru. https://barinfo.me/tag/vladimir-popovic-spanac/",
+      "gracanica-bista-josipa-broza-tita": "Na pločici se čita „Tito“; sajt grada, polaganje cveća 9. maja 2019. u gradskom parku. https://gracanica.gov.ba/obiljezen-9-maj-dan-pobjede-nad-fasizmom-i-dan-evrope-2/",
+      "travnik-tito": "Otkrivena 24.11.2009: https://mondo.ba/Info/Politika/a65329/Otkrivena-Titova-bista-u-Travniku.html",
+      "ankaran-bebler": "Natpis „Dr. Aleš Bebler Primož“ i članak o parku u Ankaranu: https://www.regionalobala.si/novica/breda-krasna-nekateri-ga-imenujejo-spominski-park-a-to-me-zelo-cudi-vsi-vemo-da-je-to-beblerjev-park. Prvobitna bista iz 1985. ukradena je 2013, nova je postavljena 2015.",
+      "buzet-bista-vitomira-sirole-paje": "Članak o bisti u Spomen parku u Buzetu; na drugom snimku se čita natpis: https://www.glasistre.hr/istra/buzecani-zgrozeni-vandalskim-cinom-devastirana-spomen-bista-narodnog-heroja-vitomira-sirole-paje-758367",
+      "split-bista-rade-koncara": "Oborena 7.11.2018. (index.hr, tportal.hr); vesti o vraćanju nisu nađene.",
+      "hrvatini-doprsni-kip-alesa-beblerja": "http://www.zb-koper.si/spomeniki.html",
+      "podzemelj-doprsni-kip-janeza-marentica": "https://partizanstvo.si/sl/podrobno/partizanskispomenik/3595/",
+      "stara-zaga-doprsni-kip-lada-ambrozica-novljana": "https://partizanstvo.si/sl/podrobno/partizanskispomenik/5980/",
+      "lebane-bista": "Opštinska vest kaže da je bista Radovana Kovačevića Maksima u dvorištu škole, a slika uz vest prikazuje bistu s natpisom pored školske zgrade. https://www.lebane.ls.gov.rs/vesti/sutra-je-dan-skole-radovan-kovacevic-maksim/",
+      "nis-bista-milke-protic-line": "Natpis „Milka Protić Lina 1920–1942“ se čita, a tekst kaže da bista stoji u parku ispred hotela „Deligrad“ u Nišu. https://slovojuga.org.rs/najhrabrije-medju-borcima-nor-a-narodni-heroji-zenskih-imena/",
+      "nis-bista-jelisavete-andrejevic-anete": "Natpis „Jelisaveta-Aneta Andrejević-Milena“ se čita, a tekst i potpis kažu da je bista ispred Niškog kulturnog centra. https://slovojuga.org.rs/najhrabrije-medju-borcima-nor-a-narodni-heroji-zenskih-imena/",
+      "biljaca-bista": "Tekst kaže da je spomen-bista Karpoša u dvorištu OŠ „Desanka Maksimović“ u Biljači. https://www.subnor.org.rs/u-biljaci-obelezena-82-godisnjica-pogibije-narodnog-heroj-hristijana-todorovskog-karposa",
+      "arandjelovac-bista-milana-ilica-cice": "Natpis „Milan Ilić Čiča“ se čita na postamentu. https://www.subnor.org.rs/pocast-narodnom-heroju-2",
+      "negotin-bista-branka-perica": "Čita se natpis „Narodni heroj Branko Perić“; biste su u parku kod hotela u Negotinu. https://www.novosti.rs/srbija/vesti/1236244/zaboravi-obelezen-dan-pobede-negotinu",
+      "negotin-bista-ljubomira-nesica": "Čita se natpis „Narodni heroj Ljubomir Nešić“; biste su u parku kod hotela u Negotinu. https://www.novosti.rs/srbija/vesti/1236244/zaboravi-obelezen-dan-pobede-negotinu",
+      "natalinci-bista-milana-blagojevica": "Slika SUBNOR-a iz Natalinaca prikazuje bistu na grobu u spomen-parku, ne bistu kod škole; zapis ostaje bez slike.",
+      "presevo-bista-abdule-krasnice": "Na slici SUBNOR-a sa komemoracije 2024. bista nema čitljiv natpis, pa ličnost nije potvrđena: https://www.subnor.org.rs/obelezen-dan-oslobodjenja-preseva"
+    }
+  },
+  {
+    "odluka": "obalski-radnici-spojeno-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Duplikat bez lokacije spojen sa spomenikom na mapi, a tačka ispravljena.",
+    "ids": [
+      "belgrade-port"
+    ],
+    "spojeno": {
+      "stari-grad-spomenik-palim-obalskim-radnicima-u-tok": "belgrade-port"
+    },
+    "dokaz": {
+      "belgrade-port": "Isti autor, naziv i Savsko pristanište. Posle uređenja pristaništa statua stoji oko 220 m severnije: OSM čvor 2319208115, Wikidata Q85999307 i GPS snimka iz 2024 (Commons: Monument to fallen coastal workers.jpg) slažu se na 20 m. Godina 1945 iz drugog zapisa odbačena: otkriven 20. jula 1952."
+    }
+  },
+  {
+    "odluka": "zvecevo-trifunovic-dopuna-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Dopunjen autor i mesto arhiviranog spomenika.",
+    "ids": [
+      "zvecevo-spomenik-ljubici-i-vladimiru-trifunovicu"
+    ],
+    "dokaz": {
+      "zvecevo-spomenik-ljubici-i-vladimiru-trifunovicu": "Antifašistički vjesnik, „Ljubav i borba“ (https://www.antifasisticki-vjesnik.org/hr/spomenici/9/, članak 118): Vjekoslav Ruključ, otkriven 27. jula 1950; odmah pored bila je i ploča partijskoj konferenciji iz 1942, postavljena osamdesetih."
+    }
+  },
+  {
+    "odluka": "slobodne-slike-commons-flickr-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Slobodne slike za spomenike koji ih nisu imali.",
+    "ids": [
+      "varvarin-bista-miodraga-milivojevica",
+      "kucevo-bista-veljka-dugosevica",
+      "kucevo-bista-slobodana-jovica",
+      "mrcajevci-bista-radise-postica",
+      "bajina-basta-bista-rajka-pavicevica",
+      "latvica-spomenik-miki-todorovicu",
+      "senta-bista-istvana-gere",
+      "snovik-spomenik-talcem",
+      "savar-spomenik-nob"
+    ],
+    "dokaz": {
+      "varvarin-bista-miodraga-milivojevica": "Natpis na postolju: Миодраг Милојевић Мита 1905–1943. https://www.flickr.com/photos/70619264@N00/363568076/",
+      "kucevo-bista-veljka-dugosevica": "Ploča iznad biste počinje imenom Дугошевић Вељко. https://commons.wikimedia.org/wiki/File:Wili.Zale%C4%91e_III_Ku%C4%8Devo_920.jpg",
+      "kucevo-bista-slobodana-jovica": "Ploča iznad biste počinje imenom Јовић Ж. Слободан. https://commons.wikimedia.org/wiki/File:Wili.Zale%C4%91e_III_Ku%C4%8Devo_921.jpg",
+      "mrcajevci-bista-radise-postica": "Natpis na postolju: Радиша Поштић. https://commons.wikimedia.org/wiki/File:Mr%C4%8Dajevci_13.jpg",
+      "bajina-basta-bista-rajka-pavicevica": "Natpis na postolju: Рајак Павићевић 1910–1942. https://commons.wikimedia.org/wiki/File:Bajina_Ba%C5%A1ta_086.jpg",
+      "latvica-spomenik-miki-todorovicu": "Jedina bista u selu Latvica; GPS snimka je u centru sela, a knjiga vodi spomenik Miki Todoroviću. https://commons.wikimedia.org/wiki/File:Latvica_03.jpg",
+      "senta-bista-istvana-gere": "Opis fajla: bista Ištvana Gere u krugu bolnice; natpis Dr. Gerő István. https://commons.wikimedia.org/wiki/File:Bista_Gero_Istvan.jpg",
+      "snovik-spomenik-talcem": "Naziv, mesto i GPS na 70 m od naše tačke. https://commons.wikimedia.org/wiki/File:Spomenik_padlim_talcem,_Snovik_02.jpg",
+      "savar-spomenik-nob": "Natpis na spomeniku odgovara našem natpisu. https://www.flickr.com/photos/tomislavmedak/15005203007/"
+    }
+  },
+  {
+    "odluka": "nove-biste-commons-flickr-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Dodati spomenici nađeni na slobodnim fotografijama.",
+    "ids": [
+      "raca-bista-bogosava-markovica",
+      "raca-bista-nikole-nastasovica-radeta",
+      "ilinci-bista-teodora-malesevica-dede",
+      "martinci-biste-jovanke-i-save-gabosca",
+      "lastovo-bista-marije-angaleti",
+      "verunic-spomenik-nob"
+    ],
+    "dokaz": {
+      "raca-bista-bogosava-markovica": "Natpis na postolju; snimljena u istom nizu sa spomenikom u centru, sa istom zgradom iza. https://commons.wikimedia.org/wiki/File:Wiki_%C5%A0umadija_XVI_Ra%C4%8Da,_Serbia_415.jpg",
+      "raca-bista-nikole-nastasovica-radeta": "Natpis na postolju: sekretar rukovodstva KPJ za srez lepenički, 1943; isti niz snimaka. https://commons.wikimedia.org/wiki/File:Wiki_%C5%A0umadija_XVI_Ra%C4%8Da,_Serbia_414.jpg",
+      "ilinci-bista-teodora-malesevica-dede": "Natpis na postolju: Малешевић Теодор Деда 1901–1944; iza je zgrada sa poštanskim sandučetom, jedina pošta u selu (OSM). https://commons.wikimedia.org/wiki/File:Ilinci_316.jpg",
+      "martinci-biste-jovanke-i-save-gabosca": "Natpisi na postoljima; članci na Vikipediji o Jovanki i Savi Gabošcu. https://commons.wikimedia.org/wiki/File:Martinci_014.jpg",
+      "lastovo-bista-marije-angaleti": "Natpis: Angaleti Marija 1922–1944; geotag snimka na trgu. https://www.flickr.com/photos/dfsmith/8059418196/",
+      "verunic-spomenik-nob": "Fotografija iz Verunića; tačka je jedino obeležje u OSM-u kod sela (čvor 4271016059), nepotvrđeno. https://www.flickr.com/photos/tomislavmedak/15168706206/"
+    }
+  },
+  {
+    "odluka": "srusene-iz-osm-u-arhivu-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Tri srušena spomenika kod Bjelovara i Grubišnog Polja (OSM destroyed=yes) upisana u arhivu, jer nema dokaza o ostacima.",
+    "ids": [
+      "gornji-zdralovi-spomenik-palim-borcima-i-zrtvama",
+      "malo-korenovo-spomenik-nob",
+      "veliki-zdenci-spomenik-nob"
+    ],
+    "dokaz": {
+      "gornji-zdralovi-spomenik-palim-borcima-i-zrtvama": "Hrženjak C-0029-6: srušen do temelja; OSM čvor 13114796002.",
+      "malo-korenovo-spomenik-nob": "OSM čvor 13136971734.",
+      "veliki-zdenci-spomenik-nob": "OSM čvor 13414287795, Zdenačko raskrižje uz D5."
+    }
+  },
+  {
+    "odluka": "jerkovic-spojeno-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Zapis bez lokacije naselje-brace-jerkovic-biste-brace-jerkovic-na-zaj spojen sa beograd-jerkovic: iste biste braće Jerković u istom naselju.",
+    "ids": [
+      "beograd-jerkovic"
+    ],
+    "dokaz": {
+      "beograd-jerkovic": "Preuzeti autor, godina i natpis; ranije izvor https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=11"
+    }
+  },
+  {
+    "odluka": "van-obuhvata-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Uklonjeni zapisi koji nisu iz Drugog svetskog rata: vajar Tone Logonder (1932–1987) i srednjovekovni Bijeli Pavle.",
+    "ids": [],
+    "dokaz": {
+      "skofja-loka-spomenik-tonetu-logondru": "{\"id\": \"skofja-loka-spomenik-tonetu-logondru\", \"koordinate\": {\"lat\": 46.167729, \"lng\": 14.306306}, \"mesto\": \"Škofja Loka\", \"naziv\": \"Spomenik Tonetu Logondru\", \"nazivEn\": \"Monument to Tone Logonder\", \"godina\": \"2000\", \"posveta\": \"Tone Logonder\", \"vrsta\": \"bista\", \"drzava\": \"Slovenia\"} izvor: https://eid.gov.si/S/21486",
+      "jovanovici-spomenik-bijelom-pavlu": "{\"id\": \"jovanovici-spomenik-bijelom-pavlu\", \"koordinate\": {\"lat\": 42.60759, \"lng\": 19.107012}, \"mesto\": \"Jovanovići\", \"naziv\": \"Spomenik Bijelom Pavlu\", \"nazivEn\": \"Monument to Bijeli Pavle\", \"vrsta\": \"spomen-obelezje\", \"drzava\": \"Montenegro\"} izvor: https://www.xiwl.com/w/index.php/Jovanovi%C4%87i_%28Danilovgrad%29_-_Spomenik_Bijelom_Pavlu"
+    }
+  },
+  {
+    "odluka": "opisano-mesto-u-pribliznu-lokaciju-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Korisnik je odobrio tri grupe u filteru lokacije: tačna, približna (slika ili opis mesta) i nepoznata. Zapisi sa upotrebljivim opisom mesta prešli su sa spiska bez lokacije na mapu kao približni; engleski opisi iz izvora prevedeni su. Privatne kuće bez adrese, beleške i „tačan položaj nije poznat“ ostali su u nepoznatoj lokaciji.",
+    "ids": [
+      "banja-luka-bista-karla-rojca-2",
+      "banja-luka-spomen-ploca-aleksandru-potkonjaku",
+      "banja-luka-spomen-ploca-na-mjestu-rodjenja-clanova",
+      "banja-luka-spomen-ploca-na-mjestu-rodjenja-clanova-2",
+      "banja-luka-spomen-ploca-clanovima-rkud-a-pelagic-k",
+      "banja-luka-spomen-ploca-mirku-i-zori-kovacevic",
+      "srpski-milanovac-spomen-ploca-ucenicima-ubijenim-1",
+      "piskavica-spomen-ploca-i-krajiskoj-brigadi",
+      "bronzani-majdan-spomen-ploca-nob",
+      "krupa-na-vrbasu-spomen-ploca-zrtvama-fasistickog-t",
+      "banja-luka-spomen-ploca-na-mjestu-radnickog-vijeca",
+      "banja-luka-spomen-ploca-osnivanju-rkud-a-pelagic-1",
+      "banja-luka-spomen-ploca-na-mjestu-radnickog-doma-1",
+      "banja-luka-spomen-ploca-clanovima-rsd-a-borac-koji",
+      "banja-luka-spomen-ploca-osnivanju-fabricke-organiz",
+      "banja-luka-spomen-ploca-na-mjestu-sastanaka-kpj-i",
+      "banja-luka-spomen-ploca-na-mjestu-rodjenja-narodno",
+      "banja-luka-spomen-ploca-demonstracijama-i-govoru-m",
+      "banja-luka-spomen-ploca-ucenicima-palim-kao-borci",
+      "banja-luka-spomen-ploca-napadu-na-zeljeznicku-stan",
+      "banja-luka-spomen-ploca-6-kozarskim-radnicima-pogi",
+      "banja-luka-bista-pave-radana",
+      "banja-luka-bista-veljka-vlahovica",
+      "banja-luka-spomen-ploca-sastanku-clanova-kpj-1937",
+      "banja-luka-spomen-ploca-ucenicima-palim-u-nob",
+      "banja-luka-spomen-ploca-kuci-nikice-dane-i-stjepan",
+      "banja-luka-spomen-ploca-milanu-radmanu",
+      "banja-luka-spomen-ploca-vilku-vinterhalteru",
+      "banja-luka-spomen-ploca-clanovima-porodice-bukic",
+      "gornji-rebrovac-spomen-cesma-palim-borcima-i-zrtva",
+      "banja-luka-spomen-ploca-zaposlenima-higijenskog-za",
+      "gornji-seher-spomen-ploca-partijskim-sastancima-kp",
+      "gornji-seher-spomen-ploca-boravku-idriza-masla",
+      "banja-luka-spomen-ploca-muhamedu-kazazu",
+      "banja-luka-bista-muhameda-kazaza",
+      "banja-luka-spomen-ploca-komandnom-mjestu-ix-krajis",
+      "banja-luka-spomen-ploca-oblasnoj-konferenciji-skoj",
+      "banja-luka-spomen-ploca-nob",
+      "banja-luka-spomen-ploca-porodici-maglajlic",
+      "gornji-pervan-spomen-ploca-narodnom-heroju-milorad",
+      "gornji-pervan-spomen-ploca-narodnom-heroju-milorad-2",
+      "banja-luka-spomen-ploca-oblasnom-sjedistu-kpj-1919",
+      "banja-luka-spomen-ploca-revolucionarima",
+      "banja-luka-spomen-ploca-braci-pavlic",
+      "banja-luka-spomen-ploca-omladini-banje-luke",
+      "banja-luka-spomen-ploca-milanu-radmanu-2",
+      "banja-luka-spomen-ploca-clanovima-porodice-podgorn",
+      "kmecani-spomen-ploca-muhamedu-kazazu",
+      "banja-luka-spomen-ploca-braci-odic",
+      "bronzani-majdan-spomen-ploca-narodnom-heroju-dr-ml",
+      "banja-luka-spomen-ploca-40-godisnjici-kpj",
+      "novoselija-bista-zaima-isakovica",
+      "banja-luka-bista-akifa-seremeta",
+      "banja-luka-spomen-ploca-izgradnji-pruge-doboj-banj",
+      "banja-luka-spomen-ploca-palim-borcima",
+      "kola-spomen-ploca-smaji-fazlicu",
+      "banja-luka-spomen-ploca-zbornom-mjestu-clanova-kpj",
+      "banovici-spomen-ploca-posjeti-josipa-broza-tita",
+      "berkovici-spomen-ploca-formiranju-prvog-narodnoosl",
+      "berkovici-spomen-ploca-izboru-oblasnog-komiteta-kp",
+      "blaca-spomen-ploca-formiranju-trece-jedinice-stola",
+      "hrgud-spomen-ploca-formiranju-sedme-jedinice-stola",
+      "hatelji-spomen-ploca-formiranju-pete-jedinice-stol",
+      "do-spomen-ploca-borbi-s-italijanskim-snagama-u-feb",
+      "martin-brod-spomen-ploca-palim-borcima-i-zrtvama-f",
+      "bihac-spomen-ploca-tenkovskim-posadama-palim-u-osl",
+      "bihac-spomen-ploca-narodnom-univerzitetu-omladinsk",
+      "bihac-spomen-ploca-oblasnom-komitetu-kpj",
+      "bihac-spomen-ploca-komandnom-mjestu-1942-1943",
+      "bihac-spomen-ploca-izboru-prvog-narodnooslobodilac",
+      "bihac-spomen-ploca-komandnom-mjestu-1942-1943-2",
+      "bihac-spomen-ploca-ucenicima-i-nastavnicima-palim",
+      "bihac-spomen-ploca-izgradnji-improvizovanog-mosta",
+      "bihac-bista-mose-pijade",
+      "doljani-spomen-ploca-sjedistu-narodnooslobodilacko",
+      "hrgar-spomen-ploca-sjedistu-narodnooslobodilackog",
+      "lipa-spomen-ploca-napadu-viii-krajiske-brigade",
+      "pritoka-spomen-ploca-prelasku-3-prekomorske-brigad",
+      "trubar-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "bihac-spomen-ploca-prvom-kongresu-antifasisticke-o",
+      "bihac-spomen-ploca-na-mjestu-oblasnog-komiteta-kpj",
+      "garavice-spomenik-zrtvama-fasistickog-terora-2",
+      "teocak-spomen-ploca-partizanskoj-bolnici",
+      "boboljusci-spomen-ploca-formiranju-narodnooslobodi",
+      "trubar-spomen-ploca-draganu-rodicu",
+      "bihac-spomen-ploca-radnim-prostorijama-kpj-i-radni",
+      "bihac-spomen-ploca-pripadnicima-iii-prekomorske-br",
+      "veliko-ocijevo-spomen-ploca-palim-borcima-i-zrtvam",
+      "veliki-cvjetnic-spomen-ploca-nob",
+      "bijeljina-spomen-ploca-nob",
+      "bijeljina-spomen-ploca-palim-ucenicima-gimnazije",
+      "bijeljina-spomen-ploca-konferenciji-skoj-a-u-martu",
+      "bijeljina-spomen-ploca-dogadjajima-1944-godine",
+      "amajlije-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "modran-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "janja-spomen-ploca-momiru-kosti-i-vojinu-lazicima",
+      "johovac-spomen-ploca-palim-borcima-i-zrtvama-fasis",
+      "pucile-spomen-ploca-24-palim-borcima-i-30-zrtvama",
+      "cengic-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "suvo-polje-spomen-ploca-palim-borcima-i-zrtvama-fa",
+      "zagoni-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "brijesnica-spomen-ploca-palim-borcima-i-zrtvama-fa",
+      "ljeljenca-spomen-ploca-palim-borcima-i-zrtvama-fas",
+      "magnojevic-gornji-spomen-ploca-palim-borcima-i-zrt",
+      "dragaljevac-gornji-spomen-ploca-100-godina-obrazov",
+      "dragaljevac-gornji-spomen-ploca-bazi-ii-cete-i-maj",
+      "crnjelovo-gornje-spomen-ploca-napadu-narodnog-hero",
+      "crnjelovo-spomen-ploca-odbrani-semberije",
+      "batkovic-spomen-ploca-odrzavanju-drugog-sastanka-s",
+      "ostojicevo-spomen-ploca-kursu-za-vojne-oficire",
+      "velino-selo-spomen-ploca-kursu-za-vojne-oficire",
+      "velino-selo-spomen-ploca-palim-borcima-i-zrtvama-f",
+      "medjasi-spomen-ploca-strijeljanim-aktivistima",
+      "trnjaci-spomen-ploca-palim-borcima-i-zrtvama-fasis",
+      "batkovic-spomen-ploca-oblasnoj-konferenciji-skoj-a",
+      "janja-spomen-ploca-palim-borcima-i-zrtvama-fasisti",
+      "banjica-spomen-ploca-komandnom-centru-i-partizansk",
+      "glavicice-spomen-ploca-pobjedi-jedinica-iz-vojvodi",
+      "janja-spomen-ploca-partizanskom-napadu-i-likvidaci",
+      "cengic-spomen-ploca-konferenciji-usaoj-a-za-tuzlan",
+      "bijeljina-spomen-ploca-sastanku-odrzanom-u-januaru",
+      "dvorovi-spomen-ploca-partizanskom-napadu-1942-godi",
+      "crnjelovo-gornje-spomen-ploca-oblasnom-sastanku-kp",
+      "medjasi-spomen-ploca-konferenciji-skoj-a-za-vojvod",
+      "brodac-gornji-spomen-ploca-borbi-izmedju-majevicko",
+      "raca-spomen-ploca-napadu-majevickog-partizanskog-o",
+      "dragaljevac-donji-spomen-ploca-ustanku",
+      "bijeljina-spomen-ploca-75-partizanskim-borcima-pal",
+      "donja-bukovica-spomenik-narodnom-heroju-veljku-luk",
+      "brodac-donji-spomen-ploca-na-mjestu-rada-narodnog",
+      "bileca-spomen-ploca-desetoj-hercegovackoj-diviziji",
+      "baljci-spomen-ploca-formiranju-bileckog-partizansk",
+      "zvijerina-spomen-ploca-na-mjestu-bolnice-komande-n",
+      "orahovice-spomen-ploca-na-mjestu-narodnooslobodila",
+      "fatnica-spomen-ploca-na-mjestu-oblasnog-komiteta-k",
+      "bileca-spomen-ploca-nekadasnjem-politickom-zatvoru",
+      "bileca-spomen-ploca-zenama-iz-bilece-mucenim-i-ubi",
+      "plana-spomen-ploca-partizanskim-borcima-i-ilegalci",
+      "padjeni-spomen-ploca-formiranju-oblasnog-komiteta",
+      "divin-spomen-ploca-izgradnji-ambulante-kao-spomeni",
+      "divin-spomen-ploca-formiranju-narodnooslobodilacko",
+      "baljci-spomen-ploca-formiranju-baljskog-partizansk",
+      "simijova-spomen-ploca-partizanskoj-bolnici",
+      "korita-spomen-ploca-zrtvama-fasistickog-terora",
+      "kacanj-spomen-ploca-palim-borcima-i-clanovima-komi",
+      "meka-gruda-spomen-ploca-formiranju-zdruzene-herceg",
+      "bileca-statua-mose-pijade",
+      "bileca-bista-dzemala-bijedica",
+      "bileca-spomen-ploca-igracima-fk-hercegovac-palim-u",
+      "bileca-spomen-ploca-posjeti-josipa-broza-tita-1966",
+      "bileca-bista-ive-lole-ribara-2",
+      "jasenica-spomen-ploca-sastanku-pravoslavnih-sveste",
+      "srednji-dubovik-spomen-ploca-na-mjestu-partizanske",
+      "bosanska-krupa-spomen-ploca-narodnom-heroju-lepi-r",
+      "bosanska-otoka-spomen-ploca-zrtvama-fasistickog-te",
+      "banjani-spomen-ploca-palim-borcima",
+      "suvaja-spomen-ploca-logoru-suvajskog-odreda-1941-g",
+      "bosanska-krupa-spomen-ploca-na-mjestu-partizanske",
+      "bjelajske-uvale-spomenik-na-mjestu-partizanske-bol",
+      "bjelajske-uvale-zajednicka-grobnica-palih-boraca",
+      "bosanska-krupa-spomenik-zrtvama-fasistickog-terora-3",
+      "bosanska-otoka-spomenik-zrtvama-fasistickog-terora",
+      "bosanska-otoka-spomenik-zrtvama-fasistickog-terora-3",
+      "bosanska-otoka-spomenik-zrtvama-fasistickog-terora-4",
+      "grmec-mountain-spomenik-zrtvama-fasistickog-terora",
+      "bosanski-petrovac-spomen-ploca-boravku-josipa-broz",
+      "bosanski-petrovac-spomen-ploca-prvoj-konferenciji",
+      "bosanski-petrovac-spomen-ploca-sjedistu-skoj-a",
+      "vrtoce-spomenik-zrtvama-fasistickog-terora",
+      "bosanski-petrovac-spomen-ploca-na-mjestu-gdje-je-t",
+      "vodjenica-spomen-ploca-formiranju-narodnooslobodil",
+      "bosanski-petrovac-spomen-ploca-na-mjestu-sastanaka-2",
+      "bosanski-petrovac-spomen-ploca-narodnooslobodilack",
+      "bosanski-petrovac-spomen-ploca-komandnom-mjestu-za",
+      "kapljuh-spomen-ploca-napadu-partizanskih-boraca-8",
+      "bosanski-petrovac-spomen-ploca-sjedistu-narodnoosl",
+      "bosanski-petrovac-spomenik-zrtvama-fasistickog-ter",
+      "bosanski-petrovac-spomenik-zrtvama-fasistickog-ter-2",
+      "risovac-spomen-ploca-bazi-petrovacke-partizanske-c",
+      "grmec-mountain-spomenik-zrtvama-fasistickog-terora-2",
+      "ticevo-spomen-ploca-formiranju-iv-krajiske-brigade",
+      "bosansko-grahovo-spomen-ploca-prvom-oslobodjenju-b",
+      "donji-tiskovac-spomen-ploca-palim-borcima-i-zrtvam",
+      "donji-tiskovac-spomen-ploca-otvaranju-spomen-skole",
+      "preodac-spomen-ploca-partijskoj-konferenciji-u-mar",
+      "bratunac-spomen-ploca-prvom-oruzanom-napadu-u-ovom",
+      "bratunac-spomen-ploca-formiranju-prvog-opcinskog-n",
+      "bratunac-spomen-ploca-palim-borcima",
+      "fakovici-spomen-ploca-formiranju-prve-partizanske",
+      "fakovici-spomen-ploca-prvom-narodnooslobodilackom",
+      "fakovici-spomen-ploca-narodnom-heroju-dusanu-jerko",
+      "kravica-spomen-ploca-petru-bozicu",
+      "jezestica-spomen-ploca-zrtvama-fasistickog-terora",
+      "brcko-spomen-ploca-na-mjestu-strijeljanja-zrtava-f",
+      "maoca-spomen-ploca-palim-borcima",
+      "brcko-spomen-ploca-na-mjestu-sastanaka-kpj",
+      "brcko-spomen-ploca-oblasnoj-konferenciji-kpj-1920",
+      "bosanska-bijela-spomen-ploca-formiranju-36-vojvodj",
+      "miladije-spomenik-borbi-s-ustaskim-snagama",
+      "miladije-spomenik-borbi-s-ustaskim-snagama-2",
+      "brcko-spomenik-harizu-suljicu",
+      "brcko-spomen-ploca-radnickoj-konferenciji-ciji-je",
+      "brcko-spomen-ploca-20-godisnjici-posjete-josipa-br",
+      "brcko-bista-mehmeda-ahmetovica",
+      "brcko-spomen-ploca-javnom-skupu-1920-godine",
+      "breza-spomen-ploca-osnivanju-radnickog-doma-i-40-g",
+      "brod-bista-drage-vidosevica",
+      "brod-spomenik-palim-borcima",
+      "brod-spomenik-zrtvama-fasistickog-terora",
+      "brod-spomen-ploca-hasanu-bozagicu",
+      "bugojno-spomen-ploca-kuci-narodnog-heroja-mahmuta",
+      "mount-kalin-spomen-ploca-12-zrtvama-fasistickog-te",
+      "bugojno-spomen-ploca-boravku-v-korpusa-novj",
+      "bugojno-spomen-ploca-komandi-v-korpusa",
+      "busovaca-spomen-ploca-boravku-ivice-marusica-ratka",
+      "bucevci-spomenik-zrtvama-fasistickog-terora",
+      "varoska-rijeka-spomen-ploca-enveru-mustaficu",
+      "zlodo-spomen-ploca-formiranju-trece-srpske-prolete",
+      "dracevo-spomen-ploca-zrtvama-fasistickog-terora",
+      "capljina-bista-mire-popare",
+      "domanovici-spomen-ploca-palim-borcima",
+      "prebilovci-spomen-ploca-formiranju-prebilovackog-p",
+      "tasovcici-spomen-ploca-grguru-karlovcanu",
+      "visici-spomen-ploca-hasanu-komadu",
+      "capljina-spomen-ploca-palim-tenkistima",
+      "visici-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "ostrozac-spomen-ploca-boravku-josipa-broza-tita-i",
+      "cazin-bista-nurije-pozderca-2",
+      "cazin-spomen-ploca-nob",
+      "srbljani-spomen-ploca-nob",
+      "krivaja-spomen-ploca-nob",
+      "celinac-spomen-ploca-formiranju-bosanskokrajiskog",
+      "josavka-spomen-ploca-ustanku-i-zavrsetku-dionice-p",
+      "brezicani-spomen-ploca-palim-borcima-i-zrtvama-fas",
+      "branesci-spomen-ploca-skupu-skoj-a",
+      "karac-spomen-ploca-sastanku-kpj-u-februaru-1941-go",
+      "sarajevo-dzidzikovac-spomen-ploca-na-mjestu-radnic",
+      "sarajevo-dzidzikovac-spomen-ploca-bivsim-ucenicima",
+      "sarajevo-bjelave-spomen-ploca-muhamedu-dzudzi",
+      "nahorevo-spomen-ploca-formiranju-nahorevskog-parti",
+      "sarajevo-trg-oslobodjenja-bista-ivana-krndelja",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-odluci-kpj",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-mjestu-rada",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-graficarima",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-ucenicima-i",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-ucenicima-i-2",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-85-godina-o",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-postojanju",
+      "sarajevo-trg-oslobodjenja-bista-vladimira-valtera",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he-2",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-udruzenju-k",
+      "sarajevo-trg-oslobodjenja-reljef-radu-republickog",
+      "sarajevo-trg-oslobodjenja-reljef-titove-pecine-drv",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-prvom-kongr",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-na-mjestu-z",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-radnickom-s",
+      "sarajevo-skenderija-spomen-ploca-osnivanju-prolete",
+      "sarajevo-marijin-dvor-spomen-ploca-djuri-djakovicu",
+      "sarajevo-bista-alije-hodzica",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim-2",
+      "medjugorje-spomen-ploca-na-mjestu-jame-gaj-medjugo",
+      "citluk-bista-ivana-krndelja",
+      "citluk-bista-ivana-krndelja-2",
+      "derventa-spomenik-nob-3",
+      "derventa-bista-vlade-suputa",
+      "luzani-spomen-ploca-150-zrtvama-fasistickog-terora",
+      "kostres-spomen-ploca-zrtvama-fasistickog-terora",
+      "trstenci-spomen-ploca-i-proleterskom-bataljonu-i-n",
+      "mala-socanica-spomen-ploca-palim-borcima",
+      "velika-socanica-spomen-ploca-palim-borcima",
+      "dubocac-spomen-ploca-xii-slavonskoj-proleterskoj-b",
+      "kalenderovci-spomen-ploca-borbi-xviii-srednjobosan",
+      "derventa-bista-zdravka-celara-2",
+      "doboj-spomen-ploca-boravku-vladimira-veselica",
+      "doboj-spomen-ploca-formiranju-omladinskog-komiteta",
+      "doboj-spomen-ploca-formiranju-mjesnog-komiteta-kpj",
+      "doboj-spomen-ploca-izricanju-presuda-ucesnicima-us",
+      "doboj-spomen-ploca-prvoj-godisnjici-oslobodjenja-d",
+      "trbuk-spomen-ploca-dusanki-vajic",
+      "suho-polje-spomen-ploca-narodnom-heroju-simi-lukic",
+      "suho-polje-spomen-ploca-istocnobosanskoj-brigadi",
+      "osjecani-donji-spomen-ploca-cedomiru-jacimovicu",
+      "kozuhe-spomen-ploca-na-mjestu-smrti-novaka-mitrovi",
+      "bukovica-velika-spomen-ploca-pocetku-ustanka",
+      "podnovlje-spomen-ploca-ustanku",
+      "podnovlje-spomen-ploca-boravku-clanova-partije",
+      "osjecani-spomenik-palim-borcima",
+      "ljeskove-vode-spomen-ploca-formiranju-partizanskog",
+      "ljeskove-vode-spomen-ploca-palim-borcima",
+      "podnovlje-spomen-ploca-formiranju-prvog-narodnoosl",
+      "doboj-spomenik-prvom-partizanskom-napadu-na-doboj",
+      "doboj-bista-filipa-kljajica",
+      "donji-vakuf-spomen-ploca-prvom-inzenjerijskom-bata",
+      "drvar-spomen-ploca-posvecena-palim-borcima",
+      "drvar-barake-pozadinskih-bataljona",
+      "drvar-spomen-ploca-palim-borcima",
+      "drvar-spomen-ploca-boravku-vrhovnog-staba",
+      "drvar-spomen-ploca-osnivanju-ozn-e",
+      "drvar-spomen-staza-titovog-odlaska-iz-drvara",
+      "drvar-spomen-ploca-kojom-je-radnicki-dom-posvecen",
+      "drvar-spomen-ploca-partizanskoj-bolnici",
+      "drvar-spomen-ploca-na-mjestu-ii-kongresa-usaoj-a",
+      "drvar-spomen-ploca-partizanskoj-radionici",
+      "sipovljani-spomen-ploca-na-mjestu-prvog-sastanka-d",
+      "mokronoge-spomen-ploca-palim-borcima-i-zrtvama-fas",
+      "poljice-spomen-ploca-palim-borcima-i-zrtvama-fasis",
+      "boboljusci-spomen-ploca-palim-borcima-i-zrtvama-fa",
+      "bastasi-spomen-ploca-narodnom-heroju-jandriji-tomi",
+      "kamenica-spomen-ploca-formiranju-celije-kpj",
+      "drvar-zajednicka-grobnica-palih-boraca",
+      "drvar-bista-mike-bosnica",
+      "vagan-spomenik-nob",
+      "zaglavica-spomen-ploca-palim-borcima-i-zrtvama-fas",
+      "drvar-spomen-ploca-palim-borcima-ii-prekomorske-br",
+      "foca-bista-serifa-loje",
+      "foca-spomen-ploca-boravku-josipa-broza-tita-i-vrho",
+      "foca-spomen-ploca-boravku-josipa-broza-tita",
+      "foca-spomen-ploca-sjedistu-skoj-a-i-ivi-loli-ribar",
+      "foca-spomen-ploca-prvom-narodnooslobodilackom-odbo",
+      "foca-spomen-ploca-omladincima-palim-u-nob",
+      "foca-spomen-ploca-prvoj-partizanskoj-olimpijadi",
+      "foca-spomen-ploca-na-mjestu-partizanske-bolnice",
+      "foca-grafit-s-titovim-portretom",
+      "zelengora-mountain-spomen-ploca-logorovanju-vrhovn",
+      "zelengora-mountain-logoriste-vrhovnog-staba",
+      "priboj-spomen-ploca-na-mjestu-smrti-narodnog-heroj",
+      "priboj-mjesto-proboja-vrhovnog-staba",
+      "vucevo-mountain-mjesto-partizanske-bolnice",
+      "vucevo-mountain-mjesto-partizanske-bolnice-2",
+      "dragocava-spomenik-palim-borcima",
+      "zavait-partizansko-groblje",
+      "zavait-spomenik-palim-borcima",
+      "foca-spomen-ploca-i-proleterskoj-brigadi",
+      "zavait-spomenik-na-mjestu-smrti-narodnih-heroja-av",
+      "ustikolina-spomen-ploca-prelasku-drine-tokom-igman",
+      "fojnica-spomen-ploca-govoru-save-kovacevica",
+      "pogorelica-spomenik-palim-borcima",
+      "cemerno-spomen-ploca-narodnom-heroju-petru-lekovic",
+      "gacko-spomen-ploca-na-zgradi-u-kojoj-je-odrzan-prv",
+      "gacko-spomen-ploca-i-i-ii-proleterskoj-brigadi",
+      "pribelja-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "dolac-spomen-ploca-palim-borcima-i-zrtvama-fasisti",
+      "glamoc-spomen-ploca-konferenciji-kpj-odrzanoj-21-m",
+      "koricna-spomenik-zrtvama-fasistickog-terora",
+      "glamoc-bista-junuza-doruta",
+      "odzak-spomen-ploca-zrtvama-fasistickog-terora",
+      "gorazde-spomen-ploca-narodnooslobodilackom-odboru",
+      "gorazde-spomen-ploca-narodnooslobodilackom-odboru-2",
+      "gracanica-spomen-ploca-formiranju-prvog-komiteta-k",
+      "gracanica-spomen-ploca-drugom-oslobodjenju-gracani",
+      "gracanica-spomen-ploca-pogibiji-10-partizanskih-bo",
+      "gracanica-spomen-ploca-na-grobu-adema-alica",
+      "gradacac-spomen-ploca-na-mjestu-rodjenja-josipa-si",
+      "gradacac-spomen-ploca-oblasnom-sjedistu-kpj-1943-1",
+      "srnice-spomen-ploca-na-mjestu-smrti-narodnog-heroj",
+      "gradacac-spomen-ploca-na-mjestu-strijeljanja-raifa",
+      "zelinja-spomen-ploca-lijecenju-ranjenika-tokom-ses",
+      "gradacac-spomen-ploca-ucenicima-palim-u-nob",
+      "berek-spomen-ploca-zrtvama-fasistickog-terora",
+      "berek-spomen-ploca-palim-borcima",
+      "vilusi-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "srednja-jurkovica-spomen-ploca-palim-borcima-i-zrt",
+      "donja-jurkovica-spomen-ploca-palim-borcima-i-zrtva",
+      "cimiroti-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "dragelji-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "gornji-podgradci-spomen-ploca-prvoj-oblasnoj-konfe",
+      "jablanica-spomen-ploca-palim-borcima-i-zrtvama-fas",
+      "jablanica-spomen-ploca-zrtvama-fasistickog-terora",
+      "gradiska-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "hadzici-spomen-ploca-na-mjestu-rodjenja-slobodana",
+      "zovik-spomen-ploca-prvom-oruzanom-napadu-igmanskog",
+      "pjenovac-spomen-ploca-narodnom-heroju-slavisi-vajn",
+      "blazuj-spomen-ploca-mitru-trifunovicu-uci",
+      "butmir-grob-muhameda-mehmedbasica",
+      "ilidza-spomen-ploca-oblasnom-sastanku-kpj-u-junu-1",
+      "osjek-spomen-ploca-nekadasnjoj-kuci-narodnog-heroj",
+      "osjek-spomen-ploca-na-mjestu-rodjenja-narodnog-her",
+      "stup-spomen-ploca-pripremama-za-ustanak",
+      "ilijas-bista-manojla-popica",
+      "ilijas-bista-dr-voje-novakovica",
+      "visojevica-spomen-ploca-na-mjestu-gdje-su-bacena-t",
+      "cevljanovici-zajednicka-grobnica-palih-boraca",
+      "srednje-spomen-ploca-formiranju-prvog-istocnobosan",
+      "kasindo-spomen-ploca-sastanku-za-pripreme-ustanka",
+      "trebevic-spomen-ploca-narodnom-heroju-vasi-miskinu",
+      "jablanica-spomen-ploca-oslobodjenju-jablanice-od-s",
+      "jablanica-spomen-ploca-20-godisnjici-bitke-za-ranj",
+      "jajce-spomen-ploca-na-mjestu-vrhovnog-staba",
+      "jajce-spomen-ploca-boravku-josipa-broza-tita",
+      "jajce-spomen-ploca-sjedistu-skoj-a-od-1943-do-1944",
+      "jajce-spomen-ploca-na-mjestu-strijeljanja-zrtava-f",
+      "jajce-spomen-ploca-na-mjestu-ilegalnog-sastanka-kp",
+      "krezluk-spomen-ploca-palim-borcima-iz-krezluka-i-o",
+      "jajce-spomen-ploca-oficirskoj-skoli-vrhovnog-staba",
+      "jajce-spomen-ploca-odrzavanju-sanitetskih-tecajeva",
+      "jezero-spomen-ploca-na-mjestu-strijeljanja-197-zrt",
+      "kakanj-spomen-ploca-nob",
+      "kakanj-spomen-ploca-na-mjestu-rodjenja-narodnog-he",
+      "zidovo-spomen-ploca-prvoj-borbi-zenicke-partizansk",
+      "kakanj-spomen-ploca-28-palim-borcima",
+      "kalinovik-spomen-ploca-porazu-cetnickih-snaga",
+      "borija-spomen-ploca-formiranju-prvog-narodnooslobo",
+      "rogoj-spomenik-nob",
+      "kalinovik-spomen-kosturnica",
+      "dugo-polje-spomen-ploca-palim-borcima-i-zrtvama-fa",
+      "kladanj-spomen-ploca-oslobodiocima-grada",
+      "kladanj-spomen-ploca-u-cast-xvi-muslimanske-brigad",
+      "kladanj-spomen-ploca-boravku-vrhovnog-staba-i-tita",
+      "mehmedagici-spomenik-podizanju-crvene-zastave-izna",
+      "gornja-sanica-spomen-ploca-ustanku",
+      "sanica-spomen-ploca-prvoj-omladinskoj-radnoj-akcij",
+      "vlatkovici-spomen-ploca-nob",
+      "knezevo-spomen-ploca-sastanku-nov-u-februaru-1942",
+      "bijela-spomen-ploca-pripadnicima-mostarskog-partiz",
+      "glavaticevo-spomen-ploca-na-mjestu-smrti-sacira-pa",
+      "boracko-jezero-spomen-ploca-formiranju-mostarskog",
+      "solakova-kula-spomen-ploca-boravku-vrhovnog-staba",
+      "kotor-varos-spomen-ploca-na-mjestu-prve-oblasne-ko",
+      "vrbanjci-spomen-ploca-partizanskom-napadu-1943-god",
+      "grabovica-spomen-ploca-oblasnim-konferencijama-afz",
+      "corkovici-spomen-cesma-logoristu-vrhovnog-staba",
+      "maslovare-spomen-ploca-narodnom-heroju-draganu-bub",
+      "siprage-spomen-ploca-formiranju-vlasickog-partizan",
+      "kotor-varos-spomen-ploca-na-mjestu-komande-v-kozar",
+      "jelovka-spomen-cesma-logoristu-partizana-u-augustu",
+      "medjuvodje-spomen-ploca-osnivanju-prve-partijske-o",
+      "medjuvodje-spomen-ploca-organizaciji-ustanka",
+      "medjuvodje-spomen-ploca-prvom-kozarskom-sastanku-a",
+      "strigova-spomen-ploca-partizanskoj-bolnici",
+      "mirkovac-spomen-ploca-omladinskom-vojno-politickom",
+      "mrazovci-spomen-ploca-nikoli-luketicu",
+      "donje-medjuvodje-spomen-ploca-sastanku-kpj-u-april",
+      "vojskova-spomen-ploca-uciteljskom-kursu-odrzanom-1",
+      "hasani-spomen-ploca-na-mjestu-vise-sastanaka-narod",
+      "donji-dubovik-spomen-ploca-palim-borcima",
+      "ivanjske-poljane-spomen-ploca-odlasku-prvih-partiz",
+      "novo-selo-spomen-ploca-formiranju-ix-krajiske-udar",
+      "novo-selo-spomen-ploca-116-palim-borcima-iz-blagaj",
+      "krnete-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "krnete-spomen-ploca-partijskom-savjetodavnom-odbor",
+      "maglajani-donji-spomen-ploca-dragi-lakicu",
+      "maglajani-donji-spomenik-palim-borcima",
+      "seskovci-spomen-ploca-palim-borcima",
+      "boskovici-spomen-ploca-milanu-radmanu",
+      "donji-drugovici-spomen-ploca-palim-borcima",
+      "kadinjani-spomen-ploca-narodnom-heroju-rudiju-caja",
+      "aleksici-spomen-ploca-partizanskoj-bolnici",
+      "klasnice-spomen-ploca-putu-v-kozarske-brigade-u-sr",
+      "tusnica-spomen-ploca-boravku-vrhovnog-staba-i-tita",
+      "podgradina-spomen-ploca-zrtvama-fasistickog-terora",
+      "livno-spomen-ploca-napadu-na-njemacki-garnizon-u-a",
+      "livno-spomen-ploca-na-mjestu-smrti-37-partizanskih",
+      "cincar-mountain-range-spomenik-komandnom-mjestu-ba",
+      "cincar-mountain-range-spomenik-komandnom-mjestu-ob",
+      "vardiste-spomen-ploca-31-zrtvi-fasistickog-terora",
+      "vodjeni-spomen-ploca-zrtvama-fasistickog-terora",
+      "vlahovici-spomen-ploca-pripremama-za-napad-na-preb",
+      "ljubinje-spomenik-palim-borcima-i-zrtvama-fasistic",
+      "ljubinje-spomenik-pripadnicima-popovopoljskog-part",
+      "kapavica-spomen-ploca-uspostavljanju-komandnog-mje",
+      "vlahovici-spomen-ploca-oporavku-x-hercegovacke-div",
+      "bancici-spomen-ploca-formiranju-bancicke-partizans",
+      "ljubinje-spomen-ploca-osnivanju-okruznog-komiteta",
+      "zabica-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "ivica-spomen-ploca-djoki-bulajicu",
+      "zrvanj-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "zrvanj-spomen-ploca-formiranju-zrvanjske-partizans",
+      "kapavica-spomen-ploca-sastanku-rukovodstva-juznohe",
+      "ljubinje-spomen-ploca-na-mjestu-formiranja-iii-bri",
+      "bijaca-spomen-ploca-narodnom-heroju-juri-galicu-ve",
+      "lopare-spomen-ploca-sastanku-skoj-a-u-februaru-194",
+      "lopare-spomen-ploca-na-mjestu-boravka-narodnog-her",
+      "lopare-spomen-ploca-zrtvama-fasistickog-terora",
+      "priboj-spomen-ploca-na-mjestu-rodjenja-narodnog-he",
+      "povrsnice-spomenik-na-mjestu-smrti-boraca-drugog-m",
+      "gornji-mackovac-spomen-ploca-tomislavu-herljevicu",
+      "jablanica-spomen-ploca-kuci-narodnog-heroja-milaka",
+      "koraj-spomen-ploca-borcima-majevicke-brigade",
+      "lopare-spomenik-strijeljanju-zrtava-fasistickog-te",
+      "gornji-bistarac-spomen-ploca-oblasnoj-konferenciji",
+      "lukavac-spomen-ploca-komandnom-mjestu-nov-i-poj-a",
+      "lukavac-bista-borisa-kidrica",
+      "brezici-spomen-ploca-na-mjestu-smrti-11-boraca-ist",
+      "brezici-spomen-ploca-komandi-ozrenskog-partizansko",
+      "brezici-spomen-ploca-partizanskoj-bolnici",
+      "jovici-spomenik-na-mjestu-smrti-narodnog-heroja-ra",
+      "nova-kasaba-spomen-ploca",
+      "dubnica-spomen-ploca-pocetku-ustanka-u-vlasenickom",
+      "dubnicka-cuprija-spomen-ploca-ustanku",
+      "modrica-spomen-ploca-enveru-zaimovicu-pasicu-koji",
+      "dugo-polje-spomen-ploca-ranjenim-pripadnicima-xvi",
+      "modrica-bista-dr-mustafe-mujbegovica",
+      "tarevci-spomen-ploca-palim-borcima",
+      "modrica-spomen-ploca-vi-istocnobosanskoj-brigadi",
+      "babesnica-spomen-ploca-90-godisnjici-rodjenja-josi",
+      "milosevac-spomen-ploca-palim-borcima-2",
+      "modrica-bista-vjekoslava-bakulica-2",
+      "tarevci-spomen-ploca-odlasku-stanovnika-tarevaca-u",
+      "skugric-spomenik-zahvalnosti-jedinicama-novj-koje",
+      "skugric-spomenik-formiranju-prve-celije-kpj-za-pod",
+      "modrica-bista-vjekoslava-bakulica-3",
+      "modrica-spomen-ploca-prvoj-celiji-kpj-za-modricu",
+      "modrica-spomen-ploca-na-mjestu-oblasnog-narodnoosl",
+      "mostar-spomen-ploca-ilegalnoj-stampariji-koju-je-v",
+      "mostar-spomen-ploca-kuci-gojka-vukovica",
+      "mostar-spomen-ploca-boravku-avde-hume-tokom-organi",
+      "blagaj-spomen-ploca-palim-borcima",
+      "mostar-spomen-ploca-sastanku-skoj-a-odrzanom-u-jul",
+      "mostar-spomen-ploca-kuci-save-neimarovica",
+      "mostar-spomen-ploca-otvaranju-pozorista-i-10-godis",
+      "mostar-spomen-ploca-zeljeznicarima-palim-u-nob",
+      "mostar-spomen-ploca-konferenciji-skoj-a-odrzanoj-2",
+      "mostar-spomen-ploca-nastavnicima-i-ucenicima-palim",
+      "mostar-spomen-ploca-ucenicima-palim-u-nob",
+      "mostar-spomen-ploca-zdravstvenim-radnicima-koji-su",
+      "mostar-grob-narodnog-heroja-adema-buca",
+      "mostar-grob-narodnog-heroja-hasana-zahirovica-lace",
+      "mostar-spomen-ploca-palim-borcima-i-zrtvama-fasist-2",
+      "mostar-spomen-ploca-palim-borcima-i-zrtvama-fasist-3",
+      "zelena-glava-spomen-ploca-prelasku-partizanskih-bo",
+      "mostar-spomen-ploca-dalmatinskim-brigadama-koje-su",
+      "mostar-bista-rade-bitange",
+      "vrapcici-bista-djure-salaja",
+      "kasimovac-spomenik-nob",
+      "mrkonjic-grad-spomen-ploca-partizanskoj-bolnici",
+      "gerzovo-spomen-ploca-konferenciji-koju-je-odrzao-d",
+      "mrkonjic-grad-spomen-ploca-na-mjestu-strijeljanja",
+      "medna-spomen-ploca-formiranju-treceg-krajiskog-par",
+      "dabrac-spomen-ploca-zrtvama-fasistickog-terora",
+      "nevesinje-spomen-ploca-oslobodjenju-nevesinja-1943",
+      "nevesinje-bista-mire-popare",
+      "morine-spomen-ploca-borcima-poginulim-1942-godine",
+      "kolesko-spomen-ploca-ustanku-iz-juna-1941-godine",
+      "zovi-do-spomen-ploca-formiranju-bataljona-nevesinj",
+      "gornja-trusina-spomen-ploca-oruzanom-ustanku-proti",
+      "biograd-spomen-ploca-palim-borcima",
+      "udreznje-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "biograd-spomen-ploca-zrtvama-fasistickog-terora",
+      "biograd-spomen-ploca-na-mjestu-opcinskog-sjedista",
+      "gornja-trusina-spomen-ploca-zrtvama-fasistickog-te",
+      "bezdjedje-spomen-ploca-zrtvama-fasistickog-terora",
+      "nevesinje-bista-blagoja-parovica",
+      "novi-grad-spomen-ploca-palim-borcima-i-clanovima-s",
+      "donje-vodicevo-spomen-ploca-na-mjestu-strijeljanja",
+      "zuljevica-zajednicka-grobnica-palih-boraca-i-zrtav",
+      "novi-grad-spomen-ploca-pripremama-za-ustanak",
+      "novi-grad-spomen-ploca-sastanku-koji-je-odrzao-dju",
+      "novi-grad-spomen-ploca-grupi-revolucionarne-omladi",
+      "mala-novska-rujiska-spomen-ploca-palim-borcima-i-z",
+      "johovica-spomen-ploca-palim-borcima",
+      "svodna-spomen-ploca-formiranju-xx-kozarske-brigade",
+      "sarajevo-bista-avde-hodzica",
+      "sarajevo-spomen-ploca-partizanskim-borcima-i-zrtva",
+      "sarajevo-rajlovac-spomen-ploca-palim-borcima-i-zrt",
+      "sarajevo-rajlovac-bista-ive-lole-ribara",
+      "sarajevo-rajlovac-bista-franje-kluza",
+      "opara-spomen-ploca-krajiskoj-brigadi",
+      "sarajevo-kovacici-spomen-kosturnica-sa-posmrtnim-o",
+      "sarajevo-grbavica-statua-boska-buhe",
+      "sarajevo-cengic-vila-bista-slobodana-vukovica",
+      "sarajevo-malta-bista-vase-butozana",
+      "sarajevo-pofalici-spomen-ploca-bivsim-ucenicima-po",
+      "sarajevo-pofalici-spomen-ploca-marijanu-barunu",
+      "sarajevo-pofalici-spomen-ploca-narodnom-heroju-vas",
+      "sarajevo-cengic-vila-i-bista-blagoja-parovica",
+      "odzak-spomen-ploca-formiranju-prve-celije-kpj-1943",
+      "donja-dubica-spomen-ploca-strijeljanim-partijskim",
+      "donja-dubica-spomen-ploca-radislavu-milanovicu",
+      "novi-grad-spomen-ploca-formiranju-komiteta-kpj-afz",
+      "odzak-spomen-ploca-partizanskim-borcima-palim-u-os",
+      "donja-dubica-spomen-ploca-formiranju-komiteta-skoj",
+      "olovo-bista-lucije-herljevic",
+      "olovo-spomen-ploca-nob",
+      "budimlic-japra-spomen-ploca-palim-borcima",
+      "tramosnja-spomen-ploca-nob",
+      "tramosnja-spomen-ploca-formiranju-noo-a-i-prvog-pa",
+      "jahorina-spomen-ploca-napadu-na-neprijateljske-sna",
+      "pustopolje-spomen-ploca-napadu-na-policijsku-kasar",
+      "podgrab-spomen-ploca-sastanku-za-organizovanje-ust",
+      "krivace-spomenik-na-mjestu-strijeljanja-48-zaroblj",
+      "podvitez-spomen-ploca-iliji-grbicu",
+      "podvitez-spomen-ploca-iliji-grbicu-i-30-godisnjici",
+      "sjetlina-spomen-ploca-oslobodjenju-sjetline",
+      "mokro-spomen-ploca-pripadnicima-romanijskog-partiz",
+      "pavlovac-spomen-ploca-formiranju-jahorinskog-parti",
+      "praca-spomen-ploca-na-mjestu-formiranja-prvog-naro",
+      "drinic-spomen-ploca-stampanju-borbe-u-selu",
+      "spirici-stamparija-borba",
+      "petrovo-spomen-ploca-pripremama-za-ustanak",
+      "petrovo-spomen-ploca-ustanku",
+      "kakmuz-spomen-ploca-palim-borcima",
+      "kakmuz-spomen-ploca-zrtvama-fasistickog-terora",
+      "volujak-spomen-cesma-milanu-vukovicu",
+      "sockovac-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "karanovac-spomen-ploca-palim-borcima-i-zrtvama-fas",
+      "karanovac-spomen-ploca-odluci-o-pocetku-ustanka",
+      "prijedor-spomen-ploca-mjesnom-narodnooslobodilacko",
+      "prijedor-spomen-ploca-poginulima-16-maja-1942-godi",
+      "prijedor-spomen-ploca-ucenicima-i-nastavnicima-pal",
+      "bozici-spomen-ploca-mjesnom-narodnooslobodilackom-2",
+      "gornji-garevci-spomen-ploca-palima-u-nor-u",
+      "projsa-mountain-spomenik-na-mjestu-staba-ii-knop-o",
+      "kozarusa-spomen-ploca-palim-borcima-zrtvama-fasist",
+      "gornja-lamovita-spomen-ploca-prvoj-krajiskoj-udarn",
+      "bistrica-spomen-ploca-formiranju-prvog-kozarskog-p",
+      "srednja-maricka-spomen-ploca-formiranju-iv-cete-iv",
+      "miljakovci-spomen-ploca-miljakovackoj-partizanskoj",
+      "ljubija-spomen-ploca-partizanskoj-radionici-oruzja",
+      "ljubija-spomen-ploca-palim-borcima",
+      "ljubija-spomen-ploca-formiranju-komiteta-skoj-a",
+      "ljubija-spomen-ploca-odluci-o-osnivanju-partizansk",
+      "ljubija-spomen-ploca-partizanskoj-radionici-oruzja-2",
+      "miska-glava-spomen-ploca-palim-borcima",
+      "miska-glava-spomen-ploca-clanovima-poginulim-u-nob",
+      "cikote-spomen-ploca-zrtvama-fasistickog-terora-i-a",
+      "jutrogosta-spomen-ploca-odrzavanju-omladinskog-pol",
+      "marini-spomen-ploca-mjesnom-narodnooslobodilackom",
+      "crna-dolina-spomen-ploca-palim-borcima-i-zrtvama-f",
+      "malo-palanciste-spomen-ploca-30-partizanskim-borci",
+      "gornji-jelovac-spomen-ploca-formiranju-celije-kpj",
+      "gornji-jelovac-spomen-ploca-600-zrtvama-fasisticko",
+      "gornji-jelovac-spomen-ploca-prelasku-rijeke",
+      "ljeskare-spomen-ploca-palim-borcima",
+      "sanicani-spomen-ploca-nob",
+      "urije-bista-laze-marina",
+      "prijedor-spomen-ploca-nob",
+      "prijedor-spomen-ploca-nob-2",
+      "tukovi-spomen-ploca-palim-borcima",
+      "nisevici-spomen-ploca-napadu-na-zeljeznicku-prugu",
+      "prijedor-bista-esada-midzica-2",
+      "prijedor-spomen-ploca-dr-branku-bujicu-sedmaku",
+      "donji-jelovac-spomen-ploca-politicko-vojnom-tecaju",
+      "veliko-palanciste-spomen-ploca-nob",
+      "prijedor-bista-zarka-zgonjanina",
+      "prijedor-bista-esada-midzica-3",
+      "prijedor-spomen-ploca-ucenicima-palim-u-nob",
+      "mrakovica-spomen-ploca-palim-borcima",
+      "donja-ljubija-spomen-ploca-palim-borcima",
+      "gornji-strpci-spomen-ploca-formiranju-xviii-srednj",
+      "strpci-spomen-ploca-formiranju-xviii-srednjobosans",
+      "gornji-strpci-spomen-ploca-formiranju-xiv-srednjob",
+      "strpci-spomen-ploca-zrtvama-fasistickog-terora",
+      "kremna-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "sibovska-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "kulasi-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "potocani-spomen-ploca-prvom-narodnooslobodilackom",
+      "otpocivaljka-spomen-ploca-palim-borcima",
+      "otpocivaljka-spomen-ploca-stanku-vukasinovicu",
+      "okolica-spomen-ploca-formiranju-xiv-srednjobosansk",
+      "gornji-galjipovci-spomen-ploca-borbi-protiv-ustask",
+      "donji-vijacani-spomen-ploca-komandnom-mjestu-za-po",
+      "prnjavor-spomen-ploca-prvom-oslobodjenju-prnjavora",
+      "prnjavor-spomenik-na-mjestu-masovne-grobnice-manas",
+      "gornji-smrtici-spomen-ploca-palim-borcima-i-zrtvam",
+      "strpci-spomen-ploca-srednjobosanskoj-nou-brigadi",
+      "strpci-spomen-ploca-formiranju-narodnooslobodilack",
+      "strpci-spomen-ploca-celiji-kpj-za-strpce",
+      "strpci-spomen-ploca-tesanjsko-teslickom-partizansk",
+      "gornji-vijacani-spomen-ploca-narodnom-heroju-novak",
+      "prozor-grob-drage-malica",
+      "prozor-grob-rasima-dzelilovica",
+      "prozor-spomen-ploca-i-dalmatinskoj-proleterskoj-br",
+      "proslap-spomen-ploca-na-mjestu-gdje-je-donesena-od",
+      "prozor-spomenik-i-dalmatinskoj-i-x-hercegovackoj-b",
+      "prozor-spomen-ploca-odrzavanju-prve-oblasne-partij",
+      "heljdovi-spomen-ploca-x-hercegovackoj-nou-brigadi",
+      "slivnica-povrs-spomen-ploca-sjedistu-oblasnog-komi",
+      "zagradinje-spomen-ploca-borbi-u-februaru-1942-godi",
+      "zavala-spomen-ploca-borbama-u-decembru-1941-septem",
+      "crkveno-spomen-ploca-partizanskoj-bolnici",
+      "donja-slatina-spomen-ploca-palim-borcima",
+      "rogatica-spomenik-jevrejima-koji-su-poginuli-u-nob",
+      "ladjevina-groblje-partizanskih-boraca-i-zrtava-fas",
+      "rogatica-spomen-ploca-narodnom-heroju-ragibu-dzind",
+      "gucevo-spomen-ploca-vi-istocnobosanskoj-brigadi",
+      "borike-spomen-ploca-nob",
+      "rudo-spomen-ploca-boravku-vrhovnog-staba-i-tita",
+      "rudo-spomen-ploca-boravku-prvog-crnogorskog-lovcen",
+      "rudo-spomen-ploca-boravku-josipa-broza-tita",
+      "rudo-spomen-ploca-formiranju-kraljevackog-bataljon",
+      "rudo-spomen-ploca-boravku-drugog-crnogorskog-batal",
+      "rudo-spomen-ploca-sjedistu-kragujevackog-bataljona",
+      "gaocici-spomen-ploca-palim-borcima",
+      "rudo-spomen-ploca-boravku-petog-sumadijskog-batalj",
+      "samac-spomen-ploca-arifu-dzakicu",
+      "samac-bista-pere-bosica",
+      "samac-spomen-ploca-prvom-sastanku-narodnooslobodil",
+      "crkvina-spomen-ploca-prvom-sastanku-narodnooslobod",
+      "donja-crkvina-spomen-ploca-palim-borcima-i-zrtvama",
+      "brvnik-grob-mikija-obrenovica",
+      "bosanski-milanovac-spomen-ploca-organizaciji-ustan",
+      "krnjadovac-spomenik-zrtvama-fasistickog-terora",
+      "jelasinovci-spomen-ploca-palim-borcima",
+      "sanski-most-spomen-ploca-formiranju-fk-podgrmec-u",
+      "sanski-most-spomen-ploca-uciteljskom-kursu-odrzano",
+      "podovi-spomen-ploca-zrtvama-fasistickog-terora",
+      "zdena-spomen-cesma-draganu-vukicu",
+      "sanski-most-bista-veljka-miljevica",
+      "kljevci-spomen-ploca-palim-borcima-i-zrtvama-fasis",
+      "bosanski-milanovac-spomen-ploca-iv-neprijateljskoj",
+      "sekovici-spomen-ploca-na-mjestu-smrti-nede-mekica",
+      "sekovici-spomen-ploca-na-mjestu-smrti-josipa-kovac",
+      "brajinci-spomen-ploca-na-mjestu-partizanske-stampa",
+      "mihajlovici-spomen-cesma-na-mjestu-partizanske-bol",
+      "lovnica-spomen-ploca-na-mjestu-strijeljanja-ranjen",
+      "pljeva-zajednicka-grobnica-palih-boraca",
+      "grbavica-spomen-ploca-palim-borcima",
+      "majevac-spomen-ploca-palim-borcima",
+      "sipovo-spomen-ploca-palim-borcima-i-zeljeznicarima",
+      "grbavica-spomen-ploca-nob",
+      "siroki-brijeg-spomen-ploca-tenkovskim-posadama-pog",
+      "ravna-romanija-spomen-ploca-prvoj-borbi-romanijsko",
+      "kaoci-spomen-ploca-palim-borcima-i-zrtvama-fasisti",
+      "vlaknica-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "razboj-zupski-spomen-ploca-palim-borcima",
+      "dugo-polje-spomen-ploca-palim-borcima-i-zrtvama-fa-2",
+      "donji-kladari-spomen-ploca-palim-borcima-i-zrtvama",
+      "lilic-spomen-ploca-palim-borcima-i-zrtvama-fasisti",
+      "srebrenica-partizansko-groblje-sa-33-pala-borca",
+      "bibici-grob-narodnog-heroja-mihajla-bjelakovica",
+      "srebrenica-spomen-ploca-narodnom-heroju-mihajlu-bj",
+      "skelani-spomen-ploca-prvom-narodnooslobodilackom-o",
+      "gornji-srebrenik-spomen-ploca-oblasnoj-komandi-za",
+      "bukovik-spomen-ploca-palim-borcima-nob-iz-bukovika",
+      "podorasje-spomen-ploca-palim-borcima-podorasje",
+      "duboki-potok-spomen-ploca-palim-borcima",
+      "donji-srebrenik-spomen-ploca-stabu-iii-korpusa-nov",
+      "spionica-spomen-ploca-palim-borcima-i-ivanu-vizlar",
+      "stanari-spomen-ploca-prvom-mjesnom-narodnooslobodi",
+      "brestovo-spomen-ploca-29-palim-partizanskim-borcim",
+      "osredak-spomen-ploca-palim-borcima-i-zrtvama-fasis",
+      "sarajevo-ferhadija-reljef-u-spomen-na-sarajlije-za",
+      "sarajevo-ferhadija-spomen-ploca-inzenjerima-i-tehn",
+      "sarajevo-ferhadija-spomen-ploca-boravku-nekoliko-n",
+      "sarajevo-logavina-spomen-ploca-ilegalnoj-stamparij",
+      "moscanica-spomen-ploca-dzemalu-bijedicu",
+      "sarajevo-babica-basca-spomen-ploca-ilegalnoj-stamp",
+      "rivine-spomenik-clanovima-porodice-sotra",
+      "masline-spomen-ploca-zrtvama-fasistickog-terora-ba",
+      "masline-spomen-ploca-zrtvama-fasistickog-terora-ba-2",
+      "jasoc-spomen-ploca-zrtvama-fasistickog-terora",
+      "prenj-spomen-ploca-zrtvama-fasistickog-terora",
+      "stolac-zajednicka-grobnica-zrtava-fasistickog-tero",
+      "tesanj-bista-huse-hodzica",
+      "tesanj-spomen-ploca-narodnom-heroju-husi-hodzicu",
+      "jelah-spomen-ploca-v-kozarskoj-brigadi",
+      "teslic-spomen-ploca-radnicima-poginulim-1941-1945",
+      "teslic-spomen-ploca-fabrickim-radnicima-palim-u-no",
+      "teslic-spomen-ploca-na-mjestu-okruznog-komiteta-kp",
+      "teslic-spomen-ploca-nob-3",
+      "teslic-spomen-ploca-na-mjestu-rodjenja-narodnog-he",
+      "ukrinica-spomen-ploca-palim-borcima",
+      "snjegotina-spomenik-komandnom-mjestu-vi-bataljona",
+      "cecava-spomen-ploca-palim-borcima",
+      "donja-cecava-bista-zivojina-preradovica",
+      "donja-cecava-bista-mire-jotanovic",
+      "gornji-vitkovci-spomen-ploca-formiranju-vitkovacko",
+      "gornji-vitkovci-spomen-ploca-nob",
+      "gornja-radnja-spomen-ploca-palim-borcima-nor-a",
+      "vitkovci-spomen-ploca-formiranju-narodnooslobodila",
+      "mandino-selo-spomen-ploca-palim-borcima",
+      "grabovica-spomen-ploca-zrtvama-fasistickog-terora",
+      "tomislavgrad-spomen-cesma-oslobodjenju-grada-u-okt",
+      "cebara-spomen-ploca-zrtvama-fasistickog-terora",
+      "suica-spomen-ploca-palim-borcima",
+      "travnik-spomen-ploca-formiranju-travnickog-partiza",
+      "travnik-spomen-ploca-na-mjestu-nekadasnjeg-radnick",
+      "travnik-spomen-ploca-na-mjestu-strijeljanja",
+      "travnik-spomen-ploca-odlasku-gradjana-travnika-da",
+      "trebinje-spomen-ploca-oslobodjenju-trebinja",
+      "trebinje-spomen-ploca-nob",
+      "trebinje-spomen-ploca-fudbalerima-koji-su-bili-cla",
+      "mosko-spomen-ploca-napadu-na-italijanske-snage-koj",
+      "mosko-spomen-ploca-kojom-je-spomen-dom-posvecen-sj",
+      "mosko-spomen-ploca-zrtvama-fasistickog-terora-stri",
+      "dubocani-spomen-ploca-formiranju-gluminske-partiza",
+      "lastva-spomen-ploca-oslobodjenju-lastve-u-novembru",
+      "lastva-spomen-ploca-formiranju-prve-operativne-kom",
+      "konjsko-spomen-ploca-formiranju-bokeljske-nou-brig",
+      "djedici-spomen-ploca-zatvoru-cetnickih-snaga-i-ubi",
+      "velicani-spomen-ploca-zrtvama-fasistickog-terora",
+      "popovo-polje-spomen-ploca-3-partizanskim-pobjedama",
+      "kotezi-spomenik-zrtvama-fasistickog-terora",
+      "kotezi-spomen-ploca-na-mjestu-gdje-su-zrtve-fasist",
+      "zagora-spomen-ploca-formiranju-narodnooslobodilack",
+      "parojska-njiva-spomen-ploca-dogadjajima-u-decembru",
+      "vrpolje-ljubomir-spomen-ploca-nob",
+      "domasevo-spomen-ploca-zatvoru-cetnickih-i-italijan",
+      "zubci-spomenik-borbi-s-italijanskim-snagama-u-nove",
+      "poljice-popovo-spomen-ploca-zapljeni-oruzja-3-sept",
+      "trebinje-spomen-ploca-12-narodnim-herojima-iz-skol",
+      "gornje-vrbno-spomen-ploca-ubistvu-aktivista-kpj-iz",
+      "zubci-spomen-ploca-ubistvu-pere-milojevica-od-stra",
+      "popovo-polje-spomen-ploca-4-partizanskim-pobjedama",
+      "gornje-vrbno-spomen-ploca-mise-simoni",
+      "ledici-spomen-ploca-sastanku-centralnog-komiteta-3",
+      "bogatici-spomen-ploca-narodnom-heroju-borisi-kovac",
+      "bogatici-bista-borise-kovacevica",
+      "lukavac-spomen-ploca-na-mjestu-gdje-je-josip-broz",
+      "trnovo-spomen-ploca-oslobodjenju-trnova-4-aprila-1",
+      "trnovo-spomen-ploca-na-mjestu-rodjenja-nedje-kovac",
+      "trnovo-spomen-ploca-formiranju-komiteta-skoj-a",
+      "trnovo-spomen-ploca-formiranju-prvog-narodnooslobo",
+      "trnovo-spomen-ploca-na-mjestu-partizanske-bolnice",
+      "rajski-dol-spomen-ploca-trojici-palih-partizanskih",
+      "centar-spomen-ploca-na-radnickom-domu",
+      "sjenjak-bista-vojislava-voje-perica",
+      "centar-spomen-ploca-na-mjestu-tuzlanskog-noo-a",
+      "stari-grad-spomen-ploca-na-mjestu-sjedista-tuzlans",
+      "mosnik-spomen-ploca-nastavnicima-i-ucenicima-indus",
+      "centar-spomen-ploca-prvom-uciteljskom-tecaju-za-sj",
+      "srednja-lipnica-spomen-ploca-boravku-narodnog-hero",
+      "srednja-lipnica-bista-peje-markovica",
+      "povrsnice-spomenik-palim-borcima-i-majevickog-nop",
+      "simin-han-spomen-ploca-branku-josilovicu",
+      "simin-han-spomen-ploca-formiranju-17-majevicke-bri",
+      "moluhe-spomen-ploca-palim-borcima",
+      "tuzla-spomen-ploca-mjestu-rada-komiteta-kpj-1942-1",
+      "donja-trnova-spomen-ploca-na-mjestu-stamparije-obl",
+      "vares-spomen-ploca-palim-borcima-i-jedinicama-novj",
+      "vares-spomen-ploca-sastancima-mjesne-partizanske-g",
+      "karasanovina-spomen-ploca-planinarima-koji-su-pali",
+      "vijaka-spomen-ploca-boravku-vrhovnog-staba-i-tita",
+      "bosanska-bojna-spomen-ploca-formiranju-cazinskog-p",
+      "velika-kladusa-spomen-ploca-oblasnom-komitetu-skoj",
+      "velika-kladusa-spomen-ploca-konferenciji-okruznog",
+      "podzvizd-spomen-ploca-palim-borcima-i-mjestu-parti",
+      "bosanska-bojna-spomen-ploca-formiranju-narodnooslo",
+      "prelovo-spomen-ploca-narodnom-heroju-zelimiru-djur",
+      "visegrad-spomen-ploca-narodnom-heroju-zelimiru-dju",
+      "visegrad-partizansko-groblje",
+      "visegrad-kosturnica-palih-boraca",
+      "visoko-spomen-ploca-boravku-ahmeta-fetahagica",
+      "visoko-spomen-ploca-na-kuci-mehe-patka",
+      "visoko-spomen-ploca-na-mjestu-strijeljanja-franje",
+      "porijecani-spomen-ploca-salki-beslagicu",
+      "visoko-spomen-ploca-zrtvama-fasistickog-terora",
+      "vitez-bista-mose-pijade",
+      "vitez-bista-slobodana-principa-selje",
+      "vlasenica-spomen-ploca-devetnaestoj-birackoj-briga",
+      "vlasenica-spomen-soba-xix-bircanske-brigade",
+      "donji-zalukovik-spomen-ploca-35-partizanskim-borci",
+      "cikotska-rijeka-spomen-ploca-xx-romanijskoj-udarno",
+      "crni-vrh-spomen-ploca-formiranju-prve-crnovrske-pa",
+      "gnionica-spomen-ploca-palim-borcima",
+      "mitrovici-spomen-ploca-iii-bosanskom-udarnom-batal",
+      "kamenica-spomen-ploca-formiranju-zenickog-nop-odre",
+      "zedni-vrh-zajednicka-grobnica-palih-boraca",
+      "hajderovici-spomen-ploca-ii-dalmatinskoj-proleters",
+      "hajderovici-spomen-ploca-hasanu-kikicu",
+      "kamenica-spomen-ploca-narodnom-heroju-radi-kondicu",
+      "kamenica-spomen-ploca-na-mjestu-smrti-sevka-avdica",
+      "zenica-spomen-ploca-zrtvama-fasistickog-terora",
+      "zenica-spomen-ploca-formiranju-prvog-narodnooslobo",
+      "zenica-spomen-ploca-185-jevrejskim-zrtvama-fasisti",
+      "gradisce-spomen-ploca-viii-krajiskoj-narodnooslobo",
+      "gradisce-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "pepelari-spomen-ploca-komandnom-mjestu-zenickog-ba",
+      "zenica-spomen-ploca-iii-krajiskoj-proleterskoj-bri-2",
+      "begov-han-spomen-ploca-oslobodjenju-begova-hana-od",
+      "zepce-spomen-ploca-oslobodjenju-zepca-1943-godine",
+      "zivinice-spomen-ploca-na-mjestu-mjesnog-komandnog",
+      "zivinice-spomen-ploca-prvom-centru-za-uciteljske-k",
+      "djurdjevik-spomen-ploca-palima-u-nob",
+      "zivinice-bista-lucije-herljevic",
+      "donje-dubrave-spomen-ploca-narodnom-heroju-mitru-t",
+      "bosanski-samac-bista-mitra-trifunovica-uce",
+      "drvar-spomen-dom-sdb",
+      "ramljane-spomenik-odredu-zejnel-ajdini",
+      "zajecar-spomenik-i-grobnice-boraca-novj-i-crvene-a",
+      "sibenik-spomenik-zdravstvenim-radnicima-poginulim",
+      "sinj-podi-put-spomen-kosturnica-boraca-viii-dalmat",
+      "sibenik-spomen-groblje-raskrizje",
+      "sibenik-bista-rade-koncara",
+      "sibenik-bista-vlade-perana",
+      "sibenik-bista-slobodana-macure",
+      "sibenik-bista-mire-visica",
+      "sibenik-bista-ante-jurlina",
+      "sibenik-bista-velimira-skorpika",
+      "sibenik-bista-borisa-kidrica",
+      "kornat-vrulje-bista-velimira-skorpika",
+      "vodice-bista-kamila-pamukovica",
+      "vodice-bista-guste-sprljana",
+      "zablace-spomen-grobnica-zrtava-fasistickog-terora",
+      "zaton-spomen-kosturnica-na-jelovaci",
+      "zaton-spomen-kosturnica-na-musinoj-lokvi",
+      "martin-brod-bista-ranka-sipke",
+      "medjugorje-zajednicka-grobnica-boraca-i-civila-pog",
+      "vucja-luka-kosturnica-palih-boraca-vi-istocnobosan",
+      "dubica-grobovi-4-gradjanina-objesena-u-centru-grad",
+      "previle-spomenik-nob",
+      "halilovci-partizansko-groblje",
+      "stara-rijeka-spomenik-dragani-jakari",
+      "gornja-tramosnja-partizansko-groblje",
+      "strpci-spomenik-palim-borcima-i-zrtvama-fasisticko-2",
+      "strpci-spomenik-zrtvama-fasistickog-terora-3",
+      "strpci-spomen-dom-srednjobosanske-nou-brigade",
+      "strpci-spomenik-ustanku-i-zrtvama-fasistickog-tero",
+      "donji-vrbljani-spomenik-zrtvama-fasistickog-terora",
+      "teocak-krstac-zajednicka-grobnica-palih-boraca-i-z",
+      "mirsevo-bista-vukice-mitrovic-sunje",
+      "za-okusatora-bista-djure-strugara",
+      "za-okusatora-bista-milosa-matijevica-mrse",
+      "sokolovac-spomenik-palim-za-bolju-i-srecniju-buduc",
+      "majdanpek-spomen-kamen-na-ujevcu",
+      "jasikovo-spomen-beleg",
+      "miroc-kameni-beleg",
+      "negotin-bista-predraga-kostica",
+      "negotin-bista-stanka-paunovica-2",
+      "radnika-sela-brestovca-bista-stanka-paunovica",
+      "rogljevo-spomen-dom-na-aliji",
+      "rogljevo-kameni-beleg-na-cuki",
+      "gajtan-bista",
+      "mlaciste-spomen-kuca-u-mahali-mala-reka",
+      "sokolje-goc-kameni-beleg",
+      "braina-obelisk",
+      "brvna-spomen-obelezje",
+      "gornja-omasica-spomenik-palim-1941-1945",
+      "donja-omasica-spomenik-palim-1941-1945",
+      "stragare-bista-svetislava-tila-jovanovica",
+      "naselje-crveni-krst-spomen-zgrada",
+      "jastrebac-memorijalni-kompleks",
+      "gornje-visoko-spomen-dom",
+      "rsomac-kameni-beleg-na-podnozju-strasne-cuke",
+      "prijepolje-bista",
+      "planina-bukovik-piramida-na-bukovoj-poljani",
+      "planina-bukovik-spomen-cesma-na-bukovoj-glavi-posv",
+      "stupcevic-kameni-beleg-na-divljem-brdu",
+      "rsevac-kameni-beleg-na-jagodnji",
+      "sudlrl-bista-milosa-milosevica",
+      "sudlrl-bista-svete-mladenovica",
+      "branicevo-spomenik-na-skveru-svima-onima",
+      "aleksandrovac-kameni-beleg",
+      "simicevo-spomen-obelezje",
+      "simicevo-spomenik-palim-1941-1945",
+      "trnovce-kameni-beleg",
+      "veliko-zabucje-spomen-obelezje",
+      "jasikovac-kameni-beleg-na-jelovoj-gori",
+      "selo-kosjeric-spomen-cesma",
+      "selo-kosjeric-spomen-cesma-2",
+      "selo-kosjeric-spomen-cesma-3",
+      "naselje-bostani-spomen-cesma-na-sokolici-za-secanj",
+      "alin-potok-kameni-beleg",
+      "ljubis-bista-slavoljuba-terzica",
+      "koricane-spomen-obelezje-na-kozujevu",
+      "partizani-kameni-beleg",
+      "partizani-spomen-obelezje-na-lazinom-brdu",
+      "partizani-spomen-kamen",
+      "velike-livade-piramida-u-ataru",
+      "odzaci-bista-ive-lole-ribara",
+      "surduk-kameni-beleg",
+      "surduk-skulptura",
+      "fruska-gora-kameni-beleg-na-hajduckom-bregu",
+      "fruska-gora-kameni-beleg",
+      "fruska-gora-spomenik-i-grob-na-sirokom-dolu",
+      "pristina-bista-aleksandra-marovica",
+      "pristina-bista-miladina-popovica",
+      "pristina-bista-ive-lole-ribara",
+      "suvi-bunar-spomenik",
+      "gnjilane-bista-dragog-popovica",
+      "gnjilane-bista-muse-zajmija-u-osnovnoj-skoli",
+      "gnjilane-bista-abdulaha-krasnice",
+      "gnjilane-bista-zivka-cukica",
+      "gnjilane-bista-trajka-perica",
+      "gnjilane-bista-zejnela-ajdinija",
+      "gnjilane-zajednicka-grobnica-i-spomenik-na-gradsko",
+      "belaje-bista-husnije-dobruna",
+      "belaje-bista-nikole-parezanina",
+      "dragas-spomenik-palim-borcima-nor-a-i-zrtvama-fasi",
+      "dragas-bista-emina-durakua",
+      "djakovica-bista-emina-durakua",
+      "djakovica-bista-vojislava-lakcevica",
+      "djakovica-bista-hajdar-dusija",
+      "djakovica-bista-husni-zajmija",
+      "djakovica-bista-sadika-stavilecija",
+      "djakovica-bista-ganimet-terbesi",
+      "djakovica-bista-ise-grezde",
+      "kacanik-bista-emina-durakua",
+      "kosovska-kamenica-spomenik",
+      "kosovska-mitrovica-bista-muharema-bektesija",
+      "kosovska-mitrovica-bista-silvire-tomazini",
+      "kosovska-mitrovica-bista-mete-barjaktarija",
+      "kosovska-mitrovica-bista-abdulaha-sabanija",
+      "kosovska-mitrovica-bista-vlade-cetkovica",
+      "kosovska-mitrovica-bista-azija-sulejmanija-u-skoli",
+      "kosovska-mitrovica-bista-veljka-banasevica",
+      "kosovska-mitrovica-spomen-obelezje-krugu-negdasnje",
+      "pec-spomenik-palima-1941-1945",
+      "pec-kameni-beleg",
+      "prizren-bista-jovanke-radivojevic-kice",
+      "srbica-bista-miladina-popovica",
+      "srbica-bista-ramiza-sadikua",
+      "urosevac-bista-dr-jeremije-zerajica",
+      "jablanacki-alan-spomenik-palim-borcima",
+      "varnici-spomenik-na-borbata-1944",
+      "tetovo-bal-tepe-strelani-borci",
+      "kocani-spomenik-na-nepoznatiot-borec",
+      "slavej-spomenik-na-bataljonot-mirce-acev",
+      "prilep-orta-dzamija-padnati-borci",
+      "prilep-korzo-padnati-borci",
+      "prilep-kasarna-mirce-acev-padnati-borci",
+      "probistip-flotacija-padnati-borci",
+      "pehcevo-spomenik-na-padnatite-borci",
+      "blastica-spomenik-na-dimkata-angelov-i-borcite",
+      "belosevac-bista-zejnela-ajdinija",
+      "glogovac-bista-zejnela-salihua",
+      "novo-selo-spomenik-palim-1941-1945",
+      "velja-glava-spomen-cesma-na-kitki",
+      "svirce-spomen-obelezje",
+      "svirce-spomen-cesma",
+      "vrelo-bista-stanka-burica",
+      "vrelo-kameni-beleg",
+      "crni-vrh-spomen-obelezje",
+      "malo-ticevo-spomenik-olgi-prpi",
+      "draskovec-memorijalno-mjesto-stradanja-roma-u-drug",
+      "sakule-spomenik-nob",
+      "mladenovac-spomenik-palim-radnicima-1941-1945",
+      "knjazevac-spomen-kuca",
+      "knjazevac-spomen-kuca-2",
+      "vlasina-okruglica-spomenik-ratku-pavlovicucicku",
+      "gornji-milanovac-reljef",
+      "valjevo-kameni-beleg",
+      "zvijezd-piramida-nasoj-iii-sandzackoj-brigadi",
+      "grosnica-spomen-obelezje",
+      "sremska-kamenica-kameni-beleg",
+      "gostivar-spomen-kosturnica",
+      "osijek-obelisk-zrtvama-tvornica-secera",
+      "rakov-dol-piramida-na-cuki",
+      "rgaje-piramida-na-rgajskom-visu-na-kome-je-aprila",
+      "ranovac-spomenik-na-crnom-vrhu-u-znak-secanja-na-d",
+      "stamnica-kameni-beleg",
+      "oreskovic-spomenik-palim-1941-1945",
+      "tavankut-spomen-obelezje",
+      "grmovo-kameni-beleg",
+      "belo-brdo-kameni-beleg",
+      "vitomirica-spomen-obelezje",
+      "vitomirica-spomen-obelezje-na-hajli",
+      "bukvik-spomenik-na-mjestu-smrti-janka-vasica",
+      "mrazovac-spomenik-zrtvama-fasistickog-terora",
+      "coralici-spomenik-zrtvama-fasistickog-terora",
+      "ilovaca-partizansko-groblje",
+      "tarcin-spomenik-palim-bolnickim-radnicima",
+      "hotocina-spomen-cesma-palim-vojnicima-i-narodnom-h",
+      "prelovo-spomen-kosturnica-palih-boraca",
+      "rakovica-spomenik-napadu-na-aerodrom-rajlovac",
+      "kremna-zajednicka-grobnica-zrtava-fasistickog-tero-2",
+      "gornja-slatina-spomen-kosturnica-palih-boraca",
+      "crnici-zajednicka-grobnica-zrtava-fasistickog-tero",
+      "bravsko-spomenik-na-mjestu-logorovanja-bravskog-pa",
+      "donji-mracaj-spomen-cesma-zrtvama-fasistickog-tero",
+      "vrhovska-spomenik-zrtvama-fasistickog-terora",
+      "donje-vukovsko-spomenik-palim-borcima-i-zrtvama-fa",
+      "bojista-zajednicka-grobnica-palih-boraca-i-zrtava",
+      "podloznik-kosturnica-88-boraca-pracanskog-bataljon",
+      "prebilovci-spomen-kosturnica-zrtava-fasistickog-te",
+      "pecigrad-spomenik-na-prvobitnom-mjestu-sahrane-nar",
+      "rapta-spomenik-na-mjestu-smrti-hasana-kikica",
+      "bijelo-brdo-spomen-cesma-prvoborcima-iz-bijelog-br",
+      "sarajevo-stari-grad-groblje-hambina-carina",
+      "sarajevo-stari-grad-spomen-grobnica",
+      "gornji-vitkovci-spomenik-palim-borcima",
+      "poljice-partizansko-groblje",
+      "velika-kladusa-bista-zuhdije-zalica",
+      "potok-spomenik-zrtvama-fasistickog-terora",
+      "bijela-gora-spomenik-zrtvama-fasizma",
+      "kriva-palanka-skrljava-spomen-cesma",
+      "krklja-spomenik-na-zrtvite-od-krivopalanecki-partizanski-odred",
+      "borovo-kuceski-preslap-spomen-obelezje",
+      "gevgelija-mala-reka-spomen-obelezje-na-strelani-borci",
+      "dolenci-spomen-cesma",
+      "mrenoga-spomen-cesma",
+      "podgorica-bista-buda-tomovica",
+      "podgorica-bista-djine-vrbice",
+      "podgorica-bista-marka-radovica",
+      "podgorica-bista-mitra-bakica",
+      "podgorica-bista-mose-pijade",
+      "donja-gorica-bista-raka-mugose",
+      "podgorica-bista-stanka-dragojevica",
+      "podgorica-bista-ivana-cekovica",
+      "podgorica-bista-bora-cetkovica",
+      "berane-bista-radmile-nedic",
+      "ilok-bista-slavise-vajnera-cice",
+      "ilok-spomenik-zrtvama-drugog-svjetskog-rata-iteks",
+      "pancevo-bista-stevice-jovanovica-kasarna",
+      "novi-sad-bista-radivoja-cirpanova",
+      "slatine-spomenik-palim-borcima",
+      "nis-bista-olivere-jocic-valjevke",
+      "nis-bista-ratka-pavlovica-cicka",
+      "nis-bista-franje-kluza",
+      "nis-bista-rudija-cajavca",
+      "kragujevac-bista-filipa-kljajica",
+      "kragujevac-bista-milana-blagojevica",
+      "pristina-bista-ramiza-sadikua",
+      "pristina-bista-tefika-cange",
+      "rijeka-brajda-bista-rikarda-bencica",
+      "rijeka-kantrida-bista-marka-curbega",
+      "dragolj-skulptura-na-postolju",
+      "rupavci-spomen-obelezje-zakletve-partizana",
+      "pljevlja-bista-zivka-dzuvera",
+      "pljevlja-bista-danila-jaukovica",
+      "pljevlja-bista-vladimira-knezevica-u-kasarni",
+      "jabuka-spomenik-stradanja-majke-i-deteta",
+      "prijepolje-kameni-beleg-u-srijeteskom-potoku",
+      "valjevo-bista-milana-kitanovica",
+      "valjevo-bista-stjepana-filipovica-2",
+      "konsko-memorijalen-muzej",
+      "gorno-kolicani-spomen-uciliste",
+      "skopje-memorijalen-muzej-na-pk-kpj",
+      "skopje-kacanicki-pat-spomen-cesma",
+      "gevgelija-toplik-spomen-cesma",
+      "ovca-reka-spomen-cesma-na-dime-pop-atanasov",
+      "ovca-reka-spomen-cesma-na-zakletvata",
+      "kratovo-lisec-spomen-cesma",
+      "prilep-ridot-spomen-cesma",
+      "staro-selo-tetovo-spomen-cesma-krstosnica",
+      "staro-selo-tetovo-spomen-cesma-od-nob",
+      "tetovo-partizanski-grobista",
+      "zbazdi-spomen-grobnica",
+      "doljani-stip-spomen-grobnica",
+      "podorljak-piramida-palim-borcima-i-zrtvama",
+      "zagreb-spomenik-radnicima-fabrike-kontakt",
+      "rijeka-krnjevo-torpedo-spomenik-borcima-i-zrtvama",
+      "rijeka-tvornica-papira-spomenik-palim-borcima",
+      "rijeka-tvornica-papira-bista-augusta-vivode",
+      "rijeka-tvornica-papira-bista-mustafe-latifica",
+      "rijeka-kozala-bista-ive-lole-ribara",
+      "drenova-spomen-kosturnica",
+      "uzice-tatinac-spomenik-formiranju-uzicke-cete",
+      "kastav-groblje-spomenik-devetorici-strijeljanih",
+      "trmanje-bista-veljka-vlahovica",
+      "gorno-vranovci-partizanska-bolnica",
+      "brestik-partizansko-groblje",
+      "koturic-partizansko-groblje-ravna-gora",
+      "gornjane-spomen-cesma-2",
+      "nadrljan-spomenik-palim-1941-1945",
+      "kostajnica-spomen-cesma-narodnom-heroju-ismetu-kap",
+      "palja-bista-zikice-jovanovica-spanca"
+    ],
+    "kandidati": {
+      "draskovec-memorijalno-mjesto-stradanja-roma-u-drug": [
+        {
+          "lat": 46.3453323,
+          "lng": 16.6863915,
+          "izvor": "https://registar.kulturnadobra.hr/api/kulturno-dobro/detail/Z-7163",
+          "opis": "Službeni obuhvat groba 7 x 6 m; obeležje otkriveno 3.7.2012. Holokaust obeležje posle 1990 ne prenosi se na javnu mapu po projektnom obuhvatu."
+        }
+      ],
+      "rapta-spomenik-na-mjestu-smrti-hasana-kikica": [
+        {
+          "lat": 44.54695,
+          "lng": 17.2687,
+          "izvor": "https://www.xiwl.com/w/index.php/Rađići_(Kneževo)_-_Spomenik_Hasanu_Kikiću",
+          "opis": "Izvor izričito: tačka je proizvoljna čistina uz šumski put ka višim vrhovimaČemernice; mesto spomenika i današnji opstanak nisu potvrđeni."
+        }
+      ],
+      "sarajevo-stari-grad-groblje-hambina-carina": [
+        {
+          "lat": 43.851,
+          "lng": 18.424417,
+          "izvor": "https://www.spomenicinob.info/",
+          "opis": "Wiki daje samo pretpostavljeno pojedinačno grobno mesto; postojeća tačka nije potvrda položaja tri partizanska groba."
+        }
+      ],
+      "sarajevo-stari-grad-spomen-grobnica": [
+        {
+          "lat": 43.834806,
+          "lng": 18.462444,
+          "izvor": "https://www.spomenicinob.info/",
+          "opis": "Wiki navodi vrlo verovatnu lokaciju, ne potvrđenu; generična grobnica bez slike ne dobija precizan marker."
+        }
+      ],
+      "gornji-vitkovci-spomenik-palim-borcima": [
+        {
+          "lat": 44.67357,
+          "lng": 17.85636,
+          "izvor": "https://www.spomenicinob.info/",
+          "opis": "Dva različita opisa položaja dobila su istu približnu tačku centra sela; objekti nisu pouzdano locirani niti je dokazano da su duplikati."
+        }
+      ],
+      "poljice-partizansko-groblje": [
+        {
+          "lat": 45.16181,
+          "lng": 15.97599,
+          "izvor": "https://www.spomenicinob.info/",
+          "opis": "Nije potvrđeno zasebno groblje na ovoj tački; moguće je da je opis vezan za obližnje stratište Vrnograč-Poljice."
+        }
+      ],
+      "potok-spomenik-zrtvama-fasistickog-terora": [
+        {
+          "lat": 44.60848,
+          "lng": 18.843081,
+          "izvor": "https://www.xiwl.com/w/index.php/Potok_%28Lopare%29_-_Spomenik_%C5%BDrtvama_Fa%C5%A1isti%C4%8Dkog_Terora",
+          "opis": "Wiki predlaže objekat uz put na osnovu sličnosti okolnih zgrada sa istorijskom slikom; identitet objekta nije potvrđen. Ne koristiti kao tačnu lokaciju."
+        }
+      ]
+    }
+  },
+  {
+    "odluka": "samo-naselje-u-nepoznatu-lokaciju-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Približni zapisi bez slike i bez opisa mesta prešli su sa mape u nepoznatu lokaciju, po tri odobrene grupe lokacije.",
+    "ids": [
+      "tovladic-spomen-kosturnica-9-palih-boraca-i-11-zrt",
+      "potocani-grob-2-nepoznata-partizanska-borca",
+      "vrnjacka-banja-bista-zike-valjarevica",
+      "krajcinovici-spomen-cesma-posvecena-palim-borcima",
+      "ponosevac-spomenik-palim-1941-1945",
+      "krapje-spomenik-logoru-ii",
+      "prijepolje-bista-dauta-musica",
+      "pobjenik-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "ilovski-klokocevac-spomenik-palim-borcima-i-zrtvam",
+      "nova-ploscica-spomenik-palim-borcima-i-zrtvama-fas",
+      "gornja-sumetlica-spomenik-palim-borcima-i-zrtvama",
+      "blinja-spomenik",
+      "brnjeuska-spomenik",
+      "gornja-mlinoga-spomenik",
+      "gornja-pastusa-spomenik",
+      "hrvatska-dubica-spomenik",
+      "jabukovac-spomenik",
+      "gornji-hrascan-spomenik-palim-borcima-i-zrtvama-fa",
+      "svinisce-spomenik21-poginulom-partizanu",
+      "cepelis-spomenik",
+      "kuklis-spomen-kosturnica",
+      "kostresa-spomenik-palim-borcima-i-civilnim-zrtvama",
+      "zakojca-spomenik-francetu-bevku"
+    ]
+  },
+  {
+    "odluka": "zgrade-osm-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Opis mesta jednoznačno pokazuje na jednu zgradu, park ili malo groblje u tom naselju (OpenStreetMap) ili na kućni broj (Nominatim); tačka je tačka te zgrade.",
+    "ids": [
+      "grbavci-spomen-kosturnica",
+      "bilje-grob-branka-stupara",
+      "sarajevo-pofalici-bista-vase-miskina-crnog",
+      "semeljci-grobnica-sa-spomenikom-osloboditeljima-i",
+      "varvarin-bista-miodraga-milivojevica",
+      "rijeka-krnjevo-bista-veljka-vlahovica",
+      "sveta-nedelja-spomenik-palim-borcima-i-zrtvama-fas",
+      "vinkovci-spomen-kosturnica-boraca-nor-a",
+      "zagreb-granesina-spomen-grobnica-taocima-iz-culinca",
+      "rijeka-trsat-spomen-kosturnica-74-borca",
+      "vodice-spomen-kosturnica-palih-boraca",
+      "danilovgrad-spomen-kosturnica",
+      "sarajevo-kosevo-grobovi-partizanskih-boraca-i-zrta",
+      "srpski-milanovac-spomen-ploca-ucenicima-ubijenim-1",
+      "banja-luka-spomen-ploca-clanovima-rsd-a-borac-koji",
+      "banja-luka-spomen-ploca-napadu-na-zeljeznicku-stan",
+      "gornji-pervan-spomen-ploca-narodnom-heroju-milorad",
+      "banja-luka-spomen-ploca-braci-pavlic",
+      "bronzani-majdan-spomen-ploca-narodnom-heroju-dr-ml",
+      "hatelji-spomen-ploca-formiranju-pete-jedinice-stol",
+      "bijeljina-spomen-ploca-nob",
+      "bijeljina-spomen-ploca-palim-ucenicima-gimnazije",
+      "janja-spomen-ploca-momiru-kosti-i-vojinu-lazicima",
+      "johovac-spomen-ploca-palim-borcima-i-zrtvama-fasis",
+      "magnojevic-gornji-spomen-ploca-palim-borcima-i-zrt",
+      "dragaljevac-gornji-spomen-ploca-100-godina-obrazov",
+      "dragaljevac-gornji-spomen-ploca-bazi-ii-cete-i-maj",
+      "batkovic-spomen-ploca-oblasnoj-konferenciji-skoj-a",
+      "janja-spomen-ploca-partizanskom-napadu-i-likvidaci",
+      "cengic-spomen-ploca-konferenciji-usaoj-a-za-tuzlan",
+      "medjasi-spomen-ploca-konferenciji-skoj-a-za-vojvod",
+      "dragaljevac-donji-spomen-ploca-ustanku",
+      "brodac-donji-spomen-ploca-na-mjestu-rada-narodnog",
+      "bosanski-petrovac-spomen-ploca-narodnooslobodilack",
+      "brod-spomen-ploca-hasanu-bozagicu",
+      "visici-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "josavka-spomen-ploca-ustanku-i-zavrsetku-dionice-p",
+      "brezicani-spomen-ploca-palim-borcima-i-zrtvama-fas",
+      "sarajevo-dzidzikovac-spomen-ploca-bivsim-ucenicima",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-85-godina-o",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-postojanju",
+      "trstenci-spomen-ploca-i-proleterskom-bataljonu-i-n",
+      "osjecani-donji-spomen-ploca-cedomiru-jacimovicu",
+      "podnovlje-spomen-ploca-ustanku",
+      "podnovlje-spomen-ploca-formiranju-prvog-narodnoosl",
+      "drvar-barake-pozadinskih-bataljona",
+      "drvar-spomen-ploca-palim-borcima",
+      "drvar-spomen-ploca-boravku-vrhovnog-staba",
+      "drvar-spomen-ploca-osnivanju-ozn-e",
+      "drvar-spomen-ploca-kojom-je-radnicki-dom-posvecen",
+      "drvar-spomen-ploca-palim-borcima-ii-prekomorske-br",
+      "foca-spomen-ploca-boravku-josipa-broza-tita-i-vrho",
+      "gradiska-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "ilijas-bista-manojla-popica",
+      "ilijas-bista-dr-voje-novakovica",
+      "jablanica-spomen-ploca-oslobodjenju-jablanice-od-s",
+      "kakanj-spomen-ploca-nob",
+      "kalinovik-spomen-kosturnica",
+      "kladanj-spomen-ploca-u-cast-xvi-muslimanske-brigad",
+      "knezevo-spomen-ploca-sastanku-nov-u-februaru-1942",
+      "vrbanjci-spomen-ploca-partizanskom-napadu-1943-god",
+      "maslovare-spomen-ploca-narodnom-heroju-draganu-bub",
+      "siprage-spomen-ploca-formiranju-vlasickog-partizan",
+      "hasani-spomen-ploca-na-mjestu-vise-sastanaka-narod",
+      "donji-dubovik-spomen-ploca-palim-borcima",
+      "maglajani-donji-spomen-ploca-dragi-lakicu",
+      "maglajani-donji-spomenik-palim-borcima",
+      "boskovici-spomen-ploca-milanu-radmanu",
+      "lukavac-bista-borisa-kidrica",
+      "dugo-polje-spomen-ploca-ranjenim-pripadnicima-xvi",
+      "sarajevo-pofalici-spomen-ploca-bivsim-ucenicima-po",
+      "donja-dubica-spomen-ploca-radislavu-milanovicu",
+      "drinic-spomen-ploca-stampanju-borbe-u-selu",
+      "prijedor-spomen-ploca-poginulima-16-maja-1942-godi",
+      "prijedor-spomen-ploca-ucenicima-i-nastavnicima-pal",
+      "gornja-lamovita-spomen-ploca-prvoj-krajiskoj-udarn",
+      "ljubija-spomen-ploca-partizanskoj-radionici-oruzja",
+      "jutrogosta-spomen-ploca-odrzavanju-omladinskog-pol",
+      "nisevici-spomen-ploca-napadu-na-zeljeznicku-prugu",
+      "sibovska-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "kulasi-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "potocani-spomen-ploca-prvom-narodnooslobodilackom",
+      "otpocivaljka-spomen-ploca-palim-borcima",
+      "otpocivaljka-spomen-ploca-stanku-vukasinovicu",
+      "gornji-smrtici-spomen-ploca-palim-borcima-i-zrtvam",
+      "prozor-grob-drage-malica",
+      "prozor-grob-rasima-dzelilovica",
+      "prozor-spomenik-i-dalmatinskoj-i-x-hercegovackoj-b",
+      "rogatica-spomen-ploca-narodnom-heroju-ragibu-dzind",
+      "crkvina-spomen-ploca-prvom-sastanku-narodnooslobod",
+      "donja-crkvina-spomen-ploca-palim-borcima-i-zrtvama",
+      "brvnik-grob-mikija-obrenovica",
+      "bosanski-milanovac-spomen-ploca-organizaciji-ustan",
+      "razboj-zupski-spomen-ploca-palim-borcima",
+      "teslic-spomen-ploca-nob-3",
+      "cecava-spomen-ploca-palim-borcima",
+      "donja-cecava-bista-zivojina-preradovica",
+      "donja-cecava-bista-mire-jotanovic",
+      "trnovo-spomen-ploca-oslobodjenju-trnova-4-aprila-1",
+      "simin-han-spomen-ploca-branku-josilovicu",
+      "visoko-spomen-ploca-boravku-ahmeta-fetahagica",
+      "porijecani-spomen-ploca-salki-beslagicu",
+      "za-okusatora-bista-djure-strugara",
+      "draskovec-memorijalno-mjesto-stradanja-roma-u-drug",
+      "gornja-slatina-spomen-kosturnica-palih-boraca",
+      "podgorica-bista-mitra-bakica",
+      "podgorica-bista-mose-pijade",
+      "banja-luka-reljef-nob",
+      "banja-luka-spomen-ploca-na-mjestu-rodjenja-clanova",
+      "banja-luka-spomen-ploca-demonstracijama-i-govoru-m",
+      "banja-luka-spomen-ploca-komandnom-mjestu-ix-krajis",
+      "banja-luka-spomen-ploca-oblasnoj-konferenciji-skoj",
+      "banja-luka-spomen-ploca-braci-odic",
+      "sarajevo-bjelave-spomen-ploca-muhamedu-dzudzi",
+      "sarajevo-trg-oslobodjenja-bista-vladimira-valtera",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim-2",
+      "kotor-varos-spomen-ploca-na-mjestu-komande-v-kozar",
+      "prijedor-spomen-ploca-dr-branku-bujicu-sedmaku",
+      "sarajevo-ferhadija-reljef-u-spomen-na-sarajlije-za",
+      "mosnik-spomen-ploca-nastavnicima-i-ucenicima-indus",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-ucenicima-i",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-ucenicima-i-2",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-radnickom-s",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he-2",
+      "sarajevo-trg-oslobodjenja-reljef-radu-republickog",
+      "sarajevo-trg-oslobodjenja-reljef-titove-pecine-drv",
+      "knjazevac-spomen-kuca"
+    ],
+    "dokazi": {
+      "grbavci-spomen-kosturnica": "w1545451318",
+      "bilje-grob-branka-stupara": "w542722001",
+      "sarajevo-pofalici-bista-vase-miskina-crnog": "w191981205",
+      "semeljci-grobnica-sa-spomenikom-osloboditeljima-i": "w398186632",
+      "varvarin-bista-miodraga-milivojevica": "w979578213",
+      "rijeka-krnjevo-bista-veljka-vlahovica": "w969808454",
+      "sveta-nedelja-spomenik-palim-borcima-i-zrtvama-fas": "w89132991",
+      "vinkovci-spomen-kosturnica-boraca-nor-a": "w1320415130",
+      "zagreb-granesina-spomen-grobnica-taocima-iz-culinca": "w42264708",
+      "rijeka-trsat-spomen-kosturnica-74-borca": "w103130386",
+      "vodice-spomen-kosturnica-palih-boraca": "w162439042",
+      "danilovgrad-spomen-kosturnica": "w288620926",
+      "sarajevo-kosevo-grobovi-partizanskih-boraca-i-zrta": "w10496642",
+      "srpski-milanovac-spomen-ploca-ucenicima-ubijenim-1": "w1349875401",
+      "banja-luka-spomen-ploca-clanovima-rsd-a-borac-koji": "w59565171",
+      "banja-luka-spomen-ploca-napadu-na-zeljeznicku-stan": "n1827730339",
+      "gornji-pervan-spomen-ploca-narodnom-heroju-milorad": "w322300990",
+      "banja-luka-spomen-ploca-braci-pavlic": "w154290395",
+      "bronzani-majdan-spomen-ploca-narodnom-heroju-dr-ml": "w1535686639",
+      "hatelji-spomen-ploca-formiranju-pete-jedinice-stol": "w1263245478",
+      "bijeljina-spomen-ploca-nob": "w1163601904",
+      "bijeljina-spomen-ploca-palim-ucenicima-gimnazije": "w1163601904",
+      "janja-spomen-ploca-momiru-kosti-i-vojinu-lazicima": "w1080756611",
+      "johovac-spomen-ploca-palim-borcima-i-zrtvama-fasis": "w1370979224",
+      "magnojevic-gornji-spomen-ploca-palim-borcima-i-zrt": "w554342659",
+      "dragaljevac-gornji-spomen-ploca-100-godina-obrazov": "n6562593144",
+      "dragaljevac-gornji-spomen-ploca-bazi-ii-cete-i-maj": "n6562593144",
+      "batkovic-spomen-ploca-oblasnoj-konferenciji-skoj-a": "w1287727907",
+      "janja-spomen-ploca-partizanskom-napadu-i-likvidaci": "w1080756611",
+      "cengic-spomen-ploca-konferenciji-usaoj-a-za-tuzlan": "w1553167551",
+      "medjasi-spomen-ploca-konferenciji-skoj-a-za-vojvod": "w216892072",
+      "dragaljevac-donji-spomen-ploca-ustanku": "w663159922",
+      "brodac-donji-spomen-ploca-na-mjestu-rada-narodnog": "w1231770585",
+      "bosanski-petrovac-spomen-ploca-narodnooslobodilack": "w640381355",
+      "brod-spomen-ploca-hasanu-bozagicu": "w167770622",
+      "visici-spomen-ploca-palim-borcima-i-zrtvama-fasist": "w261966864",
+      "josavka-spomen-ploca-ustanku-i-zavrsetku-dionice-p": "n7334778150",
+      "brezicani-spomen-ploca-palim-borcima-i-zrtvama-fas": "w1501234012",
+      "sarajevo-dzidzikovac-spomen-ploca-bivsim-ucenicima": "w193351072",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-85-godina-o": "w1410379744",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-postojanju": "w1410379744",
+      "trstenci-spomen-ploca-i-proleterskom-bataljonu-i-n": "w1557960150",
+      "osjecani-donji-spomen-ploca-cedomiru-jacimovicu": "w546443992",
+      "podnovlje-spomen-ploca-ustanku": "w761783306",
+      "podnovlje-spomen-ploca-formiranju-prvog-narodnoosl": "w761783306",
+      "drvar-barake-pozadinskih-bataljona": "w401480446",
+      "drvar-spomen-ploca-palim-borcima": "w401480446",
+      "drvar-spomen-ploca-boravku-vrhovnog-staba": "w401480446",
+      "drvar-spomen-ploca-osnivanju-ozn-e": "w401480446",
+      "drvar-spomen-ploca-kojom-je-radnicki-dom-posvecen": "w946849881",
+      "drvar-spomen-ploca-palim-borcima-ii-prekomorske-br": "w591006112",
+      "foca-spomen-ploca-boravku-josipa-broza-tita-i-vrho": "n7938091271",
+      "gradiska-spomen-ploca-palim-borcima-i-zrtvama-fasi": "w128933432",
+      "ilijas-bista-manojla-popica": "n2041647865",
+      "ilijas-bista-dr-voje-novakovica": "w193827963",
+      "jablanica-spomen-ploca-oslobodjenju-jablanice-od-s": "w429004775",
+      "kakanj-spomen-ploca-nob": "w882640194",
+      "kalinovik-spomen-kosturnica": "w1554798043",
+      "kladanj-spomen-ploca-u-cast-xvi-muslimanske-brigad": "n4420149121",
+      "knezevo-spomen-ploca-sastanku-nov-u-februaru-1942": "w603207006",
+      "vrbanjci-spomen-ploca-partizanskom-napadu-1943-god": "w1021737230",
+      "maslovare-spomen-ploca-narodnom-heroju-draganu-bub": "w1007128891",
+      "siprage-spomen-ploca-formiranju-vlasickog-partizan": "w1165434086",
+      "hasani-spomen-ploca-na-mjestu-vise-sastanaka-narod": "n902499722",
+      "donji-dubovik-spomen-ploca-palim-borcima": "n621811330",
+      "maglajani-donji-spomen-ploca-dragi-lakicu": "w952656846",
+      "maglajani-donji-spomenik-palim-borcima": "w952656846",
+      "boskovici-spomen-ploca-milanu-radmanu": "w1466632648",
+      "lukavac-bista-borisa-kidrica": "w81053401",
+      "dugo-polje-spomen-ploca-ranjenim-pripadnicima-xvi": "w1337801365",
+      "sarajevo-pofalici-spomen-ploca-bivsim-ucenicima-po": "w191981205",
+      "donja-dubica-spomen-ploca-radislavu-milanovicu": "w1197547239",
+      "drinic-spomen-ploca-stampanju-borbe-u-selu": "w1268815465",
+      "prijedor-spomen-ploca-poginulima-16-maja-1942-godi": "n1783153866",
+      "prijedor-spomen-ploca-ucenicima-i-nastavnicima-pal": "w1131610393",
+      "gornja-lamovita-spomen-ploca-prvoj-krajiskoj-udarn": "w1418770947",
+      "ljubija-spomen-ploca-partizanskoj-radionici-oruzja": "w1032936533",
+      "jutrogosta-spomen-ploca-odrzavanju-omladinskog-pol": "n2073326269",
+      "nisevici-spomen-ploca-napadu-na-zeljeznicku-prugu": "n4123621409",
+      "sibovska-spomen-ploca-palim-borcima-i-zrtvama-fasi": "w1075806538",
+      "kulasi-spomen-ploca-palim-borcima-i-zrtvama-fasist": "w906546851",
+      "potocani-spomen-ploca-prvom-narodnooslobodilackom": "w1075858359",
+      "otpocivaljka-spomen-ploca-palim-borcima": "w1090357766",
+      "otpocivaljka-spomen-ploca-stanku-vukasinovicu": "w1090357766",
+      "gornji-smrtici-spomen-ploca-palim-borcima-i-zrtvam": "w973066283",
+      "prozor-grob-drage-malica": "w337172566",
+      "prozor-grob-rasima-dzelilovica": "w337172566",
+      "prozor-spomenik-i-dalmatinskoj-i-x-hercegovackoj-b": "w480906520",
+      "rogatica-spomen-ploca-narodnom-heroju-ragibu-dzind": "w1102401836",
+      "crkvina-spomen-ploca-prvom-sastanku-narodnooslobod": "w1282628409",
+      "donja-crkvina-spomen-ploca-palim-borcima-i-zrtvama": "w1282628423",
+      "brvnik-grob-mikija-obrenovica": "w450103438",
+      "bosanski-milanovac-spomen-ploca-organizaciji-ustan": "w686064611",
+      "razboj-zupski-spomen-ploca-palim-borcima": "w1288764491",
+      "teslic-spomen-ploca-nob-3": "w193257720",
+      "cecava-spomen-ploca-palim-borcima": "w1021494880",
+      "donja-cecava-bista-zivojina-preradovica": "w1021494880",
+      "donja-cecava-bista-mire-jotanovic": "w1021494880",
+      "trnovo-spomen-ploca-oslobodjenju-trnova-4-aprila-1": "w170708016",
+      "simin-han-spomen-ploca-branku-josilovicu": "n4079901899",
+      "visoko-spomen-ploca-boravku-ahmeta-fetahagica": "n7296300124",
+      "porijecani-spomen-ploca-salki-beslagicu": "n1352866781",
+      "za-okusatora-bista-djure-strugara": "w410109163",
+      "draskovec-memorijalno-mjesto-stradanja-roma-u-drug": "w110462618",
+      "gornja-slatina-spomen-kosturnica-palih-boraca": "w694349913",
+      "podgorica-bista-mitra-bakica": "w28131201",
+      "podgorica-bista-mose-pijade": "w28131201",
+      "banja-luka-reljef-nob": "w874570544",
+      "banja-luka-spomen-ploca-na-mjestu-rodjenja-clanova": "w874555284",
+      "banja-luka-spomen-ploca-demonstracijama-i-govoru-m": "w123477442",
+      "banja-luka-spomen-ploca-komandnom-mjestu-ix-krajis": "w874570544",
+      "banja-luka-spomen-ploca-oblasnoj-konferenciji-skoj": "n11658325781",
+      "banja-luka-spomen-ploca-braci-odic": "w1559251679",
+      "sarajevo-bjelave-spomen-ploca-muhamedu-dzudzi": "n5751015224",
+      "sarajevo-trg-oslobodjenja-bista-vladimira-valtera": "w190196330",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim-2": "r7558652",
+      "kotor-varos-spomen-ploca-na-mjestu-komande-v-kozar": "w864698748",
+      "prijedor-spomen-ploca-dr-branku-bujicu-sedmaku": "w384850224",
+      "sarajevo-ferhadija-reljef-u-spomen-na-sarajlije-za": "n2107022587",
+      "mosnik-spomen-ploca-nastavnicima-i-ucenicima-indus": "w192589244",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he": "w190126251",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-ucenicima-i": "r19215097",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-ucenicima-i-2": "r19215097",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-radnickom-s": "w190196330",
+      "sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he-2": "w190196330",
+      "sarajevo-trg-oslobodjenja-reljef-radu-republickog": "w190196340",
+      "sarajevo-trg-oslobodjenja-reljef-titove-pecine-drv": "w190196340",
+      "knjazevac-spomen-kuca": "n11150508224"
+    }
+  },
+  {
+    "odluka": "soldatovic-sajt-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Podaci sa sajta zaostavštine Jovana Soldatovića i iz kataloga iz 1991 (spisak spomenika na javnim mestima).",
+    "ids": [
+      "pacir",
+      "begec-spomenik-palim-begecanima-1941-1945",
+      "nestin",
+      "rakovac",
+      "cerevic-spomenik-nob",
+      "curug-bista-radivoja-cirpanova",
+      "sombor-biste-narodnih-heroja-ispred-pedagoskog-fak",
+      "ruma-bista-milenka-brzaka",
+      "kragujevac-srne",
+      "susek-bista-jovana-popovica",
+      "sombor-bista-radivoja-cirpanova",
+      "tetovo-bista-na-todor-cipovski-merdzan",
+      "prhovo-bista-voje-jovanovica",
+      "velike-livade-spomenik-nob"
+    ],
+    "izvori": [
+      "https://jovan.soldatovic.org/u-slobodnom-prostoru/",
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2023/10/Jovan-Soldatovic-GSLU-Nis-1991-hronologijaizlaganja.pdf#page=11"
+    ],
+    "dokaz": {
+      "pacir": "Katalog 1991: Pačir, Spomenik NOB-u, 1984.",
+      "begec-spomenik-palim-begecanima-1941-1945": "Katalog 1991: Begeč, Spomenik NOB-u, 1984; to je jedini spomenik NOB u selu koji imamo.",
+      "nestin": "Svečano otkriven 24. septembra 1972 (Dnevnik i Politika, 25.9.1972): https://skulptura-hronologijaizlaganja.rs/spomenik-palim-borcima-i-zrtvama-fasizma-nestin/ . Popović-Žuma navodi 1975.",
+      "rakovac": "Katalog 1991: Rakovac, Spomen obeležje NOB-u, 1979. Zapis „Kod zajedničkog spomenika u Rakovcu, 1980: Boško, Jova i ja“ (https://jovan.soldatovic.org/neizvesnost-bezumlja/) odgovara Kamenolomu, gde su mozaik Boška Petrovića i Antićevi stihovi. Ranija godina 1962 nije imala izvor.",
+      "cerevic-spomenik-nob": "Katalog 1991: Čerević, bista Dimitrije Lazarov-Raša, 1976. Na našoj fotografiji na spomeniku iznad biste piše „Lazarov Mitra“.",
+      "curug-bista-radivoja-cirpanova": "Katalog 1991: Čurug, bista Radivoj Ćirpanov, 1977.",
+      "sombor-biste-narodnih-heroja-ispred-pedagoskog-fak": "https://www.ravnoplov.rs/zdanje-somborskog-pedagoskog-fakulteta/ : postavljene 1978, pomerene 2000.",
+      "ruma-bista-milenka-brzaka": "https://www.tehnickaruma.rs/bivsi-a-nasi/ : bista otkrivena 10.6.1972. u dvorišnom parku ispred ulaza u školu, rad Jovana Soldatovića. Tačka je zgrada škole, OSM way 1026635995.",
+      "kragujevac-srne": "Tri poklonjene skulpture 1979: Suđaje, Bez iluzija i Kompozicija (biografija na sajtu); Radio Slobodna Evropa 21.8.2015: „ukradena skulptura Srne Jovana Soldatovića, koju je ovaj veliki umetnik poklonio Spomen parku“. „Dve srne“ iz 1951. su drugo, ranije delo."
+    },
+    "dilema": {
+      "novi-sad-bista-radivoja-cirpanova": "Katalog 1991 navodi 1971, naš izvor 1969; nije menjano.",
+      "irig-bista-anke-matic": "Katalog 1991 navodi 1971, naš izvor 1972; nije menjano.",
+      "ruma-bista-stevana-petrovica-brileta": "Katalog 1991 navodi 1971, naš izvor 1972; nije menjano.",
+      "silbas-spomenik-palim-borcima-i-zrtvama-fasisticko": "Sajt navodi 1979 po Vikipediji i traži potvrdu; nije menjano.",
+      "prhovo-bista-voje-jovanovica": "Katalog piše „Prahovo“, monografija iz 2012. „Prhovo“; ko je Voja Jovanović nije potvrđeno.",
+      "velike-livade-spomenik-nob": "Moguće je da je isti objekat kao „Piramida u ataru“; katalog ne opisuje spomenik.",
+      "nije upisano": "Nadalj, spomenik „Popnovakovu i Provči“ (1982), i Nikšić, spomen-znamen Mileni Lajković-Lalatović (1984): veza sa NOB nije potvrđena. Rakovac, Spomenik NOB-u (1983), Petrovaradin, reljef Tita (1979), Batajnica, Titovi putevi mira (1982, vojni aerodrom) i Sombor, Spomen-znamen (1978): nema mesta ni opisa."
+    },
+    "pre": {
+      "pacir": {
+        "godina": null
+      },
+      "begec-spomenik-palim-begecanima-1941-1945": {
+        "autor": null,
+        "godina": null
+      },
+      "nestin": {
+        "godina": "1975"
+      },
+      "rakovac": {
+        "autor": "Boško Petrović",
+        "godina": "1962"
+      },
+      "cerevic-spomenik-nob": {
+        "autor": null,
+        "godina": null,
+        "posveta": null
+      },
+      "curug-bista-radivoja-cirpanova": {
+        "autor": null,
+        "godina": null
+      },
+      "sombor-biste-narodnih-heroja-ispred-pedagoskog-fak": {
+        "godina": null
+      },
+      "ruma-bista-milenka-brzaka": {
+        "autor": null,
+        "godina": null,
+        "priblizno": true,
+        "koordinate": {
+          "lat": 45.00783,
+          "lng": 19.81878
+        },
+        "polozaj": "Ispred osnovne škole"
+      }
+    },
+    "posle": {
+      "pacir": {
+        "godina": "1984"
+      },
+      "begec-spomenik-palim-begecanima-1941-1945": {
+        "autor": "Jovan Soldatović",
+        "godina": "1984"
+      },
+      "nestin": {
+        "godina": "1972"
+      },
+      "rakovac": {
+        "autor": "Boško Petrović & Jovan Soldatović",
+        "godina": "1979"
+      },
+      "cerevic-spomenik-nob": {
+        "autor": "Jovan Soldatović",
+        "godina": "1976",
+        "posveta": [
+          "Q20437028"
+        ]
+      },
+      "curug-bista-radivoja-cirpanova": {
+        "autor": "Jovan Soldatović",
+        "godina": "1977"
+      },
+      "sombor-biste-narodnih-heroja-ispred-pedagoskog-fak": {
+        "godina": "1978"
+      },
+      "ruma-bista-milenka-brzaka": {
+        "autor": "Jovan Soldatović",
+        "godina": "1972",
+        "priblizno": null,
+        "koordinate": {
+          "lat": 45.0075575,
+          "lng": 19.7932237
+        },
+        "polozaj": "Ispred Tehničke škole „Milenko Brzak Uča“, Vuka Karadžića 70"
+      }
+    }
+  },
+  {
+    "odluka": "slike-flickr-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Slobodne slike za spomenike koji ih nisu imali.",
+    "ids": [
+      "milna",
+      "veli-losinj",
+      "svetvincenat-partizanski-spomenik"
+    ],
+    "dokaz": {
+      "milna": "Isti reljef i ploča sa imenima kao na ranijoj noćnoj slici; natpis „Narod Milne 1981“. https://www.flickr.com/photos/38051910@N00/255194632/",
+      "veli-losinj": "Isti reljef borca u kamenom okviru kao na ranijoj slici. https://www.flickr.com/photos/booshank/1404647366/",
+      "svetvincenat-partizanski-spomenik": "Nov spomenik: reljef u Savičenti (Svetvinčenat); mesto u naselju nije poznato. https://www.flickr.com/photos/tomislavmedak/4939862360/"
+    }
+  },
+  {
+    "odluka": "zgrade-google-osm-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Tačna mesta spomenika čiji opis pokazuje na jednu školu ili dom: ustanova nađena na Google mapama ili širim upitom na OpenStreetMap-u, u istom selu ili sa imenom iz opisa. Odbačeno je osam pogodaka u mestima sa više ustanova, sa drugim imenom ili u drugom mestu.",
+    "ids": [
+      "divicani-partizansko-groblje",
+      "tulare-bista-vladimira-bukelica-popa-mice",
+      "gornje-krajince-spomenik-stanku-veljkovicu",
+      "vezicevo-spomen-cesma-palim-borcima",
+      "vezicevo-spomen-cesma",
+      "zelinja-spomenik-palim-borcima",
+      "novoselija-bista-zaima-isakovica",
+      "citluk-bista-ivana-krndelja-2",
+      "tesanj-bista-huse-hodzica",
+      "banja-luka-spomen-ploca-milanu-radmanu",
+      "kmecani-spomen-ploca-muhamedu-kazazu",
+      "ljeljenca-spomen-ploca-palim-borcima-i-zrtvama-fas",
+      "janja-spomen-ploca-palim-borcima-i-zrtvama-fasisti",
+      "mala-socanica-spomen-ploca-palim-borcima",
+      "trbuk-spomen-ploca-dusanki-vajic",
+      "kamenica-spomen-ploca-formiranju-celije-kpj",
+      "srnice-spomen-ploca-na-mjestu-smrti-narodnog-heroj",
+      "cimiroti-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "srednje-spomen-ploca-formiranju-prvog-istocnobosan",
+      "solakova-kula-spomen-ploca-boravku-vrhovnog-staba",
+      "medjuvodje-spomen-ploca-osnivanju-prve-partijske-o",
+      "donje-medjuvodje-spomen-ploca-sastanku-kpj-u-april",
+      "seskovci-spomen-ploca-palim-borcima",
+      "zabica-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "dubnicka-cuprija-spomen-ploca-ustanku",
+      "zovi-do-spomen-ploca-formiranju-bataljona-nevesinj",
+      "mala-novska-rujiska-spomen-ploca-palim-borcima-i-z",
+      "miska-glava-spomen-ploca-palim-borcima",
+      "kremna-spomen-ploca-palim-borcima-i-zrtvama-fasist",
+      "strpci-spomen-ploca-srednjobosanskoj-nou-brigadi",
+      "strpci-spomen-ploca-formiranju-narodnooslobodilack",
+      "strpci-spomen-ploca-celiji-kpj-za-strpce",
+      "strpci-spomen-ploca-tesanjsko-teslickom-partizansk",
+      "gornji-vijacani-spomen-ploca-narodnom-heroju-novak",
+      "kljevci-spomen-ploca-palim-borcima-i-zrtvama-fasis",
+      "ravna-romanija-spomen-ploca-prvoj-borbi-romanijsko",
+      "podorasje-spomen-ploca-palim-borcima-podorasje",
+      "duboki-potok-spomen-ploca-palim-borcima",
+      "osredak-spomen-ploca-palim-borcima-i-zrtvama-fasis",
+      "gornji-vitkovci-spomen-ploca-formiranju-vitkovacko",
+      "prelovo-spomen-ploca-narodnom-heroju-zelimiru-djur",
+      "gradisce-spomen-ploca-viii-krajiskoj-narodnooslobo",
+      "gradisce-spomen-ploca-palim-borcima-i-zrtvama-fasi",
+      "donji-srebrenik-bista-mehmeda-ibrahimovica",
+      "varoska-rijeka-spomen-ploca-enveru-mustaficu",
+      "donji-srebrenik-spomen-ploca-stabu-iii-korpusa-nov",
+      "srednja-lipnica-bista-peje-markovica"
+    ],
+    "dokazi": {
+      "divicani-partizansko-groblje": "Google mape: Osnovna škola Braća Jezerčić",
+      "tulare-bista-vladimira-bukelica-popa-mice": "Google mape: ОШ \"Владимир Букилић\" у Тулару",
+      "gornje-krajince-spomenik-stanku-veljkovicu": "Google mape: OŠ Radoje Domanović",
+      "vezicevo-spomen-cesma-palim-borcima": "Google mape: Dom Kulture",
+      "vezicevo-spomen-cesma": "Google mape: Osnovna Škola ''Miroslav Bukumirović Bukum'', Vezičevo",
+      "zelinja-spomenik-palim-borcima": "Google mape: Osnovna škola Musa Ćazim Ćatić",
+      "novoselija-bista-zaima-isakovica": "Google mape: Основна школа Бранислав Нушић",
+      "citluk-bista-ivana-krndelja-2": "Google mape: Osnovna škola fra Didaka Buntića",
+      "tesanj-bista-huse-hodzica": "Google mape: Osnovna škola \"Huso Hodžić\" Tešanj",
+      "banja-luka-spomen-ploca-milanu-radmanu": "Google mape: Основна школа • АЛЕКСА ШАНТИЋ •",
+      "kmecani-spomen-ploca-muhamedu-kazazu": "Google mape: ОШ ,,Младен Стојановић\"",
+      "ljeljenca-spomen-ploca-palim-borcima-i-zrtvama-fas": "Google mape: Dom Kulture Ljeljenča",
+      "janja-spomen-ploca-palim-borcima-i-zrtvama-fasisti": "Google mape: Dom kulture Janja",
+      "mala-socanica-spomen-ploca-palim-borcima": "Google mape: Osnovna skola Mala Socanica",
+      "trbuk-spomen-ploca-dusanki-vajic": "Google mape: JU Osnovna škola \"Ozren\" Paklenica Donja, PO Trbuk",
+      "kamenica-spomen-ploca-formiranju-celije-kpj": "Google mape: Osnovna Skola ,Kamenica",
+      "srnice-spomen-ploca-na-mjestu-smrti-narodnog-heroj": "Google mape: Osnovna škola Mehmed beg Kapetanović Ljubušak",
+      "cimiroti-spomen-ploca-palim-borcima-i-zrtvama-fasi": "Google mape: OS Vuk Stefanovic Karadzic",
+      "srednje-spomen-ploca-formiranju-prvog-istocnobosan": "Google mape: Dom kulture Srednje",
+      "solakova-kula-spomen-ploca-boravku-vrhovnog-staba": "Google mape: Osnovna škola Solakova Kula",
+      "medjuvodje-spomen-ploca-osnivanju-prve-partijske-o": "Google mape: Osnovna skola Majka Knezopoljka.",
+      "donje-medjuvodje-spomen-ploca-sastanku-kpj-u-april": "Google mape: Osnovna skola Majka Knezopoljka.",
+      "seskovci-spomen-ploca-palim-borcima": "Google mape: Kulturni Centar DOM Šeškovci",
+      "zabica-spomen-ploca-palim-borcima-i-zrtvama-fasist": "Google mape: Škola",
+      "dubnicka-cuprija-spomen-ploca-ustanku": "Google mape: Osnovna škola",
+      "zovi-do-spomen-ploca-formiranju-bataljona-nevesinj": "Google mape: Osnovna škola Zovi Do",
+      "mala-novska-rujiska-spomen-ploca-palim-borcima-i-z": "Google mape: Osnovna Skola M. N. Rujiška",
+      "miska-glava-spomen-ploca-palim-borcima": "Google mape: Dom kulture",
+      "kremna-spomen-ploca-palim-borcima-i-zrtvama-fasist": "Google mape: Osnovna škola Ivo Andrić Kremna",
+      "strpci-spomen-ploca-srednjobosanskoj-nou-brigadi": "Google mape: Društveni dom Štrpci",
+      "strpci-spomen-ploca-formiranju-narodnooslobodilack": "Google mape: Društveni dom Štrpci",
+      "strpci-spomen-ploca-celiji-kpj-za-strpce": "Google mape: Društveni dom Štrpci",
+      "strpci-spomen-ploca-tesanjsko-teslickom-partizansk": "Google mape: Društveni dom Štrpci",
+      "gornji-vijacani-spomen-ploca-narodnom-heroju-novak": "Google mape: OŠ Novak Pivašević",
+      "kljevci-spomen-ploca-palim-borcima-i-zrtvama-fasis": "Google mape: Dom kulture i Zadruga u Kljevcima",
+      "ravna-romanija-spomen-ploca-prvoj-borbi-romanijsko": "Google mape: Osnovna škola \"Ravna Romanija\"",
+      "podorasje-spomen-ploca-palim-borcima-podorasje": "Google mape: Osnovna Škola Podorašje",
+      "duboki-potok-spomen-ploca-palim-borcima": "Google mape: Osnovna škola Duboki Potok",
+      "osredak-spomen-ploca-palim-borcima-i-zrtvama-fasis": "Google mape: Dom kulture Osredak",
+      "gornji-vitkovci-spomen-ploca-formiranju-vitkovacko": "Google mape: Osnovna Škola Vuk Karadžić Vitkovci",
+      "prelovo-spomen-ploca-narodnom-heroju-zelimiru-djur": "Google mape: Стара школа у Прелову",
+      "gradisce-spomen-ploca-viii-krajiskoj-narodnooslobo": "Google mape: Društveni dom Gradišće",
+      "gradisce-spomen-ploca-palim-borcima-i-zrtvama-fasi": "Google mape: Društveni dom Gradišće",
+      "donji-srebrenik-bista-mehmeda-ibrahimovica": "OSM n1715277529 škola",
+      "varoska-rijeka-spomen-ploca-enveru-mustaficu": "OSM w304078762 Dom kulture",
+      "donji-srebrenik-spomen-ploca-stabu-iii-korpusa-nov": "OSM n1715277529 škola",
+      "srednja-lipnica-bista-peje-markovica": "OSM w423069106 Dom kulture"
+    }
+  },
+  {
+    "odluka": "slike-lokalne-vikipedije-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Slobodne slike sa lokalnih Vikipedija, kojih nema na Commons-u.",
+    "ids": [
+      "strelac-bista-dobrinke-bogdanovic"
+    ],
+    "dokaz": {
+      "strelac-bista-dobrinke-bogdanovic": "Natpis na postolju: Bogdanović Dobrinka, 25. maj 1979, kolektiv osnovne škole Strelac. https://sr.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D0%BE%D1%82%D0%B5%D0%BA%D0%B0:%D0%A1%D1%82%D1%80%D0%B5%D0%BB%D0%B0%D1%86_%D0%91%D0%B0%D0%B1%D1%83%D1%88%D0%BD%D0%B8%D1%86%D0%B0_%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD_%D0%B1%D0%B8%D1%81%D1%82%D0%B0_%D0%92%D0%B8%D0%BD%D0%BA%D0%BE_23_05_2015.jpg"
+    }
+  },
+  {
+    "odluka": "glamoc-zbjeg-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Dodata istorijska slika i naziv dela.",
+    "ids": [
+      "glamoc-spomenik-nob-sa-statuom-majke-i-djeteta"
+    ],
+    "dokaz": "Katalog Kocković (Gliptoteka HAZU, 2013): popis na str. 84 „Glamoč, Spomenik palim borcima i žrtvama fašizma «Zbjeg», 1961“, fotografija na str. 13 bez potpisa. Prikazana je majka sa bebom i drugim detetom uz haljinu, kako Spomenik Database opisuje ovaj spomenik; ostali Kockovićevi spomenici izgledaju drugačije. https://gliptoteka.hazu.hr/files/file/pdf/2013/Kockovic-katalog.pdf https://www.spomenikdatabase.org/post/50-destroyed-vanished-memorial-statues-of-yugoslavia",
+    "pre": {
+      "naziv": "Spomenik NOB"
+    }
+  },
+  {
+    "odluka": "slike-sibenik-1980-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Dodate istorijske fotografije iz zbornika; vrsta usklađena sa izgledom.",
+    "ids": [
+      "banjevci-kasic-spomenik-palim-borcima",
+      "bilice-spomen-kosturnica-strijeljanih-talaca",
+      "bilice-spomenik-palim-borcima-i-zrtvama",
+      "podorljak-piramida-palim-borcima-i-zrtvama",
+      "sibenik-bista-ante-jurlina",
+      "sibenik-bista-borisa-kidrica",
+      "sibenik-bista-mire-visica",
+      "sibenik-bista-rade-koncara",
+      "sibenik-bista-slobodana-macure",
+      "sibenik-bista-velimira-skorpika",
+      "sibenik-bista-vlade-perana",
+      "sibenik-spomen-groblje-raskrizje",
+      "sibenik-spomenik-sudionicima-revolucionarnog-radni",
+      "sibenik-spomenik-zdravstvenim-radnicima-poginulim",
+      "sinj-podi-put-spomen-kosturnica-boraca-viii-dalmat",
+      "vodice-bista-guste-sprljana",
+      "vodice-bista-kamila-pamukovica",
+      "vodice-spomen-kosturnica-palih-boraca",
+      "vodice-spomenik-borbi-primorske-cete-na-kovci",
+      "vodice-spomenik-na-kozari",
+      "vodice-spomenik-prvom-oruzanom-napadu-na-patrolu",
+      "zablace-spomen-grobnica-zrtava-fasistickog-terora",
+      "zaton-spomen-kosturnica-na-jelovaci",
+      "zaton-spomen-kosturnica-na-musinoj-lokvi",
+      "zaton-spomenik-borcima-narodne-revolucije-i-zrtvam"
+    ],
+    "dokaz": {
+      "sibenik-spomenik-zdravstvenim-radnicima-poginulim": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=24",
+      "sibenik-spomenik-sudionicima-revolucionarnog-radni": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=31",
+      "sinj-podi-put-spomen-kosturnica-boraca-viii-dalmat": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=37",
+      "sibenik-spomen-groblje-raskrizje": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=39",
+      "sibenik-bista-rade-koncara": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=44",
+      "sibenik-bista-vlade-perana": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=47",
+      "sibenik-bista-slobodana-macure": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=49",
+      "sibenik-bista-mire-visica": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=51",
+      "sibenik-bista-ante-jurlina": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=53",
+      "sibenik-bista-velimira-skorpika": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=55",
+      "sibenik-bista-borisa-kidrica": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=57",
+      "banjevci-kasic-spomenik-palim-borcima": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=126",
+      "bilice-spomenik-palim-borcima-i-zrtvama": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=140",
+      "bilice-spomen-kosturnica-strijeljanih-talaca": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=150",
+      "podorljak-piramida-palim-borcima-i-zrtvama": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=282",
+      "vodice-spomenik-prvom-oruzanom-napadu-na-patrolu": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=392",
+      "vodice-spomenik-na-kozari": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=397",
+      "vodice-spomenik-borbi-primorske-cete-na-kovci": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=403",
+      "vodice-spomen-kosturnica-palih-boraca": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=406",
+      "vodice-bista-kamila-pamukovica": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=408",
+      "vodice-bista-guste-sprljana": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=410",
+      "zablace-spomen-grobnica-zrtava-fasistickog-terora": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=429",
+      "zaton-spomenik-borcima-narodne-revolucije-i-zrtvam": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=431",
+      "zaton-spomen-kosturnica-na-jelovaci": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=439",
+      "zaton-spomen-kosturnica-na-musinoj-lokvi": "Fotografija na strani spomenika, zbornik „Spomenici revolucije“ (Šibenik, 1980). https://znaci.org/00003/905.pdf#page=441"
+    },
+    "pre": {
+      "banjevci-kasic-spomenik-palim-borcima": {
+        "vrsta": "spomenik"
+      },
+      "bilice-spomenik-palim-borcima-i-zrtvama": {
+        "vrsta": "spomen-obelezje"
+      }
+    }
+  },
+  {
+    "odluka": "slike-popovic-zuma-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Fotografije iz knjige za zapise bez slike, tri nove biste sa Kosova i spojen duplikat u Dragincu.",
+    "ids": [
+      "atenica-spomen-top",
+      "beograd-skulptura-podignuta-1971",
+      "bozurnja-spomenik-palim-borcima",
+      "debeli-lug-spomen-cesma",
+      "djakovica-bista-emina-durakua",
+      "djurdjevac-piramida",
+      "draginac-2",
+      "grosnica-spomen-obelezje",
+      "kupusina-spomenik-nob",
+      "lajkovac-kameni-beleg-s-natpisom-na-ovom-mestu-kol",
+      "lazarevac-spomenik-na-zajednickoj-grobnici-nikole",
+      "orasac-spomenik-nob-gajevi",
+      "pec-bista-miladina-popovica",
+      "pec-bista-ramiza-sadikua",
+      "pec-spomenik-bori-vukmirovicu",
+      "sekicol-spomenik-nob",
+      "surduk-skulptura",
+      "urosevac-bista-milana-zecara"
+    ],
+    "dokaz": {
+      "beograd-skulptura-podignuta-1971": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=14",
+      "lazarevac-spomenik-na-zajednickoj-grobnici-nikole": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=19",
+      "djurdjevac-piramida": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=86",
+      "kupusina-spomenik-nob": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=124",
+      "atenica-spomen-top": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=61",
+      "debeli-lug-spomen-cesma": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=30",
+      "surduk-skulptura": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=144",
+      "bozurnja-spomenik-palim-borcima": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=120",
+      "pec-spomenik-bori-vukmirovicu": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=154",
+      "djakovica-bista-emina-durakua": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=150",
+      "sekicol-spomenik-nob": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=41",
+      "grosnica-spomen-obelezje": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=111",
+      "orasac-spomenik-nob-gajevi": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=113",
+      "lajkovac-kameni-beleg-s-natpisom-na-ovom-mestu-kol": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=83",
+      "pec-bista-miladina-popovica": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=153",
+      "pec-bista-ramiza-sadikua": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=153",
+      "urosevac-bista-milana-zecara": "Fotografija i potpis u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=155"
+    },
+    "pre": {
+      "djurdjevac-piramida": {
+        "polozaj": null,
+        "opis": null
+      },
+      "bozurnja-spomenik-palim-borcima": {
+        "vrsta": "spomen-obelezje"
+      },
+      "pec-spomenik-bori-vukmirovicu": {
+        "naziv": "Spomenik Bori Vukmiroviću",
+        "nazivEn": null,
+        "vrsta": "spomenik",
+        "polozaj": null
+      },
+      "djakovica-bista-emina-durakua": {
+        "autor": "B. Bakić, B. Bakić"
+      },
+      "draginac-spomenik-zrtvama-fasistickog-zlocina-na-z": {
+        "id": "draginac-spomenik-zrtvama-fasistickog-zlocina-na-z",
+        "naselje": {
+          "lat": 44.5092,
+          "lng": 19.4161
+        },
+        "mesto": "Draginac",
+        "naziv": "Spomenik žrtvama fašističkog zločina",
+        "nazivEn": "Victims of a Fascist Crime Monument",
+        "opis": {
+          "sh": "Spomenik je na zajedničkoj grobnici streljanih žrtava fašističkog zločina.",
+          "en": "The monument stands on the communal grave of executed victims of a fascist crime."
+        },
+        "godina": "1969",
+        "autor": "O. Gordanić",
+        "natpis": "Зверска одмазда извршена над вама, учврстила је решеност народа да се одлучно и до краја бори за своју слободу.",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Serbia"
+      },
+      "draginac-2": {
+        "vrsta": "spomen-obelezje"
+      }
+    },
+    "spojeno": {
+      "draginac-spomenik-zrtvama-fasistickog-zlocina-na-z": {
+        "u": "draginac-2",
+        "dokaz": "Isti kamen i isti natpis u devet redova na našoj slici i u knjizi. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=84"
+      }
+    },
+    "dilema": {
+      "pec-spomenik-bori-vukmirovicu": "Knjiga: tri bronzana poprsja u parku, otkrivena jula 1951; spisak na sr Vikipediji 1952. Godina nije menjana.",
+      "ferizaj-urosevac": "Knjiga na strani 156 pod potpisom „Uroševac“ prikazuje drugi spomenik od onog na našoj slici; nije utvrđeno koji je. https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=156",
+      "kosovske biste": "Knjiga ne dokazuje da biste i danas stoje."
+    }
+  },
+  {
+    "odluka": "slike-trajkovski-1986-dopuna-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Preostale fotografije iz priloga knjige za zapise bez slike.",
+    "ids": [
+      "bituse-kukja-na-partizanskata-pecatnica-goce-delcev",
+      "gevgelija-toplik-spomen-cesma",
+      "kratovo-lisec-spomen-cesma",
+      "tetovo-partizanski-grobista"
+    ],
+    "dokaz": {
+      "tetovo-partizanski-grobista": "Potpis ispod slike 46. https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf#page=114",
+      "gevgelija-toplik-spomen-cesma": "Potpis ispod slike 50. https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf#page=117",
+      "kratovo-lisec-spomen-cesma": "Potpis ispod slike 52. https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf#page=118",
+      "bituse-kukja-na-partizanskata-pecatnica-goce-delcev": "Potpis ispod slike 55. https://afterart.org/wp-content/uploads/2018/09/gjorg-trajkovski_pregled-na-spomenitsite-vo-sr-makedonija.pdf#page=120"
+    }
+  },
+  {
+    "odluka": "slika-zagreb-1981-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Fotografija iz popisa spomenika Zagreba za jedini zapis na mapi bez slike koji popis obuhvata.",
+    "ids": [
+      "zagreb-gajnice-zgrada-u-kojoj-je-zivio-i-radio-jos"
+    ],
+    "dokaz": {
+      "zagreb-gajnice-zgrada-u-kojoj-je-zivio-i-radio-jos": "Karton sa istom adresom, snimio I. Nikolić 1980. https://znaci.org/00003/679.pdf#page=157"
+    }
+  },
+  {
+    "odluka": "hvar-senj-polozaji-i-slike-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Iz članaka o Hvaru i Senju upisani opisi mesta i dve fotografije koje ranija obrada nije uzela.",
+    "ids": [
+      "brusje-spomenik-palim-borcima-nor-a",
+      "hvar-bista-oresta-zunkovica",
+      "jablanac-spomenik-palim-borcima",
+      "podbilo-spomen-kosturnica-64-partizana",
+      "rudina-spomenik-palim-borcima-nor-a",
+      "senj-bista-nede-knific",
+      "stari-grad-bista-pavla-vranjicana",
+      "stari-grad-spomen-kamen-nogometasima-nk-jadran",
+      "sveta-nedjelja-spomenik-palim-borcima",
+      "velebit-spomenik-nob",
+      "zavala-spomenik-palim-borcima"
+    ],
+    "dokaz": {
+      "rudina-spomenik-palim-borcima-nor-a": "https://hrcak.srce.hr/126460 (str. 30): raskršće Vele i Male Rudine; https://www.openstreetmap.org/node/1154261879 je jedino obeležje između ta dva zaseoka.",
+      "podbilo-spomen-kosturnica-64-partizana": "https://hrcak.srce.hr/clanak/201390: u sredini groblja; https://www.openstreetmap.org/way/403874200 je Groblje Podbilo.",
+      "sveta-nedjelja-spomenik-palim-borcima": "https://hrcak.srce.hr/126460",
+      "stari-grad-spomen-kamen-nogometasima-nk-jadran": "https://hrcak.srce.hr/126460; https://www.openstreetmap.org/way/88212956 je jedino nogometno igralište u mestu, ali nije potvrđeno da je isto kao 1979.",
+      "stari-grad-bista-pavla-vranjicana": "https://hrcak.srce.hr/126460; škola: https://www.openstreetmap.org/way/1074762831",
+      "zavala-spomenik-palim-borcima": "https://hrcak.srce.hr/126460",
+      "brusje-spomenik-palim-borcima-nor-a": "https://hrcak.srce.hr/126460",
+      "hvar-bista-oresta-zunkovica": "https://hrcak.srce.hr/126460",
+      "senj-bista-nede-knific": "https://hrcak.srce.hr/137716 Potpis ispod slike 152 i ime na postolju. https://hrcak.srce.hr/137716",
+      "velebit-spomenik-nob": "https://www.xiwl.com/w/index.php/Velebit_-_Spomenik_NOB",
+      "jablanac-spomenik-palim-borcima": "Potpis ispod slike 91. https://hrcak.srce.hr/clanak/201390"
+    },
+    "dilema": {
+      "jablanac-spomenik-palim-borcima": "Tekst članka navodi autora Ivana Tomljanovića, a potpis ispod slike Stjepana; zadržan je Ivan.",
+      "stari-grad-bista-pavla-vranjicana": "Ispred današnje škole OSM ima bistu Petra Hektorovića; nije potvrđeno da Vranjicanova još stoji.",
+      "jablanacki-alan-spomenik-palim-borcima": "Nije isti kao velebit-spomenik-nob: ovo je zid sa pločom iz 1951, a na Velebitu je platforma sa obeliskom iz 1981."
+    }
+  },
+  {
+    "odluka": "slike-lokalne-vikipedije-2-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Slike sa sr, sh i hr Vikipedije: jedan zapis dobio sliku, tri nova spomenika.",
+    "ids": [
+      "grbavce-spomenik-palim-borcima",
+      "sibenik-spomen-groblje-kvanj",
+      "barje-ciflik-spomen-cesma",
+      "podgorac-spomenik-zrtvama-fasizma"
+    ],
+    "dokaz": {
+      "grbavce-spomenik-palim-borcima": "Natpis na ploči: palim borcima u NOR-u 1941–1945, 18 imena i dve žrtve, 1963. https://sr.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D0%BE%D1%82%D0%B5%D0%BA%D0%B0:Spomenik_palim_borcima_u_II_svetskom_ratu_u_Grbav%C4%8Du.jpg",
+      "sibenik-spomen-groblje-kvanj": "https://sh.wikipedia.org/wiki/Ante_Despot (plato severnog dela gradskog groblja, po knjizi Spomenici revolucije, Šibenik 1980, str. 44); kvadratna građevina sa kupolom na satelitskom snimku, https://www.openstreetmap.org/way/1052194307",
+      "barje-ciflik-spomen-cesma": "Ploča sa crvenom zvezdom i imenima na slici. https://sr.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D0%BE%D1%82%D0%B5%D0%BA%D0%B0:%D0%A1%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD_%D1%87%D0%B5%D1%81%D0%BC%D0%B0_%D0%91%D0%B0%D1%80%D1%98%D0%B5_%D0%A7%D0%B8%D1%84%D0%BB%D0%B8%D0%BA.jpg",
+      "podgorac-spomenik-zrtvama-fasizma": "https://hr.wikipedia.org/wiki/Datoteka:Obilje%C5%BEje_%C5%BErtvama_fa%C5%A1izma.JPG (opis na bs Vikipediji: Podgorač, spomen-obilježje žrtvama fašizma, 2014); oznaka „Spomenik“ na Google mapama u istom parku, https://www.openstreetmap.org/way/1128131608"
+    },
+    "dilema": {
+      "sibenik-spomen-groblje-kvanj": "Članak navodi idejni projekat iz 1975. i spomenik NOB-u iz 1980; godina nije upisana. Raskrižje (sibenik-spomen-groblje-raskrizje) je drugo groblje; nije provereno da li su ostaci preneti na Kvanj.",
+      "gnjilane-bista-abdulaha-krasnice": "Slika biste Abdule Krašnice na sr Vikipediji ne kaže da li je iz Preševa ili Gnjilana, pa nije upisana."
+    }
+  },
+  {
+    "odluka": "slike-iz-clanaka-o-vajarima-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Iz članaka o 264 vajara na sr, sh i hr Vikipediji dodata dva spomenika koja nismo imali; ostale slike prikazuju spomenike koji već imaju sliku. Spomen-ploča Radi Trniću razdvojena od statue.",
+    "ids": [
+      "mokrin-spomenik-radi-trnicu",
+      "mokrin-spomen-ploca-radi-trnicu",
+      "rovinj-spomenik-antonu-buckovicu",
+      "podgorac-spomenik-zrtvama-fasizma"
+    ],
+    "dokaz": {
+      "mokrin-spomenik-radi-trnicu": "https://commons.wikimedia.org/wiki/File:Spomenik_Radi_Trnicu,_Mokrin,_rad_Aleksandra_Zarina.JPG (centar Mokrina, natpis „Народни херој Раде Трнић“)",
+      "mokrin-spomen-ploca-radi-trnicu": "Natpis na slici ploče: „U ovoj kući se rodio drug Trnić Rada“, 7. jul 1950, Savez boraca.",
+      "rovinj-spomenik-antonu-buckovicu": "https://hr.wikipedia.org/wiki/Datoteka:Spomenik_palom_borcu_u_Rovinju.JPG; natpis na postolju „Bučković Anton“, 1943; https://www.waymarking.com/waymarks/wm157RP_Buckovic_Anton_Rovinj_Croatia; tačka i naziv sa Google mapa",
+      "podgorac-spomenik-zrtvama-fasizma": "Velika samostalna skulptura, pa je vrsta spomenik."
+    },
+    "dilema": {
+      "mokrin-spomenik-radi-trnicu": "Tačno mesto nije potvrđeno; tačka je trg kod doma kulture. Autor i 1955. preneti su sa zapisa ploče: Zarin je potvrđen opisom slike, godina nije posebno proverena."
+    },
+    "pre": {
+      "mokrin-spomen-ploca-radi-trnicu": {
+        "autor": "Aleksandar Zarin",
+        "godina": "1955"
+      },
+      "podgorac-spomenik-zrtvama-fasizma": {
+        "vrsta": "spomen-obelezje"
+      }
+    }
   }
 ]

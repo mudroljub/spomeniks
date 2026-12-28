@@ -55,6 +55,8 @@ Istorijska uloga zgrade sama po sebi ne potvrđuje muzej, spomen-kuću ni spomen
 
 Ako tačka nije potvrđena, sačuvaj kandidata i razlog u radnom zapisu. Uklonjene objekte traži poslednje; i oni se upisuju kad je tačka poznata. Hrvatske kandidate proveri po postupku opstanka ispod; dozvoljeni obim ispisuje `python -I alati/red.py izvori --trazi opstan`.
 
+Koordinate iz spiskova kulturnih dobara na srpskoj Vikipediji i Wikidati mogu da promaše i oko dva kilometra: bez potvrde u OSM-u, na snimku ili u adresi su samo kandidat. Kad se dva nova izvora slažu, a naša tačka je drugde, proveri da li je spomenik premešten.
+
 ### Pre nego što zapis iz Hrvatske dobije tačku
 
 - Uporedi mesto i posvetu sa srušenima, miniranim i uklonjenim u `data/knjige/hrzenjak-2002.json` (`stanjeIzKnjige`), i pod nazivom opštine („Senj, Krasno“). Popisi iz 1970-ih ne govore da spomenik još stoji.

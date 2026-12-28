@@ -62,6 +62,11 @@ style.textContent = `
     padding: 0;
   }
 
+  .prazno {
+    margin: 0;
+    padding: 16px;
+  }
+
   li {
     border-bottom: 1px solid #eee;
   }
@@ -135,7 +140,12 @@ export default class Najblizi extends HTMLElement {
     this.panel.innerHTML = `<header><span>${t('uBlizini')} <small>${t('vazdusnom')}</small><small class="filteri" hidden> · ${t('filtriraniRezultati')}</small></span><button title="${t('zatvori')}">×</button></header>`
     this.panel.querySelector('button').addEventListener('click', () => this.panel.hidden = true)
     this.lista = document.createElement('ol')
-    this.panel.appendChild(this.lista)
+    this.prazno = document.createElement('p')
+    this.prazno.className = 'prazno'
+    this.prazno.setAttribute('role', 'status')
+    this.prazno.hidden = true
+    this.prazno.textContent = t('nemaPotvrdjenihLokacija')
+    this.panel.append(this.lista, this.prazno)
 
     this.attachShadow({mode: 'open'})
     this.shadowRoot.append(style, this.dugme, this.panel)
@@ -150,7 +160,7 @@ export default class Najblizi extends HTMLElement {
   }
 
   postavi(stavke, filtrirano = false) {
-    this.stavke = stavke
+    this.stavke = stavke.filter(({spomenik}) => !spomenik.priblizno && !spomenik.bezLokacije)
     this.panel.querySelector('.filteri').hidden = !filtrirano
     this.prikazi()
   }
@@ -171,6 +181,7 @@ export default class Najblizi extends HTMLElement {
       najblize.length = Math.min(najblize.length, brojNajblizih)
     }
     this.lista.replaceChildren(...najblize.map(({stavka, metara}) => this.praviRed(stavka, metara)))
+    this.prazno.hidden = najblize.length > 0
   }
 
   praviRed(stavka, metara) {

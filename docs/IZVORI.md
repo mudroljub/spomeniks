@@ -38,7 +38,7 @@ Preuzete knjige, registri i odgovori sajtova nisu deo projekta: služe tokom rad
 - Pregledane ID-jeve i odbijene kadrove preskočiti; ponavljanje ima smisla uz bolju fotografiju ili nov izvor. Dokazi su u [`fotografije.json`](../data/provere/fotografije.json) i [`wiki.json`](../data/provere/wiki.json).
 - Kad HTTPS link slike ne radi, probati izvorni HTTP. Datum objave nije datum snimanja.
 
-Red za fotografisanje ispisuje `python -I alati/red.py slike`: važniji spomenici bez slike i oni sa privremenom slikom koja čeka slobodnu zamenu. To je redosled rada za odobrene pakete, ne procena uspeha.
+Red za fotografisanje ispisuje `python -I alati/red.py slike`: važniji spomenici bez slike, na mapi i bez lokacije, i oni sa privremenom slikom koja čeka slobodnu zamenu. To je redosled rada za odobrene pakete, ne procena uspeha.
 
 - **Prvo zbirni prolaz:** iz novog izvora sa slikama izdvojiti sve kandidate, pa tek onda raditi redom. Postupak za Partisan Memorials Wiki je u [skilu žetve](../.claude/skills/spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-preuzimanje-i-uparivanje).
 - **Uklonjeni i oštećeni ostaju kandidati:** prihvatljiv je jasno označen istorijski snimak ili fotografija ostataka. Približna lokacija nije prepreka, ali se identitet slike potvrđuje zasebno.

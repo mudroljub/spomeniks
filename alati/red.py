@@ -22,7 +22,7 @@ SLUCAJEVI, EVIDENCIJA_IZVORA = 'data/provere/slucajevi.json', 'data/izvori/evide
 STATUSI = ('delimično', 'nije obrađeno', 'zatvoreno')
 VAZNOST = {'spomen-park': 8, 'muzej': 8, 'spomenik': 8, 'spomen-groblje': 7, 'statua': 7, 'reljef': 6, 'spomen-kuca': 5}
 VAZNOST_ISTAKNUTOG = 10
-DELA = {'spomenik', 'statua', 'reljef'}  # pojedinačna dela: za podatke i slike samo istaknuta, sa autorom ili sa člankom
+DELA = {'spomenik', 'statua', 'reljef'}  # pojedinačna dela: za podatke samo istaknuta, sa autorom ili sa člankom
 PRVI_ZA_LOCIRANJE = {'spomenik', 'statua'}
 STRUCNI_IZVORI = ('hrcak.srce.hr', 'academia.edu', 'registar.kulturnadobra.hr', 'eid.gov.si', 'uzkn.gov.mk', 'nasledje.gov.rs')
 IZVORI_SLIKA = ('spomenikdatabase.org', 'partizanstvo.si', 'commons.wikimedia.org')
@@ -51,7 +51,15 @@ def clanak(s):
 
 
 def vazan(s):
-    return bool(s.get('istaknut')) or s['vrsta'] in VAZNOST and (s['vrsta'] not in DELA or bool(autor(s) or clanak(s)))
+    return bool(s.get('istaknut')) or s['vrsta'] in VAZNOST
+
+
+def za_podatke(s):
+    return bool(s.get('istaknut')) or vazan(s) and (s['vrsta'] not in DELA or bool(autor(s) or clanak(s)))
+
+
+def grupa_vrste(s):
+    return 2 if s['vrsta'] == 'spomen-kuca' else 1  # spomen-kuća je manje važna od ostalih vrsta u redu
 
 
 def vaznost(s):
@@ -82,7 +90,7 @@ def trag_slike(s, izvor):
 def red_podataka(izvori):
     zabelezeno = beleske('podaci')
     for s in ucitaj_bazu():
-        if not vazan(s): continue
+        if not za_podatke(s): continue
         polja = [p for p in nedostaje(s) if p not in zabelezeno.get(s['id'], {}).get('polja', ())]
         if polja:
             bodovi = (5 * vaznost(s) + 6 * trag_podatka(s, polja, izvori(s))
@@ -96,23 +104,28 @@ def red_slika(izvori):
         potpis = zabelezeno.get(s['id'], {}).get('privremena')
         return potpis and s.get('slikaPotpis') == potpis
 
-    kandidati = [s for s in ucitaj_bazu() if privremena(s) or not s.get('slika') and vazan(s) and 'uslov' not in zabelezeno.get(s['id'], {})]
+    def trazi_sliku(s):
+        return not s.get('slika') and vazan(s) and 'uslov' not in zabelezeno.get(s['id'], {})
+
+    kandidati = [s for s in ucitaj_bazu() + ucitaj_bez_lokacije() if privremena(s) or trazi_sliku(s)]
     provere = evidencija({s['id'] for s in kandidati})
     for s in kandidati:
         osnov = 4 if s.get('istaknut') else 3 if autor(s) else 2
+        grupa = 0 if s.get('istaknut') else grupa_vrste(s)
+        tacna = 'koordinate' in s and not s.get('priblizno')
         trazeno = any(p.startswith('fotografije.json#') for p in provere[s['id']])
-        bodovi = (3 * osnov + 3 * trag_slike(s, izvori(s)) + 2 * (not s.get('priblizno')) - 2 * trazeno
+        bodovi = (3 * osnov + 3 * trag_slike(s, izvori(s)) + 2 * tacna - 2 * trazeno
                   - (s.get('stanje') in ('uklonjen', 'rusevine')))
-        yield (-bodovi, -osnov), s, ['slobodna slika' if privremena(s) else 'slika']
+        yield (grupa, -bodovi, -osnov), s, ['slobodna slika' if privremena(s) else 'slika']
 
 
 def red_lokacija(izvori):
     zabelezeno = beleske('lokacije')
     for skup, zapisi in (('približna tačka', [s for s in ucitaj_bazu() if s.get('priblizno')]), ('bez lokacije', ucitaj_bez_lokacije())):
         for s in zapisi:
-            if not (s.get('istaknut') or s['vrsta'] in VAZNOST): continue
+            if not vazan(s): continue
             b = zabelezeno.get(s['id'])
-            yield (s['vrsta'] not in PRVI_ZA_LOCIRANJE, SANSE.index(b['sansa'] if b else 'nije procenjena'), not b, -vaznost(s)), s, [skup]
+            yield (0 if s['vrsta'] in PRVI_ZA_LOCIRANJE else grupa_vrste(s), SANSE.index(b['sansa'] if b else 'nije procenjena'), not b, -vaznost(s)), s, [skup]
 
 
 def evidencija(ids):

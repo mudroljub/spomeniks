@@ -6,10 +6,11 @@ import VisestrukiIzbor from './VisestrukiIzbor.js'
 
 /** Izbor vrsta spomenika, isti u filterima i turama. */
 export default class IzborVrsta extends VisestrukiIzbor {
-  constructor() {
+  constructor(zaMapu = false) {
     super({
-      naziv: t('vrste'),
+      naziv: t(zaMapu ? 'grupaVrste' : 'vrste'),
       prazno: t('nijednaVrsta'),
+      sazetakSvih: zaMapu ? t('sveVrste') : undefined,
       grupe: [{opcije: nivoiVaznosti.map(vrsta => ({kljuc: vrsta, naziv: t(vrsta), znak: znakVrste(vrsta, 0.6)}))}],
     })
   }

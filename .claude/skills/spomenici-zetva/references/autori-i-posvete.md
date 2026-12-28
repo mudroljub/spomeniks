@@ -24,6 +24,7 @@ Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--b
 
 - Članak o autoru traži na sh, hr, sr (ćirilicom), sl, mk i en Wikipediji, zbirno po 50 naslova (`titles=`, pa `pageprops` za Q-id). Prihvati ga samo ako je na Wikidati P31 = Q5 i P106 umetnik, vajar ili arhitekta. Ranija skripta za ovo (`autori_wiki.py`) nije sačuvana, pa se postupak piše iznova.
 
+- **Sajt zaostavštine ili katalog izložbe vajara** daje spisak dela na javnim mestima sa godinama. Jednim prolazom uporedi ceo spisak sa svim našim zapisima tog autora i svim zapisima u tim mestima (mapa, spisak bez lokacije i arhiva): spomenik bez autora u istom mestu često je baš to delo, što potvrđuje natpis ili oblik na fotografiji. Katalog je dokaz za autora i godinu; kad se godina razlikuje od našeg izvora, stara ostaje, a razlika ide u `dilema`. Primer: [Atelje Soldatović](https://jovan.soldatovic.org/u-slobodnom-prostoru/). WordPress sajt čitaj ceo odjednom preko `/wp-json/wp/v2/pages?per_page=100` i `posts`.
 - Dela autora na Wikidati traži preko P170/P84 sa koordinatama, a spiskove dela iz članaka preuzimaj zbirno po jeziku. Poznato ime autora u opisu ne dokazuje autorstvo svakog dela u parku.
 - Slovenački padežni oblik u opisu sa rečima „delo“, „avtor“, „kipar“ ili „arhitekt“ koristi kao kandidata; potvrdi osobu i konkretno delo pre upisa.
 - Park ima autora samo kada su sva dela u njemu jednog autora. Razlikuj autora celine i autora pojedinačnog spomenika; pojedinačna dela odvajaj tek kada su identitet i lokacija potvrđeni.
