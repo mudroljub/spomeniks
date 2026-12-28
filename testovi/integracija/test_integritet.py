@@ -9,6 +9,7 @@ import unittest
 
 ALAT = Path(__file__).resolve().parents[2] / 'alati' / 'integritet.py'
 sys.path.insert(0, str(ALAT.parent))
+from bodovanje import oceni  # noqa: E402
 from zapis import u_istaknutima  # noqa: E402
 
 
@@ -27,6 +28,8 @@ class IntegritetTest(unittest.TestCase):
                 (koren / f).mkdir(parents=True)
             slike = koren / 'slike/spomenici'
             # zapis ide u fajl po pravilu iz zapis.py; bez razvrstavanja svi idu u istaknute, da se proveri greska
+            # izvedeno polje upisuju funkcije za čuvanje; zadata vrednost ostaje, da se proveri greška
+            zapisi, bez_lokacije = ([{**oceni(s), **s} for s in spisak or []] for spisak in (zapisi, bez_lokacije))
             istaknuti = [s for s in zapisi if u_istaknutima(s) or not razvrstaj]
             ostali = [s for s in zapisi if s not in istaknuti]
             for ime, podaci in [('spomenici-istaknuti', istaknuti), ('spomenici-ostali', ostali), ('ture', []), ('autori', {}), ('posvete', posvete or {}),
@@ -47,6 +50,16 @@ class IntegritetTest(unittest.TestCase):
         r = self.proveri([{**spomenik('test'), 'vrsta': 'greska'}])
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('nepoznata vrsta', r.stdout)
+
+    def test_ocena_i_oznaka_vredi_spolja(self):
+        for izmena, poruka in (({'ocena': 15}, 'ocena se ne slaze'), ({'vrediSpolja': True}, 'vrediSpolja ide samo'),
+                               ({'stanje': 'zatvoren', 'vrediSpolja': False}, 'vrediSpolja ide samo')):
+            with self.subTest(izmena=izmena):
+                r = self.proveri([{**spomenik('test'), **izmena}])
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn(poruka, r.stdout)
+        r = self.proveri([{**spomenik('test'), 'stanje': 'zatvoren', 'vrediSpolja': True}])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_wiki_van_vikipedije(self):
         r = self.proveri([{**spomenik('test'), 'wiki': 'https://example.com/spomenik'}])

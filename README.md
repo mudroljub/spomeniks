@@ -15,8 +15,6 @@ npm start     # bez automatskog osvežavanja, http://localhost:8000
 
 ## TODO
 
-- pokušaj lociranje http://localhost:8000/#berilje-bista-ratka-pavlovica-cicka
-
 PRED OBJAVLJIVANJE
 - ručno postaviti `devMode` na `false`, pokrenuti `node alati/otisak.mjs` i proveriti rad bez interneta pre objave na GitHub Pages-u
 

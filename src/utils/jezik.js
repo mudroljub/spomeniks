@@ -118,6 +118,7 @@ const tekstovi = {
   nemaDelaAutora: {sh: 'Za ovog autora nema evidentiranih spomenika.', en: 'There are no monuments recorded for this artist.'},
   posveta: {sh: 'Posvećeno', en: 'Dedicated to'},
   natpis: {sh: 'Natpis', en: 'Inscription'},
+  natpisNedostupan: {sh: 'Natpis nije učitan. Proveri internet i otvori ga ponovo.', en: 'Inscription not loaded. Check your connection and open it again.'},
   sviAutori: {sh: 'Svi autori', en: 'All artists'},
   ponistiAutora: {sh: 'Poništi izbor autora', en: 'Clear artist selection'},
   traziAutora: {sh: 'Traži autora', en: 'Find an artist'},

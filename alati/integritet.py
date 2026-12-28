@@ -1,7 +1,8 @@
 import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from red import BELESKE, EVIDENCIJA_IZVORA, SLUCAJEVI, STATUSI
-from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, u_istaknutima, ucitaj_arhivu, ucitaj_mapu
+from bodovanje import oceni
+from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, u_istaknutima, ucitaj_arhivu, ucitaj_mapu
 sys.stdout.reconfigure(encoding='utf-8')
 istaknuti, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
 d = istaknuti + ostali
@@ -213,6 +214,8 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # bista u parku pored spomenika, odluke.json#biste-van-bih-slike-2026-12-28
+    ('risan', 'risan-bista-nikole-djurkovica-i-save-ilica'),
     # odluke.json#lociranje-po-fotografijama-i-ustanovama-2026-12-26
     ['taskovici-bista-dusana-taskovica-srecka', 'taskovici-bista-videna-taskovica-mrguda', 'taskovici-spomenik-palim-borcima'],
     ['secanj-bista-mire-popare', 'secanj-bista-vlade-tomanovica', 'secanj-spomenik-palim-1941-1945'],
@@ -438,6 +441,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('trebinje', 'trebinje-bista-asima-zubcevica', 'trebinje-bista-ilije-babica', 'trebinje-bista-ljube-miljanovica', 'trebinje-bista-manojla-benderaca-maje', 'trebinje-bista-milana-zecara', 'trebinje-bista-nikole-ljubibratica', 'trebinje-bista-radovana-sakotica', 'trebinje-bista-riste-vrece', 'trebinje-bista-vase-miskina-crnog'),
     ('kriva-palanka-spomenik-vera-jocik', 'kriva-planaka'),
     ('srebrenik', 'srebrenik-bista-ivana-markovica-irca'),
+    ('srebrenik', 'srebrenik-bista-josipa-broza-tita'),
+    ('srebrenik-bista-ivana-markovica-irca', 'srebrenik-bista-josipa-broza-tita'),
     ('sjenica', 'sjenica-bista-jezdimira-lovica'),
     ('bela-palanka-bista-jovana-mitica-djordja', 'bela-palanka-bista-konrada-zilnika-slobodana', 'bela-palanka-bista-ljubomira-zivkovica-spanca', 'bela-palanka-park-heroja'),
     ('zvornik-skulptura-narodnog-heroja-filipa-kljajica', 'zvornik-spomen-kosturnica'),
@@ -521,6 +526,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('gracanica', 'gracanica-bista-josipa-broza-tita'),
     ('bukvik-gornji-spomenik-xvi-muslimanske-brigade', 'bukvik-spomenik-na-mjestu-strijeljanja-partizanski'),
     ('razljevo-spomen-ploca-palim-borcima', 'razljevo-spomen-ploca-vi-istocnobosanskoj-brigadi'),
+    # Spomenik usred malog groblja, odluke.json#flickr-knoki-prve-slike-2026-12-28
+    ('dobrljin-partizansko-groblje', 'dobrljin-spomenik-palim-borcima-i-zrtvama-fasistic'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 cir = re.compile('[Ѐ-ӿ]')
@@ -706,6 +713,10 @@ for i, provere in json.load(open(PROVERE_SPOMENIKA, encoding='utf8')).items():
                 or not all(isinstance(v, str) and v.strip() for v in provera.values())):
             greske['neispravna izdvojena provera'].append((i, polje))
 izvori_stanja = json.load(open(IZVORI_STANJA, encoding='utf8'))
+izvori = json.load(open(IZVORI, encoding='utf8')) if os.path.exists(IZVORI) else {}
+for s in d + bez:
+    if 'vrediSpolja' in s and (s['vrediSpolja'] is not True or s.get('stanje') != 'zatvoren'): greske['vrediSpolja ide samo uz stanje zatvoren'].append(s.get('id'))
+    if not oceni(s, izvori.get(s.get('id'), '')).items() <= s.items(): greske['ocena se ne slaze sa bodovanjem (python -I alati/bodovanje.py)'].append(s.get('id'))
 for s in d:
     if s.get('stanjeGodina') != godina_starog_stanja(s, izvori_stanja): greske['stanjeGodina se ne slaze sa izvorom stanja (sacuvaj_bazu)'].append(s['id'])
 for i, izvor_stanja in izvori_stanja.items():

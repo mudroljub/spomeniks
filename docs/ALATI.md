@@ -2,8 +2,6 @@
 
 Pokreću se iz korena repozitorijuma: Python sa `python -I alati/<alat>.py`, a Node sa `node alati/<alat>.mjs`.
 
-Alati koji uvoze `zapis.py` takođe zahtevaju `node` na PATH-u: pri učitavanju preuzimaju gotov izračun zumova iz `src/utils/vaznost.js`, istog modula koji koristi aplikacija.
-
 | Alat | Namena |
 |---|---|
 | `integritet.py` | Provera spomenika na mapi (oba fajla, i da je svaki zapis u pravom): polja, pismo, slike, duplikati na manje od 30 m; i spiska bez lokacije: jedinstveni ID-jevi u oba spiska i veze iz knjiga i izveštaja koje se razrešavaju. Pokreće se posle svake izmene podataka. |
@@ -13,6 +11,7 @@ Alati koji uvoze `zapis.py` takođe zahtevaju `node` na PATH-u: pri učitavanju 
 | `red.py autori` | Autori po broju dela, sa spiskom dela bez fotografije; `--trazi` za jednog autora. Plan potrage je u `red.py izvori --trazi "glavnih autora"`. |
 | `red.py slucajevi\|izvori` | Sporni identiteti i otvorena pitanja iz `data/provere/slucajevi.json`, odnosno obrađenost izvora iz `data/izvori/evidencija.json`; `--trazi` filtrira po mestu, ID-ju ili reči. Pravila su u [skilu za lociranje](../.claude/skills/spomenici-zetva/references/lociranje-i-stanje.md#sporni-identiteti) i [IZVORI.md](IZVORI.md#održavanje-evidencije). |
 | `zapis.py` | Čitanje i upis podataka, zajednički za sve alate: `ucitaj_bazu` i `sacuvaj_bazu` za spomenike na mapi (raspoređuje ih u `data/spomenici-istaknuti.json` i `data/spomenici-ostali.json`), `sacuvaj_bez_lokacije`, `ucitaj_arhivu` i `sacuvaj_arhivu` za `data/van-mape/arhiva.json` (zapisi koje aplikacija ne prikazuje), redosled polja (`poredaj`); polje `izvor` premeštaju u `data/izvori/izvori.json`. U Node-u isto čita `baza.mjs`. |
+| `bodovanje.py` | Ocena spomenika za redosled i zum na mapi (polja `ocena` i `prednost`), koju `zapis.py` računa pri svakom čuvanju. Pokreće se samo posle promene merila, da ponovo oceni sve; pravila su u [BODOVANJE.md](BODOVANJE.md). |
 | `commons_dodaj.py <spisak.json> <fajlovi.json>` | Dodaje spomenike ili fotografije sa Commons-a: preuzima sliku, pravi webp, potpis i mesto iz najbližeg naselja. |
 | `slobodne_slike.py skupi\|upari\|novi\|pregled\|upisi <skup.json> …` | Slobodne slike za spomenike koji ih nemaju: skuplja Commons kategorije i pretrage, uparuje ih sa zapisima, ispisuje slike spomenika koje nemamo, pravi montažu i upisuje izabrane sa potpisom, linkom i dokazom. Postupak je u [skilu za slobodne slike](../.claude/skills/spomenici-slike/SKILL.md). |
 | `flickr.mjs <skup.json> trazi\|grupa\|foto …` | Dodaje Flickr slike u isti skup, kroz Chrome bez prozora: pretraga slobodnih licenci, grupa ili licenca, datum i tačka izabranih fotografija. |

@@ -31,9 +31,9 @@ Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](referenc
 | **Commons** | najviše slika, uz autora, licencu i često GPS; ima i arhivu ugašenog Panoramija |
 | **Partizanstvo** | najviše slika posle Commons-a, za Sloveniju i Hrvatsku, CC BY 4.0; [galerija preko API-ja](../spomenici-zetva/references/pretrage-i-fotografije.md#partizanstvo-zbirni-sloj-pa-pojedinačni-opis) |
 | **Flickr** | malo slika, ali spomenika kojih drugde nema, posebno sa ostrva i iz manjih mesta |
-| **Partisan Memorials Wiki** | BiH, uz [proveru porekla slike](../spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-preuzimanje-i-uparivanje) |
+| **Partisan Memorials Wiki** | BiH; za biste kreni od strane grada, koja imenuje svaku bistu i vodi na objave sa slikom; slike autora Knoken često su i na Flickr-u, pod imenom Knöki, sa licencom; uz [proveru porekla slike](../spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-preuzimanje-i-uparivanje) |
 | **Spomeniki blog**, **spomenicinob.info**, blogovi na Blogspot-u, Wikiloc | bez slobodne licence, 400 px |
-| **Lokalni i stručni sajtovi** | subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare |
+| **Lokalni i stručni sajtovi** | subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH) |
 | **Stare knjige i katalozi** | spomenici kojih na mreži nema i izgled pre rušenja |
 
 Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Commons-u i Flickr-u.
@@ -70,7 +70,7 @@ Nalazi fajlove van kategorija. Ćirilica i latinica su odvojeni upiti, kao i pad
 
 - `intitle:spomenik intitle:borcima`, `intitle:spomenik intitle:NOB`, `intitle:spomenik intitle:padlim`, `intitle:споменик intitle:НОБ`, `intitle:споменик intitle:борцима`, `intitle:споменик intitle:паднатите`;
 - `intitle:"narodnog heroja"`, `intitle:"народном хероју"`, `intitle:"narodni heroj"`;
-- Panoramio: `intitle:panoramio intitle:spomenik`; naslov je često pogrešan ili opšti, a GPS ima većina;
+- Panoramio: `intitle:panoramio intitle:spomenik`; naslov je često pogrešan ili opšti, a GPS ima većina. Autora slike koje nema na Commons-u daje arhiva: `https://web.archive.org/web/2016id_/http://www.panoramio.com/photo/<broj>`, polje `rel="author"`; broj slike na mapio.net je isti;
 - `intitle:bust Serbia`; za druge države ne daje skoro ništa. Samo `intitle:bista` ne pokreći: vraća hiljade stranih fajlova;
 - Slovenija: `intitle:"doprsni kip"`, a po EŠD-u `hastemplate:"Cultural Heritage Slovenia" insource:/Heritage Slovenia\|(id1|id2|…)\}/`. EŠD je veza ka kandidatu, ne potvrda da slika prikazuje pravo delo;
 - oblast bez kategorije: `deepcat:"World War II memorials in Slovenia"` sa `nearcoord:30km,lat,lng` i rečima za NOB. Mreža krugova troši manje upita nego spomenik po spomenik. Geosearch i `prop=coordinates` nalaze samo manji deo i nisu glavni put.
@@ -92,8 +92,11 @@ Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-
 
 - `trazi` čita Flickr-ovu pretragu sa filterom slobodnih licenci, bez naloga i ključa. Korisno: `antifašistički spomenik`, `spomenik palim borcima`, `partisan memorial <ostrvo ili oblast>`, `spomenik ww2 yugoslavia`.
 - `grupa 907256@N24` lista grupu posvećenu partizanskim spomenicima, bez obzira na licencu.
-- Kad slika odgovara, pogledaj i ostale slike istog autora (`autor <ime iz adrese>`): `tomislavmedak` (Dugi otok i okolna ostrva), `dfsmith` (Lastovo), `70619264@N00` (Varvarin).
-- Slika bez slobodne licence dobija potpis „Autor, Flickr“ i dolazi u obzir samo kad slobodne nema.
+- **Autor pre mesta.** Kad slika odgovara, pregledaj sve spomenike istog autora (`autor <ime iz adrese>`): ko snima jednu oblast, ima i one kojih drugde nema, često sa natpisom, vajarom i godinom. Upiti „<mesto> spomenik“ skoro uvek vraćaju nulu. Pregledani profili su u evidenciji izvora.
+- Naslove i opise za sve licence, bez pregledača, daje strana `https://www.flickr.com/search/?text=<upit>&page=<n>`, a za jednog autora uz `&user_id=<NSID>`: u HTML-u je `modelExport` sa po 25 slika. Između strana pauza 2 s. Tačka i datum snimka su u HTML-u strane fotografije (`latitude`, `dateTaken`).
+- Za već poznate ID-jeve ne otvaraj strane: `https://www.flickr.com/services/oembed/?format=json&url=<strana fotografije>` jednim lakim zahtevom, bez ključa, daje naslov, autora, licencu i sliku širine 1024 px. Datum i tačku daje samo `foto`.
+- Naziv mesta u naslovu ume da bude pogrešan ili tuđ (`Mazera` je Mareza, `Perucice` su Pečurice, `Polaca` je naš Kijevo). Pre novog zapisa pretraži bazu po okolini i po natpisu, ne samo po imenu.
+- Za fotografiju bez slobodne licence važi [izuzetak za Flickr](references/pravila-za-fotografije.md#izbor-i-upis).
 
 ## Stare knjige
 
@@ -115,6 +118,15 @@ Za spomenik bez slike kome znamo autora:
 - **Katalog izložbe i sajt vajara**: prikazuju i spomenike kojih više nema i one bez ijedne slike na mreži.
 
 Pretraga Flickr-a i opšta pretraga mreže po imenu vajara nisu dale slike.
+
+## Zgrade i reljefi
+
+Za `muzej`, `spomen-kuca` i `reljef` slika se retko vodi pod imenom spomenika:
+
+- Traži po mestu i zgradi, a ne po spomeniku: članak o događaju ili jedinici na bs, sh i sr Vikipediji, Commons fajlove čiji naziv počinje imenom mesta, reportažu o selu i današnji naziv zgrade (škola, dom, hotel).
+- Opšta pretraga po imenu heroja vraća imenjake i oglase za nekretnine. Posle jednog praznog upita pređi na sledeći zapis.
+- Zgrada je dobra slika samo kad je ona sama spomenik ili je u njoj bio muzej. Za reljef mora da se vidi reljef; fasada, prazno polje ili nečitka ploča nisu dovoljni.
+- Reljefi u zgradama (škole, fakulteti, policija) skoro nikad nemaju sliku na mreži, pa ih ostavi za kraj.
 
 ## Pauze i greške
 

@@ -1,39 +1,53 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
-import {zumVrste, zumPoVaznosti, vaznostVrste, nivoiVaznosti, prioritetPrikaza, najmanjiZum} from '../../src/utils/vaznost.js'
+import {najmanjiZum, poOceni, prioritetPrikaza, slojSpomenika} from '../../src/utils/vaznost.js'
 
-test('izvorna važnost počinje od jedan i daje jedinstvene uzastopne prioritete', () => {
-  assert.equal(vaznostVrste.istaknut, 1)
-  assert.deepEqual(nivoiVaznosti.map(v => vaznostVrste[v]), Array.from({length: nivoiVaznosti.length}, (_, i) => i + 1))
+const spomenik = (id, ocena, ostalo = {}) => ({id, ocena, prednost: 0, ...ostalo})
+const redosled = spomenici => [...spomenici].sort(poOceni).map(s => s.id)
+const najvecaOcena = 12, najvecaPrednost = 191
+
+test('viša ocena ide prva i nikad se ne pojavljuje kasnije od niže', () => {
+  const poOcenama = Array.from({length: najvecaOcena + 1}, (_, i) => spomenik(`s-${i}`, najvecaOcena - i))
+  assert.deepEqual(redosled([...poOcenama].reverse()), poOcenama.map(s => s.id))
+  for (const [i, s] of poOcenama.slice(1).entries()) assert.ok(najmanjiZum(poOcenama[i]) <= najmanjiZum(s))
+  assert.deepEqual([12, 9, 8, 7, 6, 5, 4, 0].map(ocena => najmanjiZum(spomenik('a', ocena))), [8, 8, 9, 9, 11, 12, 14, 14])
 })
 
-test('spomenik bez precizne lokacije pojavljuje se sa svojom vrstom, ali ustupa mesto svim preciznim', () => {
-  const precizni = nivoiVaznosti.map(v => ({vrsta: v === 'istaknut' ? 'spomenik' : v, istaknut: v === 'istaknut'}))
-  for (const s of precizni) {
-    const priblizan = {...s, priblizno: true}
-    assert.equal(najmanjiZum(priblizan), najmanjiZum(s))
-    assert.equal(najmanjiZum({...priblizan, bezLokacije: true}), najmanjiZum(s))
-    assert.ok(precizni.every(precizan => prioritetPrikaza(priblizan) > prioritetPrikaza(precizan)))
-  }
+test('među jednako ocenjenima odlučuje prednost, pa ID, ali prednost ne nadjačava ocenu', () => {
+  assert.deepEqual(redosled([spomenik('a', 7), spomenik('c', 7, {prednost: 5}), spomenik('b', 7)]), ['c', 'a', 'b'])
+  assert.deepEqual(redosled([spomenik('a', 7, {prednost: najvecaPrednost}), spomenik('b', 8)]), ['b', 'a'])
 })
 
-test('sama promena važnosti određuje redosled, slojeve i zum, uključujući jedanaesti nivo', async () => {
-  const redosled = ['istaknut', ...Object.keys(zumVrste).reverse(), 'probna-vrsta']
-  const konfiguracija = Object.fromEntries(redosled.map((v, i) => [v, i + 1]).reverse())
-  const kod = readFileSync(new URL('../../src/utils/vaznost.js', import.meta.url), 'utf8')
-    .replace(/export const vaznostVrste = \{[^}]*\}/u, `export const vaznostVrste = ${JSON.stringify(konfiguracija)}`)
-  const m = await import(`data:text/javascript;base64,${Buffer.from(kod).toString('base64')}`)
-  assert.deepEqual(m.nivoiVaznosti, redosled)
-  for (const [i, vrsta] of redosled.entries()) {
-    const s = {vrsta: vrsta === 'istaknut' ? 'spomenik' : vrsta, istaknut: vrsta === 'istaknut'}
-    assert.equal(m.vaznostSpomenika(s), i + 1)
-    assert.equal(m.slojSpomenika(s), (redosled.length - 1 - i) * 1000)
-    const zum = zumPoVaznosti[Math.min(i + 1, Math.max(...Object.keys(zumPoVaznosti).map(Number)))]
-    assert.equal(m.najmanjiZum(s), zum)
-    if (!s.istaknut) assert.equal(m.zumVrste[vrsta], zum)
-    assert.ok(m.slojSpomenika({...s, priblizno: true}) < m.slojSpomenika(s))
+test('istaknuti su prvi i na početnoj mapi, osim kad nemaju šta da se vidi', () => {
+  const istaknut = spomenik('istaknut', 10, {istaknut: true})
+  const najbolji = spomenik('najbolji', najvecaOcena, {prednost: najvecaPrednost})
+  const uklonjen = spomenik('uklonjen', 0, {istaknut: true, prednost: najvecaPrednost})
+  const ploca = spomenik('ploca', 1)
+  assert.deepEqual(redosled([uklonjen, ploca, najbolji, istaknut]), ['istaknut', 'najbolji', 'ploca', 'uklonjen'])
+  assert.equal(najmanjiZum(istaknut), 0)
+  assert.ok(najmanjiZum(najbolji) > 0)
+  assert.equal(najmanjiZum(uklonjen), 14)
+})
+
+test('obična spomen-ploča čeka zum 14, a značajna se vidi po oceni', () => {
+  const zumovi = vrsta => [4, 5, 6, 7].map(ocena => najmanjiZum(spomenik('a', ocena, {vrsta})))
+  assert.deepEqual(zumovi('spomen-ploca'), [14, 14, 11, 9])
+  assert.deepEqual(zumovi('spomen-obelezje'), [14, 12, 11, 9])
+})
+
+test('približna lokacija je već u oceni, a spomenik sa poznatim samo naseljem dolazi posle svih', () => {
+  const priblizan = spomenik('priblizan', 9, {priblizno: true})
+  assert.deepEqual(redosled([spomenik('tacan', 8), priblizan]), ['priblizan', 'tacan'])
+  for (const ocena of [9, 5, 4, 3]) {
+    const tacan = spomenik('a', ocena)
+    assert.equal(najmanjiZum({...tacan, priblizno: true}), najmanjiZum(tacan))
   }
-  assert.equal(m.zumVrste['spomen-ploca'], 8)
-  assert.equal(m.zumVrste['spomen-park'], 14)
+  const samoNaselje = spomenik('naselje', najvecaOcena, {priblizno: true, bezLokacije: true, istaknut: true, prednost: najvecaPrednost})
+  assert.ok(prioritetPrikaza(samoNaselje) < prioritetPrikaza(spomenik('uklonjen', 0)))
+})
+
+test('ikonice se slažu po važnosti, približne ispod svih tačnih, a nijedna iznad izabrane', () => {
+  assert.ok(slojSpomenika(spomenik('a', 8)) > slojSpomenika(spomenik('b', 7, {prednost: najvecaPrednost})))
+  assert.ok(slojSpomenika(spomenik('a', najvecaOcena, {priblizno: true})) < slojSpomenika(spomenik('b', 0)))
+  assert.ok(slojSpomenika(spomenik('a', najvecaOcena, {istaknut: true, prednost: najvecaPrednost})) < 17000)
 })

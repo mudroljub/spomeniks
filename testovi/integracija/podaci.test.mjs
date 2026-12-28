@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {existsSync, readFileSync} from 'node:fs'
 import {jeClanak, clanakSpomenika} from '../../src/utils/clanci.js'
 import {sastaviTure} from '../../src/utils/ture.js'
-import {zumVrste, pocetneVrsteTura} from '../../src/utils/vaznost.js'
+import {vrstePoVaznosti, pocetneVrsteTura} from '../../src/utils/vaznost.js'
 import {izgledMarkera} from '../../src/utils/ikonice.js'
 import {naziviStanja} from '../../src/utils/helpers.js'
 import {nazivDrzave} from '../../src/utils/jezik.js'
@@ -39,11 +39,11 @@ test('svaka tura ima stanice pri početnom izboru vrsta, a njen članak je pravi
   }
 })
 
-test('svaka vrsta i stanje iz podataka imaju sliku markera, zum i naziv', () => {
+test('svaka vrsta i stanje iz podataka imaju sliku markera, mesto u redosledu i naziv', () => {
   const kombinacije = new Set(baza.map(s => `${s.vrsta}|${s.stanje ?? ''}`))
   for (const kombinacija of kombinacije) {
     const [vrsta, stanje] = kombinacija.split('|')
-    assert.ok(vrsta in zumVrste, `vrsta bez zuma: ${vrsta}`)
+    assert.ok(vrstePoVaznosti.includes(vrsta), `vrsta bez mesta u redosledu: ${vrsta}`)
     if (stanje) assert.ok(naziviStanja[stanje], `stanje bez naziva: ${stanje}`)
     const {slika} = izgledMarkera({vrsta, stanje: stanje || undefined})
     assert.ok(existsSync(new URL(slika, koren)), `nema slike markera: ${slika}`)

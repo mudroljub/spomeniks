@@ -5,43 +5,18 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-import re
 import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'alati'))
 import zapis
+from bodovanje import oceni
 
 
-FAJLOVI_PODATAKA = ('ISTAKNUTI', 'OSTALI', 'BEZ_LOKACIJE', 'ARHIVA', 'IZVORI', 'IZVORI_STANJA', 'PROVERE_SPOMENIKA', 'PREVODI_EN', 'DETALJI')
+FAJLOVI_PODATAKA = ('ISTAKNUTI', 'OSTALI', 'BEZ_LOKACIJE', 'ARHIVA', 'IZVORI', 'IZVORI_STANJA', 'PROVERE_SPOMENIKA', 'PREVODI_EN', 'DETALJI', 'NATPISI')
 
 
 class ZapisTest(unittest.TestCase):
-    def test_promena_vaznosti_menja_zum_i_podelu_fajlova(self):
-        put = Path(zapis.__file__).resolve().parent.parent / 'src' / 'utils' / 'vaznost.js'
-        kod = put.read_text(encoding='utf-8')
-        prioritet_groblja = re.search(r'groblje:\s*(\d+)', kod).group(1)
-        kod = re.sub(r"('spomen-park':\s*)2\b", lambda m: m[1] + prioritet_groblja, kod)
-        kod = re.sub(r'(groblje:\s*)\d+\b', r'\g<1>2', kod)
-        modul = self.folder / 'prioriteti.mjs'
-        modul.write_text(kod, encoding='utf-8')
-        zumovi = zapis._ucitaj_zumove(modul)
-        self.assertEqual(zumovi['groblje'], 8)
-        self.assertEqual(zumovi['spomen-park'], 12)
-        # granica prvog fajla je posebno podesavanje; ovde se proverava samo da je prate zumovi vrsta
-        with patch.object(zapis, 'ZUM_VRSTE', zumovi), patch.object(zapis, 'ZUM_ISTAKNUTIH', 9):
-            self.assertTrue(zapis.u_istaknutima({'vrsta': 'groblje'}))
-            self.assertFalse(zapis.u_istaknutima({'vrsta': 'spomen-park'}))
-            self.assertTrue(zapis.u_istaknutima({'vrsta': 'spomen-park', 'istaknut': True}))
-
-    def test_formatiranje_js_konfiguracije_ne_menja_zumove(self):
-        put = Path(zapis.__file__).resolve().parent.parent / 'src' / 'utils' / 'vaznost.js'
-        kod = put.read_text(encoding='utf-8').replace("'", '"')
-        kod = kod.replace('export const vaznostVrste = {', 'export const vaznostVrste =\n{')
-        modul = self.folder / 'dvostruki-navodnici.mjs'
-        modul.write_text(kod, encoding='utf-8')
-        self.assertEqual(zapis._ucitaj_zumove(modul), zapis.ZUM_VRSTE)
-
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -127,17 +102,17 @@ class ZapisTest(unittest.TestCase):
             self.assertNotIn('proveraLokacije', bez[0])
             zapis.sacuvaj_bazu(bez)
             zapis.sacuvaj_bez_lokacije([])
-            self.assertEqual(zapis.ucitaj_bazu(), [{'id': 'a', 'vrsta': 'spomenik'}])
+            self.assertEqual(zapis.ucitaj_bazu(), [{'id': 'a', 'vrsta': 'spomenik', 'ocena': 4, 'prednost': 24}])
             self.assertEqual(json.loads(Path(zapis.PROVERE_SPOMENIKA).read_bytes()),
                              {'a': {'proveraLokacije': provera}})
 
     def test_detalji_i_engleski_naziv_su_u_zasebnim_fajlovima_a_ucitava_se_ceo_zapis(self):
         ceo = {'id': 'a', 'koordinate': {'lat': 44, 'lng': 20}, 'googleCid': '1', 'mesto': 'Grad', 'naziv': 'Spomenik', 'nazivEn': 'Monument',
-               'opis': {'sh': 'Opis', 'en': 'Description'}, 'godina': '1961', 'autor': 'Autor', 'vrsta': 'spomenik', 'istaknut': True, 'drzava': 'Serbia'}
+               'opis': {'sh': 'Opis', 'en': 'Description'}, 'godina': '1961', 'autor': 'Autor', 'vrsta': 'spomenik', 'istaknut': True, 'ocena': 11, 'prednost': 185, 'drzava': 'Serbia'}
         with self.izolovana_baza(), zapis.zakljucani_podaci():
             zapis.sacuvaj_bazu([dict(ceo)])
             self.assertEqual(json.loads(Path(zapis.ISTAKNUTI).read_bytes()),
-                             [{'id': 'a', 'koordinate': {'lat': 44, 'lng': 20}, 'mesto': 'Grad', 'naziv': 'Spomenik', 'vrsta': 'spomenik', 'istaknut': True, 'drzava': 'Serbia'}])
+                             [{'id': 'a', 'koordinate': {'lat': 44, 'lng': 20}, 'mesto': 'Grad', 'naziv': 'Spomenik', 'vrsta': 'spomenik', 'istaknut': True, 'ocena': 11, 'prednost': 185, 'drzava': 'Serbia'}])
             self.assertEqual(json.loads(Path(zapis.DETALJI).read_bytes()),
                              {'a': {'googleCid': '1', 'opis': {'sh': 'Opis', 'en': 'Description'}, 'godina': '1961', 'autor': 'Autor'}})
             self.assertEqual(json.loads(Path(zapis.PREVODI_EN).read_bytes()), {'a': 'Monument'})
@@ -146,6 +121,16 @@ class ZapisTest(unittest.TestCase):
             zapis.sacuvaj_bazu([{k: v for k, v in ceo.items() if k not in ('opis', 'nazivEn')}])
             self.assertNotIn('opis', json.loads(Path(zapis.DETALJI).read_bytes())['a'])
             self.assertEqual(json.loads(Path(zapis.PREVODI_EN).read_bytes()), {})
+
+    def test_tekst_natpisa_je_van_detalja_a_ucitava_se_uz_zapis(self):
+        ceo = {'id': 'a', 'natpis': 'PALIM BORCIMA\n1961', 'vrsta': 'spomenik', 'ocena': 4, 'prednost': 24}
+        with self.izolovana_baza(), zapis.zakljucani_podaci():
+            zapis.sacuvaj_bazu([dict(ceo)])
+            self.assertEqual(json.loads(Path(zapis.DETALJI).read_bytes()), {'a': {'natpis': True}})
+            self.assertEqual(json.loads(Path(zapis.NATPISI).read_bytes()), {'a': ceo['natpis']})
+            self.assertEqual(zapis.ucitaj_bazu(), [ceo])
+            zapis.sacuvaj_bazu([{'id': 'a', 'vrsta': 'spomenik'}])
+            self.assertEqual(json.loads(Path(zapis.NATPISI).read_bytes()), {})
 
     def test_standardna_putanja_slike_se_ne_upisuje(self):
         spomenici = [{'id': 'a', 'vrsta': 'spomenik', 'istaknut': True, 'slika': 'slike/spomenici/a.webp', 'slikaOdnos': 1.5},
@@ -201,6 +186,54 @@ class ZapisTest(unittest.TestCase):
             self.assertFalse(Path(zapis.IZVORI).exists())
             self.assertFalse(Path(zapis.IZVORI_STANJA).exists())
 
+    def test_ocena_se_racuna_pri_cuvanju(self):
+        zapisi = [
+            {'id': 'autor-i-clanak', 'autor': 'Neko Drugi & Bogdan Bogdanović', 'wiki': 'https://sr.wikipedia.org/wiki/A'},
+            {'id': 'engleski', 'wikiEn': 'https://en.wikipedia.org/wiki/A'},
+            {'id': 'dva-jezika', 'wiki': 'https://sr.wikipedia.org/wiki/A', 'wikiEn': 'https://en.wikipedia.org/wiki/A'},
+            {'id': 'baza', 'wiki': 'https://www.spomenikdatabase.org/a'},
+            {'id': 'autor-i-dva-izvora', 'autor': 'Bogdan Bogdanović', 'wikiEn': 'https://en.wikipedia.org/wiki/A', 'izvor': 'https://www.spomenikdatabase.org/a'},
+            {'id': 'pdf-katalog', 'izvor': 'https://www.spomenikdatabase.org/_files/ugd/a.pdf#page=80'},
+            {'id': 'lokalni', 'autor': 'Lokalni Majstor', 'wiki': 'https://opstina.rs/?u=wikipedia.org'},
+            {'id': 'zastareo', 'ocena': 1, 'prednost': 1},
+        ]
+        znacaj = {'autor-i-clanak': 4, 'engleski': 2, 'dva-jezika': 2, 'baza': 4, 'autor-i-dva-izvora': 4, 'pdf-katalog': 0, 'lokalni': 0, 'zastareo': 0}
+        znaci = {'autor-i-clanak': 2, 'engleski': 1, 'dva-jezika': 1, 'baza': 1, 'autor-i-dva-izvora': 3}
+        for sacuvaj, ucitaj, lakoca in ((zapis.sacuvaj_bazu, zapis.ucitaj_bazu, 5), (zapis.sacuvaj_bez_lokacije, zapis.ucitaj_bez_lokacije, 3)):
+            polozaj = 2 if sacuvaj is zapis.sacuvaj_bazu else 0
+            mesto = {'koordinate': {'lat': 44, 'lng': 20}} if polozaj else {}
+            with self.subTest(sacuvaj=sacuvaj.__name__), self.izolovana_baza(), zapis.zakljucani_podaci():
+                sacuvaj([{'vrsta': 'spomenik', 'slika': 'slike/a.webp', 'godina': '1961', **mesto, **s} for s in zapisi])
+                self.assertEqual({s['id']: (s['ocena'], s['prednost']) for s in ucitaj()},
+                                 {i: (3 + z + lakoca, 64 * polozaj + 8 * (3 + z) + 2 * znaci.get(i, 0)) for i, z in znacaj.items()})
+                if ucitaj is zapis.ucitaj_bazu:  # mapa crta pre detalja, pa joj ocena treba u osnovnom fajlu
+                    osnova = {s['id']: s for s in json.loads(Path(zapis.OSTALI).read_bytes())}
+                    self.assertEqual(osnova['autor-i-clanak']['ocena'], 12)
+                    self.assertNotIn('autor', osnova['autor-i-clanak'])
+                sacuvaj([])
+
+    def test_ocena_vrednost_i_lakoca(self):
+        ceo = {'id': 'a', 'vrsta': 'bista', 'koordinate': {'lat': 44, 'lng': 20}, 'slika': 'slike/a.webp', 'godina': '1961'}
+        for izmena, ocena in (
+            ({}, 6), ({'slika': None}, 5), ({'godina': None}, 5), ({'godina': None, 'autor': 'Lokalni Majstor'}, 6),
+            ({'priblizno': True}, 4), ({'priblizno': True, 'polozaj': 'Kod škole'}, 5), ({'koordinate': None}, 4),
+            ({'koordinate': None, 'polozaj': 'Kod škole'}, 5),
+            ({'vrsta': 'spomen-park'}, 8), ({'vrsta': 'spomen-ploca'}, 5), ({'vrsta': 'spomen-park', 'istaknut': True}, 12),
+            ({'stanje': 'rusevine'}, 6), ({'stanje': 'ostecen'}, 6), ({'stanje': 'nepoznato'}, 5),
+            ({'stanje': 'uklonjen'}, 0), ({'stanje': 'uklonjen', 'istaknut': True}, 0),
+            ({'stanje': 'zatvoren'}, 0), ({'stanje': 'zatvoren', 'vrediSpolja': True}, 6),
+        ):
+            with self.subTest(izmena=izmena):
+                self.assertEqual(oceni({**ceo, **izmena})['ocena'], ocena)
+        self.assertEqual(oceni({**ceo, 'opis': {'sh': 'a', 'en': 'b'}}), {'ocena': 6, 'prednost': 137})
+
+    def test_polozaj_prvo_odlucuje_pri_istom_zbiru(self):
+        groblje = {'vrsta': 'groblje', 'polozaj': 'Kod škole', 'koordinate': {'lat': 44, 'lng': 20}, 'godina': '1961'}
+        obelezje = {'vrsta': 'spomen-obelezje', 'priblizno': True, 'slika': 'slike/a.webp', 'godina': '1961'}
+        tacno, priblizno = oceni(groblje), oceni(obelezje)
+        self.assertEqual(tacno['ocena'], priblizno['ocena'])
+        self.assertGreater(tacno['prednost'], priblizno['prednost'])
+
     def test_prelazak_na_mapu_cuva_id_izvor_i_stanje(self):
         stanje = {'naziv': 'Hrzenjak', 'godina': 2002, 'url': 'https://example.org/knjiga'}
         with self.izolovana_baza(), zapis.zakljucani_podaci():
@@ -212,7 +245,7 @@ class ZapisTest(unittest.TestCase):
             zapis.sacuvaj_bez_lokacije([])
             self.assertEqual(zapis.ucitaj_bez_lokacije(), [])
             self.assertEqual(zapis.ucitaj_bazu(), [{'id': 'isti-id', 'koordinate': {'lat': 45.1, 'lng': 16.1},
-                                                   'vrsta': 'spomenik', 'stanje': 'uklonjen', 'stanjeGodina': 2002}])
+                                                    'vrsta': 'spomenik', 'stanje': 'uklonjen', 'stanjeGodina': 2002, 'ocena': 0, 'prednost': 152}])
             self.assertEqual(json.loads(Path(zapis.IZVORI).read_bytes()), {'isti-id': 'https://example.org/izvor'})
             self.assertEqual(json.loads(Path(zapis.IZVORI_STANJA).read_bytes()), {'isti-id': stanje})
 

@@ -1,41 +1,44 @@
 // @ts-check
-export const vaznostVrste = {
-  istaknut: 1,
-  'spomen-park': 2,
-  muzej: 3,
-  spomenik: 4,
-  'spomen-groblje': 5,
-  statua: 6,
-  bista: 7,
-  'spomen-kuca': 8,
-  'spomen-obelezje': 9,
-  reljef: 10,
-  'spomen-cesma': 11,
-  groblje: 12,
-  'spomen-ploca': 13,
-}
+/** @typedef {import('../../data/tipovi').Spomenik} Spomenik */
 
-export const zumPoVaznosti = {1: 0, 2: 8, 3: 8, 4: 9, 5: 9, 6: 9, 7: 10, 8: 11, 9: 11, 10: 11, 11: 11, 12: 12, 13: 14}
-const poslednjiNivoZuma = Math.max(...Object.keys(zumPoVaznosti).map(Number))
-/** @param {number} vaznost */
-const zumVaznosti = vaznost => zumPoVaznosti[Math.min(vaznost, poslednjiNivoZuma)]
-export const nivoiVaznosti = /** @type {(import('../../data/tipovi').Vrsta | 'istaknut')[]} */ (Object.keys(vaznostVrste).sort((a, b) => vaznostVrste[a] - vaznostVrste[b]))
+/** Redosled u legendi, filterima i izboru za ture.
+ * @type {(import('../../data/tipovi').Vrsta | 'istaknut')[]} */
+export const nivoiVaznosti = [
+  'istaknut', 'spomen-park', 'muzej', 'spomenik', 'spomen-groblje', 'statua', 'bista', 'spomen-kuca',
+  'spomen-obelezje', 'reljef', 'spomen-cesma', 'groblje', 'spomen-ploca',
+]
 export const vrstePoVaznosti = /** @type {import('../../data/tipovi').Vrsta[]} */ (nivoiVaznosti.filter(vrsta => vrsta !== 'istaknut'))
-export const zumVrste = Object.fromEntries(vrstePoVaznosti.map(vrsta => [vrsta, zumVaznosti(vaznostVrste[vrsta])]))
-const najnizaVaznost = Math.max(...Object.values(vaznostVrste))
-/** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik */
+/** @param {Pick<Spomenik, 'vrsta' | 'istaknut'>} spomenik */
 export const vrstaNaMapi = spomenik => spomenik.istaknut ? 'istaknut' : spomenik.vrsta
-/** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik */
-export const vaznostSpomenika = spomenik => vaznostVrste[vrstaNaMapi(spomenik)]
-/** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'priblizno'>} spomenik */
-export const slojSpomenika = spomenik => spomenik.priblizno ? -10000 : (najnizaVaznost - vaznostSpomenika(spomenik)) * 1000
-/** Gde nema mesta za sve, spomenik bez precizne lokacije ustupa ga svim preciznim, jer ga putnik teže nalazi.
- * Onaj kome se zna samo naselje dolazi posle svih.
- * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'priblizno' | 'bezLokacije'>} spomenik */
-export const prioritetPrikaza = spomenik => vaznostSpomenika(spomenik) + (spomenik.bezLokacije ? 2 * najnizaVaznost : spomenik.priblizno ? najnizaVaznost : 0)
-/** Svaki se pojavljuje na zumu svoje vrste, i kad nema tačnu lokaciju.
- * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik */
-export const najmanjiZum = spomenik => zumVaznosti(vaznostSpomenika(spomenik))
+
+/** Ocenu računa alati/bodovanje.py; pravila i zumovi su u docs/BODOVANJE.md.
+ * @typedef {Pick<Spomenik, 'ocena' | 'prednost' | 'istaknut' | 'bezLokacije'>} Ocenjen */
+/** @param {Pick<Spomenik, 'ocena' | 'istaknut'>} spomenik */
+const uvekPrvi = ({istaknut, ocena}) => Boolean(istaknut) && ocena > 0
+/** Jedan broj za ceo redosled: prvo istaknuti, zatim po oceni, a na kraju oni kojima se zna samo naselje.
+ * Prednost pri izjednačenju ima najviše 191, pa posle deljenja sa dva vredi manje od jednog boda ocene.
+ * @param {Ocenjen} spomenik */
+export const prioritetPrikaza = spomenik => spomenik.ocena * 100 + spomenik.prednost / 2
+  + (uvekPrvi(spomenik) ? 2000 : 0) - (spomenik.bezLokacije ? 5000 : 0)
+/** Za sortiranje od najvažnijeg; među jednakima odlučuje id, da redosled bude stalan.
+ * @param {Ocenjen & {id: string}} a
+ * @param {Ocenjen & {id: string}} b */
+export const poOceni = (a, b) => prioritetPrikaza(b) - prioritetPrikaza(a) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+/** Približni su uvek ispod tačnih, da ih ne zaklone.
+ * @param {Ocenjen & Pick<Spomenik, 'priblizno'>} spomenik */
+export const slojSpomenika = spomenik => spomenik.priblizno ? -10000 : prioritetPrikaza(spomenik) * 4
+
+const pocetniZum = 0 // rezervisan za istaknute
+const zumOdOcene = [[9, 8], [7, 9], [6, 11], [5, 12], [0, 14]]
+export const zumPribliznih = 13 // odavde približni ne ustupaju mesto tačnima, da vozač na vreme vidi da su u blizini
+const zumObicnihPloca = 14 // uz potpune podatke i ploča bez značaja ima 5 bodova, pa bi inače prekrila gradove
+const najvisaOcenaObicnePloce = 5
+/** @param {Pick<Spomenik, 'ocena' | 'istaknut' | 'vrsta'>} spomenik */
+export const najmanjiZum = spomenik => {
+  if (uvekPrvi(spomenik)) return pocetniZum
+  if (spomenik.vrsta === 'spomen-ploca' && spomenik.ocena <= najvisaOcenaObicnePloce) return zumObicnihPloca
+  return zumOdOcene.find(([ocena]) => spomenik.ocena >= ocena)[1]
+}
 /** Pri izboru stanica ture istaknut spomenik pripada i svojoj vrsti.
  * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik
  * @returns {string[]} */

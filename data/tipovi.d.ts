@@ -21,7 +21,7 @@ export interface Koordinate {
 
 /** Ceo zapis spomenika na mapi, kakav vide alati i aplikacija. Fajlovi mape (data/spomenici-istaknuti.json i
  * data/spomenici-ostali.json) imaju samo polja za crtanje mape; polja za prozor, pretragu i filtere (googleCid, wiki, wikiEn,
- * slikaPotpis, slikaIzvor, opis, godina, autor, natpis, posveta) su u data/detalji.json, a `nazivEn` u data/prevodi-en.json.
+ * slikaPotpis, slikaIzvor, opis, godina, autor, posveta) su u data/detalji.json, `nazivEn` u data/prevodi-en.json, a tekst natpisa u data/natpisi.json.
  * alati/zapis.py ih spaja pri učitavanju i razdvaja pri čuvanju; aplikacija ih dopunjuje kad stignu, posle prvog crtanja. */
 export interface Spomenik {
   /** jedinstven ključ: mala ASCII slova, cifre i crtice, npr. "banja-luka-maslesa" */
@@ -44,8 +44,12 @@ export interface Spomenik {
    * oba obavezna. „[tekst](Q-id)“ je link stavke iz `posveta`; tako povezana posveta nema poseban red. */
   opis?: Prevod
   vrsta: Vrsta
-  /** prednost na mapi i u turama, nezavisno od vrste i ikonice */
+  /** prednost na mapi i među mestima pogodnim za obilazak, nezavisno od vrste i ikonice */
   istaknut?: boolean
+  /** važnost od 0 do 12, za redosled i zum na mapi (docs/BODOVANJE.md); računa se pri čuvanju po alati/bodovanje.py */
+  ocena: number
+  /** redosled među jednako ocenjenim, veći ide prvi; računa se zajedno sa ocenom */
+  prednost: number
   drzava: Drzava
   /** ID Google mesta, samo cifre */
   googleCid?: string
@@ -67,11 +71,14 @@ export interface Spomenik {
   godina?: string
   /** autori spojeni sa „ & “ */
   autor?: string
-  /** tekst natpisa sa spomenika, doslovno; novi red samo gde ima smisla (potpis, datum, ime i godine, stih), prazan red između ploča */
-  natpis?: string
+  /** tekst natpisa sa spomenika, doslovno; novi red samo gde ima smisla (potpis, datum, ime i godine, stih), prazan red između ploča.
+   * U aplikaciji je `true` dok se tekst ne preuzme iz data/natpisi.json (kad korisnik otvori natpis); alati uvek vide tekst. */
+  natpis?: string | true
   /** Wikidata stavke iz data/posvete.json, npr. ["Q82914"], ili kratak opis posvete bez odgovarajućeg članka. */
   posveta?: string[] | string
   stanje?: Stanje
+  /** samo uz stanje `zatvoren`, upisuje se ručno: mesto vredi videti i kad se ne može ući (docs/BODOVANJE.md) */
+  vrediSpolja?: boolean
   /** godina izvora stanja kad je stariji, pa stanje možda više ne važi; računa je `sacuvaj_bazu` iz data/izvori/izvori-stanja.json */
   stanjeGodina?: number
 }

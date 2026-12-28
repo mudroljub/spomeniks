@@ -244,6 +244,10 @@ stranica-autora {
   z-index: 1;
 }
 
+@keyframes okret {
+  to { transform: rotate(360deg); }
+}
+
 @media (max-width: 599px) {
   h1 {
     display: none;

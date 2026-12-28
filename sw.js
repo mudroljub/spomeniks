@@ -23,7 +23,6 @@ const fajlovi = [
   'data/autori.json',
   'data/posvete.json',
   'data/detalji.json',
-  'data/prevodi-en.json',
   'data/ture.json',
   'data/van-mape/bez_lokacije.json',
   'src/klase/Marker.js',
@@ -69,6 +68,9 @@ const fajlovi = [
   'lib/leaflet/leaflet.js',
 ]
 
+// Cuva se tek kad korisnik prvi put zatrazi (natpis, engleski jezik); otisak ih racuna jer ostaju uz izdanje.
+const naZahtev = ['data/natpisi.json', 'data/prevodi-en.json']
+
 self.addEventListener('install', e => {
   // Nova verzija ceka zatvaranje starih kartica; njihov worker i kes ostaju netaknuti.
   e.waitUntil(caches.open(APLIKACIJA).then(kes => kes.addAll(fajlovi)))
@@ -106,6 +108,8 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 self.addEventListener('message', e => {
   if (e.data?.vrsta === 'VERZIJA') e.ports?.[0]?.postMessage({izdanje: APLIKACIJA})
   if (e.data?.vrsta === 'SPREMAN') e.waitUntil(ocistiIzdanja())
+  if (e.data?.vrsta === 'SACUVAJ' && naZahtev.includes(e.data.putanja)) e.waitUntil(caches.open(APLIKACIJA)
+    .then(async kes => await kes.match(e.data.putanja) || kes.addAll([e.data.putanja])).catch(() => {}))
   if (e.data?.vrsta !== 'AKTIVIRAJ') return
   e.waitUntil((async () => {
     const prethodni = e.data.prethodni
@@ -193,7 +197,12 @@ const izIzdanja = async e => {
     && await (await caches.open(KLIJENTI)).match(kljucKlijenta(e.clientId))
   const izdanje = veza ? await veza.text() : APLIKACIJA
   const kes = await caches.open(izdanje)
-  return await kes.match(e.request, {ignoreSearch: true}) || fetch(e.request)
+  const sacuvano = await kes.match(e.request, {ignoreSearch: true})
+  if (sacuvano) return sacuvano
+  const odgovor = await fetch(e.request)
+  if (odgovor.ok && naZahtev.some(ime => new URL(ime, self.registration.scope).href === e.request.url))
+    e.waitUntil(kes.put(e.request, odgovor.clone()).catch(() => {}))
+  return odgovor
 }
 
 self.addEventListener('fetch', e => {

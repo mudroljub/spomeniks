@@ -3,6 +3,7 @@
 ## Izbor i upis
 
 - **Commons je podrazumevani izvor slika** (korisnik, 2026-12-26), i za glavnu sliku i za `poredjenje`: prvo traži na Commons-u, pa među slobodnim fajlovima na sh, sr, hr i en Vikipediji. Slika sa Spomenik Database ili drugog sajta bez slobodne licence uzima se samo kad slobodne nema. Postojeće se ne menjaju masovno, nego pojedinačno, na zahtev korisnika ili usput kad se nađe slobodna slika istog spomenika iz istog vremena.
+- **Flickr bez slobodne licence** (korisnik, 2026-12-28): izuzetno se može preuzeti fotografija konkretnog spomenika kad nema odgovarajuće slobodne fotografije. Pre upisa proveri autora i oznaku licence na originalnoj strani. U `slikaIzvor` upiši vezu ka toj strani, a u `slikaPotpis` autora i oznaku licence ako je navedena, inače „Autor, Flickr“.
 - **Prioritet dopune fotografija** (korisnik, 2026-10-20): prednost imaju umetnička dela i sadržajne memorijalne celine: `spomen-park`, `muzej`, `spomenik`, `statua`, `bista` i prethodno potvrđena sadržajna spomen-groblja sa značajnim spomenicima, skulpturama ili bistama. Obična groblja, jednostavni grobovi, `spomen-obelezje` i `spomen-ploca` ostaju niži prioritet. Postojeća vrsta `spomen-groblje` sama po sebi nije dokaz važnosti: prvo proveri da li zapis predstavlja celu memorijalnu celinu, konkretno umetničko delo ili jednostavan grob, po standardu zapisa. Ne prelazi automatski na niže vrste kada se iscrpe važnije.
 - Svaka nova fotografija prolazi pregled u montaži:
   `magick montage -label '%t' <fajlovi> -tile 5x3 -geometry 220x165+3+3 pregled.png`, pa pogledaj sliku.
@@ -31,6 +32,7 @@
 - Isti heroj ima biste u više mesta. Ime nije dovoljno: mesto mora biti u opisu ili natpisu, ili se slika slaže sa tačkom.
 - Pre upisa uporedi sa drugim našim bistama iste ličnosti; slika možda pripada zapisu koji je već ima.
 - Portret heroja i rodna kuća nisu slika biste.
+- **Studijski snimak rada istog vajara** nije dokaz da je to postavljena bista. Upisuje se samo kad korisnik to naloži, uz rečenicu u opisu da istovetnost nije potvrđena (korisnik, 2026-12-28).
 - Blizina GPS-a ne potvrđuje identitet: mogu biti crkva, drugi rat ili susedno delo u parku.
 
 Pouka iz Izbišta (9.11.2026): naslov Commons fajla i njegova kategorija mogu pogrešno navoditi NOB. Fotografije `Споменик на НОБ во Избишта.jpg` i `Споменик на НОБ во Избишта 2.jpg` imaju čitljiv natpis o borbi 31.1.1903. i Ilindenskom ustanku; njihova bliska GPS tačka nije dokaz položaja našeg NOB memorijala. Pre preuzimanja slike ili koordinata pogledaj delo i natpis, uporedi događaj, oblik i okolinu; ako se ne slažu, sačuvaj odbačeni par i razlog da se isti pogrešan trag ne ponavlja.
@@ -50,6 +52,8 @@ Koordinate fotografije često označavaju mesto fotografa, ne spomenika. Proveri
 ## Licenca i datum
 
 Kod prenete galerije proveri autora i licencu u izvornom zapisu fotografije. Podrazumevana oznaka galerije ne nadjačava izvornu licencu: Partizanstvo ume da navede CC BY 4.0, a izvorni Commons CC BY-SA 3.0/4.0. Potpis i uslove prenesi iz izvora. Kad dozvola nije poznata, slika se ipak objavljuje u maloj rezoluciji uz navođenje izvora, po [pravilu iznad](#izbor-i-upis); nejasno poreklo (čija je fotografija, koji objekat prikazuje) treba razrešiti pre upisa.
+
+Autor na strani Commons fajla može biti vajar, a ne fotograf, naročito kod slika prenetih sa Vikipedije. Kad se ime poklapa sa autorom spomenika, fotografa pročitaj iz dnevnika prvobitnog otpremanja na istoj strani i ispravi `autor` u `skup.json` pre `slobodne_slike.py upisi`, jer ga alatka prepisuje u potpis.
 
 Datum učitavanja na Commons, izmene stranice ili metapodatka `updated` nije datum snimanja. Za Panoramax proveri izvorni zapis `/api/pictures/<id>`, `properties.datetime`, autora i licencu, pa tek onda fotografiju iz `assets`. Na Commons-u razlikuj datum fotografije od istorije učitavanja. Ako datum snimanja nije poznat, tako ga i zabeleži; EXIF je pomoćni, ne nepogrešiv dokaz.
 

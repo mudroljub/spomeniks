@@ -76,10 +76,6 @@ style.textContent = `
     display: none;
   }
 
-  @keyframes okret {
-    to { transform: rotate(360deg); }
-  }
-
   polje-pretraga .dugme-filteri svg {
     height: 22px;
     width: 22px;
@@ -281,7 +277,7 @@ export default class Pretraga extends HTMLElement {
 
   // prikaz bez ijedne izmene filtera
   zapamtiPocetne() {
-    this.pocetne = this.stavke.filter(({spomenik}) => this.filteri.odgovara(spomenik))
+    this.pocetne = this.filteri.pocetniPrikaz(this.stavke)
   }
 
   pripremiTekstove(od = 0) {
@@ -314,15 +310,17 @@ export default class Pretraga extends HTMLElement {
       const stanice = this.stavke.filter(({spomenik}) => idStanica.has(spomenik.id))
       this.filtrirano = nadji(stanice)
       this.osveziPrikaz(this.filtrirano.length !== stanice.length, stanice.length)
-      this.callback({stavke: this.filtrirano, trazi: Boolean(fraza), iskljucene: [], imaUslova: Boolean(fraza)})
+      this.callback({stavke: this.filtrirano, trazi: Boolean(fraza), imaUslova: Boolean(fraza)})
       return
     }
     const pronadjeno = nadji([...this.stavke, ...this.bezLokacije])
     this.filteri.postaviOsnovu(pronadjeno, Boolean(fraza))
     this.filtrirano = pronadjeno.filter(({spomenik}) => this.filteri.uRezultatu(spomenik))
     const trazi = Boolean(fraza) || this.filteri.trazi()
-    const gustinaPerioda = !trazi && !this.filteri.naPocetku('period')
-      ? pronadjeno.filter(({spomenik}) => !postYu(spomenik) && this.filteri.odgovara(spomenik, 'period'))
+    const imaFiltera = this.filteri.brojAktivnih() > 0
+    const izabranPeriod = !this.filteri.naPocetku('period')
+    const meriloGustine = !trazi && imaFiltera
+      ? (izabranPeriod ? this.pocetne.filter(({spomenik}) => !postYu(spomenik)) : this.pocetne)
       : null
     const prikazane = new Set(this.filtrirano)
     const ukupno = this.stavke.length + (this.filteri.izbor.lokacija.has('bez') ? this.bezLokacije.length : 0)
@@ -330,9 +328,8 @@ export default class Pretraga extends HTMLElement {
     this.callback({
       stavke: this.filtrirano,
       trazi,
-      gustinaPerioda,
-      iskljucene: trazi || this.filteri.bezTacnih() ? [] : this.pocetne.filter(stavka => !prikazane.has(stavka)),
-      imaUslova: Boolean(fraza || this.filteri.brojAktivnih()),
+      meriloGustine,
+      imaUslova: Boolean(fraza || imaFiltera),
     })
   }
 

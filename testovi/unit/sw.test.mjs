@@ -8,7 +8,7 @@ const kod = readFileSync(new URL('../../sw.js', import.meta.url), 'utf8')
 const sajt = 'https://spomenici.test'
 
 const pokreni = ({mreza, neuspesanUpis = false, kesevi = new Map(), verzija, sada = () => Date.now(), klijenti = []}) => {
-  const kljuc = zahtev => new URL(typeof zahtev === 'string' ? zahtev : zahtev.url).href
+  const kljuc = zahtev => new URL(typeof zahtev === 'string' ? zahtev : zahtev.url, sajt).href
   const otvori = ime => {
     if (!kesevi.has(ime)) kesevi.set(ime, new Map())
     const sadrzaj = kesevi.get(ime)
@@ -103,6 +103,28 @@ test('neuspeo upis u keš ne kvari preuzetu sliku ni fajl aplikacije', async () 
   const sw = pokreni({mreza: () => new Response('sa mreze'), neuspesanUpis: true})
   assert.equal(await (await sw.otvoriAdresu('/slike/spomenici/a.webp')).text(), 'sa mreze')
   assert.equal(await (await sw.otvoriAdresu('/main.js')).text(), 'sa mreze')
+})
+
+test('natpisi se ne preuzimaju pri instalaciji, a posle prvog otvaranja rade i bez mreže', async () => {
+  let radi = true
+  const sw = pokreni({mreza: () => radi ? new Response('natpisi') : Promise.reject(new TypeError('nema signala'))})
+  await sw.dogadjaj('install')
+  assert.ok(!sw.zahtevi.some(url => url.endsWith('natpisi.json')))
+  assert.ok(!sw.kesevi.get(sw.imeIzdanja).has(`${sajt}/data/natpisi.json`))
+  await sw.otvoriAdresu('/data/natpisi.json')
+  radi = false
+  assert.equal(await (await sw.otvoriAdresu('/data/natpisi.json')).text(), 'natpisi')
+})
+
+test('engleski nazivi se čuvaju tek na zahtev stranice, i pri prvoj poseti', async () => {
+  let radi = true
+  const sw = pokreni({mreza: () => radi ? new Response('nazivi') : Promise.reject(new TypeError('nema signala'))})
+  await sw.dogadjaj('install')
+  assert.ok(!sw.zahtevi.some(url => url.endsWith('prevodi-en.json')))
+  assert.ok(!sw.kesevi.get(sw.imeIzdanja).has(`${sajt}/data/prevodi-en.json`))
+  await sw.dogadjaj('message', {data: {vrsta: 'SACUVAJ', putanja: 'data/prevodi-en.json'}})
+  radi = false
+  assert.equal(await (await sw.otvoriAdresu('/data/prevodi-en.json')).text(), 'nazivi')
 })
 
 test('stranica otvorena iz keša dobija ostale fajlove iz istog keša, bez osvežavanja sa mreže', async () => {

@@ -5,7 +5,8 @@ import {nivoiVaznosti, pocetneVrsteTura, razresiVrste, najmanjiZum, vrsteSpomeni
 
 const oblast = {drzave: ['Serbia'], granice: [44, 20, 45, 21]}
 const spomenik = (id, vrsta = 'spomenik', ostalo = {}) => ({
-  id, vrsta, mesto: 'Grad', drzava: 'Serbia', koordinate: {lat: 44.5, lng: 20.5}, ...ostalo,
+  id, vrsta, mesto: 'Grad', drzava: 'Serbia', koordinate: {lat: 44.5, lng: 20.5},
+  ocena: nivoiVaznosti.length - nivoiVaznosti.indexOf(vrsta), prednost: 0, ...ostalo,
 })
 const ids = rows => rows.map(x => x.id)
 
@@ -34,6 +35,17 @@ test('oblast sa poligonom razdvaja susedne oblasti duž reke', () => {
   const zapadno = spomenik('becej', 'spomenik', {koordinate: {lat: 45.62, lng: 20.04}})
   const istocno = spomenik('novi-becej', 'spomenik', {koordinate: {lat: 45.60, lng: 20.13}})
   assert.deepEqual(ids(izaberiStanice([zapadno, istocno], banat, ['spomenik'])), ['novi-becej'])
+})
+
+test('tura bira dostupna mesta, uključujući ruševine i zatvorena mesta koja vrede i spolja', () => {
+  const rows = [
+    spomenik('uklonjen', 'spomenik', {stanje: 'uklonjen'}), spomenik('zatvoren', 'muzej', {stanje: 'zatvoren'}),
+    spomenik('cuven-uklonjen', 'spomenik', {stanje: 'uklonjen', istaknut: true}), spomenik('bolnica', 'muzej', {stanje: 'zatvoren', vrediSpolja: true}),
+    spomenik('cuven-zatvoren', 'muzej', {stanje: 'zatvoren', istaknut: true}),
+    spomenik('nepotvrdjen-opstanak', 'spomenik', {stanje: 'nepoznato', istaknut: true}),
+    spomenik('rusevina', 'spomenik', {stanje: 'rusevine'}), spomenik('ostecen', 'spomenik', {stanje: 'ostecen'}),
+  ]
+  assert.deepEqual(ids(izaberiStanice(rows, oblast, nivoiVaznosti)), ['bolnica', 'ostecen', 'rusevina'])
 })
 
 test('velika tura sa stalnim izborom ima samo istaknute spomenike, bez obzira na izabrane vrste', () => {
@@ -71,12 +83,12 @@ test('sačuvan izbor vrsta se vraća, raniji prag znači tu i sve važnije vrste
     assert.deepEqual(razresiVrste(pre), doVrste(posle), pre)
 })
 
-test('oblast isključuje susedne gradove i države, a stanje i fotografija ne menjaju važnost', () => {
+test('stanica ture mora biti u izabranoj oblasti i imati potvrđenu lokaciju', () => {
   const rows = [spomenik('dobar'), spomenik('dalek', 'spomenik', {istaknut: true, koordinate: {lat: 43, lng: 20.5}}),
     spomenik('druga-drzava', 'spomenik', {istaknut: true, drzava: 'Croatia'}), spomenik('priblizan', 'spomenik', {istaknut: true, priblizno: true}),
-    spomenik('uklonjen', 'spomenik', {istaknut: true, stanje: 'uklonjen'}), spomenik('zatvoren', 'muzej', {stanje: 'zatvoren'}),
+    spomenik('samo-naselje', 'spomenik', {bezLokacije: true}),
     spomenik('ostecen', 'spomenik', {stanje: 'ostecen'})]
-  assert.deepEqual(new Set(ids(izaberiStanice(rows, oblast, nivoiVaznosti))), new Set(['dobar', 'ostecen', 'priblizan', 'uklonjen', 'zatvoren']))
+  assert.deepEqual(ids(izaberiStanice(rows, oblast, nivoiVaznosti)), ['dobar', 'ostecen'])
 })
 
 test('koridor prati i sredinu putanje, a ne samo krajnje tačke ili pravougaonik', () => {

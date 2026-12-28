@@ -1,5 +1,5 @@
 // @ts-check
-import {medjuVrstama, vaznostSpomenika} from './vaznost.js'
+import {medjuVrstama, poOceni} from './vaznost.js'
 
 const kmPoStepenu = 111.195
 
@@ -36,6 +36,11 @@ const proveriOblast = oblast => {
   }
 }
 
+/** Stanici automatske ture potrebna je potvrđena lokacija i nešto što putnik može da vidi.
+ * @param {import('../../data/tipovi').Spomenik} spomenik */
+const vrediObici = ({priblizno, bezLokacije, stanje, vrediSpolja}) => !priblizno && !bezLokacije
+  && stanje !== 'uklonjen' && stanje !== 'nepoznato' && (stanje !== 'zatvoren' || vrediSpolja)
+
 /**
  * @param {import('../../data/tipovi').Spomenik[]} spomenici
  * @param {import('../../data/tipovi').OblastTure} oblast
@@ -44,8 +49,8 @@ const proveriOblast = oblast => {
 export const izaberiStanice = (spomenici, oblast, vrste) => {
   const uOblasti = proveriOblast(oblast)
   return spomenici
-    .filter(s => medjuVrstama(s, vrste) && uOblasti(s))
-    .sort((a, b) => vaznostSpomenika(a) - vaznostSpomenika(b) || a.id.localeCompare(b.id))
+    .filter(s => medjuVrstama(s, vrste) && vrediObici(s) && uOblasti(s))
+    .sort(poOceni)
 }
 
 /**

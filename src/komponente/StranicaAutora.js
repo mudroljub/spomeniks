@@ -180,7 +180,7 @@ export default class StranicaAutora extends HTMLElement {
   }
 
   postaviSpoljniLink(url) {
-    const link = this.shadowRoot.querySelector('a#vise-o-autoru')
+    const link = /** @type {HTMLAnchorElement} */ (this.shadowRoot.querySelector('a#vise-o-autoru'))
     const href = bezbedanLink(url)
     if (href) link.href = href
     else link.removeAttribute('href')

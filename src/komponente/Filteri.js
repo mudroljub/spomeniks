@@ -490,9 +490,14 @@ export default class Filteri extends HTMLElement {
     if (!this.panel.hidden) this.prikaziGrupe()
   }
 
-  odgovara(spomenik, ...osim) {
-    return this.grupe.every(g => osim.includes(g.kljuc) || (!podrazumevano[g.kljuc] && !this.izbor[g.kljuc].size) ||
-      g.vrednosti(spomenik).some(v => this.izbor[g.kljuc].has(v)))
+  odgovara(spomenik, izbor, ...osim) {
+    return this.grupe.every(g => osim.includes(g.kljuc) || (!podrazumevano[g.kljuc] && !izbor[g.kljuc].size) ||
+      g.vrednosti(spomenik).some(v => izbor[g.kljuc].has(v)))
+  }
+
+  pocetniPrikaz(stavke) {
+    const izbor = pocetniIzbor(this.grupe)
+    return stavke.filter(({spomenik}) => this.odgovara(spomenik, izbor))
   }
 
   izuzetak() {
@@ -500,18 +505,13 @@ export default class Filteri extends HTMLElement {
   }
 
   uRezultatu(spomenik) {
-    return this.odgovara(spomenik, ...this.izuzetak())
+    return this.odgovara(spomenik, this.izbor, ...this.izuzetak())
   }
 
-  /** Korisnik traži nešto određeno. Isključivanje pojedinih opcija nije traženje, pa samo sklanja njihove spomenike. */
+  /** Uži izbor se prikazuje kao pretraga, sa rezultatima dostupnim na svakom zumu. */
   trazi() {
     const {autor, poseta, tip} = this.izbor
     return autor.size > 0 || poseta.size > 0 || tip.size === 1
-  }
-
-  /** Tačni tada nisu predmet interesovanja, pa ne treba da drže mesto onima bez lokacije. */
-  bezTacnih() {
-    return !this.izbor.lokacija.has('tacna')
   }
 
   naPocetku(kljuc) {
@@ -658,7 +658,7 @@ export default class Filteri extends HTMLElement {
     const prebroj = g => {
       const brojevi = new Map()
       for (const {spomenik} of this.osnova)
-        if (this.odgovara(spomenik, g.kljuc, ...izuzetak))
+        if (this.odgovara(spomenik, this.izbor, g.kljuc, ...izuzetak))
           for (const v of g.vrednosti(spomenik)) brojevi.set(v, (brojevi.get(v) || 0) + 1)
       return brojevi
     }

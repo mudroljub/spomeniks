@@ -286,6 +286,22 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 43.05007, \"lng\": 21.96036}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
+  "bogomila-spomenik": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#flickr-lociranje-veles-i-okolina-2026-12-28",
+      "ishod": "bez nove potvrde",
+      "napomena": "Kataloška tačka je u Bogomili, dok Flickr fotografija prikazuje zid kod Jasenova. Za zapis u Bogomili nije pronađena fotografija koja potvrđuje predmet na njegovoj tački."
+    }
+  },
+  "bogomila-spomenik-na-bogomilskata-epopeja": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#flickr-lociranje-veles-i-okolina-2026-12-28",
+      "ishod": "pomeren u potvrđeni lokalitet",
+      "napomena": "Isti kameni zid i ploča na Flickr-u i Commons-u. Izviđački izveštaj i Radio Pela smeštaju ga na lokalitet Kamila kod specijalne bolnice Jasenovo. Približna oznaka premeštena je iz Bogomile do bolnice; podnožje spomenika nije očitano."
+    }
+  },
   "bogutovo-selo-bista-nepoznate-osobe": {
     "proveraOpstanka": {
       "datum": "2026-10-20",
@@ -1010,6 +1026,22 @@
       "napomena": "Dodatna provera 21.10.2026: sačuvana oba zapisa jer nema dokaza da označavaju isti fizički predmet. Spomenicinob zasebno navodi školsku bistu 1952 / Ivan Sabolić bez datuma terenskog potvrđivanja i bistu u parku 1958 sa spornim autorom. Mirza Avdičević 2011 opisuje postavljanje biste u polukružnom dvorištu gimnazije na Gradini školske 1958/59, navodi Mirka Ostoju i otkrivanje od Ive Andrića. To protivreči školskoj godini i autoru sažete tabele, ali ne dokazuje identitet sa parkovskom bistom, njeno premeštanje ni postojanje dva odlivka. Nije pronađena izvorna inventarna karta niti stara fotografija koja rešava vezu. Elaborat Zavoda str. 43 potvrđuje oblik i položaj parkovske biste, ali ne navodi autora ni godinu. Grad Gradačac izveštava o polaganju cveća u Gradskom parku 20.5.2026, objava 21.5.2026; fotografija potvrđuje isti lik, odeću, postolje i ploču kao u elaboratu. Zamenjena stara sitna fotografija jasnijom iz te galerije. Monografija Sadika Šehića Hasan Kikić: učitelj, borac, književnik (Glas, Banja Luka 1986; 26 PDF strana, digitalizacija NUB Tuzla) nije dala podatak koji razrešava identitet. Bibliografija Naše starine IV 1957, str.236, navodi Kikićevu bistu u Sarajevu 1952: taj podatak se ne prenosi na Gradačac. Sačuvane godine 1952 / 1958 i dosadašnje autorstvo bez novog pripisivanja. Školska ostaje van mape. Za nastavak je potrebna inventarna karta, školska spomenica sa fotografijom ili dokaz prenosa; ponavljanje istih opštih veb pretraga nema prinos."
     }
   },
+  "gradsko-spomenik-na-padnatite-borci": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#flickr-lociranje-veles-i-okolina-2026-12-28",
+      "ishod": "bez nove potvrde",
+      "napomena": "Flickr snimak s natpisom prikazuje stub i ploče s imenima ispred padine. U pregledanom delu karte i snimaka nije potvrđen taj raspored. Fotografije nemačkog ratnog obeležja u Gradskom prikazuju drugu građevinu."
+    }
+  },
+  "grahovo-memorijalni-muzej-nikole-kovacevica": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#lociranje-kale-i-sedam-bez-lokacije-2026-12-28",
+      "ishod": "potvrđeno otvaranje; bez potvrde zgrade",
+      "napomena": "Borba iz 1969. potvrđuje otvaranje muzeja i otkrivanje biste 24. avgusta. Noviji opštinski spisak pokazuje zasebne tačke interesovanja, spomen-kompleks i porodičnu kuću Voja Kovačevića kod Arboretuma, ali ne identifikuje zgradu muzeja Nikole Kovačevića."
+    }
+  },
   "grdelica-bista-dragomira-boskovica": {
     "proveraLokacije": {
       "datum": "2026-10-23",
@@ -1226,12 +1258,12 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 44.59854, \"lng\": 19.82877}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
-  "jastrebac-memorijalni-kompleks": {
+  "jastrebarsko-pionirski-centar-bratstvo-jedinstvo": {
     "proveraLokacije": {
-      "datum": "2026-11-10",
-      "izvor": "data/provere/lociranje.json#lociranje-redom-53-2026-11-10",
-      "ishod": "bez-nove-potvrde",
-      "napomena": "Dva ciljana upita za Jasičje i memorijalni kompleks nisu dala karton ili georeferenciranu fotografiju. Nađen istoimeni lokalitet u Ražnju, ali bez dokaza da je upravo to knjiška celina na Jastrepcu. Nije izmišljena tačka na osnovu toponima."
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#lociranje-kale-i-sedam-bez-lokacije-2026-12-28",
+      "ishod": "potvrđena zgrada; upisan kandidat za memorijalnu celinu",
+      "napomena": "Vrtić navodi da je 21. novembra 1990. preuzeo prostor nekadašnjeg Pionirskog centra u Ulici bana Tome Erdödija Bakača. Objekat Radost 2 lociran je na karti. Jokić navodi memorijalni muzej i spomen-park u okviru centra; današnji položaj i stanje tih sadržaja nisu potvrđeni, pa tačka vrtića ostaje kandidat, bez nove destinacije za obilazak."
     }
   },
   "jazbine-spomenik-partizanskom-stozeru": {
@@ -1468,6 +1500,14 @@
       "napomena": "Novinski izveštaj potvrđuje nekadašnji plato pred Domom Vojske. Parlamentarni zapis potvrđuje prenos u Jarčujak, ali ne istorijsko podnožje. Bez geografski uparenog istorijskog platoa postojeća približna koordinata ostaje nepromenjena; stanje uklonjen sačuvano."
     }
   },
+  "krapa-mozaik-na-fevruarskiot-pohod": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#flickr-lociranje-veles-i-okolina-2026-12-28",
+      "ishod": "bez nove potvrde",
+      "napomena": "Natpis na mozaiku smešta pogibiju Slobodana Peposkog u blizinu Krape. Fotografija i izveštaj o komemoraciji ne potvrđuju gde je postavljen sam mozaik."
+    }
+  },
   "krapje-spomen-kosturnica": {
     "proveraLokacije": {
       "datum": "2026-11-10",
@@ -1578,6 +1618,14 @@
       "izvor": "{\"izvor\": \"https://nasledje.gov.rs/media/odluka_o_utvrdjivanju/Re%C5%A1enje%20o%20progla%C5%A1enju%20Ku%C4%87e%20n.%20h.%20Miodraga%20Milovanovi%C4%87a,%20Lunovo%20Selo,%20U%C5%BEice,%20ZZZINPSK%20NRS,%20Beograd%20broj%207_50%20od%202.3.1950.pdf\", \"pdfStrana\": 1, \"potvrda\": \"Dispozitiv navodi vlasnika Vojimira, a obrazloženje rođenje narodnog heroja Miodraga Luneta. Kućni broj 63 je iz 1950, ne potvrđena današnja adresa. ID ostaje trajan.\"}",
       "ishod": "ispravljen-identitet",
       "napomena": "Originalni dokaz je u lociranje.json#lociranje-prioriteti-2026-10-23-5-kuce; nema nove precizne tačke."
+    }
+  },
+  "kuklis-spomen-kosturnica": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#bez-lokacije-spomenici-prva-tura-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Druga provera istog dana prenela je zapis na mapu sa približnom tačkom u centru sela. Google mape imaju upisanu „Споменкостурница Куклиш“ kao spomen-park na 41.4096881, 22.6659818; satelitski snimak tu pokazuje mali zatravljen trouglast park između dva puta, severno od igrališta, što odgovara opštinskom opisu i fotografiji sa tri piramide."
     }
   },
   "kupusina-bista-marka-oreskovica": {
@@ -1778,6 +1826,14 @@
       "izvor": "data/provere/lociranje.json#identiteti-33-rs-mk-2026-10-26",
       "ishod": "ostaje-bez-lokacije",
       "napomena": "Originalna str. 236/PDF 119 potvrđuje česmu 1955. sa imenima 8 vojnika Aprilskog rata i 36 boraca NOR-a. Mapirani šumski izvor 1950. navodno obeležava Beličku četu; Wiki tu vezu samo pretpostavlja. Nisu spojeni."
+    }
+  },
+  "makedonski-brod-spomenik": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#lociranje-kale-i-sedam-bez-lokacije-2026-12-28",
+      "ishod": "preneto na mapu sa približnom tačkom i fotografijom",
+      "napomena": "Opštinski snimak br. 6 sa komemoracije pokazuje identičan beli segmentirani stub, natpis i popločani plato u borovima kao Flickr snimak. Fotografije 1–4 prikazuju zaseban spomenik u gradskom parku. Kataloška tačka za Kale pada uz čistinu na šumskom platou; podnožje ostaje zaklonjeno krošnjama, pa je oznaka približna. Commons fotografija prikazuje drugo delo, u gradskom parku."
     }
   },
   "mala-crcorija-spomen-obelezje-na-pobedata": {
@@ -3007,6 +3063,14 @@
       "napomena": "Wiki deo-0212 razlikuje staru česmu pred školom od kosturnice iza škole; opis, fotografije i položaj iz Mapio određuju objekat. Uklonjena tačka centra sela oko 1,7 km dalje."
     }
   },
+  "smrika-spomenik-palim-borcima": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#lociranje-kale-i-sedam-bez-lokacije-2026-12-28",
+      "ishod": "potvrđeni autor i godina; bez potvrde tačke",
+      "napomena": "Pregled spomenika potvrđuje Carovo delo iz 1975. u Šmriki i zasebno delo iz 1951. na pristaništu u Kraljevici. Popis ne navodi položaj unutar Šmrike ni fotografiju s kojom bi se povezala tačka."
+    }
+  },
   "sokobanja-bista-dimitrija-dragovica": {
     "proveraLokacije": {
       "datum": "2026-10-23",
@@ -3048,6 +3112,14 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 44.98461, \"lng\": 20.15888}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
+  "stikada-spomenik-palim-borcima-i-zrtvama-rata": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#flickr-lociranje-veles-i-okolina-2026-12-28",
+      "ishod": "bez nove potvrde",
+      "napomena": "Snimak iz oktobra 2009. pokazuje ploče, ogradu i padinu. Na dostupnoj karti nema potvrđenog položaja ni novijeg snimka ovog spomenika. Nalazi konzervatora odnose se na crkvu i srednjovekovno groblje."
+    }
+  },
   "stolice-partizanski-kurir": {
     "proveraLokacije": {
       "datum": "2026-10-23",
@@ -3062,6 +3134,14 @@
       "izvor": "Dopunski povezani predmet u istom izveštaju",
       "ishod": "ispravljeno",
       "napomena": "{\"izvor\": \"https://www.spomenikdatabase.org/brstica\", \"potvrda\": \"Terenski opis iz 2017. i istorijat potvrđuju da su statue uklonjene/uništene tokom 1990-ih, bez potvrde povratka. Tito je kasnije sklonjen u Krupanj. Precizno istorijsko podnožje nije potvrđeno, ostaje bez lokacije. Godina izdanja članka nije poznata; ne prepisuje se godina obilaska.\"}"
+    }
+  },
+  "stratsin-spomenik-na-padnatite-borci": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#flickr-lociranje-veles-i-okolina-2026-12-28",
+      "ishod": "bez nove potvrde",
+      "napomena": "OSM ima neimenovani memorijal oko 27 m od sadašnje tačke. Fotografija potvrđuje česmu, ali njena geooznaka je položaj kamere oko 74 m od sadašnje tačke. Nijedno odstupanje nije dovoljno da se tačno podnožje ponovo odredi."
     }
   },
   "studenci-spomen-kosturnica": {
@@ -3297,12 +3377,28 @@
       "napomena": "{\"izvor\": \"https://www.openstreetmap.org/way/40762411\", \"potvrda\": \"Gradsko groblje Varaždin, ne potvrđena grobna parcela\", \"identitet\": \"https://commons.wikimedia.org/wiki/File:Bista_Marija_Vidovi%C4%87,_Vara%C5%BEdin.JPG\", \"fotografija\": \"slike/bez-lokacije/varazdin-bista-marije-vidovic.webp\"}"
     }
   },
+  "veles-recanski-bavci-spomenik": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#van-gradova-cetvrta-tura-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Fotografije sa Commons-a (15.12.2024, CC BY-SA 4.0) pokazuju isti spomenik neposredno uz pun parking; njihov GPS je kod hotela „Gardenija“. Na satelitu je popločan plato samo između tog parkinga i puta R1312. Sam spomenik se sa puta ne vidi od žive ograde i drveća. Zapis veles-sorka-spomenik-na-nob koristio je drugu od te dve fotografije istog spomenika, sa pločom na kojoj su imena petorice, među njima Nonče Kamišove; njegova tačka bila je GPS te fotografije, na stražnjoj strani hotela."
+    }
+  },
   "veles-spomenik-na-koco-racin-2": {
     "proveraLokacije": {
       "datum": "2026-12-28",
       "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
       "ishod": "precizirano",
       "napomena": "Opštinski plan identifikuje Serafimovskog i statuu iz 2002. spram gradskog sata. Duma beleži polaganje cveća kod statue na malom platou uz gradski parking i smešta ga na istočnu stranu ulice 8-mi Septemvri. Fotografija komemoracije pokazuje isti niski kameni obrub i stabla između platoa i ulice. Na snimku je mala javna površina između ulice i pruge, preko puta parkinga i oko 50 m od kule. Tačka označava plato. Statua kod gimnazije je zaseban zapis."
+    }
+  },
+  "veles-spomenik-na-nonca-kamisova": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#flickr-lociranje-veles-i-okolina-2026-12-28",
+      "ishod": "potvrđena tačna lokacija",
+      "napomena": "Plan 3a označava spomenik u južnom delu dvorišta svilare. Tačka sa koordinatne mreže EPSG:6316, E 7 562 871 i N 4 616 040, daje 41.685783, 21.749900. Satelitski snimak pokazuje popločani plato na toj tački."
     }
   },
   "veles-spomenik-na-panko-brasnar": {
@@ -3392,6 +3488,14 @@
       "izvor": "https://www.spomenicinob.info/",
       "ishod": "bez potvrđene tačke",
       "napomena": "Izvor daje istorijsku kartografsku oznaku, bez potvrde objekta i njegove današnje tačke.; Izvor daje istorijsku kartografsku oznaku, bez potvrde objekta i njegove današnje tačke."
+    }
+  },
+  "vinisce-palih-boraca-i-civilnih-zrtava": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#lociranje-kale-i-sedam-bez-lokacije-2026-12-28",
+      "ishod": "potvrđena vrsta; bez potvrde tačke",
+      "napomena": "Hrženjak na str. 234 izričito navodi oštećenu i oskrnavljenu spomen-grobnicu u Vinišću. Sve tri slike na strani su iz Segeta, a tablični popis navodi vrstu kosturnica i ne daje mikrolokaciju. Prostorni plan navodi groblje i druge lokalitete bez povezivanja s grobnicom. Vrsta je usklađena s potvrđenom kosturnicom, bez dokaza o oblikovanoj memorijalnoj celini."
     }
   },
   "vinkovci-spomen-kosturnica-boraca-nor-a": {

@@ -1,4 +1,4 @@
-// node alati/otisak.mjs [--proveri]: otisak svih unapred sacuvanih resursa i samog workera.
+// node alati/otisak.mjs [--proveri]: otisak svih resursa koje worker cuva uz izdanje i samog workera.
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync} from 'node:fs'
 import {fileURLToPath, pathToFileURL} from 'node:url'
@@ -8,7 +8,7 @@ export const proveriOtisak = (koren = new URL('../', import.meta.url)) => {
   const putanja = new URL('sw.js', koren)
   const kod = readFileSync(putanja, 'utf8').replace(/\r\n/g, '\n')
   const okruzenje = {self: {addEventListener() {}}}
-  vm.runInNewContext(kod + '\nglobalThis.resursi = fajlovi; globalThis.verzija = VERZIJA', okruzenje)
+  vm.runInNewContext(kod + '\nglobalThis.resursi = [...fajlovi, ...naZahtev]; globalThis.verzija = VERZIJA', okruzenje)
   const hash = createHash('sha256').update(kod.replace(/const VERZIJA = '[^']*'/u, "const VERZIJA = ''"))
   const fajlovi = [...new Set(okruzenje.resursi.map(p => p === './' ? 'index.html' : p))].sort()
   for (const ime of fajlovi) {

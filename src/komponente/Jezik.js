@@ -18,6 +18,23 @@ class Jezik extends HTMLElement {
           top: calc(10px + var(--ispod-pretrage));
         }
 
+        #jezik[aria-busy="true"] {
+          font-size: 0;
+        }
+
+        #jezik[aria-busy="true"]::before {
+          animation: okret 0.8s linear infinite;
+          border: 2px solid white;
+          border-radius: 50%;
+          border-right-color: transparent;
+          box-sizing: border-box;
+          content: '';
+          display: inline-block;
+          height: 18px;
+          vertical-align: middle;
+          width: 18px;
+        }
+
         @media (min-width: 600px) {
           #jezik {
             left: 10px;

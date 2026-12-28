@@ -373,7 +373,39 @@ style.textContent = `
     color: var(--boja);
     cursor: pointer;
     line-height: 44px;
+    list-style: none;
     min-height: 44px;
+  }
+
+  .natpis summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .natpis summary::before {
+    border-color: transparent transparent transparent currentColor;
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    box-sizing: border-box;
+    content: '';
+    display: inline-block;
+    height: 10px;
+    margin: 0 8px 0 2px;
+    width: 10px;
+  }
+
+  .natpis[open] summary::before {
+    transform: rotate(90deg);
+  }
+
+  .natpis[aria-busy="true"] summary::before {
+    animation: okret 0.8s linear infinite;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+  }
+
+  @keyframes okret {
+    to { transform: rotate(1turn); }
   }
 
   .natpis p {
@@ -428,6 +460,21 @@ const ikonicaReda = (crtez, klasa = '') => `<svg class="${klasa}" viewBox="0 0 2
 const kucica = ikonicaReda('<path d="M3.5 11.5 12 4.5l8.5 7M6 9.5V19.5h12V9.5M10 19.5v-5h4v5"/>')
 const osoba = ikonicaReda('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>')
 const ciodaSaUpitnikom = ikonicaReda('<path d="M12 22s-7.5-6.4-7.5-12.3a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22Z"/><path d="M9.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M12 14v.01"/>', 'cioda')
+
+/** @type {Record<string, string>} */
+let natpisi = {}
+/** @type {Promise<void> | undefined} */
+let preuzimanjeNatpisa
+// Većina korisnika nikad ne otvori natpis, pa se tekstovi preuzimaju tek uz prvi otvoren.
+const preuzmiNatpise = () => preuzimanjeNatpisa ??= fetch('data/natpisi.json')
+  .then(res => res.ok ? res.json() : Promise.reject(new Error(`data/natpisi.json: HTTP ${res.status}`)))
+  .then(preuzeti => { natpisi = preuzeti })
+  .catch(greska => {
+    preuzimanjeNatpisa = undefined
+    throw greska
+  })
+/** @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'natpis'>} spomen */
+const tekstNatpisa = ({id, natpis}) => natpis === true ? natpisi[id] : natpis
 
 export default class Detalji extends HTMLElement {
   constructor() {
@@ -530,7 +577,7 @@ export default class Detalji extends HTMLElement {
             <button data-oznaka="posetio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('posetio')}</button>
           </span>
         </p>
-        ${spomen.natpis ? `<details class="natpis"><summary>${t('natpis')}</summary><p>${escapeHtml(spomen.natpis)}</p></details>` : ''}
+        ${spomen.natpis ? `<details class="natpis"><summary>${t('natpis')}</summary><p>${escapeHtml(tekstNatpisa(spomen) || '')}</p></details>` : ''}
         <p><button id="dopuna">${t('dopuniPodatke')}</button></p>
       </div>
     `
@@ -538,6 +585,7 @@ export default class Detalji extends HTMLElement {
     this.panel.querySelector('#dopuna').addEventListener('click', () => {
       location.href = prijavaUrl(spomen)
     })
+    this.panel.querySelector('.natpis')?.addEventListener('toggle', () => this.ucitajNatpis())
     this.poveziSliku()
     this.panel.querySelector('#nazad')?.addEventListener('click', () => mapa.fire('otvoriRutu'))
     this.panel.querySelectorAll('[data-oznaka]').forEach(dugme => dugme.addEventListener('click', () =>
@@ -548,6 +596,16 @@ export default class Detalji extends HTMLElement {
     )
     this.osveziOznake()
     this.osveziRutu()
+  }
+
+  async ucitajNatpis() {
+    const {spomen} = this.marker
+    const natpis = this.panel.querySelector('.natpis')
+    if (!natpis?.hasAttribute('open') || tekstNatpisa(spomen)) return
+    natpis.setAttribute('aria-busy', 'true')
+    await preuzmiNatpise().catch(console.error)
+    natpis.removeAttribute('aria-busy')
+    natpis.querySelector('p').textContent = tekstNatpisa(spomen) || t('natpisNedostupan')
   }
 
   praviSliku(spomen) {

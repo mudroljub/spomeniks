@@ -4,15 +4,16 @@
     "naziv": "spomenicinob.info, opštinski PDF izveštaji (19 opština BiH)",
     "status": "delimično",
     "prioritet": 9,
-    "prinos": "visok za slike, sada iskorišćen",
-    "obradjeno": "Objavljenih 19 izveštaja pregledano je i po slikama; upisane su sve upotrebljive za zapise bez slike.",
-    "prviKorak": "Natpise uneti po izveštaju, prvo Doboj, Srbac i Lukavac; zatim novi izveštaji.",
+    "prinos": "visok za slike i natpise, sada iskorišćen",
+    "obradjeno": "Objavljenih 19 izveštaja pregledano je i po slikama i po natpisima; upisane su upotrebljive slike i natpisi ploča koje još postoje.",
+    "prviKorak": "Proveriti da li je na sajtu objavljen nov opštinski izveštaj.",
     "dokazi": [
       "izvori.json#spomenicinob-pdf-doboj-2026-10-20",
       "izvori.json#spomenicinob-pdf-opstine-2026-10-20",
-      "odluke.json#glavni-autori-slike-2026-12-28"
+      "odluke.json#glavni-autori-slike-2026-12-28",
+      "odluke.json#natpisi-iz-opstinskih-izvestaja-2026-12-28"
     ],
-    "ostaje": "Prepisi natpisa: izveštaji ih daju u celini, a naši zapisi ih uglavnom nemaju. Prepis je latinicom i kad je ploča ćirilična, pa pismo proveriti na slici."
+    "ostaje": "Samo opštine čiji izveštaji još nisu objavljeni."
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
@@ -3440,18 +3441,34 @@
   {
     "grupa": "Commons i fotografije",
     "naziv": "Flickr: grupa 907256@N24 i pretraga slobodnih licenci",
-    "status": "delimično",
-    "obradjeno": "28.12.2026: 666 fotografija grupe i oko 50 upita na srpskohrvatskom i engleskom; upisane potvrđene slike sa slobodnom licencom.",
-    "ostaje": "Autor inappropriate_monuments (Slovenija).",
+    "status": "zatvoreno",
+    "obradjeno": "28.12.2026: 666 fotografija grupe i oko 50 upita na srpskohrvatskom i engleskom; upisane potvrđene slike sa slobodnom licencom. Pregledana i 142 naslova sa profila Inappropriate Monuments (70) i Stefana Tonevskog (72), uz 11 pojedinačno proverenih snimaka iz profila i dodatnih pretraga. Zatim 67 širih upita i 195 upita „<mesto> spomenik“ za najvažnija mesta bez slike, sa svim licencama: nijedan nov par. Pregledani i profili sean and nina (20923094@N04, 527 slika), Stefan Tonevski po posvetama i vajarima, dfsmith (Vis), tomislavmedak, marko krojac (23162282@N05), 149875687@N06, paul-mcclure, mdunisk, 158331334@N05, 30536324@N04, 132127591@N03, 14836631@N04 i 87568038@N06; album ourlifeat10 je turistički i nema drugih spomenika bez slike; profil 70619264@N00 (Varvarin, 30 slika) ima samo bistu koju već koristimo.",
+    "ostaje": "Ne ponavljati, ni upite po mestima. Vratiti se samo zbog novog autora sa serijom iz jedne oblasti ili utvrđenog mesta za skopski reljef Bore Mitriḱeskog iz 1977. i spomenik borcima Azota (odluka flickr-stefan-tonevski-2026-12-28).",
     "linkovi": [
       {
         "naziv": "Flickr grupa",
         "url": "https://www.flickr.com/groups/907256@N24/pool/"
+      },
+      {
+        "naziv": "Inappropriate Monuments",
+        "url": "https://www.flickr.com/photos/134750135@N07/"
+      },
+      {
+        "naziv": "Stefan Tonevski",
+        "url": "https://www.flickr.com/photos/202494144@N07/"
       }
     ],
     "dokazi": [
       "odluke.json#slobodne-slike-commons-flickr-2026-12-28",
-      "odluke.json#slike-flickr-2026-12-28"
+      "odluke.json#slike-flickr-2026-12-28",
+      "odluke.json#flickr-profili-i-lokalni-spomenici-2026-12-28",
+      "odluke.json#flickr-upis-proverenih-nalaza-2026-12-28",
+      "odluke.json#lociranje-kale-i-sedam-bez-lokacije-2026-12-28",
+      "odluke.json#flickr-ciljana-pretraga-i-album-knoki-2026-12-28",
+      "odluke.json#flickr-vis-i-drvar-2026-12-28",
+      "odluke.json#flickr-sean-and-nina-2026-12-28",
+      "odluke.json#flickr-stefan-tonevski-2026-12-28",
+      "odluke.json#flickr-tomislav-medak-okrug-gornji-2026-12-28"
     ]
   },
   {
@@ -3869,6 +3886,58 @@
     ],
     "dokazi": [
       "odluke.json#boracke-organizacije-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Flickr: Partisanski Spomenici/Partisan Memorials, album Knöki tries again",
+    "status": "zatvoreno",
+    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo.",
+    "ostaje": "Ne ponavljati. Vratiti se samo zbog novih snimaka ili tačke za spomen-česmu u Praštalima.",
+    "linkovi": [
+      {
+        "naziv": "Album Partisanski Spomenici/Partisan Memorials",
+        "url": "https://www.flickr.com/photos/91998646@N00/albums/72157698528534790/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#flickr-ciljana-pretraga-i-album-knoki-2026-12-28",
+      "odluke.json#flickr-knoki-prosireni-album-2026-12-28",
+      "odluke.json#flickr-istaknuti-poznat-autor-2026-12-28",
+      "odluke.json#flickr-knoki-prve-slike-2026-12-28",
+      "odluke.json#flickr-knoki-veci-gradovi-2026-12-28",
+      "odluke.json#flickr-knoki-zatvaranje-albuma-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Commons: Sculptures of Yugoslavia",
+    "status": "zatvoreno",
+    "obradjeno": "Kategorija i prvi nivo potkategorija, 190 fajlova po opisu, 12 izdvojenih i po slici; većina su dela koja već imamo ili izložbene skulpture.",
+    "linkovi": [
+      {
+        "naziv": "Commons: Sculptures of Yugoslavia",
+        "url": "https://commons.wikimedia.org/wiki/Category:Sculptures_of_Yugoslavia"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#commons-sculptures-of-yugoslavia-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "PV Informer: spomen-obilježja u Pljevljima",
+    "status": "delimično",
+    "obradjeno": "28.12.2026: tekstovi o bistama, 12 slika.",
+    "ostaje": "Tekstovi o spomen-pločama i drugim obeležjima opštine Pljevlja.",
+    "linkovi": [
+      {
+        "naziv": "PV Informer",
+        "url": "https://www.pvinformer.me/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#biste-van-bih-slike-2026-12-28"
     ]
   }
 ]

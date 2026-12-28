@@ -11,13 +11,14 @@ import './komponente/Lokator.js'
 import {jezik, t} from './utils/jezik.js'
 import {mapa, postaviMarkere, zumIzLinka} from './klase/mapa.js'
 import {dajNaziv, dajRutu, promeneRute, turaIzLinka, upisiTuruUAdresu} from './utils/ruta.js'
-import {vaznostSpomenika} from './utils/vaznost.js'
+import {poOceni} from './utils/vaznost.js'
 import {pratiIzdanje} from './utils/azuriranje.js'
 import {devMode} from './utils/podesavanja.js'
 import {pokreniPrikazAutora} from './klase/prikazAutora.js'
 import {adresaMape, autoriSpomenika, autorIzAdrese} from './utils/helpers.js'
 
 document.documentElement.lang = jezik
+const PREVODI = 'data/prevodi-en.json'
 
 const najblizi = new Najblizi()
 document.querySelector('dugme-legenda').after(najblizi)
@@ -128,7 +129,7 @@ const osveziSlajder = () => {
   const granice = mapa.getBounds()
   const stavke = filtriraneStavke
     .filter(({marker, dajSliku}) => dajSliku && granice.contains(marker.dajPoziciju()))
-    .sort((a, b) => vaznostSpomenika(a.spomenik) - vaznostSpomenika(b.spomenik) || (a.spomenik.id < b.spomenik.id ? -1 : a.spomenik.id > b.spomenik.id ? 1 : 0))
+    .sort((a, b) => poOceni(a.spomenik, b.spomenik))
   slajder.postavi(stavke.map(({dajSliku}) => dajSliku), mapa.getZoom())
 }
 
@@ -157,10 +158,9 @@ const osveziSlajderAkoMiruje = () => {
   otkaziSlajder()
   osveziSlajder()
 }
-const render = ({stavke, trazi, iskljucene, imaUslova, gustinaPerioda}) => {
+const render = ({stavke, trazi, imaUslova, meriloGustine}) => {
   filtriraneStavke = stavke
-  postaviMarkere(stavke.map(({marker}) => marker), trazi, iskljucene.map(({marker}) => marker),
-    gustinaPerioda?.map(({marker}) => marker))
+  postaviMarkere(stavke.map(({marker}) => marker), trazi, meriloGustine?.map(({marker}) => marker))
   osveziSlajderAkoMiruje()
   najblizi.postavi(stavke, imaUslova)
 }
@@ -168,7 +168,11 @@ const render = ({stavke, trazi, iskljucene, imaUslova, gustinaPerioda}) => {
 if (devMode) {
   navigator.serviceWorker?.getRegistrations().then(registracije => registracije.forEach(r => r.unregister()))
   globalThis.caches?.keys().then(imena => imena.filter(ime => ime.startsWith('spomenici-aplikacija-')).forEach(ime => caches.delete(ime)))
-} else if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(pratiIzdanje).catch(console.error)
+} else if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(pratiIzdanje).catch(console.error)
+  // pri prvoj poseti worker još ne vidi zahteve stranice, pa mu se kaže da nazive sačuva za rad bez interneta
+  if (jezik === 'en') navigator.serviceWorker.ready.then(({active}) => active.postMessage({vrsta: 'SACUVAJ', putanja: PREVODI}))
+}
 
 const ucitaj = putanja => fetch(putanja)
   .then(res => res.ok ? res.json() : Promise.reject(new Error(`${putanja}: HTTP ${res.status}`)))
@@ -230,11 +234,13 @@ const trazenAutor = new Promise(resi => javiAutora = resi)
 const dopunjeniDetalji = nacrtano.then(() => Promise.race([sviSpomenici, otvorenSpomenik, trazenAutor])).then(() => {
   ucitajPosvete()
   const ucitajDetalje = () => ucitajDodatak('data/detalji.json', {}).then(detalji => dodajDopune({detalji}))
-  const ucitajPrevode = () => ucitajDodatak('data/prevodi-en.json', {}).then(prevodi => dodajDopune({prevodi}))
-  if (jezik === 'en') return ucitajPrevode().then(ucitajDetalje)
-  const ucitani = ucitajDetalje()
-  ucitani.then(ucitajPrevode)
-  return ucitani
+  if (jezik !== 'en') return ucitajDetalje()
+  const dugmeJezik = document.querySelector('#jezik')
+  dugmeJezik.setAttribute('aria-busy', 'true')
+  return ucitajDodatak(PREVODI, {}).then(prevodi => {
+    dugmeJezik.removeAttribute('aria-busy')
+    dodajDopune({prevodi})
+  }).then(ucitajDetalje)
 })
 addEventListener('hashchange', ({oldURL, newURL}) => {
   // prelaz između mape i autora vodi prikazAutora
