@@ -97,14 +97,25 @@ export function navigacijaUrl({lat, lng}) {
 }
 
 const cirilica = {
-  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ђ: 'dj', е: 'e', ж: 'z', з: 'z', и: 'i', ј: 'j', к: 'k', л: 'l', љ: 'lj',
-  м: 'm', н: 'n', њ: 'nj', о: 'o', п: 'p', р: 'r', с: 's', т: 't', ћ: 'c', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'c',
-  џ: 'dz', ш: 's', ѓ: 'g', ќ: 'k', ѕ: 'dz',
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ђ: 'dj', е: 'e', ж: 'ž', з: 'z', и: 'i', ј: 'j', к: 'k', л: 'l', љ: 'lj',
+  м: 'm', н: 'n', њ: 'nj', о: 'o', п: 'p', р: 'r', с: 's', т: 't', ћ: 'ć', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'č',
+  џ: 'dž', ш: 'š', ѓ: 'ǵ', ќ: 'ć', ѕ: 'dz',
 }
+
+/** @param {Pick<import('../../data/tipovi').Spomenik, 'mesto' | 'drzava'>} spomenik */
+export const prikazMesta = ({mesto, drzava}) => drzava === 'Macedonia' ? mesto
+  .replace(/ѓ(?=[еи])/gi, slovo => slovo === 'Ѓ' ? 'G' : 'g')
+  .replace(/ќ(?=[еи])/gi, slovo => slovo === 'Ќ' ? 'K' : 'k')
+  .replace(/[а-шѓќѕјљњџ]/gi, slovo => {
+    const malo = slovo.toLowerCase()
+    const latinica = cirilica[malo] || malo
+    return slovo === malo ? latinica : latinica[0].toUpperCase() + latinica.slice(1)
+  }) : mesto
 
 export const normalizuj = tekst => tekst
   .toLowerCase()
-  .replace(/[а-шѓќѕђјљњћџ]/g, z => cirilica[z] || z)
+  .replace(/ќ/g, 'k')
+  .replace(/[а-шѓѕђјљњћџ]/g, z => cirilica[z] || z)
   .replace(/đ/g, 'dj')
   .normalize('NFD')
   .replace(/\p{M}/gu, '')

@@ -2,7 +2,7 @@
 import {mapa, zumSvih} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
 import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
-import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
+import {nazivSpomenika, prikazMesta, escapeHtml} from '../utils/helpers.js'
 import {najmanjiZum, prioritetPrikaza, slojSpomenika} from '../utils/vaznost.js'
 
 const razmeraZuma = {4: 0.4, 5: 0.45, 6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
@@ -107,7 +107,7 @@ export const pomaciBliskih = spomenici => {
 
 const opis = spomen => {
   const naziv = nazivSpomenika(spomen)
-  const mesto = `<b>${escapeHtml(spomen.mesto)}</b>`
+  const mesto = `<b>${escapeHtml(prikazMesta(spomen))}</b>`
   return naziv ? `${mesto}<br>${escapeHtml(naziv)}` : mesto
 }
 

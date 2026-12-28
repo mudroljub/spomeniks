@@ -1,7 +1,7 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
-import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink, obicanKlik, malaSlika} from '../utils/helpers.js'
+import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, prikazMesta, slikeSpomenika, bezbedanLink, obicanKlik, malaSlika} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
@@ -152,6 +152,12 @@ style.textContent = `
   .podaci a {
     color: inherit;
     text-decoration: none;
+  }
+
+  .podaci a[data-autor] {
+    color: var(--boja);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 
   .podaci .celina {
@@ -677,19 +683,20 @@ export default class Detalji extends HTMLElement {
     const vise = clanakSpomenika(spomen, jezik)
 
     const naziv = escapeHtml(nazivSpomenika(spomen))
+    const mesto = escapeHtml(prikazMesta(spomen))
     this.panel.innerHTML = `
       ${izRute ? `<button id="nazad">‹ ${t('trenutnaRuta')}</button>` : ''}
       <header>
         <p class="vrsta">${t(spomen.vrsta)}</p>
         <h2>
-          <span class="ime">${naziv || escapeHtml(spomen.mesto)}</span>
+          <span class="ime">${naziv || mesto}</span>
           ${spomen.stanje ? `<span class="stanje ${upozoriNaStanje(spomen.stanje) ? 'upozorenje' : ''}">${upozoriNaStanje(spomen.stanje) ? '⚠ ' : ''}${naziviStanja[spomen.stanje]}${spomen.stanjeGodina ? ` (${t('podatakIz', spomen.stanjeGodina)})` : ''}</span>` : ''}
           ${vise ? `<a href="${escapeHtml(vise)}" target="_blank" class="vise">${t('vise')} ›</a>` : ''}
         </h2>
         <button id="zatvori" title="${t('zatvori')}">×</button>
       </header>
       <div class="sadrzaj">
-        <p class="mesto">${kucica}${[naziv ? escapeHtml(spomen.mesto) : '', escapeHtml(nazivDrzave(spomen.drzava || ''))].filter(Boolean).join(', ')}${spomen.godina ? ` · ${escapeHtml(spomen.godina)}` : ''}</p>
+        <p class="mesto">${kucica}${[naziv ? mesto : '', escapeHtml(nazivDrzave(spomen.drzava || ''))].filter(Boolean).join(', ')}${spomen.godina ? ` · ${escapeHtml(spomen.godina)}` : ''}</p>
         ${this.redoviPodataka(spomen).map(red => `<p class="podaci">${red}</p>`).join('')}
         <p class="akcije">
           <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="glavna ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
@@ -803,7 +810,7 @@ export default class Detalji extends HTMLElement {
   praviCelinu({celina}) {
     const spomenik = celina && this.stavke.get(celina)?.spomenik
     if (!spomenik) return ''
-    const naziv = escapeHtml(nazivSpomenika(spomenik) || spomenik.mesto)
+    const naziv = escapeHtml(nazivSpomenika(spomenik) || prikazMesta(spomenik))
     return this.linkSpomenika(spomenik, `${this.slicicaSpomenika(spomenik)}<span class="opis-celine">${t('deoCeline')} <b>${naziv}</b></span>${strelica}`, 'celina')
   }
 
@@ -814,7 +821,7 @@ export default class Detalji extends HTMLElement {
     const kartice = spomenici.map(spomenik => this.linkSpomenika(spomenik, `
       ${this.slicicaSpomenika(spomenik)}
       ${escapeHtml(nazivSpomenika(spomenik))}`))
-    return `<section class="clanovi"><h3>${t('uCelini')} · ${spomenici.length}</h3><div>${kartice.join('')}</div></section>`
+    return `<section class="clanovi"><h3>${t('uCelini')}</h3><div>${kartice.join('')}</div></section>`
   }
 
   postaviPosvete(posvete) {

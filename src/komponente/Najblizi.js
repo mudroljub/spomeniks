@@ -1,7 +1,7 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilPanela, upravljajPanelom} from '../utils/ui.js'
-import {malaSlika, naziviStanja, nazivSpomenika} from '../utils/helpers.js'
+import {malaSlika, naziviStanja, nazivSpomenika, prikazMesta} from '../utils/helpers.js'
 import {t} from '../utils/jezik.js'
 
 const brojNajblizih = 10
@@ -185,7 +185,8 @@ export default class Najblizi extends HTMLElement {
   }
 
   praviRed(stavka, metara) {
-    const {mesto, slika, stanje} = stavka.spomenik
+    const {slika, stanje} = stavka.spomenik
+    const mesto = prikazMesta(stavka.spomenik)
     const red = document.createElement('li')
     red.innerHTML = '<button><span class="slicica"></span><span class="km"></span><span><span class="naziv"></span><span class="opis"></span></span></button>'
     if (slika) {

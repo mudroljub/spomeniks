@@ -14,10 +14,15 @@ Jezik po državi: Srbija, Hrvatska, BiH, Crna Gora i Kosovo pišu sh latinicom (
 0. **Odluka korisnika** (korisnik, 2026-10-19): naziv koji korisnik izričito odredi ima prednost nad svim izvorima i ne menja se kasnije prema autoritetu. Primer: Topola, „Glave narodnih heroja“ umesto „Kameni buket“ sa Vikipedije.
    **Narodski naziv ima prednost nad književnim** (korisnik, 2026-12-22): u `naziv` ide ime po kome ljudi traže spomenik na mapi (obično naziv Google mesta), a zvaničan naziv ili ime skulpture navodi se u opisu. Primer: Pančevo, „Spomenik streljanim rodoljubima“, a u opisu skulptura „Umirući borac“.
 1. **Autoritet**: naziv potvrđenog Google mesta, članka na Vikipediji ili natpisa na spomeniku. Upiši ga i kad zamenjuje raniji prevod. Konkretniji naziv ima prednost nad opštim („Spomen-kompleks Ljutotuk“, a ne „Spomenik NOB“). Kad se dva autoriteta ne slažu, pitaj korisnika i daj mu link.
+   **Naziv važnog dela proveri kod autora**: katalog izložbe ili biografija vajara navodi kako se spomenik zaista zove, u spisku dela i nagrada. Opšti „žrtvama fašizma“ kod poznatog dela može biti samo naš opis, a ne ime; u Jajincima je pravi naziv „Spomenik streljanim rodoljubima“. Opis izgleda („golub“, „ptica u letu“) nije ime dela.
 2. **Doslovan prevod** jasnog engleskog opisa iz izvora. Za spomenicinob.info prvo pogledaj gotove prevode u `references/formule.json` (43 opisa koji se ponavljaju); ostale prevedi po `references/prevod.md`.
 3. **Samo vrsta**, kad nema ni autoriteta ni jasnog opisa: „Spomenik“, „Spomen-ploča“, „Bista“; makedonski „Споменик“; slovenački „Spomenik“, „Spominska plošča“, „Pokopališče“.
 
 Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borcima“ ni „žrtvama“, pa takav spomenik dobija samo vrstu. „Žrtvama fašizma“ i „žrtvama fašističkog terora“ se ne ujednačavaju, jer prate natpis.
+
+**Naziv kaže suštinu, ne sporedan detalj** (korisnik, 2026-12-29): šta je to i kome je posvećeno. Natpis, stih ili ploča pored nisu naziv, jer mogu biti bilo čiji i mogu se premestiti. Primer: Jajinci, „Masovna grobnica streljanih“, a ne „Humka sa stihovima Desanke Maksimović“.
+
+**Kratko i jednoznačno** (korisnik, 2026-12-29): „Streljanima u Jajincima“, a ne „Streljanim žrtvama u Jajincima“, jer streljani već jesu žrtve. Izbegavaj spoj koji se može pogrešno razumeti: „žrtvama strelišta“ zvuči kao nesreća na strelištu. Naziv pročitaj naglas pre upisa.
 
 ## Oblici
 

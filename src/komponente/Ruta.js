@@ -2,7 +2,7 @@
 import {mapa} from '../klase/mapa.js'
 import {navigacijaIkonica} from '../utils/ikonice.js'
 import {stilZaglavlja, stilPanela, upravljajPanelom} from '../utils/ui.js'
-import {naziviStanja, nazivSpomenika, malaSlika, navigacijaUrl, bezbedanLink} from '../utils/helpers.js'
+import {naziviStanja, nazivSpomenika, malaSlika, navigacijaUrl, bezbedanLink, prikazMesta} from '../utils/helpers.js'
 import {t, jezik, nazivDrzave} from '../utils/jezik.js'
 import {dajRutu, dajNaziv, dajWiki, dajTuruId, postaviRutu, izaberiTuru, ukloniIzRute, pomeri, promeneRute} from '../utils/ruta.js'
 import {sastaviTure} from '../utils/ture.js'
@@ -555,13 +555,14 @@ export default class Ruta extends HTMLElement {
       <button class="ukloni" title="${t('ukloni')}">×</button>
     `
     const naziv = nazivSpomenika(spomenik)
+    const mesto = prikazMesta(spomenik)
     const navigacija = /** @type {HTMLAnchorElement} */ (red.querySelector('.navigacija'))
     navigacija.href = navigacijaUrl(spomenik.koordinate)
-    navigacija.title = `${t('navigacija')}: ${naziv || spomenik.mesto}`
+    navigacija.title = `${t('navigacija')}: ${naziv || mesto}`
     navigacija.setAttribute('aria-label', navigacija.title)
     red.querySelector('.broj').textContent = i + 1
-    red.querySelector('.ime').textContent = naziv || spomenik.mesto
-    red.querySelector('.opis').textContent = [naziv && spomenik.mesto, naziviStanja[spomenik.stanje]].filter(Boolean).join(' · ')
+    red.querySelector('.ime').textContent = naziv || mesto
+    red.querySelector('.opis').textContent = [naziv && mesto, naziviStanja[spomenik.stanje]].filter(Boolean).join(' · ')
     red.querySelector('.naziv').addEventListener('click', () => otvoriStanicu(marker))
     red.querySelector('.gore').addEventListener('click', () => pomeri(spomenik.id, -1))
     red.querySelector('.dole').addEventListener('click', () => pomeri(spomenik.id, 1))
@@ -574,7 +575,7 @@ export default class Ruta extends HTMLElement {
     const red = document.createElement('li')
     red.innerHTML = '<button class="naziv tura"><span class="tekst"><span class="ime"></span><span class="opis"></span></span></button>'
     const clanovi = spomenici.map(id => this.stavke.get(id)?.spomenik).filter(Boolean)
-    const mesta = [...new Set(clanovi.map(s => s.mesto))]
+    const mesta = [...new Set(clanovi.map(prikazMesta))]
     const slika = (clanovi.find(s => s.slika && !iskorisceneSlike.has(s.slika)) ?? clanovi.find(s => s.slika))?.slika
     iskorisceneSlike.add(slika)
     if (slika) red.querySelector('.tura').prepend(Object.assign(new Image(), {src: malaSlika(slika), alt: '', loading: 'lazy'}))

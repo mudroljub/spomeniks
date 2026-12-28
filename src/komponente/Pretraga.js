@@ -1,7 +1,7 @@
 // @ts-check
 import Filteri from './Filteri.js'
 import {mapa} from '../klase/mapa.js'
-import {naziviIzOpisa, normalizuj, postYu} from '../utils/helpers.js'
+import {naziviIzOpisa, normalizuj, postYu, prikazMesta} from '../utils/helpers.js'
 import {t, domaciNazivDrzave, naziviVrste} from '../utils/jezik.js'
 import {dajNaziv, dajRutu} from '../utils/ruta.js'
 
@@ -152,12 +152,14 @@ const najmanjeSlova = 2
 // vrsta stoji ispred naziva da bi se našla i fraza „spomen-ploča palim borcima“, jer je skraćeni nazivi nemaju
 const praviTekst = spomenik => {
   const vrsta = naziviVrste(spomenik.vrsta)
+  const mesto = prikazMesta(spomenik)
   return normalizuj([
     ...polja.map(polje => spomenik[polje] || ''),
     vrsta.sh, spomenik.naziv || '',
     vrsta.en, spomenik.nazivEn || '',
     ...naziviIzOpisa(spomenik),
     domaciNazivDrzave(spomenik.drzava),
+    mesto === spomenik.mesto ? '' : mesto,
   ].join(' '))
 }
 

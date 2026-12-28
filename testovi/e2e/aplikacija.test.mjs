@@ -318,6 +318,22 @@ test('pretraga suzi spomenike', async () => {
   assert.ok(Number(await sacekaj(BROJ, 'broj pronađenih')) > 0)
 })
 
+test('prikaz makedonskog mesta je na latinici, a pretraga radi na oba pisma', async () => {
+  const id = 'gjavato-spomen-ploca-na-nob'
+  await otvori(`#${id}`)
+  const mesto = "document.querySelector('detalji-spomenika').shadowRoot.querySelector('.mesto')"
+  await sacekaj(`${mesto}?.textContent.includes('Ǵavato')`, 'latinični naziv mesta')
+
+  for (const upit of ['Ǵavato', 'Ѓавато']) {
+    await izvrsi(`(() => {
+      const pretraga = document.querySelector('polje-pretraga')
+      pretraga.polje.value = ${JSON.stringify(upit)}
+      pretraga.pretrazi()
+    })()`)
+    await sacekaj(`document.querySelector('polje-pretraga').filtrirano.some(({spomenik}) => spomenik.id === '${id}')`, upit)
+  }
+})
+
 test('pretraga nalazi vrstu ispred skraćenog naziva, na oba jezika', async () => {
   for (const [adresa, fraza, vrsta, pocetak] of [
     ['', 'spomen-ploča palim borcima', 'spomen-ploca', 'Palim borcima'],
@@ -481,7 +497,9 @@ test('važan spomenik uz još važniji vidi se od zuma 10, a dodir ne pomera iko
     const [park, statua] = ['valjevo-park-vide-jocic', 'valjevo-stjepan-filipovic'].map(id => sve.find(m => m.spomen.id === id))
     const mesta = () => [park, statua].map(m => {
       const okvir = m.oznakaNaMapi?.getElement()?.getBoundingClientRect()
-      return okvir && [okvir.left, okvir.top].map(Math.round)
+      // na telefonu se mapa pomeri kad prozor pokrije izabran spomenik, pa se meri u odnosu na nju
+      const ivice = mapa.getPane('mapPane').getBoundingClientRect()
+      return okvir && [okvir.left - ivice.left, okvir.top - ivice.top].map(Math.round)
     })
     const poZumu = [10, 11, 12, 13, 14].map(zum => {
       mapa.setView(park.dajPoziciju(), zum, {animate: false})
@@ -2177,7 +2195,9 @@ test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća 
   }
 
   await otvori('#' + pocetno)
-  await sacekaj(`!!${detalji}.shadowRoot.querySelector('[data-autor]')`, 'link autora')
+  const linkAutora = `${detalji}.shadowRoot.querySelector('[data-autor]')`
+  await sacekaj(`!!${linkAutora}`, 'link autora')
+  assert.equal(await izvrsi(`getComputedStyle(${linkAutora}).textDecorationLine`), 'underline')
   await izvrsi(`(() => {
     window.bezUcitavanja = true
     const p = document.querySelector('polje-pretraga')

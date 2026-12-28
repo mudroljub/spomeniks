@@ -1,6 +1,6 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
-import {adresaMape, bezbedanLink, escapeHtml, malaSlika, nazivSpomenika, naziviStanja, obicanKlik} from '../utils/helpers.js'
+import {adresaMape, bezbedanLink, escapeHtml, malaSlika, nazivSpomenika, naziviStanja, obicanKlik, prikazMesta} from '../utils/helpers.js'
 import {jezik, nazivDrzave, t} from '../utils/jezik.js'
 
 const style = `
@@ -123,9 +123,10 @@ const style = `
 
 /** @param {Delo} delo */
 const prikaziDelo = ({spomenik, marker}) => {
-  const naziv = nazivSpomenika(spomenik) || spomenik.mesto
-  const mesto = [naziv === spomenik.mesto ? '' : spomenik.mesto, nazivDrzave(spomenik.drzava)].filter(Boolean).join(', ')
-  const podaci = [mesto, marker ? spomenik.priblizno && t('priblizno') : t('bezPolozaja'), naziviStanja[spomenik.stanje]].filter(Boolean).join(' · ')
+  const mesto = prikazMesta(spomenik)
+  const naziv = nazivSpomenika(spomenik) || mesto
+  const lokacija = [naziv === mesto ? '' : mesto, nazivDrzave(spomenik.drzava)].filter(Boolean).join(', ')
+  const podaci = [lokacija, marker ? spomenik.priblizno && t('priblizno') : t('bezPolozaja'), naziviStanja[spomenik.stanje]].filter(Boolean).join(' · ')
   const slika = spomenik.slika?.startsWith('slike/spomenici/') ? malaSlika(spomenik.slika) : ''
   const opis = `${slika ? `<img src="${escapeHtml(slika)}" alt="" loading="lazy" decoding="async">` : ''}
     <span class="opis"><strong>${escapeHtml(naziv)}</strong><span class="mesto">${escapeHtml(podaci)}</span></span>`
