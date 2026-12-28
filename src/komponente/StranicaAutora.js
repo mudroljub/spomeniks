@@ -1,6 +1,6 @@
 // @ts-check
-import {mapa, postaviMarkere} from '../klase/mapa.js'
-import {adresaMape, bezbedanLink, escapeHtml, malaSlika, nazivSpomenika, naziviStanja} from '../utils/helpers.js'
+import {mapa} from '../klase/mapa.js'
+import {adresaMape, bezbedanLink, escapeHtml, malaSlika, nazivSpomenika, naziviStanja, obicanKlik} from '../utils/helpers.js'
 import {jezik, nazivDrzave, t} from '../utils/jezik.js'
 
 const style = `
@@ -31,6 +31,10 @@ const style = `
 
   [hidden] {
     display: none !important;
+  }
+
+  h1:focus {
+    outline: none;
   }
 
   h1 {
@@ -137,7 +141,7 @@ export default class StranicaAutora extends HTMLElement {
       <style>${style}</style>
       <header>
         <a class="povratak" href="${escapeHtml(adresaMape())}"><span aria-hidden="true">←&nbsp;</span>${t('mapaSpomenika')}</a>
-        <h1>${escapeHtml(ime)}</h1>
+        <h1 tabindex="-1">${escapeHtml(ime)}</h1>
         <div class="podaci">
           <output>${t('ucitavanjeDelaAutora')}</output>
           <a id="vise-o-autoru" target="_blank" rel="noopener" hidden>${t('viseOAutoru')}</a>
@@ -147,6 +151,32 @@ export default class StranicaAutora extends HTMLElement {
     `
     this.spisak = this.shadowRoot.querySelector('#dela')
     this.broj = this.shadowRoot.querySelector('output')
+    /** @type {Delo[]} */
+    this.dela = []
+    this.shadowRoot.querySelector('.povratak').addEventListener('click', (/** @type {MouseEvent} */ e) => {
+      if (!obicanKlik(e)) return
+      e.preventDefault()
+      mapa.fire('zatvoriAutora')
+    })
+    this.spisak.addEventListener('click', (/** @type {MouseEvent} */ e) => {
+      const link = /** @type {HTMLElement} */ (e.target).closest('a.delo')
+      if (!link || !obicanKlik(e)) return
+      e.preventDefault()
+      const {id} = /** @type {HTMLElement} */ (link.closest('li')).dataset
+      this.dela.find(({spomenik}) => spomenik.id === id).marker.otvoriProzor()
+    })
+  }
+
+  get skrol() {
+    return this.spisak.scrollTop
+  }
+
+  set skrol(skrol) {
+    this.spisak.scrollTop = skrol
+  }
+
+  fokusiraj() {
+    this.shadowRoot.querySelector('h1').focus({preventScroll: true})
   }
 
   postaviSpoljniLink(url) {
@@ -159,13 +189,10 @@ export default class StranicaAutora extends HTMLElement {
 
   /** @param {Delo[]} dela */
   postaviDela(dela) {
+    this.dela = dela
     this.broj.textContent = dela.length ? t('brojSpomenika', dela.length) : t('nemaDelaAutora')
     this.spisak.innerHTML = [...dela].sort((a, b) => Number(Boolean(b.marker)) - Number(Boolean(a.marker))
       || nazivSpomenika(a.spomenik).localeCompare(nazivSpomenika(b.spomenik), jezik)).map(prikaziDelo).join('')
-
-    const markeri = dela.flatMap(({marker}) => marker ? [marker] : [])
-    postaviMarkere(markeri, true, [])
-    if (markeri.length) mapa.fitBounds(markeri.map(marker => marker.dajPoziciju()), {padding: [32, 42], maxZoom: 13, animate: false})
   }
 
   prikaziGresku() {

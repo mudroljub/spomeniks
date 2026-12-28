@@ -38,6 +38,8 @@ Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](referenc
 
 Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Commons-u i Flickr-u.
 
+Na WordPress sajtovima (subnor.org.rs, lokalne vesti) umanjena slika ima veličinu u imenu (`dulene-1-113x150.jpg`); bez tog dodatka (`dulene-1.jpg`) obično je original, na kome se čita i natpis. Pregledaj i starije članke o istom mestu, jer svake godine imaju druge slike. Ceo sajt se ne preuzima: `/wp-json/wp/v2/posts?search=<koren reči>&per_page=100` vraća samo članke sa pogotkom (za SUBNOR ćirilicom, „бист“), koji se ukrste sa spomenicima bez slike, a galerija se čita iz strane članka. Pre upisa slike uporedi je sa slikama susednih zapisa istog mesta.
+
 Kad sajt van tabele da upotrebljivu sliku našeg spomenika, dodaj ga ovde; neproveren sajt ide samo u evidenciju izvora.
 
 ## Commons
@@ -101,6 +103,8 @@ Slike iz knjiga i kataloga su rezerva: 400 px, a u potpisu knjiga i godina („S
 - Skenirana knjiga daje celu stranu kao jednu sliku. Strane sa fotografijama nađi na umanjenim prikazima (`pdftoppm -scale-to 260 -gray`): na njima je bar 4% površine mnogo tamnije od papira. Fotografiju zatim iseci sa strane u punoj veličini.
 - Potpis ispod slike često ima samo ime mesta. Kad mesto ima više spomenika, par potvrđuju natpis na slici ili opis na istoj strani; bez toga slika ostaje neupisana.
 - Slike iz PDF-a vadi sa `pdfimages -png` po strani; pozadine strana su iste veličine i odbacuju se. Pre upisa pregledaj sve u jednoj montaži, a natpise čitaj iz uvećanog isečka. Nečitljiv deo natpisa se ne dopunjuje.
+- Digitalni PDF sa numerisanim slikama („Figure 16b“) uparuj zbirno: `pdftohtml -xml` daje položaj svake slike, pa n-ta slika na strani odgovara n-tom potpisu (visina zna da bude negativna). Iseci je sa strane iscrtane `pdftoppm`-om, jer izvađeni fajlovi nemaju rotaciju; fotografe često navodi spisak na kraju. Pre upisa proveri da ista strana nije već dokaz za drugi zapis.
+- „Obrađen“ izvor proveri i po slikama: automatski prolaz upisuje samo jednoznačne parove, a ostale slike ostaju neiskorišćene.
 - Stara knjiga ne dokazuje da spomenik još stoji; [pravilo o opstanku](../spomenici-zetva/SKILL.md#postupci-koji-rade).
 
 ## Po autoru

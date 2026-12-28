@@ -15,6 +15,7 @@ DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro
 POZNATA = set(REDOSLED)
 # Ranije proverene celine i pojedinacna obelezja na istoj lokaciji.
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
+    ('sikole-spomen-dom-i-spomen-muzej-na-stevanskim-liv', 'negotin-bista-save-dragojevica'),  # bista je u muzeju
     ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-zdravka-celara'),
     ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-radivoja-rodica'),
     ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
@@ -40,6 +41,13 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('kragujevac-bista-mome-stanojlovica', 'kragujevac-bista-zore-radulovic'),
     ('kragujevac-bista-jovana-popovica', 'kragujevac-bista-josifa-snersona'),
     ('dulene-spomen-kuca-u-kojoj-je-odrzano-savetovanje', 'dulene-bista-raje-nedeljkovica'),
+    # Pojedinačni grob unutar spomen-groblja deli tačku celine, lociranje.json#veci-gradovi-sledecih-deset-2026-12-28.
+    ('novi-sad-cemetery', 'novi-sad-grob-koste-sokice'),
+    # spomenik i grobovi na istom partizanskom groblju, odluke.json#veci-gradovi-treca-tura-2026-12-28
+    ('zagreb-mirogoj-grobnica-boraca-brigata-italia', 'zagreb-mirogoj-grobovi-palih-boraca'),
+    # Dva Matkovićeva spomenika u centru i ploča pohranjena u spomen-sobi, lociranje.json#van-gradova-prva-tura-2026-12-28.
+    ('grizane-belgrad', 'grizane-spomenik-palim-borcima'),
+    ('bolman-spomen-soba-bolmanske-bitke', 'bolman-ploca-stabu-trece-armije'),
     # Biste i centralni spomenik u spomen-parku u Kolodvorskoj, biste na Filozofskom fakultetu i dve biste u dvorištu
     # iste škole dele tačku parka, odnosno ustanove, odluke.json#dopuna-glavni-gradovi-2026-12-24.
     *itertools.combinations((
@@ -63,6 +71,8 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     # je navigaciono sidro šireg kompleksa Slana Banja, ne njegov duplikat.
     ('nevesinje', 'nevesinje-spomenik-blagoju-parovicu'),
     ('tuzla-tito', 'trnovac-spomen-kompleks-slana-banja'),
+    ('tuzla-tito', 'mosnik-bista-envera-siljka'),  # biste stoje u krugu oko Titove
+    ('trnovac-spomen-kompleks-slana-banja', 'mosnik-bista-envera-siljka'),
     # Pojedinačno imenovane biste u prilepskoj Aleji heroja, zasebna bista uz
     # kosturnicu na Palama i bista u parku Vide Jocić (lociranje, 23.10.2026).
     ('valjevo-park-vide-jocic', 'valjevo-bista-milice-pavlovic-dare'),
@@ -246,6 +256,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('dragaljevac-gornji-bista-laze-stojanovica-lazica', 'dragaljevac-gornji-spomen-ploca-100-godina-obrazov', 'dragaljevac-gornji-spomen-ploca-bazi-ii-cete-i-maj'),
     ('sarajevo-trg-oslobodjenja-spomen-ploca-ucenicima-i', 'sarajevo-trg-oslobodjenja-spomen-ploca-ucenicima-i-2'),
     ('sarajevo-trg-oslobodjenja-spomen-ploca-85-godina-o', 'sarajevo-trg-oslobodjenja-spomen-ploca-postojanju'),
+    # bista i dve ploče u direkciji Željeznica FBiH, odluke.json#sarajevo-poznate-adrese-2026-12-28
+    ('sarajevo-trg-oslobodjenja-bista-ivana-krndelja', 'sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim', 'sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim-2'),
     ('sarajevo-trg-oslobodjenja-bista-vladimira-valtera', 'sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he-2', 'sarajevo-trg-oslobodjenja-spomen-ploca-radnickom-s'),
     ('sarajevo-trg-oslobodjenja-reljef-radu-republickog', 'sarajevo-trg-oslobodjenja-reljef-titove-pecine-drv'),
     ('podnovlje-spomen-ploca-formiranju-prvog-narodnoosl', 'podnovlje-spomen-ploca-ustanku'),

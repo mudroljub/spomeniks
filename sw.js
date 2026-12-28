@@ -28,6 +28,7 @@ const fajlovi = [
   'data/van-mape/bez_lokacije.json',
   'src/klase/Marker.js',
   'src/klase/mapa.js',
+  'src/klase/prikazAutora.js',
   'src/komponente/Detalji.js',
   'src/komponente/Filteri.js',
   'src/komponente/IzborVrsta.js',

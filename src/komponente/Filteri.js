@@ -632,11 +632,11 @@ export default class Filteri extends HTMLElement {
   ponisti() {
     this.otvorenSpisak = null
     this.izbor = pocetniIzbor(this.grupe)
-    this.javi()
+    this.javi(true)
   }
 
-  javi() {
-    this.dispatchEvent(new Event('promena'))
+  javi(ponisteno = false) {
+    this.dispatchEvent(new CustomEvent('promena', {detail: {ponisteno}}))
     if (!this.panel.hidden) this.prikaziGrupe()
   }
 

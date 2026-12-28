@@ -1,7 +1,7 @@
 // @ts-check
 import Filteri from './Filteri.js'
 import {mapa} from '../klase/mapa.js'
-import {naziviIzOpisa, normalizuj} from '../utils/helpers.js'
+import {naziviIzOpisa, normalizuj, postYu} from '../utils/helpers.js'
 import {t, domaciNazivDrzave} from '../utils/jezik.js'
 import {dajNaziv, dajRutu} from '../utils/ruta.js'
 
@@ -199,7 +199,13 @@ export default class Pretraga extends HTMLElement {
     this.rezultat.querySelector('.obrisi').addEventListener('click', () => this.ponisti())
 
     this.filteri = document.body.appendChild(new Filteri(stavke))
-    this.filteri.addEventListener('promena', () => this.pretrazi())
+    this.filteri.addEventListener('promena', e => {
+      if (e instanceof CustomEvent && e.detail.ponisteno) {
+        this.polje.value = ''
+        this.upitNaMapi = ''
+      }
+      this.pretrazi()
+    })
 
     this.dugme.addEventListener('click', () => {
       this.filteri.otvori()
@@ -315,12 +321,16 @@ export default class Pretraga extends HTMLElement {
     this.filteri.postaviOsnovu(pronadjeno, Boolean(fraza))
     this.filtrirano = pronadjeno.filter(({spomenik}) => this.filteri.uRezultatu(spomenik))
     const trazi = Boolean(fraza) || this.filteri.trazi()
+    const gustinaPerioda = !trazi && !this.filteri.naPocetku('period')
+      ? pronadjeno.filter(({spomenik}) => !postYu(spomenik) && this.filteri.odgovara(spomenik, 'period'))
+      : null
     const prikazane = new Set(this.filtrirano)
     const ukupno = this.stavke.length + (this.filteri.izbor.lokacija.has('bez') ? this.bezLokacije.length : 0)
     this.osveziPrikaz(this.filtrirano.length !== this.pocetne.length || this.pocetne.some(stavka => !prikazane.has(stavka)), ukupno)
     this.callback({
       stavke: this.filtrirano,
       trazi,
+      gustinaPerioda,
       iskljucene: trazi || this.filteri.bezTacnih() ? [] : this.pocetne.filter(stavka => !prikazane.has(stavka)),
       imaUslova: Boolean(fraza || this.filteri.brojAktivnih()),
     })

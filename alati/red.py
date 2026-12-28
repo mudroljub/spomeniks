@@ -4,6 +4,7 @@
     python -I alati/red.py slike                                                      # bez fotografije ili sa privremenom
     python -I alati/red.py lokacije                                                   # približni i bez lokacije
     zajedničko: [--drzava Serbia] [--broj 30]
+    python -I alati/red.py autori    [--trazi Logo] [--broj 60]   # autori po broju dela, sa delima bez slike
     python -I alati/red.py slucajevi [--trazi Topola]    # sporni identiteti i otvorena pitanja, po mestu, ID-ju ili reči
     python -I alati/red.py izvori    [--trazi Makedonija]  # šta je od izvora obrađeno i šta ostaje; prvo prioriteti
 
@@ -187,15 +188,30 @@ def ispisi_spisak(posao, trazi):
             if vrednost: print(f'    {naziv}: {vrednost}')
 
 
+def ispisi_autore(trazi, broj):
+    dela = collections.defaultdict(list)
+    for s in ucitaj_bazu() + ucitaj_bez_lokacije():
+        for ime in filter(None, autor(s).split(' & ')): dela[ime].append(s)
+    izabrani = [x for x in dela.items() if not trazi or norm(trazi) in norm(x[0])]
+    for ime, spisak in sorted(izabrani, key=lambda x: (-len(x[1]), x[0]))[:broj]:
+        bez_slike = [s for s in spisak if not s.get('slika')]
+        print(f'\n{ime}: dela {len(spisak)}, bez slike {len(bez_slike)}')
+        for s in sorted(bez_slike, key=lambda s: (s['drzava'], s.get('mesto', ''))):
+            print('    ' + ' — '.join(filter(None, (s['id'], s.get('mesto'), s.get('polozaj'), s.get('stanje')))))
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('posao', choices=(*BELESKE, 'slucajevi', 'izvori'))
+    a.add_argument('posao', choices=(*BELESKE, 'autori', 'slucajevi', 'izvori'))
     a.add_argument('--polje', choices=POLJA, help='samo uz podaci')
     a.add_argument('--drzava', help='kao u bazi, npr. Serbia')
     a.add_argument('--broj', type=int, default=30, help='koliko predmeta ispisati (podrazumevano 30)')
-    a.add_argument('--trazi', help='samo uz slucajevi i izvori')
+    a.add_argument('--trazi', help='samo uz autori, slucajevi i izvori')
     a = a.parse_args()
+    if a.posao == 'autori':
+        ispisi_autore(a.trazi, a.broj)
+        sys.exit()
     if a.posao not in BELESKE:
         ispisi_spisak(a.posao, a.trazi)
         sys.exit()

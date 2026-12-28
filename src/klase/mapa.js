@@ -3,7 +3,6 @@ import {dajOznaku, promene} from '../utils/oznake.js'
 import Raspored from '../utils/raspored.js'
 import {dajNaziv, dajRutu, promeneRute} from '../utils/ruta.js'
 import {prioritetPrikaza, vaznostSpomenika} from '../utils/vaznost.js'
-import {autorIzAdrese} from '../utils/helpers.js'
 
 const link = (adresa, ime) => `© <a href="${adresa}" target="_blank" rel="noopener">${ime}</a>`
 
@@ -18,12 +17,18 @@ export const autoriMape = [
   ].join(' '),
 ]
 
-const prikazAutora = Boolean(autorIzAdrese())
+const najmanjiZumMape = 6
+const najmanjiZumAutora = 4 // dela istog autora mogu biti i van Jugoslavije
+
+/** @type {{centar: [number, number], zum: number}} */
+export const pocetniPogled = {centar: [44.341667, 17.269444], zum: 7}
+export const zumIzLinka = 11
+
 const konfigMape = {
   attributionControl: false,
-  zoom: 7,
-  minZoom: prikazAutora ? 4 : 6,
-  center: [44.341667, 17.269444],
+  zoom: pocetniPogled.zum,
+  minZoom: najmanjiZumMape,
+  center: pocetniPogled.centar,
   scrollWheelZoom: false,
   maxBounds: [
     [39, 10],
@@ -104,10 +109,20 @@ const sloj = L.layerGroup().addTo(mapa)
 let markeri = []
 /** Isključeni filterima; ne vide se, ali i dalje drže mesto, da se na njemu ne bi pojavili dotad skriveni. */
 let iskljuceni = []
+/** Yu spomenici koji ispunjavaju ostale filtere, kao merilo gustine. */
+let gustinaPerioda = null
+let prethodniZumPerioda = 0
+let vidljiviPerioda = new Set()
 let uPretrazi = false
 let izabran = null
 let otvorenIzLinka = null
-let stanice = new Set(prikazAutora ? [] : dajRutu())
+/** Delo otvoreno sa stranice autora vidi se i kad ga filteri ili pretraga isključuju. */
+let otvorenSaStraniceAutora = false
+let stanice = new Set(dajRutu())
+
+/** Izbor pretrage i filtera; dok je otvorena stranica autora, čeka ispod njegovih dela. */
+let izPretrage = {markeri: [], trazi: false, iskljuceni: [], gustinaPerioda: null}
+let delaAutora = null
 
 const ukloni = marker => marker.slojevi.forEach(s => sloj.removeLayer(s))
 
@@ -192,43 +207,80 @@ const jePriblizan = marker => Boolean(marker.spomen.priblizno)
  * Približni se sklanjaju tačnima, koji ostaju što bliže svom mestu.
  * @param {Map<any, any>} pomaciTacnih
  */
-const skloniPriblizne = (naEkranu, sklanjaSe, zum, pomaciTacnih, rasireno) => {
+const skloniPriblizne = (naEkranu, sklanjaSe, zum, pomaciTacnih, rasireno, okvirRasporeda = okvir => okvir) => {
   const pomaci = new Map(pomaciTacnih)
   const raspored = new Raspored()
   naEkranu.filter(marker => !sklanjaSe(marker))
-    .forEach(marker => raspored.dodaj(pomeren(marker.okvirNaEkranu(zum, rasireno), pomaci.get(marker))))
+    .forEach(marker => raspored.dodaj(okvirRasporeda(pomeren(marker.okvirNaEkranu(zum, rasireno), pomaci.get(marker)))))
   naEkranu.filter(sklanjaSe)
-    .forEach(marker => pomaci.set(marker, raspored.pomeri(marker.okvirNaEkranu(zum, rasireno))))
+    .forEach(marker => pomaci.set(marker, raspored.pomeri(okvirRasporeda(marker.okvirNaEkranu(zum, rasireno)))))
   return pomaci
 }
 
+const popuniPeriod = (vidljivi, uKadru, uOkolini, zum, sviPriblizni, pomaci) => {
+  const referentni = gustinaPerioda.filter(marker => uOkolini(marker) && vidljiv(marker, zum))
+  const kandidati = sviPriblizni ? referentni.filter(marker => !jePriblizan(marker)) : referentni
+  const skriveni = bezMesta(kandidati, zum)
+  zadrzani(skriveni, kandidati, zum).forEach(marker => skriveni.delete(marker))
+  const cilj = Math.max(1, referentni.filter(marker => uKadru(marker) && !skriveni.has(marker)).length)
+  let broj = vidljivi.filter(uKadru).length
+  if (broj >= cilj) return
+
+  const prikazani = new Set(vidljivi)
+  const raspored = new Raspored()
+  vidljivi.forEach(marker => raspored.dodaj(potrebnoMesto(pomeren(marker.okvirNaEkranu(zum), pomaci.get(marker)))))
+  const dopuna = markeri.filter(marker => !prikazani.has(marker) && uKadru(marker)).sort(poVaznosti)
+  for (const marker of dopuna) {
+    const okvir = potrebnoMesto(marker.okvirNaEkranu(zum))
+    if (!raspored.slobodno(okvir)) continue
+    raspored.dodaj(okvir)
+    vidljivi.push(marker)
+    if (++broj >= cilj) break
+  }
+}
+
 const osvezi = () => {
-  const granice = mapa.getBounds().pad(0.15)
+  const kadar = mapa.getBounds()
+  const granice = kadar.pad(0.15)
   const zum = mapa.getZoom()
-  const dolazi = marker => vidljiv(marker, zum) && granice.contains(marker.dajPoziciju())
+  const uOkolini = marker => granice.contains(marker.dajPoziciju())
+  const period = gustinaPerioda !== null && zum < zumSvih
+  if (zum < prethodniZumPerioda) vidljiviPerioda.clear()
+  const dolazi = marker => vidljiv(marker, zum) && uOkolini(marker)
   const naEkranu = []
+  const zadrzaniPerioda = []
   markeri.forEach(marker => {
-    if (!dolazi(marker)) return ukloni(marker)
-    naEkranu.push(marker)
+    if (dolazi(marker)) naEkranu.push(marker)
+    else if (period && vidljiviPerioda.has(marker) && uOkolini(marker)) zadrzaniPerioda.push(marker)
+    else ukloni(marker)
   })
   if (otvorenIzLinka && !markeri.includes(otvorenIzLinka)) {
-    if (!prikazAutora && dajNaziv() && dolazi(otvorenIzLinka)) naEkranu.push(otvorenIzLinka)
+    if (!delaAutora && (dajNaziv() || otvorenSaStraniceAutora) && dolazi(otvorenIzLinka)) naEkranu.push(otvorenIzLinka)
     else ukloni(otvorenIzLinka)
   }
   // malo rezultata pretrage prikazuje se bez izuzetka, a mnogo kao i inače: gde nema mesta, po važnosti
   const rasireno = uPretrazi && naEkranu.length <= najviseRasirenih
-  const proredi = !prikazAutora && !rasireno && zum < zumSvih
+  const proredi = !delaAutora && !rasireno && zum < zumSvih
   const sviPriblizni = !proredi || zum >= zumPribliznih
-  const mesta = proredi ? [...naEkranu, ...iskljuceni.filter(dolazi)] : []
+  const mesta = proredi && !period ? [...naEkranu, ...iskljuceni.filter(dolazi)] : proredi ? naEkranu : []
   const kandidati = sviPriblizni ? mesta.filter(marker => !jePriblizan(marker)) : mesta
   const skriveni = bezMesta(kandidati, zum)
   const vraceni = zadrzani(skriveni, kandidati, zum)
+  if (period) naEkranu.forEach(marker => {
+    if (skriveni.has(marker) && vidljiviPerioda.has(marker)) vraceni.add(marker)
+  })
+  zadrzaniPerioda.forEach(marker => vraceni.add(marker))
   vraceni.forEach(marker => skriveni.delete(marker))
   skriveni.forEach(ukloni)
-  const vidljivi = naEkranu.filter(marker => !skriveni.has(marker))
+  const vidljivi = [...naEkranu.filter(marker => !skriveni.has(marker)), ...zadrzaniPerioda]
   const pomaciTacnih = proredi ? new Map() : razmakniTacne(vidljivi.filter(marker => !jePriblizan(marker)), zum, rasireno)
-  const sklanjaSe = sviPriblizni ? jePriblizan : marker => vraceni.has(marker)
-  const pomaci = skloniPriblizne(vidljivi, sklanjaSe, zum, pomaciTacnih, rasireno)
+  const sklanjaSe = marker => (sviPriblizni && jePriblizan(marker)) || ((!sviPriblizni || period) && vraceni.has(marker))
+  const pomaci = skloniPriblizne(vidljivi, sklanjaSe, zum, pomaciTacnih, rasireno, period ? potrebnoMesto : undefined)
+  if (period) {
+    popuniPeriod(vidljivi, marker => kadar.contains(marker.dajPoziciju()), uOkolini, zum, sviPriblizni, pomaci)
+    vidljiviPerioda = new Set(vidljivi)
+    prethodniZumPerioda = zum
+  } else vidljiviPerioda.clear()
   vidljivi.forEach(marker => {
     marker.osvezi(zum, izabran, pomaci.get(marker), rasireno)
     sloj.addLayer(marker.element)
@@ -237,27 +289,42 @@ const osvezi = () => {
 
 mapa.on('moveend', osvezi)
 promene.addEventListener('promena', osvezi)
-if (!prikazAutora) promeneRute.addEventListener('promena', () => {
+promeneRute.addEventListener('promena', () => {
   stanice = new Set(dajRutu())
 })
 
 mapa.on('izbor', ({marker, izvor}) => {
   if (otvorenIzLinka && !markeri.includes(otvorenIzLinka)) ukloni(otvorenIzLinka)
-  otvorenIzLinka = izvor === 'link' ? marker : null
+  otvorenSaStraniceAutora = Boolean(delaAutora)
+  otvorenIzLinka = izvor === 'link' || otvorenSaStraniceAutora ? marker : null
   izabran = marker
   osvezi()
 })
 
-/**
- * @param {boolean} traziSe rezultati se vide i sa daljine sa koje se inače još ne prikazuju
- */
-export const postaviMarkere = (noviMarkeri, traziSe, noviIskljuceni) => {
-  const ostaju = new Set(noviMarkeri)
+const zameniMarkere = ({markeri: novi, trazi, iskljuceni: noviIskljuceni, gustinaPerioda: novaGustina = null}) => {
+  const ostaju = new Set(novi)
   markeri.forEach(marker => ostaju.has(marker) || ukloni(marker))
-  markeri = noviMarkeri
-  uPretrazi = traziSe
+  markeri = novi
+  uPretrazi = trazi
   iskljuceni = noviIskljuceni
+  gustinaPerioda = novaGustina
+  vidljiviPerioda.clear()
   osvezi()
+}
+
+/**
+ * @param {boolean} trazi rezultati se vide i sa daljine sa koje se inače još ne prikazuju
+ */
+export const postaviMarkere = (markeri, trazi, iskljuceni, gustinaPerioda = null) => {
+  izPretrage = {markeri, trazi, iskljuceni, gustinaPerioda}
+  if (!delaAutora) zameniMarkere(izPretrage)
+}
+
+/** @param {import('./Marker').default[] | null} dela `null` vraća izbor pretrage i filtera */
+export const postaviDelaAutora = dela => {
+  delaAutora = dela
+  mapa.setMinZoom(dela ? najmanjiZumAutora : najmanjiZumMape)
+  zameniMarkere(dela ? {markeri: dela, trazi: true, iskljuceni: []} : izPretrage)
 }
 
 if (['localhost', '127.0.0.1'].includes(location.hostname)) {

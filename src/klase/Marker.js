@@ -2,7 +2,7 @@
 import {mapa, zumSvih} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
 import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
-import {adresaMape, autorIzAdrese, nazivSpomenika, escapeHtml} from '../utils/helpers.js'
+import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
 import {najmanjiZum, slojSpomenika} from '../utils/vaznost.js'
 
 const razmeraZuma = {4: 0.4, 5: 0.45, 6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
@@ -133,10 +133,7 @@ export default class Marker {
           icon: dajIkonicu(this.izgled, 1, false, this.pomak, {priblizno: this.spomen.priblizno}),
           zIndexOffset: slojSpomenika(this.spomen),
         })
-        .on('click', () => {
-          if (autorIzAdrese()) location.assign(adresaMape(this.spomen.id))
-          else this.otvoriProzor()
-        })
+        .on('click', () => this.otvoriProzor())
       if (imaMis) this.oznakaNaMapi.bindTooltip(() => opis(this.spomen), {direction: 'top', className: 'naziv-spomenika'})
     }
     return this.oznakaNaMapi

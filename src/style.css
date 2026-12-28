@@ -61,6 +61,11 @@ body.prikaz-autora {
   display: none;
 }
 
+/* Ispod stranice autora mapa čeka netaknuta; visibility čuva i skrol i mere otvorenog prozora. */
+.prikaz-autora :is(polje-pretraga, panel-filteri, detalji-spomenika, planer-rute, lista-najblizih, .linija-rute, .broj-stanice) {
+  visibility: hidden;
+}
+
 .prikaz-autora #mapa {
   height: auto;
   inset: 0 var(--sirina-spiska-autora) var(--visina-spiska-autora) 0;

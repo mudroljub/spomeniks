@@ -26,6 +26,7 @@ Spomenik se retko opisuje sam; o njemu piše ono čemu je posvećen. Redom:
 3. **Lokalne vesti sa komemoracija**: „položeni vijenci kod spomen-kuće u…“, „obilježena godišnjica…“ — opština, SUBNOR/SABA, lokalni portali.
 4. **Sajt opštine, turističke zajednice, registri kulturnog nasleđa** (zavodi za zaštitu spomenika, komisije za nacionalne spomenike).
 5. **Google mape na jeziku i pismu mesta** (CDP, kao u skilu žetve), sa varijantama imena.
+6. **Sajt i monografija ustanove** za biste u školama, fakultetima i preduzećima: raniji naziv ustanove potvrđuje vezu, a strane monografije pregledaj i kao umanjene slike (`pdftoppm`, pa `magick montage`), jer se bista često vidi samo na fotografiji, bez pomena u tekstu.
 
 ## Upiti
 
@@ -44,8 +45,10 @@ Spomenik se retko opisuje sam; o njemu piše ono čemu je posvećen. Redom:
 - Ulica u prisvojnom obliku je ista ulica kao zvanični naziv u genitivu (korisnik, 2026-11-09): „Visarionova 3“ je Episkopa Visariona 3, „Pupinova“ Bulevar Mihajla Pupina. Kad Nominatim ne nađe prisvojni oblik, traži osnovu imena (sa titulom ili imenom i prezimenom) i ne beleži to kao dilemu.
 - Spomenik bez lokacije koji ima fotografiju prvo uporedi sa fotografijama zapisa na mapi u istom mestu i na istoj GPS tački, i pogledaj pozadinu tih fotografija: često je isti spomenik pod drugim imenom ili stoji odmah pored. Razlika u imenu, godini ili nazivu sela ne isključuje duplikat.
 - Fotografija: GPS iz metapodataka (skil žetve) i poređenje sa Street View-om/Google fotografijama mesta.
+  - Seoski spomenik sa fotografijom i opisom „u centru“ ili „kod škole“ traži pregledom snimaka ulice u ugrađenom pregledaču (`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=LAT,LNG&heading=H&fov=F`), pa uvećaj sumnjivi predmet. Kad ga zaklanja rastinje, otvori starije snimke istog mesta i satelitski prikaz na 80 m: krupan oblik se vidi odozgo.
 - Tačka je tačna kad opis jednoznačno pokazuje na jedan objekat; inače se zapis samo pomera bliže i `priblizno` ostaje.
 - Za potvrđen konkretan predmet u lociranom malom parku ili današnjoj ustanovi primeni [važeći kriterijum preciznosti](../spomenici-zetva/references/lociranje-i-stanje.md#prioritet-i-potvrda-tačke): pojedinačno podnožje nije uslov. Veliki park traži uži položaj. Bliski markeri zahtevaju proveru različitih predmeta; izuzetak integriteta ne potvrđuje lokaciju drugog zapisa niti opravdava spajanje po blizini.
+- Naziv mesta na Google mapama ili u OSM-u nije dokaz identiteta: pre upisa otvori fotografije mesta i uporedi natpis ili oblik, jer korisnici pogrešno imenuju mesta (grobnica iz 1915–1918. na Mirogoju nosi naziv „talijanskim borcima u NOB-u“).
 - Školu, dom ili ambulantu iz opisa koje OSM nema traži na Google mapama po selu. Prihvati samo ustanovu sa imenom iz opisa ili jedinu u tom selu, i proveri kom selu pripada: najbliži rezultat često je u susednom.
   - Red pretraga: OSM zbirno, kućni broj preko Nominatima, pa Google mape. Očekuj da Google reši oko petine preostalih, uglavnom u gradovima i većim selima.
   - Odbaci pogodak kad mesto ima više škola a opis ne daje ime, kad opis kaže „stara zgrada“ i kad je pogodak u drugom delu grada (Zamet i Drenova u Rijeci). „Škola sa njegovim imenom“ prihvati samo ako današnje ime odgovara; škole su često preimenovane.

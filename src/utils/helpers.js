@@ -59,6 +59,10 @@ export const adresaAutora = ime => {
   return `?${parametri}`
 }
 
+/** Klik koji ne traži novi tab ili prozor.
+ * @param {MouseEvent} e */
+export const obicanKlik = e => e.button === 0 && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
+
 /** Podignut posle raspada Jugoslavije; „pre 2000“ to ne potvrđuje.
  * @param {Pick<import('../../data/tipovi').Spomenik, 'godina'>} spomenik */
 export const postYu = ({godina}) => {

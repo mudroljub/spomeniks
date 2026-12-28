@@ -1,16 +1,18 @@
 [
   {
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
-    "naziv": "spomenicinob.info, opštinski PDF izveštaji (24 opštine BiH)",
-    "status": "zatvoreno",
+    "naziv": "spomenicinob.info, opštinski PDF izveštaji (19 opština BiH)",
+    "status": "delimično",
     "prioritet": 9,
-    "prinos": "nizak",
-    "obradjeno": "Obrađeni svi objavljeni; fotografije iz 2019–2020, bez koordinata.",
-    "prviKorak": "Novi izveštaji; fotografije isecati sa strane iscrtane `pdftoppm`-om, jer pdfimages ne primenjuje rotaciju",
+    "prinos": "visok za slike, sada iskorišćen",
+    "obradjeno": "Objavljenih 19 izveštaja pregledano je i po slikama; upisane su sve upotrebljive za zapise bez slike.",
+    "prviKorak": "Natpise uneti po izveštaju, prvo Doboj, Srbac i Lukavac; zatim novi izveštaji.",
     "dokazi": [
       "izvori.json#spomenicinob-pdf-doboj-2026-10-20",
-      "izvori.json#spomenicinob-pdf-opstine-2026-10-20"
-    ]
+      "izvori.json#spomenicinob-pdf-opstine-2026-10-20",
+      "odluke.json#glavni-autori-slike-2026-12-28"
+    ],
+    "ostaje": "Prepisi natpisa: izveštaji ih daju u celini, a naši zapisi ih uglavnom nemaju. Prepis je latinicom i kad je ploča ćirilična, pa pismo proveriti na slici."
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
@@ -1991,7 +1993,8 @@
     ],
     "dokazi": [
       "izvori.json#baranja-2022-nastavak-2026-10-18",
-      "odluke.json#knjige-sporni-2-2026-12-25"
+      "odluke.json#knjige-sporni-2-2026-12-25",
+      "lociranje.json#van-gradova-prva-tura-2026-12-28"
     ]
   },
   {
@@ -2611,7 +2614,9 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-beograd-i-okolina-2026-12-22"
+      "odluke.json#dopuna-beograd-i-okolina-2026-12-22",
+      "lociranje.json#veci-gradovi-spomenici-2026-12-28",
+      "lociranje.json#veci-gradovi-treca-tura-2026-12-28"
     ]
   },
   {
@@ -2627,19 +2632,29 @@
     "grupa": "Gradovi sa okolinom",
     "naziv": "Zagreb",
     "status": "zatvoreno",
-    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "lociranje.json#veci-gradovi-spomenici-2026-12-28",
+      "lociranje.json#veci-gradovi-sledecih-deset-2026-12-28",
+      "lociranje.json#veci-gradovi-treca-tura-2026-12-28"
+    ]
   },
   {
     "grupa": "Gradovi sa okolinom",
     "naziv": "Novi Sad",
     "status": "zatvoreno",
-    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "lociranje.json#veci-gradovi-spomenici-2026-12-28",
+      "lociranje.json#veci-gradovi-sledecih-deset-2026-12-28",
+      "lociranje.json#veci-gradovi-cetvrta-tura-2026-12-28"
+    ]
   },
   {
     "grupa": "Gradovi sa okolinom",
     "naziv": "Sarajevo",
     "status": "delimično",
-    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons iscrpljeni u prethodnom prolazu. Pregledano 20 stavki Tihićevog kataloga i deset konkretnih predmeta iz grada i bliže okoline; uključeni opštinski popis Starog Grada i odluka KONS-a o Igmanskom maršu. Druga tura obuhvatila još deset zapisa i registre Novog Sarajeva; na mapu je dodato pet ploča. Treća tura proverila je deset predmeta, od kojih su četiri dobila odredište na mapi, a tri duplikata su spojena. Izvorna provera u Novom Sarajevu razjasnila je tri neodređena predmeta iz registra imovine i potvrdila identitet Male partizanke.",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons iscrpljeni u prethodnom prolazu. Pregledano 20 stavki Tihićevog kataloga i deset konkretnih predmeta iz grada i bliže okoline; uključeni opštinski popis Starog Grada i odluka KONS-a o Igmanskom maršu. Druga tura obuhvatila još deset zapisa i registre Novog Sarajeva; na mapu je dodato pet ploča. Treća tura proverila je deset predmeta, od kojih su četiri dobila odredište na mapi, a tri duplikata su spojena. Izvorna provera u Novom Sarajevu razjasnila je tri neodređena predmeta iz registra imovine i potvrdila identitet Male partizanke. Deset predmeta sa poznatom adresom: pet je dobilo tačnu zgradu. Sledećih deset približnih: četiri su potvrđena (jedno kao duplikat), četiri pomerena bliže, a spojena su dva duplikata. Pregledane su sve približne biste: tri su pomerene bliže, a za bistu Alije Hodžića nema novog traga.",
     "ostaje": "Preostale stavke Tihićevog kataloga, pojedinačni opštinski i stručni kartoni te noviji dokazi o stanju i pristupu.",
     "dokazi": [
       "lociranje.json#sarajevo-tihic-proba-20-2026-12-28",
@@ -2649,7 +2664,10 @@
       "odluke.json#sarajevo-druga-dopuna-2026-12-28",
       "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
       "odluke.json#sarajevo-treca-dopuna-2026-12-28",
-      "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28"
+      "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
+      "lociranje.json#sarajevo-poznate-adrese-2026-12-28",
+      "lociranje.json#sarajevo-sledecih-deset-2026-12-28",
+      "lociranje.json#sarajevo-biste-2026-12-28"
     ]
   },
   {
@@ -2662,7 +2680,11 @@
     "grupa": "Gradovi sa okolinom",
     "naziv": "Skoplje",
     "status": "zatvoreno",
-    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni."
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
+    "dokazi": [
+      "lociranje.json#veci-gradovi-spomenici-2026-12-28",
+      "lociranje.json#veci-gradovi-treca-tura-2026-12-28"
+    ]
   },
   {
     "grupa": "Gradovi sa okolinom",
@@ -2676,7 +2698,8 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-banja-luka-i-okolina-2026-12-24"
+      "odluke.json#dopuna-banja-luka-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-treca-tura-2026-12-28"
     ]
   },
   {
@@ -2685,7 +2708,8 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-split-i-okolina-2026-12-24"
+      "odluke.json#dopuna-split-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-spomenici-2026-12-28"
     ]
   },
   {
@@ -2694,7 +2718,8 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-nis-i-okolina-2026-12-24"
+      "odluke.json#dopuna-nis-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-sledecih-deset-2026-12-28"
     ]
   },
   {
@@ -2703,7 +2728,9 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-mostar-i-okolina-2026-12-24"
+      "odluke.json#dopuna-mostar-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-sledecih-deset-2026-12-28",
+      "lociranje.json#veci-gradovi-cetvrta-tura-2026-12-28"
     ]
   },
   {
@@ -2730,7 +2757,10 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-rijeka-i-okolina-2026-12-24"
+      "odluke.json#dopuna-rijeka-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-sledecih-deset-2026-12-28",
+      "lociranje.json#veci-gradovi-treca-tura-2026-12-28",
+      "lociranje.json#veci-gradovi-cetvrta-tura-2026-12-28"
     ]
   },
   {
@@ -2766,7 +2796,9 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-osijek-i-okolina-2026-12-24"
+      "odluke.json#dopuna-osijek-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-sledecih-deset-2026-12-28",
+      "lociranje.json#veci-gradovi-treca-tura-2026-12-28"
     ]
   },
   {
@@ -2775,7 +2807,8 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-tuzla-i-okolina-2026-12-24"
+      "odluke.json#dopuna-tuzla-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-cetvrta-tura-2026-12-28"
     ]
   },
   {
@@ -2812,7 +2845,8 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-subotica-i-okolina-2026-12-24"
+      "odluke.json#dopuna-subotica-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-cetvrta-tura-2026-12-28"
     ]
   },
   {
@@ -2839,7 +2873,8 @@
     "status": "zatvoreno",
     "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni.",
     "dokazi": [
-      "odluke.json#dopuna-brcko-i-okolina-2026-12-24"
+      "odluke.json#dopuna-brcko-i-okolina-2026-12-24",
+      "lociranje.json#veci-gradovi-cetvrta-tura-2026-12-28"
     ]
   },
   {
@@ -3538,7 +3573,10 @@
     "obradjeno": "Biografije vajara i arhitekata aktivnih posle 1945: autori i godine upareni sa našim zapisima.",
     "ostaje": "Vajari posle slova M uglavnom još nisu objavljeni u leksikonu; proveriti kad izađu.",
     "linkovi": [
-      "https://hbl.lzmk.hr/"
+      {
+        "naziv": "hbl.lzmk.hr",
+        "url": "https://hbl.lzmk.hr/"
+      }
     ],
     "dokazi": [
       "odluke.json#autori-biografije-vajara-2026-12-26"
@@ -3551,9 +3589,18 @@
     "status": "zatvoreno",
     "obradjeno": "Članci na sr, sh, hr, bs, sl i mk Vikipediji upareni sa spomenicima, statuama i spomen-parkovima bez autora.",
     "linkovi": [
-      "https://sr.wikipedia.org/",
-      "https://sh.wikipedia.org/",
-      "https://sl.wikipedia.org/"
+      {
+        "naziv": "sr.wikipedia.org",
+        "url": "https://sr.wikipedia.org/"
+      },
+      {
+        "naziv": "sh.wikipedia.org",
+        "url": "https://sh.wikipedia.org/"
+      },
+      {
+        "naziv": "sl.wikipedia.org",
+        "url": "https://sl.wikipedia.org/"
+      }
     ],
     "dokazi": [
       "odluke.json#autori-biografije-vajara-2026-12-26"
@@ -3564,8 +3611,8 @@
     "oblast": "BiH — Sarajevo",
     "naziv": "Smail Tihić, Kataloški pregled spomen-obilježja grada Sarajeva (1974)",
     "status": "delimično",
-    "obradjeno": "Proba od 20 stavki iz grupa ploča i obeliska; dopune i razlike su upisane uz postojeće zapise.",
-    "ostaje": "Ostatak ploča i obeliska, biste, grobnice i kosturnice. Za lokaciju i stanje istorijski opis upariti sa novijim dokazima.",
+    "obradjeno": "Proba od 20 stavki iz grupa ploča i obeliska; dopune i razlike su upisane uz postojeće zapise. Iz grupe bista uparene su stavke za Krndelja, Brkića i Mladena Stojanovića.",
+    "ostaje": "Ostatak ploča i obeliska, ostale biste, grobnice i kosturnice. Za lokaciju i stanje istorijski opis upariti sa novijim dokazima.",
     "linkovi": [
       {
         "naziv": "Muzej Sarajeva, javni PDF",
@@ -3573,7 +3620,8 @@
       }
     ],
     "dokazi": [
-      "lociranje.json#sarajevo-tihic-proba-20-2026-12-28"
+      "lociranje.json#sarajevo-tihic-proba-20-2026-12-28",
+      "lociranje.json#sarajevo-poznate-adrese-2026-12-28"
     ]
   },
   {
@@ -3751,6 +3799,76 @@
     ],
     "dokazi": [
       "odluke.json#glamoc-zbjeg-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Fotografije dela glavnih autora (deset i više dela)",
+    "status": "delimično",
+    "prioritet": 1,
+    "prinos": "nizak: lokalni sajtovi su pretraženi, a većina članaka nema sliku biste",
+    "obradjeno": "28.12.2026: SUBNOR Srbije po imenima svih heroja (nema novog). Preko WordPress API-ja, po imenu heroja i po mestu: lokalni sajtovi za Kozaru i Prijedor, Tuzlu, Bijeljinu, Bihać i Veliku Kladušu, Banju Luku, Tešanj, Trebinje, Pljevlja, Čačak, Sombor i Rumu. Nađene slike: Skender Kulenović, Enver Šiljak, Huso Hodžić i, iz opštinskih izveštaja, tri biste u Srpcu i dela u okolini Lukavca i Doboja. Sajtovi škola preko opšte pretrage mreže: 0 od 10.",
+    "ostaje": "Mrakovica (Šoša, Midžić, Stojanović), Ljubija, Dubica, Bijeljina, Bihać, Velika Kladuša, Čajetina, Požega, Prigrevica i Majdanpek samo uz nov trag: pretraženi su bez rezultata. Ne čitaju se automatski: ozonpress.net, zenit.ba, juznevesti.com, bor030.net i mojnovisad.com (401), capital.ba i tracesofwar.com (403).",
+    "prviKorak": "Nov izvor sa fotografijama (knjiga, katalog vajara, korisnikov snimak), ne ponovna pretraga istih sajtova.",
+    "napomena": "Spisak dela bez slike: `python -I alati/red.py autori`. Najviše dva kruga po predmetu: pretraga unutar lokalnog sajta, pa sajt ustanove; zatim beleška u fotografije.json i dalje.",
+    "linkovi": [
+      {
+        "naziv": "SUBNOR Srbije",
+        "url": "https://www.subnor.org.rs/"
+      },
+      {
+        "naziv": "Kozarski vjesnik",
+        "url": "https://kozarski.com/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#dela-ota-loga-2026-12-28",
+      "odluke.json#boracke-organizacije-2026-12-28",
+      "odluke.json#glavni-autori-slike-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "SUBNOR Srbije, vesti sa komemoracija",
+    "status": "delimično",
+    "prioritet": 2,
+    "prinos": "dobar za biste: fotografije, položaj i dokaz da bista još stoji",
+    "obradjeno": "28.12.2026: svi članci sa korenom „бист“ i kategorija „Споменици“ (656 članaka), upoređeni sa spomenicima bez slike; pregledane galerije 20 članaka.",
+    "ostaje": "Članci koji pominju spomenik ili heroja bez reči „bista“; bolja slika za zaječarsku bistu Dobrivoja Radosavljevića, bistu Alekse Dejovića u Sevojnu i bistu Miloja Zakića u „Trajalu“.",
+    "prviKorak": "`/wp-json/wp/v2/posts?search=споменик&per_page=100`, pa ukrstiti sa zapisima bez slike.",
+    "napomena": "Galerije nisu u API-ju: čitaju se iz strane članka.",
+    "linkovi": [
+      {
+        "naziv": "SUBNOR Srbije",
+        "url": "https://www.subnor.org.rs/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#boracke-organizacije-2026-12-28"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "SABA RH, Savez antifašističkih boraca i antifašista Hrvatske",
+    "status": "delimično",
+    "prioritet": 3,
+    "prinos": "srednji: malo slika, ali sa autorom, godinom i stanjem spomenika",
+    "obradjeno": "28.12.2026: 1052 članka iz pretrage o spomenicima, upoređena sa spomenicima bez slike.",
+    "ostaje": "Bista Stjepana Bubanića u Leštakovcu (nemamo je; potrebno mesto) i spomenik u Jalžabetu, preseljen i obnovljen 2021.",
+    "prviKorak": "Naći mesto biste u Leštakovcu.",
+    "napomena": "Sajtovi slovenačkog saveza (zzb-nob.si, svobodnabeseda.si) traže proveru „Bot Verification“ i ne čitaju se. Za BiH, Crnu Goru i Makedoniju zvanični sajtovi saveza nisu nađeni.",
+    "linkovi": [
+      {
+        "naziv": "SABA RH",
+        "url": "https://sabh.hr/"
+      },
+      {
+        "naziv": "Antifašistički vjesnik",
+        "url": "https://www.antifasisticki-vjesnik.org/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#boracke-organizacije-2026-12-28"
     ]
   }
 ]

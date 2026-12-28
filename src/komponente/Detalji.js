@@ -1,7 +1,7 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
-import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink} from '../utils/helpers.js'
+import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink, obicanKlik} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
@@ -458,6 +458,12 @@ export default class Detalji extends HTMLElement {
     }
     this.panel.addEventListener('click', prosiri)
     this.panel.addEventListener('keydown', prosiri)
+    this.panel.addEventListener('click', e => {
+      const autor = /** @type {HTMLElement} */ (e.target).closest('[data-autor]')
+      if (!autor || !obicanKlik(e)) return
+      e.preventDefault()
+      mapa.fire('otvoriAutora', {ime: autor.dataset.autor})
+    })
   }
 
   prikazi(marker, izRute) {
@@ -584,7 +590,7 @@ export default class Detalji extends HTMLElement {
     const autori = autoriSpomenika(spomen)
     if (!autori.length) return ''
     const imena = autori.map(ime =>
-      `<a href="${escapeHtml(adresaAutora(ime))}" target="_blank" rel="noopener">${escapeHtml(ime)}</a>`).join(' & ')
+      `<a href="${escapeHtml(adresaAutora(ime))}" data-autor="${escapeHtml(ime)}">${escapeHtml(ime)}</a>`).join(' & ')
     return `${osoba}${t(autori.length > 1 ? 'autori' : 'grupaAutor')}: ${imena}`
   }
 

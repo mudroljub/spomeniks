@@ -34,6 +34,9 @@ after(async () => {
 
 const izvrsi = izraz => pregledac.izvrsi(izraz)
 
+// Kad je istorija puna (50 stavki), Chrome prvo briše one napravljene bez korisnikovog dodira, pa bi „nazad“ preskočio mapu.
+const klikni = element => pregledac.send('Runtime.evaluate', {expression: `${element}.click()`, userGesture: true})
+
 // izraz se ponavlja dok ne vrati istinitu vrednost; izuzetak dok se ceka (npr. element jos ne postoji) je deo cekanja
 const sacekaj = async (izraz, opis, rok = 15000) => {
   let greska
@@ -688,7 +691,7 @@ test('filter po državi prima više država, a grupe se uključuju jednim dodiro
   assert.deepEqual([await drzave(), await tekst()], [sve, 'Sve države'])
 })
 
-test('isključivanje bilo koje opcije filtera samo sklanja spomenike sa mape', async () => {
+test('uz sve periode isključivanje opcije filtera samo sklanja spomenike sa mape', async () => {
   await otvori()
   await sacekaj("document.documentElement.dataset.podaci==='svi'", 'svi spomenici')
   await izvrsi("document.querySelector('polje-pretraga .dugme-filteri').click()")
@@ -702,14 +705,15 @@ test('isključivanje bilo koje opcije filtera samo sklanja spomenike sa mape', a
     for (const zum of [7, 9, 11, 12, 13, 15]) {
       mapa.setView([44.8, 17.2], zum, {animate: false})
       const pre = vidljivi()
-      for (const [grupa, opcije] of Object.entries(pocetno)) for (const opcija of grupa === 'period' ? ['yu', 'postYu'] : opcije) {
+      for (const [grupa, opcije] of Object.entries(pocetno)) for (const opcija of opcije) {
+        if (grupa === 'period') continue
         if (opcija === 'tacna') continue // tada korisnik gleda samo približne, pa im tačni ne drže mesto
         filteri.obrni(grupa, opcija)
         const posle = vidljivi()
         const novi = [...posle].filter(id => !pre.has(id))
         if (novi.length) visak.push([zum, grupa, opcija, novi.length])
         sklonjeno += pre.size - posle.size
-        filteri.obrni(grupa, grupa === 'period' ? 'sve' : opcija)
+        filteri.obrni(grupa, opcija)
       }
     }
     return {visak, sklonjeno}
@@ -870,6 +874,59 @@ test('period uvek ima jedan izbor, a Sve obuhvata Yu i Post-Yu', async () => {
   assert.deepEqual([await stanje(), await aktivnih()], [[true, true, 'sve'], 0])
   await izvrsi(`${labela('yu')}.click(); ${root}.querySelector('#ponisti').click()`)
   assert.deepEqual(await stanje(), [true, true, 'sve'])
+})
+
+test('filter po periodu popunjava slobodna mesta i zadržava ikonice pri približavanju', async () => {
+  await otvori()
+  await sacekaj("document.querySelector('polje-pretraga').stavke?.some(x => x.spomenik.id === 'banja-luka-spomenik-topola-uzasa' && x.spomenik.godina)", 'godine spomenika')
+  const prikaz = await izvrsi(`Promise.all([import('./src/klase/mapa.js'), import('./src/utils/helpers.js')]).then(([{mapa}, {postYu}]) => {
+    const {stavke, filteri} = document.querySelector('polje-pretraga')
+    const naMapi = () => stavke.filter(({marker}) => mapa.hasLayer(marker.element) && mapa.getBounds().contains(marker.dajPoziciju()))
+    const pogled = () => [...Object.values(mapa.getCenter()), mapa.getZoom()]
+    mapa.setView([44.8, 17.2], 7, {animate: false})
+    const pre = pogled()
+    filteri.obrni('period', 'yu')
+    const yu = naMapi().length
+    filteri.obrni('period', 'postYu')
+    const post = naMapi()
+    const istiPogled = JSON.stringify(pre) === JSON.stringify(pogled())
+    const dopuna = post.filter(({marker}) => marker.najmanjiZum > 7).length
+    mapa.setZoom(8, {animate: false})
+    const zadrzani = post.filter(({marker}) => mapa.getBounds().contains(marker.dajPoziciju()))
+      .every(({marker}) => mapa.hasLayer(marker.element))
+    filteri.obrni('drzava', 'Bosnia and Herzegovina')
+    const postSaFilterom = naMapi()
+    filteri.obrni('drzava', 'Bosnia and Herzegovina')
+    filteri.obrni('period', 'sve')
+    mapa.setZoom(7, {animate: false})
+    return {yu, post: post.length, istiPogled, dopuna, zadrzani,
+      samoPost: post.every(({spomenik}) => postYu(spomenik)),
+      postujeDrzavu: postSaFilterom.length > 0 && postSaFilterom.every(({spomenik}) => postYu(spomenik) && spomenik.drzava !== 'Bosnia and Herzegovina'),
+      obicanZum: naMapi().every(({marker}) => marker.najmanjiZum <= 7)}
+  })`)
+  assert.ok(prikaz.dopuna > 0)
+  assert.ok(prikaz.post <= prikaz.yu)
+  assert.ok(prikaz.istiPogled && prikaz.zadrzani && prikaz.samoPost && prikaz.postujeDrzavu && prikaz.obicanZum)
+})
+
+test('reset filtera briše upit i odmah vraća rezultate mape', async () => {
+  await otvori()
+  const stanja = await izvrsi(`(() => {
+    const p = document.querySelector('polje-pretraga')
+    const stanje = () => [p.polje.value, p.filteri.brojAktivnih(), p.filtrirano.length, p.odlozena !== undefined]
+    const pocetno = stanje()
+    p.filteri.otvori()
+    p.polje.value = 'nepostojeci-spomenik-12345'
+    p.pretrazi()
+    p.filteri.obrni('period', 'yu')
+    const suzeno = stanje()
+    p.polje.dispatchEvent(new Event('input'))
+    p.filteri.panel.querySelector('#ponisti').click()
+    return {pocetno, suzeno, reset: stanje()}
+  })()`)
+  assert.deepEqual(stanja.suzeno, ['nepostojeci-spomenik-12345', 1, 0, false])
+  assert.ok(stanja.pocetno[2] > 0)
+  assert.deepEqual(stanja.reset, stanja.pocetno)
 })
 
 test('filter po periodu osvežava rezultate kada stignu godine iz detalja', async () => {
@@ -1887,11 +1944,11 @@ test('stranica autora prikazuje sva dela izvan konteksta ture', async () => {
   const bezLokacije = JSON.parse(readFileSync(new URL('../../data/van-mape/bez_lokacije.json', import.meta.url), 'utf8'))
     .filter(pripadaAutoru).map(s => s.id)
   const detalji = "document.querySelector('detalji-spomenika').shadowRoot"
-  const linkoviAutora = `[...${detalji}.querySelectorAll('.podaci a[href^="?autor="]')].map(a => ({ime: a.textContent, href: a.href, cilj: a.target}))`
+  const linkoviAutora = `[...${detalji}.querySelectorAll('.podaci a[href^="?autor="]')].map(a => ({ime: a.textContent, href: a.href}))`
   await otvori('#' + delo)
   const linkovi = await sacekaj(`(${linkoviAutora}).length > 1 && ${linkoviAutora}`, 'linkovi oba autora')
   assert.deepEqual(linkovi.map(({ime}) => ime), [autor, 'Drago Galić', 'Frano Kršinić', 'Grga Antunac', 'Rudolf Ivanković'])
-  assert.ok(linkovi.every(({ime, href, cilj}) => new URL(href).searchParams.get('autor') === ime && cilj === '_blank'))
+  assert.ok(linkovi.every(({ime, href}) => new URL(href).searchParams.get('autor') === ime))
 
   const tura = {naziv: 'Proba', spomenici: [delo], turaId: 'proba-autora'}
   await izvrsi(`localStorage.setItem('spomenici-ruta', ${JSON.stringify(JSON.stringify(tura))})`)
@@ -1907,7 +1964,7 @@ test('stranica autora prikazuje sva dela izvan konteksta ture', async () => {
     assert.match(await izvrsi(`${root}.querySelector('[data-id="${bezLokacije[0]}"]').textContent`), /Bez lokacije/)
     assert.equal(await izvrsi("document.querySelectorAll('.leaflet-marker-pane .oznaka-spomenika').length"), locirani.length)
     assert.ok(await izvrsi("import('./src/klase/mapa.js').then(({mapa}) => mapa.getZoom() < 6)"))
-    assert.equal(await izvrsi("document.querySelector('planer-rute, polje-pretraga') === null"), true)
+    assert.equal(await izvrsi("[...document.querySelectorAll('planer-rute, polje-pretraga, .broj-stanice')].some(e => e.checkVisibility({visibilityProperty: true}))"), false)
     await sacekaj(`!${root}.querySelector('#vise-o-autoru').hidden`, 'spoljni link autora')
     assert.equal(await izvrsi(`${root}.querySelector('#vise-o-autoru').href`), 'https://en.wikipedia.org/wiki/Antun_Augustin%C4%8Di%C4%87')
 
@@ -1921,6 +1978,79 @@ test('stranica autora prikazuje sva dela izvan konteksta ture', async () => {
     await izvrsi("localStorage.removeItem('spomenici-ruta')")
     await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
   }
+})
+
+test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća istu mapu', async () => {
+  const pocetno = 'mostar-partisan-cemetery'
+  const detalji = "document.querySelector('detalji-spomenika')"
+  const spisak = "document.querySelector('stranica-autora')?.shadowRoot.querySelector('#dela')"
+  const nazad = () => izvrsi('history.back()')
+  const prikaz = () => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => ({
+    zum: mapa.getZoom(), lat: mapa.getCenter().lat, lng: mapa.getCenter().lng,
+    otvoren: ${detalji}.panel.hidden ? null : ${detalji}.marker.spomen.id,
+    upit: document.querySelector('polje-pretraga').polje.value,
+    nadjeno: document.querySelector('polje-pretraga').filtrirano.length,
+    adresa: location.href, naslov: document.title, autor: document.body.classList.contains('prikaz-autora')}))`)
+  const istiPrikaz = (sad, pre, opis) => {
+    const {lat, lng, ...ostalo} = sad
+    const {lat: lat0, lng: lng0, ...ostaloPre} = pre
+    assert.deepEqual(ostalo, ostaloPre, opis)
+    assert.ok(Math.abs(lat - lat0) < 0.02 && Math.abs(lng - lng0) < 0.02, `${opis}: ${lat},${lng} umesto ${lat0},${lng0}`)
+  }
+
+  await otvori('#' + pocetno)
+  await sacekaj(`!!${detalji}.shadowRoot.querySelector('[data-autor]')`, 'link autora')
+  await izvrsi(`(() => {
+    window.bezUcitavanja = true
+    const p = document.querySelector('polje-pretraga')
+    p.polje.value = 'Mostar'
+    p.pretrazi()
+  })()`)
+  await izvrsi("import('./src/klase/mapa.js').then(({mapa}) => void mapa.setZoom(9, {animate: false}))")
+  const naMapi = await prikaz()
+  assert.equal(naMapi.otvoren, pocetno)
+
+  await klikni(`${detalji}.shadowRoot.querySelector('[data-autor]')`)
+  await sacekaj(`${spisak}.querySelectorAll('li').length > 5`, 'dela autora')
+  assert.match(await izvrsi('document.title'), /^Bogdan Bogdanović/)
+  assert.equal(await izvrsi(`${detalji}.panel.checkVisibility({visibilityProperty: true})`), false)
+  const skrol = await izvrsi(`(() => { const s = ${spisak}; s.scrollTop = 120; return s.scrollTop })()`)
+  assert.ok(skrol > 0)
+
+  // delo van trenutne pretrage mora da ima svoj marker na mapi
+  const delo = await izvrsi(`[...${spisak}.querySelectorAll('a.delo')].map(a => a.closest('li').dataset.id).find(id => id === 'jasenovac' || !id.includes('mostar'))`)
+  await klikni(`${spisak}.querySelector('[data-id="${delo}"] a')`)
+  await sacekaj(`!${detalji}.panel.hidden && ${detalji}.marker?.spomen.id === '${delo}'`, 'otvoreno delo')
+  assert.deepEqual(await izvrsi('[location.search, location.hash]'), ['', '#' + delo])
+  assert.equal(await izvrsi(`${detalji}.marker.element.getElement()?.isConnected`), true, 'marker dela je na mapi i kad ga pretraga isključuje')
+
+  await nazad()
+  await sacekaj(`${spisak}?.querySelectorAll('li').length > 5`, 'ponovo stranica autora')
+  assert.equal(await izvrsi(`${spisak}.scrollTop`), skrol)
+
+  await nazad()
+  await sacekaj("!document.querySelector('stranica-autora')", 'ponovo mapa')
+  await sleep(500)
+  istiPrikaz(await prikaz(), naMapi, 'nazad')
+
+  await klikni(`${detalji}.shadowRoot.querySelector('[data-autor]')`)
+  await sacekaj(`${spisak}?.querySelectorAll('li').length > 5`, 'treći put autor')
+  await klikni("document.querySelector('stranica-autora').shadowRoot.querySelector('.povratak')")
+  await sacekaj("!document.querySelector('stranica-autora')", 'povratak linkom')
+  await sleep(500)
+  istiPrikaz(await prikaz(), naMapi, 'link Mapa spomenika')
+  assert.equal(await izvrsi('window.bezUcitavanja'), true, 'stranica se nije ponovo učitala')
+})
+
+test('sa direktno otvorene stranice autora mapa se prikazuje bez ponovnog učitavanja', async () => {
+  await pregledac.send('Page.navigate', {url: 'about:blank'})
+  await pregledac.send('Page.navigate', {url: server.adresa + '?autor=Bogdan+Bogdanovi%C4%87'})
+  await sacekaj("document.querySelector('stranica-autora').shadowRoot.querySelectorAll('#dela li').length", 'dela autora')
+  await izvrsi('window.bezUcitavanja = true')
+  await izvrsi("document.querySelector('stranica-autora').shadowRoot.querySelector('.povratak').click()")
+  await sacekaj("!document.querySelector('stranica-autora') && document.querySelector('polje-pretraga').checkVisibility({visibilityProperty: true})", 'mapa')
+  assert.deepEqual(await izvrsi("import('./src/klase/mapa.js').then(({mapa}) => [mapa.getZoom(), mapa.getMinZoom(), location.search, window.bezUcitavanja])"), [7, 6, '', true])
+  await sacekaj("document.querySelectorAll('.leaflet-marker-pane img').length > 5", 'spomenici na mapi')
 })
 
 test('stara adresa dela na stranici autora vodi na standardne detalje spomenika', async () => {
