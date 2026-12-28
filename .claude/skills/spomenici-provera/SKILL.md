@@ -24,7 +24,7 @@ python -I alati/integritet.py
 
 Spomenici na mapi su u dva fajla: `data/spomenici-istaknuti.json` (tačno locirani, vidljivi na početnom zumu 7; aplikacija ih crta odmah) i `data/spomenici-ostali.json`. Čitaj i upisuj ih samo preko `ucitaj_bazu` i `sacuvaj_bazu` iz `alati/zapis.py` (u Node-u `ucitajBazu` iz `alati/baza.mjs`), koje same raspoređuju zapise; integritet prijavljuje zapis u pogrešnom fajlu.
 
-Prolazi kad vrati izlazni status 0; stvarne greške i novi parovi na manje od 30 m vraćaju status 1. Poznati parovi (park i spomenik u njemu, grobnica i ploča na Senjaku) ostaju u ispisu, ali ne obaraju proveru: izuzeci su navedeni po tačnim ID-jevima u `POZNATI_BLISKI_PAROVI`, ne samo po ukupnom broju. Ako provera prijavi grešku, utvrdi da li je nastala tvojom izmenom; nemoj je automatski proglasiti poznatim izuzetkom.
+Prolazi kad vrati izlazni status 0; stvarne greške i novi parovi na manje od 30 m vraćaju status 1. Uz skraćen ili filtriran ispis uvek proveri i izlazni status: filter po „manje od“ sakrije i red „novi parovi manje od 30 m“. Poznati parovi (park i spomenik u njemu, grobnica i ploča na Senjaku) ostaju u ispisu, ali ne obaraju proveru: izuzeci su navedeni po tačnim ID-jevima u `POZNATI_BLISKI_PAROVI`, ne samo po ukupnom broju. Ako provera prijavi grešku, utvrdi da li je nastala tvojom izmenom; nemoj je automatski proglasiti poznatim izuzetkom.
 
 Format JSON-a obezbeđuju funkcije iz `alati/zapis.py`: za spiskove koristi `sacuvaj_bazu` i `sacuvaj_bez_lokacije`, za ostale zajedničke JSON fajlove `upisi_json`. Zaključaj ceo ciklus čitanje–izmena–upis pomoću `zakljucani_podaci`; direktan upis preko `open(..., 'w')` ili `json.dump` zaobilazi ovu zaštitu. Ne formatiraj ručno izdvojene fajlove mape, detalja i prevoda.
 
