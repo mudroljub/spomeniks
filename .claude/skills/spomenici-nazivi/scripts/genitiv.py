@@ -1,4 +1,4 @@
-"""Genitiv ličnih imena za nazive bista („Bista Ive Lole Ribara“). Pravila pokrivaju obične slučajeve;
+"""Genitiv ličnih imena za nazive kuća, grobova i statua („Rodna kuća Ive Lole Ribara“). Pravila pokrivaju obične slučajeve;
 izuzeci su u IZUZECI, a nesigurni se proveravaju ručno."""
 import re
 
@@ -35,7 +35,8 @@ def zenski(r, prvo):
     return r                                                # Šugić, Butorac -> nepromenljivo
 
 def genitiv(ime):
-    """'Ivo Lola Ribar' -> 'Ive Lole Ribara'. Crtice i navodnici se čuvaju."""
+    """'Ivo Lola Ribar' -> 'Ive Lole Ribara'. Crtice i navodnici se čuvaju; IZUZECI imaju prednost."""
+    if ime in IZUZECI: return IZUZECI[ime]
     reci = re.findall(r"[\w\-]+|[^\w\s]+|\s+", ime)
     prva = next((w for w in reci if re.match(r'\w', w)), '')
     zensko = prva in ZENSKA
@@ -74,10 +75,3 @@ IZUZECI = {
     'Đorđe Perić Učo': 'Đorđa Perića Uče', 'Đorđe Đoko Putica': 'Đorđa Đoka Putice',
     'Đorđije Đorđe Premović': 'Đorđija Đorđa Premovića',
 }
-
-def naziv_biste(ime):
-    """'Ivo Lola Ribar' -> 'Bista Ive Lole Ribara'; nadimci pod navodnicima „…“, titula „dr“."""
-    g = IZUZECI.get(ime) or genitiv(ime)
-    g = re.sub(r'^Dr\.? ', 'dr ', g)
-    g = re.sub(r"['\"]([^'\"]+)['\"]", r'„\1“', g)
-    return 'Bista ' + g

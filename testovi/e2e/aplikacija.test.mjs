@@ -184,6 +184,7 @@ test('link #id otvara prozor spomenika', async () => {
   const naslov = await sacekaj(`${prozor}.querySelector('h2')?.textContent.trim()`, 'naslov prozora')
   assert.match(naslov, /Masle/)
   assert.match(await izvrsi(`${prozor}.querySelector('.mesto').textContent`), /Banja Luka/)
+  assert.equal(await izvrsi(`${prozor}.querySelector('.vrsta').textContent`), 'Bista')
 })
 
 test('neispravan #id ne prekida učitavanje, a nov #id u otvorenoj aplikaciji otvara spomenik', async () => {
@@ -193,10 +194,11 @@ test('neispravan #id ne prekida učitavanje, a nov #id u otvorenoj aplikaciji ot
 })
 
 test('staro stanje se prikazuje uz godinu podatka, bez naziva i linka izvora', async () => {
-  await otvori('#okucani')
+  const {id, stanjeGodina} = ucitajBazu().find(s => s.stanje === 'ostecen' && s.stanjeGodina)
+  await otvori('#' + id)
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
   const stanje = await sacekaj(`${prozor}.querySelector('.stanje')?.textContent.match(/.*\\(.*/)?.[0]`, 'stanje spomenika sa godinom iz detalja')
-  assert.match(stanje, /\(podatak iz 2002\)/)
+  assert.ok(stanje.includes(`(podatak iz ${stanjeGodina})`), stanje)
   assert.doesNotMatch(stanje, /Hrženjak/)
   assert.equal(await izvrsi(`${prozor}.querySelector('.stanje a')`), null)
   await otvori('#banja-luka-maslesa')
@@ -258,6 +260,7 @@ test('na engleskom naslov i opis stižu iz zasebnih fajlova i dopune već otvore
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
   assert.equal(await sacekaj(`${prozor}.querySelector('h2 .ime')?.textContent === 'Interrupted Flight Monument' && 'da'`, 'engleski naziv'), 'da')
   assert.match(await sacekaj(`${prozor}.querySelector('.opis')?.textContent`, 'engleski opis'), /^Dedicated to/)
+  assert.equal(await izvrsi(`${prozor}.querySelector('.vrsta').textContent`), 'Monument')
   await otvori('?jezik=sh#kragujevac-sumarice-park')
   assert.match(await sacekaj(`${prozor}.querySelector('.opis')?.textContent`, 'domaći opis'), /^Posvećeno/)
   assert.notEqual(await izvrsi(`${prozor}.querySelector('h2 .ime').textContent`), 'Interrupted Flight Monument')
@@ -313,6 +316,18 @@ test('pretraga suzi spomenike', async () => {
   await otvori()
   await izvrsi(`(() => { const p = document.querySelector('polje-pretraga input'); p.value = 'Tjentište'; p.dispatchEvent(new Event('input', {bubbles: true})) })()`)
   assert.ok(Number(await sacekaj(BROJ, 'broj pronađenih')) > 0)
+})
+
+test('pretraga nalazi vrstu ispred skraćenog naziva, na oba jezika', async () => {
+  for (const [adresa, fraza, vrsta, pocetak] of [
+    ['', 'spomen-ploča palim borcima', 'spomen-ploca', 'Palim borcima'],
+    ['', 'spomen-cesma palim borcima', 'spomen-cesma', 'Palim borcima'],
+    ['?jezik=en', 'memorial plaque to fallen fighters', 'spomen-ploca', ''],
+  ]) {
+    await otvori(adresa)
+    await izvrsi(`(() => { const p = document.querySelector('polje-pretraga input'); p.value = ${JSON.stringify(fraza)}; p.dispatchEvent(new Event('input', {bubbles: true})) })()`)
+    await sacekaj(`(() => { const s = document.querySelector('polje-pretraga').filtrirano; return s.length > 0 && s.every(({spomenik}) => spomenik.vrsta === ${JSON.stringify(vrsta)}) && s.some(({spomenik}) => spomenik.naziv.startsWith(${JSON.stringify(pocetak)})) })()`, fraza)
+  }
 })
 
 test('traka se osvezi jednom posle touchpad pokreta i ceka zavrsetak prevlacenja', async () => {
@@ -428,20 +443,27 @@ test('gde nema mesta ostaje vazniji spomenik, a izbliza se vide svi', async () =
   }
 })
 
-test('na telefonu se prikazane ikonice ne dodiruju i svaka stoji na svom mestu', async () => {
+test('na telefonu se prikazane ikonice ne dodiruju, a u stranu se pomeraju samo važni spomenici', async () => {
   await otvori()
-  const {broj, preklopljeni, pomereni} = await izvrsi(`Promise.all([import('./src/klase/mapa.js'), import('./src/utils/vaznost.js')]).then(([{mapa}, {zumPribliznih}]) => {
+  const {broj, preklopljeni, pomereni} = await izvrsi(`Promise.all([import('./src/klase/mapa.js'), import('./src/utils/vaznost.js')]).then(([{mapa}, {zumPribliznih, zumVaznih}]) => {
     const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
     const preklopljeni = [], pomereni = []
     let broj = 0
     for (let zum = 7; zum < 15; zum++) {
       mapa.setView([44.8, 20.46], zum, {animate: false})
-      const vidljivi = sve.filter(m => m.oznakaNaMapi?.getElement() && (!m.spomen.priblizno || zum < zumPribliznih)).map(m => ({m, o: m.okvirNaEkranu(zum)}))
+      const ivice = mapa.getContainer().getBoundingClientRect()
+      const vidljivi = sve.filter(m => m.oznakaNaMapi?.getElement() && (!m.spomen.priblizno || zum < zumPribliznih)).map(m => {
+        const element = m.oznakaNaMapi.getElement()
+        return {m, o: (element.querySelector('img') ?? element).getBoundingClientRect()}
+      })
       broj += vidljivi.length
       vidljivi.forEach(({m, o: a}, i) => {
-        if (!m.oznakaNaMapi.getLatLng().equals(m.dajPoziciju()) || m.pomakNa(zum, false).some(Boolean)) pomereni.push(m.spomen.id)
+        const tacka = mapa.latLngToContainerPoint(m.dajPoziciju())
+        const pomak = Math.hypot((a.left + a.right) / 2 - ivice.left - tacka.x, a.bottom - ivice.top - tacka.y)
+        const smeDaSePomeri = zum >= 10 && m.najmanjiZum <= zumVaznih
+        if (pomak > (smeDaSePomeri ? 100 : 20)) pomereni.push([zum, m.spomen.id, Math.round(pomak)].join(' '))
         vidljivi.slice(i + 1).forEach(({m: n, o: b}) => {
-          if (a.desno > b.levo && a.levo < b.desno && a.dole > b.gore && a.gore < b.dole) preklopljeni.push([zum, m.spomen.id, n.spomen.id].join(' '))
+          if (a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom) preklopljeni.push([zum, m.spomen.id, n.spomen.id].join(' '))
         })
       })
     }
@@ -450,6 +472,28 @@ test('na telefonu se prikazane ikonice ne dodiruju i svaka stoji na svom mestu',
   assert.ok(broj > 0)
   assert.deepEqual(preklopljeni, [])
   assert.deepEqual(pomereni, [])
+})
+
+test('važan spomenik uz još važniji vidi se od zuma 10, a dodir ne pomera ikonice', async () => {
+  await otvori()
+  const stanje = await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
+    const [park, statua] = ['valjevo-park-vide-jocic', 'valjevo-stjepan-filipovic'].map(id => sve.find(m => m.spomen.id === id))
+    const mesta = () => [park, statua].map(m => {
+      const okvir = m.oznakaNaMapi?.getElement()?.getBoundingClientRect()
+      return okvir && [okvir.left, okvir.top].map(Math.round)
+    })
+    const poZumu = [10, 11, 12, 13, 14].map(zum => {
+      mapa.setView(park.dajPoziciju(), zum, {animate: false})
+      return mesta().every(Boolean)
+    })
+    mapa.setView(park.dajPoziciju(), 10, {animate: false})
+    const pre = mesta()
+    mapa.fire('izbor', {marker: park})
+    return {poZumu, pre, posle: mesta()}
+  })`)
+  assert.deepEqual(stanje.poZumu, [true, true, true, true, true])
+  assert.deepEqual(stanje.posle, stanje.pre)
 })
 
 test('spomenik koji se jednom pojavi ne nestaje kad se mapa približi', async () => {
@@ -472,6 +516,86 @@ test('spomenik koji se jednom pojavi ne nestaje kad se mapa približi', async ()
     return nestali
   })`)
   assert.deepEqual(nestali, [])
+})
+
+test('celina izdaleka predstavlja svoje spomenike brojem, a izbliza i u pretrazi vide se svi', async () => {
+  await otvori()
+  const naMapi = `(() => {
+    const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
+    const element = m => m?.oznakaNaMapi?.getElement()
+    return {celina: Boolean(element(sve.find(m => m.spomen.id === 'beograd-aleja-narodnih-heroja'))),
+      clanovi: sve.filter(m => m.spomen.celina === 'beograd-aleja-narodnih-heroja' && element(m)).length,
+      broj: element(sve.find(m => m.spomen.id === 'beograd-aleja-narodnih-heroja'))?.querySelector('.broj-u-celini')?.textContent}
+  })()`
+  const naZumu = zum => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    mapa.setView([44.8074, 20.4911], ${zum}, {animate: false})
+    return ${naMapi}
+  })`)
+  const ukupno = ucitajBazu().filter(s => s.celina === 'beograd-aleja-narodnih-heroja').length
+  assert.ok(ukupno > 1)
+  try {
+    // na telefonu Aleju do zuma 15 istiskuju važniji susedi
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: 1, mobile: false})
+    assert.deepEqual(await naZumu(14), {celina: true, clanovi: 0, broj: String(ukupno)})
+    assert.deepEqual(await naZumu(15), {celina: true, clanovi: ukupno})
+  } finally {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
+  }
+  assert.equal((await naZumu(13)).clanovi, 0)
+  await izvrsi(`{const p = document.querySelector('#pretraga'); p.value = 'aleksandar ranković'; p.dispatchEvent(new Event('input', {bubbles: true}))}`)
+  await sacekaj(`${naMapi}.clanovi === 1`, 'spomenik celine u rezultatima pretrage')
+})
+
+test('celina važi koliko njen najvažniji spomenik, a udaljen spomenik se odvaja od nje pre zuma 15', async () => {
+  await otvori()
+  const stanje = (celina, spomenik, zum) => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
+    const element = m => m.oznakaNaMapi?.getElement()
+    const park = sve.find(m => m.spomen.id === '${celina}')
+    mapa.setView(park.dajPoziciju(), ${zum}, {animate: false})
+    const clanovi = sve.filter(m => m.spomen.celina === park.spomen.id)
+    return {celina: Boolean(element(park)), spomenik: Boolean(element(clanovi.find(m => m.spomen.id === '${spomenik}'))),
+      nijedanVazniji: clanovi.every(m => m.prioritet < park.prioritet),
+      uBroju: Number(element(park)?.querySelector('.broj-u-celini')?.textContent ?? 0), nacrtani: clanovi.filter(element).length, svi: clanovi.length}
+  })`)
+  const samoCelina = async (celina, spomenik, zum) => {
+    const {svi, ...ostalo} = await stanje(celina, spomenik, zum)
+    assert.deepEqual(ostalo, {celina: true, spomenik: false, nijedanVazniji: true, uBroju: svi, nacrtani: 0}, `${celina} na zumu ${zum}`)
+  }
+  // „Tri pesnice“ su istaknute, a park nije; stoje 30 m jedno od drugog
+  for (const zum of [8, 14]) await samoCelina('nis-spomen-park-bubanj', 'nis', zum)
+  assert.equal((await stanje('nis-spomen-park-bubanj', 'nis', 15)).spomenik, true)
+
+  // sam park bi se video tek od zuma 8, a spomenik streljanim đacima je skoro 700 m od njega
+  const sumarice = ['kragujevac-spomen-park-kragujevacki-oktobar', 'kragujevac-sumarice-park']
+  for (const zum of [7, 12]) await samoCelina(...sumarice, zum)
+  const naTelefonu = await stanje(...sumarice, 13)
+  assert.ok(naTelefonu.nacrtani > 0)
+  assert.equal(naTelefonu.uBroju + naTelefonu.nacrtani, naTelefonu.svi, 'i spomenik skriven zbog gužve ulazi u broj')
+  try {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: 1, mobile: false})
+    assert.equal((await stanje(...sumarice, 14)).spomenik, true)
+  } finally {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
+  }
+})
+
+test('prozor celine vodi na njene spomenike, a prozor spomenika nazad na celinu', async () => {
+  await otvori('#beograd-aleja-narodnih-heroja')
+  const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
+  const ime = `${prozor}.querySelector('.ime')?.textContent`
+  const clanovi = ucitajBazu().filter(s => s.celina === 'beograd-aleja-narodnih-heroja')
+  await sacekaj(`${prozor}.querySelectorAll('.clanovi a').length === ${clanovi.length}`, 'spomenici celine')
+  const skrol = `[${prozor}.querySelector('#panel').scrollTop, ${prozor}.querySelector('.clanovi div').scrollLeft].map(Math.round)`
+  await izvrsi(`${prozor}.querySelector('.clanovi a:last-child').scrollIntoView({block: 'end', inline: 'end'})`)
+  const ostavljen = await izvrsi(skrol)
+  assert.ok(ostavljen[1] > 0, 'red spomenika je širi od prozora')
+  await izvrsi(`${prozor}.querySelector('.clanovi a[data-spomenik="beograd-bista-slavka-rodica"]').click()`)
+  await sacekaj(`${ime} === 'Slavko Rodić' && location.hash === '#beograd-bista-slavka-rodica'`, 'spomenik iz celine')
+  assert.equal(await izvrsi(`Boolean(document.querySelector('detalji-spomenika').marker.oznakaNaMapi?.getElement())`), true, 'izabran spomenik se vidi i izdaleka')
+  await klikni(`${prozor}.querySelector('.celina')`)
+  await sacekaj(`${ime} === 'Aleja narodnih heroja'`, 'povratak na celinu')
+  assert.deepEqual(await izvrsi(skrol), ostavljen, 'red spomenika nastavlja tamo gde je stao')
 })
 
 const dodirni = async tacke => {

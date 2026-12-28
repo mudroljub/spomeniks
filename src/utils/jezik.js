@@ -124,6 +124,8 @@ const tekstovi = {
   ucitavanjeDelaAutora: {sh: 'Učitavanje spomenika…', en: 'Loading monuments…'},
   nemaDelaAutora: {sh: 'Za ovog autora nema evidentiranih spomenika.', en: 'There are no monuments recorded for this artist.'},
   posveta: {sh: 'Posvećeno', en: 'Dedicated to'},
+  deoCeline: {sh: 'Deo celine', en: 'Part of'},
+  uCelini: {sh: 'U ovoj celini', en: 'In this complex'},
   natpis: {sh: 'Natpis', en: 'Inscription'},
   natpisNedostupan: {sh: 'Natpis nije učitan. Proveri internet i otvori ga ponovo.', en: 'Inscription not loaded. Check your connection and open it again.'},
   sviAutori: {sh: 'Svi autori', en: 'All artists'},
@@ -222,6 +224,9 @@ export const t = (kljuc, ...vrednosti) => {
   const tekst = tekstovi[kljuc][jezik]
   return typeof tekst === 'function' ? tekst(...vrednosti) : tekst
 }
+
+/** Naziv vrste na oba jezika, za pretragu. */
+export const naziviVrste = vrsta => tekstovi[vrsta]
 
 const drzave = {
   Austria: 'Austrija',

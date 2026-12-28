@@ -41,6 +41,13 @@ const proveriOblast = oblast => {
 const vrediObici = ({priblizno, bezLokacije, stanje, vrediSpolja}) => !priblizno && !bezLokacije
   && stanje !== 'uklonjen' && stanje !== 'nepoznato' && (stanje !== 'zatvoren' || vrediSpolja)
 
+/** Celina i njeni spomenici su jedna stanica, koju predstavlja najvažniji među njima.
+ * @param {import('../../data/tipovi').Spomenik[]} poredjani od najvažnijeg */
+const jednaStanicaPoCelini = poredjani => {
+  const zauzete = new Set()
+  return poredjani.filter(({id, celina = id}) => !zauzete.has(celina) && zauzete.add(celina))
+}
+
 /**
  * @param {import('../../data/tipovi').Spomenik[]} spomenici
  * @param {import('../../data/tipovi').OblastTure} oblast
@@ -48,9 +55,9 @@ const vrediObici = ({priblizno, bezLokacije, stanje, vrediSpolja}) => !priblizno
  */
 export const izaberiStanice = (spomenici, oblast, vrste) => {
   const uOblasti = proveriOblast(oblast)
-  return spomenici
+  return jednaStanicaPoCelini(spomenici
     .filter(s => medjuVrstama(s, vrste) && vrediObici(s) && uOblasti(s))
-    .sort(poOceni)
+    .sort(poOceni))
 }
 
 /**

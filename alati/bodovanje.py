@@ -10,7 +10,7 @@ POZNATI_AUTORI = {
     'Antun Augustinčić', 'Bogdan Bogdanović', 'Boris Kalin', 'Drago Tršar', 'Dušan Džamonja', 'Edvard Ravnikar', 'Frano Kršinić',
     'Iskra Grabul', 'Ivan Meštrović', 'Jakob Savinšek', 'Janez Lenassi', 'Jordan Grabul', 'Jovan Soldatović', 'Jože Plečnik',
     'Kosta Angeli Radovani', 'Lojze Dolinar', 'Miodrag Živković', 'Nandor Glid', 'Petar Mazev', 'Slavko Tihec', 'Sreten Stojanović',
-    'Stojan Batič', 'Svetlana Kana Radević', 'Toma Rosandić', 'Vanja Radauš', 'Vojin Bakić', 'Vojin Stojić',
+    'Stojan Batič', 'Svetlana Kana Radević', 'Toma Rosandić', 'Vanja Radauš', 'Vida Jocić', 'Vojin Bakić', 'Vojin Stojić',
 }
 
 

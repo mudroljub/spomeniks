@@ -17,7 +17,7 @@
 - **Posle nalaska slike proveri vrstu** (korisnik, 2026-12-28): uporedi ono što se na slici vidi sa [definicijama vrsta](../../spomenici-zetva/references/standard.md) i odmah ispravi `vrsta`, u oba smera; naziv iz knjige („Spomenik…“) nije dokaz vrste. Po potrebi uskladi i naziv.
 - **Obrada posle upisa:** prati [zajednički redosled iz skila provere](../../spomenici-provera/SKILL.md#obrada-novih-slika).
 - **Fotografija se uvek kopira kod nas, nikad samo link** (korisnik, 2026-10-17): u `slike/spomenici/<id>.webp`, sa `slikaPotpis` i `slikaOdnos`; original se ne čuva.
-- **Fotografija spomenika koji nemamo nikad se ne ignoriše** (korisnik, 2026-10-19): ona je dovoljan povod za nov zapis, makar bez lokacije, sa nazivom i mestom iz opisa fotografije ili kategorije. Izuzetak su spomen-ploče: one su ispod praga značaja. Pojedinačan grob prelazi prag samo kad ima statuu ili spomenik, a ne samo nadgrobnu ploču. Grob sa bistom u groblju koje već imamo na mapi (npr. Novo groblje i Aleja narodnih heroja) ne dobija poseban marker; samostalan grob sa bistom van takvog groblja dobija.
+- **Fotografija spomenika koji nemamo nikad se ne ignoriše** (korisnik, 2026-10-19): ona je dovoljan povod za nov zapis, makar bez lokacije, sa nazivom i mestom iz opisa fotografije ili kategorije. Izuzetak su spomen-ploče: one su ispod praga značaja. Pojedinačan grob prelazi prag samo kad ima statuu ili spomenik, a ne samo nadgrobnu ploču. Svaka bista i svaki spomenik dobija svoj zapis (korisnik, 2026-12-28), i kad stoji na grobu, u groblju ili u kompleksu koji već imamo na mapi; takav zapis dobija polje [`celina`](../../spomenici-zetva/references/standard.md#pravila-zapisa).
 - **Spomenik se nikad ne dodaje bez fotografije ako fotografija postoji** (korisnik, 2026-10-17). Uzima se i kad licenca nije poznata (čitaoci novina, forum, knjiga, sajt): mala rezolucija (400 px) uz navođenje izvora je poštena upotreba. Potpis je „Autor, licenca“, a bez poznate licence „Autor, izvor“; kad je ime autora poznato, uvek stoji prvo (korisnik, 2026-12-28). Kod prenetih slika autora potraži u polju galerije, metapodacima i, po nazivu fajla, na Commons-u (npr. „Čitalac Vijesti, StoryMap Mapa spomenika NOB“); bez posebnih fajlova sa licencama.
 - Prazno nebo i višak se seku pre umanjivanja na 400 px.
 - **Sličica 3D modela je zamena dok nema fotografije** (korisnik, 2026-10-19): slike sa potpisom „HeritagePhotogrammetry, CC BY 4.0“ su prikazi modela sa Sketchfab-a, ne fotografije. Prava fotografija spomenika ima prednost i zamenjuje sličicu modela čim se nađe.
@@ -31,6 +31,7 @@
 
 - Isti heroj ima biste u više mesta. Ime nije dovoljno: mesto mora biti u opisu ili natpisu, ili se slika slaže sa tačkom.
 - Pre upisa uporedi sa drugim našim bistama iste ličnosti; slika možda pripada zapisu koji je već ima.
+- Ime u nazivu fajla je često u genitivu, bez dijakritike i sa nadimkom („Grob Mase Ibrahimpasica“ je grob Mahmuta Ibrahimpašića Maše): ličnost potvrdi natpisom, pa tek onda napiši naziv.
 - Portret heroja i rodna kuća nisu slika biste.
 - **Studijski snimak rada istog vajara** nije dokaz da je to postavljena bista. Upisuje se samo kad korisnik to naloži, uz rečenicu u opisu da istovetnost nije potvrđena (korisnik, 2026-12-28).
 - Blizina GPS-a ne potvrđuje identitet: mogu biti crkva, drugi rat ili susedno delo u parku.

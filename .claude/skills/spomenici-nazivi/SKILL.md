@@ -1,6 +1,6 @@
 ---
 name: spomenici-nazivi
-description: Određuje, prevodi i ujednačava domaće nazive spomenika i nazive tura u projektu Spomenici (polje `naziv` u data/spomenici-istaknuti.json, data/spomenici-ostali.json i data/van-mape/bez_lokacije.json) — izvor naziva, jezik i pismo po državi, „Spomenik NOB“, biste u genitivu („Bista Ive Lole Ribara“), padeži skraćenica (NOB bez nastavka, SKOJ-a, ali „članovima KPJ“), partijski komiteti i jedinice, prevod engleskih opisa sa spomenicinob.info. Koristi ga uvek kad dodaješ spomenik, menjaš ili prevodiš naziv, pregledaš nazive na greške ili mešavinu engleskog, ili korisnik traži nazive tura (naselje/oblast u NOB, engleski in WW2), ili pita kako nešto treba da se zove, čak i kad pominje samo jedan spomenik.
+description: Određuje, prevodi i ujednačava domaće nazive spomenika i nazive tura u projektu Spomenici (polje `naziv` u data/spomenici-istaknuti.json, data/spomenici-ostali.json i data/van-mape/bez_lokacije.json) — izvor naziva, jezik i pismo po državi, „Spomenik NOB“, biste samo imenom u nominativu („Ivo Lola Ribar“), spomen-ploče, česme i reljefi bez vrste („Palim borcima“, „Formiranje …“), padeži skraćenica (NOB bez nastavka, SKOJ-a, ali „članovima KPJ“), partijski komiteti i jedinice, prevod engleskih opisa sa spomenicinob.info. Koristi ga uvek kad dodaješ spomenik, menjaš ili prevodiš naziv, pregledaš nazive na greške ili mešavinu engleskog, ili korisnik traži nazive tura (naselje/oblast u NOB, engleski in WW2), ili pita kako nešto treba da se zove, čak i kad pominje samo jedan spomenik.
 ---
 
 # Nazivi spomenika i tura
@@ -23,15 +23,12 @@ Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borci
 
 - **Opšti naziv**: „Spomenik NOB“; makedonski „Споменик на НОБ“.
 - **Skraćenice**: NOB se nikad ne menja („palim borcima NOB“, „poginulima u NOB“; odluka korisnika 2026-10-18); ostale muškog roda menjaju se sa crticom (NOR-u, SKOJ-a, AVNOJ-u); ženski rod se ne menja (KPJ, KPH, NOV, NOVJ: „članovima KPJ“, „borcima NOV“).
-- **Bista**: „Bista“ i ime u genitivu, bez „NH“: „Bista Ive Lole Ribara“, „Bista dr Mladena Stojanovića“, „Bista Larise Šugić“. Žensko prezime na suglasnik se ne menja. Za genitiv koristi `scripts/genitiv.py`:
-
-  ```python
-  import sys; sys.path.insert(0, '.claude/skills/spomenici-nazivi/scripts')
-  from genitiv import naziv_biste
-  naziv_biste('Josip Broz Tito')  # 'Bista Josipa Broza Tita'
-  ```
-
-  Pravila u skripti pokrivaju obične slučajeve, a `IZUZECI` one koje je čovek pregledao (Tito → Tita, Danilo → Danila, Pozderac → Pozderca). Pregledaj svaki rezultat i nove izuzetke dopiši u `IZUZECI`. Prezime se menja kao istoimena reč (Šiljak → Šiljka, Patak → Patka); kad takve reči nema, „a“ ostaje (Skopljak → Skopljaka).
+- **Bista** (korisnik, 2026-12-28): samo ime u nominativu, bez „Bista“, „Doprsni kip“, „Биста на“ i „narodni heroj“, jer vrsta piše iznad naziva u prozoru, a u pretrazi se kuca samo ime: „Ivo Lola Ribar“, „Dr Mladen Stojanović“, „Jože Kovačič“, „Васил Антевски – Дрен“. Isto važi kad je zapis vrste `bista`, a izvor ga zove „Spomenik X“.
+  - Više osoba: „Pino Budicin i Matteo Benussi“, „Braća Vuković“. Opšti nazivi ostaju („Biste narodnih heroja“, „Споменик на НОБ“, „Bista nepoznate osobe“).
+  - Položaj („u školi“, „u kasarni“) ide u `polozaj`, ne u naziv.
+  - `nazivEn` se ne upisuje kad je isto ime; ostaje za makedonske nazive, više osoba i strane ličnosti („Marshal Georgy Zhukov“).
+  - Nominativ se ne izvodi nagađanjem iz genitiva: „Save“ je i Sava i Savo, „Mije“ i Mija i Mijo. Potvrđuju ga posveta, natpis, engleski naziv ili članak.
+- **Ime u genitivu** (kuće, grobovi, statue): `genitiv('Josip Broz Tito')` iz `scripts/genitiv.py` daje „Josipa Broza Tita“. Pravila pokrivaju obične slučajeve, a `IZUZECI` one koje je čovek pregledao. Pregledaj svaki rezultat i nove izuzetke dopiši u `IZUZECI`. Prezime se menja kao istoimena reč (Šiljak → Šiljka, Patak → Patka); kad takve reči nema, „a“ ostaje (Skopljak → Skopljaka). Žensko prezime na suglasnik se ne menja.
 - **Partijska tela** (izvor: znaci.org): Pokrajinski komitet KPJ za BiH; oblasni komitet za veliku oblast (Bosanska krajina, Hercegovina); okružni za grad i okolinu („Okružni komitet KPJ za južnu Hercegovinu“). Jedinice: „II krajiški NOP odred“ (KNOPO), „Romanijski NOP odred“.
 - **Ostalo**:
   - složenice pišeš sa crticom („Spomen-ploča“);
@@ -39,7 +36,9 @@ Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borci
   - piši „Drugi svetski rat“, odnosno „Drugi svjetski rat“;
   - navodnici su „…“;
   - naziv počinje velikim slovom i nema tačku na kraju;
-  - ime mesta ne ide na kraj naziva kad ostatak sam kaže o čemu je reč (osoba, jedinica, ustanova, tema), jer se mesto prikazuje posebno: „Spomenik Podunavskom partizanskom odredu“, ne „… u Inđiji“; „Bista Stojana Ljubića“, ne „… u Leskovcu“. Mesto ostaje kad bi bez njega naziv bio opšti, jer je to uobičajen naziv („Partizansko groblje u Mostaru“, „Spomen-kosturnica u Varaždinu“), kad je deo vlastitog imena („Spomen-područje Jasenovac“) i kad je deo onoga čemu je spomenik posvećen („Spomenik žrtvama prinudnog rada u Borskom rudniku“, bitke, pokolji).
+  - **spomen-ploče i spomen-česme** su bez vrste u nazivu, jer ona piše iznad naziva u prozoru spomenika (korisnik, 2026-12-28): ljudi, porodice i jedinice u dativu („Palim borcima“, „Hasanu Kikiću“, „Prvoj proleterskoj brigadi“; slovenački „Padlim borcem“), a događaji, ustanove i mesta u nominativu („Formiranje Cazinskog partizanskog odreda“, „Mjesto rođenja Avde Hume“, „Kurirska postaja G-16“). Kad naziv spaja ljude i događaj ili mesto, oba dela su u dativu („Ustanku i palim borcima“). Engleski isto: „To Fallen Fighters“, „Formation of the Cazin Partisan Detachment“. Vrsta ostaje kad ostatak ne može da stoji sam („Spomen-ploča NOB“, „Spominska plošča na Gasilskem domu“, „Spomen-česma“) i kad česma ima vlastito ime („Spomen-česma Gorelica“);
+  - **reljefi** su bez vrste (korisnik, 2026-12-28): portret nosi ime u nominativu, kao bista („Kosta Nađ“), delo svoj naslov bez navodnika („Pokošeni cvetovi“), a ostali kao ploče („Palim veslačima“, „Oslobođenje“). Vrsta ostaje kad ostatak ne može da stoji sam („Reljef NOB“, „Reljef na Bubnju“). **„Spomenik …“ se ne skraćuje** (korisnik, 2026-12-28): „Spomenik ustanku“ može biti autorski, kanonski naziv. I kod ostalih vrsta, osim bista, ploča, česama i reljefa, vrsta ostaje u nazivu dok korisnik ne odluči drugačije;
+  - ime mesta ne ide na kraj naziva kad ostatak sam kaže o čemu je reč (osoba, jedinica, ustanova, tema), jer se mesto prikazuje posebno: „Spomenik Podunavskom partizanskom odredu“, ne „… u Inđiji“; „Stojan Ljubić“, ne „… u Leskovcu“. Mesto ostaje kad bi bez njega naziv bio opšti, jer je to uobičajen naziv („Partizansko groblje u Mostaru“, „Spomen-kosturnica u Varaždinu“), kad je deo vlastitog imena („Spomen-područje Jasenovac“) i kad je deo onoga čemu je spomenik posvećen („Spomenik žrtvama prinudnog rada u Borskom rudniku“, bitke, pokolji).
 
 ## Nazivi tura
 

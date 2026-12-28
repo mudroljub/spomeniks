@@ -138,6 +138,20 @@ stranica-autora {
   z-index: 1;
 }
 
+.oznaka-spomenika > .broj-u-celini {
+  background: var(--boja);
+  border: 1px solid #fff;
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #fff;
+  font: bold 10px/13px system-ui, sans-serif;
+  min-width: 15px;
+  padding: 0 3px;
+  position: absolute;
+  text-align: center;
+  top: -2px;
+}
+
 .leaflet-marker-icon.izabran {
   filter: drop-shadow(0 0 3px var(--boja)) drop-shadow(0 0 3px var(--boja));
   opacity: 1;
@@ -255,12 +269,20 @@ stranica-autora {
 }
 
 @media (min-width: 768px) {
+  #dugmad-dole {
+    bottom: calc(var(--visina-slajdera) + var(--dno) + 10px);
+  }
+
   h1 {
+    bottom: calc(var(--visina-slajdera) + var(--dno) + 6px);
     font-size: 74px;
-    margin-bottom: calc(var(--visina-slajdera) + var(--dno) - 4px);
+    left: 156px;
+    line-height: 1;
+    margin: 0;
+    right: 182px;
   }
   .podnaslov {
-    display: inline;
+    display: inline-block;
     font-size: 24px;
   }
 }

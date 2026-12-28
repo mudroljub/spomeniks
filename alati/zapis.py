@@ -74,7 +74,7 @@ def zakljucani_podaci(cekaj=30):
     finally:
         _brava_niti.release()
 
-REDOSLED = ['id', 'koordinate', 'priblizno', 'googleCid', 'mesto', 'polozaj', 'izvor', 'wiki', 'wikiEn', 'slika', 'slikaOdnos', 'slikaPotpis', 'slikaIzvor', 'poredjenje',
+REDOSLED = ['id', 'koordinate', 'priblizno', 'googleCid', 'mesto', 'polozaj', 'celina', 'izvor', 'wiki', 'wikiEn', 'slika', 'slikaOdnos', 'slikaPotpis', 'slikaIzvor', 'poredjenje',
             'naziv', 'nazivEn', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanje', 'vrediSpolja', 'stanjeGodina',
             'vrsta', 'istaknut', 'ocena', 'prednost', 'drzava']
 # polja za prozor spomenika, pretragu i filtere, koja ne trebaju za crtanje mape; u fajlovima mape ih nema, nego su u DETALJI
@@ -93,9 +93,10 @@ def poredaj(zapis):
     return {**{k: zapis[k] for k in REDOSLED if k in zapis}, **{k: v for k, v in zapis.items() if k not in REDOSLED}}
 
 
-def u_istaknutima(s):
-    """Prvi fajl ima samo ono što se vidi na početnom zumu."""
-    return s.get('istaknut') is True and not s.get('priblizno')
+def vidljivi_na_pocetku(spomenici):
+    """ID-jevi za prvi fajl, u kome je samo ono što se vidi na početnom zumu: istaknuti i celine koje ih tada predstavljaju."""
+    istaknuti = [s for s in spomenici if s.get('istaknut') is True and not s.get('priblizno')]
+    return {s['id'] for s in istaknuti} | {s['celina'] for s in istaknuti if s.get('celina')}
 
 
 @zakljucani_podaci()
@@ -238,8 +239,9 @@ def sacuvaj_bazu(spomenici):
     upisi_json(NATPISI, dict(sorted(natpisi.items())))  # pre detalja, da prekid ne ostavi oznaku bez teksta
     upisi_json(DETALJI, dict(sorted(detalji.items())))
     upisi_json(PREVODI_EN, dict(sorted(prevodi.items())))
-    upisi_json(ISTAKNUTI, [s for s in osnove if u_istaknutima(s)])
-    upisi_json(OSTALI, [s for s in osnove if not u_istaknutima(s)])
+    na_pocetku = vidljivi_na_pocetku(osnove)
+    upisi_json(ISTAKNUTI, [s for s in osnove if s['id'] in na_pocetku])
+    upisi_json(OSTALI, [s for s in osnove if s['id'] not in na_pocetku])
 
 
 @zakljucani_podaci()

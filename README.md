@@ -34,4 +34,5 @@ MOBILNA APLIKACIJA
   3. Dashboard → Apply for production, upitnik o testiranju, pregled
 - objaviti crveni logo na sajtu i uključiti ga u sledeće Android izdanje. [Beleška o logotipu](docs/ANDROID_APLIKACIJA.md#početni-ekran)
 
-## Utisci testera
+SPOMENIČKE CELINE
+- razdvojiti zbirne zapise na pojedinačne spomenike ([spisak celina](data/provere/zbirni-zapisi.md))

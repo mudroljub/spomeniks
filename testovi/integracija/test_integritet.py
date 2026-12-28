@@ -10,7 +10,7 @@ import unittest
 ALAT = Path(__file__).resolve().parents[2] / 'alati' / 'integritet.py'
 sys.path.insert(0, str(ALAT.parent))
 from bodovanje import oceni  # noqa: E402
-from zapis import u_istaknutima  # noqa: E402
+from zapis import vidljivi_na_pocetku  # noqa: E402
 
 
 def spomenik(sid, lat=44, lng=20):
@@ -30,7 +30,8 @@ class IntegritetTest(unittest.TestCase):
             # zapis ide u fajl po pravilu iz zapis.py; bez razvrstavanja svi idu u istaknute, da se proveri greska
             # izvedeno polje upisuju funkcije za čuvanje; zadata vrednost ostaje, da se proveri greška
             zapisi, bez_lokacije = ([{**oceni(s), **s} for s in spisak or []] for spisak in (zapisi, bez_lokacije))
-            istaknuti = [s for s in zapisi if u_istaknutima(s) or not razvrstaj]
+            na_pocetku = vidljivi_na_pocetku([s for s in zapisi if s.get('id')])
+            istaknuti = [s for s in zapisi if s.get('id') in na_pocetku or not razvrstaj]
             ostali = [s for s in zapisi if s not in istaknuti]
             for ime, podaci in [('spomenici-istaknuti', istaknuti), ('spomenici-ostali', ostali), ('ture', []), ('autori', {}), ('posvete', posvete or {}),
                                 ('van-mape/bez_lokacije', bez_lokacije or []), ('van-mape/arhiva', arhiva or []), ('provere/provere-spomenika', {}), ('izvori/izvori-stanja', {})]:
@@ -50,6 +51,18 @@ class IntegritetTest(unittest.TestCase):
         r = self.proveri([{**spomenik('test'), 'vrsta': 'greska'}])
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('nepoznata vrsta', r.stdout)
+
+    def test_celina(self):
+        park, bista = spomenik('park'), {**spomenik('bista'), 'celina': 'park'}
+        r = self.proveri([park, bista])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn('novi parovi', r.stdout)
+        self.assertIn('novi parovi', self.proveri([park, spomenik('bista')]).stdout)
+        for zapisi in ([bista], [{**park, 'celina': 'park'}], [park, bista, {**spomenik('treca'), 'celina': 'bista'}]):
+            with self.subTest(zapisi=zapisi):
+                r = self.proveri(zapisi)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn('celina: nema je na mapi', r.stdout)
 
     def test_ocena_i_oznaka_vredi_spolja(self):
         for izmena, poruka in (({'ocena': 15}, 'ocena se ne slaze'), ({'vrediSpolja': True}, 'vrediSpolja ide samo'),

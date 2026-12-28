@@ -3,7 +3,7 @@ import {mapa, zumSvih} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
 import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
 import {nazivSpomenika, escapeHtml} from '../utils/helpers.js'
-import {najmanjiZum, slojSpomenika} from '../utils/vaznost.js'
+import {najmanjiZum, prioritetPrikaza, slojSpomenika} from '../utils/vaznost.js'
 
 const razmeraZuma = {4: 0.4, 5: 0.45, 6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
 const najveciZumRazmere = 15
@@ -12,8 +12,8 @@ const razmeraVrste = {'spomen-park': 1.25, 'spomen-groblje': 1.25, bista: 0.8, '
 const slojIzabranog = 17000 // iznad svih slojeva iz slojSpomenika, ispod brojeva stanica
 
 const ikonice = {}
-const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0], {priblizno = false, oznaka = null} = {}) => {
-  const kljuc = [slika, razmera, izabran, dx, dy, priblizno, oznaka].join()
+const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0], {priblizno = false, oznaka = null, broj = 0} = {}) => {
+  const kljuc = [slika, razmera, izabran, dx, dy, priblizno, oznaka, broj].join()
   if (ikonice[kljuc]) return ikonice[kljuc]
 
   const px = vrednost => Math.round(vrednost * razmera)
@@ -24,8 +24,8 @@ const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0]
     tooltipAnchor: [px(dx), px(dy - visina)],
     className: `oznaka-spomenika${izabran ? ' izabran' : ''}${priblizno ? ' priblizna-lokacija' : ''}`,
   }
-  const ikonica = priblizno || oznaka
-    ? L.divIcon({...opcije, html: ikonicaSaOznakama({slika, sirina, visina}, razmera, {priblizno, oznaka})})
+  const ikonica = priblizno || oznaka || broj
+    ? L.divIcon({...opcije, html: ikonicaSaOznakama({slika, sirina, visina}, razmera, {priblizno, oznaka, broj})})
     : L.icon(opcije)
   const napraviElement = ikonica.createIcon.bind(ikonica)
   ikonica.createIcon = prethodna => {
@@ -111,6 +111,15 @@ const opis = spomen => {
   return naziv ? `${mesto}<br>${escapeHtml(naziv)}` : mesto
 }
 
+/**
+ * Celina na mapi važi koliko i njen najvažniji spomenik, jer ga izdaleka predstavlja.
+ * @param {Marker[]} markeri
+ */
+export const preuzmiVaznost = markeri => {
+  const poId = new Map(markeri.map(marker => [marker.spomen.id, marker]))
+  markeri.forEach(marker => poId.get(marker.spomen.celina)?.preuzmiVaznost(marker))
+}
+
 export default class Marker {
 
   /**
@@ -121,9 +130,19 @@ export default class Marker {
     this.spomen = spomen
     this.pomak = pomak
     this.najmanjiZum = najmanjiZum(spomen)
+    this.prioritet = prioritetPrikaza(spomen)
+    this.sloj = slojSpomenika(spomen)
     this.razmera = spomen.istaknut && spomen.vrsta === 'spomenik' ? 1.25 : razmeraVrste[spomen.vrsta] || 1
     this.izgled = izgledMarkera(spomen)
     this.pozicija = L.latLng(spomen.koordinate.lat, spomen.koordinate.lng)
+  }
+
+  /** @param {Marker} clan */
+  preuzmiVaznost(clan) {
+    this.najmanjiZum = Math.min(this.najmanjiZum, clan.najmanjiZum)
+    this.sloj = Math.max(this.sloj, clan.sloj)
+    // manje od najmanje razlike dva prioriteta (0,5), da celina bude ispred svog spomenika, a ne i ispred važnijih
+    if (clan.prioritet >= this.prioritet) this.prioritet = clan.prioritet + 0.25
   }
 
   get element() {
@@ -131,7 +150,7 @@ export default class Marker {
       this.oznakaNaMapi = L
         .marker(this.pozicija, {
           icon: dajIkonicu(this.izgled, 1, false, this.pomak, {priblizno: this.spomen.priblizno}),
-          zIndexOffset: slojSpomenika(this.spomen),
+          zIndexOffset: this.sloj,
         })
         .on('click', () => this.otvoriProzor())
       if (imaMis) this.oznakaNaMapi.bindTooltip(() => opis(this.spomen), {direction: 'top', className: 'naziv-spomenika'})
@@ -154,14 +173,15 @@ export default class Marker {
     return this.pomak && (rasireno || zum >= zumSvih) ? this.pomak : [0, 0]
   }
 
-  osvezi(zum, izabran, pomakSudara = [0, 0], rasireno = false) {
+  /** @param {number} [broj] spomenici celine koji nemaju svoju ikonicu */
+  osvezi(zum, izabran, pomakSudara = [0, 0], rasireno = false, broj = 0) {
     const razmera = this.razmeraNa(zum, rasireno)
     const oznaka = dajOznaku(this.spomen.id)
     const [dx, dy] = this.pomakNa(zum, rasireno)
     const pomak = /** @type {[number, number]} */ ([dx + pomakSudara[0] / razmera, dy + pomakSudara[1] / razmera])
-    const ikonica = dajIkonicu(this.izgled, razmera, izabran === this, pomak, {priblizno: this.spomen.priblizno, oznaka})
+    const ikonica = dajIkonicu(this.izgled, razmera, izabran === this, pomak, {priblizno: this.spomen.priblizno, oznaka, broj})
     if (ikonica !== this.element.options.icon) this.element.setIcon(ikonica)
-    const sloj = izabran === this ? slojIzabranog : slojSpomenika(this.spomen)
+    const sloj = izabran === this ? slojIzabranog : this.sloj
     if (sloj !== this.element.options.zIndexOffset) this.element.setZIndexOffset(sloj)
   }
 

@@ -3,7 +3,7 @@ import Slika from './komponente/Slika.js'
 import Pretraga from './komponente/Pretraga.js'
 import Slajder from './komponente/Slajder.js'
 import Najblizi from './komponente/Najblizi.js'
-import Marker, {pomaciPribliznih, pomaciBliskih} from './klase/Marker.js'
+import Marker, {pomaciPribliznih, pomaciBliskih, preuzmiVaznost} from './klase/Marker.js'
 import './komponente/Jezik.js'
 import './komponente/Legenda.js'
 import './komponente/Prijava.js'
@@ -288,6 +288,7 @@ pokreniPrikazAutora({
 ucitajSpomenike('data/spomenici-istaknuti.json')
   .then(spomenici => {
     const prve = spomenici.map(spomenik => praviStavku(spomenik))
+    preuzmiVaznost(prve.map(({marker}) => marker))
     sveStavke = prve
     spremni = true
     osveziRutu()
@@ -303,7 +304,9 @@ ucitajSpomenike('data/spomenici-istaknuti.json')
       prve.forEach(({spomenik, marker}) => { if (bliski.has(spomenik)) marker.pomak = bliski.get(spomenik) })
       const nove = spomenici.map(spomenik => praviStavku(spomenik, pomaci.get(spomenik) ?? bliski.get(spomenik)))
       sveStavke = [...prve, ...nove]
+      preuzmiVaznost(sveStavke.map(({marker}) => marker))
       potpuniPodaci = true
+      detalji.then(prozor => prozor.postaviStavke(sveStavke))
       osveziRutu()
       pretraga.dodaj(nove)
       if (!otvoren && !otvoriIzLinka(nove)) otvoriBezLokacije()

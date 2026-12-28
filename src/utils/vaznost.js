@@ -29,7 +29,8 @@ export const poOceni = (a, b) => prioritetPrikaza(b) - prioritetPrikaza(a) || (a
 export const slojSpomenika = spomenik => spomenik.priblizno ? -10000 : prioritetPrikaza(spomenik) * 4
 
 const pocetniZum = 0 // rezervisan za istaknute
-const zumOdOcene = [[9, 8], [7, 9], [6, 11], [5, 12], [0, 14]]
+export const zumVaznih = 8 // ocena 9 i više
+const zumOdOcene = [[9, zumVaznih], [7, 9], [6, 11], [5, 12], [0, 14]]
 export const zumPribliznih = 13 // odavde približni ne ustupaju mesto tačnima, da vozač na vreme vidi da su u blizini
 const zumObicnihPloca = 14 // uz potpune podatke i ploča bez značaja ima 5 bodova, pa bi inače prekrila gradove
 const najvisaOcenaObicnePloce = 5

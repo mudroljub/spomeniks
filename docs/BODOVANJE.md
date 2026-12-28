@@ -48,6 +48,12 @@ Spomenik sa stanjem `nepoznato` dobija 0 za stanje. **Ukupna ocena je 0** kad je
 
 Spomen-ploče sa ocenom do 5 vide se tek od zuma 14, da ne prekriju gradove. Ostalim neistaknutim spomenicima ista ocena daje isti prag zuma, i za tačne i za približne lokacije. Kad je uključen filter pa u kadru ostane mesta, dopuna dodaje i niže ocenjene pre njihovog zuma, istim redosledom.
 
+Kad nema mesta za sve ikonice, manje važan spomenik čeka veći zum. Od zuma 10 spomenik sa ocenom 9 i više ne čeka, nego se njegova ikonica pomera u stranu, do 48 piksela na računaru i 80 na telefonu; ako ni tu nema mesta, i on čeka. Stanica ture i označen spomenik ostaju na svom mestu. Spomenik iz celine se ne pomera, jer ga već predstavlja njena ikonica.
+
+Spomenik sa poljem `celina` izdaleka predstavlja ikonica celine, sa brojem spomenika koje zamenjuje. Celina na mapi preuzima zum i redosled svog najvažnijeg spomenika, pa se vidi odakle bi se video i on; ocena u podacima ostaje njena.
+
+Spomenik može da dobije svoju ikonicu čim je na ekranu bar 40 piksela od celine, ako to dozvoljavaju njegova ocena i mesto na mapi, a najkasnije na zumu 15. Mali park se tako otvara na zumu 15, a veliki, poput Šumarica, od zuma 13. Izabran ili označen spomenik, stanica ture i rezultat pretrage vide se uvek, a spomenici celine koju filter isključi prikazuju se kao i ostali.
+
 Na primer, očuvana bista na tačnom mestu sa slikom i godinom dobija 1 + 5 = 6 i vidi se od zuma 11. Oštećen spomenik sa stranom na Spomenik Database, na tačnom mestu, sa slikom i opisom, dobija 7 + 5 = 12 i vidi se od zuma 8.
 
 Doživljaj obilaska i prilaz nisu u podacima, pa ih algoritam ne procenjuje. Od ručno unetih podataka na ocenu utiču oznaka `istaknut`, oznaka `vrediSpolja` za zatvorena mesta i spisak poznatih autora.

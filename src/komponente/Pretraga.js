@@ -2,7 +2,7 @@
 import Filteri from './Filteri.js'
 import {mapa} from '../klase/mapa.js'
 import {naziviIzOpisa, normalizuj, postYu} from '../utils/helpers.js'
-import {t, domaciNazivDrzave} from '../utils/jezik.js'
+import {t, domaciNazivDrzave, naziviVrste} from '../utils/jezik.js'
 import {dajNaziv, dajRutu} from '../utils/ruta.js'
 
 const style = document.createElement('style')
@@ -149,13 +149,17 @@ const polja = ['mesto', 'autor', 'godina', 'drzava']
 const odlaganjePretrage = 250
 const najmanjeSlova = 2
 
-const praviTekst = spomenik => normalizuj([
-  ...polja.map(polje => spomenik[polje] || ''),
-  spomenik.naziv || '',
-  spomenik.nazivEn || '',
-  ...naziviIzOpisa(spomenik),
-  domaciNazivDrzave(spomenik.drzava),
-].join(' '))
+// vrsta stoji ispred naziva da bi se našla i fraza „spomen-ploča palim borcima“, jer je skraćeni nazivi nemaju
+const praviTekst = spomenik => {
+  const vrsta = naziviVrste(spomenik.vrsta)
+  return normalizuj([
+    ...polja.map(polje => spomenik[polje] || ''),
+    vrsta.sh, spomenik.naziv || '',
+    vrsta.en, spomenik.nazivEn || '',
+    ...naziviIzOpisa(spomenik),
+    domaciNazivDrzave(spomenik.drzava),
+  ].join(' '))
+}
 
 export default class Pretraga extends HTMLElement {
   /**

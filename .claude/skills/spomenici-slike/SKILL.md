@@ -17,7 +17,7 @@ Commons i Flickr idu preko dve alatke, ne preko novih skripti. Obe pune isti `sk
 4. **Novi:** `slobodne_slike.py novi <skup.json>` ispisuje slike koje ne liče ni na jedan zapis sa mape, spiska bez lokacije ili arhive. Tu su i biste koje imamo bez slike, jer naziv fajla često ima samo selo i broj, a ime piše na postolju.
 5. **Pregled:** `slobodne_slike.py pregled <skup.json> <folder> "File:…"` pravi `pregled.png`. Pogledaj svaku sliku i uvećaj postolje: natpis potvrđuje ličnost i ispravlja naše ime.
 6. **Licenca sa Flickr-a:** `node alati/flickr.mjs <skup.json> foto <autor>/<id>` čita licencu, datum, opis i tačku. Pokreni samo za izabrane; bez toga ih `upisi` odbija.
-7. **Upis:** `slobodne_slike.py upisi <skup.json> <posao.json>` upisuje sliku, potpis i link, prebacuje zapis sa spiska bez lokacije na mapu i beleži dokaz u `odluke.json`. Zatim [obrada novih slika](../spomenici-provera/SKILL.md#obrada-novih-slika) i [provera vrste](references/pravila-za-fotografije.md#izbor-i-upis).
+7. **Upis:** `slobodne_slike.py upisi <skup.json> <posao.json>` upisuje sliku, potpis i link, prebacuje zapis sa spiska bez lokacije na mapu i beleži dokaz u `odluke.json`. `isecak` se meri na umanjenoj slici od 500 px, koju alatka preuzima, a ne na originalu. Pri zameni postojeće slike (`zameni`) ispravi `ishod` u odluci, jer alatka upisuje da slike nije bilo. Zatim [obrada novih slika](../spomenici-provera/SKILL.md#obrada-novih-slika) i [provera vrste](references/pravila-za-fotografije.md#izbor-i-upis).
 8. **Evidencija:** obrađenu kategoriju ili upit upiši u `data/izvori/evidencija.json`, grupa „Commons i fotografije“.
 
 Nov spomenik sa geotagovane slike dodaje `alati/commons_dodaj.py` (naslovi sa prefiksom `File:`).
@@ -131,7 +131,8 @@ Za `muzej`, `spomen-kuca` i `reljef` slika se retko vodi pod imenom spomenika:
 ## Pauze i greške
 
 - Alatke same prave pauze: Commons 6 s između zahteva i 10 s između pretraga, 3 s između slika i Flickr strana. Ne pokreći dve alatke ka istom serveru istovremeno.
-- Na 401, 403, 429, prijavu ili captcha stani; urađeno je sačuvano. Na 429 nastavi istom komandom posle bar 10 minuta. Odbijanje se ne zaobilazi drugim User-Agentom ili proksijem.
+- Na 401, 403, 429, prijavu ili captcha stani; urađeno je sačuvano. Na 429 nastavi istom komandom posle bar 10 minuta. Drugi 429 istog dana znači kraj rada sa tim serverom: dalje samo uz korisnikovu dozvolu. Odbijanje se ne zaobilazi drugim User-Agentom ili proksijem.
+- Jednokratna skripta poštuje iste pauze kao alatke, a zahtevi se broje zajedno: pretraga, kategorije i slike opterećuju isti server. Pre serije proveri koliko zahteva šalješ i suzi spisak, umesto da redom probaš nazive.
 - „Too busy“ na pretrazi izgleda kao nula pogodaka: proveri polje `error`, pa pređi na `--naslov` ili kategorije.
 - Registar može umesto fotografije poslati jednobojnu sliku; integritet je prijavljuje kao „prazna slika“.
 - Ostala [pravila prema serverima](../spomenici-zetva/SKILL.md#pravila-prema-serverima) važe i ovde.

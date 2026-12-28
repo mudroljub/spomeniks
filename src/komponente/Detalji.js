@@ -1,12 +1,14 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
-import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink, obicanKlik} from '../utils/helpers.js'
+import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, slikeSpomenika, bezbedanLink, obicanKlik, malaSlika} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
 import {prijavaUrl} from '../utils/prijava.js'
 import {clanakSpomenika} from '../utils/clanci.js'
+import {znakVrste} from '../utils/ikonice.js'
+import {poOceni} from '../utils/vaznost.js'
 import UvecanaSlika from './UvecanaSlika.js'
 
 const style = document.createElement('style')
@@ -68,8 +70,14 @@ style.textContent = `
     position: relative;
   }
 
+  .vrsta {
+    color: #666;
+    font-size: 13px;
+    margin: 0;
+  }
+
   h2 {
-    margin: 4px 0 0;
+    margin: 2px 0 0;
   }
 
   #zatvori {
@@ -144,6 +152,44 @@ style.textContent = `
   .podaci a {
     color: inherit;
     text-decoration: none;
+  }
+
+  .podaci .celina {
+    align-items: center;
+    background: #f3efe6;
+    border: 1px solid #ddd6c8;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    line-height: 1.3;
+    margin: 8px 0;
+    padding: 6px 10px 6px 6px;
+  }
+
+  .celina .slicica {
+    border-radius: 6px;
+    flex: none;
+    height: 48px;
+    width: 64px;
+  }
+
+  .celina .opis-celine {
+    flex: 1;
+    font-size: 12px;
+  }
+
+  .celina b {
+    color: var(--boja);
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .celina > svg {
+    color: var(--boja);
+    flex: none;
+    height: 20px;
+    width: 20px;
   }
 
   .opis {
@@ -363,6 +409,57 @@ style.textContent = `
     color: #fff;
   }
 
+  .clanovi {
+    margin-top: 14px;
+  }
+
+  .clanovi h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+
+  .clanovi div {
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px;
+    overflow-x: auto;
+    padding: 3px 16px 6px;
+  }
+
+  .clanovi a {
+    color: #333;
+    flex: none;
+    font-size: 13px;
+    line-height: 1.25;
+    text-decoration: none;
+    width: 92px;
+  }
+
+  .clanovi .slicica {
+    border-radius: 8px;
+    height: 92px;
+    margin-bottom: 4px;
+  }
+
+  .slicica {
+    align-items: center;
+    background: #ece9e1;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .slicica .fotografija {
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+
+  .slicica img:not(.fotografija) {
+    height: auto;
+    max-height: 100%;
+    width: auto;
+  }
+
   .natpis {
     color: #444;
     font-size: 14px;
@@ -459,6 +556,7 @@ const unutarGranica = pomeraj => {
 const ikonicaReda = (crtez, klasa = '') => `<svg class="${klasa}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${crtez}</svg>`
 const kucica = ikonicaReda('<path d="M3.5 11.5 12 4.5l8.5 7M6 9.5V19.5h12V9.5M10 19.5v-5h4v5"/>')
 const osoba = ikonicaReda('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>')
+const strelica = ikonicaReda('<path d="m9 5 7 7-7 7"/>')
 const ciodaSaUpitnikom = ikonicaReda('<path d="M12 22s-7.5-6.4-7.5-12.3a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22Z"/><path d="M9.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M12 14v.01"/>', 'cioda')
 
 /** @type {Record<string, string>} */
@@ -485,6 +583,12 @@ export default class Detalji extends HTMLElement {
 
     this.otvorenU = 0
     this.posvete = {}
+    /** @type {Map<string, any>} */
+    this.stavke = new Map()
+    /** @type {Map<string, import('../../data/tipovi').Spomenik[]>} */
+    this.clanovi = new Map()
+    /** @type {{id: string, skrol: {gore: number, levo: number}} | undefined} */
+    this.napustenaCelina = undefined
 
     this.attachShadow({mode: 'open'})
     this.uvecanaSlika = new UvecanaSlika()
@@ -511,9 +615,29 @@ export default class Detalji extends HTMLElement {
       e.preventDefault()
       mapa.fire('otvoriAutora', {ime: autor.dataset.autor})
     })
+    this.panel.addEventListener('click', e => {
+      const spomenik = /** @type {HTMLElement} */ (e.target).closest('[data-spomenik]')
+      if (!spomenik || !obicanKlik(e)) return
+      e.preventDefault()
+      this.stavke.get(spomenik.dataset.spomenik).marker.otvoriProzor('link')
+    })
+  }
+
+  dajSkrol() {
+    return {gore: this.panel.scrollTop, levo: this.panel.querySelector('.clanovi div')?.scrollLeft ?? 0}
+  }
+
+  vratiSkrol({gore, levo}) {
+    this.panel.scrollTop = gore
+    const red = this.panel.querySelector('.clanovi div')
+    if (red) red.scrollLeft = levo
   }
 
   prikazi(marker, izRute) {
+    const prethodni = this.marker?.spomen
+    if (prethodni && this.clanovi.has(prethodni.id)) this.napustenaCelina = {id: prethodni.id, skrol: this.dajSkrol()}
+    // povratak sa spomenika na njegovu celinu nastavlja red spomenika tamo gde je stao
+    const povratak = prethodni?.celina === marker.spomen.id && this.napustenaCelina?.id === marker.spomen.id
     this.marker = marker
     this.otvorenU = performance.now()
     this.izRute = izRute
@@ -521,7 +645,7 @@ export default class Detalji extends HTMLElement {
     this.iscrtaj()
     this.panel.hidden = false
     this.oznaciCeoOpis()
-    this.panel.scrollTop = 0
+    this.vratiSkrol(povratak ? this.napustenaCelina.skrol : {gore: 0, levo: 0})
     history.replaceState(null, '', `#${encodeURIComponent(marker.spomen.id)}`)
     pokaziNaMapi(marker, this.panel)
   }
@@ -529,14 +653,14 @@ export default class Detalji extends HTMLElement {
   // dopuna podataka ne zatvara opis i natpis koje je korisnik već otvorio
   osvezi() {
     if (!this.marker || this.panel.hidden) return
-    const skrol = this.panel.scrollTop
+    const skrol = this.dajSkrol()
     const opisOtvoren = this.opisOtvoren()
     const natpisOtvoren = Boolean(this.panel.querySelector('.natpis')?.hasAttribute('open'))
     this.iscrtaj()
     this.oznaciCeoOpis()
     this.otvoriOpis(opisOtvoren)
     this.panel.querySelector('.natpis')?.toggleAttribute('open', natpisOtvoren)
-    this.panel.scrollTop = skrol
+    this.vratiSkrol(skrol)
   }
 
   opisOtvoren() {
@@ -556,6 +680,7 @@ export default class Detalji extends HTMLElement {
     this.panel.innerHTML = `
       ${izRute ? `<button id="nazad">‹ ${t('trenutnaRuta')}</button>` : ''}
       <header>
+        <p class="vrsta">${t(spomen.vrsta)}</p>
         <h2>
           <span class="ime">${naziv || escapeHtml(spomen.mesto)}</span>
           ${spomen.stanje ? `<span class="stanje ${upozoriNaStanje(spomen.stanje) ? 'upozorenje' : ''}">${upozoriNaStanje(spomen.stanje) ? '⚠ ' : ''}${naziviStanja[spomen.stanje]}${spomen.stanjeGodina ? ` (${t('podatakIz', spomen.stanjeGodina)})` : ''}</span>` : ''}
@@ -577,6 +702,7 @@ export default class Detalji extends HTMLElement {
             <button data-oznaka="posetio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('posetio')}</button>
           </span>
         </p>
+        ${this.praviClanove(spomen)}
         ${spomen.natpis ? `<details class="natpis"><summary>${t('natpis')}</summary><p>${escapeHtml(tekstNatpisa(spomen) || '')}</p></details>` : ''}
         <p><button id="dopuna">${t('dopuniPodatke')}</button></p>
       </div>
@@ -652,6 +778,45 @@ export default class Detalji extends HTMLElement {
     return `${osoba}${t(autori.length > 1 ? 'autori' : 'grupaAutor')}: ${imena}`
   }
 
+  postaviStavke(stavke) {
+    this.stavke = new Map(stavke.map(stavka => [stavka.spomenik.id, stavka]))
+    this.clanovi = new Map()
+    stavke.forEach(({spomenik}) => {
+      if (!spomenik.celina) return
+      if (!this.clanovi.has(spomenik.celina)) this.clanovi.set(spomenik.celina, [])
+      this.clanovi.get(spomenik.celina).push(spomenik)
+    })
+    this.clanovi.forEach(spomenici => spomenici.sort(poOceni))
+    this.osvezi()
+  }
+
+  linkSpomenika(spomen, sadrzaj, klasa = '') {
+    return `<a href="#${encodeURIComponent(spomen.id)}" data-spomenik="${escapeHtml(spomen.id)}" class="${klasa}">${sadrzaj}</a>`
+  }
+
+  /** @param {Pick<import('../../data/tipovi').Spomenik, 'slika' | 'vrsta'>} spomen */
+  slicicaSpomenika({slika, vrsta}) {
+    return `<span class="slicica">${slika ? `<img class="fotografija" src="${escapeHtml(malaSlika(slika))}" alt="" loading="lazy">` : znakVrste(vrsta)}</span>`
+  }
+
+  /** @param {Pick<import('../../data/tipovi').Spomenik, 'celina'>} spomen */
+  praviCelinu({celina}) {
+    const spomenik = celina && this.stavke.get(celina)?.spomenik
+    if (!spomenik) return ''
+    const naziv = escapeHtml(nazivSpomenika(spomenik) || spomenik.mesto)
+    return this.linkSpomenika(spomenik, `${this.slicicaSpomenika(spomenik)}<span class="opis-celine">${t('deoCeline')} <b>${naziv}</b></span>${strelica}`, 'celina')
+  }
+
+  /** @param {Pick<import('../../data/tipovi').Spomenik, 'id'>} spomen */
+  praviClanove({id}) {
+    const spomenici = this.clanovi.get(id)
+    if (!spomenici) return ''
+    const kartice = spomenici.map(spomenik => this.linkSpomenika(spomenik, `
+      ${this.slicicaSpomenika(spomenik)}
+      ${escapeHtml(nazivSpomenika(spomenik))}`))
+    return `<section class="clanovi"><h3>${t('uCelini')} · ${spomenici.length}</h3><div>${kartice.join('')}</div></section>`
+  }
+
   postaviPosvete(posvete) {
     this.posvete = posvete
     this.osveziPodatke()
@@ -675,7 +840,7 @@ export default class Detalji extends HTMLElement {
   }
 
   redoviPodataka(spomen) {
-    return [this.praviPolozaj(spomen), this.praviAutore(spomen), this.praviPosvetu(spomen), this.praviOpis(spomen)].filter(Boolean)
+    return [this.praviPolozaj(spomen), this.praviCelinu(spomen), this.praviAutore(spomen), this.praviPosvetu(spomen), this.praviOpis(spomen)].filter(Boolean)
   }
 
   osveziPodatke() {

@@ -56,13 +56,14 @@ const slikaZnaka = (izgled, razmera, stil) => {
   return `<img src="${izgled.slika}" width="${sirina}" height="${visina}" alt="" style="${stil}">`
 }
 
-export const ikonicaSaOznakama = ({slika, sirina, visina}, razmera, {priblizno = false, oznaka = null}) => {
+export const ikonicaSaOznakama = ({slika, sirina, visina}, razmera, {priblizno = false, oznaka = null, broj = 0}) => {
   const px = vrednost => Math.round(vrednost * razmera)
   const osnova = velicinaZnacke(razmera)
   const znacka = oznaka && Math.round(osnova * znackeOznaka[oznaka].velicina)
   return slikaZnaka({slika, sirina, visina}, razmera, 'display: block')
     + (priblizno ? `<img class="oznaka-priblizno" src="${pribliznaOznaka}" width="8" height="12" alt="" style="position: absolute; left: ${Math.max(0, px(senka.levo + sirina / 2) - 4)}px; top: ${Math.max(0, px(visina / 2) - 3)}px">` : '')
     + (oznaka ? `<img class="znacka-oznake" src="${znackeOznaka[oznaka].slika}" width="${znacka}" height="${znacka}" alt="" style="position: absolute; left: ${px(senka.levo + sirina / 2) - Math.round(znacka / 2)}px; top: ${Math.max(0, px(visina) - Math.round(osnova * 0.75 + znacka / 2))}px">` : '')
+    + (broj ? `<span class="broj-u-celini" style="left: ${px(senka.levo + sirina) - 6}px">${broj}</span>` : '')
 }
 
 export const znak = ({slika, sirina, visina}, visinaZnaka, {priblizno = false, oznaka = null} = {}) => {

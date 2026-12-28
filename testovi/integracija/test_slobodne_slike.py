@@ -16,7 +16,7 @@ import slobodne_slike
 TACKA = {'lat': 44.0, 'lng': 20.0}
 
 
-def ocena(mesto='Gornji Milanovac', opis='', tacka=None, naziv='Bista Milana Blagojevića', **dodatno):
+def ocena(mesto='Gornji Milanovac', opis='', tacka=None, naziv='Milan Blagojević', **dodatno):
     zapis = {'naziv': naziv, 'mesto': mesto, 'koordinate': TACKA, **dodatno}
     f = {'tacka': tacka} if tacka else {}
     return slobodne_slike.oceni(slobodne_slike.obelezja(zapis), f, slobodne_slike.reci(opis))
@@ -34,6 +34,7 @@ class SlobodneSlikeTest(unittest.TestCase):
         blizu, daleko = [44.0005, 20.0], [44.01, 20.0]
         ime = 'Milan Blagojević'
         self.assertEqual(ocena(opis=ime + ', Gornji Milanovac'), 3)
+        self.assertEqual(ocena(opis='Bista Milana Blagojevića, Gornji Milanovac'), 3)
         self.assertEqual(ocena(opis=ime, tacka=blizu), 2)
         self.assertEqual(ocena(opis=ime, tacka=daleko), 1)
         self.assertEqual(ocena(opis='Pogled na reku', tacka=blizu), 1)

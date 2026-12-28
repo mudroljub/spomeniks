@@ -36,6 +36,9 @@ export interface Spomenik {
   mesto: string
   /** konkretan opis položaja ili adresa (npr. „Ispred osnovne škole“), na jeziku izvora; u prozoru spomenika samo uz `priblizno` */
   polozaj?: string
+  /** `id` parka, groblja ili druge celine u kojoj spomenik stoji; celina je zaseban zapis na mapi i sama nema ovo polje.
+   * Izdaleka se vidi samo celina, sa brojem svojih spomenika i važnošću najvažnijeg među njima. */
+  celina?: string
   /** domaći naziv, na jeziku i pismu države; bez poznatog imena samo vrsta („Spomenik“, „Spomen-ploča“) */
   naziv: string
   /** engleski naziv, samo kad se razlikuje od domaćeg; aplikacija ga preuzima samo na engleskom */
@@ -143,7 +146,7 @@ export interface Kandidat extends Koordinate {
  * kad stavka pređe na mapu, pa ga koriste veze iz knjiga (`cilj`) i izveštaja (`radniId`).
  * `slika` je kopija u "slike/bez-lokacije/<ime>.webp" (400 px, uz `slikaPotpis` i `slikaOdnos`); pri prebacivanju u bazu prelazi u slike/spomenici/<id>.webp.
  * Izuzetak: u 54 starije stavke `slika` je ime fajla na Vikipediji, koji treba preuzeti. */
-export interface SpomenikBezLokacije extends Omit<Spomenik, 'koordinate' | 'bezLokacije'> {
+export interface SpomenikBezLokacije extends Omit<Spomenik, 'koordinate' | 'bezLokacije' | 'celina'> {
   /** centar naselja iz polja `mesto`, u opštini iz izvora, a bez njega na OSM-u sedište opštine; uz filter „Bez lokacije i slike“ spomenik se tu prikazuje na mapi */
   naselje: Koordinate
   /** moguće, nepotvrđene lokacije */

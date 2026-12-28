@@ -5,7 +5,7 @@ Kao modul:
     z = Zapisi()
     z.blizu(45.81, 15.98, 3000)            # [(udaljenost u m, zapis)], najbliži prvi; samo zapisi sa tačkom
     z.mesto('Čačak', 'Serbia')            # zapisi istog mesta (bez dela grada u zagradi), iz oba spiska
-    z.slicni('Bista Ive Lole Ribara', z.blizu(44.8, 20.4, 5000))  # isti, ali samo sa zajedničkom osnovom reči
+    z.slicni('Ivo Lola Ribar', z.blizu(44.8, 20.4, 5000))  # isti, ali samo sa zajedničkom osnovom reči
 Iz komandne linije:
     python -I alati/pretraga.py blizu <lat> <lng> [metara]
     python -I alati/pretraga.py mesto <naziv mesta> [država]

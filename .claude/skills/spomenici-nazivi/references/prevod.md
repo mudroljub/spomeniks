@@ -9,20 +9,20 @@ Izlaz: JSON objekat `{"engleski opis": "domaći naziv"}`, sa tačno istim ključ
 
 - Srpskohrvatski (bosanski) latinicom, **ijekavica** („mjesto“, „strijeljanje“, „svjetski“, „djeca“, „spomen-obilježje“).
 - **Doslovan prevod.** Ništa se ne dodaje, ne tumači i ne izmišlja. Kad je engleski nejasan ili dvosmislen, prevedi najdoslovnije i stavi ključ i u niz `"nesigurno"` (vidi dole).
-- Vlastita imena (osobe, mesta, jedinice, preduzeća) se ne prevode, ali se **menjaju po padežima** („Plaque to commemorate Ivo Lola Ribar“ → „Spomen-ploča Ivi Loli Ribaru“).
+- Vlastita imena (osobe, mesta, jedinice, preduzeća) se ne prevode, ali se **menjaju po padežima** („Plaque to commemorate Ivo Lola Ribar“ → „Ivi Loli Ribaru“).
 - Naziv počinje velikim slovom, bez tačke na kraju.
 
 ## Ustaljeni prevodi (obavezni)
 
 | Engleski | Domaći |
 |---|---|
-| Plaque to commemorate X | Spomen-ploča + X u dativu („Spomen-ploča palim borcima“), ili „Spomen-ploča na mjestu …“ / „Spomen-ploča boravku …“ kad to engleski kaže |
-| Plaque to mark X | Spomen-ploča koja obilježava X → piši kratko: „Spomen-ploča na mjestu X“ ili „Spomen-ploča X“ u dativu |
+| Plaque to commemorate X | bez vrste: ljudi u dativu („Palim borcima“), događaji i mesta u nominativu („Boravak …“, „Mjesto strijeljanja …“) |
+| Plaque to mark X | isto kao gore: „Formiranje …“, „Rodno mjesto …“ |
 | Monument to X / Monument to commemorate X | Spomenik + X u dativu |
 | Monument at site of X | Spomenik na mjestu X |
-| Bust of X | Bista + X u genitivu („Bista Ive Lole Ribara“); više osoba: „Biste A i B“ |
+| Bust of X | samo ime u nominativu („Ivo Lola Ribar“); više osoba: „A i B“ |
 | Statue of X | Statua + genitiv |
-| Fountain to commemorate X / Memorial fountain | Spomen-česma + dativ / Spomen-česma |
+| Fountain to commemorate X / Memorial fountain | bez vrste, kao ploče („Palim borcima“) / Spomen-česma |
 | Memorial ossuary (of X) / Ossuary | Spomen-kosturnica (X u genitivu) / Kosturnica |
 | Collective / Communal grave | Zajednička grobnica |
 | Mass grave | Masovna grobnica |
@@ -33,7 +33,7 @@ Izlaz: JSON objekat `{"engleski opis": "domaći naziv"}`, sa tačno istim ključ
 | Museum of X | Muzej + genitiv |
 | fallen fighters | palim borcima (dativ), palih boraca (genitiv) |
 | Victims of Fascist Terror | žrtvama fašističkog terora (dativ), žrtava fašističkog terora (genitiv) |
-| NH (narodni heroj) | narodni heroj, u padežu („Spomenik narodnom heroju Ivi Loli Ribaru“, „Bista narodnog heroja …“ — **kod bista izostavi „NH“**: „Bista Ive Lole Ribara“) |
+| NH (narodni heroj) | narodni heroj, u padežu („Spomenik narodnom heroju Ivi Loli Ribaru“, kod bista se izostavlja: „Ivo Lola Ribar“) |
 | the NOB / the NOR | NOB bez nastavka; NOR-u (dativ), NOR-a (genitiv) — ostale muške skraćenice se menjaju sa crticom |
 | the Uprising | ustanak („Spomenik ustanku“) |
 | People's Liberation Committee | narodnooslobodilački odbor |
@@ -41,7 +41,7 @@ Izlaz: JSON objekat `{"engleski opis": "domaći naziv"}`, sa tačno istim ključ
 | Brigade, Division, Detachment, Battalion, Corps | brigada, divizija, odred, bataljon, korpus („I krajiška brigada“, „Prva proleterska brigada“ — piši redni broj kako je u engleskom: „I“ ostaje „I“, „1st“ → „Prva“) |
 | Krajinan | krajiški |
 | execution / executed | strijeljanje / strijeljani |
-| residence / stay of | boravak („Spomen-ploča boravku Josipa Broza Tita“) |
+| residence / stay of | boravak („Boravak Josipa Broza Tita“) |
 | founding / formation of | osnivanje / formiranje |
 | SKOJ, USAOJ, AFŽ, AVNOJ, ZAVNOBiH (muški rod) | menjaju se sa crticom („SKOJ-a“, „AVNOJ-u“) |
 | KPJ, KPH, NOV, NOVJ, JNA (ženski rod) | ne menjaju se („članovima KPJ“, „borcima NOV“) |

@@ -48,6 +48,15 @@ test('tura bira dostupna mesta, uključujući ruševine i zatvorena mesta koja v
   assert.deepEqual(ids(izaberiStanice(rows, oblast, nivoiVaznosti)), ['bolnica', 'ostecen', 'rusevina'])
 })
 
+test('celina i njeni spomenici su jedna stanica, koju predstavlja najvažniji među izabranima', () => {
+  const rows = [spomenik('park', 'spomen-park'), spomenik('statua', 'statua', {celina: 'park'}),
+    spomenik('bista', 'bista', {celina: 'park'}), spomenik('sama', 'bista')]
+  assert.deepEqual(ids(izaberiStanice(rows, oblast, nivoiVaznosti)), ['park', 'sama'])
+  assert.deepEqual(ids(izaberiStanice(rows, oblast, ['bista'])), ['bista', 'sama'])
+  const cuven = spomenik('cuven', 'spomenik', {celina: 'park', istaknut: true})
+  assert.deepEqual(ids(izaberiStanice([...rows, cuven], oblast, nivoiVaznosti)), ['cuven', 'sama'])
+})
+
 test('velika tura sa stalnim izborom ima samo istaknute spomenike, bez obzira na izabrane vrste', () => {
   const rows = [spomenik('istaknut', 'spomenik', {istaknut: true}), spomenik('statua', 'statua'), spomenik('ploca', 'spomen-ploca')]
   const defs = [{id: 'drzava', naziv: {sh: 'Država u NOB', en: 'Country'}, oblast, prag: 'istaknut'}]

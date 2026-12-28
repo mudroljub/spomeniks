@@ -2,7 +2,7 @@ import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from red import BELESKE, EVIDENCIJA_IZVORA, SLUCAJEVI, STATUSI
 from bodovanje import oceni
-from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, u_istaknutima, ucitaj_arhivu, ucitaj_mapu
+from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, ucitaj_arhivu, ucitaj_mapu, vidljivi_na_pocetku
 sys.stdout.reconfigure(encoding='utf-8')
 istaknuti, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
 d = istaknuti + ostali
@@ -267,7 +267,7 @@ CELINE_NA_ISTOM_MESTU = [
     # bista i dve ploče u direkciji Željeznica FBiH, odluke.json#sarajevo-poznate-adrese-2026-12-28
     ('sarajevo-trg-oslobodjenja-bista-ivana-krndelja', 'sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim', 'sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim-2'),
     ('sarajevo-trg-oslobodjenja-bista-vladimira-valtera', 'sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he-2', 'sarajevo-trg-oslobodjenja-spomen-ploca-radnickom-s'),
-    ('sarajevo-trg-oslobodjenja-reljef-radu-republickog', 'sarajevo-trg-oslobodjenja-reljef-titove-pecine-drv'),
+    ('sarajevo-trg-oslobodjenja-bista-mije-kerosevica-guje', 'sarajevo-trg-oslobodjenja-reljef-radu-republickog', 'sarajevo-trg-oslobodjenja-reljef-titove-pecine-drv'),
     ('podnovlje-spomen-ploca-formiranju-prvog-narodnoosl', 'podnovlje-spomen-ploca-ustanku'),
     ('drvar-barake-pozadinskih-bataljona', 'drvar-kompleks-muzeja-25-maj', 'drvar-spomen-ploca-boravku-vrhovnog-staba', 'drvar-spomen-ploca-osnivanju-ozn-e', 'drvar-spomen-ploca-palim-borcima'),
     ('donje-medjuvodje-spomen-ploca-sastanku-kpj-u-april', 'medjuvodje-spomen-ploca-osnivanju-prve-partijske-o'),
@@ -535,6 +535,15 @@ CELINE_NA_ISTOM_MESTU = [
     ('dobrljin-partizansko-groblje', 'dobrljin-spomenik-palim-borcima-i-zrtvama-fasistic'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
+# spomenik ili bista koji stoje uz niz bista, a nisu deo te celine
+UZ_CELINU = {'rovinj': 'rovinj-biste-pina-budicina-i-mattea-benussija', 'pula-istrian-uprising': 'pula-biste-narodnih-heroja',
+             'gevgelija-bista-na-vaso-karajanov': 'gevgelija-biste-narodnih-heroja',
+             'konec': 'zagorje-doprsni-kipi-herojev',
+             'metlika-spomenik-nob': 'metlika-doprsni-kipi-narodnih-herojev',
+             'gornje-grgure-spomen-cesma': 'gornje-grgure-biste-narodnih-heroja-i-boraca',
+             'ilirska-bistrica-spomenik-tretji-prekomorski-briga': 'ilirska-bistrica-kipa-pehacka-in-benigarja',
+             'nova-gorica-bebler': 'nova-gorica-kipi-poveljnikov-bataljona-gregorcic',
+             'banja-luka-spomenik-palim-borcima': 'banja-luka-biste-heroja'}
 cir = re.compile('[Ѐ-ӿ]')
 
 
@@ -571,6 +580,7 @@ def poredjenje_u_redu(s):
 
 
 ids = collections.Counter(s.get('id') for s in d)
+celina_od = {s.get('id'): s.get('celina') for s in d}
 for i, n in ids.items():
     if n > 1: greske['isti id'].append(i)
 for s in d:
@@ -603,6 +613,7 @@ for s in d:
     if s.get('googleCid') and not re.fullmatch(r'\d+', str(s['googleCid'])): greske['los googleCid'].append((i, s['googleCid']))
     if s.get('godina') and not re.fullmatch(r'\d{4}(\s*[-–/]\s*\d{2,4})?|(pre|posle|oko) \d{4}|\d{3}0-ih', str(s['godina'])): greske['cudna godina'].append((i, s['godina']))
     if BELESKA_U_POLOZAJU.search(s.get('polozaj', '')): greske['položaj nije za putnika (beleska iz izvora)'].append((i, s['polozaj']))
+    if 'celina' in s and (s['celina'] not in ids or s['celina'] == i or celina_od[s['celina']]): greske['celina: nema je na mapi ili je i sama deo celine'].append((i, s['celina']))
     if 'priblizno' in s and s['priblizno'] is not True: greske['priblizno nije true'].append((i, s['priblizno']))
     if 'nazivEn' in s and (not isinstance(s['nazivEn'], str) or not s['nazivEn'] or s['nazivEn'] == s.get('naziv')):
         greske['los engleski naziv'].append((i, s['nazivEn']))
@@ -784,15 +795,19 @@ for put in sorted(f for f in os.listdir('data/provere') if f.endswith('.json')):
             greske['izvestaj: radniId bez cilja'].append((put, o['radniId']))
         if 'prebacenoNaMapu' in o and o['prebacenoNaMapu'] not in svi_ids:
             greske['izvestaj: prebaceno na nepostojeci id'].append((put, o['prebacenoNaMapu']))
-# aplikacija prvo ucitava istaknute (vidljive na pocetnom zumu 7, tacne lokacije), pa ostale; zapis mora biti u pravom fajlu
+# aplikacija prvo ucitava ono sto se vidi na pocetnom zumu, pa ostale; zapis mora biti u pravom fajlu
+na_pocetku = vidljivi_na_pocetku([s for s in d if s.get('id')])
 for s in istaknuti:
-    if not u_istaknutima(s): greske['u istaknutim, a pripada ostalima (sacuvaj_bazu)'].append(s.get('id'))
+    if s.get('id') not in na_pocetku: greske['u istaknutim, a pripada ostalima (sacuvaj_bazu)'].append(s.get('id'))
 for s in ostali:
-    if u_istaknutima(s): greske['u ostalima, a pripada istaknutim (sacuvaj_bazu)'].append(s.get('id'))
+    if s.get('id') in na_pocetku: greske['u ostalima, a pripada istaknutim (sacuvaj_bazu)'].append(s.get('id'))
 for k, v in greske.items():
     if v: print(f'{k}: {len(v)}', v[:8])
 print('spomenika', len(d))
-novi_bliski = [par for par in greske['manje od 30 m'] if frozenset(par[:2]) not in POZNATI_BLISKI_PAROVI]
+# spomenici iste celine, i ona sama, provereno su različiti predmeti na istom mestu
+novi_bliski = [par for par in greske['manje od 30 m'] if frozenset(par[:2]) not in POZNATI_BLISKI_PAROVI
+               and (celina_od[par[0]] or par[0]) != (celina_od[par[1]] or par[1])
+               and not {(par[0], celina_od[par[1]]), (par[1], celina_od[par[0]])} & UZ_CELINU.items()]
 if novi_bliski:
     print(f'novi parovi manje od 30 m: {len(novi_bliski)}', novi_bliski[:8])
 otisak_ispravan = True
