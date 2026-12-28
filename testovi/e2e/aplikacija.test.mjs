@@ -458,7 +458,7 @@ test('spomenik koji se jednom pojavi ne nestaje kad se mapa približi', async ()
     const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
     const nestali = []
     // kod ovih približnih se pri uvećanju pojavi tačan sused, pa im oduzme mesto
-    const priblizni = ['postira-bista-vladimira-nazora', 'jalovik-bista-dragoljuba-jovicica-u-rodnom-mestu', 'josanica-bista-jovana-serbanovica', 'visnjevac-bista-ilije-lubarde']
+    const priblizni = ['postira-bista-vladimira-nazora', 'jalovik-bista-dragoljuba-jovicica-u-rodnom-mestu', 'josanica-bista-jovana-serbanovica']
     const mesta = sve.filter(m => priblizni.includes(m.spomen.id)).map(m => m.dajPoziciju())
     ;[[44.879, 18.797], [44.81, 20.46], [41.99, 21.43], ...mesta].forEach(mesto => {
       let ranije = []
@@ -1097,7 +1097,7 @@ test('prijava otvara pripremljen mejl, a dopuna uključuje postojeći spomenik',
   const dopuna = new URL(await izvrsi(`import('./src/utils/prijava.js').then(m => m.prijavaUrl(document.querySelector('detalji-spomenika').marker.spomen))`))
   assert.equal(dopuna.pathname, link.pathname)
   assert.match(dopuna.searchParams.get('subject'), /Dopuna podataka:.*Masle/)
-  assert.match(dopuna.searchParams.get('body'), /https:\/\/www.google.com\/maps\?q=\d/)
+  assert.match(dopuna.searchParams.get('body'), /spomeniks\/#banja-luka-maslesa\r\n/)
 })
 
 test('približna lokacija ima upitnik preko ikonice i istu oznaku u legendi', async () => {

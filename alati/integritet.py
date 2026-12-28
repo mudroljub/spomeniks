@@ -214,6 +214,11 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # biste u istom parku kao spomenik, odluke.json#biste-priblizne-slike-2026-12-28
+    ['poljna-bista-petra-djorica', 'poljna-bista-dusana-stanojevica', 'poljna-bista-branka-brkica', 'poljna-bista-radise-stanojevica', 'poljna-spomenik-palim-borcima-i-zrtvama-fasisticko'],
+    ('dupljaja-bista-dejana-brankova', 'dupljaja-spomenik-nob'),
+    # bista pored spomenika u dvorištu škole, odluke.json#belica-spomen-park-prijava-2026-12-28
+    ('belica-spomen-park', 'belica-bista-rade-miljkovic'),
     # bista u parku pored spomenika, odluke.json#biste-van-bih-slike-2026-12-28
     ('risan', 'risan-bista-nikole-djurkovica-i-save-ilica'),
     # odluke.json#lociranje-po-fotografijama-i-ustanovama-2026-12-26

@@ -1,6 +1,6 @@
 ---
 name: spomenici-zetva
-description: Dobavljanje podataka za projekat Spomenici iz spoljnih izvora — novi spomenici, lokacije, fotografije, autori, godine i posvete sa Google mapa, Commons-a, OSM-a (Overpass, Nominatim), Vikipedije i Wikidate, registara i sajtova. Pravila prema serverima, postupci koji rade, pregled fotografija i obuhvat (samo NOB i Drugi svetski rat). Koristi ga uvek kad korisnik pošalje link ili članak o spomeniku, traži „dodaj“, „nađi sliku“, „nađi lokaciju“, „dopuni“, „posvećen je…“, traži duplikate ili ispravku podataka, ili kad prolaziš kroz `data/van-mape/bez_lokacije.json` ili neki spisak spomenika.
+description: Dobavljanje podataka za projekat Spomenici iz spoljnih izvora — novi spomenici, lokacije, fotografije, autori, godine i posvete sa Google mapa, Commons-a, OSM-a (Overpass, Nominatim), Vikipedije i Wikidate, registara i sajtova. Pravila prema serverima, postupci koji rade, pregled fotografija i obuhvat (samo NOB i Drugi svetski rat). Koristi ga uvek kad korisnik pošalje link ili članak o spomeniku, prosledi mejl čitaoca („Dopuna podataka: …“, „Dodaj spomenik“), traži „dodaj“, „nađi sliku“, „nađi lokaciju“, „dopuni“, „posvećen je…“, traži duplikate ili ispravku podataka, ili kad prolaziš kroz `data/van-mape/bez_lokacije.json` ili neki spisak spomenika.
 ---
 
 # Žetva podataka
@@ -53,6 +53,24 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, a sporne identitete
   - posle greške probaj ponovo samo jednom.
   - kad oba ne rade, za pojedinačna sela uzmi mali isečak sa zvaničnog API-ja (`api.openstreetmap.org/api/0.6/map?bbox=`, oko 1–2 km, jedan po jedan) i iz njega izdvoji groblja, škole i spomenike; nije za cele oblasti.
 - **Nominatim:** najviše jedan zahtev u sekundi. Upit sa ćirilicom ili slovima č, ć, š, ž, đ šalji iz Pythona (`urllib.parse.urlencode`), ne kao argument za `curl` u Git Bash-u: tamo se slova pretvore u upitnike, pa prazan odgovor lažno znači „nije nađeno“. Dobar je za ulicu, trg ili selo, ali tačka trga nije tačka spomenika.
+
+## Prijave čitalaca
+
+Radni tok bez AI (korisnik, 2026-12-28): korisnik u Gmailu na mejlu izabere „Preuzmi poruku“ i pokrene `npm run prijave`. [Alat](../../../alati/prijave.py) sam nađe `.eml` u Downloads, prepozna spomenik po linku i posle potvrde upiše fotografiju i polja „Natpis“, „Godina podizanja“ i „Autor spomenika“ iz mejla, bez sečenja slike i prekucavanja. Mejl ima link na spomenik i uvek sva polja, prazna, jer i podatak koji već imamo može biti pogrešan. Popunjeno polje ili nova slika zamenjuju naš podatak, jer čovek na terenu ima bolji uvid (korisnik, 2026-12-28); alat pokaže staro i novo, pita jednom, a staru vrednost čuva u evidenciji odluka. Tekst iz „Ostalo“ samo ispiše. Oznake polja čita iz `src/utils/jezik.js`, pa se menjaju samo tamo. Alat ne upisuje opis, naziv, vrstu, tačku ni spomenike bez lokacije.
+
+Kad korisnik umesto toga nalepi mejl čitaoca ili pošalje `.eml`, to je nalog agentu za upis, bez dodatnog pitanja. Mejl sastavlja `src/utils/prijava.js`:
+
+- **„Dopuna podataka: <naziv>“** („Monument update“) dolazi sa dugmeta u prozoru spomenika, pa zapis već postoji: ID je u linku `spomeniks/#<id>`. Mejl iz starijeg izdanja umesto toga ima Google link sa koordinatama prepisanim iz našeg zapisa: po njima nađi zapis, ali to nije nov podatak o lokaciji; to je tek link koji čitalac sam doda.
+- **„Dodaj spomenik“** („Add a monument“) je nov predlog: prvo proveri blizinu i naziv u svim spiskovima, pa obuhvat.
+
+Postupak agenta za dopunu:
+
+1. Pogledaj fotografiju i uvećaj natpis. Imena, godine i tekst uporedi sa porukom; kad se razlikuju, važi ono što se jasno vidi na ploči, a zaklonjeno se dopunjuje iz poruke.
+2. Pročitaj postojeći zapis, njegov izvor i susedne spomenike u istom mestu, da fotografija ne ode pogrešnom.
+3. Dopuni sve što prijava daje: sliku, `natpis`, `opis` na oba jezika, `polozaj`, konkretniji `naziv` i `nazivEn` umesto opšteg, a tačku samo iz novog linka čitaoca. Proveri i `vrsta` prema slici.
+4. Potpis slike je „Ime Prezime, fotografija iz korisničke prijave“, bez mejl adrese pošiljaoca bilo gde u projektu.
+5. U `data/provere/odluke.json` dodaj odluku sa starim i novim vrednostima, SHA-256 fotografije i granicama: šta je poznato samo iz prijave, a šta se ne vidi na slici.
+6. Obradi sliku i proveri podatke po [skilu provere](../spomenici-provera/SKILL.md#obrada-novih-slika).
 
 ## Postupci koji rade
 

@@ -18,20 +18,29 @@ test('nova prijava ima prazna polja za naziv i lokaciju', () => {
   assert.equal(adresa, `mailto:${mejl()}`)
   assert.equal(naslov, 'Dodaj spomenik')
   assert.match(poruka, /^Naziv spomenika \(obavezno\): \r\nLokacija — link iz mape \(obavezno\): \r\n/)
+  assert.ok(!poruka.includes('Natpis:'))
 })
 
-test('dopuna postojećeg spomenika unapred popunjava naziv i tačku', () => {
-  const {naslov, poruka} = delovi(prijavaUrl({naziv: 'Kameni cvijet', mesto: 'Jasenovac', koordinate: {lat: 45.27, lng: 16.93}}))
+test('dopuna šalje link na spomenik i sva polja prazna, i ona koja imamo', () => {
+  const spomenik = {id: 'jasenovac', naziv: 'Kameni cvijet', mesto: 'Jasenovac', natpis: true, godina: '1966', autor: 'Bogdan Bogdanović', slika: 'slike/spomenici/jasenovac.webp'}
+  const {naslov, poruka} = delovi(prijavaUrl(spomenik))
   assert.equal(naslov, 'Dopuna podataka: Kameni cvijet')
-  assert.ok(poruka.includes('Kameni cvijet'))
-  assert.ok(poruka.includes('https://www.google.com/maps?q=45.27,16.93'))
-  assert.equal(delovi(prijavaUrl({mesto: 'Kozara', koordinate: {lat: 1, lng: 2}})).naslov, 'Dopuna podataka: Kozara')
+  assert.equal(poruka, 'https://mudroljub.github.io/spomeniks/#jasenovac\r\n\r\n'
+    + 'Popuni samo ono što nedostaje ili je pogrešno. Bolju fotografiju dodaj u prilog.\r\n\r\n'
+    + 'Natpis: \r\nGodina podizanja: \r\nAutor spomenika: \r\nOstalo: \r\n')
 })
 
-test('naziv sa ćirilicom i URL znacima ostaje ceo u naslovu i poruci', () => {
+test('dopuna spomenika bez slike traži fotografiju', () => {
+  const {poruka} = delovi(prijavaUrl({id: 'kozara', naziv: 'Kozara'}))
+  assert.ok(poruka.includes('pogrešno. Nemamo fotografiju ovog spomenika, pošalji je u prilogu ako možeš.\r\n'))
+  assert.ok(!poruka.includes('Bolju fotografiju'))
+})
+
+test('dopuna bez naziva ima mesto u naslovu', () => {
+  assert.equal(delovi(prijavaUrl({id: 'kozara', mesto: 'Kozara'})).naslov, 'Dopuna podataka: Kozara')
+})
+
+test('naziv sa ćirilicom i URL znacima ostaje ceo u naslovu', () => {
   const naziv = 'Споменик „Братство & јединство“ #1?'
-  const {naslov, poruka} = delovi(prijavaUrl({naziv, koordinate: {lat: 41.99, lng: 21.43}}))
-  assert.equal(naslov, 'Dopuna podataka: ' + naziv)
-  assert.ok(poruka.startsWith('Naziv spomenika (obavezno): ' + naziv + '\r\n'))
-  assert.ok(poruka.includes('https://www.google.com/maps?q=41.99,21.43'))
+  assert.equal(delovi(prijavaUrl({id: 'a', naziv})).naslov, 'Dopuna podataka: ' + naziv)
 })

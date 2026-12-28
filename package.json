@@ -11,6 +11,7 @@
     "test:integracija": "node testovi/pokreni.mjs integracija",
     "test:e2e": "node testovi/pokreni.mjs e2e",
     "test:sve": "node testovi/pokreni.mjs sve",
+    "prijave": "python -I -B alati/prijave.py",
     "integritet": "python -I -B alati/integritet.py"
   }
 }

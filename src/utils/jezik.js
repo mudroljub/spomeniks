@@ -47,6 +47,13 @@ const tekstovi = {
   prijavaKopirano: {sh: 'Adresa je kopirana.', en: 'Address copied.'},
   prijavaKopirajRucno: {sh: 'Kopiraj adresu ručno', en: 'Copy the address manually'},
   prijavaOpciono: {sh: 'Opciono: fotografija, kategorija, opis i ostali podaci.', en: 'Optional: photo, category, description and other details.'},
+  prijavaNatpis: {sh: 'Natpis', en: 'Inscription'},
+  prijavaGodina: {sh: 'Godina podizanja', en: 'Year built'},
+  prijavaAutor: {sh: 'Autor spomenika', en: 'Monument author'},
+  prijavaOstalo: {sh: 'Ostalo', en: 'Other'},
+  prijavaDopunaUputstvo: {sh: 'Popuni samo ono što nedostaje ili je pogrešno.', en: 'Fill in only what is missing or wrong.'},
+  prijavaBoljaSlika: {sh: 'Bolju fotografiju dodaj u prilog.', en: 'Attach a better photo if you have one.'},
+  prijavaNemaSlike: {sh: 'Nemamo fotografiju ovog spomenika, pošalji je u prilogu ako možeš.', en: 'We have no photo of this monument, please attach one if you can.'},
   prijavaBonus: {sh: 'Bonus: dodaj spomenik na Google mapu', en: 'Bonus: add the monument to Google Maps'},
   prijavaGoogle: {
     sh: 'Ako želiš, dodaj spomenik koji nedostaje na Google mapu, pa pošalji njegov link. Ako već postoji, samo podeli njegovu lokaciju.',
