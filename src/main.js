@@ -83,6 +83,19 @@ const idIzLinka = () => {
   }
 }
 
+// Uz filter „Bez lokacije i slike“ ovi spomenici stoje kod svog naselja; van sveStavke su, da ne uđu u ture.
+/** @type {any[]} */
+let stavkeBezLokacije = []
+const ucitajBezLokacije = () => ucitajDodatak('data/van-mape/bez_lokacije.json', []).then((/** @type {any[]} */ spomenici) => stavkeBezLokacije = spomenici
+  .filter(({naselje}) => naselje)
+  .map(({naselje, ...spomenik}) => praviStavku({...spomenik, koordinate: naselje, priblizno: true, bezLokacije: true})))
+
+const otvoriBezLokacije = async () => {
+  if (!idIzLinka() || turaIzLinka()) return
+  await pretraga.preuzmiBezLokacije()
+  if (otvoriIzLinka(stavkeBezLokacije)) pretraga.ukljuciBezLokacije()
+}
+
 const otvoriIzLinka = stavke => {
   const id = idIzLinka()
   const stavka = id && stavke.find(({spomenik}) => spomenik.id === id)
@@ -204,7 +217,7 @@ nacrtano.then(() => Promise.race([sviSpomenici, otvorenSpomenik])).then(() => {
 })
 addEventListener('hashchange', () => {
   trazenaTura = turaIzLinka()
-  if (!trazenaTura) otvoriIzLinka(sveStavke)
+  if (!trazenaTura) otvoriIzLinka(sveStavke) || (potpuniPodaci && otvoriBezLokacije())
   else if (spremni) osveziRutu()
 })
 ucitajSpomenike('data/spomenici-istaknuti.json')
@@ -213,7 +226,7 @@ ucitajSpomenike('data/spomenici-istaknuti.json')
     sveStavke = prve
     spremni = true
     osveziRutu()
-    pretraga = document.body.appendChild(new Pretraga(prve, render, () => ucitajDodatak('data/van-mape/bez_lokacije.json', [])))
+    pretraga = document.body.appendChild(new Pretraga(prve, render, ucitajBezLokacije))
     const otvoren = otvoriIzLinka(prve)
     requestAnimationFrame(javiPrvoCrtanje)
     posleCrtanja().then(javiCrtanje)
@@ -227,7 +240,7 @@ ucitajSpomenike('data/spomenici-istaknuti.json')
       potpuniPodaci = true
       osveziRutu()
       pretraga.dodaj(nove)
-      if (!otvoren) otvoriIzLinka(nove)
+      if (!otvoren && !otvoriIzLinka(nove)) otvoriBezLokacije()
       document.documentElement.dataset.podaci = 'svi'
     }).finally(() => {
       pretraga.omoguci()

@@ -59,7 +59,7 @@ export function mestoUrl(spomenik) {
   const {koordinate: {lat, lng}, googleCid} = spomenik
   if (googleCid) return `https://maps.google.com/?cid=${googleCid}`
   if (!/android/i.test(navigator.userAgent)) return `https://www.google.com/maps/place/${lat},${lng}`
-  const naziv = encodeURIComponent((nazivSpomenika(spomenik) || spomenik.mesto).replace(/[()]/g, ''))
+  const naziv = encodeURIComponent((!spomenik.bezLokacije && nazivSpomenika(spomenik) || spomenik.mesto).replace(/[()]/g, ''))
   return `geo:${lat},${lng}?q=${lat},${lng}(${naziv})`
 }
 

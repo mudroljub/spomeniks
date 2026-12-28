@@ -420,6 +420,7 @@ const unutarGranica = pomeraj => {
 const ikonicaReda = crtez => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${crtez}</svg>`
 const kucica = ikonicaReda('<path d="M3.5 11.5 12 4.5l8.5 7M6 9.5V19.5h12V9.5M10 19.5v-5h4v5"/>')
 const osoba = ikonicaReda('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>')
+const ciodaSaUpitnikom = ikonicaReda('<path d="M12 22s-7.5-6.4-7.5-12.3a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22Z"/><path d="M9.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M12 14v.01"/>')
 
 export default class Detalji extends HTMLElement {
   constructor() {
@@ -508,7 +509,7 @@ export default class Detalji extends HTMLElement {
         ${this.redoviPodataka(spomen).map(red => `<p class="podaci">${red}</p>`).join('')}
         <p class="akcije">
           <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="glavna ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
-          <button id="ruta"></button>
+          ${spomen.bezLokacije ? '' : '<button id="ruta"></button>'}
         </p>
         ${this.praviSliku(spomen)}
         <p class="poseta">
@@ -530,7 +531,7 @@ export default class Detalji extends HTMLElement {
     this.panel.querySelectorAll('[data-oznaka]').forEach(dugme => dugme.addEventListener('click', () =>
       postaviOznaku(spomen.id, dajOznaku(spomen.id) === dugme.dataset.oznaka ? null : dugme.dataset.oznaka)
     ))
-    this.panel.querySelector('#ruta').addEventListener('click', () =>
+    this.panel.querySelector('#ruta')?.addEventListener('click', () =>
       uRuti(spomen.id) ? ukloniIzRute(spomen.id) : dodajURutu(spomen.id)
     )
     this.osveziOznake()
@@ -609,7 +610,7 @@ export default class Detalji extends HTMLElement {
   // do tačne lokacije vodi mapa, pa opis položaja pomaže samo uz približnu
   praviPolozaj({priblizno, polozaj}) {
     if (!priblizno) return ''
-    return polozaj ? `${escapeHtml(polozaj)} (${t('bezGeolokacije').toLocaleLowerCase()})` : t('bezGeolokacije')
+    return polozaj ? `${escapeHtml(polozaj)} (${t('bezGeolokacije').toLocaleLowerCase()})` : ciodaSaUpitnikom + t('bezGeolokacije')
   }
 
   redoviPodataka(spomen) {
@@ -670,6 +671,7 @@ export default class Detalji extends HTMLElement {
 
   osveziRutu() {
     const dugme = this.panel.querySelector('#ruta')
+    if (!dugme) return
     const dodat = uRuti(this.marker.spomen.id)
     dugme.setAttribute('aria-pressed', String(dodat))
     dugme.textContent = t(dodat ? 'vecURuti' : 'dodajURutu')

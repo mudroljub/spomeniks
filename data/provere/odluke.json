@@ -179070,5 +179070,878 @@
       "glamoc-spomenik-nob-sa-statuom-majke-i-djeteta": "Snimak na Spomenik Database je agencijski (AP/Shutterstock) sa vodenim žigom.",
       "jastrebarsko-spomenik-djeci-logora": "N1 (n1info.hr/english/news/a438915): vidi se samo deo figure, bez glave."
     }
+  },
+  {
+    "odluka": "studenci-kosturnica-vrsta-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Korisnik: ovo je spomen-obeležje. Nema slike ni autora.",
+    "izmene": {
+      "studenci-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "hrvatska-kosturnice-vrsta-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Po odluci korisnika kosturnice i grobnice bez slike i autora vode se kao spomen-obeležja dok se ne dokaže suprotno.",
+    "izmene": {
+      "bijela-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "donji-andrijevci-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "kula-norinska-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "makar-spomen-grobnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "prebukovje-spomen-grobnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "daruvar-spomen-grobnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "kastel-sucurac-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "gorica-svetojanska-vrsta-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Korisnik: nije spomenik, već obeležje.",
+    "izmene": {
+      "gorica-svetojanska-spomenik": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "molat-spomenik-palim-borcima-lociranje-2026-12-28",
+    "datum": "2026-12-28",
+    "dokazi": [
+      "lociranje.json#molat-spomenik-palim-borcima-lociranje-2026-12-28"
+    ],
+    "izmene": [
+      {
+        "id": "molat-spomenik-palim-borcima",
+        "pre": {
+          "koordinate": {
+            "lat": 44.214072,
+            "lng": 14.877913
+          },
+          "priblizno": true,
+          "polozaj": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.213752,
+            "lng": 14.876991
+          },
+          "polozaj": "U malom parku južno od crkve Pohođenja Blažene Djevice Marije",
+          "priblizno": null
+        },
+        "ishod": "precizirano",
+        "izvor": "https://srcelutajuce.com/molat-silba-i-olib-tri-bisera-zadarskog-arhipelaga/"
+      }
+    ]
+  },
+  {
+    "odluka": "pupnat-pula-lokacija-mirogoj-vrsta-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Pupnat pomeren na trg (ostaje približno), Pula tačno locirana, Mirogoj po korisniku spomen-obeležje.",
+    "izvori": [
+      "https://commons.wikimedia.org/wiki/File:Spomenik,_Pupnat_103541.jpg",
+      "https://www.pula.hr/hr/novosti/detail/27414/u-povodu-dana-antifasisticke-borbe-u-puli-polozeni-vijenci-na-spomen-obiljezja/",
+      "https://www.glasistre.hr/pula/2023/01/16/spomen-ploca-palim-borcima-nob-a-izmjestena-blize-centralnom-spomeniku-antifasistickim-borcima-na-gr-840657",
+      "https://geoportal.dgu.hr/"
+    ],
+    "dokaz": {
+      "pula-spomenik-palim-borcima-na-groblju": "Snimak Grada Pule sa polaganja venaca: stub sa grbom stoji uz aleju, na početku niza grobnih niša. Na DGU ortofotu to je prekid između dva niza niša, sa čempresima iza, kao na slici iz Hrženjaka. Glas Istre: centralni spomenik je blizu gornjeg sporednog ulaza.",
+      "pupnat-spomenik": "Poređenje fotografije iz autobusa sa DGU ortofotom 2019–2022."
+    },
+    "izmene": {
+      "pupnat-spomenik": {
+        "pre": {
+          "koordinate": {
+            "lat": 42.95156,
+            "lng": 17.03559
+          }
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 42.951104,
+            "lng": 17.035757
+          }
+        }
+      },
+      "pula-spomenik-palim-borcima-na-groblju": {
+        "pre": {
+          "koordinate": {
+            "lat": 44.88105,
+            "lng": 13.85223
+          },
+          "priblizno": true,
+          "polozaj": "Gradsko groblje Monte Giro"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.880835,
+            "lng": 13.852625
+          },
+          "priblizno": null,
+          "polozaj": "Gradsko groblje Monte Giro, kod gornjeg sporednog ulaza"
+        }
+      },
+      "zagreb-mirogoj-spomenik-kozarackoj-djeci": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "kosturnice-vrsta-svuda-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Pregledane sve kosturnice i grobnice upisane kao spomenik, u svim državama; 11 običnih obeležja prebačeno u spomen-obeležje. Šljivovica ostaje spomenik (wiki: oblikovana celina visoka oko 5 m).",
+    "dokaz": {
+      "grbavci-spomen-kosturnica": "Korisnik: nije spomenik. Wiki: zidani kameni blok visok oko 1,8 m, sa pločom.",
+      "pilica-spomen-kosturnica-palih-boraca": "Bez slike i autora; opis pominje zid sa zvezdom i posvetom.",
+      "brajici-spomen-kosturnica": "Bez slike i autora; wiki: kameni obelisk visok oko 3 m, sa malim reljefom i pločom.",
+      "naljezici-spomen-grobnica": "Bez slike i autora; wiki: kamena ploča visoka oko 1,8 m, sa reljefom borca.",
+      "prkos-lasinjski-spomen-kosturnica": "Slika: zid sa pločom.",
+      "grabovo-spomen-kosturnica": "Slika: niska ploča i nizak zid.",
+      "valpovo-spomen-kosturnica": "Slika: nadgrobna ploča na groblju.",
+      "gornji-milanovac-spomenik-na-zajednickoj-grobnici": "Slika: zidani stub sa pločom.",
+      "gornji-milanovac-spomenik-na-zajednickoj-grobnici-2": "Slika: zidani stub sa pločom.",
+      "lukinic-brdo-spom-enik-poginulim-borcim-a-na-mjes": "Slika: grob na mesnom groblju, bez vidljive skulpture.",
+      "nova-varos-spomen-kosturnica": "Slika: kameni zid sa pločama imena."
+    },
+    "izmene": {
+      "grbavci-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "pilica-spomen-kosturnica-palih-boraca": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "brajici-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "naljezici-spomen-grobnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "prkos-lasinjski-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "grabovo-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "valpovo-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "gornji-milanovac-spomenik-na-zajednickoj-grobnici": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "gornji-milanovac-spomenik-na-zajednickoj-grobnici-2": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "lukinic-brdo-spom-enik-poginulim-borcim-a-na-mjes": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "nova-varos-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "naselja-spomenika-bez-lokacije-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "upisana tačka naselja za 2985 spomenika bez lokacije",
+    "postupak": "Naselje je upareno po imenu sa našim zapisima i OSM-om, u opštini iz izvora; istoimena mesta izabrana su prema strani ili sadržaju izvora.",
+    "nivoOpstine": [
+      "bajramovac-spomenik-prvom-sastanku-oblasnog-komite",
+      "belosevac-bista-zejnela-ajdinija",
+      "bibici-grob-narodnog-heroja-mihajla-bjelakovica",
+      "bibici-spomenik-mihajlu-bjelakovicu",
+      "bjelajske-uvale-spomenik-na-mjestu-partizanske-bol",
+      "bjelajske-uvale-spomenik-zrtvama-fasistickog-teror",
+      "bjelajske-uvale-zajednicka-grobnica-palih-boraca",
+      "blastica-spomenik-na-dimkata-angelov-i-borcite",
+      "borac-spomenik-narodnom-heroju-petru-lekovicu",
+      "braina-obelisk",
+      "brusovac-mountain-spomenik-na-mjestu-staba-iv-bata",
+      "brvna-spomen-obelezje",
+      "bubresko-kosturnica-6-palih-boraca",
+      "bucevci-spomenik-zrtvama-fasistickog-terora",
+      "bunusevce-kameni-beleg",
+      "cardaciste-spomenik-palim-borcima",
+      "cikotska-rijeka-spomen-ploca-xx-romanijskoj-udarno",
+      "cvitkusa-grob-15-boraca-dalmatinske-brigade",
+      "djevojacka-ravan-spomenik-imljanskom-partizanskom",
+      "dol-spomen-ploca-razmjeni-zarobljenika-izmedju-par",
+      "elezovac-spomen-cesma-ustanku",
+      "gatacko-polje-partizansko-groblje-sa-408-sahranjen",
+      "gatacko-polje-spomenik-bitkama-na-gatu-1943-i-1944",
+      "gornja-kukausa-spomen-ploca-zrtvama-fasistickog-te",
+      "grbole-spomenik-palim-1941-1945",
+      "gubasnica-spomen-cesma-na-mjestu-formiranja-prozor",
+      "hrtar-spomen-cesma-partizanskim-borcima-koji-su-po",
+      "ilica-spomenik-formiranju-prve-ustanicke-cete",
+      "jabucar-spomen-obelisk-295-palih-boraca-i-1868-zrt",
+      "jama-spomenik-povjerenistvu-ck-kph-za-slavoniju",
+      "jovici-spomenik-na-mjestu-smrti-narodnog-heroja-ra",
+      "kolesko-spomen-ploca-ustanku-iz-juna-1941-godine",
+      "koricane-spomen-obelezje-na-kozujevu",
+      "koricna-spomenik-zrtvama-fasistickog-terora",
+      "kozlje-spomen-cesma-narodnom-heroju-mihajlu-bjelak",
+      "krivace-spomenik-na-mjestu-strijeljanja-48-zaroblj",
+      "krnjadovac-spomenik-zrtvama-fasistickog-terora",
+      "livace-spomenik-palim-1941-1945",
+      "lukavac-spomen-ploca-drugoj-konferenciji-kpj-za-po",
+      "lukavac-spomen-ploca-na-mjestu-rodjenja-narodnog-h",
+      "macini-dolovi-spomen-grobnica-palih-boraca",
+      "macini-dolovi-spomen-ploca-zrtvama-fasistickog-ter",
+      "manojlovici-spomenik-palim-borcima-i-zrtvama-fasis",
+      "mekota-spomen-ploca-oblasnom-vojnom-komandnom-mjes",
+      "mihajlovici-spomen-cesma-na-mjestu-partizanske-bol",
+      "mijakovicke-poljice-zajednicka-grobnica-palih-bora",
+      "mount-kalin-spomen-ploca-12-zrtvama-fasistickog-te",
+      "mrazovo-spomen-kosturnica",
+      "naselje-bostani-spomen-cesma-na-sokolici-za-secanj",
+      "naselje-bostani-spomenik",
+      "naselje-bostani-spomenik-palim-1941-1945",
+      "osinjski-klenovac-spomen-ploca-borbi-xiv-i-xviii-s",
+      "padaliste-spomen-ploca-partizanskoj-bolnici",
+      "palez-spomen-ploca-na-mjestu-gdje-je-skender-kulen",
+      "partizani-kameni-beleg",
+      "partizani-spomen-kamen",
+      "partizani-spomen-obelezje-na-lazinom-brdu",
+      "petrlas-ploca-palim-borcima",
+      "pljeva-spomen-ploca-78-palim-borcima",
+      "pljeva-zajednicka-grobnica-palih-boraca",
+      "poljice-partizansko-groblje",
+      "ponir-spomen-ploca-odluci-o-pokretanju-ustanka",
+      "posusje-gaj-kosturnica-palih-boraca",
+      "povrsnice-spomenik-na-mjestu-smrti-boraca-drugog-m",
+      "povrsnice-spomenik-palim-borcima-i-majevickog-nop",
+      "previle-spomenik-nob",
+      "prsljani-spomenik-kursu-skoj-a-odrzanom-1940-godin",
+      "radosce-kameni-beleg-na-zbornom-mestu-kopaonickih",
+      "radovan-zdrijelo-spomenik-borbi-izmedju-partizansk",
+      "rapta-spomenik-na-mjestu-smrti-hasana-kikica",
+      "ravno-borje-mjesto-partizanske-bolnice",
+      "razvale-spomen-kosturnica-sa-10-partizanskih-borac",
+      "rsevac-kameni-beleg-na-jagodnji",
+      "s-brdo-spomenik-nob",
+      "sajkovic-spomen-ploca-ustanku",
+      "slap-spomen-ploca-boravku-vrhovnog-staba-i-tita",
+      "smajlovac-spomen-cesma-na-mjestu-formiranja-prve-m",
+      "sokolovac-spomenik-palim-za-bolju-i-srecniju-buduc",
+      "sopalj-spomenik-borbi-na-soplju-i-zrtvama-na-sutin",
+      "stari-gornicet-spomen-cesma-bratstvo-i-edinstvo",
+      "staro-spomenik-braci-tomasevic-marku",
+      "stitare-spomenik-palim-1941-1945",
+      "svetinja-spomenik-partizanskoj-bolnici",
+      "tarbusi-spomen-ploca-palim-borcima",
+      "tastica-gaj-zajednicka-grobnica-oko-250-zrtava-fas",
+      "trijepac-spomenik-palim-borcima",
+      "vardiste-spomen-ploca-31-zrtvi-fasistickog-terora",
+      "vardiste-spomenik-partizanskoj-zasjedi-1941-godine",
+      "vilica-gumno-spomenik-pobjedi-3-marta-1943-godine",
+      "visocnik-spomenik-narodnom-heroju-mihajlu-bjelakov",
+      "vitez-zajednicka-grobnica-palih-boraca-i-zrtava-fa",
+      "vladaje-spomenik-i-zajednicka-grobnica-trinaestori",
+      "vladaje-spomenik-palim-1941-1945",
+      "volujak-spomen-cesma-milanu-vukovicu",
+      "zaselak-brekinje-spomenik-dragisi-ilicu",
+      "zdeni-do-kosturnica-zrtava-fasistickog-terora",
+      "zdeni-do-spomenik-palim-borcima",
+      "zdeni-do-spomenik-pobjedi-partizanskih-snaga-i-uni",
+      "zidovo-spomen-ploca-prvoj-borbi-zenicke-partizansk",
+      "zlatinci-spomenik-na-nob",
+      "zlodo-spomen-ploca-formiranju-trece-srpske-prolete",
+      "zlopolje-spomen-ploca-partizanskoj-bolnici-i-ranje"
+    ],
+    "dilema": "Nepouzdano očitana ili višeznačna mesta: Ivanci (Tovarnik), Mitrovići (Stanari), Grab (Bijelo Polje), Lješnica (Petnjica), Celina (Čelina kod Omiša). Jama (Povjereništvo CK KPH za Slavoniju): mesto nije nađeno, tačka je samo sredina Slavonije na Papuku."
+  },
+  {
+    "odluka": "bez-slike-i-autora-vrsta-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Korisnik odobrio: sedam spomenika bez slike i autora su spomen-obeležja dok se ne dokaže suprotno.",
+    "izmene": {
+      "lokovec-xiv-udarna-brigada-trieste": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "zakojca-spomenik-francetu-bevku": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "kumanovo-spomenik-na-josip-broz-tito": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "trieste-prosecco-monumento-agli-ostaggi-impiccati": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "doberdo-comarie-spomenik-padlim-v-nob": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "duino-aurisina-prepotto-spomenik-padlim": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      },
+      "trieste-trebiciano-spomenik-padlim-partizanom": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "potocani-grob-vrsta-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Korisnik: nije spomenik; grob dvojice boraca, bez slike.",
+    "izmene": {
+      "potocani-grob-2-nepoznata-partizanska-borca": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "ilok-kosturnica-vrsta-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Wiki: kameni blok sa natpisom, visok oko 1,5 m; obično obeležje.",
+    "izmene": {
+      "ilok-spomen-kosturnica": {
+        "pre": {
+          "vrsta": "spomenik"
+        },
+        "posle": {
+          "vrsta": "spomen-obelezje"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "moscenica-bista-ivana-rukavine-2026-12-28",
+    "datum": "2026-12-28",
+    "id": "mostavci-bista-ive-rukavine",
+    "ishod": "mesto i ličnost ispravljeni; tačna tačka nije nađena",
+    "pre": {
+      "mesto": "Moštavci",
+      "naziv": "Bista Ive Rukavine",
+      "posveta": "Ivo Rukavina, narodni heroj"
+    },
+    "dokaz": "Na postolju piše „Ivan Rukavina Siđo“, a rođen je u Mošćenici kod Petrinje (https://sr.wikipedia.org/wiki/%D0%98%D0%B2%D0%B0%D0%BD_%D0%A0%D1%83%D0%BA%D0%B0%D0%B2%D0%B8%D0%BD%D0%B0_%D0%A1%D0%B8%D1%92%D0%BE); „Moštavci“ je pogrešno ime u izvoru.",
+    "trazeno": "veb-pretraga, Google mape, OSM i satelitski snimak oko škole, registar kulturnih dobara (139407 više ne vraća podatke)",
+    "dilema": "Beli zid sa pločom pored biste je možda registrovani spomenik istog sela (moscenica-spomenik-zrtvama-fasistickog-terora-i-borcima-nor-a); zapisi nisu spojeni. Nije poznato da li bista još stoji."
+  },
+  {
+    "odluka": "mliniste-muzej-i-voz-spojeni-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Muzej partizanske pruge spojen sa zapisom o vozu ispred stanice; dodata slika koju je poslao korisnik.",
+    "izvori": [
+      "https://historija.info/partizanski-voz-na-mlinistima-hrpa-gvozdja/",
+      "https://upoznajkrajinu.ba/places/voz-na-mlinistu/",
+      "https://commons.wikimedia.org/wiki/File:PUP022_Voz_na_Mliništima,_Mrkonjić_Grad.jpg",
+      "https://www.spomenicinob.info/mrkonjicgrad"
+    ],
+    "dokaz": "historija.info: voz je posle ukidanja pruge bio „muzej pod otvorenim nebom“; lokomotiva UNRRA stigla je posle 1945; stanična zgrada je u ruševinama. Katalog spomenicinob vodi muzej u stanici (1974, više ne postoji) i voz ispred nje (1974).",
+    "spojeni": {
+      "mliniste-muzej-partizanske-pruge": "mliniste-spomen-voz-prve-partizanske-zeljeznicke-p"
+    },
+    "uklonjeniZapisi": [
+      {
+        "id": "mliniste-muzej-partizanske-pruge",
+        "naselje": {
+          "lat": 44.2625,
+          "lng": 16.8472
+        },
+        "mesto": "Mlinište",
+        "naziv": "Muzej partizanske pruge",
+        "nazivEn": "Partisan Railway Museum",
+        "opis": {
+          "sh": "Muzej partizanske pruge uređen je 1974. u bivšoj železničkoj stanici. Postavke više nema, a zgrada je u ruševinama.",
+          "en": "The Partisan Railway Museum opened in 1974 in the former railway station. The exhibition is gone and the building is in ruins."
+        },
+        "godina": "1974",
+        "stanje": "rusevine",
+        "vrsta": "muzej",
+        "drzava": "Bosnia and Herzegovina",
+        "kandidati": [
+          {
+            "lat": 44.26667,
+            "lng": 16.85,
+            "izvor": "Ranija približna tačka mape",
+            "opis": "Približna tačka nije potvrđena lokacija konkretnog objekta."
+          }
+        ]
+      }
+    ],
+    "izmene": {
+      "mliniste-spomen-voz-prve-partizanske-zeljeznicke-p": {
+        "pre": {
+          "id": "mliniste-spomen-voz-prve-partizanske-zeljeznicke-p",
+          "koordinate": {
+            "lat": 44.26219,
+            "lng": 16.8474
+          },
+          "mesto": "Mlinište",
+          "polozaj": "Ispred nekadašnje železničke stanice",
+          "naziv": "Spomen-voz prve partizanske željezničke pruge",
+          "nazivEn": "Memorial Train of the First Partisan Train Line",
+          "godina": "1974",
+          "posveta": [
+            "Q20310549"
+          ],
+          "stanje": "ostecen",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina"
+        },
+        "posle": {
+          "id": "mliniste-spomen-voz-prve-partizanske-zeljeznicke-p",
+          "koordinate": {
+            "lat": 44.26219,
+            "lng": 16.8474
+          },
+          "mesto": "Mlinište",
+          "polozaj": "Ispred nekadašnje železničke stanice",
+          "naziv": "Spomen-voz prve partizanske željezničke pruge",
+          "nazivEn": "Memorial Train of the First Partisan Train Line",
+          "godina": "1974",
+          "posveta": [
+            "Q20310549"
+          ],
+          "stanje": "ostecen",
+          "vrsta": "spomen-obelezje",
+          "drzava": "Bosnia and Herzegovina",
+          "slika": "slike/spomenici/mliniste-spomen-voz-prve-partizanske-zeljeznicke-p.webp",
+          "slikaOdnos": 1.333,
+          "slikaPotpis": "Nikola Ćoćkalo, CC BY-SA 4.0",
+          "slikaIzvor": "https://commons.wikimedia.org/wiki/File:PUP022_Voz_na_Mliništima,_Mrkonjić_Grad.jpg",
+          "opis": {
+            "sh": "Ostatak Muzeja partizanske pruge iz 1974. Lokomotiva je stigla tek posle rata, pa ovo nije originalni partizanski voz. Voz je zarđao, a zgrada stanice je u ruševinama.",
+            "en": "What remains of the 1974 Partisan Railway Museum. The locomotive arrived only after the war, so this is not the original Partisan train. It is rusting and the station is in ruins."
+          }
+        }
+      }
+    }
+  },
+  {
+    "odluka": "mliniste-voz-naziv-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "Korisnik: raniji naziv je predugačak; odobrio „Partizanski voz“.",
+    "izmene": {
+      "mliniste-spomen-voz-prve-partizanske-zeljeznicke-p": {
+        "pre": {
+          "naziv": "Spomen-voz prve partizanske željezničke pruge",
+          "nazivEn": "Memorial Train of the First Partisan Train Line"
+        },
+        "posle": {
+          "naziv": "Partizanski voz",
+          "nazivEn": "Partisan Train"
+        }
+      }
+    }
+  },
+  {
+    "odluka": "kreti-spojeni-sa-okretima-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "„Kreti“ iz Hrženjaka spojeni sa spomenikom u Okretima.",
+    "izvori": [
+      "https://znaci.org/00003/736.php?broj=86",
+      "https://www.google.com/maps?cid=3386088956348418250"
+    ],
+    "dokaz": "Strana 63 navodi „selo Kreti“ pod Kanfanarom; u toj opštini postoje samo Okreti, a kamen u Okretima ima vraćenu zvezdu, kako knjiga opisuje.",
+    "spojeni": {
+      "kreti-spomenik-palim-borcima": "okreti"
+    },
+    "uklonjeniZapisi": [
+      {
+        "id": "kreti-spomenik-palim-borcima",
+        "naselje": {
+          "lat": 45.111,
+          "lng": 13.803
+        },
+        "mesto": "Kreti",
+        "naziv": "Spomenik poginulim borcima i žrtvama fašizma",
+        "nazivEn": "Monument to Fallen Fighters and Victims of Fascism",
+        "vrsta": "spomen-obelezje",
+        "drzava": "Croatia",
+        "izvor": "https://znaci.org/00003/736.php?broj=382"
+      }
+    ],
+    "pre": {
+      "okreti": {
+        "naziv": "Spomenik NOB",
+        "nazivEn": "WWII Monument"
+      }
+    }
+  },
+  {
+    "odluka": "osam-trazenih-lokacija-2026-12-28",
+    "datum": "2026-12-28",
+    "dokazi": [
+      "lociranje.json#osam-trazenih-lokacija-2026-12-28"
+    ],
+    "izmene": [
+      {
+        "id": "rugvica-u-cast-posavskog-odreda",
+        "pre": {
+          "koordinate": {
+            "lat": 45.74395,
+            "lng": 16.23291
+          },
+          "priblizno": true,
+          "polozaj": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 45.747484,
+            "lng": 16.230736
+          },
+          "priblizno": true,
+          "polozaj": "Dvorište stare škole kod ambulante, Staroškolska 1"
+        },
+        "ishod": "suzena-priblizna-lokacija",
+        "izvor": "https://www.dugoselska-kronika.hr/images/dugoselska_kronika/1982/Dugoselska%20kronika%20205.pdf#page=6"
+      },
+      {
+        "id": "zlatar-spomenik",
+        "pre": {
+          "koordinate": {
+            "lat": 46.09265,
+            "lng": 16.07708
+          },
+          "priblizno": true,
+          "polozaj": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 46.091515,
+            "lng": 16.073859
+          },
+          "priblizno": null,
+          "polozaj": "Na sjeverozapadnom dijelu Gradskog groblja Zlatar"
+        },
+        "ishod": "precizirano",
+        "izvor": "https://www.radio-zlatar.hr/?ID=44640&go=novosti"
+      },
+      {
+        "id": "lunjevac-spomenik-seljaku-partizanskom-saradniku",
+        "pre": {
+          "koordinate": {
+            "lat": 44.54037,
+            "lng": 20.91009
+          },
+          "priblizno": true,
+          "polozaj": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.54037,
+            "lng": 20.91009
+          },
+          "priblizno": true,
+          "polozaj": "Na platou u Lunjevačkoj šumi, uz put"
+        },
+        "ishod": "bez-nove-potvrde-tacke",
+        "izvor": "https://sdcafe.rs/obnovljen-spomenik-seljaku-partizanskom-saradniku-u-lunjevcu/"
+      },
+      {
+        "id": "bozdarevac-spomenik-palim-1941-1945",
+        "pre": {
+          "koordinate": {
+            "lat": 44.55558,
+            "lng": 20.39578
+          },
+          "priblizno": true,
+          "polozaj": "Park kod zgrade mesne zajednice"
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.55564,
+            "lng": 20.39579
+          },
+          "priblizno": null,
+          "polozaj": "U malom parku kod Doma kulture i stajališta „Boždarevac – Dom“"
+        },
+        "ishod": "precizirano",
+        "izvor": "https://barajevo.bg.ls.gov.rs/wp-content/uploads/2024/05/OIK-Barajevo-ODLUKA-O-KONACNOM-BROJU-BIRACA.pdf#page=2"
+      },
+      {
+        "id": "vinoraca-spomenik-milanu-mijalkovicu",
+        "pre": {
+          "koordinate": {
+            "lat": 43.966333,
+            "lng": 21.231167
+          },
+          "priblizno": true,
+          "polozaj": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 43.966324,
+            "lng": 21.231162
+          },
+          "priblizno": null,
+          "polozaj": "U malom trougaonom parku kod Doma kulture"
+        },
+        "ishod": "precizirano",
+        "izvor": "https://www.autentik.net/jagodina/selo/vinoraca.php"
+      },
+      {
+        "id": "veles-spomenik-na-panko-brasnar",
+        "pre": {
+          "koordinate": {
+            "lat": 41.71389,
+            "lng": 21.76372
+          },
+          "priblizno": true,
+          "polozaj": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 41.713878,
+            "lng": 21.766019
+          },
+          "priblizno": null,
+          "polozaj": "На плоштадката на ул. „Благој Ѓорев“, покрај касарната „Алексо Демниевски – Бауман“"
+        },
+        "ishod": "precizirano",
+        "izvor": "https://veles.gov.mk/downloads/2024/noemvri/Integriran%20lokalen%20razvoen%20plan%20Veles%202024%202027.pdf#page=131"
+      },
+      {
+        "id": "veles-spomenik-na-koco-racin-2",
+        "pre": {
+          "koordinate": {
+            "lat": 41.71887,
+            "lng": 21.77057
+          },
+          "priblizno": true,
+          "polozaj": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 41.7145,
+            "lng": 21.78424
+          },
+          "priblizno": null,
+          "polozaj": "На плоштадката на ул. „8-ми Септември“, спроти Саат-кулата, кај градскиот паркинг"
+        },
+        "ishod": "precizirano",
+        "izvor": "https://veles.gov.mk/downloads/2024/noemvri/Integriran%20lokalen%20razvoen%20plan%20Veles%202024%202027.pdf#page=130"
+      },
+      {
+        "id": "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a",
+        "pre": {
+          "koordinate": {
+            "lat": 44.4166,
+            "lng": 17.08426
+          },
+          "priblizno": true,
+          "polozaj": null
+        },
+        "posle": {
+          "koordinate": {
+            "lat": 44.416018,
+            "lng": 17.084161
+          },
+          "priblizno": null,
+          "polozaj": "Na uglu Karađorđeve i Ulice Svetog Save"
+        },
+        "ishod": "precizirano",
+        "izvor": "https://cms.bitlab.host/api/data/92/documents/2766/Situaciona-analiza-konsultacije.pdf#page=83"
+      }
+    ]
+  },
+  {
+    "odluka": "bez-lokacije-sa-slikom-na-mapu-2026-12-28",
+    "datum": "2026-12-28",
+    "ishod": "39 spomenika sa slikom prebačeno na mapu sa približnom tačkom",
+    "razlog": "Odluka korisnika: filter „Bez lokacije“ su približni na mapi, a „Bez lokacije i slike“ ostali.",
+    "prebaceni": [
+      "stojacak-spomen-ploca-palim-borcima-u-stojacku",
+      "blato-korcula-biste-jurice-grbina-grozdea-i-antuna",
+      "pecigrad-spomen-ploca-formiranju-ii-muslimanske-br",
+      "krupac-spomenik-dogadjajima-1941-1942-i-1945-godin",
+      "gornje-crveno-brdo-grob-osmana-akeljica",
+      "mostar-bista-save-medana",
+      "rudo-spomen-ploca-na-mjestu-susreta-srpskih-i-crno",
+      "sumatac-spomen-ploca-palim-borcima",
+      "gradina-spomen-ploca-formiranju-cazinskog-partizan",
+      "visoko-spomen-kosturnica-7-palih-partizana",
+      "zagreb-mirogoj-grobnica-boraca-brigata-italia",
+      "zagreb-mirogoj-grobovi-palih-boraca",
+      "dubrava-rakovo-selo-spomenik-palim-borcima-i-prvom",
+      "kotelja-spomenik-nenadu-ravlicu",
+      "skradin-spomenik-pavlu-papu-i-pasku-trlaji",
+      "sopalj-spomenik-borbi-na-soplju-i-zrtvama-na-sutin",
+      "doli-piva-spomenik-u-dolima",
+      "sarena-ploca-spomenik-kosturnica",
+      "vladaje-spomenik-palim-1941-1945",
+      "zeleno-polje-ploca-streljanim-radnicima",
+      "nis-bista-bozidara-adzije",
+      "mostar-spomenik-diverziji-koju-je-izveo-mugdim-cat",
+      "susara-spomenik-palim-borcima-na-sremskom-frontu",
+      "vrnograc-spomenik-strijeljanim-clanovima-prvog-nar",
+      "zagrad-kanal-spomenik-zrtvama-fasistickog-terora",
+      "preseka-spomenik-na-nob",
+      "zlatinci-spomenik-na-nob",
+      "beska-spomenik-borcima-poginulim-13-jula-1943",
+      "virovitica-bista-boska-buhe",
+      "vukovar-bista-v-andrica",
+      "sutivan-bista-ive-marinkovica-slavka",
+      "otavice-bista-bozidara-adzije",
+      "kutina-bista-milenka-brkovica-crnog",
+      "mostavci-bista-ive-rukavine",
+      "kalina-samarica-spomenik-zakletve",
+      "jama-spomenik-povjerenistvu-ck-kph-za-slavoniju",
+      "stalak-spomenik-prvoj-zajednickoj-akciji-partizana",
+      "vrbovsko-spomenik-nob-burger",
+      "sarajevo-grbavica-mala-partizanka"
+    ],
+    "dilema": "Tačka nije centar naselja nego opštine, susednog mesta ili kraja: sopalj-spomenik-borbi-na-soplju-i-zrtvama-na-sutin, vladaje-spomenik-palim-1941-1945, zlatinci-spomenik-na-nob, jama-spomenik-povjerenistvu-ck-kph-za-slavoniju"
   }
 ]

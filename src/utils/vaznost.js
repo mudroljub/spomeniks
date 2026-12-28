@@ -28,11 +28,12 @@ export const vaznostSpomenika = spomenik => vaznostVrste[spomenik.istaknut ? 'is
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'priblizno'>} spomenik */
 export const slojSpomenika = spomenik => spomenik.priblizno ? -10000 : (najnizaVaznost - vaznostSpomenika(spomenik)) * 1000
 /** Gde nema mesta za sve, spomenik bez precizne lokacije ustupa ga svim preciznim, jer ga putnik teže nalazi.
- * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'priblizno'>} spomenik */
-export const prioritetPrikaza = spomenik => vaznostSpomenika(spomenik) + (spomenik.priblizno ? najnizaVaznost : 0)
-/** Približni se pojavljuju sa svojom vrstom.
- * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik */
-export const najmanjiZum = spomenik => zumVaznosti(vaznostSpomenika(spomenik))
+ * Onaj kome se zna samo naselje dolazi posle svih.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'priblizno' | 'bezLokacije'>} spomenik */
+export const prioritetPrikaza = spomenik => vaznostSpomenika(spomenik) + (spomenik.bezLokacije ? 2 * najnizaVaznost : spomenik.priblizno ? najnizaVaznost : 0)
+/** Približni se pojavljuju sa svojom vrstom, a oni bez lokacije odmah, jer su na mapi samo kad ih korisnik izabere.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut' | 'bezLokacije'>} spomenik */
+export const najmanjiZum = spomenik => spomenik.bezLokacije ? 0 : zumVaznosti(vaznostSpomenika(spomenik))
 /** Istaknut spomenik pripada i svojoj vrsti.
  * @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'istaknut'>} spomenik
  * @returns {string[]} */

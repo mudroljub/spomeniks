@@ -664,6 +664,10 @@ for i, izvor_stanja in izvori_stanja.items():
 for j, s in enumerate(bez):
     oznaka = (s.get('id'), s.get('naziv'), s.get('mesto'))
     if not isinstance(s.get('naziv'), str) or not s['naziv'] or not s.get('mesto'): greske['bez lokacije: bez naziva ili mesta'].append(oznaka)
+    if s.get('slika'): greske['bez lokacije: ima sliku, pa ide na mapu (alati/prebaci.py, priblizno)'].append(oznaka)
+    # uz filter „Bez lokacije i slike“ aplikacija ga prikazuje kod naselja; bez ove tacke se ne bi video
+    tacka = s.get('naselje') or {}
+    if not all(isinstance(tacka.get(k), (int, float)) for k in ('lat', 'lng')): greske['bez lokacije: nema tacke naselja (naselje: {lat, lng})'].append(oznaka)
     if 'izvor' in s: greske['izvor u spisku bez lokacije (pripada data/izvori/izvori.json)'].append(oznaka)
     if 'stanjeIzvor' in s: greske['izvor stanja u spisku bez lokacije (pripada data/izvori/izvori-stanja.json)'].append(oznaka)
     if any(polje in s for polje in POLJA_PROVERE): greske['provere u spisku bez lokacije (pripada data/provere/provere-spomenika.json)'].append(oznaka)

@@ -144,7 +144,7 @@ class IntegritetTest(unittest.TestCase):
         self.assertIn('novi parovi manje od 30 m: 2', r.stdout)
 
     def test_veza_knjige(self):
-        stavka = {'id': 'test-bez', 'naziv': 'Spomenik', 'mesto': 'Test', 'vrsta': 'spomen-obelezje', 'drzava': 'Serbia'}
+        stavka = {'id': 'test-bez', 'naziv': 'Spomenik', 'mesto': 'Test', 'naselje': {'lat': 44, 'lng': 20}, 'vrsta': 'spomen-obelezje', 'drzava': 'Serbia'}
         dobre = [{'oznaka': 'A', 'uparivanje': {'cilj': 'test'}},
                  {'oznaka': 'B', 'upareno': {'cilj': 'test-bez'}},
                  {'oznaka': 'C', 'uparivanje': {'cilj': None, 'ciljNepouzdan': True}}]
@@ -157,13 +157,27 @@ class IntegritetTest(unittest.TestCase):
                 self.assertIn('knjiga: veza bez cilja', r.stdout)
 
     def test_id_bez_lokacije(self):
-        stavka = {'naziv': 'Spomenik', 'mesto': 'Test', 'vrsta': 'spomen-obelezje', 'drzava': 'Serbia'}
+        stavka = {'naziv': 'Spomenik', 'mesto': 'Test', 'naselje': {'lat': 44, 'lng': 20}, 'vrsta': 'spomen-obelezje', 'drzava': 'Serbia'}
         for bez, poruka in [([stavka], 'bez lokacije: bez id'), ([{**stavka, 'id': 'test'}], 'bez lokacije: isti id'),
                             ([{**stavka, 'id': 'x'}, {**stavka, 'id': 'x'}], 'bez lokacije: isti id')]:
             with self.subTest(poruka=poruka, bez=bez):
                 r = self.proveri([spomenik('test')], bez_lokacije=bez)
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
                 self.assertIn(poruka, r.stdout)
+
+    def test_naselje_bez_lokacije(self):
+        stavka = {'id': 'bez', 'naziv': 'Spomenik', 'mesto': 'Test', 'vrsta': 'spomen-obelezje', 'drzava': 'Serbia'}
+        for naselje in ({}, {'naselje': {'lat': 44}}, {'naselje': {'lat': '44', 'lng': '20'}}):
+            with self.subTest(naselje=naselje):
+                r = self.proveri([spomenik('test')], bez_lokacije=[{**stavka, **naselje}])
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn('nema tacke naselja', r.stdout)
+
+    def test_slika_bez_lokacije(self):
+        stavka = {'id': 'bez', 'naziv': 'Spomenik', 'mesto': 'Test', 'naselje': {'lat': 44, 'lng': 20}, 'vrsta': 'spomen-obelezje', 'drzava': 'Serbia', 'slika': 'slike/spomenici/bez.webp'}
+        r = self.proveri([spomenik('test')], bez_lokacije=[stavka])
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('ima sliku, pa ide na mapu', r.stdout)
 
     def test_arhiva(self):
         arhiviran = {**spomenik('arhiviran', 45), 'stanje': 'uklonjen'}
@@ -186,7 +200,7 @@ class IntegritetTest(unittest.TestCase):
         r = self.proveri([{**spomenik('test'), 'izvor': 'https://example.com'}])
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('izvor u bazi', r.stdout)
-        stavka = {'id': 'bez', 'naziv': 'Spomenik', 'mesto': 'Test', 'vrsta': 'spomen-obelezje', 'drzava': 'Serbia', 'izvor': 'https://example.com'}
+        stavka = {'id': 'bez', 'naziv': 'Spomenik', 'mesto': 'Test', 'naselje': {'lat': 44, 'lng': 20}, 'vrsta': 'spomen-obelezje', 'drzava': 'Serbia', 'izvor': 'https://example.com'}
         r = self.proveri([spomenik('test')], bez_lokacije=[stavka])
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('izvor u spisku bez lokacije', r.stdout)

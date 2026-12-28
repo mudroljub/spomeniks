@@ -11807,7 +11807,7 @@
     "scanStrane": [
       86
     ],
-    "mesto": "Kreči",
+    "mesto": "Okreti",
     "naziv": "Spomenik poginulim borcima i žrtvama fašističkog terora",
     "vrsta": "spomenik",
     "drzava": "Croatia",
@@ -11816,7 +11816,10 @@
     "izbor": "preskoceno-bez-potvrde-opstanka",
     "stanjeIzKnjige": "oštećeno ili srušeno pa obnovljeno do objavljivanja knjige",
     "godinaStanja": "1990–2000/2002",
-    "napomena": "Zvijezda ponovno postavljena. Naziv sela čitati sa originala; OCR Kreti."
+    "napomena": "Zvijezda ponovno postavljena. Knjiga piše „selo Kreti“ (Kanfanar); to su Okreti.",
+    "uparivanje": {
+      "cilj": "okreti"
+    }
   },
   {
     "oznaka": "C-0087-64",
@@ -40053,12 +40056,15 @@
     "vrsta": "spomenik",
     "scanBroj": 382,
     "prepis": "tekstualni-sloj-indeksa",
-    "mesto": "Kreti",
+    "mesto": "Okreti",
     "drzava": "Croatia",
     "naziv": "Spomenik",
     "nazivIzIndeksa": false,
     "natpisPotpun": false,
-    "izbor": "preskoceno-bez-potvrde-opstanka"
+    "izbor": "preskoceno-bez-potvrde-opstanka",
+    "uparivanje": {
+      "cilj": "okreti"
+    }
   },
   {
     "zupanijaBroj": 4,

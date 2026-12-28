@@ -26,7 +26,7 @@ const praviGrupe = autori => [
     vrednosti: autoriSpomenika},
   {kljuc: 'drzava', naziv: t('grupaDrzava'), vrednosti: s => [s.drzava], praznoJeNista: true},
   {kljuc: 'lokacija', naziv: t('grupaLokacija'), opcije: {tacna: t('tacnaLokacija'), priblizna: t('priblizno'), bez: t('bezLokacije')},
-    vrednosti: s => [!s.koordinate ? 'bez' : s.priblizno ? 'priblizna' : 'tacna'], praznoJeNista: true},
+    vrednosti: s => [s.bezLokacije ? 'bez' : s.priblizno ? 'priblizna' : 'tacna'], praznoJeNista: true},
   {kljuc: 'period', naziv: t('grupaPeriod'), opcije: {yu: t('yu'), postYu: t('postYu')},
     vrednosti: s => [postYu(s) ? 'postYu' : 'yu']},
   {kljuc: 'stanje', naziv: t('grupaStanje'), opcije: {postoji: t('postoji'), rusevine: t('rusevine'), nestao: t('uklonjen')},
@@ -373,7 +373,7 @@ export default class Filteri extends HTMLElement {
   /** Korisnik traži nešto određeno. Isključivanje pojedinih opcija nije traženje, pa samo sklanja njihove spomenike. */
   trazi() {
     const {autor, poseta, tip, lokacija} = this.izbor
-    return autor.size > 0 || poseta.size > 0 || tip.size === 1 || (lokacija.has('priblizna') && !lokacija.has('tacna'))
+    return autor.size > 0 || poseta.size > 0 || tip.size === 1 || (lokacija.size > 0 && !lokacija.has('tacna'))
   }
 
   naPocetku(kljuc) {
@@ -396,6 +396,10 @@ export default class Filteri extends HTMLElement {
     if (izabrano.has(opcija)) izabrano.delete(opcija)
     else izabrano.add(opcija)
     this.javi()
+  }
+
+  ukljuci(grupa, opcija) {
+    if (!this.izbor[grupa].has(opcija)) this.obrni(grupa, opcija)
   }
 
   obrniOpise(grupa) {

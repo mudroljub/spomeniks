@@ -335,6 +335,14 @@
       "napomena": "U holu škole koja nosi ime Svetozara Markovića Toze u Elemiru. Prethodna približna tačka pripadala je pogrešnom naselju; tačka spomenika nije potvrđena."
     }
   },
+  "bozdarevac-spomenik-palim-1941-1945": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Birački spisak daje adresu Doma kulture Dragomira Milovanovića Mirka 61, a Zavod za proučavanje kulturnog razvitka potvrđuje da je mesna kancelarija u tom domu. Susedne fotografije iste serije dokumentuju dom s igralištem i spomenik sa stepenicama u zelenilu. Na karti i snimku lociran je mali zeleni prostor uz igralište, na strani stajališta „Boždarevac – Dom” prema domu. Tačka označava prostor parka."
+    }
+  },
   "brajici-spomenik-palim-borcima-i-zrtvama-fasistick": {
     "proveraLokacije": {
       "datum": "2026-10-26",
@@ -1748,6 +1756,14 @@
       "napomena": "{\"izvor\": \"https://www.openstreetmap.org/way/865997457\", \"potvrda\": \"OŠ Lukavac Grad, školski prostor\", \"identitet\": \"https://www.spomenicinob.info/lukavac\", \"fotografija\": \"slike/bez-lokacije/lukavac-bista-vjekoslava-tunjica.webp\"}"
     }
   },
+  "lunjevac-spomenik-seljaku-partizanskom-saradniku": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
+      "ishod": "bez-nove-potvrde-tacke",
+      "napomena": "Obnova iz 2025. i terenske fotografije iz 2013. potvrđuju plato na obodu Lunjevačke šume, neposredno uz asfalt. Fotografije nemaju koordinate. Grad je 2009. popisao stajalište „Lunjevac spomenik”, ali njegov položaj nije pronađen na karti, a plato je zaklonjen drvećem na satelitskom snimku. Ploča na zgradi mesne zajednice je zasebno obeležje."
+    }
+  },
   "majske-medje-spomenik-ferencu-kisu": {
     "proveraLokacije": {
       "datum": "2026-11-10",
@@ -1851,11 +1867,12 @@
       "napomena": "{\"osm\": {\"osm\": [], \"sidro\": {\"lat\": 42.86589, \"lng\": 21.83921}, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"wiki\": [], \"ograničenje\": \"Provera imenovanih lokalnih kandidata i postojeće adrese; nijedan kandidat nije potvrđen kao tačka ovog pojedinačnog objekta.\"}"
     }
   },
-  "mliniste-muzej-partizanske-pruge": {
+  "molat-spomenik-palim-borcima": {
     "proveraLokacije": {
-      "datum": "2026-10-20",
-      "izvor": "spomenicinob.info/mrkonjicgrad; dinarskogorje.com/kurozeb-kod-mliniscaronta.html",
-      "ishod": "Nepotvrđena lokacija zgrade; ranija tačka je centar naselja. Muzej ne funkcioniše."
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#molat-spomenik-palim-borcima-lociranje-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Fotografija putopisa iz 2024. prikazuje trofiguralnu skulpturu, stepenište sa dvema spomen-pločama i zvonik župne crkve u pozadini. Položaj malog trougaonog parka između ulica južno od zvonika potvrđen je poređenjem sa ortofotom DGU i OSM obrisima. Tačka vodi unutar potvrđenog parka, koji se lako obilazi. Nakon poređenja proveren je ranije zabeležen kartografski kandidat. Izveštaj o komemoraciji iz septembra 2026. fotografiše istu skulpturu sa druge strane. Postojeća fotografija u bazi prikazuje figure spomenika; stara beleška pogrešno pominje bunker. Gradski glasnik navodi ovaj betonski spomenik pod posebnom stavkom od spomen-područja bivšeg logora u uvali Jazi."
     }
   },
   "moscenica-spomenik-zrtvama-fasistickog-terora-i-borcima-nor-a": {
@@ -1872,6 +1889,14 @@
       "izvor": "https://data.gov.mk/dataset/spomenici-i-spomen-obelezja-vo-opstina-demir-hisar",
       "ishod": "bez-nove-potvrde",
       "napomena": "{\"opis\": \"Средсело\", \"osm\": {\"osm\": [], \"sidro\": null, \"ishod\": \"Nema novog imenovanog para u sačuvanom OSM-u; neimenovani objekti nisu prihvaćeni\"}, \"zaključak\": \"Nije potvrđena tačka pojedinačnog objekta; registar i postojeća približna tačka ne dokazuju podnožje.\"}"
+    }
+  },
+  "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Opštinska situaciona analiza locira muzej na uglu Karađorđeve i Svetog Save. Fotografija obnovljene kuće iz 2024. povezuje prizemnicu s crvenim četvorovodnim krovom, sivim susednim objektom i pešačkim prelazom na jugoistočnoj strani raskrsnice. Ti orijentiri odgovaraju zgradi na snimku i obrisu na OSM-u. Izjava Turističke organizacije iz 2025. potvrđuje da muzej još nema postavku. Spomen-dom ZAVNOBiH-a je odvojena zgrada."
     }
   },
   "muhovci-spomenik-strijeljanim-partizanima": {
@@ -2515,6 +2540,14 @@
       "izvor": "{\"izvor\": \"https://nasledje.gov.rs/media/odluka_o_utvrdjivanju/Re%C5%A1enje%20%20o%20utvr%C4%91ivanju%20Rodne%20ku%C4%87e%20n.h.%20%C5%BDarka%20Zrenjanina%20u%20Izbi%C5%A1tu,%20%C5%BDarka%20Zrenjanina%2038,PZZZSK%20NS%20re%C5%A1enje%20br.%2001_36%208_70%20od%2024.06.%201970.pdf\", \"pdfStrana\": 1, \"parcele\": [\"845\", \"846\"], \"ko\": \"Izbište\", \"potvrda\": \"Rešenje 24.6.1970 potvrđuje Žarka Zrenjanina 38 i parcele 845/846. Dve fotografije Rada Vesovića 20.5.2017. i ista fasada kao u nasledje.gov.rs sužavaju okolinu kuće; sačuvana tačka je približna, jer GPS prati fotografa.\", \"teren\": \"https://podaci.com/_gRoute/_Katalog_Spomen%20kuce.php\", \"fotoGPS\": [[45.018933, 21.180577], [45.01898, 21.180727], [45.018938, 21.180722]]}",
       "ishod": "približno",
       "napomena": "Originalni dokaz je u lociranje.json#lociranje-prioriteti-2026-10-23-5-kuce; nema nove precizne tačke."
+    }
+  },
+  "rugvica-u-cast-posavskog-odreda": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
+      "ishod": "suzena-priblizna-lokacija",
+      "napomena": "Dugoselska kronika bilježi otkrivanje 21. prosinca 1981. u parku osnovne škole, a Hrženjak na str. 297 fotografijom 809 potvrđuje isto dvorište i prebojeni natpis. Škola je 2004. prešla na novu adresu. Zapisnik općine iz 2025. identificira staru školu kao zgradu ambulante, kojoj Dom zdravlja navodi adresu Staroškolska 1. Općinska strategija kartira pojedinačni spomenik u naselju Rugvica; spomen-park u Oborovu naveden je zasebno. Na ortofotu DGU 2024. uz drveće zapadno od stare škole vidi se svijetli kandidat koji odgovara mjestu postolja. Za skidanje oznake približnosti nedostaje novija fotografija koja potvrđuje da je kružna skulptura još na tom postolju."
     }
   },
   "sabac-bista-dragana-srnica": {
@@ -3264,6 +3297,22 @@
       "napomena": "{\"izvor\": \"https://www.openstreetmap.org/way/40762411\", \"potvrda\": \"Gradsko groblje Varaždin, ne potvrđena grobna parcela\", \"identitet\": \"https://commons.wikimedia.org/wiki/File:Bista_Marija_Vidovi%C4%87,_Vara%C5%BEdin.JPG\", \"fotografija\": \"slike/bez-lokacije/varazdin-bista-marije-vidovic.webp\"}"
     }
   },
+  "veles-spomenik-na-koco-racin-2": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Opštinski plan identifikuje Serafimovskog i statuu iz 2002. spram gradskog sata. Duma beleži polaganje cveća kod statue na malom platou uz gradski parking i smešta ga na istočnu stranu ulice 8-mi Septemvri. Fotografija komemoracije pokazuje isti niski kameni obrub i stabla između platoa i ulice. Na snimku je mala javna površina između ulice i pruge, preko puta parkinga i oko 50 m od kule. Tačka označava plato. Statua kod gimnazije je zaseban zapis."
+    }
+  },
+  "veles-spomenik-na-panko-brasnar": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Opštinski plan smešta statuu uz garnizon. Fotografija pokazuje belo telo na kružnom platou od opeke, zidić i žardinjere. Satelitski snimak na javnom platou kod krivine ulice Благој Ѓорев jasno prikazuje kružno postolje, svetlu skulpturu i zasade. Raniji Commons GPS pada oko 191 m zapadno, unutar kasarne."
+    }
+  },
   "velika-grabovnica-bista-borka-stamenkovica": {
     "proveraLokacije": {
       "datum": "2026-10-23",
@@ -3360,6 +3409,14 @@
       "ishod": "nepotvrđen-identitet",
       "razlog": "Knjiga razlikuje uklonjeni spomenik Mirku Romčeviću kod stanice od uklonjenog spomenika oslobodiocima i tenkistima na prilazu gradu. Naša fotografija odgovara drugom objektu (sl. 762), a naziv i godina prvom. Kasniji dokaz povratka i pouzdan identitet tačke nisu pronađeni. Povučeno kao nepotvrđeno, bez tvrdnje o stanju u 2026. Fotografije su sačuvane u arhivi.",
       "izvestaj": "docs/PROVERA_RUSENJA_HRVATSKA.md#nastavak-provere-hrvatske-prvi-rizični-slučajevi-2026-10-16"
+    }
+  },
+  "vinoraca-spomenik-milanu-mijalkovicu": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Lokalni opis smešta obeležje u centar sela i pominje rodnu kuću sa pločom zasebno. Uzastopne fotografije prikazuju zgradu uz raskrsnicu sa ivice trougaonog travnjaka, statuu na niskom kamenom postolju i natpis Doma kulture. Raspored ulica, zgrada i mala svetla površina na travnjaku poklapaju se sa snimkom. Ranija približna tačka je oko metar od potvrđenog položaja."
     }
   },
   "vlasotince-bista-sinise-janica-u-skoli": {
@@ -3529,6 +3586,14 @@
       "izvor": "data/provere/lociranje.json#lociranje-redom-53-2026-11-10",
       "ishod": "potvrdjena-tacka-objekta",
       "napomena": "Stručni rad Wandering Monuments of Zenica (2024/2025), str.194 i sl.5, potvrđuje prenetu statuu u parku pred direkcijom. Spomenik Database daje tačku upravo tog memorijalnog parka 44°12′44.2″,17°54′28.4″ i navodi Hasana Brkića. Prihvaćena locirana određena celina, ne izmereno podnožje. Nije korišćen stari Metalurški institut."
+    }
+  },
+  "zlatar-spomenik": {
+    "proveraLokacije": {
+      "datum": "2026-12-28",
+      "izvor": "lociranje.json#osam-trazenih-lokacija-2026-12-28",
+      "ishod": "precizirano",
+      "napomena": "Radio Zlatar 22. lipnja 2026. prikazuje polaganje vijenaca kod spomenika Palom borcu na Gradskom groblju. Ista figura s kapom, podignutom savijenom desnom rukom i spuštenom lijevom rukom te plitko opekasto postolje vidljivi su na staroj fotografiji kurira. Hrženjak skulpturu Vjekoslava Rukljača vodi kao premještenu. Pravokutni plato uz sjeverozapadni rub groblja prepoznat je na satelitskom snimku prema redu grobova i dugom crvenom krovu iza ograde."
     }
   },
   "zovik-spomen-ploca-prvom-oruzanom-napadu-igmanskog": {

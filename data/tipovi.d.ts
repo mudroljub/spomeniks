@@ -30,6 +30,8 @@ export interface Spomenik {
   koordinate: Koordinate
   /** tačka je približna (npr. centar sela); potvrđen mali park sa spomenikom dovoljan je bez ove oznake, veliki park zahteva uži položaj */
   priblizno?: boolean
+  /** postavlja aplikacija, nije u podacima: poznato je samo naselje, pa je tačka njegov centar */
+  bezLokacije?: boolean
   /** mesto, „Grad (deo grada)“, npr. "Beograd (Banjica)" */
   mesto: string
   /** konkretan opis položaja ili adresa (npr. „Ispred osnovne škole“), na jeziku izvora; u prozoru spomenika samo uz `priblizno` */
@@ -130,11 +132,13 @@ export interface Kandidat extends Koordinate {
 }
 
 /** data/van-mape/bez_lokacije.json: poznat spomenik koji još ne možemo da smestimo na mapu.
- * Ista polja kao Spomenik, bez koordinata, uz podatke koji pomažu da se spomenik pronađe. `id` je trajan i ostaje isti
+ * Ista polja kao Spomenik, bez koordinata, uz tačku naselja i podatke koji pomažu da se spomenik pronađe. `id` je trajan i ostaje isti
  * kad stavka pređe na mapu, pa ga koriste veze iz knjiga (`cilj`) i izveštaja (`radniId`).
  * `slika` je kopija u "slike/bez-lokacije/<ime>.webp" (400 px, uz `slikaPotpis` i `slikaOdnos`); pri prebacivanju u bazu prelazi u slike/spomenici/<id>.webp.
  * Izuzetak: u 54 starije stavke `slika` je ime fajla na Vikipediji, koji treba preuzeti. */
-export interface SpomenikBezLokacije extends Omit<Spomenik, 'koordinate'> {
+export interface SpomenikBezLokacije extends Omit<Spomenik, 'koordinate' | 'bezLokacije'> {
+  /** centar naselja iz polja `mesto`, u opštini iz izvora, a bez njega na OSM-u sedište opštine; uz filter „Bez lokacije i slike“ spomenik se tu prikazuje na mapi */
+  naselje: Koordinate
   /** moguće, nepotvrđene lokacije */
   kandidati?: Kandidat[]
 }
