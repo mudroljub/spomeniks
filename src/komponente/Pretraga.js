@@ -108,6 +108,10 @@ style.textContent = `
     margin-left: 52px;
   }
 
+  polje-pretraga:has(> #spisak-rezultata:not([hidden])) > .rezultat {
+    display: none;
+  }
+
   /* Prazan deo okvira propušta dodir do mape i dugmeta za jezik. */
   polje-pretraga > :not(.rezultat),
   polje-pretraga .rezultat > span {
@@ -314,11 +318,15 @@ export default class Pretraga extends HTMLElement {
     this.panelRezultata = document.createElement('section')
     this.panelRezultata.id = 'spisak-rezultata'
     this.panelRezultata.hidden = true
+    this.prikazSpiska = false
     this.panelRezultata.innerHTML = `<header><span></span><button type="button" aria-label="${t('zatvori')}">×</button></header><ol></ol><button type="button" class="jos-rezultata">${t('josRezultata')}</button>`
     this.naslovRezultata = this.panelRezultata.querySelector('header span')
     this.listaRezultata = this.panelRezultata.querySelector('ol')
     this.josRezultata = this.panelRezultata.querySelector('.jos-rezultata')
-    const zatvoriRezultate = () => { this.panelRezultata.hidden = true }
+    const zatvoriRezultate = () => {
+      this.prikazSpiska = false
+      this.panelRezultata.hidden = true
+    }
     this.panelRezultata.querySelector('header button').addEventListener('click', zatvoriRezultate)
     this.josRezultata.addEventListener('click', () => {
       const od = this.listaRezultata.childElementCount
@@ -326,17 +334,17 @@ export default class Pretraga extends HTMLElement {
       this.listaRezultata.children[od]?.querySelector('button')?.focus()
     })
     this.dugmeRezultata.addEventListener('click', () => {
-      if (!this.panelRezultata.hidden) return zatvoriRezultate()
       if (this.odlozena !== undefined) this.pretrazi()
       if (this.rezultat.hidden || !this.filtrirano.length) return
-      this.polje.blur()
-      mapa.fire('izbor', {marker: null, izvor: 'rezultati'})
-      this.popuniRezultate(rezultataPoStrani)
-      this.panelRezultata.hidden = false
-      this.panelRezultata.scrollTop = 0
+      this.prikazSpiska = true
+      if (this.panelRezultata.hidden) this.prikaziSpisak()
+      this.panelRezultata.focus({preventScroll: true})
     })
-    upravljajPanelom(this.panelRezultata, zatvoriRezultate, () => this.naslovRezultata.textContent, () => this.dugmeRezultata)
-    mapa.on('click izbor otvoriRutu', zatvoriRezultate)
+    upravljajPanelom(this.panelRezultata, zatvoriRezultate, () => this.naslovRezultata.textContent, () => this.dugmeRezultata, false)
+    mapa.on('click otvoriRutu', zatvoriRezultate)
+    mapa.on('izbor', ({izvor}) => {
+      if (izvor !== 'rezultati') zatvoriRezultate()
+    })
 
     this.filteri = document.body.appendChild(new Filteri(stavke))
     this.filteri.addEventListener('promena', e => {
@@ -348,18 +356,22 @@ export default class Pretraga extends HTMLElement {
     })
 
     this.dugme.addEventListener('click', () => {
+      zatvoriRezultate()
       this.filteri.otvori()
       this.preuzmiBezLokacije()
     })
     this.polje.addEventListener('input', () => {
-      zatvoriRezultate()
+      this.prikazSpiska = normalizuj(this.polje.value).length >= najmanjeSlova
       clearTimeout(this.odlozena)
       this.odlozena = setTimeout(() => this.pretrazi(), odlaganjePretrage)
     })
     this.polje.addEventListener('focus', () => this.pripremiTekstove(), {once: true})
     this.polje.addEventListener('keydown', e => {
-      if (e.key !== 'Enter') return
-      this.potvrdi()
+      if (e.key === 'Enter') this.potvrdi()
+      if (e.key === 'Escape' && !this.panelRezultata.hidden) {
+        e.preventDefault()
+        zatvoriRezultate()
+      }
     })
     this.zapamtiPocetne()
     this.pretrazi()
@@ -502,6 +514,13 @@ export default class Pretraga extends HTMLElement {
     else this.filteri.ponisti()
   }
 
+  prikaziSpisak() {
+    mapa.fire('izbor', {marker: null, izvor: 'rezultati'})
+    this.popuniRezultate(rezultataPoStrani)
+    this.panelRezultata.hidden = false
+    this.panelRezultata.scrollTop = 0
+  }
+
   popuniRezultate(koliko) {
     const unos = normalizuj(this.polje.value)
     const fraza = unos.length >= najmanjeSlova ? unos : ''
@@ -565,8 +584,9 @@ export default class Pretraga extends HTMLElement {
     brojRezultata.hidden = imaRezultata
     this.dugmeRezultata.hidden = !imaRezultata
     this.dugmeRezultata.textContent = this.naslovRezultata.textContent = t('rezultatiPretrage', this.filtrirano.length)
-    if (!suzeno || !imaRezultata) this.panelRezultata.hidden = true
-    if (!this.panelRezultata.hidden) this.popuniRezultate(this.listaRezultata.childElementCount)
+    if (!this.prikazSpiska || !suzeno || !imaRezultata) this.panelRezultata.hidden = true
+    else if (this.panelRezultata.hidden) this.prikaziSpisak()
+    else this.popuniRezultate(this.listaRezultata.childElementCount)
   }
 }
 

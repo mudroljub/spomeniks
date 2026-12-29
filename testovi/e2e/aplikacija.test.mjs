@@ -77,7 +77,8 @@ const SLIKE_MARKERA = `import('./src/klase/mapa.js').then(({mapa}) => {
   return slike
 })`
 
-const BROJ = `document.querySelector('polje-pretraga .rezultat:not([hidden]) :is(.otvori-rezultate, .broj):not([hidden])')?.textContent.match(/\\d+/)?.[0]`
+const BROJ = `[...document.querySelectorAll('polje-pretraga :is(.otvori-rezultate, .broj, #spisak-rezultata header span)')]
+  .find(element => element.checkVisibility())?.textContent.match(/\\d+/)?.[0]`
 
 const sacekajTraku = () => sacekaj(`import('./src/klase/mapa.js').then(({mapa}) => {
   const s=document.querySelector('nav-slajder')
@@ -730,13 +731,19 @@ test('mobilna pretraga iz spiska otvara spomenik koji je na mapi zaklonjen', asy
   const pretraga = "document.querySelector('polje-pretraga')"
   const dugme = `${pretraga}.querySelector('.otvori-rezultate')`
   const panel = "document.querySelector('#spisak-rezultata')"
-  await izvrsi(`{const p = document.querySelector('#pretraga'); p.value = 'Tjentište'; p.dispatchEvent(new Event('input', {bubbles: true}))}`)
-  await sacekaj(`${dugme}.checkVisibility()`, 'dugme sa brojem rezultata')
   const tacka = element => izvrsi(`(() => { const r = ${element}.getBoundingClientRect(); return {x:r.x + r.width / 2, y:r.y + r.height / 2} })()`)
-  await dodirni([await tacka(dugme)])
-  await sacekaj(`!${panel}.hidden`, 'spisak rezultata')
+  await izvrsi(`{const p = document.querySelector('#pretraga'); p.focus(); p.value = 'Tjentište'; p.dispatchEvent(new Event('input', {bubbles: true}))}`)
+  await sacekaj(`!${panel}.hidden`, 'automatski otvoren spisak rezultata')
+  assert.equal(await izvrsi(`${dugme}.checkVisibility()`), false)
+  assert.equal(await izvrsi("document.activeElement === document.querySelector('#pretraga')"), true)
   const razmak = await izvrsi(`${panel}.getBoundingClientRect().top - document.querySelector('#pretraga').getBoundingClientRect().bottom`)
-  assert.ok(razmak >= 0 && razmak <= 64, 'spisak je odmah ispod polja i dugmeta za rezultate')
+  assert.equal(razmak, 6, 'spisak je odmah ispod polja')
+  await dodirni([await tacka(`${panel}.querySelector('header button')`)])
+  assert.equal(await izvrsi(`${panel}.hidden && ${dugme}.checkVisibility()`), true)
+  await izvrsi(`${pretraga}.pretrazi()`)
+  assert.equal(await izvrsi(`${panel}.hidden`), true, 'osveženje zadržava sklopljen spisak')
+  await dodirni([await tacka(dugme)])
+  await sacekaj(`!${panel}.hidden && !${dugme}.checkVisibility()`, 'ponovo otvoren spisak rezultata')
   await sacekaj(`${panel}.querySelector('li img[src^="slike/male/"]')?.naturalWidth`, 'učitana fotografija spomenika u rezultatima')
   assert.equal(await izvrsi(`${panel}.querySelectorAll('li img').length`), await izvrsi(`${panel}.querySelectorAll('li').length`))
   const nazivi = `[...${panel}.querySelectorAll('li button > span')].map(s => s.firstChild.textContent)`
@@ -755,9 +762,7 @@ test('mobilna pretraga iz spiska otvara spomenik koji je na mapi zaklonjen', asy
   assert.equal(await izvrsi("document.querySelector('#pretraga').value"), 'Tjentište')
 
   await izvrsi(`{const p = document.querySelector('#pretraga'); p.value = 'Kozara'; p.dispatchEvent(new Event('input', {bubbles: true}))}`)
-  await sacekaj(`${pretraga}.odlozena === undefined`, 'rezultati za Kozaru')
-  await dodirni([await tacka(dugme)])
-  await sacekaj(`!${panel}.hidden`, 'spisak za Kozaru')
+  await sacekaj(`${pretraga}.odlozena === undefined && !${panel}.hidden`, 'spisak za Kozaru')
   const pogodci = await izvrsi(nazivi)
   const tacan = pogodci.indexOf('Zid sa imenima poginulih boraca')
   const delimican = pogodci.indexOf('Spomenik žrtvama Kozaračke ofanzive')
@@ -770,9 +775,7 @@ test('pretraga naziva vrste prikazuje najvažnije spomenike te vrste prve', asyn
   const panel = "document.querySelector('#spisak-rezultata')"
   for (const upit of ['spomenik', 'Monument']) {
     await izvrsi(`{const p = document.querySelector('#pretraga'); p.value = ${JSON.stringify(upit)}; p.dispatchEvent(new Event('input', {bubbles: true}))}`)
-    await sacekaj(`${pretraga}.odlozena === undefined && ${pretraga}.dugmeRezultata.checkVisibility()`, 'rezultati za naziv vrste')
-    await klikni(`${pretraga}.dugmeRezultata`)
-    await sacekaj(`!${panel}.hidden`, 'spisak za naziv vrste')
+    await sacekaj(`${pretraga}.odlozena === undefined && !${panel}.hidden`, 'spisak za naziv vrste')
     const ocekivani = await izvrsi(`(async () => {
       const {poOceni} = await import('./src/utils/vaznost.js')
       return ${pretraga}.filtrirano.map(s => s.spomenik).filter(s => s.vrsta === 'spomenik').sort(poOceni).slice(0, 5).map(s => s.naziv || s.mesto)

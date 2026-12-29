@@ -1,7 +1,7 @@
 // @ts-check
 import {t} from './jezik.js'
 
-export const upravljajPanelom = (panel, zatvori, naziv, dugme) => {
+export const upravljajPanelom = (panel, zatvori, naziv, dugme, fokusiraj = true) => {
   panel.tabIndex = -1
   panel.setAttribute('role', 'region')
   const aktivni = () => {
@@ -17,7 +17,7 @@ export const upravljajPanelom = (panel, zatvori, naziv, dugme) => {
     if (otvoren) {
       prethodni = fokus
       panel.setAttribute('aria-label', typeof naziv === 'function' ? naziv() : naziv)
-      panel.focus({preventScroll: true})
+      if (fokusiraj) panel.focus({preventScroll: true})
     } else if (fokus === document.body || panel.contains(fokus)) {
       const cilj = prethodni && prethodni !== document.body && prethodni !== document.documentElement
         && prethodni.isConnected && prethodni.getClientRects().length ? prethodni : dugme?.()
