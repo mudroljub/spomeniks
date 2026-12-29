@@ -647,7 +647,7 @@ export default class Detalji extends HTMLElement {
     this.marker = marker
     this.otvorenU = performance.now()
     this.izRute = izRute
-    this.prikazanaSlika = marker.spomen.slika
+    this.prikazanaSlika = null
     this.iscrtaj()
     this.panel.hidden = false
     this.oznaciCeoOpis()
@@ -758,9 +758,11 @@ export default class Detalji extends HTMLElement {
     `
   }
 
-  /** @param {ReturnType<typeof slikeSpomenika>} slike */
+  /** Dok korisnik ne izabere sliku, prikazuje se najnovija, da putnik zna šta ga čeka.
+   * @param {ReturnType<typeof slikeSpomenika>} slike */
   indeksSlike(slike) {
-    return Math.max(0, slike.findIndex(({slika}) => slika === this.prikazanaSlika))
+    const izabrana = slike.findIndex(({slika}) => slika === this.prikazanaSlika)
+    return izabrana < 0 ? slike.length - 1 : izabrana
   }
 
   poveziSliku() {

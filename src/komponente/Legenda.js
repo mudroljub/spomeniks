@@ -3,7 +3,7 @@ import {mapa, autoriMape} from '../klase/mapa.js'
 import {stilPanela, upravljajPanelom} from '../utils/ui.js'
 import {t} from '../utils/jezik.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
-import {nivoiVaznosti} from '../utils/vaznost.js'
+import {vrstePoVaznosti} from '../utils/vaznost.js'
 
 const style = document.createElement('style')
 style.textContent = `
@@ -92,6 +92,16 @@ style.textContent = `
     grid-template-columns: 1fr;
   }
 
+  @media (min-width: 600px) {
+    .male-grupe {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    .male-grupe .stanje {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   .stavka {
     align-items: end;
     color: #444;
@@ -167,7 +177,7 @@ const opisi = t('opisiVrsta')
 
 const vrsta = type => stavka(znakVrste(type), `<b>${t(type)}</b><br>${opisi[type]}`)
 
-const vrste = nivoiVaznosti.map(vrsta).join('')
+const vrste = vrstePoVaznosti.map(vrsta).join('')
 
 const grupa = ([naslov, stavke, klasa = '']) => `<div><h3>${naslov}</h3><div class="stavke ${klasa}">${stavke}</div></div>`
 
@@ -175,8 +185,9 @@ const obelisk = (stanje, oznake) => znak(izgledMarkera({vrsta: 'spomenik', stanj
 
 const maleGrupe = [
   [t('grupaPosetaJednina'), stavka(obelisk(undefined, {oznaka: 'lista'}), t('lista')) + stavka(obelisk(undefined, {oznaka: 'posetio'}), t('posetio'))],
-  [t('grupaStanje'), stavka(obelisk('rusevine'), t('ruineJednina')) + stavka(obelisk('uklonjen'), t('nestao'))
-    + stavka(obelisk(undefined, {priblizno: true}), t('priblizno'))],
+  [t('grupaStanje'), stavka(obelisk(undefined, {priblizno: true}), t('priblizno'))
+    + stavka(obelisk('uklonjen'), t('nestao'))
+    + stavka(obelisk('rusevine'), t('ruineJednina')), 'stanje'],
 ]
 
 export default class Legenda extends HTMLElement {

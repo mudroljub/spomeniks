@@ -1,11 +1,11 @@
 import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from red import BELESKE, EVIDENCIJA_IZVORA, PO_MESTU, STATUSI
-from bodovanje import oceni
+from bodovanje import oceni, ucitaj_znake
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, ucitaj_arhivu, ucitaj_mapu, vidljivi_na_pocetku
 sys.stdout.reconfigure(encoding='utf-8')
-istaknuti, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
-d = istaknuti + ostali
+cuveni, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
+d = cuveni + ostali
 ture = json.load(open('data/ture.json', encoding='utf8'))
 autori = json.load(open('data/autori.json', encoding='utf8'))
 posvete = json.load(open('data/posvete.json', encoding='utf8'))
@@ -604,7 +604,6 @@ for s in d:
     if not s.get('mesto'): greske['bez mesta'].append(i)
     if not isinstance(s.get('naziv'), str) or not s['naziv']: greske['bez naziva'].append((i, s.get('naziv')))
     if s.get('vrsta') not in VRSTE: greske['nepoznata vrsta'].append((i, s.get('vrsta')))
-    if 'istaknut' in s and type(s['istaknut']) is not bool: greske['neispravno istaknut'].append(i)
     if 'stanje' in s and s['stanje'] not in STANJA: greske['nepoznato stanje'].append((i, s['stanje']))
     if s.get('drzava') not in DRZAVE: greske['nepoznata drzava'].append((i, s.get('drzava')))
     if set(s) - POZNATA: greske['nepoznato polje'].append((i, set(s) - POZNATA))
@@ -648,6 +647,7 @@ for s in d:
             greske['neispravan oblik posvete'].append((i, posveta))
 for q, p in posvete.items():
     if not isinstance(p, dict) or not prevod_u_redu(p.get('naziv')): greske['posveta: naziv nije {sh, en}'].append(q)
+    elif p.get('pamtiSe', True) is not True: greske['posveta: pamtiSe nije true'].append(q)
 # registar umesto fotografije koje nema salje jednobojnu sliku; WebP od 400 px sa bilo kakvim sadrzajem je veci od 1 KB
 for folder in ('slike/spomenici', 'slike/bez-lokacije', 'slike/poredjenje'):
     greske['prazna slika'] += [f'{folder}/{f.name}' for f in os.scandir(folder) if f.name.endswith('.webp') and f.stat().st_size < 1000]
@@ -673,7 +673,7 @@ for t in ture:
     if not t.get('id') or not isinstance(drzave_ture, list) or not drzave_ture or not all(x in DRZAVE for x in drzave_ture):
         greske['tura bez oblasti'].append(t.get('naziv'))
     if 'spomenici' in t: greske['tura sa rucnim stanicama'].append(t.get('naziv'))
-    if t.get('prag', 'istaknut') != 'istaknut': greske['tura: los prag'].append(t.get('naziv'))
+    if t.get('samoCuveni', True) is not True: greske['tura: samoCuveni nije true'].append(t.get('naziv'))
     if t.get('grupa', 'Vojvodina') != 'Vojvodina': greske['tura: losa grupa'].append(t.get('naziv'))
     mesta_ture = oblast.get('mesta')
     if mesta_ture is not None and (not isinstance(mesta_ture, list) or not mesta_ture or not all(isinstance(x, str) and x.strip() for x in mesta_ture)):
@@ -742,9 +742,11 @@ for i, provere in json.load(open(PROVERE_SPOMENIKA, encoding='utf8')).items():
             greske['neispravna izdvojena provera'].append((i, polje))
 izvori_stanja = json.load(open(IZVORI_STANJA, encoding='utf8'))
 izvori = json.load(open(IZVORI, encoding='utf8')) if os.path.exists(IZVORI) else {}
+znaci = ucitaj_znake()
+greske['događaj bez članka: nema spomenika'] += sorted(znaci.dogadjaji - svi_ids)
 for s in d + bez:
     if 'vrediSpolja' in s and (s['vrediSpolja'] is not True or s.get('stanje') != 'zatvoren'): greske['vrediSpolja ide samo uz stanje zatvoren'].append(s.get('id'))
-    if not oceni(s, izvori.get(s.get('id'), '')).items() <= s.items(): greske['ocena se ne slaze sa bodovanjem (python -I alati/bodovanje.py)'].append(s.get('id'))
+    if not oceni(s, izvori.get(s.get('id'), ''), znaci).items() <= s.items(): greske['ocena se ne slaze sa bodovanjem (python -I alati/bodovanje.py)'].append(s.get('id'))
 for s in d:
     if s.get('stanjeGodina') != godina_starog_stanja(s, izvori_stanja): greske['stanjeGodina se ne slaze sa izvorom stanja (sacuvaj_bazu)'].append(s['id'])
 for i, izvor_stanja in izvori_stanja.items():
@@ -765,7 +767,6 @@ for j, s in enumerate(bez):
     if 'stanjeIzvor' in s: greske['izvor stanja u spisku bez lokacije (pripada data/izvori/izvori-stanja.json)'].append(oznaka)
     if any(polje in s for polje in POLJA_PROVERE): greske['provere u spisku bez lokacije (pripada data/provere/provere-spomenika.json)'].append(oznaka)
     if s.get('vrsta') not in VRSTE: greske['bez lokacije: nepoznata vrsta'].append((oznaka, s.get('vrsta')))
-    if 'istaknut' in s and type(s['istaknut']) is not bool: greske['bez lokacije: neispravno istaknut'].append(oznaka)
     if s.get('drzava') not in DRZAVE: greske['bez lokacije: nepoznata drzava'].append((oznaka, s.get('drzava')))
     if 'stanje' in s and s['stanje'] not in STANJA: greske['bez lokacije: nepoznato stanje'].append((oznaka, s['stanje']))
     if str(s.get('slika', '')).startswith('slike/'):
@@ -809,10 +810,10 @@ for put in sorted(f for f in os.listdir('data/provere') if f.endswith('.json')):
             greske['izvestaj: prebaceno na nepostojeci id'].append((put, o['prebacenoNaMapu']))
 # aplikacija prvo ucitava ono sto se vidi na pocetnom zumu, pa ostale; zapis mora biti u pravom fajlu
 na_pocetku = vidljivi_na_pocetku([s for s in d if s.get('id')])
-for s in istaknuti:
-    if s.get('id') not in na_pocetku: greske['u istaknutim, a pripada ostalima (sacuvaj_bazu)'].append(s.get('id'))
+for s in cuveni:
+    if s.get('id') not in na_pocetku: greske['u čuvenima, a pripada ostalima (sacuvaj_bazu)'].append(s.get('id'))
 for s in ostali:
-    if s.get('id') in na_pocetku: greske['u ostalima, a pripada istaknutim (sacuvaj_bazu)'].append(s.get('id'))
+    if s.get('id') in na_pocetku: greske['u ostalima, a pripada čuvenima (sacuvaj_bazu)'].append(s.get('id'))
 for k, v in greske.items():
     if v: print(f'{k}: {len(v)}', v[:8])
 print('spomenika', len(d))

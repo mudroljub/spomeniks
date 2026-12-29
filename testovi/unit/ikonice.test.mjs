@@ -33,8 +33,8 @@ test('ikonica uključuje senku, a upitnik i značka se dodaju samo kad treba', (
   assert.match(ikonicaSaOznakama(izgled, 1, {oznaka: 'posetio'}), /class="znacka-oznake" src="slike\/markeri\/posecen\.svg"/)
 })
 
-test('znak u legendi ima traženu visinu, a istaknut koristi sliku spomenika', () => {
+test('znak u legendi ima traženu visinu i sliku svoje vrste', () => {
   assert.match(znak({slika: 'x.svg', sirina: 10, visina: 50}, 25), /height="30"/)
-  assert.match(znakVrste('istaknut'), /slike\/markeri\/spomenik-postoji\.svg/)
+  assert.match(znakVrste('spomenik'), /slike\/markeri\/spomenik-postoji\.svg/)
   assert.match(znakVrste('muzej'), /slike\/markeri\/muzej-postoji\.svg/)
 })

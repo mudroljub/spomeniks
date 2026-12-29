@@ -136,27 +136,33 @@ const zumOdvajanja = (marker, celina) => {
 }
 
 /** Celine koje su i same u izboru; kad filter isključi celinu, njeni spomenici se vide kao i ostali. */
-let clanoviCelina = new Map()
-let zumoviOdvajanja = new Map()
-const rasporediPoCelinama = markeri => {
+const poCelinama = markeri => {
   const poId = new Map(markeri.map(marker => [marker.spomen.id, marker]))
-  clanoviCelina = new Map()
-  zumoviOdvajanja = new Map()
+  const clanovi = new Map()
+  const zumovi = new Map()
   markeri.forEach(marker => {
     const celina = poId.get(marker.spomen.celina)
     if (!celina) return
-    clanoviCelina.set(celina, [...clanoviCelina.get(celina) ?? [], marker])
-    zumoviOdvajanja.set(marker, zumOdvajanja(marker, celina))
+    clanovi.set(celina, [...clanovi.get(celina) ?? [], marker])
+    zumovi.set(marker, zumOdvajanja(marker, celina))
   })
+  return {clanovi, zumovi}
 }
+
+let {clanovi: clanoviCelina, zumovi: zumoviOdvajanja} = poCelinama([])
+/** U merilu su i celine koje filter isključuje; bez njih bi se i njihovi delovi brojali u cilj. */
+let zumoviOdvajanjaMerila = new Map()
 
 const podCelinom = (marker, zum) => !uPretrazi && zum < (zumoviOdvajanja.get(marker) ?? 0) && !uvekVidljiv(marker)
 
 /** Izabran spomenik celine ne istiskuje druge: njegovo mesto već pokazuje ikonica celine, pa se on crta pored nje. */
 const imaPrvenstvo = marker => stalnoVidljiv(marker) || (marker === izabran && !zumoviOdvajanja.has(marker))
 
-const imaSvojeMesto = (marker, zum) => imaPrvenstvo(marker) || uPretrazi
-  || (zum >= marker.najmanjiZum && zum >= (zumoviOdvajanja.get(marker) ?? 0))
+/** Bez obzira na to koji je spomenik izabran. */
+const dolaziNaRed = (marker, zum, odvajanja = zumoviOdvajanja) => stalnoVidljiv(marker) || uPretrazi
+  || (zum >= marker.najmanjiZum && zum >= (odvajanja.get(marker) ?? 0))
+
+const imaSvojeMesto = (marker, zum) => imaPrvenstvo(marker) || dolaziNaRed(marker, zum)
 
 const vidljiv = (marker, zum) => marker === izabran || imaSvojeMesto(marker, zum)
 
@@ -175,15 +181,19 @@ const sredina = ({levo, desno, gore, dole}) => {
   return {levo: levo + x, desno: desno - x, gore: gore + y, dole: dole - y}
 }
 
-const telefon = matchMedia('(max-width: 599px)')
+export const telefon = matchMedia('(max-width: 599px)')
 const razmakNaTelefonu = 6
+const zumPocetneMape = 7 // dotle na telefonu ima mesta samo za čuvene, pa se slažu gušće
 
 const saRazmakom = ({levo, desno, gore, dole}) => ({
   levo: levo - razmakNaTelefonu, desno: desno + razmakNaTelefonu, gore: gore - razmakNaTelefonu, dole: dole + razmakNaTelefonu,
 })
 
 // na malom ekranu ni ivice ikonica ne smeju da se dodiruju, da mapa ostane pregledna, a svaka ikonica laka za dodir
-const potrebnoMesto = okvir => telefon.matches ? saRazmakom(okvir) : sredina(okvir)
+/** U pretrazi dolaze na red i nevažni, pa se ni izdaleka ne slažu gusto. */
+const slazuSeGusto = zum => zum <= zumPocetneMape && !uPretrazi
+
+const potrebnoMesto = (okvir, zum) => !telefon.matches ? sredina(okvir) : slazuSeGusto(zum) ? okvir : saRazmakom(okvir)
 
 const jePriblizan = marker => Boolean(marker.spomen.priblizno)
 
@@ -198,7 +208,7 @@ const smeDaSePomeri = (marker, zum) => zum >= zumPomeranja && marker.najmanjiZum
 export const zumSvih = 15 // odavde se prikazuju svi, da nijedan ne ostane nedostupan
 
 /**
- * Gde nema mesta za sve ikonice, spomenici se pojavljuju po važnosti kako se mapa približava.
+ * Na računaru: gde nema mesta za sve ikonice, spomenici se pojavljuju po važnosti kako se mapa približava.
  * I skriveni drži mesto pred manje važnim: inače bi kasnije istisnuo već prikazanog, pa bi ovaj nestao pri zumiranju.
  * Važan spomenik se pomera u stranu umesto da se sakrije; njegov pomak se upisuje u `pomaci`.
  */
@@ -207,12 +217,12 @@ const bezMesta = (kandidati, zum, pomaci = new Map()) => {
   // izabran važan spomenik zadržava svoj red, inače bi ikonice skočile na dodir
   const red = marker => smeDaSePomeri(marker, zum) ? marker.prioritet : prednost(marker)
   return new Set([...kandidati].sort((a, b) => red(b) - red(a) || poVaznosti(a, b)).filter(marker => {
-    const okvir = potrebnoMesto(marker.okvirNaEkranu(zum))
+    const okvir = potrebnoMesto(marker.okvirNaEkranu(zum), zum)
     if (zauzeto.slobodno(okvir)) {
       zauzeto.dodaj(okvir)
       return false
     }
-    const pomak = smeDaSePomeri(marker, zum) ? zauzeto.pomeri(okvir, telefon.matches ? najdaljiPomakNaTelefonu : najdaljiPomakTacnih) : [0, 0]
+    const pomak = smeDaSePomeri(marker, zum) ? zauzeto.pomeri(okvir, najdaljiPomakTacnih) : [0, 0]
     const pomeren = pomak.some(Boolean)
     if (pomeren) pomaci.set(marker, pomak)
     else zauzeto.dodaj(okvir)
@@ -232,6 +242,102 @@ const zadrzani = (skriveni, kandidati, zum) => {
     tadasnji.forEach(marker => skriveni.has(marker) && !tadaSkriveni.has(marker) && ostaju.add(marker))
   }
   return ostaju
+}
+
+const zumSvihRasporeda = 9 // dotle je spomenika malo, pa se raspoređuju svi odjednom; bliže samo oni oko ekrana
+const okolinaEkrana = 256 // toliko piksela oko ekrana raspored prati i susede, da se ne menja pri pomeranju mape
+
+/**
+ * Jedan zum na telefonu: prvo staju prikazani sa prethodnog zuma, pa novi po važnosti dok ima mesta.
+ * Izdaleka skriven spomenik ne čuva svoje mesto, da na početnoj mapi ne ostaju praznine.
+ */
+const rasporediZum = (poredjani, zum, ranije) => {
+  const zauzeto = new Raspored()
+  const prikazani = new Set()
+  const pomaci = new Map()
+  const okvir = marker => potrebnoMesto(marker.okvirNaEkranu(zum), zum)
+  const ostaje = marker => stalnoVidljiv(marker) || (ranije.has(marker) && !smeDaSePomeri(marker, zum))
+  poredjani.filter(ostaje).forEach(marker => {
+    zauzeto.dodaj(okvir(marker))
+    prikazani.add(marker)
+  })
+  const cekaju = poredjani.filter(marker => !prikazani.has(marker))
+  ;[...cekaju.filter(marker => ranije.has(marker)), ...cekaju.filter(marker => !ranije.has(marker))].forEach(marker => {
+    const mesto = okvir(marker)
+    if (zauzeto.slobodno(mesto)) {
+      zauzeto.dodaj(mesto)
+      prikazani.add(marker)
+      return
+    }
+    const pomerljiv = smeDaSePomeri(marker, zum)
+    const pomak = pomerljiv ? zauzeto.pomeri(mesto, najdaljiPomakNaTelefonu) : [0, 0]
+    if (pomak.some(Boolean)) pomaci.set(marker, pomak)
+    else if (!pomerljiv && !slazuSeGusto(zum)) zauzeto.dodaj(mesto)
+    if (pomak.some(Boolean) || ranije.has(marker)) prikazani.add(marker)
+  })
+  return {prikazani, pomaci}
+}
+
+/** Rasporedi do `zumSvihRasporeda`, po spisku markera; važe dok se ne promene spisak, tura ili oznake. */
+const rasporediNaTelefonu = new Map()
+const zaboraviRasporede = () => rasporediNaTelefonu.clear()
+
+const okolina = zum => {
+  const razmera = mapa.getZoomScale(zum)
+  const {min, max} = mapa.getPixelBounds()
+  const ivica = L.point(okolinaEkrana, okolinaEkrana)
+  return L.latLngBounds(mapa.unproject(min.multiplyBy(razmera).subtract(ivica), zum), mapa.unproject(max.multiplyBy(razmera).add(ivica), zum))
+}
+
+/** @param {any[]} svi markeri iz kojih se bira, i oni van ekrana */
+const rasporedNaTelefonu = (svi, zum) => {
+  if (!rasporediNaTelefonu.has(svi)) rasporediNaTelefonu.set(svi, {poredjani: [...svi].sort((a, b) => b.prioritet - a.prioritet || (a.spomen.id < b.spomen.id ? -1 : 1)), poZumu: new Map()})
+  const {poredjani, poZumu} = rasporediNaTelefonu.get(svi)
+  const odvajanja = svi === meriloGustine ? zumoviOdvajanjaMerila : zumoviOdvajanja
+  let raspored = {prikazani: new Set(), pomaci: new Map()}
+  for (let z = najmanjiZumMape; z <= zum; z++) {
+    const granice = z > zumSvihRasporeda && okolina(z)
+    const kandidati = () => poredjani.filter(marker => dolaziNaRed(marker, z, odvajanja)
+      && (!granice || granice.contains(marker.dajPoziciju())) && (z < zumPribliznih || !jePriblizan(marker)))
+    raspored = poZumu.get(z) ?? rasporediZum(kandidati(), z, raspored.prikazani)
+    if (!granice) poZumu.set(z, raspored)
+  }
+  return raspored
+}
+
+/** Izabran spomenik koji nije imao mesta dobija svoje, a sklanjaju se samo oni preko kojih bi stajao. */
+const oslobodiMestoIzabranom = (kandidati, skriveni, zum, pomaci) => {
+  if (!skriveni.delete(izabran)) return
+  const zauzeto = new Raspored()
+  zauzeto.dodaj(potrebnoMesto(izabran.okvirNaEkranu(zum), zum))
+  kandidati.filter(marker => marker !== izabran && !skriveni.has(marker) && !stalnoVidljiv(marker)
+    && !zauzeto.slobodno(potrebnoMesto(pomeren(marker.okvirNaEkranu(zum), pomaci.get(marker)), zum)))
+    .forEach(marker => skriveni.add(marker))
+}
+
+/**
+ * Ko od kandidata nema mesta (`skriveni`), ko je vraćen iako ga nema (`vraceni`) i ko se pomera u stranu (`pomaci`).
+ * @param {any[]} kandidati na ekranu i oko njega
+ * @param {any[]} svi spisak iz kog su kandidati
+ */
+const prorediNaTelefonu = (kandidati, svi, zum) => {
+  const {prikazani, pomaci} = rasporedNaTelefonu(svi, zum)
+  const skriveni = new Set(kandidati.filter(marker => !prikazani.has(marker)))
+  if (izabran && imaPrvenstvo(izabran)) oslobodiMestoIzabranom(kandidati, skriveni, zum, pomaci)
+  return {skriveni, vraceni: new Set(), pomaci: new Map(pomaci)}
+}
+
+const prorediNaRacunaru = (kandidati, zum) => {
+  const pomaci = new Map()
+  const skriveni = bezMesta(kandidati, zum, pomaci)
+  const vraceni = zadrzani(skriveni, kandidati, zum)
+  vraceni.forEach(marker => skriveni.delete(marker))
+  return {skriveni, vraceni, pomaci}
+}
+
+const proredjeno = (kandidati, svi, zum) => {
+  if (!kandidati.length) return {skriveni: new Set(), vraceni: new Set(), pomaci: new Map()}
+  return telefon.matches ? prorediNaTelefonu(kandidati, svi, zum) : prorediNaRacunaru(kandidati, zum)
 }
 
 /**
@@ -270,20 +376,19 @@ const pomakUzOstale = (marker, ostali, zum, pomaci) => {
 }
 
 const popuniPrikaz = (vidljivi, uKadru, uOkolini, zum, sviPriblizni, pomaci) => {
-  const referentni = meriloGustine.filter(marker => uOkolini(marker) && vidljiv(marker, zum))
+  const referentni = meriloGustine.filter(marker => uOkolini(marker) && dolaziNaRed(marker, zum, zumoviOdvajanjaMerila))
   const kandidati = sviPriblizni ? referentni.filter(marker => !jePriblizan(marker)) : referentni
-  const skriveni = bezMesta(kandidati, zum)
-  zadrzani(skriveni, kandidati, zum).forEach(marker => skriveni.delete(marker))
+  const {skriveni} = proredjeno(kandidati, meriloGustine, zum)
   const cilj = Math.max(1, referentni.filter(marker => uKadru(marker) && !skriveni.has(marker)).length)
   let broj = vidljivi.filter(uKadru).length
   if (broj >= cilj) return
 
   const prikazani = new Set(vidljivi)
   const raspored = new Raspored()
-  vidljivi.forEach(marker => raspored.dodaj(potrebnoMesto(pomeren(marker.okvirNaEkranu(zum), pomaci.get(marker)))))
+  vidljivi.forEach(marker => raspored.dodaj(potrebnoMesto(pomeren(marker.okvirNaEkranu(zum), pomaci.get(marker)), zum)))
   const dopuna = markeri.filter(marker => !prikazani.has(marker) && uKadru(marker) && !podCelinom(marker, zum)).sort(poVaznosti)
   for (const marker of dopuna) {
-    const okvir = potrebnoMesto(marker.okvirNaEkranu(zum))
+    const okvir = potrebnoMesto(marker.okvirNaEkranu(zum), zum)
     if (!raspored.slobodno(okvir)) continue
     raspored.dodaj(okvir)
     vidljivi.push(marker)
@@ -316,9 +421,7 @@ const osvezi = () => {
   const sviPriblizni = !proredi || zum >= zumPribliznih
   const mesta = proredi ? naEkranu.filter(marker => imaSvojeMesto(marker, zum)) : []
   const kandidati = sviPriblizni ? mesta.filter(marker => !jePriblizan(marker)) : mesta
-  const pomaciVaznih = new Map()
-  const skriveni = bezMesta(kandidati, zum, pomaciVaznih)
-  const vraceni = zadrzani(skriveni, kandidati, zum)
+  const {skriveni, vraceni, pomaci: pomaciVaznih} = proredjeno(kandidati, markeri, zum)
   if (popunjavaSe) naEkranu.forEach(marker => {
     if (skriveni.has(marker) && zadrzanaDopuna.has(marker)) vraceni.add(marker)
   })
@@ -329,7 +432,7 @@ const osvezi = () => {
   const vidljivi = [...naEkranu.filter(marker => !skriveni.has(marker) && marker !== izabranBezMesta), ...prethodnoDopunjeni]
   const pomaciTacnih = proredi ? pomaciVaznih : razmakniTacne(vidljivi.filter(marker => !jePriblizan(marker)), zum, rasireno)
   const sklanjaSe = marker => (sviPriblizni && jePriblizan(marker)) || ((!sviPriblizni || popunjavaSe || smeDaSePomeri(marker, zum)) && vraceni.has(marker))
-  const pomaci = skloniPriblizne(vidljivi, sklanjaSe, zum, pomaciTacnih, rasireno, popunjavaSe ? potrebnoMesto : undefined)
+  const pomaci = skloniPriblizne(vidljivi, sklanjaSe, zum, pomaciTacnih, rasireno, popunjavaSe ? okvir => potrebnoMesto(okvir, zum) : undefined)
   if (izabranBezMesta) { // poslednji traži mesto, da se ostale ikonice ne pomere
     pomaci.set(izabranBezMesta, pomakUzOstale(izabranBezMesta, vidljivi, zum, pomaci))
     vidljivi.push(izabranBezMesta)
@@ -350,9 +453,13 @@ const osvezi = () => {
 }
 
 mapa.on('moveend', osvezi)
-promene.addEventListener('promena', osvezi)
+promene.addEventListener('promena', () => {
+  zaboraviRasporede()
+  osvezi()
+})
 promeneRute.addEventListener('promena', () => {
   stanice = new Set(dajRutu())
+  zaboraviRasporede()
 })
 
 mapa.on('izbor', ({marker, izvor}) => {
@@ -367,10 +474,12 @@ const zameniMarkere = ({markeri: novi, trazi, meriloGustine: novoMerilo = null})
   const ostaju = new Set(novi)
   markeri.forEach(marker => ostaju.has(marker) || ukloni(marker))
   markeri = novi
-  rasporediPoCelinama(novi)
+  ;({clanovi: clanoviCelina, zumovi: zumoviOdvajanja} = poCelinama(novi))
   uPretrazi = trazi
   meriloGustine = novoMerilo
+  zumoviOdvajanjaMerila = poCelinama(novoMerilo ?? []).zumovi
   zadrzanaDopuna.clear()
+  zaboraviRasporede()
   osvezi()
 }
 

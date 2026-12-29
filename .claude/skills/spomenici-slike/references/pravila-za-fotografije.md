@@ -26,7 +26,7 @@
 
 ## Google mape
 
-**Google mape nisu dozvoljen izvor fotografija** (korisnik, 2026-10-20; potvrđeno 2026-10-21): fotografije korisnika Google mapa nemaju licencu za ponovnu objavu i više se ne preuzimaju, ni direktno ni preko sajtova koji ih prenose. Postojeće Google fotografije menjaju se slobodnom zamenom kad se ona nađe, a tek onda se stara uklanja; spomenik ne ostavljaj bez slike tokom zamene. **Izuzetak: Beograd i okolina** (korisnik, 2026-12-22): kad nema slobodne slike, uzmi malu (400 px) i sa Google mapa ili lokalnog sajta kao privremenu poštenu upotrebu, sa imenom autora u `slikaPotpis`, linkom u `slikaIzvor` i osnovom u `odluke.json`. Ime autora je obavezno za svaku novu Google sliku („Ime, Google Maps“; korisnik, 2026-12-23); za ranije slike sa potpisom „Google Maps“ autori se ne traže bez novog naloga.
+**Google mape nisu dozvoljen izvor fotografija** (korisnik, 2026-10-20; potvrđeno 2026-10-21): fotografije korisnika Google mapa nemaju licencu za ponovnu objavu i više se ne preuzimaju, ni direktno ni preko sajtova koji ih prenose. Postojeće Google fotografije menjaju se slobodnom zamenom kad se ona nađe, a tek onda se stara uklanja; spomenik ne ostavljaj bez slike tokom zamene. **Izuzetak: Beograd i okolina** (korisnik, 2026-12-22) **i današnji izgled ruševina** (korisnik, 2026-12-29): kad nema slobodne slike, uzmi malu (400 px) i sa Google mapa ili lokalnog sajta kao privremenu poštenu upotrebu, sa imenom autora u `slikaPotpis`, linkom u `slikaIzvor` i osnovom u `odluke.json`. Ime autora je obavezno za svaku novu Google sliku („Ime, Google Maps“; korisnik, 2026-12-23); za ranije slike sa potpisom „Google Maps“ autori se ne traže bez novog naloga.
 
 ## Identitet
 

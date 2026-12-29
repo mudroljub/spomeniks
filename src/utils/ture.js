@@ -1,5 +1,5 @@
 // @ts-check
-import {medjuVrstama, poOceni} from './vaznost.js'
+import {cuven, poOceni, vrstePoVaznosti} from './vaznost.js'
 
 const kmPoStepenu = 111.195
 
@@ -56,7 +56,7 @@ const jednaStanicaPoCelini = poredjani => {
 export const izaberiStanice = (spomenici, oblast, vrste) => {
   const uOblasti = proveriOblast(oblast)
   return jednaStanicaPoCelini(spomenici
-    .filter(s => medjuVrstama(s, vrste) && vrediObici(s) && uOblasti(s))
+    .filter(s => vrste.includes(s.vrsta) && vrediObici(s) && uOblasti(s))
     .sort(poOceni))
 }
 
@@ -66,6 +66,6 @@ export const izaberiStanice = (spomenici, oblast, vrste) => {
  * @param {string[]} vrste
  * @returns {import('../../data/tipovi').Tura[]}
  */
-export const sastaviTure = (definicije, spomenici, vrste) => definicije.map(({id, naziv, wiki, oblast, prag}) => ({
-  id, naziv, wiki, spomenici: izaberiStanice(spomenici, oblast, prag ? [prag] : vrste).map(s => s.id),
+export const sastaviTure = (definicije, spomenici, vrste) => definicije.map(({id, naziv, wiki, oblast, samoCuveni}) => ({
+  id, naziv, wiki, spomenici: (samoCuveni ? izaberiStanice(spomenici.filter(cuven), oblast, vrstePoVaznosti) : izaberiStanice(spomenici, oblast, vrste)).map(s => s.id),
 }))

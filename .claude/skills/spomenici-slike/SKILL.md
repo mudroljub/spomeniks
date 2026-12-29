@@ -40,13 +40,15 @@ Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](referenc
 | **Lokalni i stručni sajtovi** | lpbr-prnjavor.info (spomenici NOR po selima opštine Prnjavor), derventskilist.net, kozarski.com i gradprijedor.com (WordPress vesti sa komemoracija, za Derventu i Prijedor), subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH), krug.rs (Kraljevo i okolina), zrenjaninheritage.com (Zrenjanin) |
 | **Stare knjige i katalozi** | spomenici kojih na mreži nema i izgled pre rušenja |
 
-Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Commons-u i Flickr-u. Bez tog filtera, uz mesto i ime spomenika, dobro nalazi slike u lokalnim vestima i na sajtovima zavoda, a ne troši zahteve ka izvorima: slika se bira među sličicama, pa se otvara samo strana izabrane.
+Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Flickr-u, a na Commons-u tek kad korisnik dozvoli (vidi ispod). Bez tog filtera, uz mesto i ime spomenika, dobro nalazi slike u lokalnim vestima i na sajtovima zavoda, a ne troši zahteve ka izvorima: slika se bira među sličicama, pa se otvara samo strana izabrane.
 
 Na WordPress sajtovima (subnor.org.rs, lokalne vesti) umanjena slika ima veličinu u imenu (`dulene-1-113x150.jpg`); bez tog dodatka (`dulene-1.jpg`) obično je original, na kome se čita i natpis. Pregledaj i starije članke o istom mestu, jer svake godine imaju druge slike. Ceo sajt se ne preuzima: `/wp-json/wp/v2/posts?search=<koren reči>&per_page=100` vraća samo članke sa pogotkom (za SUBNOR ćirilicom, „бист“), koji se ukrste sa spomenicima bez slike, a galerija se čita iz strane članka. Pre upisa slike uporedi je sa slikama susednih zapisa istog mesta.
 
 Kad sajt van tabele da upotrebljivu sliku našeg spomenika, dodaj ga ovde; neproveren sajt ide samo u evidenciju izvora.
 
 ## Commons
+
+**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Do tada traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
 
 ### Kategorije
 

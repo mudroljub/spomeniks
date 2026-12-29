@@ -6,7 +6,7 @@ Postupci dopune postojećih zapisa. Otvorena pitanja za mesto ili autora ispisuj
 
 Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--broj`). Računa se iz baze, pa dopunjen predmet sam ispada; uz svaki stoje članak, izvor i ključevi ranijih provera, koje treba pročitati pre pretrage. Red nije nalog da se ceo spisak odmah obradi.
 
-- **Ko ulazi:** istaknuti predmeti, memorijalni parkovi, spomen-groblja, muzeji i spomen-kuće, a spomenici, statue i reljefi samo sa poznatim autorom ili člankom. Biste su sledeća grupa; obeležja, obična groblja i ploče nisu u redu.
+- **Ko ulazi:** čuveni predmeti (ocena 8 i više), memorijalni parkovi, spomen-groblja, muzeji i spomen-kuće, a spomenici, statue i reljefi samo sa poznatim autorom ili člankom. Biste su sledeća grupa; obeležja, obična groblja i ploče nisu u redu.
 - **Šta nije propust:** autor celog parka, `posveta` uz sadržajan opis, prazna `wiki`, `natpis` ili adresa.
 - **Neuspeh:** polje koje se ne može razrešiti bez novog dokaza upisati, sa razlogom, u `data/provere/sredjivanje.json#dopuna-nereseno`; alat ga tada izostavlja. Dokazi i stare vrednosti idu u `data/provere/`.
 

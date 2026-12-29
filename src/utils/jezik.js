@@ -134,7 +134,6 @@ const tekstovi = {
   ponistiAutora: {sh: 'Poništi izbor autora', en: 'Clear artist selection'},
   traziAutora: {sh: 'Traži autora', en: 'Find an artist'},
   nemaAutora: {sh: 'Nema pronađenih autora', en: 'No artists found'},
-  istaknut: {sh: 'Čuveni spomenik', en: 'Iconic monument'},
   'spomen-park': {sh: 'Spomen-park', en: 'Memorial park'},
   spomenik: {sh: 'Spomenik', en: 'Monument'},
   statua: {sh: 'Statua', en: 'Statue'},
@@ -154,7 +153,6 @@ const tekstovi = {
   objasnjenjaVrsta: {sh: 'Šta znače vrste', en: 'What the types mean'},
   opisiVrsta: {
     sh: {
-      istaknut: 'Jedno od najpoznatijih mesta sećanja na mapi.',
       'spomen-park': 'Uređen prostor sa više spomenika.',
       muzej: 'Muzej ili veća muzejska celina.',
       spomenik: 'Veće umetničko delo, obično apstraktnog oblika.',
@@ -169,7 +167,6 @@ const tekstovi = {
       'spomen-ploca': 'Samo ploča sa natpisom, najčešće na zgradi.',
     },
     en: {
-      istaknut: 'One of the best-known memorial sites on the map.',
       'spomen-park': 'A landscaped area with several monuments.',
       muzej: 'A museum or a larger museum complex.',
       spomenik: 'A larger work of art, usually abstract.',
@@ -195,7 +192,7 @@ const tekstovi = {
   },
   redosled: {sh: 'Optimizuj redosled', en: 'Optimize order'},
   ukloniRutu: {sh: 'Ukloni turu', en: 'Remove tour'},
-  opisIstaknutih: {sh: 'Remek-dela jugoslovenskog brutalizma', en: 'Masterpieces of Yugoslav brutalism'},
+  opisCuvenih: {sh: 'Najpoznatija mesta sećanja u Jugoslaviji', en: 'The best-known memorial sites of Yugoslavia'},
   stanice: {
     sh: n => `${n} ${malo(n) ? 'stanice' : 'stanica'}`,
     en: n => `${n} stop${n === 1 ? '' : 's'}`,

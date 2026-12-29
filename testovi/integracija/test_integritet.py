@@ -27,13 +27,13 @@ class IntegritetTest(unittest.TestCase):
             for f in ('slike/spomenici', 'slike/bez-lokacije', 'slike/poredjenje'):
                 (koren / f).mkdir(parents=True)
             slike = koren / 'slike/spomenici'
-            # zapis ide u fajl po pravilu iz zapis.py; bez razvrstavanja svi idu u istaknute, da se proveri greska
+            # zapis ide u fajl po pravilu iz zapis.py; bez razvrstavanja svi idu u čuvene, da se proveri greska
             # izvedeno polje upisuju funkcije za čuvanje; zadata vrednost ostaje, da se proveri greška
             zapisi, bez_lokacije = ([{**oceni(s), **s} for s in spisak or []] for spisak in (zapisi, bez_lokacije))
             na_pocetku = vidljivi_na_pocetku([s for s in zapisi if s.get('id')])
-            istaknuti = [s for s in zapisi if s.get('id') in na_pocetku or not razvrstaj]
-            ostali = [s for s in zapisi if s not in istaknuti]
-            for ime, podaci in [('spomenici-istaknuti', istaknuti), ('spomenici-ostali', ostali), ('ture', []), ('autori', {}), ('posvete', posvete or {}),
+            cuveni = [s for s in zapisi if s.get('id') in na_pocetku or not razvrstaj]
+            ostali = [s for s in zapisi if s not in cuveni]
+            for ime, podaci in [('spomenici-istaknuti', cuveni), ('spomenici-ostali', ostali), ('ture', []), ('autori', {}), ('posvete', posvete or {}),
                                 ('van-mape/bez_lokacije', bez_lokacije or []), ('van-mape/arhiva', arhiva or []), ('provere/provere-spomenika', {}), ('izvori/izvori-stanja', {})]:
                 (koren / f'data/{ime}.json').write_text(json.dumps(podaci), encoding='utf8')
             if knjiga is not None:
@@ -225,7 +225,7 @@ class IntegritetTest(unittest.TestCase):
     def test_zapis_u_pogresnom_fajlu(self):
         r = self.proveri([spomenik('test')], razvrstaj=False)
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn('u istaknutim, a pripada ostalima', r.stdout)
+        self.assertIn('u čuvenima, a pripada ostalima', r.stdout)
 
     def test_izvori_odvojeno(self):
         r = self.proveri([{**spomenik('test'), 'izvor': 'https://example.com'}])

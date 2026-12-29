@@ -4,12 +4,12 @@ import {stilBocnogPanela, stilBrojaOpcije, upravljajPanelom} from '../utils/ui.j
 import {nestao, ruine, postYu, autoriSpomenika, normalizuj, escapeHtml} from '../utils/helpers.js'
 import {dajOznaku, promene} from '../utils/oznake.js'
 import {t, nazivDrzave, grupeDrzava} from '../utils/jezik.js'
-import {nivoiVaznosti, vrstaNaMapi} from '../utils/vaznost.js'
+import {vrstePoVaznosti} from '../utils/vaznost.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
 import IzborVrsta from './IzborVrsta.js'
 import VisestrukiIzbor from './VisestrukiIzbor.js'
 
-const podrazumevano = {tip: nivoiVaznosti, drzava: grupeDrzava.flatMap(({drzave}) => drzave), lokacija: ['tacna', 'priblizna'], stanje: ['postoji', 'rusevine'], period: ['sve']}
+const podrazumevano = {tip: vrstePoVaznosti, drzava: grupeDrzava.flatMap(({drzave}) => drzave), lokacija: ['tacna', 'priblizna'], stanje: ['postoji', 'rusevine'], period: ['sve']}
 
 const pocetniIzbor = grupe => Object.fromEntries(grupe.map(g => [g.kljuc, new Set(podrazumevano[g.kljuc])]))
 
@@ -18,8 +18,8 @@ const obelisk = (stanje, oznake) => znak(izgledMarkera({vrsta: 'spomenik', stanj
 const stanjaZnaka = {rusevine: 'rusevine', nestao: 'uklonjen'}
 
 const praviGrupe = autori => [
-  {kljuc: 'tip', naziv: t('grupaVrste'), opcije: Object.fromEntries(nivoiVaznosti.map(o => [o, t(o)])),
-    vrednosti: s => [vrstaNaMapi(s)], znak: o => znakVrste(o, razmeraZnaka),
+  {kljuc: 'tip', naziv: t('grupaVrste'), opcije: Object.fromEntries(vrstePoVaznosti.map(o => [o, t(o)])),
+    vrednosti: s => [s.vrsta], znak: o => znakVrste(o, razmeraZnaka),
     opisi: t('opisiVrsta'), naslovOpisa: t('objasnjenjaVrsta'),
     brojiKaoJedan: true},
   {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, a])) }, padajuci: true,

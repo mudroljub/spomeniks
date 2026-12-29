@@ -47,9 +47,7 @@ export interface Spomenik {
    * oba obavezna. „[tekst](Q-id)“ je link stavke iz `posveta`; tako povezana posveta nema poseban red. */
   opis?: Prevod
   vrsta: Vrsta
-  /** prednost na mapi i među mestima pogodnim za obilazak, nezavisno od vrste i ikonice */
-  istaknut?: boolean
-  /** važnost od 0 do 12, za redosled i zum na mapi (docs/BODOVANJE.md); računa se pri čuvanju po alati/bodovanje.py */
+  /** važnost od 0 do 18, za redosled i zum na mapi (docs/BODOVANJE.md); od 8 je spomenik čuven. Računa se pri čuvanju po alati/bodovanje.py */
   ocena: number
   /** redosled među jednako ocenjenim, veći ide prvi; računa se zajedno sa ocenom */
   prednost: number
@@ -120,8 +118,8 @@ export interface DefinicijaTure {
   naziv: {sh: string, en: string}
   oblast: OblastTure
   wiki?: string
-  /** stalan izbor umesto korisnikovih vrsta, za ture koje bi inace imale stotine stanica (cela drzava, obala) */
-  prag?: 'istaknut'
+  /** samo cuveni spomenici umesto korisnikovih vrsta, za ture koje bi inace imale stotine stanica (cela drzava) */
+  samoCuveni?: true
   /** grupa na spisku tura kad nije prva drzava oblasti: pokrajina sa svojim glavnim stabom u NOB */
   grupa?: 'Vojvodina'
 }
@@ -153,7 +151,7 @@ export interface SpomenikBezLokacije extends Omit<Spomenik, 'koordinate' | 'bezL
   kandidati?: Kandidat[]
 }
 
-/** data/van-mape/arhiva.json: zapis koji aplikacija ne prikazuje: uklonjen, a nije istaknut, spomen-park, muzej ni spomenik, srušen i neistaknut bez tačne tačke, ili prenamenjen tako da od NOB obeležja nije ostalo ništa.
+/** data/van-mape/arhiva.json: zapis koji aplikacija ne prikazuje: uklonjen, a nije spomen-park, muzej ni spomenik, srušen bez tačne tačke a nije čuven, ili prenamenjen tako da od NOB obeležja nije ostalo ništa.
  * Isti `id` i polja kao Spomenik ili SpomenikBezLokacije, uz obavezno `stanje`; `slika` je u "slike/arhiva/<id>.webp". */
 export type SpomenikArhive = (Spomenik | SpomenikBezLokacije) & {stanje: Stanje}
 

@@ -8,16 +8,17 @@ Prvo izdanje donosi ruski interfejs i prevedene podatke za pretragu i obilazak.
 | 2 | [RU-06](#ru-06) | Priprema i pregled ruskih naziva | ✅ Done |
 | 3 | [RU-07](#ru-07) | Prevod interfejsa i ostalog sadržaja | ✅ Done |
 | 4 | [RU-09](#ru-09) | Prevod i pregled 214 opisa spomenika | ✅ Done |
-| 5 | [RU-02](#ru-02) | Izbor jezika i vraćanje stanja mape | 📋 TODO |
-| 6 | [RU-03](#ru-03) | Ruski interfejs i odloženo učitavanje | 📋 TODO |
-| 7 | [RU-04](#ru-04) | Prevedeni nazivi i pretraga | 📋 TODO |
-| 8 | [RU-05](#ru-05) | Kartice, ture, natpisi i oflajn keš | 📋 TODO |
-| 9 | [RU-08](#ru-08) | Završna provera na telefonu i merenje učitavanja | 📋 TODO |
+| 5 | [RU-10](#ru-10) | Prevod opisa čuvenih spomenika koji nedostaju | 📋 TODO |
+| 6 | [RU-02](#ru-02) | Izbor jezika i vraćanje stanja mape | 📋 TODO |
+| 7 | [RU-03](#ru-03) | Ruski interfejs i odloženo učitavanje | 📋 TODO |
+| 8 | [RU-04](#ru-04) | Prevedeni nazivi i pretraga | 📋 TODO |
+| 9 | [RU-05](#ru-05) | Kartice, ture, natpisi i oflajn keš | 📋 TODO |
+| 10 | [RU-08](#ru-08) | Završna provera na telefonu i merenje učitavanja | 📋 TODO |
 
 ## Obim
 
 - Ruski obuhvata interfejs, filtere, pretragu, nazive spomenika, tekstualne podatke na karticama, posvete, ture i prevode natpisa. Uz prevod natpisa dostupan je original. Lokalne nazive zadržati u pretrazi i prikazati uz ruski naziv na kartici kad pomažu pri snalaženju.
-- Prvo izdanje uključuje **214 opisa** iz polaznog popisa. Obuhvata spomenike sa postojećim opisom koji su istaknuti ili imaju [ocenu 11 ili 12](BODOVANJE.md#algoritam). Naslov opisa u ruskom prikazu je „Описание“. Kad ruski prevod nedostaje, prikazuje se postojeći `sh` opis i kratka oznaka `SH` pored naslova. Kad zapisu nedostaje i `sh` opis, izostavlja se taj deo kartice. Nazive na samoj kartografskoj podlozi određuje dobavljač pločica.
+- Prvo izdanje uključuje **214 prevedenih opisa** iz [paketa](../data/prevodi-ru-detalji.json) i opise svih [čuvenih spomenika](BODOVANJE.md) (ocena 8 i više) koji u njemu [još nedostaju](#ru-10). Naslov opisa u ruskom prikazu je „Описание“. Kad ruski prevod nedostaje, prikazuje se postojeći `sh` opis i kratka oznaka `SH` pored naslova. Kad zapisu nedostaje i `sh` opis, izostavlja se taj deo kartice. Nazive na samoj kartografskoj podlozi određuje dobavljač pločica.
 - Ruski rečnik i ruski paketi podataka učitavaju se samo kad je aktivan `ru`. U zajedničkom kodu su izbor jezika i nazivi jezika u meniju. Podaci za markere, slike i pločice ostaju zajednički.
 
 ## Kako čitati plan
@@ -41,16 +42,16 @@ Provereno u projektu `spomeniks` na reviziji `8cf8a401` i u radnom stablu.
 
 - [Interfejs](../data/prevodi-ru-ui.json) sadrži ruske tekstove i nazive država. Dinamičke vrednosti su označene ključevima u dvostrukim vitičastim zagradama, a množina koristi kategorije `one`, `few`, `many` i `other`.
 - [Nazivi sa mape](../data/prevodi-ru-nazivi.json) imaju **10.987** prevoda. [Nazivi bez poznate lokacije](../data/prevodi-ru-nazivi-bez-lokacije.json) imaju **1.724** prevoda. To su izmereni brojevi trenutnih paketa. Prikaz broja zapisa u aplikaciji računa se iz podataka koji se tada učitaju. [Detalji](../data/prevodi-ru-detalji.json) sadrže 214 opisa, kratka polja kartice, posvete, ture i ruske oblike mesta i autora. [Natpisi](../data/prevodi-ru-natpisi.json) pokrivaju **2.012** zapisa i zadržavaju ID i redove izvornika.
-- Završen je prevod svih planiranih kategorija. Rečnik i 214 opisa pregledani su prema izvorniku. Dodatni pregled obuhvatio je **3.389** polja i redova natpisa uz lokalni jezički model i ručne ispravke. Sve označene stavke su razrešene. [Evidencija jezičke provere](../data/provere/ruski-prevodi.json)
+- Završen je prevod svih planiranih kategorija, osim [opisa čuvenih spomenika](#ru-10) koji nedostaju. Rečnik i 214 opisa pregledani su prema izvorniku. Dodatni pregled obuhvatio je **3.389** polja i redova natpisa uz lokalni jezički model i ručne ispravke. Sve označene stavke su razrešene. [Evidencija jezičke provere](../data/provere/ruski-prevodi.json)
 
 ## Procena i raspored
 
 | Faza | Koraci | Radni dani, min. / najverovatnije / maks. | Provera na kraju faze |
 |---|---|---|---|
-| Prevod | RU-01, RU-06, RU-07, RU-09 | 3,5 / 9 / 22 | Svaka stavka iz popisa prve verzije ima pregledan prevod, uključujući 214 opisa. |
+| Prevod | RU-01, RU-06, RU-07, RU-09, RU-10 | 3,6 / 9,3 / 22,6 | Svaka stavka iz popisa prve verzije ima pregledan prevod, uključujući opise svih čuvenih spomenika. |
 | Kodiranje | RU-02, RU-03, RU-04, RU-05 | 4 / 8,5 / 15 | Pripremljeni prevodi rade u interfejsu, pretrazi, karticama, turama i natpisima. `SH` i `EN` ne traže ruske fajlove, a prethodno učitani ruski paketi rade bez mreže. |
 | Provera | RU-08 | 1 / 2 / 3 | Provereni su mobilni tokovi, postojeći jezici i stvarni mrežni zahtevi. |
-| **Ukupno** | **9 koraka** | **8,5 / 19,5 / 40** | |
+| **Ukupno** | **10 koraka** | **8,6 / 19,8 / 40,6** | |
 
 ## Koraci
 
@@ -66,7 +67,7 @@ Provereno u projektu `spomeniks` na reviziji `8cf8a401` i u radnom stablu.
 
 ### RU-06 · Prevod naziva · 1 / 3 / 8 p · Aplikacija
 
-- Prevesti nazive u manjim paketima, počev od istaknutih spomenika i naziva memorijalnih celina. Koristiti terminologiju iz probnog prevoda i postojeće nazive kao izvor. Imenu i lokalitetu dati prednost nad doslovnim prevodom kad pomažu putniku da prepozna isti spomenik na terenu.
+- Prevesti nazive u manjim paketima, počev od čuvenih spomenika i naziva memorijalnih celina. Koristiti terminologiju iz probnog prevoda i postojeće nazive kao izvor. Imenu i lokalitetu dati prednost nad doslovnim prevodom kad pomažu putniku da prepozna isti spomenik na terenu.
 - Pripremiti prevode po stabilnim ID-jevima. Uporediti glavni paket sa `ucitaj_bazu()`, a dodatni sa `ucitaj_bez_lokacije()`. Proveriti da nema preklapanja paketa, praznih prevoda ili izostavljenih ID-jeva iz popisa prve verzije. Kada zapis pređe na mapu, preneti postojeći prevod uz isti ID u glavni paket. Pregledati nedosledne nazive iz evidencije jezičke provere.
 
 <a id="ru-07"></a>
@@ -81,7 +82,14 @@ Provereno u projektu `spomeniks` na reviziji `8cf8a401` i u radnom stablu.
 ### RU-09 · Opisi 214 spomenika · 1 / 2 / 4 p · Aplikacija
 
 - Prevesti oko 5.200 reči iz 214 postojećih opisa iz RU-01. Zadržati činjenice, imena i postojeće veze s posvetama po pravilima baze. Proveriti da ruski tekst zadovoljava postojeće ograničenje vidljive dužine opisa.
-- Pripremiti paket ruskih opisa po ID-ju. Proveriti svih 214 prevoda prema izvornim opisima i potvrditi da paket pokriva tačno dogovoreni popis. Kodiranje u RU-02 počinje kad su završeni RU-06, RU-07 i RU-09.
+- Pripremiti paket ruskih opisa po ID-ju. Proveriti svih 214 prevoda prema izvornim opisima i potvrditi da paket pokriva tačno dogovoreni popis. Kodiranje u RU-02 počinje kad su završeni RU-06, RU-07, RU-09 i RU-10.
+
+<a id="ru-10"></a>
+
+### RU-10 · Opisi čuvenih spomenika · 0.1 / 0.3 / 0.6 p · Aplikacija
+
+- Prevesti opise čuvenih spomenika kojih nema u paketu, po pravilima iz RU-09; 29.12.2026. ih je 30. Spisak dati funkcijom `cuven` iz [bodovanje.py](../alati/bodovanje.py) neposredno pre prevođenja, jer se menja sa ocenama.
+- Proveriti da svaki čuveni spomenik sa `sh` opisom ima i ruski.
 
 <a id="ru-02"></a>
 
@@ -112,7 +120,7 @@ Provereno u projektu `spomeniks` na reviziji `8cf8a401` i u radnom stablu.
 
 ### RU-05 · Kartice, ture i oflajn · 1 / 2.5 / 5 p · Aplikacija
 
-- Povezati ruske položaje, posvete, ture i ostale tekstove iz obima. Učitati paket od 214 opisa uz detalje samo kad je aktivan ruski. Kad ruski opis nedostaje, prikazati `sh` tekst uz naslov „Описание“ i kratku oznaku `SH`. Čitač ekrana treba da dobije pun naziv jezika, a tekst domaćeg opisa odgovarajući atribut `lang`. Kad `sh` tekst nije dostupan, izostaviti odeljak opisa. Ruski prevod natpisa preuzeti pri otvaranju natpisa i zadržati pristup originalu.
+- Povezati ruske položaje, posvete, ture i ostale tekstove iz obima. Učitati paket opisa uz detalje samo kad je aktivan ruski. Kad ruski opis nedostaje, prikazati `sh` tekst uz naslov „Описание“ i kratku oznaku `SH`. Čitač ekrana treba da dobije pun naziv jezika, a tekst domaćeg opisa odgovarajući atribut `lang`. Kad `sh` tekst nije dostupan, izostaviti odeljak opisa. Ruski prevod natpisa preuzeti pri otvaranju natpisa i zadržati pristup originalu.
 - Dodati ruske resurse u spisak [učitavanja na zahtev](../sw.js#L71). Pokriti prvu onlajn posetu dok service worker još ne kontroliše stranicu i ponovljeno korišćenje bez mreže posle učitavanja paketa. Sačuvati postojeći tok verzionisanja. Pratiti [pravilo za otisak izdanja](ALATI.md#objavljivanje-aplikacije-i-offline-keš).
 - Na isporučenim podacima proveriti da kartica bez natpisa ne preuzima ruski paket natpisa, da otvorena tura ima čitljive nazive stanica i da učitani ruski prevodi rade posle isključivanja mreže. Na prvom oflajn otvaranju sadržaja koji nije preuzet prikazati dostupni original ili postojeću poruku.
 
@@ -120,6 +128,7 @@ Provereno u projektu `spomeniks` na reviziji `8cf8a401` i u radnom stablu.
 
 ### RU-08 · Završna provera · 1 / 2 / 3 p · Aplikacija
 
+- Kad ruski proradi u aplikaciji, dodati testove pokrivenosti u `testovi/integracija`: svaki tekst interfejsa, vrsta, država, posveta, tura, naziv i natpis iz obima prvog izdanja i opis svakog čuvenog spomenika ima ruski prevod, a paket nema suvišnih ključeva. Test ispisuje šta nedostaje, pa svaki novi podatak bez prevoda pada pre objave.
 - Pokrenuti `node testovi/pokreni.mjs`, `node testovi/pokreni.mjs e2e`, `python -I -B alati/integritet.py` i `git diff --check`.
 - Na mobilnom ekranu proveriti izbor jezika, povratak na isti pogled mape, otvoreni spomenik, pretragu sa slikama i otvaranje ture. Proveriti jednu karticu sa ruskim opisom, jednu sa naslovom „Описание“ i oznakom `SH` pored njega i jednu bez odeljka opisa. Proveriti hladno učitavanje za sva tri jezika i ponovljeno rusko učitavanje oflajn u okruženju sa aktivnim service workerom.
 - U mrežnom panelu zabeležiti zahteve i prenete bajtove na hladnom kešu. Za `SH` i `EN` očekuje se **nula ruskih fajlova**. U `RU` proveriti odvojeno prvo crtanje, običnu pretragu, otvaranje filtera, uključivanje „Nepoznata lokacija“ i otvaranje prvog natpisa. Mapa se crta pre čekanja na nazive. Paket bez lokacije stiže pri uključivanju filtera ili otvaranju zapisa iz tog spiska, a paket natpisa pri otvaranju natpisa.

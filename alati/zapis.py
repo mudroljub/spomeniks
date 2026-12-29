@@ -15,7 +15,7 @@ Tip polja je u data/tipovi.d.ts; novo polje se dodaje i u REDOSLED, inače ga in
 import errno, hashlib, json, os, tempfile, threading, time
 from contextlib import contextmanager
 from pathlib import Path
-from bodovanje import oceni
+from bodovanje import cuven, oceni, ucitaj_znake
 
 _repo = os.path.normcase(os.path.realpath(os.path.join(os.path.dirname(__file__), '..')))
 BRAVA_PODATAKA = os.path.join(tempfile.gettempdir(), 'spomenici-' + hashlib.sha256(_repo.encode()).hexdigest()[:20] + '.lock')
@@ -76,7 +76,7 @@ def zakljucani_podaci(cekaj=30):
 
 REDOSLED = ['id', 'koordinate', 'priblizno', 'googleCid', 'mesto', 'polozaj', 'celina', 'izvor', 'wiki', 'wikiEn', 'slika', 'slikaOdnos', 'slikaPotpis', 'slikaIzvor', 'poredjenje',
             'naziv', 'nazivEn', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanje', 'vrediSpolja', 'stanjeGodina',
-            'vrsta', 'istaknut', 'ocena', 'prednost', 'drzava']
+            'vrsta', 'ocena', 'prednost', 'drzava']
 # polja za prozor spomenika, pretragu i filtere, koja ne trebaju za crtanje mape; u fajlovima mape ih nema, nego su u DETALJI
 POLJA_DETALJA = ('googleCid', 'polozaj', 'wiki', 'wikiEn', 'slikaPotpis', 'slikaIzvor', 'poredjenje', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanjeGodina')
 ISTAKNUTI, OSTALI, BEZ_LOKACIJE, IZVORI = 'data/spomenici-istaknuti.json', 'data/spomenici-ostali.json', 'data/van-mape/bez_lokacije.json', 'data/izvori/izvori.json'
@@ -94,9 +94,9 @@ def poredaj(zapis):
 
 
 def vidljivi_na_pocetku(spomenici):
-    """ID-jevi za prvi fajl, u kome je samo ono što se vidi na početnom zumu: istaknuti i celine koje ih tada predstavljaju."""
-    istaknuti = [s for s in spomenici if s.get('istaknut') is True and not s.get('priblizno')]
-    return {s['id'] for s in istaknuti} | {s['celina'] for s in istaknuti if s.get('celina')}
+    """ID-jevi za prvi fajl, u kome je samo ono što se vidi na početnom zumu: čuveni i celine koje ih tada predstavljaju."""
+    cuveni = [s for s in spomenici if cuven(s) and not s.get('priblizno')]
+    return {s['id'] for s in cuveni} | {s['celina'] for s in cuveni if s.get('celina')}
 
 
 @zakljucani_podaci()
@@ -212,9 +212,9 @@ def _izdvoj_izvore(zapisi, ostali_ids):
 
 
 def _upisi_ocene(zapisi):
-    izvori = _ucitaj(IZVORI, {})
+    izvori, znaci = _ucitaj(IZVORI, {}), ucitaj_znake()
     for s in zapisi:
-        s.update(oceni(s, izvori.get(s['id'], '')))
+        s.update(oceni(s, izvori.get(s['id'], ''), znaci))
 
 
 @zakljucani_podaci()

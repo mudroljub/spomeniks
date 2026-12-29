@@ -1,9 +1,9 @@
 // @ts-check
-import {mapa, zumSvih} from './mapa.js'
+import {mapa, telefon, zumSvih} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
 import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
 import {nazivSpomenika, prikazMesta, escapeHtml} from '../utils/helpers.js'
-import {najmanjiZum, prioritetPrikaza, slojSpomenika} from '../utils/vaznost.js'
+import {cuven, najmanjiZum, prioritetPrikaza, slojSpomenika} from '../utils/vaznost.js'
 
 const razmeraZuma = {4: 0.4, 5: 0.45, 6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
 const najveciZumRazmere = 15
@@ -18,20 +18,17 @@ const dajIkonicu = ({slika, sirina, visina, uvlacenjeBroja}, razmera, izabran, [
 
   const px = vrednost => Math.round(vrednost * razmera)
   const opcije = {
-    iconUrl: slika,
     iconSize: velicinaSlike({sirina, visina}, razmera),
     iconAnchor: [px(senka.levo + sirina / 2 - dx), px(visina - dy)],
     tooltipAnchor: [px(dx), px(dy - visina)],
     className: `oznaka-spomenika${izabran ? ' izabran' : ''}${priblizno ? ' priblizna-lokacija' : ''}`,
   }
-  const ikonica = priblizno || oznaka || broj
-    ? L.divIcon({...opcije, html: ikonicaSaOznakama({slika, sirina, visina, uvlacenjeBroja}, razmera, {priblizno, oznaka, broj})})
-    : L.icon(opcije)
+  // oko slike u elementu stoji nevidljiva površina za dodir (style.css), jer je izdaleka ikonica uža od prsta
+  const ikonica = L.divIcon({...opcije, html: ikonicaSaOznakama({slika, sirina, visina, uvlacenjeBroja}, razmera, {priblizno, oznaka, broj})})
   const napraviElement = ikonica.createIcon.bind(ikonica)
   ikonica.createIcon = prethodna => {
     const element = napraviElement(prethodna)
-    const slikaIkonice = element instanceof HTMLImageElement ? element : element.querySelector('img')
-    if (slikaIkonice) dodajObrisIkonici(slikaIkonice, slika, opcije.iconSize)
+    dodajObrisIkonici(element.querySelector('img'), slika, opcije.iconSize)
     return element
   }
   ikonice[kljuc] = ikonica
@@ -129,20 +126,25 @@ export default class Marker {
   constructor(spomen, pomak) {
     this.spomen = spomen
     this.pomak = pomak
-    this.najmanjiZum = najmanjiZum(spomen)
+    this.zumovi = {telefon: najmanjiZum(spomen, 'telefon'), racunar: najmanjiZum(spomen, 'racunar')}
     this.prioritet = prioritetPrikaza(spomen)
     this.sloj = slojSpomenika(spomen)
-    this.razmera = spomen.istaknut && spomen.vrsta === 'spomenik' ? 1.25 : razmeraVrste[spomen.vrsta] || 1
+    this.razmera = cuven(spomen) && spomen.vrsta === 'spomenik' ? 1.25 : razmeraVrste[spomen.vrsta] || 1
     this.izgled = izgledMarkera(spomen)
     this.pozicija = L.latLng(spomen.koordinate.lat, spomen.koordinate.lng)
   }
 
+  /** Zavisi od širine ekrana, koja se menja i okretanjem telefona. */
+  get najmanjiZum() {
+    return this.zumovi[telefon.matches ? 'telefon' : 'racunar']
+  }
+
   /** @param {Marker} clan */
   preuzmiVaznost(clan) {
-    this.najmanjiZum = Math.min(this.najmanjiZum, clan.najmanjiZum)
+    this.zumovi = {telefon: Math.min(this.zumovi.telefon, clan.zumovi.telefon), racunar: Math.min(this.zumovi.racunar, clan.zumovi.racunar)}
     this.sloj = Math.max(this.sloj, clan.sloj)
-    // manje od najmanje razlike dva prioriteta (0,5), da celina bude ispred svog spomenika, a ne i ispred važnijih
-    if (clan.prioritet >= this.prioritet) this.prioritet = clan.prioritet + 0.25
+    // manje od najmanje razlike dva prioriteta, da celina bude ispred svog spomenika, a ne i ispred važnijih
+    if (clan.prioritet >= this.prioritet) this.prioritet = clan.prioritet + 0.5
   }
 
   get element() {

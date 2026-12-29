@@ -428,7 +428,7 @@ export default class Ruta extends HTMLElement {
     const iskorisceneSlike = new Set()
     const definicije = new Map(this.definicije.map(d => [d.id, d]))
     const grupe = new Map(this.definicije.map(d => [d.id, d.grupa ?? d.oblast.drzave[0]]))
-    const stalna = tura => Boolean(definicije.get(tura.id).prag)
+    const stalna = tura => Boolean(definicije.get(tura.id).samoCuveni)
     const spisak = clanovi => {
       const ol = document.createElement('ol')
       ol.append(...clanovi.map(tura => this.praviTuru(tura, iskorisceneSlike)))
@@ -464,7 +464,7 @@ export default class Ruta extends HTMLElement {
   }
 
   osveziKartice() {
-    const stalanIzbor = this.definicije?.find(d => d.id === dajTuruId())?.prag
+    const stalanIzbor = this.definicije?.find(d => d.id === dajTuruId())?.samoCuveni
     this.panel.querySelector('#stalne-ture').hidden = this.kartica !== 'ture'
     this.panel.querySelector('#vrste-ture').hidden = this.kartica === 'planer' && (!dajTuruId() || Boolean(stalanIzbor))
     const broj = this.stanice().length
@@ -541,8 +541,8 @@ export default class Ruta extends HTMLElement {
     if (slika) red.querySelector('.tura').prepend(Object.assign(new Image(), {src: malaSlika(slika), alt: '', loading: 'lazy'}))
     red.querySelector('.ime').textContent = prevedi(naziv)
     const opisMesta = mesta.slice(0, 4).join(', ') + (mesta.length > 4 ? '…' : '')
-    const samoIstaknuti = this.definicije.find(d => d.id === id)?.prag
-    red.querySelector('.opis').textContent = samoIstaknuti ? t('opisIstaknutih') : t('stanice', clanovi.length) + (opisMesta ? `: ${opisMesta}` : '')
+    const samoCuveni = this.definicije.find(d => d.id === id)?.samoCuveni
+    red.querySelector('.opis').textContent = samoCuveni ? t('opisCuvenih') : t('stanice', clanovi.length) + (opisMesta ? `: ${opisMesta}` : '')
     red.querySelector('button').addEventListener('click', () => this.izaberi({id, naziv, spomenici, wiki}))
     return red
   }

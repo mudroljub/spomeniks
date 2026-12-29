@@ -134,6 +134,16 @@ stranica-autora {
   width: max-content;
 }
 
+/* prstu treba bar 24 px, a uski obelisk je izdaleka širok oko 10 */
+@media (pointer: coarse) {
+  .oznaka-spomenika::before {
+    content: '';
+    inset: min(0px, (100% - 24px) / 2);
+    position: absolute;
+    z-index: -1;
+  }
+}
+
 .oznaka-spomenika > .znacka-oznake {
   z-index: 1;
 }

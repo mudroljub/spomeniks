@@ -15,6 +15,7 @@ Predmet sa poljem `uslov`, odnosno polje iz `polja`, izostavlja se dok se uslov 
 Pravila: .claude/skills/spomenici-zetva/references/ (autori-i-posvete.md, lociranje-i-stanje.md) i docs/IZVORI.md."""
 import argparse, collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
+from bodovanje import cuven
 from pretraga import norm
 from zapis import IZVORI, ucitaj_bazu, ucitaj_bez_lokacije
 
@@ -24,8 +25,8 @@ PO_MESTU = {'slucajevi': 'data/provere/slucajevi.json', 'upozorenja': 'data/prov
 EVIDENCIJA_IZVORA = 'data/izvori/evidencija.json'
 STATUSI = ('delimično', 'nije obrađeno', 'zatvoreno')
 VAZNOST = {'spomen-park': 8, 'muzej': 8, 'spomenik': 8, 'spomen-groblje': 7, 'statua': 7, 'reljef': 6, 'spomen-kuca': 5}
-VAZNOST_ISTAKNUTOG = 10
-DELA = {'spomenik', 'statua', 'reljef'}  # pojedinačna dela: za podatke samo istaknuta, sa autorom ili sa člankom
+VAZNOST_CUVENOG = 10
+DELA = {'spomenik', 'statua', 'reljef'}  # pojedinačna dela: za podatke samo čuvena, sa autorom ili sa člankom
 PRVI_ZA_LOCIRANJE = {'spomenik', 'statua'}
 STRUCNI_IZVORI = ('hrcak.srce.hr', 'academia.edu', 'registar.kulturnadobra.hr', 'eid.gov.si', 'uzkn.gov.mk', 'nasledje.gov.rs')
 IZVORI_SLIKA = ('spomenikdatabase.org', 'partizanstvo.si', 'commons.wikimedia.org')
@@ -54,11 +55,11 @@ def clanak(s):
 
 
 def vazan(s):
-    return bool(s.get('istaknut')) or s['vrsta'] in VAZNOST
+    return cuven(s) or s['vrsta'] in VAZNOST
 
 
 def za_podatke(s):
-    return bool(s.get('istaknut')) or vazan(s) and (s['vrsta'] not in DELA or bool(autor(s) or clanak(s)))
+    return cuven(s) or vazan(s) and (s['vrsta'] not in DELA or bool(autor(s) or clanak(s)))
 
 
 def grupa_vrste(s):
@@ -66,7 +67,7 @@ def grupa_vrste(s):
 
 
 def vaznost(s):
-    return (VAZNOST_ISTAKNUTOG if s.get('istaknut') else VAZNOST[s['vrsta']]) + bool(autor(s))
+    return (VAZNOST_CUVENOG if cuven(s) else VAZNOST[s['vrsta']]) + bool(autor(s))
 
 
 def nedostaje(s):
@@ -113,8 +114,8 @@ def red_slika(izvori):
     kandidati = [s for s in ucitaj_bazu() + ucitaj_bez_lokacije() if privremena(s) or trazi_sliku(s)]
     provere = evidencija({s['id'] for s in kandidati})
     for s in kandidati:
-        osnov = 4 if s.get('istaknut') else 3 if autor(s) else 2
-        grupa = 0 if s.get('istaknut') else grupa_vrste(s)
+        osnov = 4 if cuven(s) else 3 if autor(s) else 2
+        grupa = 0 if cuven(s) else grupa_vrste(s)
         tacna = 'koordinate' in s and not s.get('priblizno')
         trazeno = any(p.startswith('fotografije.json#') for p in provere[s['id']])
         bodovi = (3 * osnov + 3 * trag_slike(s, izvori(s)) + 2 * tacna - 2 * trazeno
