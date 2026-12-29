@@ -128,7 +128,6 @@ const tekstovi = {
   posveta: {sh: 'Posvećeno', en: 'Dedicated to'},
   deoCeline: {sh: 'Deo celine', en: 'Part of'},
   uCelini: {sh: 'U ovoj celini', en: 'In this complex'},
-  spomeniciUCelini: {sh: n => `Spomenici u celini (${n})`, en: n => `Monuments in this complex (${n})`},
   natpis: {sh: 'Natpis', en: 'Inscription'},
   natpisNedostupan: {sh: 'Natpis nije učitan. Proveri internet i otvori ga ponovo.', en: 'Inscription not loaded. Check your connection and open it again.'},
   sviAutori: {sh: 'Svi autori', en: 'All artists'},

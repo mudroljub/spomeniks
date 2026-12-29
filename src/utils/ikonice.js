@@ -56,14 +56,14 @@ const slikaZnaka = (izgled, razmera, stil) => {
   return `<img src="${izgled.slika}" width="${sirina}" height="${visina}" alt="" style="${stil}">`
 }
 
-export const ikonicaSaOznakama = ({slika, sirina, visina}, razmera, {priblizno = false, oznaka = null, broj = 0}) => {
+export const ikonicaSaOznakama = ({slika, sirina, visina, uvlacenjeBroja = 0}, razmera, {priblizno = false, oznaka = null, broj = 0}) => {
   const px = vrednost => Math.round(vrednost * razmera)
   const osnova = velicinaZnacke(razmera)
   const znacka = oznaka && Math.round(osnova * znackeOznaka[oznaka].velicina)
   return slikaZnaka({slika, sirina, visina}, razmera, 'display: block')
     + (priblizno ? `<img class="oznaka-priblizno" src="${pribliznaOznaka}" width="8" height="12" alt="" style="position: absolute; left: ${Math.max(0, px(senka.levo + sirina / 2) - 4)}px; top: ${Math.max(0, px(visina / 2) - 3)}px">` : '')
     + (oznaka ? `<img class="znacka-oznake" src="${znackeOznaka[oznaka].slika}" width="${znacka}" height="${znacka}" alt="" style="position: absolute; left: ${px(senka.levo + sirina / 2) - Math.round(znacka / 2)}px; top: ${Math.max(0, px(visina) - Math.round(osnova * 0.75 + znacka / 2))}px">` : '')
-    + (broj ? `<span class="broj-u-celini" style="left: ${px(senka.levo + sirina) - 6}px">${broj}</span>` : '')
+    + (broj ? `<span class="broj-u-celini" style="left: ${px(senka.levo + sirina - uvlacenjeBroja) - 6}px">${broj}</span>` : '')
 }
 
 export const znak = ({slika, sirina, visina}, visinaZnaka, {priblizno = false, oznaka = null} = {}) => {
@@ -83,10 +83,12 @@ export const znakVrste = (vrsta, razmera = 1) =>
   znak(izgledMarkera({vrsta: vrsta === 'istaknut' ? 'spomenik' : vrsta}), Math.round((visineVrsta[vrsta] || visinaObeliska) * razmera))
 
 const velicine = {spomenik: [14, 50], 'spomen-park': [34, 50], 'spomen-groblje': [29, 32], 'spomen-kuca': [34, 38], 'spomen-obelezje': [20, 28], 'spomen-cesma': [24, 30], muzej: [34, 38], groblje: [20, 28], 'spomen-ploca': [22, 16], reljef: [22, 16], bista: [22, 35], statua: [24, 48]}
+// obelisk u parku je uži od cele ikonice, pa bi broj uz njenu ivicu stajao predaleko
+const uvlacenjaBroja = {'spomen-park': 5}
 
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'vrsta' | 'stanje'>} spomenik */
 export const izgledMarkera = ({vrsta, stanje}) => {
   const varijanta = nestao(stanje) ? 'uklonjen' : ruine(stanje) ? 'rusevina' : 'postoji'
   const [sirina, visina] = velicine[vrsta]
-  return {slika: `slike/markeri/${vrsta}-${varijanta}.svg`, sirina, visina}
+  return {slika: `slike/markeri/${vrsta}-${varijanta}.svg`, sirina, visina, ...(uvlacenjaBroja[vrsta] && {uvlacenjeBroja: uvlacenjaBroja[vrsta]})}
 }

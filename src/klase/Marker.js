@@ -12,7 +12,7 @@ const razmeraVrste = {'spomen-park': 1.25, 'spomen-groblje': 1.25, bista: 0.8, '
 const slojIzabranog = 17000 // iznad svih slojeva iz slojSpomenika, ispod brojeva stanica
 
 const ikonice = {}
-const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0], {priblizno = false, oznaka = null, broj = 0} = {}) => {
+const dajIkonicu = ({slika, sirina, visina, uvlacenjeBroja}, razmera, izabran, [dx, dy] = [0, 0], {priblizno = false, oznaka = null, broj = 0} = {}) => {
   const kljuc = [slika, razmera, izabran, dx, dy, priblizno, oznaka, broj].join()
   if (ikonice[kljuc]) return ikonice[kljuc]
 
@@ -25,7 +25,7 @@ const dajIkonicu = ({slika, sirina, visina}, razmera, izabran, [dx, dy] = [0, 0]
     className: `oznaka-spomenika${izabran ? ' izabran' : ''}${priblizno ? ' priblizna-lokacija' : ''}`,
   }
   const ikonica = priblizno || oznaka || broj
-    ? L.divIcon({...opcije, html: ikonicaSaOznakama({slika, sirina, visina}, razmera, {priblizno, oznaka, broj})})
+    ? L.divIcon({...opcije, html: ikonicaSaOznakama({slika, sirina, visina, uvlacenjeBroja}, razmera, {priblizno, oznaka, broj})})
     : L.icon(opcije)
   const napraviElement = ikonica.createIcon.bind(ikonica)
   ikonica.createIcon = prethodna => {

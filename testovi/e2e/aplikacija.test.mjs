@@ -679,19 +679,6 @@ test('pretraga naziva vrste prikazuje najvažnije spomenike te vrste prve', asyn
   }
 })
 
-test('prečica u detaljima celine vodi do postojećih kartica spomenika', async () => {
-  await otvori('#tjentiste-dolina-heroja')
-  const detalji = "document.querySelector('detalji-spomenika').shadowRoot"
-  const dugme = `${detalji}.querySelector('#idi-na-clanove')`
-  await sacekaj(`${dugme}?.checkVisibility()`, 'prečica spomenika u celini')
-  const broj = await izvrsi(`${detalji}.querySelectorAll('.clanovi a').length`)
-  assert.ok(broj > 1)
-  assert.equal(await izvrsi(`${dugme}.textContent`), `Spomenici u celini (${broj}) ↓`)
-  await dodirni([await izvrsi(`(() => { const r = ${dugme}.getBoundingClientRect(); return {x:r.x + r.width / 2, y:r.y + r.height / 2} })()`)])
-  await sacekaj(`${detalji}.activeElement === ${detalji}.querySelector('.clanovi h3') && ${detalji}.querySelector('#panel').scrollTop > 0`, 'kartice u vidljivom delu detalja')
-  assert.equal(await izvrsi('location.hash'), '#tjentiste-dolina-heroja')
-})
-
 test('dodir na ikonicu odmah otvara prozor, bez čekanja na drugi dodir', async () => {
   await otvori()
   const cilj = await izvrsi(`(() => {
@@ -832,6 +819,20 @@ test('pretraga nalazi i uklonjen spomenik, koji je bez pretrage sakriven, a filt
   assert.equal(Number(await sacekaj(BROJ, 'broj bez izabranog stanja')), 0)
   await izvrsi(`${cip('nestao')}.click()`)
   assert.equal(await broj(), '1 spomenik')
+  await izvrsi(`${filteri}.zatvori()`)
+})
+
+test('spomenik nepoznatog stanja je na početku sakriven, a pokazuje ga svoja opcija u filteru', async () => {
+  await otvori()
+  await sacekaj("document.documentElement.dataset.podaci==='svi'", 'svi spomenici')
+  const stanja = () => izvrsi("[...new Set(document.querySelector('polje-pretraga').filtrirano.map(s => s.spomenik.stanje || 'postoji'))]")
+  assert.ok(!(await stanja()).includes('nepoznato'))
+  await izvrsi("document.querySelector('polje-pretraga .dugme-filteri').click()")
+  const filteri = "document.querySelector('panel-filteri')"
+  const cip = opcija => `${filteri}.sadrzaj.querySelector('.cip[data-grupa="stanje"][data-opcija="${opcija}"]')`
+  assert.equal(await izvrsi(`${cip('nepoznato')}.getAttribute('aria-pressed')`), 'false')
+  await izvrsi(`${cip('postoji')}.click(); ${cip('rusevine')}.click(); ${cip('nepoznato')}.click()`)
+  assert.deepEqual(await stanja(), ['nepoznato'])
   await izvrsi(`${filteri}.zatvori()`)
 })
 

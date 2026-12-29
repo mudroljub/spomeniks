@@ -258,7 +258,7 @@ CELINE_NA_ISTOM_MESTU = [
     ('kakanj-bista-rudija-cajavca', 'kakanj-spomen-ploca-nob'),
     ('dugo-polje-spomen-ploca-ranjenim-pripadnicima-xvi', 'dugo-polje-spomenik-palim-borcima'),
     ('drinic-spomen-ploca-stampanju-borbe-u-selu', 'drinic-spomenik-na-mjestu-formiranja-xii-krajiske'),
-    ('raca-bista-bogosava-markovica', 'raca-bista-nikole-nastasovica-radeta', 'raca-spomenik'),
+    ('raca-bista-bogosava-markovica', 'raca-bista-nikole-nastasovica-radeta', 'raca-bista-dragana-mauzera', 'raca-spomenik'),
     ('bijeljina-bista-radojke-lakic', 'bijeljina-spomen-ploca-nob', 'bijeljina-spomen-ploca-palim-ucenicima-gimnazije', 'bijeljina-spomenik-palim-ucenicima-i-nastavnicima'),
     ('janja-spomen-ploca-momiru-kosti-i-vojinu-lazicima', 'janja-spomen-ploca-partizanskom-napadu-i-likvidaci'),
     ('dragaljevac-gornji-bista-laze-stojanovica-lazica', 'dragaljevac-gornji-spomen-ploca-100-godina-obrazov', 'dragaljevac-gornji-spomen-ploca-bazi-ii-cete-i-maj'),

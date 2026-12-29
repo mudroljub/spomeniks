@@ -32,6 +32,8 @@ Posle gledanja slika obavezno proveri u izvorima kako su autori ili ustanova koj
 
 Pored glavnog spomenika: reljefi, biste, spomen-ploče, stihovi i natpisi na zidovima i klupama, humke i grobnice, česme, muzej i spomen-kuća, i sačuvani ostaci iz rata (stubovi, bunkeri, barake, rovovi). Red istih predmeta je jedan zapis.
 
+Deo bez slike je u celini samo izuzetno, kad ima druge značajne podatke (korisnik, 2026-12-29): svoju priču ili događaj, sadržajan natpis, broj sahranjenih ili vodećeg vajara; ime, godina, autor i biografija nisu dovoljni. Ostali idu u arhivu, pominju se u opisu parka, a u celinu se vraćaju kad im se nađe slika. Ime sa postolja često se pročita tek na originalu u punoj veličini, pa ga pogledaj pre nego što bistu proglasiš nepoznatom.
+
 Glavne celine moraju biti nađene, a svaka ploča ne mora da bude zaseban zapis (korisnik, 2026-12-29). Ploča, natpis ili kamen uz veći deo ide u opis ili natpis tog dela; svoj zapis dobija kad stoji posebno i ima svoju temu ili delo. Mala celina koju putnik vidi odjednom (Ljutotuk: stubovi i tribine) ostaje jedan zapis.
 
 ## Redosled

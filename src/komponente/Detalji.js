@@ -415,19 +415,6 @@ style.textContent = `
     color: #fff;
   }
 
-  #idi-na-clanove {
-    background: none;
-    border: none;
-    color: var(--boja);
-    cursor: pointer;
-    font: inherit;
-    font-weight: 600;
-    min-height: 44px;
-    padding: 0;
-    text-align: left;
-    text-decoration: underline;
-  }
-
   .clanovi {
     margin-top: 14px;
   }
@@ -697,7 +684,6 @@ export default class Detalji extends HTMLElement {
 
     const naziv = escapeHtml(nazivSpomenika(spomen))
     const mesto = escapeHtml(prikazMesta(spomen))
-    const brojClanova = this.clanovi.get(spomen.id)?.length
     this.panel.innerHTML = `
       ${izRute ? `<button id="nazad">‹ ${t('trenutnaRuta')}</button>` : ''}
       <header>
@@ -711,7 +697,6 @@ export default class Detalji extends HTMLElement {
       </header>
       <div class="sadrzaj">
         <p class="mesto">${kucica}${[naziv ? mesto : '', escapeHtml(nazivDrzave(spomen.drzava || ''))].filter(Boolean).join(', ')}${spomen.godina ? ` · ${escapeHtml(spomen.godina)}` : ''}</p>
-        ${brojClanova ? `<button type="button" id="idi-na-clanove" aria-controls="clanovi">${t('spomeniciUCelini', brojClanova)} ↓</button>` : ''}
         ${this.redoviPodataka(spomen).map(red => `<p class="podaci">${red}</p>`).join('')}
         <p class="akcije">
           <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="glavna ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
@@ -730,11 +715,6 @@ export default class Detalji extends HTMLElement {
       </div>
     `
     this.panel.querySelector('#zatvori').addEventListener('click', () => mapa.fire('izbor', {marker: null}))
-    this.panel.querySelector('#idi-na-clanove')?.addEventListener('click', () => {
-      const naslov = this.panel.querySelector('#clanovi h3')
-      naslov.focus({preventScroll: true})
-      naslov.scrollIntoView({block: 'start', inline: 'nearest'})
-    })
     this.panel.querySelector('#dopuna').addEventListener('click', () => {
       location.href = prijavaUrl(spomen)
     })
@@ -841,7 +821,7 @@ export default class Detalji extends HTMLElement {
     const kartice = spomenici.map(spomenik => this.linkSpomenika(spomenik, `
       ${this.slicicaSpomenika(spomenik)}
       ${escapeHtml(nazivSpomenika(spomenik))}`))
-    return `<section id="clanovi" class="clanovi"><h3 tabindex="-1">${t('uCelini')}</h3><div>${kartice.join('')}</div></section>`
+    return `<section class="clanovi"><h3>${t('uCelini')}</h3><div>${kartice.join('')}</div></section>`
   }
 
   postaviPosvete(posvete) {
