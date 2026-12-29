@@ -587,7 +587,7 @@ test('celina važi koliko njen najvažniji spomenik, a udaljen spomenik se odvaj
   // sam park bi se video tek od zuma 8, a spomenik streljanim đacima je skoro 700 m od njega
   const sumarice = ['kragujevac-spomen-park-kragujevacki-oktobar', 'kragujevac-sumarice-park']
   for (const zum of [7, 12]) await samoCelina(...sumarice, zum)
-  const naTelefonu = await stanje(...sumarice, 13)
+  const naTelefonu = await stanje(...sumarice, 14)
   assert.ok(naTelefonu.nacrtani > 0)
   assert.equal(naTelefonu.uBroju + naTelefonu.nacrtani, naTelefonu.svi, 'i spomenik skriven zbog gužve ulazi u broj')
   try {

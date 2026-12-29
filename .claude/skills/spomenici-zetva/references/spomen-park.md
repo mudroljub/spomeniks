@@ -22,6 +22,7 @@ Pored glavnog spomenika: reljefi, biste, spomen-ploče, stihovi i natpisi na zid
 
 ## Slike
 
+- Za svaki deo biraj [najbolju sliku iz cele kategorije](../../spomenici-slike/references/pravila-za-fotografije.md#izbor-i-upis), ne prvu upotrebljivu.
 - Park predstavlja širok pogled na kome se vidi raspored, a ne ploča ili detalj; slika detalja pripada zapisu tog dela.
 - Park i njegov deo nemaju istu sliku, jer se u traci na dnu vidi dvaput. Ista slika je privremeno rešenje dok se ne nađe druga.
 - Za deo parka je bolji krupan kadar na kome se figure vide i na telefonu, nego snimak celog zida.
