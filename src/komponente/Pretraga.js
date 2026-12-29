@@ -6,6 +6,7 @@ import {izgledMarkera} from '../utils/ikonice.js'
 import {t, domaciNazivDrzave, naziviVrste} from '../utils/jezik.js'
 import {dajNaziv, dajRutu} from '../utils/ruta.js'
 import {upravljajPanelom} from '../utils/ui.js'
+import {poOceni, vrstePoVaznosti} from '../utils/vaznost.js'
 
 const style = document.createElement('style')
 style.textContent = `
@@ -262,6 +263,16 @@ const praviTekst = spomenik => {
   ].join(' '))
 }
 
+const podudaranje = (spomenik, fraza, trazenaVrsta) => {
+  if (!fraza) return 0
+  if (spomenik.vrsta === trazenaVrsta) return 4
+  const tekstovi = [spomenik.naziv, spomenik.nazivEn, spomenik.mesto, prikazMesta(spomenik)]
+    .filter(Boolean).map(normalizuj)
+  if (tekstovi.includes(fraza)) return 3
+  if (tekstovi.some(tekst => tekst.startsWith(fraza))) return 2
+  return Number(tekstovi.some(tekst => tekst.includes(fraza)))
+}
+
 export default class Pretraga extends HTMLElement {
   /**
    * @param {any[]} stavke
@@ -320,8 +331,7 @@ export default class Pretraga extends HTMLElement {
       if (this.rezultat.hidden || !this.filtrirano.length) return
       this.polje.blur()
       mapa.fire('izbor', {marker: null, izvor: 'rezultati'})
-      this.listaRezultata.replaceChildren()
-      this.dodajRedoveRezultata()
+      this.popuniRezultate(rezultataPoStrani)
       this.panelRezultata.hidden = false
       this.panelRezultata.scrollTop = 0
     })
@@ -492,9 +502,22 @@ export default class Pretraga extends HTMLElement {
     else this.filteri.ponisti()
   }
 
+  popuniRezultate(koliko) {
+    const unos = normalizuj(this.polje.value)
+    const fraza = unos.length >= najmanjeSlova ? unos : ''
+    const trazenaVrsta = vrstePoVaznosti.find(vrsta =>
+      Object.values(naziviVrste(vrsta)).some(naziv => normalizuj(naziv) === fraza))
+    this.poredjaniRezultati = this.filtrirano
+      .map(stavka => ({stavka, pogodak: podudaranje(stavka.spomenik, fraza, trazenaVrsta)}))
+      .sort((a, b) => b.pogodak - a.pogodak || poOceni(a.stavka.spomenik, b.stavka.spomenik))
+      .map(({stavka}) => stavka)
+    this.listaRezultata.replaceChildren()
+    this.dodajRedoveRezultata(koliko)
+  }
+
   dodajRedoveRezultata(koliko = rezultataPoStrani) {
     const od = this.listaRezultata.childElementCount
-    const redovi = this.filtrirano.slice(od, od + koliko).map(({spomenik, marker}) => {
+    const redovi = this.poredjaniRezultati.slice(od, od + koliko).map(({spomenik, marker}) => {
       const red = document.createElement('li')
       const dugme = document.createElement('button')
       dugme.type = 'button'
@@ -524,7 +547,7 @@ export default class Pretraga extends HTMLElement {
       return red
     })
     this.listaRezultata.append(...redovi)
-    this.josRezultata.hidden = this.listaRezultata.childElementCount >= this.filtrirano.length
+    this.josRezultata.hidden = this.listaRezultata.childElementCount >= this.poredjaniRezultati.length
   }
 
   osveziPrikaz(suzeno, ukupno) {
@@ -543,11 +566,7 @@ export default class Pretraga extends HTMLElement {
     this.dugmeRezultata.hidden = !imaRezultata
     this.dugmeRezultata.textContent = this.naslovRezultata.textContent = t('rezultatiPretrage', this.filtrirano.length)
     if (!suzeno || !imaRezultata) this.panelRezultata.hidden = true
-    if (!this.panelRezultata.hidden) {
-      const koliko = this.listaRezultata.childElementCount
-      this.listaRezultata.replaceChildren()
-      this.dodajRedoveRezultata(koliko)
-    }
+    if (!this.panelRezultata.hidden) this.popuniRezultate(this.listaRezultata.childElementCount)
   }
 }
 

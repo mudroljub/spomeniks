@@ -635,6 +635,13 @@ test('mobilna pretraga iz spiska otvara spomenik koji je na mapi zaklonjen', asy
   assert.ok(razmak >= 0 && razmak <= 64, 'spisak je odmah ispod polja i dugmeta za rezultate')
   await sacekaj(`${panel}.querySelector('li img[src^="slike/male/"]')?.naturalWidth`, 'učitana fotografija spomenika u rezultatima')
   assert.equal(await izvrsi(`${panel}.querySelectorAll('li img').length`), await izvrsi(`${panel}.querySelectorAll('li').length`))
+  const nazivi = `[...${panel}.querySelectorAll('li button > span')].map(s => s.firstChild.textContent)`
+  const poVaznosti = await izvrsi(`(async () => {
+    const {poOceni} = await import('./src/utils/vaznost.js')
+    return ${pretraga}.filtrirano.map(s => s.spomenik).filter(s => s.mesto === 'Tjentište').sort(poOceni).map(s => s.naziv)
+  })()`)
+  assert.ok(poVaznosti.length > 1)
+  assert.deepEqual((await izvrsi(nazivi)).filter(naziv => poVaznosti.includes(naziv)), poVaznosti)
   const grobnica = `[...${panel}.querySelectorAll('li button')].find(b => b.textContent.startsWith('Grobnica palih boraca'))`
   assert.match(await izvrsi(`${grobnica}.querySelector('small').textContent`), /Groblje · Tjentište/i)
   await izvrsi(`${grobnica}.scrollIntoView({block: 'center'})`)
@@ -642,6 +649,34 @@ test('mobilna pretraga iz spiska otvara spomenik koji je na mapi zaklonjen', asy
   await sacekaj("location.hash === '#tjentiste-grobnica-boraca'", 'otvorena grobnica')
   assert.equal(await izvrsi(`${panel}.hidden`), true)
   assert.equal(await izvrsi("document.querySelector('#pretraga').value"), 'Tjentište')
+
+  await izvrsi(`{const p = document.querySelector('#pretraga'); p.value = 'Kozara'; p.dispatchEvent(new Event('input', {bubbles: true}))}`)
+  await sacekaj(`${pretraga}.odlozena === undefined`, 'rezultati za Kozaru')
+  await dodirni([await tacka(dugme)])
+  await sacekaj(`!${panel}.hidden`, 'spisak za Kozaru')
+  const pogodci = await izvrsi(nazivi)
+  const tacan = pogodci.indexOf('Zid sa imenima poginulih boraca')
+  const delimican = pogodci.indexOf('Spomenik žrtvama Kozaračke ofanzive')
+  assert.ok(tacan >= 0 && tacan < delimican, 'tačno mesto ima prednost nad važnijim delimičnim pogotkom')
+})
+
+test('pretraga naziva vrste prikazuje najvažnije spomenike te vrste prve', async () => {
+  await otvori()
+  const pretraga = "document.querySelector('polje-pretraga')"
+  const panel = "document.querySelector('#spisak-rezultata')"
+  for (const upit of ['spomenik', 'Monument']) {
+    await izvrsi(`{const p = document.querySelector('#pretraga'); p.value = ${JSON.stringify(upit)}; p.dispatchEvent(new Event('input', {bubbles: true}))}`)
+    await sacekaj(`${pretraga}.odlozena === undefined && ${pretraga}.dugmeRezultata.checkVisibility()`, 'rezultati za naziv vrste')
+    await klikni(`${pretraga}.dugmeRezultata`)
+    await sacekaj(`!${panel}.hidden`, 'spisak za naziv vrste')
+    const ocekivani = await izvrsi(`(async () => {
+      const {poOceni} = await import('./src/utils/vaznost.js')
+      return ${pretraga}.filtrirano.map(s => s.spomenik).filter(s => s.vrsta === 'spomenik').sort(poOceni).slice(0, 5).map(s => s.naziv || s.mesto)
+    })()`)
+    const prikazani = await izvrsi(`[...${panel}.querySelectorAll('li button > span')].slice(0, 5).map(s => s.firstChild.textContent)`)
+    assert.equal(ocekivani.length, 5)
+    assert.deepEqual(prikazani, ocekivani, upit)
+  }
 })
 
 test('prečica u detaljima celine vodi do postojećih kartica spomenika', async () => {
