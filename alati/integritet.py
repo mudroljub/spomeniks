@@ -1,7 +1,7 @@
 import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from red import BELESKE, EVIDENCIJA_IZVORA, PO_MESTU, STATUSI
-from bodovanje import oceni, ucitaj_znake
+from bodovanje import PRAG_CUVENIH, oceni, ucitaj_znake
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, ucitaj_arhivu, ucitaj_mapu, vidljivi_na_pocetku
 sys.stdout.reconfigure(encoding='utf-8')
 cuveni, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
@@ -625,7 +625,7 @@ for s in d:
     if s.get('slikaPotpis') and not s.get('slika'): greske['potpis bez slike'].append(i)
     if 'poredjenje' in s and not poredjenje_u_redu(s): greske['neispravne slike za poredjenje'].append(i)
     elif 'poredjenje' in s and s['poredjenje'][0]['kada'] == 'sad' and s.get('stanje') != 'uklonjen': greske['glavna slika prikazuje staro stanje'].append(i)
-    if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|(sr|sh|hr|bs|mk|sl)\.wikipedia\.org/wiki/[^/\s:]+:|www\.flickr\.com/photos/|www\.google\.com/maps/)\S+', str(s['slikaIzvor']))):
+    if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|(sr|sh|hr|bs|mk|sl)\.wikipedia\.org/wiki/[^/\s:]+:|www\.flickr\.com/photos/|www\.google\.com/maps/)\S+|https?://(?!([^/\s]+\.)?(wikimedia|wikipedia|flickr|google)\.)[^/\s]+/\S+', str(s['slikaIzvor']))):
         greske['los izvor slike'].append((i, s['slikaIzvor']))
     if bool(s.get('slika')) != bool(s.get('slikaOdnos')): greske['slika bez odnosa (pokreni slike_odnos.py)'].append(i)
     if 'izvor' in s: greske['izvor u bazi (pripada data/izvori/izvori.json)'].append(i)
@@ -685,6 +685,8 @@ for t in ture:
         greske['tura bez oblasti'].append(t.get('naziv'))
     if 'spomenici' in t: greske['tura sa rucnim stanicama'].append(t.get('naziv'))
     if t.get('samoCuveni', True) is not True: greske['tura: samoCuveni nije true'].append(t.get('naziv'))
+    if 'najmanjaOcena' in t and (t.get('samoCuveni') is not True or type(t['najmanjaOcena']) is not int or t['najmanjaOcena'] < PRAG_CUVENIH):
+        greske['tura: los prag ocene'].append(t.get('naziv'))
     if t.get('grupa', 'Vojvodina') != 'Vojvodina': greske['tura: losa grupa'].append(t.get('naziv'))
     mesta_ture = oblast.get('mesta')
     if mesta_ture is not None and (not isinstance(mesta_ture, list) or not mesta_ture or not all(isinstance(x, str) and x.strip() for x in mesta_ture)):

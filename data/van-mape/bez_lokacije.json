@@ -1257,8 +1257,12 @@
     "nazivEn": "Ossuary of Victims of Fascist Terror",
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
+    "opis": {
+      "sh": "Kosturnica je teško oštećena devedesetih, a poslednjih godina je obnovljena.",
+      "en": "The ossuary was badly damaged in the 1990s and has been restored in recent years."
+    },
     "ocena": 0,
-    "prednost": 128
+    "prednost": 129
   },
   {
     "id": "race-spomenik-zrtvama-fasistickog-terora",
@@ -8917,20 +8921,6 @@
     "prednost": 128
   },
   {
-    "id": "gornja-rijeka-spomenik-djeci-iz-podkozarja",
-    "naselje": {
-      "lat": 46.1097,
-      "lng": 16.3924
-    },
-    "mesto": "Gornja Rijeka",
-    "naziv": "Spomenik djeci iz Podkozarja",
-    "posveta": "djeci iz Podkozarja",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "ocena": 3,
-    "prednost": 134
-  },
-  {
     "id": "biljaca-spomen-cesma",
     "naselje": {
       "lat": 42.3554,
@@ -9287,24 +9277,6 @@
     "drzava": "Macedonia",
     "ocena": 1,
     "prednost": 130
-  },
-  {
-    "id": "vrban-spomenik-palim-borcima",
-    "naselje": {
-      "lat": 42.4124,
-      "lng": 21.6739
-    },
-    "mesto": "Vrban",
-    "naziv": "Spomenik palim borcima",
-    "opis": {
-      "sh": "Posvećeno desetorici partizana poginulih pri proboju iz obruča nakon bugarskog napada na logor Vranjskog odreda „Sima Pogačarević“ 8. oktobra 1942.",
-      "en": "Dedicated to ten Partisans killed while breaking out of an encirclement after the Bulgarian attack on the camp of the Vranje “Sima Pogačarević” Detachment on 8 October 1942."
-    },
-    "godina": "1977",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
   },
   {
     "id": "vrbjani-spomenik",

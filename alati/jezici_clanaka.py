@@ -3,7 +3,7 @@
     python -I alati/jezici_clanaka.py          # samo članci koji još nisu prebrojani
     python -I alati/jezici_clanaka.py --sve    # ponovo svi
 
-Vikipedija brzo odbija česte zahteve, pa ide po 50 članaka uz pauzu; posle drugog odbijanja staje i čuva što je dobijeno.
+Vikipedija brzo odbija česte zahteve, pa ide po 50 članaka uz pauzu; na prvo odbijanje staje i čuva što je dobijeno.
 Posle toga pokreni `python -I alati/bodovanje.py`, da se ocene preračunaju."""
 import argparse, collections, json, os, sys, time, urllib.error, urllib.request
 from urllib.parse import unquote, urlencode, urlparse
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je po
 from bodovanje import DOMACI_JEZICI, JEZICI_CLANAKA, clanci, jezik_clanka, procitaj_json
 from zapis import ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
 
-PAKET, PAUZA, PAUZA_POSLE_ODBIJANJA = 50, 8, 90
+PAKET, PAUZA = 50, 8
 
 
 class Odbijeno(Exception):
@@ -78,15 +78,14 @@ def main():
     po_jeziku = collections.defaultdict(list)
     for link in sorted(trazeni): po_jeziku[jezik_clanka(link)].append(link)
     paketi = [(j, linkovi[k:k + PAKET]) for j, linkovi in po_jeziku.items() for k in range(0, len(linkovi), PAKET)]
-    dobijeno, odbijanja = {}, 0
-    while paketi and odbijanja < 2:
+    dobijeno = {}
+    while paketi:
         try:
             dobijeno |= prebroj_paket(*paketi[0])
             paketi.pop(0)
         except Odbijeno as e:
-            odbijanja += 1
             print('odbijeno:', e)
-            if odbijanja < 2: time.sleep(PAUZA_POSLE_ODBIJANJA)
+            break
         if paketi: time.sleep(PAUZA)
     with zakljucani_podaci():
         poznati = {**procitaj_json(JEZICI_CLANAKA, {}), **dobijeno}

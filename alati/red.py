@@ -17,7 +17,7 @@ import argparse, collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from bodovanje import cuven
 from pretraga import norm
-from zapis import IZVORI, ucitaj_bazu, ucitaj_bez_lokacije
+from zapis import IZVORI, sa_imgura, ucitaj_bazu, ucitaj_bez_lokacije
 
 BELESKE = {'podaci': ('sredjivanje.json', 'dopuna-nereseno'), 'slike': ('fotografije.json', 'fotografije-otvoreno'),
            'lokacije': ('lociranje.json', 'lociranje-otvoreno')}
@@ -105,8 +105,8 @@ def red_podataka(izvori):
 def red_slika(izvori):
     zabelezeno = beleske('slike')
     def privremena(s):
-        potpis = zabelezeno.get(s['id'], {}).get('privremena')
-        return potpis and s.get('slikaPotpis') == potpis
+        beleska = zabelezeno.get(s['id'], {})
+        return sa_imgura(s) and 'uslov' not in beleska or bool(beleska.get('privremena')) and s.get('slikaPotpis') == beleska['privremena']
 
     def trazi_sliku(s):
         return not s.get('slika') and vazan(s) and 'uslov' not in zabelezeno.get(s['id'], {})

@@ -44,14 +44,19 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, otvorena pitanja `p
   - šalju se jedan po jedan, sa pauzom od najmanje 3 s (Wikidata `wbgetentities` 10 s, Google mape 8 s);
   - nose User-Agent `spomeniks/1.0 (https://mudroljub.github.io/spomeniks)`;
   - kad postoji zbirni upit, koristi se on: Wikimedia `titles=` i Commons `prop=coordinates|imageinfo` do 50 naslova; duge liste idu POST-om, jer GET vraća 414.
-- **Greške:** na 429, 504 ili captcha odmah stani. Nastavi tek posle duže pauze, sporije, ili lakšim upitom (npr. po državama).
+- **Prvo odbijanje je kraj** (korisnik, 2026-12-29), za svaki server bez izuzetka:
+  - na 401, 403, 429, `ratelimited`, `maxlag`, prijavu ili captcha tom serveru se ne šalje više nijedan zahtev: ni ponovo, ni posle pauze, ni drugim upitom, jezikom, alatkom ili agentom. Javi korisniku; nastavlja se samo na njegov nalog;
+  - sve jezičke Vikipedije i Vikipodaci su jedan server: odbijanje sa jedne važi za sve;
+  - na 5xx ili istek vremena dozvoljen je jedan ponovljen pokušaj, a druga greška zaredom prekida rad.
+- **Svaka skripta, i jednokratna, prekida se na prvo odbijanje** (`sys.exit`, uz sačuvano dotadašnje). `except` koji ispiše grešku i pređe na sledeći upit je zabranjen. Pre pokretanja proveri to mesto u kodu i prebroj zahteve.
+- **Jednom serveru u svakom trenutku pristupa samo jedan proces.** Agenti kojima je delegirana pretraga koriste samo WebSearch i lokalne fajlove; API-je i preuzimanja radi isključivo glavni agent. Tu zabranu napiši u nalogu svakom agentu, za sve sajtove, ne samo za Commons.
 - **Više od oko 500 zahteva** ka istom serveru traži pitanje korisniku.
-- **`robots.txt` nije prepreka** (korisnik, 2026-12-28): sajt se čita i kad ga `robots.txt` zatvara za automate, uz iste pauze i pravi User-Agent. Stani kad server sam odbije zahtev (401, 403, 429), traži prijavu ili captcha: to se ne zaobilazi drugim User-Agentom, proksijem ni drugim putem.
+- **`robots.txt` nije prepreka** (korisnik, 2026-12-28): sajt se čita i kad ga `robots.txt` zatvara za automate, uz iste pauze i pravi User-Agent. Kad server sam odbije zahtev, važi prvo odbijanje: ne zaobilazi se drugim User-Agentom, proksijem ni drugim putem.
 - **spomenikdatabase.org** blokira posle oko 70 brzih zahteva, pa se čita samo pojedinačna stranica.
 - **Overpass:**
   - `overpass-api.de` često vraća 502 ili 504;
   - rezerva je `overpass.kumi.systems`;
-  - posle greške probaj ponovo samo jednom.
+  - posle takve greške probaj ponovo samo jednom.
   - kad oba ne rade, za pojedinačna sela uzmi mali isečak sa zvaničnog API-ja (`api.openstreetmap.org/api/0.6/map?bbox=`, oko 1–2 km, jedan po jedan) i iz njega izdvoji groblja, škole i spomenike; nije za cele oblasti.
 - **Nominatim:** najviše jedan zahtev u sekundi. Upit sa ćirilicom ili slovima č, ć, š, ž, đ šalji iz Pythona (`urllib.parse.urlencode`), ne kao argument za `curl` u Git Bash-u: tamo se slova pretvore u upitnike, pa prazan odgovor lažno znači „nije nađeno“. Dobar je za ulicu, trg ili selo, ali tačka trga nije tačka spomenika.
 

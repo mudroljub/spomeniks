@@ -25,6 +25,11 @@ await send('Emulation.setDeviceMetricsOverride', {width: 1300, height: 900, devi
 const otvori = async url => {
   await send('Page.navigate', {url})
   await sleep(6000)
+  const status = await izvrsi(`performance.getEntriesByType('navigation')[0]?.responseStatus`)
+  if ([401, 403, 429].includes(status)) { // prvo odbijanje je kraj; nastavlja se samo na korisnikov nalog
+    sacuvaj()
+    throw new Error(`HTTP ${status}: ${url}; prekinuto, sačuvano do sada`)
+  }
 }
 
 /** Isti ključ za istu fotografiju, i kad je prvo nađena u grupi, a detalji pročitani kasnije. */

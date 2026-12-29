@@ -2,14 +2,14 @@
 
 Aplikacija se za Google Play pakuje kao TWA (Trusted Web Activity) i prikazuje sajt `mudroljub.github.io/spomeniks` preko celog ekrana. Sadržaj karte se ažurira objavom sajta. Promena ikone aplikacije ili slike na početnom ekranu traži novi Android paket. Capacitor (fajlovi u paketu) dolazi u obzir tek ako zatreba nešto što veb ne može, npr. obaveštenja u pozadini.
 
-## Stanje (22. 12. 2026)
+## Stanje (29. 12. 2026)
 
-- Izdanje 1.0 je odobreno za zatvoreno testiranje, staza „testeri“ je aktivna i upisano je 25 testera. Čeka se da se bar 12 prijavi preko poslatog linka, od kada teče 14 dana: `https://play.google.com/apps/testing/io.github.mudroljub.spomeniks`. Računaju se samo oni koji instaliraju aplikaciju i ostanu prijavljeni svih 14 dana. Dalji koraci su u TODO odeljku README-a.
+- Zatvoreno testiranje je u toku, sa izdanjem 1.0.1 (`versionCode` 2). Prijavljeno je 12 testera, a 14 dana je puno oko 6. 1. 2027. ako niko ne odustane. Link za prijavu: `https://play.google.com/apps/testing/io.github.mudroljub.spomeniks`. Računaju se samo oni koji instaliraju aplikaciju i ostanu prijavljeni svih 14 dana. Dalji koraci su u TODO odeljku README-a.
 - Rad bez interneta uključuje se pre javnog izlaska na Play (korisnik, 27. 12. 2026); do tada `devMode` ostaje uključen. Posle njegovog isključivanja svaka izmena podataka traži nov otisak izdanja.
 
 ## Početni ekran
 
-Logo se vidi na ikoni aplikacije i na početnom ekranu pri pokretanju. Crveni logo je pripremljen za sajt i sledeće Android izdanje (korisnik, 25. 12. 2026). Ikone za novo izdanje su u [veb manifestu](../manifest.json).
+Logo se vidi na ikoni aplikacije i na početnom ekranu pri pokretanju. Ikone su u [veb manifestu](../manifest.json).
 
 Pri izradi narednog paketa koristiti slike iz važećeg manifesta u poljima **Icon URL** i **Maskable icon URL**. Za objavu treba potvrditi da je `versionCode` veći od poslednjeg otpremljenog, potpisati paket postojećim ključem za otpremanje i proveriti ikonu aplikacije i početni ekran posle instaliranja ažuriranja. [Uputstvo za ažuriranje u PWABuilder-u](https://github.com/pwa-builder/PWABuilder/blob/main/docs/builder/android.md#update-existing-pwa)
 

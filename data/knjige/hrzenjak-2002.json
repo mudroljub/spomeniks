@@ -14938,7 +14938,7 @@
     "drzava": "Croatia",
     "izvor": "https://znaci.org/00003/736.php?broj=109",
     "natpisPotpun": false,
-    "izbor": "preskoceno-bez-potvrde-opstanka",
+    "izbor": "upareno",
     "stanjeIzKnjige": "oštećeno/oskrnavljeno ili premješteno; detalji u napomeni",
     "godinaStanja": "1990–2000/2002",
     "napomena": "Skinuta zvijezda.",
@@ -14967,6 +14967,10 @@
       "vrsta": "spomenik",
       "scanBroj": 385,
       "prepis": "tekstualni-sloj-indeksa"
+    },
+    "uparivanje": {
+      "cilj": "djurdjevac-ciglana-spomenik-palim-borcima-kalinova",
+      "razlog": "Jedini spomenik palim borcima u Kalinovcu uz odvojenu kosturnicu; stoji u Kolodvorskoj ulici, bez zvezde."
     }
   },
   {
@@ -59940,7 +59944,11 @@
     "naziv": "Spomenik",
     "nazivIzIndeksa": false,
     "natpisPotpun": false,
-    "izbor": "preskoceno-bez-potvrde-opstanka"
+    "izbor": "upareno",
+    "uparivanje": {
+      "cilj": "kraljevcani-spomenik-borcima-novj",
+      "razlog": "Tri stuba na granici sela nose imena iz Kraljevčana i Dodoša; Wiki ih vodi kao spomenik kod naselja Dodoši."
+    }
   },
   {
     "zupanijaBroj": 13,
@@ -79792,8 +79800,12 @@
     "naziv": "Spomenik",
     "nazivIzIndeksa": false,
     "natpisPotpun": false,
-    "izbor": "preskoceno-sruseno",
-    "proveraIndeksa": "Potrebna ručna provjera označenih kolona; podaci nisu preneseni u aplikaciju."
+    "izbor": "upareno",
+    "proveraIndeksa": "Potrebna ručna provjera označenih kolona; podaci nisu preneseni u aplikaciju.",
+    "uparivanje": {
+      "cilj": "scitarjevo-spomenik-palim-borcima",
+      "razlog": "Belo postolje sa slike 852 isto je kao na snimku ulice iz 2023."
+    }
   },
   {
     "zupanijaBroj": 20,

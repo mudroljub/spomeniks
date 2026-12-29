@@ -4,17 +4,18 @@ python -I alati/slobodne_slike.py skupi <skup.json> "Busts in Serbia" [...] [--d
 python -I alati/slobodne_slike.py skupi <skup.json> --trazi "intitle:panoramio intitle:spomenik"   # Commons pretraga
 python -I alati/slobodne_slike.py skupi <skup.json> --naslov "Spomenik palim" "Споменик"       # svi Commons fajlovi čiji naziv tako počinje; radi i kad je pretraga „too busy“
 node alati/flickr.mjs <skup.json> trazi|grupa|autor|foto ...                                     # Flickr pretraga, grupa ili pojedinačne fotografije
-python -I alati/slobodne_slike.py upari <skup.json> [--vrsta bista] [--slabi]              # spomenici bez slike i fajlovi koji im odgovaraju
+python -I alati/slobodne_slike.py skupi <skup.json> --fajl "Naziv.jpg" @spisak.txt               # tačni nazivi, npr. iz članaka na Vikipediji; 50 u jednom zahtevu
+python -I alati/slobodne_slike.py upari <skup.json> [--vrsta bista] [--slabi]              # spomenici bez slike ili sa slikom sa Imgura i fajlovi koji im odgovaraju
 python -I alati/slobodne_slike.py novi <skup.json>                                         # fajlovi koji ne liče ni na jedan naš zapis
 python -I alati/slobodne_slike.py pregled <skup.json> <folder> <fajl ili spisak.txt> [...] # umanjene slike i montaža pregled.png
-python -I alati/slobodne_slike.py upisi <skup.json> <posao.json>                           # posao: {odluka, slike: {id: {fajl, dokaz, [zameni], [isecak]}}, [tacke: {id: [lat, lng]}]}
+python -I alati/slobodne_slike.py upisi <skup.json> <posao.json>                           # posao: {odluka, slike: {id: {fajl, dokaz, [zameni], [isecak], [preuzeto: slika iz foldera za pregled]}}, [tacke: {id: [lat, lng]}]}
 
 Skup se dopunjuje i nastavlja posle prekida: završene kategorije i upiti se ne ponavljaju. „fajl“ je ključ iz skupa („File:…“ ili „Flickr:…“).
 """
-import argparse, collections, datetime, html, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, collections, datetime, html, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pretraga import norm, udaljenost
-from zapis import poredaj, sacuvaj_arhivu, sacuvaj_bazu, sacuvaj_bez_lokacije, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
+from zapis import poredaj, sa_imgura, sacuvaj_arhivu, sacuvaj_bazu, sacuvaj_bez_lokacije, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
 
 ADRESA = 'https://commons.wikimedia.org/w/api.php'
 ZAGLAVLJE = {'User-Agent': 'monument-photo-lookup/1.0'}
@@ -40,17 +41,12 @@ def licna(tekst):
 
 def zahtev(parametri, pauza):
     podaci = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'formatversion': '2', **parametri}).encode()
-    for pokusaj in (1, 2):
-        time.sleep(pauza)
-        try:
-            with urllib.request.urlopen(urllib.request.Request(ADRESA, podaci, ZAGLAVLJE), timeout=60) as odgovor:
-                o = json.load(odgovor)
-            break
-        except urllib.error.HTTPError as g:
-            cekanje = g.headers.get('Retry-After', '')
-            if g.code != 429 or pokusaj == 2 or not cekanje.isdigit() or int(cekanje) > 60:
-                sys.exit(f'HTTP {g.code}: sačuvano do sada; nastavi istom komandom posle bar 10 minuta (Retry-After: {cekanje or "-"}).')
-            time.sleep(int(cekanje) + 30)  # server je sam rekao kad sme ponovo; drugo odbijanje prekida rad
+    time.sleep(pauza)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(ADRESA, podaci, ZAGLAVLJE), timeout=60) as odgovor:
+            o = json.load(odgovor)
+    except urllib.error.HTTPError as g:  # prvo odbijanje je kraj, i kad Retry-After dozvoljava ponavljanje
+        sys.exit(f'HTTP {g.code}: sačuvano do sada; javi korisniku, nastavlja se samo na njegov nalog.')
     if o.get('error', {}).get('code') == 'urlparamnormal' and 'iiurlwidth' in parametri:  # jedan fajl bez umanjene slike obara celu grupu
         return zahtev({k: v for k, v in parametri.items() if k != 'iiurlwidth'}, pauza)
     if 'error' in o:
@@ -72,9 +68,17 @@ def sacuvaj_skup(putanja, skup):
     os.replace(putanja + '.tmp', putanja)
 
 
+def grupe_fajlova(fajlovi, skup):
+    """Poznati nazivi kojih još nema u skupu, po 50 u jednom zahtevu; `@spisak.txt` ima po jedan naziv u redu."""
+    nazivi = [n.strip() for x in fajlovi for n in (open(x[1:], encoding='utf-8').read().splitlines() if x.startswith('@') else [x])]
+    novi = [n for n in dict.fromkeys('File:' + n.removeprefix('File:') for n in nazivi if n) if n not in skup['fajlovi']]
+    return [novi[i:i + 50] for i in range(0, len(novi), 50)]
+
+
 def skupi(a):
     skup = ucitaj_skup(a.skup)
-    red = collections.deque([('kat', k.removeprefix('Category:'), a.dubina) for k in a.kategorije] + [('upit', u, 0) for u in a.trazi] + [('naslov', n, 0) for n in a.naslov])
+    red = collections.deque([('kat', k.removeprefix('Category:'), a.dubina) for k in a.kategorije] + [('upit', u, 0) for u in a.trazi] + [('naslov', n, 0) for n in a.naslov]
+                            + [('fajlovi', '|'.join(grupa), 0) for grupa in grupe_fajlova(a.fajl, skup)])
     vidjeno = set()
     while red:
         vrsta, ime, dubina = red.popleft()
@@ -91,6 +95,8 @@ def skupi(a):
             continue
         if vrsta == 'kat':
             izvor, pauza = {'generator': 'categorymembers', 'gcmtitle': 'Category:' + ime, 'gcmtype': 'file', 'gcmlimit': '50'}, PAUZA
+        elif vrsta == 'fajlovi':
+            izvor, pauza = {'titles': ime}, PAUZA
         elif vrsta == 'naslov':
             izvor, pauza = {'generator': 'allimages', 'gaiprefix': ime, 'gailimit': '50'}, PAUZA
         else:
@@ -106,13 +112,15 @@ def skupi(a):
                              datum=cist(ii, 'DateTimeOriginal')[:30], umanjena=ii.get('thumburl') or ii['url'], strana=ii['descriptionurl'])
                 if p.get('coordinates'):
                     f['tacka'] = [p['coordinates'][0]['lat'], p['coordinates'][0]['lon']]
-                if ime not in f['izvori']:
-                    f['izvori'].append(ime)
+                poreklo = 'fajl' if vrsta == 'fajlovi' else ime
+                if poreklo not in f['izvori']:
+                    f['izvori'].append(poreklo)
                     broj += 1
             nastavak = o.get('continue')
-        skup['gotovo'].append(f'{vrsta}:{ime}')
+        if vrsta != 'fajlovi':  # ponovljeni fajlovi se preskaču po skupu
+            skup['gotovo'].append(f'{vrsta}:{ime}')
         sacuvaj_skup(a.skup, skup)
-        print(broj, ime, f"(ukupno {len(skup['fajlovi'])})", flush=True)
+        print(broj, 'fajlova po nazivu' if vrsta == 'fajlovi' else ime, f"(ukupno {len(skup['fajlovi'])})", flush=True)
 
 
 def strana_slike(veza):
@@ -160,7 +168,7 @@ def upari(a):
     arhiva = {s['id'] for s in ucitaj_arhivu()}
     fajlovi = neiskorisceni(ucitaj_skup(a.skup), zapisi)
     for s in zapisi:
-        if s.get('slika') or (a.vrsta and s['vrsta'] not in a.vrsta):
+        if (s.get('slika') and not sa_imgura(s)) or (a.vrsta and s['vrsta'] not in a.vrsta):
             continue
         po_cemu = obelezja(s)
         kandidati = sorted(((oceni(po_cemu, f, tekst), t, f) for t, (f, tekst) in fajlovi.items()), key=lambda x: (-x[0], x[1]))
@@ -187,12 +195,20 @@ def pregled(a):
     skup = ucitaj_skup(a.skup)['fajlovi']
     imena = [i.strip() for x in a.fajlovi for i in (open(x, encoding='utf-8').read().splitlines() if x.endswith('.txt') else [x]) if i.strip()]
     os.makedirs(a.folder, exist_ok=True)
-    slike = []
+    slike, prethodna_pala = [], False
     for n, t in enumerate(imena):
         t = t if t.startswith(('File:', 'Flickr:')) else 'File:' + t
         f, cilj = skup[t], os.path.join(a.folder, f'{n:02d}.jpg')
         if not os.path.exists(cilj):
-            preuzmi(f, cilj)
+            try:
+                preuzmi(f, cilj)
+            except urllib.error.HTTPError as g:
+                if g.code < 500 or prethodna_pala:  # jedan fajl može da nema umanjenu sliku; 429 i dve greške zaredom prekidaju rad
+                    sys.exit(f'HTTP {g.code}: {t}; prekinuto; javi korisniku, nastavlja se samo na njegov nalog.')
+                prethodna_pala = True
+                print(f'{n:02d} {t} | preskočeno, HTTP {g.code}', flush=True)
+                continue
+        prethodna_pala = False
         slike.append(cilj)
         print(f"{n:02d} {t} | {f['autor']}, {f['licenca']} | {f['datum']} | {f.get('tacka', '')} | {f['opis'][:300]}", flush=True)
     subprocess.run(['magick', 'montage', '-label', '%t', *slike, '-tile', '5x', '-geometry', '300x280+3+3', os.path.join(a.folder, 'pregled.png')], check=True)
@@ -216,7 +232,10 @@ def upisi(a):
     with tempfile.TemporaryDirectory() as privremeni:
         for i, x in slike.items():
             sirova, webp = os.path.join(privremeni, i + '.jpg'), os.path.join(privremeni, i + '.webp')
-            preuzmi(skup[x['fajl']], sirova)
+            if x.get('preuzeto'):  # slika iz foldera za pregled se ne traži ponovo od servera
+                shutil.copy(x['preuzeto'], sirova)
+            else:
+                preuzmi(skup[x['fajl']], sirova)
             subprocess.run(['magick', sirova, '-auto-orient', '-strip', *(['-crop', x['isecak'], '+repage'] if x.get('isecak') else []), '-resize', '400x>', '-quality', '80', webp], check=True)
             sirina, visina = map(int, subprocess.check_output(['magick', 'identify', '-format', '%w %h', webp]).split())
             odnosi[i] = round(sirina / visina, 3)
@@ -276,6 +295,7 @@ if __name__ == '__main__':
             k.add_argument('kategorije', nargs='*')
             k.add_argument('--trazi', nargs='+', default=[])
             k.add_argument('--naslov', nargs='+', default=[])
+            k.add_argument('--fajl', nargs='+', default=[])
             k.add_argument('--dubina', type=int, default=0)
         elif ime == 'upari':
             k.add_argument('--vrsta', nargs='+')

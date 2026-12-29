@@ -48,7 +48,7 @@ Kad sajt van tabele da upotrebljivu sliku našeg spomenika, dodaj ga ovde; nepro
 
 ## Commons
 
-**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Do tada traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
+**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Dozvoljen je za [zamenu Imgur slika i slika sa žigom](../../../docs/ZAMENA_SLIKA.md), samo alatkom `alati/slobodne_slike.py` i samo za fajlove prethodno nađene Google pretragom; prvi odgovor 429 prekida rad. Do tada traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
 
 ### Kategorije
 
@@ -141,8 +141,7 @@ Za `muzej`, `spomen-kuca` i `reljef` slika se retko vodi pod imenom spomenika:
 
 - **Uvek put sa manje zahteva i manjom potrošnjom** (korisnik, 2026-12-29). Za jednu celinu: strana kategorije i potkategorija otvorena jednom u browseru za izbor, jedan zbirni upit za autora i licencu izabranih slika, pa preuzimanje samo slika koje se upisuju, umanjenih na 960 px, nikad originala. Natpis se prvo čita na strani fajla u browseru. Što je već preuzeto ili popisano, koristi se ponovo. Pre rada prebroj zahteve i, kad dva puta daju isti ishod, uzmi lakši.
 - Alatke same prave pauze: Commons 6 s između zahteva i 10 s između pretraga, 3 s između slika i Flickr strana. Ne pokreći dve alatke ka istom serveru istovremeno.
-- Na 401, 403, 429, prijavu ili captcha stani; urađeno je sačuvano. Na 429 nastavi istom komandom posle bar 10 minuta. Drugi 429 istog dana znači kraj rada sa tim serverom: dalje samo uz korisnikovu dozvolu. Odbijanje se ne zaobilazi drugim User-Agentom ili proksijem.
-- Jednokratna skripta poštuje iste pauze kao alatke, a zahtevi se broje zajedno: pretraga, kategorije i slike opterećuju isti server. Broje se i zahtevi drugih agenata sa istog računara: pre preuzimanja se dogovorite ko koristi Commons, a dotle uzmi drugi izvor. Pre serije proveri koliko zahteva šalješ i suzi spisak, umesto da redom probaš nazive.
+- **Prvo odbijanje je kraj**, i za Vikipediju, Vikipodatke i Flickr, ne samo za Commons: [pravila prema serverima](../spomenici-zetva/SKILL.md#pravila-prema-serverima) važe i ovde. Alatke tada staju same, a urađeno je sačuvano; istu komandu ponovi samo na korisnikov nalog.
+- Jednokratna skripta poštuje iste pauze kao alatke, a zahtevi se broje zajedno: pretraga, kategorije i slike opterećuju isti server. Broje se i zahtevi drugih agenata sa istog računara. Pre serije proveri koliko zahteva šalješ i suzi spisak, umesto da redom probaš nazive.
 - „Too busy“ na pretrazi izgleda kao nula pogodaka: proveri polje `error`, pa pređi na `--naslov` ili kategorije.
 - Registar može umesto fotografije poslati jednobojnu sliku; integritet je prijavljuje kao „prazna slika“.
-- Ostala [pravila prema serverima](../spomenici-zetva/SKILL.md#pravila-prema-serverima) važe i ovde.

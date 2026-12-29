@@ -58,9 +58,15 @@ test('celina i njeni spomenici su jedna stanica, koju predstavlja najvažniji me
 })
 
 test('velika tura sa stalnim izborom ima samo čuvene spomenike, bez obzira na izabrane vrste', () => {
-  const rows = [spomenik('cuven', 'spomenik', {ocena: 9}), spomenik('cuvena-bista', 'bista', {ocena: 8}), spomenik('statua', 'statua'), spomenik('ploca', 'spomen-ploca')]
-  const defs = [{id: 'drzava', naziv: {sh: 'Država u NOB', en: 'Country'}, oblast, samoCuveni: true}]
-  for (const vrste of [vrstePoVaznosti, ['statua'], []]) assert.deepEqual(sastaviTure(defs, rows, vrste)[0].spomenici, ['cuven', 'cuvena-bista'])
+  const rows = [spomenik('cuven', 'spomenik', {ocena: 10}), spomenik('cuvena-bista', 'bista', {ocena: 8}),
+    spomenik('memorijal', 'spomen-park', {ocena: 11}), spomenik('statua', 'statua'), spomenik('ploca', 'spomen-ploca')]
+  const definicija = {id: 'drzava', naziv: {sh: 'Država u NOB', en: 'Country'}, oblast, samoCuveni: true}
+  const defs = [definicija, {...definicija, id: 'jugoslavija', najmanjaOcena: 11}]
+  for (const vrste of [vrstePoVaznosti, ['statua'], []]) {
+    const [obicna, saVisimPragom] = sastaviTure(defs, rows, vrste)
+    assert.deepEqual(obicna.spomenici, ['memorijal', 'cuven', 'cuvena-bista'])
+    assert.deepEqual(saVisimPragom.spomenici, ['memorijal'])
+  }
 })
 
 test('tura sadrži samo izabrane vrste, a bez izabrane vrste je prazna', () => {

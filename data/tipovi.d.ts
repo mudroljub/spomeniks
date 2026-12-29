@@ -122,6 +122,8 @@ export interface DefinicijaTure {
   wiki?: string
   /** samo cuveni spomenici umesto korisnikovih vrsta, za ture koje bi inace imale stotine stanica (cela drzava) */
   samoCuveni?: true
+  /** Viši prag ocene za turu sa samoCuveni. Podrazumevan je opšti prag čuvenih. */
+  najmanjaOcena?: number
   /** grupa na spisku tura kad nije prva drzava oblasti: pokrajina sa svojim glavnim stabom u NOB */
   grupa?: 'Vojvodina'
 }

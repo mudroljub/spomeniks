@@ -9,9 +9,11 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+import urllib.error
 import urllib.parse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'alati'))
+import red
 import slobodne_slike
 import zapis
 
@@ -26,6 +28,14 @@ def ocena(mesto='Gornji Milanovac', opis='', tacka=None, naziv='Milan Blagojevi�
 
 
 class SlobodneSlikeTest(unittest.TestCase):
+    def test_prvo_odbijanje_prekida_rad_i_kad_server_dozvoljava_ponavljanje(self):
+        odbijeno = urllib.error.HTTPError('https://primer.org', 429, 'Too Many Requests', {'Retry-After': '1'}, None)
+        with patch.object(slobodne_slike.time, 'sleep'), \
+                patch.object(slobodne_slike.urllib.request, 'urlopen', side_effect=odbijeno) as poziv:
+            with self.assertRaises(SystemExit):
+                slobodne_slike.zahtev({'titles': 'File:A.jpg'}, 0)
+        self.assertEqual(poziv.call_count, 1)
+
     def test_razliciti_oblici_adrese_slike_daju_isto(self):
         oblici = ['https://commons.wikimedia.org/wiki/File:Spomenik_Šumarice.jpg',
                   'https://commons.wikimedia.org/wiki/File:Spomenik%20%C5%A0umarice.jpg',
@@ -75,11 +85,20 @@ class SlobodneSlikeTest(unittest.TestCase):
         strana = {'title': 'File:Spomenik palim.jpg', 'imageinfo': [{'url': 'u', 'descriptionurl': 's', 'user': 'Autor'}]}
         with tempfile.TemporaryDirectory() as folder, patch.object(slobodne_slike, 'zahtev', return_value={'query': {'pages': [strana]}}) as zahtev:
             putanja = str(Path(folder) / 'skup.json')
-            slobodne_slike.skupi(SimpleNamespace(skup=putanja, kategorije=[], trazi=[], naslov=['Spomenik pal'], dubina=0))
+            slobodne_slike.skupi(SimpleNamespace(skup=putanja, kategorije=[], trazi=[], naslov=['Spomenik pal'], fajl=[], dubina=0))
             skup = slobodne_slike.ucitaj_skup(putanja)
         self.assertEqual(zahtev.call_args.args[0]['gaiprefix'], 'Spomenik pal')
         self.assertEqual(skup['gotovo'], ['naslov:Spomenik pal'])
         self.assertEqual(skup['fajlovi']['File:Spomenik palim.jpg']['autor'], 'Autor')
+
+    def test_poznati_fajlovi_idu_zajedno_i_samo_jednom(self):
+        skup = {'fajlovi': {'File:Stari.jpg': {}}}
+        with tempfile.TemporaryDirectory() as folder:
+            spisak = Path(folder) / 'spisak.txt'
+            spisak.write_text('Stari.jpg\nFile:Novi 0.jpg\n' + '\n'.join(f'Novi {i}.jpg' for i in range(60)), encoding='utf-8')
+            grupe = slobodne_slike.grupe_fajlova([f'@{spisak}', 'Novi 1.jpg'], skup)
+        self.assertEqual([len(g) for g in grupe], [50, 10])
+        self.assertEqual(grupe[0][0], 'File:Novi 0.jpg')
 
     def test_greska_umanjene_slike_ponavlja_zahtev_bez_sirine(self):
         odgovori = [{'error': {'code': 'urlparamnormal'}}, {'query': {'pages': []}}]
@@ -127,6 +146,23 @@ class PovratakIzArhiveTest(unittest.TestCase):
         zaglavlja = [red for red in ispis.getvalue().splitlines() if ' | Rudo | ' in red]
         self.assertEqual([red.split(' | ')[0] for red in zaglavlja], ['cesma'])
         self.assertTrue(zaglavlja[0].endswith('(arhiva)'))
+
+    def spomenici_sa_slikom(self):
+        spomenik = {k: v for k, v in self.ZAPIS.items() if k != 'stanje'} | {'naziv': 'Milanu Blagojeviću', 'vrsta': 'spomenik', 'slikaOdnos': 1.333}
+        return [{**spomenik, 'id': id, 'slika': f'slike/spomenici/{id}.webp', 'slikaPotpis': potpis}
+                for id, potpis in (('imgur', 'Imgur'), ('trazena', 'Imgur'), ('slobodna', 'Autor, CC0'))]
+
+    def test_uparuje_i_slike_sa_imgura(self):
+        with patch.object(slobodne_slike, 'zapisi_za_slike', return_value=self.spomenici_sa_slikom()[1:]), contextlib.redirect_stdout(io.StringIO()) as ispis:
+            slobodne_slike.upari(SimpleNamespace(skup='skup.json', vrsta=None, slabi=False))
+        self.assertEqual([r.split(' | ')[0] for r in ispis.getvalue().splitlines() if ' | Rudo | ' in r], ['trazena'])
+
+    def test_red_trazi_slobodnu_sliku_umesto_imgura_dok_ne_dobije_uslov(self):
+        beleske = {'trazena': {'uslov': 'nov izvor slika'}}
+        with patch.object(red, 'ucitaj_bazu', return_value=self.spomenici_sa_slikom()), patch.object(red, 'ucitaj_bez_lokacije', return_value=[]), \
+             patch.object(red, 'beleske', return_value=beleske), patch.object(red, 'evidencija', side_effect=lambda ids: {i: [] for i in ids}):
+            stavke = [(s['id'], sta) for _, s, sta in red.red_slika(lambda s: '')]
+        self.assertEqual(stavke, [('imgur', ['slobodna slika'])])
 
     def test_slika_vraca_zapis_na_mapu(self):
         self.upisi('cesma')

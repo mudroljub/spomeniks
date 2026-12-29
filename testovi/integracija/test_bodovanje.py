@@ -1,8 +1,11 @@
 """Merila iz docs/BODOVANJE.md, svako posebno, i spiskovi ID-jeva na kojima počivaju."""
+import contextlib
+import io
 import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 KOREN = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(KOREN / 'alati'))
@@ -117,6 +120,16 @@ class JeziciClanakaTest(unittest.TestCase):
         broj = jezici_clanaka.prebroj_paket('sh', [sh + 'staro_ime', sh + 'Doma%C4%87i', sh + 'Nema'], lambda jezik, p: odgovori.pop(0), pauze.append)
         self.assertEqual(broj, {sh + 'staro_ime': 2, sh + 'Doma%C4%87i': 0})
         self.assertEqual((odgovori, len(pauze)), ([], 1))
+
+    def test_prvo_odbijanje_prekida_i_ostale_jezike(self):
+        baza = [{'link': 'https://sr.wikipedia.org/wiki/A'}, {'link': 'https://hr.wikipedia.org/wiki/B'}]
+        with patch.multiple(jezici_clanaka, ucitaj_bazu=lambda: baza, ucitaj_bez_lokacije=lambda: [], clanci=lambda s: [s['link']],
+                            procitaj_json=lambda *a: {}, upisi_json=lambda *a: None, zakljucani_podaci=contextlib.nullcontext), \
+                patch.object(jezici_clanaka, 'prebroj_paket', side_effect=jezici_clanaka.Odbijeno('429')) as poziv, \
+                patch.object(jezici_clanaka.time, 'sleep'), patch.object(sys, 'argv', ['x']), \
+                patch.object(sys, 'stdout', io.TextIOWrapper(io.BytesIO())):
+            self.assertTrue(jezici_clanaka.main())
+        self.assertEqual(poziv.call_count, 1)
 
 
 if __name__ == '__main__': unittest.main()

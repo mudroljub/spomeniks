@@ -148,6 +148,11 @@ def putanja_slike(s):
     return f"slike/spomenici/{s['id']}.webp"
 
 
+def sa_imgura(s):
+    """Slika nepoznatog autora, koju treba zameniti slobodnom (docs/ZAMENA_SLIKA.md)."""
+    return s.get('slikaPotpis') == 'Imgur'
+
+
 def rasiri_sliku(s):
     if s.get('slika') is True or ('slika' not in s and s.get('slikaOdnos')): s['slika'] = putanja_slike(s)
     return s
