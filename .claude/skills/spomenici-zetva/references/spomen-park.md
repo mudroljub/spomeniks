@@ -11,7 +11,7 @@ Celina je mesto, a ne njegov najvažniji spomenik (korisnik, 2026-12-28): „Dol
 Delove parka daje pregled svih dostupnih slika, bez predubeđenja iz teksta (korisnik, 2026-12-29). Članak na Vikipediji je nepotpun: neko je napisao ono što je znao ili čega se setio. Zato se prvo gledaju slike, a tekst se čita posle, da nađenom delu da ime, autora, godinu i natpis.
 
 - Otvori kategoriju parka na Commons-u i **sve njene potkategorije**, pa pregledaj svaku sliku. Potkategorija jednog obilaska često ima više slika nego glavna kategorija.
-- Gledaj sličice na strani kategorije, sve odjednom. Preuzmi samo slike sa natpisom koji treba pročitati i one koje se upisuju: skidanje cele kategorije uz pauze traje desetak minuta i ne donosi nov deo.
+- Gledaj sličice na strani kategorije, sve odjednom. Preuzmi samo slike koje se upisuju, [sa što manje zahteva](../../spomenici-slike/SKILL.md#pauze-i-greške).
 - Popiši svaki različit predmet koji se vidi, i kad ga nijedan tekst ne pominje. Svaki je kandidat za svoj zapis.
 - Umetničko delo u muzeju ili drugoj zgradi je svoj deo, odvojen od muzeja i njegove zbirke (korisnik, 2026-12-29).
 - Natpise pročitaj sa uvećanih slika: ime dela ume da piše na samom postolju.

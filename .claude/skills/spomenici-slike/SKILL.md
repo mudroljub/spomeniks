@@ -130,6 +130,7 @@ Za `muzej`, `spomen-kuca` i `reljef` slika se retko vodi pod imenom spomenika:
 
 ## Pauze i greške
 
+- **Uvek put sa manje zahteva i manjom potrošnjom** (korisnik, 2026-12-29). Za jednu celinu: strana kategorije i potkategorija otvorena jednom u browseru za izbor, jedan zbirni upit za autora i licencu izabranih slika, pa preuzimanje samo slika koje se upisuju, umanjenih na 960 px, nikad originala. Natpis se prvo čita na strani fajla u browseru. Što je već preuzeto ili popisano, koristi se ponovo. Pre rada prebroj zahteve i, kad dva puta daju isti ishod, uzmi lakši.
 - Alatke same prave pauze: Commons 6 s između zahteva i 10 s između pretraga, 3 s između slika i Flickr strana. Ne pokreći dve alatke ka istom serveru istovremeno.
 - Na 401, 403, 429, prijavu ili captcha stani; urađeno je sačuvano. Na 429 nastavi istom komandom posle bar 10 minuta. Drugi 429 istog dana znači kraj rada sa tim serverom: dalje samo uz korisnikovu dozvolu. Odbijanje se ne zaobilazi drugim User-Agentom ili proksijem.
 - Jednokratna skripta poštuje iste pauze kao alatke, a zahtevi se broje zajedno: pretraga, kategorije i slike opterećuju isti server. Pre serije proveri koliko zahteva šalješ i suzi spisak, umesto da redom probaš nazive.
