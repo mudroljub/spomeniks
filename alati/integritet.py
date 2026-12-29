@@ -24,6 +24,8 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('bosanski-petrovac-bista-zdravka-celara', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
     ('bosanski-petrovac-bista-radivoja-rodica', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
     ('podovi-spomen-kosturnica', 'podovi-spomenik-palim-borcima'),
+    ('kolut', 'kolut-bista-marka-oreskovica'),
+    ('jurici-spomenik-nob', 'rusnjak-spomen-dom'),
     # Biste uz spomenik, kosturnicu, na groblju ili u krugu iste ustanove dele njihovu tačku,
     # odluke.json#dopuna-banja-luka-i-okolina-2026-12-24.
     ('boskovici-spomenik-palim-borcima', 'boskovici-bista-milana-radmana'),
@@ -630,6 +632,7 @@ for s in d:
     for polje in ('wiki', 'wikiEn'):
         if polje in s and (not isinstance(s[polje], str) or not re.match(r'https?://', s[polje])): greske['los link'].append((i, polje, s[polje]))
     if s.get('googleCid') and not re.fullmatch(r'\d+', str(s['googleCid'])): greske['los googleCid'].append((i, s['googleCid']))
+    if re.search(r'[,;/]| (i|и|in|and) |(?<! )&|&(?! )', s.get('autor', '')): greske['autori nisu spojeni sa „ & “ (dobijaju zajednički link)'].append((i, s['autor']))
     if s.get('godina') and not re.fullmatch(r'\d{4}(\s*[-–/]\s*\d{2,4})?|(pre|posle|oko) \d{4}|\d{3}0-ih', str(s['godina'])): greske['cudna godina'].append((i, s['godina']))
     if BELESKA_U_POLOZAJU.search(s.get('polozaj', '')): greske['položaj nije za putnika (beleska iz izvora)'].append((i, s['polozaj']))
     if 'celina' in s and (s['celina'] not in ids or s['celina'] == i or celina_od[s['celina']]): greske['celina: nema je na mapi ili je i sama deo celine'].append((i, s['celina']))

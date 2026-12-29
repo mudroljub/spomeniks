@@ -97,6 +97,13 @@ class IntegritetTest(unittest.TestCase):
                 self.assertIn('los link', r.stdout)
                 self.assertNotIn('Traceback', r.stderr)
 
+    def test_vise_autora(self):
+        for autor, ispravno in (('Dušan Džamonja & Eligio Legović', True), ('Mladen Marinkov (?)', True), ('Dušan Džamonja i Eligio Legović', False), ('Jovan Bikicki, Milutin Vraneš', False)):
+            with self.subTest(autor=autor):
+                r = self.proveri([{**spomenik('test'), 'autor': autor}])
+                self.assertEqual(r.returncode, 0 if ispravno else 1, r.stdout + r.stderr)
+                self.assertEqual('autori nisu spojeni' in r.stdout, not ispravno, r.stdout)
+
     def test_tekstualna_posveta(self):
         r = self.proveri([{**spomenik('test'), 'posveta': 'Omladincima strijeljanim 23. jula 1944.'}])
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

@@ -206734,5 +206734,203 @@
       "https://partizanstvo.si/sl/podrobno/osamosvojitvenaobelezja/332/",
       "https://partizanstvo.si/sl/podrobno/osamosvojitvenaobelezja/81/"
     ]
+  },
+  {
+    "odluka": "celje-gledaliski-trg-memorijalna-celina-2026-12-29",
+    "datum": "2026-12-29",
+    "ids": [
+      "celje-spomenik-in-grobnica-narodnih-herojev",
+      "gledaliski-square",
+      "celje-grobnica-narodnih-herojev",
+      "golovec-hill-in-celje"
+    ],
+    "ishod": "Memorijalna celina EŠD 4268 dobila je zapis i široku fotografiju sa platoa. Postojeći ID gledaliski-square zadržan je za reljef na tački obeležja u OSM-u, koja se slaže sa terenskim zapisom. Uklonjena grobnica dobila je zaseban zapis na lokaciji male potvrđene celine i isečak arhivske razglednice iz 1967. Popis iz 2025. upućuje na Golovec, gde je dopunjen opis postojećeg zapisa. Spomenik osamostaljenju i ploča iz 2006. nisu deo memorijala EŠD 4268.",
+    "pre": {
+      "gledaliski-square": {
+        "koordinate": {
+          "lat": 46.2309547,
+          "lng": 15.2613005
+        },
+        "vrsta": "statua",
+        "celina": null,
+        "opis": {
+          "sh": "Bronzana kompozicija prikazuje rat i mir; pored nje je grobnica narodnih heroja.",
+          "en": "A bronze composition depicts war and peace; beside it is the tomb of People’s Heroes."
+        },
+        "autor": "Jakob Savinšek"
+      },
+      "golovec-hill-in-celje": {
+        "opis": {
+          "sh": "Grobnica 114 boraca sa zasvođenom nadstrešnicom.",
+          "en": "The tomb of 114 fighters, covered by a vaulted canopy."
+        }
+      }
+    },
+    "dokaz": [
+      "https://javnipodatki.si/kulturna-dediscina/enota/celje-spomenik-in-grobnica-narodnih-herojev",
+      "https://www.openstreetmap.org/node/598316323",
+      "https://partizanstvo.si/en/detail/partisanmemorial/973/",
+      "https://arhiv.gcc.si/wp-content/uploads/2024/06/katalog_KORAKI_dig-obl1.pdf#page=26",
+      "https://partizanstvo.si/en/detail/partisanmemorial/954/",
+      "https://static.avarc.org/poh/27281/",
+      "https://www.kamra.si/mm-elementi/vojna-in-mir-12428/",
+      "https://partizanstvo.si/media/partisanmemorial/973/CELJE_Spomenik_Vojna_in_Mir_17._9._2025_12.jpg"
+    ]
+  },
+  {
+    "odluka": "sombor-soinfo-2026-12-29",
+    "datum": "2026-12-29",
+    "ids": [
+      "conoplja",
+      "telecka-spomenik-nob",
+      "kolut",
+      "bezdan-spomenik-palim-borcima",
+      "kljajicevo-spomenik-palim-borcima-i-zrtvama-fasist",
+      "sombor-venac",
+      "rastina-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "stapar-spomenik-palim-borcima",
+      "aleksa-santic",
+      "kolut-bista-marka-oreskovica",
+      "svetozar-miletic-spomen-ploca-poginulim-borcima",
+      "sombor-spomen-ploca-okruznoj-konferenciji-kpj",
+      "sombor-spomen-ploca-osnivanju-organizacije-kpj"
+    ],
+    "ishod": "SOinfo za svaki spomenik somborske opštine daje fotografiju, natpis i adresu. Natpisi su upoređeni sa pločama na fotografijama; za Čonoplju i Vidovdanski trg preuzeti su sa sajta. Godina u Kolutu ispravljena je po natpisu. Ploča u Aleksi Šantiću vraćena je iz arhive jer je potvrđeno mesto.",
+    "dilema": "U Svetozaru Miletiću sajt navodi samo put 105-1, bez zgrade.",
+    "pre": {
+      "conoplja": {
+        "natpis": null,
+        "vrsta": "spomen-obelezje",
+        "slika": null
+      },
+      "telecka-spomenik-nob": {
+        "slika": null,
+        "polozaj": null
+      },
+      "kolut": {
+        "godina": "1970",
+        "natpis": null,
+        "polozaj": null
+      },
+      "bezdan-spomenik-palim-borcima": {
+        "natpis": null,
+        "polozaj": null
+      },
+      "kljajicevo-spomenik-palim-borcima-i-zrtvama-fasist": {
+        "natpis": null,
+        "posveta": null
+      },
+      "sombor-venac": {
+        "natpis": null,
+        "polozaj": null,
+        "slikaPotpis": "Google Maps"
+      },
+      "rastina-spomenik-palim-borcima-i-zrtvama-fasistick": {
+        "natpis": null
+      },
+      "stapar-spomenik-palim-borcima": {
+        "natpis": null,
+        "polozaj": null
+      },
+      "aleksa-santic": {
+        "arhiva": true,
+        "stanje": "nepoznato"
+      }
+    },
+    "dokaz": [
+      "https://www.soinfo.org/sombor/turizam/znamenitosti/spomenici/"
+    ]
+  },
+  {
+    "odluka": "rusnjak-spomen-dom-i-spomenik-2026-12-29",
+    "datum": "2026-12-29",
+    "ids": [
+      "rusnjak-spomen-dom",
+      "jurici-spomenik-nob"
+    ],
+    "ishod": "Spomen-dom i kameni spomenik na brdu Rušnjak su dva objekta jedan uz drugi. Dom je delo Dušana Džamonje i arhitekte Eligia Legovića iz 1978, obnovljen 2025. Ranije naselje bilo je drugi, istoimeni Rušnjak severnije. Tačka je sa OpenStreetMap-a (way 497681525).",
+    "pre": {
+      "rusnjak-spomen-dom": {
+        "mesto": "Rušnjak",
+        "naselje": {
+          "lat": 45.3205,
+          "lng": 13.8068
+        },
+        "stanje": "ostecen",
+        "naziv": "Spomen-dom odlasku 69 antifašista u NOV",
+        "nazivEn": "Memorial Hall to 69 Antifascists Who Joined the Partisans"
+      },
+      "jurici-spomenik-nob": {
+        "polozaj": null,
+        "opis": null
+      }
+    },
+    "dokaz": [
+      "https://www.istra24.hr/komunal/spomen-dom-na-rusnjaku-zasto-je-od-gradnje-1978.-godine-do-danas-nerijesen-imovinsko-pravni-status",
+      "https://www.istriaterramagica.eu/novosti/ureden-spomen-dom-na-rusnjaku-kod-baderne-podignut-po-idejnom-rjesenju-kipara-dusana-dzamonje/",
+      "https://porestina.info/ureduje-se-spomen-dom-na-rusnjaku/",
+      "https://www.openstreetmap.org/way/497681525",
+      "https://www.xiwl.com/w/index.php/Juri%C4%87i_%28%C5%BDminj%29_-_Spomenik_NOB"
+    ]
+  },
+  {
+    "odluka": "spomen-kuce-slike-2026-12-29",
+    "datum": "2026-12-29",
+    "ids": [
+      "malo-golovode-spomen-kuca-u-kojoj-je-1912",
+      "crna-gora-zabljak-rodna-kuca-radoja-dakica",
+      "loboder-spomen-dom-na-cijoj-se-fasadi-nalazi-ploca"
+    ],
+    "ishod": "Slike iz lokalnih izvora. Na Zakićevoj kući ploča „Rodna kuća“ potvrđuje predmet. Dakićeva kuća je u selu Mala Crna Gora, 18 km od Žabljaka; ranije mesto i tačka naselja bili su pogrešni. U Loboderu je ploča na zidu Društvenog doma.",
+    "dilema": "Dakićeva kuća i dom u Loboderu imaju samo tačku sela.",
+    "pre": {
+      "malo-golovode-spomen-kuca-u-kojoj-je-1912": {
+        "slika": null,
+        "opis": null,
+        "natpis": null,
+        "posveta": "Miloje Zakić"
+      },
+      "crna-gora-zabljak-rodna-kuca-radoja-dakica": {
+        "mesto": "Crna Gora (Žabljak)",
+        "naselje": {
+          "lat": 43.1551,
+          "lng": 19.1209
+        },
+        "naziv": "Rodna kuća Radoja Dakića",
+        "posveta": null,
+        "godina": null
+      },
+      "loboder-spomen-dom-na-cijoj-se-fasadi-nalazi-ploca": {
+        "mesto": "Loboder",
+        "naselje": {
+          "lat": 43.7233,
+          "lng": 20.9572
+        },
+        "naziv": "Spomen-dom na čijoj se fasadi nalazi ploča",
+        "posveta": null,
+        "godina": null
+      }
+    },
+    "dokaz": [
+      "https://sps-ks.org/blog/saopstenja/delegacija-go-sps-krusevca-je-danas-23-02-2022-godine-polozila-cvece-ispred-rodne-kuce-narodnog-heroja-miloja-zakica",
+      "https://www.novosti.rs/drustvo/vesti/1207484/njemu-zvala-najpoznatija-ulica-krusevcu-njegova-rodna-kuca-danas-mali-muzej-periferiji-foto",
+      "https://plavazvijezda.com/dom-radoja-dakica/",
+      "https://trstenik.rs/obelezena-godisnjica-stradanja-mestana-lobodera/"
+    ]
+  },
+  {
+    "odluka": "donja-trnova-oslobodjenje-slika-2026-12-29",
+    "datum": "2026-12-29",
+    "ids": [
+      "donja-trnova-spomen-kuca-oslobodjenje"
+    ],
+    "ishod": "Upisana slobodna slika kuće sa Commons-a; na zidu se vidi spomen-ploča.",
+    "dilema": "Naziv fajla je „Donja Trnava“; mesto je Donja Trnova kod Ugljevika, gde je list „Oslobođenje“ pokrenut 1943.",
+    "pre": {
+      "slika": null
+    },
+    "dokaz": [
+      "https://commons.wikimedia.org/wiki/File:Donja_Trnava,_Oslobođenje.jpg"
+    ]
   }
 ]
