@@ -77,7 +77,7 @@ const SLIKE_MARKERA = `import('./src/klase/mapa.js').then(({mapa}) => {
   return slike
 })`
 
-const BROJ = `document.body.innerText.match(/(\\d+) od \\d+/)?.[1]`
+const BROJ = `document.querySelector('polje-pretraga .rezultat:not([hidden]) :is(.otvori-rezultate, .broj):not([hidden])')?.textContent.match(/\\d+/)?.[0]`
 
 const sacekajTraku = () => sacekaj(`import('./src/klase/mapa.js').then(({mapa}) => {
   const s=document.querySelector('nav-slajder')
@@ -621,6 +621,42 @@ const dodirni = async tacke => {
   await pregledac.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
 }
 
+test('mobilna pretraga iz spiska otvara spomenik koji je na mapi zaklonjen', async () => {
+  await otvori()
+  const pretraga = "document.querySelector('polje-pretraga')"
+  const dugme = `${pretraga}.querySelector('.otvori-rezultate')`
+  const panel = "document.querySelector('#spisak-rezultata')"
+  await izvrsi(`{const p = document.querySelector('#pretraga'); p.value = 'Tjentište'; p.dispatchEvent(new Event('input', {bubbles: true}))}`)
+  await sacekaj(`${dugme}.checkVisibility()`, 'dugme sa brojem rezultata')
+  const tacka = element => izvrsi(`(() => { const r = ${element}.getBoundingClientRect(); return {x:r.x + r.width / 2, y:r.y + r.height / 2} })()`)
+  await dodirni([await tacka(dugme)])
+  await sacekaj(`!${panel}.hidden`, 'spisak rezultata')
+  const razmak = await izvrsi(`${panel}.getBoundingClientRect().top - document.querySelector('#pretraga').getBoundingClientRect().bottom`)
+  assert.ok(razmak >= 0 && razmak <= 64, 'spisak je odmah ispod polja i dugmeta za rezultate')
+  await sacekaj(`${panel}.querySelector('li img[src^="slike/male/"]')?.naturalWidth`, 'učitana fotografija spomenika u rezultatima')
+  assert.equal(await izvrsi(`${panel}.querySelectorAll('li img').length`), await izvrsi(`${panel}.querySelectorAll('li').length`))
+  const grobnica = `[...${panel}.querySelectorAll('li button')].find(b => b.textContent.startsWith('Grobnica palih boraca'))`
+  assert.match(await izvrsi(`${grobnica}.querySelector('small').textContent`), /Groblje · Tjentište/i)
+  await izvrsi(`${grobnica}.scrollIntoView({block: 'center'})`)
+  await dodirni([await tacka(`${grobnica}.querySelector('img')`)])
+  await sacekaj("location.hash === '#tjentiste-grobnica-boraca'", 'otvorena grobnica')
+  assert.equal(await izvrsi(`${panel}.hidden`), true)
+  assert.equal(await izvrsi("document.querySelector('#pretraga').value"), 'Tjentište')
+})
+
+test('prečica u detaljima celine vodi do postojećih kartica spomenika', async () => {
+  await otvori('#tjentiste-dolina-heroja')
+  const detalji = "document.querySelector('detalji-spomenika').shadowRoot"
+  const dugme = `${detalji}.querySelector('#idi-na-clanove')`
+  await sacekaj(`${dugme}?.checkVisibility()`, 'prečica spomenika u celini')
+  const broj = await izvrsi(`${detalji}.querySelectorAll('.clanovi a').length`)
+  assert.ok(broj > 1)
+  assert.equal(await izvrsi(`${dugme}.textContent`), `Spomenici u celini (${broj}) ↓`)
+  await dodirni([await izvrsi(`(() => { const r = ${dugme}.getBoundingClientRect(); return {x:r.x + r.width / 2, y:r.y + r.height / 2} })()`)])
+  await sacekaj(`${detalji}.activeElement === ${detalji}.querySelector('.clanovi h3') && ${detalji}.querySelector('#panel').scrollTop > 0`, 'kartice u vidljivom delu detalja')
+  assert.equal(await izvrsi('location.hash'), '#tjentiste-dolina-heroja')
+})
+
 test('dodir na ikonicu odmah otvara prozor, bez čekanja na drugi dodir', async () => {
   await otvori()
   const cilj = await izvrsi(`(() => {
@@ -1017,16 +1053,16 @@ test('period uvek ima jedan izbor, a Sve obuhvata Yu i Post-Yu', async () => {
   const stanje = () => izvrsi(`[${uRezultatu('banja-luka-spomenik-topola-uzasa')}, ${uRezultatu('kozara')},
     [...${root}.querySelectorAll('input[name="period"]:checked')].map(radio => radio.value).join()]`)
   const bezGodine = () => izvrsi(`${pretraga}.stavke.some(x => !x.spomenik.godina && ${pretraga}.filteri.uRezultatu(x.spomenik))`)
-  const okoGranice = () => izvrsi(`[${uRezultatu('dorcol')}, ${uRezultatu('becej-cemetery')}, ${uRezultatu('dubica-bista-boska-siljegovica')}]`)
+  const okoGranice = () => izvrsi(`[${uRezultatu('becej-cemetery')}, ${uRezultatu('dubica-bista-boska-siljegovica')}, ${uRezultatu('aldinac-spomenik-poginulima-u-ratovima')}]`)
   const aktivnih = () => izvrsi(`${pretraga}.filteri.brojAktivnih()`)
   assert.deepEqual([await stanje(), await bezGodine(), await aktivnih()], [[true, true, 'sve'], true, 0])
   assert.deepEqual(await izvrsi(`[...${root}.querySelectorAll('.periodi label')].map(o => o.textContent)`), ['Sve', 'Yu', 'Post-Yu'])
   await izvrsi(`${labela('postYu')}.click()`)
   assert.deepEqual([await stanje(), await bezGodine(), await aktivnih()], [[true, false, 'postYu'], false, 1])
-  assert.deepEqual(await okoGranice(), [false, true, true])
+  assert.deepEqual(await okoGranice(), [false, false, true])
   await izvrsi(`${labela('yu')}.click()`)
   assert.deepEqual([await stanje(), await bezGodine(), await aktivnih()], [[false, true, 'yu'], true, 1])
-  assert.deepEqual(await okoGranice(), [true, false, false])
+  assert.deepEqual(await okoGranice(), [true, true, false])
   await izvrsi(`${labela('yu')}.click()`)
   assert.deepEqual(await stanje(), [false, true, 'yu'])
   await izvrsi(`${root}.querySelector('#period-yu').focus()`)
@@ -1390,6 +1426,8 @@ test('izbor vrsta menja celu automatsku turu i pamti izbor bez ograničenja broj
   await izvrsi(`${ruta}.querySelector('#dugme').click()`)
   await izvrsi(`${ruta}.querySelector('[data-kartica="ture"]').click()`)
   const imena = await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura .ime')].map(e=>e.textContent)`)
+  const grupe = await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura h3')].map(h => h.textContent)`)
+  assert.deepEqual(grupe, ['Srbija', 'Vojvodina', 'Kosovo', 'Crna Gora', 'Bosna i Hercegovina', 'Hrvatska', 'Slovenija', 'Makedonija'])
   assert.ok(imena.includes('Beograd u NOB'), 'tura sa dovoljnim brojem stanica se nudi')
   assert.ok(await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura .opis')].every(o=>parseInt(o.textContent)>=3)`))
   // tura sa stalnim izborom stoji iznad izbora vrsta i on je ne menja

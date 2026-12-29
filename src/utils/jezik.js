@@ -27,7 +27,7 @@ const malo = n => [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)
 
 const tekstovi = {
   vrste: {sh: 'Vrste', en: 'Types'},
-  prikaziVrste: {sh: 'Prikaži', en: 'Show'},
+  ukljuciVrste: {sh: 'Uključi', en: 'Include'},
   nijednaVrsta: {sh: 'Nijedna vrsta', en: 'No types'},
   nijednaDrzava: {sh: 'Nijedna država', en: 'No countries'},
   jugoslavija: {sh: 'Jugoslavija', en: 'Yugoslavia'},
@@ -71,6 +71,8 @@ const tekstovi = {
   filteri: {sh: 'Filteri', en: 'Filters'},
   pretraga: {sh: n => `Pretraži ${n} spomenika NOB`, en: n => `Search ${n} Yugoslav WWII monuments`},
   pretragaTure: {sh: 'Pretraži stanice ture', en: 'Search stops on this tour'},
+  rezultatiPretrage: {sh: n => `Rezultati (${n})`, en: n => `Results (${n})`},
+  josRezultata: {sh: 'Prikaži još rezultata', en: 'Show more results'},
   filteriCeleMape: {sh: 'Opšti filteri su dostupni na celoj mapi', en: 'General filters are available on the full map'},
   obrisi: {sh: 'Obriši', en: 'Clear'},
   resetFiltera: {sh: 'Reset', en: 'Reset'},
@@ -126,6 +128,7 @@ const tekstovi = {
   posveta: {sh: 'Posvećeno', en: 'Dedicated to'},
   deoCeline: {sh: 'Deo celine', en: 'Part of'},
   uCelini: {sh: 'U ovoj celini', en: 'In this complex'},
+  spomeniciUCelini: {sh: n => `Spomenici u celini (${n})`, en: n => `Monuments in this complex (${n})`},
   natpis: {sh: 'Natpis', en: 'Inscription'},
   natpisNedostupan: {sh: 'Natpis nije učitan. Proveri internet i otvori ga ponovo.', en: 'Inscription not loaded. Check your connection and open it again.'},
   sviAutori: {sh: 'Svi autori', en: 'All artists'},

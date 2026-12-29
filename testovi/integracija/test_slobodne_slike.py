@@ -1,6 +1,8 @@
 """Čiste funkcije alati/slobodne_slike.py; mreža i pauze su zamenjene."""
+import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -11,6 +13,7 @@ import urllib.parse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'alati'))
 import slobodne_slike
+import zapis
 
 
 TACKA = {'lat': 44.0, 'lng': 20.0}
@@ -89,6 +92,54 @@ class SlobodneSlikeTest(unittest.TestCase):
         self.assertNotIn('iiurlwidth', drugi)
         self.assertEqual(drugi['titles'], ['File:A.jpg'])
         self.assertEqual([p.args for p in pauza.call_args_list], [(6,), (6,)])
+
+
+class PovratakIzArhiveTest(unittest.TestCase):
+    ZAPIS = {'mesto': 'Rudo', 'drzava': 'Bosnia and Herzegovina', 'koordinate': TACKA, 'priblizno': True, 'stanje': 'nepoznato'}
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)  # sve putanje podataka su relativne, pa test ne dira prave podatke
+        for folder in ('data/van-mape', 'data/izvori', 'data/provere', 'slike/spomenici'):
+            os.makedirs(folder)
+        brava = patch.object(zapis, 'BRAVA_PODATAKA', os.path.join(tmp.name, 'test.lock'))
+        brava.start()
+        self.addCleanup(brava.stop)
+        zapis.sacuvaj_arhivu([{**self.ZAPIS, 'id': 'cesma', 'naziv': 'Milanu Blagojeviću', 'vrsta': 'spomen-cesma', 'izvor': 'https://primer.rs/cesma'},
+                              {**self.ZAPIS, 'id': 'srusena', 'naziv': 'Milanu Blagojeviću', 'vrsta': 'spomen-cesma', 'stanje': 'uklonjen'},
+                              {**self.ZAPIS, 'id': 'bista', 'naziv': 'Milan Blagojević', 'vrsta': 'bista'}])
+        zapis.upisi_json(slobodne_slike.ODLUKE, [])
+        zapis.upisi_json('skup.json', {'gotovo': [], 'fajlovi': {'File:Cesma.jpg': {
+            'opis': 'Česma Milana Blagojevića, Rudo', 'izvori': [], 'autor': 'Autor', 'licenca': 'CC0', 'strana': 'https://commons.wikimedia.org/wiki/File:Cesma.jpg'}}})
+
+    def upisi(self, id):
+        zapis.upisi_json('posao.json', {'odluka': 'proba', 'slike': {id: {'fajl': 'File:Cesma.jpg', 'dokaz': 'Isti natpis.'}}})
+        with patch.object(slobodne_slike, 'preuzmi'), contextlib.redirect_stdout(io.StringIO()), \
+             patch.object(slobodne_slike.subprocess, 'run', side_effect=lambda naredba, **_: Path(naredba[-1]).write_bytes(b'slika')), \
+             patch.object(slobodne_slike.subprocess, 'check_output', return_value=b'400 300'):
+            slobodne_slike.upisi(SimpleNamespace(skup='skup.json', posao='posao.json'))
+
+    def test_uparuje_samo_cesme_i_ploce_koje_jos_stoje(self):
+        with contextlib.redirect_stdout(io.StringIO()) as ispis:
+            slobodne_slike.upari(SimpleNamespace(skup='skup.json', vrsta=None, slabi=False))
+        zaglavlja = [red for red in ispis.getvalue().splitlines() if ' | Rudo | ' in red]
+        self.assertEqual([red.split(' | ')[0] for red in zaglavlja], ['cesma'])
+        self.assertTrue(zaglavlja[0].endswith('(arhiva)'))
+
+    def test_slika_vraca_zapis_na_mapu(self):
+        self.upisi('cesma')
+        [vracen] = zapis.ucitaj_bazu()
+        self.assertEqual((vracen['id'], vracen['slika'], vracen['priblizno']), ('cesma', 'slike/spomenici/cesma.webp', True))
+        self.assertNotIn('stanje', vracen)
+        self.assertEqual({s['id'] for s in zapis.ucitaj_arhivu()}, {'srusena', 'bista'})
+        self.assertEqual(json.loads(Path(zapis.IZVORI).read_text(encoding='utf-8')), {'cesma': 'https://primer.rs/cesma'})
+
+    def test_uklonjen_zapis_se_ne_vraca(self):
+        with self.assertRaises(SystemExit):
+            self.upisi('srusena')
+        self.assertEqual(zapis.ucitaj_bazu(), [])
 
 
 if __name__ == '__main__':

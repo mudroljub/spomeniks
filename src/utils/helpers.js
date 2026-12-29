@@ -70,7 +70,7 @@ export const postYu = ({godina}) => {
   if (!unos || unos.startsWith('pre')) return false
   const prvaGodina = Number(unos.match(/\d{4}/)?.[0])
   const najranijaGodina = unos.startsWith('posle ') ? prvaGodina + 1 : prvaGodina
-  return najranijaGodina >= 1991
+  return najranijaGodina >= 1992
 }
 
 export const nestao = stanje => stanje === 'uklonjen'

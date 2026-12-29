@@ -1,10 +1,10 @@
 # Detaljna obrada spomen-parka
 
-Svaki spomen-park, spomen-područje i memorijalni kompleks obrađuje se ovako detaljno (korisnik, 2026-12-29). Park nije gotov kad ima svoj zapis, nego kad svaki njegov deo koji putnik vidi na terenu ima zapis sa slikom i mestom. Uzor je Spomen-park Jajinci (`jajinci-spomen-park`), koji je korisnik pregledao i odobrio. Park bez ijednog člana je kandidat za obradu, ne gotov posao. Redosled parkova je u [planu](../../../../docs/SPOMEN_PARKOVI.md).
+Svaki spomen-park, spomen-područje i memorijalni kompleks obrađuje se ovako detaljno (korisnik, 2026-12-29). Park nije gotov kad ima svoj zapis, nego kad svaki njegov deo koji putnik vidi na terenu ima zapis sa slikom i mestom. Uzor je Spomen-park Jajinci (`jajinci-spomen-park`), koji je korisnik pregledao i odobrio. Park bez ijednog člana je kandidat za obradu, ne gotov posao.
 
 ## Šta je celina
 
-Celina je mesto, a ne njegov najvažniji spomenik (korisnik, 2026-12-28): „Dolina heroja“ je celina, a spomenik Bitka na Sutjesci je njen deo. Glavni spomenik zato dobija svoj zapis i polje `celina`. Delovi do kojih se ide posebno, van samog parka, ostaju samostalni.
+Celina je mesto, a ne njegov najvažniji spomenik (korisnik, 2026-12-28): „Dolina heroja“ je celina, a spomenik Bitka na Sutjesci je njen deo. Glavni spomenik zato dobija svoj zapis i polje `celina`. Delovi do kojih se ide posebno, van samog parka, ostaju samostalni. Bista, česma ili ploča na istom lokalitetu i sa istom temom je deo celine: poveži je bez pitanja, i kad joj je tačka približna (korisnik, 2026-12-29, za biste na Mrakovici). Prazne česme i ploče se ne dodaju u celinu ([standard](standard.md)).
 
 ## Delovi se nalaze gledanjem, ne čitanjem
 
@@ -12,6 +12,7 @@ Delove parka daje pregled svih dostupnih slika, bez predubeđenja iz teksta (kor
 
 - Otvori kategoriju parka na Commons-u i **sve njene potkategorije**, pa pregledaj svaku sliku. Potkategorija jednog obilaska često ima više slika nego glavna kategorija.
 - Gledaj sličice na strani kategorije, sve odjednom. Preuzmi samo slike koje se upisuju, [sa što manje zahteva](../../spomenici-slike/SKILL.md#pauze-i-greške).
+- Kad Commons nema kategoriju parka ili je server zauzet, isto tako pregledaj slike na Komoot-u, Flickr-u i Google mapama (korisnik, 2026-12-29). Slike sa Google mapa služe da se deo nađe; za upis važe [pravila o licencama](../../spomenici-slike/references/pravila-za-fotografije.md#izbor-i-upis).
 - Popiši svaki različit predmet koji se vidi, i kad ga nijedan tekst ne pominje. Svaki je kandidat za svoj zapis.
 - Umetničko delo u muzeju ili drugoj zgradi je svoj deo, odvojen od muzeja i njegove zbirke (korisnik, 2026-12-29).
 - Natpise pročitaj sa uvećanih slika: ime dela ume da piše na samom postolju.
@@ -19,9 +20,19 @@ Delove parka daje pregled svih dostupnih slika, bez predubeđenja iz teksta (kor
 
 Tako su nađeni delovi Jajinaca, Prijepolja i Groblja oslobodilaca Beograda. Na Sremskom frontu (`adasevci`) tekst je dao tri dela, a slike još šest.
 
+## Zvanična imena celina
+
+Posle gledanja slika obavezno proveri u izvorima kako su autori ili ustanova koja vodi park nazvali njegove celine (korisnik, 2026-12-29: „to je velik propust“). Slike pokazuju šta postoji, ali ne i ime. Kadinjača je bila označena kao gotova bez Amfiteatra Užička republika i Aleje Radničkog bataljona, iako ih navode i Vikipedija i muzej.
+
+- Traži rečenice „sastoji se od“, „čine ga celine“, „amfiteatar“, „aleja“, „plato“, „trg“, „staza“ u članku na Vikipediji (sve jezičke verzije), na sajtu muzeja ili ustanove i u stručnom tekstu o autoru.
+- Svaka celina sa zvaničnim imenom koju putnik vidi na terenu dobija svoj zapis. Ime se ne izmišlja dok se ovo ne proveri; opisni naziv ostaje samo kad izvori imena nemaju.
+- Koja je koja, potvrđuju potpisi slika u izvoru, pa raspored na OSM-u.
+
 ## Šta se traži
 
 Pored glavnog spomenika: reljefi, biste, spomen-ploče, stihovi i natpisi na zidovima i klupama, humke i grobnice, česme, muzej i spomen-kuća, i sačuvani ostaci iz rata (stubovi, bunkeri, barake, rovovi). Red istih predmeta je jedan zapis.
+
+Glavne celine moraju biti nađene, a svaka ploča ne mora da bude zaseban zapis (korisnik, 2026-12-29). Ploča, natpis ili kamen uz veći deo ide u opis ili natpis tog dela; svoj zapis dobija kad stoji posebno i ima svoju temu ili delo. Mala celina koju putnik vidi odjednom (Ljutotuk: stubovi i tribine) ostaje jedan zapis.
 
 ## Redosled
 
@@ -29,10 +40,13 @@ Pored glavnog spomenika: reljefi, biste, spomen-ploče, stihovi i natpisi na zid
 2. **Sve slike parka:** spisak delova [gledanjem](#delovi-se-nalaze-gledanjem-ne-čitanjem).
 3. **Spomenik Database:** cela strana, ne samo uvod. Odeljak „Plaques, Engravings and Graffiti“ opisuje sporedna obeležja sa natpisima, a mapa pri dnu strane ucrtava delove parka.
 4. **Vikipedija, registar kulturnih dobara, stručni rad i vesti:** radovi iz literature članka daju istoriju uređenja; vesti daju današnje stanje i nova istraživanja.
-5. **Mesto delova:** OSM objekti u granicama parka, zatim satelitski snimak. Široka fotografija pokazuje raspored delova i potvrđuje tačku.
+5. **Mesto delova:** svi OSM objekti u granicama parka, i oni bez imena ili bez oznake spomenika (spomen-česma ume da bude samo `drinking_water`, zgrada logora samo `building`), zatim satelitski snimak. Široka fotografija pokazuje raspored delova i potvrđuje tačku.
 6. **Izbor slika:** prema [skilu za slike](../../spomenici-slike/SKILL.md). Na uvećanoj slici pročitaj natpis i potpis autora, obično u donjem uglu reljefa.
-7. **Nazivi delova:** po [pravilima za nazive](../../spomenici-nazivi/SKILL.md#odakle-naziv-redom). Imena svih delova pročitaj zajedno, jer u prozoru parka stoje jedno do drugog: svako mora samo da kaže šta je to.
-8. **Upis i provera**, pa pregled parka u aplikaciji: broj članova, slike i natpisi.
+7. **Nazivi delova:** prvo [zvanična imena celina](#zvanična-imena-celina), pa po [pravilima za nazive](../../spomenici-nazivi/SKILL.md#odakle-naziv-redom). Imena svih delova pročitaj zajedno, jer u prozoru parka stoje jedno do drugog: svako mora samo da kaže šta je to.
+8. **Natpis** ide u zapis dela na kome piše, ne u zapis parka, i prepisuje se sa fotografije: OSM ume da čuva tekst ploče koja je u međuvremenu zamenjena.
+9. **Upis i provera**, pa pregled parka u aplikaciji: broj članova, slike i natpisi.
+
+Dilemu upiši u `data/provere/slucajevi.json` i nastavi sa sledećim delom ili parkom; sporno se rešava kad se pređu svi (korisnik, 2026-12-29).
 
 ## Slike
 

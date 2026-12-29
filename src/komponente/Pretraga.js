@@ -1,9 +1,11 @@
 // @ts-check
 import Filteri from './Filteri.js'
 import {mapa} from '../klase/mapa.js'
-import {naziviIzOpisa, normalizuj, postYu, prikazMesta} from '../utils/helpers.js'
+import {malaSlika, nazivSpomenika, naziviIzOpisa, normalizuj, postYu, prikazMesta} from '../utils/helpers.js'
+import {izgledMarkera} from '../utils/ikonice.js'
 import {t, domaciNazivDrzave, naziviVrste} from '../utils/jezik.js'
 import {dajNaziv, dajRutu} from '../utils/ruta.js'
+import {upravljajPanelom} from '../utils/ui.js'
 
 const style = document.createElement('style')
 style.textContent = `
@@ -118,7 +120,8 @@ style.textContent = `
     display: inline-flex;
     font: 14px system-ui, sans-serif;
     gap: 10px;
-    padding: 6px 12px;
+    align-items: center;
+    padding: 0 12px;
   }
 
   polje-pretraga .rezultat button {
@@ -127,8 +130,103 @@ style.textContent = `
     color: var(--boja);
     cursor: pointer;
     font: inherit;
+    min-height: 44px;
     padding: 0;
     text-decoration: underline;
+  }
+
+  polje-pretraga #spisak-rezultata {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    font: 16px system-ui, sans-serif;
+    left: 0;
+    max-height: 55dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+  }
+
+  #spisak-rezultata header {
+    align-items: center;
+    background: inherit;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    font-weight: bold;
+    justify-content: space-between;
+    padding-left: 16px;
+    position: sticky;
+    top: 0;
+  }
+
+  #spisak-rezultata ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #spisak-rezultata button {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    min-height: 44px;
+  }
+
+  #spisak-rezultata header button {
+    font-size: 24px;
+    min-width: 44px;
+  }
+
+  #spisak-rezultata li {
+    border-bottom: 1px solid #eee;
+  }
+
+  #spisak-rezultata li button,
+  #spisak-rezultata .jos-rezultata {
+    padding: 12px 16px;
+    text-align: left;
+    width: 100%;
+  }
+
+  #spisak-rezultata li button {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+  }
+
+  #spisak-rezultata li button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #spisak-rezultata .slicica {
+    background: #eee;
+    border-radius: 8px;
+    box-sizing: border-box;
+    flex: none;
+    height: 60px;
+    object-fit: cover;
+    width: 72px;
+  }
+
+  #spisak-rezultata .slicica.oznaka-vrste {
+    object-fit: contain;
+    padding: 10px;
+  }
+
+  #spisak-rezultata button:focus-visible {
+    outline-offset: -3px;
+    scroll-margin-top: 44px;
+  }
+
+  #spisak-rezultata small {
+    color: #666;
+    display: block;
+    font-size: 14px;
   }
 
   @media (min-width: 600px) {
@@ -148,6 +246,7 @@ const polja = ['mesto', 'autor', 'godina', 'drzava']
 
 const odlaganjePretrage = 250
 const najmanjeSlova = 2
+const rezultataPoStrani = 50
 
 // vrsta stoji ispred naziva da bi se našla i fraza „spomen-ploča palim borcima“, jer je skraćeni nazivi nemaju
 const praviTekst = spomenik => {
@@ -197,8 +296,37 @@ export default class Pretraga extends HTMLElement {
 
     this.rezultat = document.createElement('div')
     this.rezultat.className = 'rezultat'
-    this.rezultat.innerHTML = `<span><span class="broj"></span><button class="obrisi">${t('obrisi')}</button></span>`
+    this.rezultat.innerHTML = `<span><span class="broj" hidden></span><button type="button" class="otvori-rezultate" aria-controls="spisak-rezultata" aria-expanded="false"></button><button class="obrisi">${t('obrisi')}</button></span>`
     this.rezultat.querySelector('.obrisi').addEventListener('click', () => this.ponisti())
+    this.dugmeRezultata = this.rezultat.querySelector('.otvori-rezultate')
+
+    this.panelRezultata = document.createElement('section')
+    this.panelRezultata.id = 'spisak-rezultata'
+    this.panelRezultata.hidden = true
+    this.panelRezultata.innerHTML = `<header><span></span><button type="button" aria-label="${t('zatvori')}">×</button></header><ol></ol><button type="button" class="jos-rezultata">${t('josRezultata')}</button>`
+    this.naslovRezultata = this.panelRezultata.querySelector('header span')
+    this.listaRezultata = this.panelRezultata.querySelector('ol')
+    this.josRezultata = this.panelRezultata.querySelector('.jos-rezultata')
+    const zatvoriRezultate = () => { this.panelRezultata.hidden = true }
+    this.panelRezultata.querySelector('header button').addEventListener('click', zatvoriRezultate)
+    this.josRezultata.addEventListener('click', () => {
+      const od = this.listaRezultata.childElementCount
+      this.dodajRedoveRezultata()
+      this.listaRezultata.children[od]?.querySelector('button')?.focus()
+    })
+    this.dugmeRezultata.addEventListener('click', () => {
+      if (!this.panelRezultata.hidden) return zatvoriRezultate()
+      if (this.odlozena !== undefined) this.pretrazi()
+      if (this.rezultat.hidden || !this.filtrirano.length) return
+      this.polje.blur()
+      mapa.fire('izbor', {marker: null, izvor: 'rezultati'})
+      this.listaRezultata.replaceChildren()
+      this.dodajRedoveRezultata()
+      this.panelRezultata.hidden = false
+      this.panelRezultata.scrollTop = 0
+    })
+    upravljajPanelom(this.panelRezultata, zatvoriRezultate, () => this.naslovRezultata.textContent, () => this.dugmeRezultata)
+    mapa.on('click izbor otvoriRutu', zatvoriRezultate)
 
     this.filteri = document.body.appendChild(new Filteri(stavke))
     this.filteri.addEventListener('promena', e => {
@@ -214,6 +342,7 @@ export default class Pretraga extends HTMLElement {
       this.preuzmiBezLokacije()
     })
     this.polje.addEventListener('input', () => {
+      zatvoriRezultate()
       clearTimeout(this.odlozena)
       this.odlozena = setTimeout(() => this.pretrazi(), odlaganjePretrage)
     })
@@ -227,7 +356,7 @@ export default class Pretraga extends HTMLElement {
   }
 
   connectedCallback() {
-    this.append(style, this.polje, this.ucitava, this.dugme, this.rezultat)
+    this.append(style, this.polje, this.ucitava, this.dugme, this.rezultat, this.panelRezultata)
   }
 
   omoguci() {
@@ -315,7 +444,7 @@ export default class Pretraga extends HTMLElement {
       const idStanica = new Set(dajRutu())
       const stanice = this.stavke.filter(({spomenik}) => idStanica.has(spomenik.id))
       this.filtrirano = nadji(stanice)
-      this.osveziPrikaz(this.filtrirano.length !== stanice.length, stanice.length)
+      this.osveziPrikaz(Boolean(fraza) || this.filtrirano.length !== stanice.length, stanice.length)
       this.callback({stavke: this.filtrirano, trazi: Boolean(fraza), imaUslova: Boolean(fraza)})
       return
     }
@@ -330,7 +459,7 @@ export default class Pretraga extends HTMLElement {
       : null
     const prikazane = new Set(this.filtrirano)
     const ukupno = this.stavke.length + (this.filteri.izbor.lokacija.has('bez') ? this.bezLokacije.length : 0)
-    this.osveziPrikaz(this.filtrirano.length !== this.pocetne.length || this.pocetne.some(stavka => !prikazane.has(stavka)), ukupno)
+    this.osveziPrikaz(Boolean(fraza) || this.filtrirano.length !== this.pocetne.length || this.pocetne.some(stavka => !prikazane.has(stavka)), ukupno)
     this.callback({
       stavke: this.filtrirano,
       trazi,
@@ -363,6 +492,41 @@ export default class Pretraga extends HTMLElement {
     else this.filteri.ponisti()
   }
 
+  dodajRedoveRezultata(koliko = rezultataPoStrani) {
+    const od = this.listaRezultata.childElementCount
+    const redovi = this.filtrirano.slice(od, od + koliko).map(({spomenik, marker}) => {
+      const red = document.createElement('li')
+      const dugme = document.createElement('button')
+      dugme.type = 'button'
+      const naziv = nazivSpomenika(spomenik)
+      const mesto = prikazMesta(spomenik)
+      const slicica = new Image()
+      slicica.className = 'slicica'
+      slicica.alt = ''
+      slicica.loading = 'lazy'
+      const prikaziVrstu = () => {
+        slicica.classList.add('oznaka-vrste')
+        slicica.src = izgledMarkera(spomenik).slika
+      }
+      if (spomenik.slika) {
+        slicica.addEventListener('error', prikaziVrstu, {once: true})
+        slicica.src = malaSlika(spomenik.slika)
+      } else {
+        prikaziVrstu()
+      }
+      const tekst = document.createElement('span')
+      const opis = document.createElement('small')
+      opis.textContent = [t(spomenik.vrsta), naziv && mesto].filter(Boolean).join(' · ')
+      tekst.append(naziv || mesto, opis)
+      dugme.append(slicica, tekst)
+      dugme.addEventListener('click', () => marker.otvoriProzor())
+      red.append(dugme)
+      return red
+    })
+    this.listaRezultata.append(...redovi)
+    this.josRezultata.hidden = this.listaRezultata.childElementCount >= this.filtrirano.length
+  }
+
   osveziPrikaz(suzeno, ukupno) {
     const aktivnih = this.nazivTure ? 0 : this.filteri.brojAktivnih()
     this.dugme.title = this.nazivTure ? t('filteriCeleMape') : aktivnih ? `${t('filteri')} · ${aktivnih}` : t('filteri')
@@ -372,7 +536,18 @@ export default class Pretraga extends HTMLElement {
     broj.hidden = !aktivnih
     broj.textContent = String(aktivnih)
     this.rezultat.hidden = !suzeno
-    this.rezultat.querySelector('.broj').textContent = t('nadjeno', this.filtrirano.length, ukupno)
+    const imaRezultata = this.filtrirano.length > 0
+    const brojRezultata = this.rezultat.querySelector('.broj')
+    brojRezultata.textContent = t('nadjeno', this.filtrirano.length, ukupno)
+    brojRezultata.hidden = imaRezultata
+    this.dugmeRezultata.hidden = !imaRezultata
+    this.dugmeRezultata.textContent = this.naslovRezultata.textContent = t('rezultatiPretrage', this.filtrirano.length)
+    if (!suzeno || !imaRezultata) this.panelRezultata.hidden = true
+    if (!this.panelRezultata.hidden) {
+      const koliko = this.listaRezultata.childElementCount
+      this.listaRezultata.replaceChildren()
+      this.dodajRedoveRezultata(koliko)
+    }
   }
 }
 

@@ -11,7 +11,7 @@ import {ucitajIzSkladista, sacuvajUSkladiste} from '../utils/skladiste.js'
 import IzborVrsta from './IzborVrsta.js'
 
 const najmanjeStanica = 3
-const grupeSpiska = ['Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Montenegro', 'Serbia', 'Vojvodina', 'Kosovo', 'Macedonia']
+const grupeSpiska = ['Serbia', 'Vojvodina', 'Kosovo', 'Montenegro', 'Bosnia and Herzegovina', 'Croatia', 'Slovenia', 'Macedonia']
 const siroko = matchMedia('(min-width: 600px)')
 const kljucVrsta = 'spomenici-prag-tura' // naziv iz vremena praga, da se zadrži raniji izbor korisnika
 
@@ -342,7 +342,7 @@ export default class Ruta extends HTMLElement {
         <button id="zatvori" title="${t('zatvori')}">×</button>
       </header>
       <div id="stalne-ture"></div>
-      <div id="vrste-ture"><span>${t('prikaziVrste')}</span></div>
+      <div id="vrste-ture"><span>${t('ukljuciVrste')}</span></div>
       <div id="planer" role="tabpanel">
         <p class="uvod" id="prazna">${t('praznaRuta')}</p>
         <p class="alati">
@@ -378,7 +378,9 @@ export default class Ruta extends HTMLElement {
     upravljajPanelom(this.panel, () => this.panel.hidden = true, t('trenutnaRuta'), () => this.dugme)
 
     promeneRute.addEventListener('promena', () => this.prikazi())
-    mapa.on('izbor', ({marker, izvor}) => (izvor === 'najblizi' || marker && !siroko.matches) && (this.panel.hidden = true))
+    mapa.on('izbor', ({marker, izvor}) => {
+      if (izvor === 'najblizi' || izvor === 'rezultati' || marker && !siroko.matches) this.panel.hidden = true
+    })
     mapa.on('otvoriRutu', () => this.otvori())
     mapa.on('pozicija', ({latlng}) => {
       const prvaPozicija = !this.pozicija

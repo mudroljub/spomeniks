@@ -14,7 +14,7 @@ Skup se dopunjuje i nastavlja posle prekida: završene kategorije i upiti se ne 
 import argparse, collections, datetime, html, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pretraga import norm, udaljenost
-from zapis import poredaj, sacuvaj_bazu, sacuvaj_bez_lokacije, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
+from zapis import poredaj, sacuvaj_arhivu, sacuvaj_bazu, sacuvaj_bez_lokacije, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
 
 ADRESA = 'https://commons.wikimedia.org/w/api.php'
 ZAGLAVLJE = {'User-Agent': 'monument-photo-lookup/1.0'}
@@ -146,8 +146,18 @@ def oceni(obelezja_zapisa, f, tekst):
     return 3 if ime and mesto and ima_koren(mesto, tekst) else 2 if ime and blizu else 1 if ime or (blizu and not s.get('priblizno')) else 0
 
 
+def ceka_sliku(s):
+    """Česma ili ploča iz arhive koja još stoji, a na mapi je nema samo zato što ne znamo kako izgleda."""
+    return s['vrsta'] in ('spomen-cesma', 'spomen-ploca') and bool(s.get('koordinate')) and not s.get('slika') and s.get('stanje') not in ('uklonjen', 'rusevine', 'zatvoren')
+
+
+def zapisi_za_slike():
+    return ucitaj_bazu() + ucitaj_bez_lokacije() + [s for s in ucitaj_arhivu() if ceka_sliku(s)]
+
+
 def upari(a):
-    zapisi = ucitaj_bazu() + ucitaj_bez_lokacije()
+    zapisi = zapisi_za_slike()
+    arhiva = {s['id'] for s in ucitaj_arhivu()}
     fajlovi = neiskorisceni(ucitaj_skup(a.skup), zapisi)
     for s in zapisi:
         if s.get('slika') or (a.vrsta and s['vrsta'] not in a.vrsta):
@@ -156,7 +166,7 @@ def upari(a):
         kandidati = sorted(((oceni(po_cemu, f, tekst), t, f) for t, (f, tekst) in fajlovi.items()), key=lambda x: (-x[0], x[1]))
         kandidati = [x for x in kandidati if x[0] >= (1 if a.slabi else 2)]
         if kandidati:
-            print(f"\n{s['id']} | {s['naziv']} | {s['mesto']} | {s.get('polozaj', '-')}{' ≈' if s.get('priblizno') else ''}{' (bez lokacije)' if 'naselje' in s else ''}")
+            print(f"\n{s['id']} | {s['naziv']} | {s['mesto']} | {s.get('polozaj', '-')}{' ≈' if s.get('priblizno') else ''}{' (bez lokacije)' if 'naselje' in s else ' (arhiva)' if s['id'] in arhiva else ''}")
             for ocena, t, f in kandidati[:8]:
                 print(f"  {ocena} {t} | {f.get('opis', '')[:160]} | {f.get('tacka', '')}")
 
@@ -197,7 +207,7 @@ def preuzmi(f, cilj):
 def upisi(a):
     skup, posao = ucitaj_skup(a.skup)['fajlovi'], json.load(open(a.posao, encoding='utf-8'))
     slike, tacke, odnosi = posao['slike'], posao.get('tacke', {}), {}
-    pre = {s['id']: s.get('slika') for s in ucitaj_bazu() + ucitaj_bez_lokacije()}
+    pre = {s['id']: s.get('slika') for s in zapisi_za_slike()}
     for i, x in slike.items():
         if i not in pre or (pre[i] and not x.get('zameni')):
             sys.exit(f'{i}: ' + ('već ima sliku; za zamenu dodaj "zameni": true' if i in pre else 'nema takvog zapisa'))
@@ -212,8 +222,9 @@ def upisi(a):
             odnosi[i] = round(sirina / visina, 3)
         with zakljucani_podaci():
             izvori = json.load(open('data/izvori/izvori.json', encoding='utf-8'))
-            mapa, bez = ucitaj_bazu(), ucitaj_bez_lokacije()
-            po_id, premesteni = {s['id']: s for s in mapa + bez}, set()
+            mapa, bez, arhiva = ucitaj_bazu(), ucitaj_bez_lokacije(), ucitaj_arhivu()
+            vraceni = [s for s in arhiva if s['id'] in slike]
+            po_id, premesteni = {s['id']: s for s in mapa + bez + vraceni}, {s['id'] for s in vraceni}
             for i in {**slike, **tacke}:
                 s = po_id[i]
                 if i in slike:
@@ -232,12 +243,15 @@ def upisi(a):
                         s.update(koordinate=naselje, priblizno=True)
                     s['izvor'] = izvori[i]
                     premesteni.add(i)
+                if s in vraceni and s.get('stanje') == 'nepoznato':  # stanje je obavezno samo u arhivi
+                    s.pop('stanje')
                 uredjen = poredaj(s)
                 s.clear()
                 s.update(uredjen)
-            sacuvaj_bazu(mapa + [s for s in bez if s['id'] in premesteni])
+            sacuvaj_bazu(mapa + [s for s in bez if s['id'] in premesteni] + vraceni)
             if premesteni:
                 sacuvaj_bez_lokacije([s for s in bez if s['id'] not in premesteni])
+                sacuvaj_arhivu([s for s in arhiva if s['id'] not in premesteni])
             odluke = json.load(open(ODLUKE, encoding='utf-8'))
             dokazi = {i: f"{x['dokaz']} {skup[x['fajl']]['strana']}" for i, x in slike.items()}
             stavka = next((o for o in odluke if o.get('odluka') == posao['odluka']), None)

@@ -48,11 +48,11 @@ test('uklonjen spomenik je nestao, a srušen se vodi kao ruševine', () => {
   assert.ok(!upozoriNaStanje('ostecen') && !upozoriNaStanje(undefined))
 })
 
-test('period Post-Yu počinje 1991. godine', () => {
-  for (const godina of ['1991', '1992', '2007', 'posle 1990', 'posle 1991', '1991-1994', '1995-1998']) {
+test('period Post-Yu počinje 1992. godine', () => {
+  for (const godina of ['1992', '2007', 'posle 1991', '1992-1994', '1995-1998']) {
     assert.equal(postYu({godina}), true, godina)
   }
-  for (const godina of ['1990', 'posle 1989', '1990-1994', '1958-1960', 'pre 2000', 'oko 1981', '1960-ih', undefined]) {
+  for (const godina of ['1990', '1991', 'posle 1990', '1991-1994', '1958-1960', 'pre 2000', 'oko 1981', '1960-ih', undefined]) {
     assert.equal(postYu({godina}), false, godina)
   }
 })
