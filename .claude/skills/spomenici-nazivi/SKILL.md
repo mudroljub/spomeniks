@@ -43,6 +43,7 @@ Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borci
   - navodnici su „…“;
   - nadimak ili partizansko ime ide iza crte sa razmacima („Karel Destovnik – Kajuh“);
   - kad izvor kaže samo vrstu, a natpis ili opis kome je posvećen, naziv nosi posvetu („Kameni beleg formiranju Prve zlatiborske čete“, ne „Kameni beleg“);
+  - naziv je samo jedan, bez drugog u zagradi (korisnik, 2026-12-29): glavni je ime samog dela, a drugi ili opisni naziv ide u opis („Kameni buket“, u opisu „Glave četvoro narodnih heroja“);
   - naziv počinje velikim slovom i nema tačku na kraju;
   - **spomen-ploče i spomen-česme** su bez vrste u nazivu, jer ona piše iznad naziva u prozoru spomenika (korisnik, 2026-12-28): ljudi, porodice i jedinice u dativu („Palim borcima“, „Hasanu Kikiću“, „Prvoj proleterskoj brigadi“; slovenački „Padlim borcem“), a događaji, ustanove i mesta u nominativu („Formiranje Cazinskog partizanskog odreda“, „Mjesto rođenja Avde Hume“, „Kurirska postaja G-16“). Kad naziv spaja ljude i događaj ili mesto, oba dela su u dativu („Ustanku i palim borcima“). Engleski isto: „To Fallen Fighters“, „Formation of the Cazin Partisan Detachment“. Vrsta ostaje kad ostatak ne može da stoji sam („Spomen-ploča NOB“, „Spominska plošča na Gasilskem domu“, „Spomen-česma“) i kad česma ima vlastito ime („Spomen-česma Gorelica“);
   - **reljefi** su bez vrste (korisnik, 2026-12-28): portret nosi ime u nominativu, kao bista („Kosta Nađ“), delo svoj naslov bez navodnika („Pokošeni cvetovi“), a ostali kao ploče („Palim veslačima“, „Oslobođenje“). Vrsta ostaje kad ostatak ne može da stoji sam („Reljef NOB“, „Reljef na Bubnju“). **„Spomenik …“ se ne skraćuje** (korisnik, 2026-12-28): „Spomenik ustanku“ može biti autorski, kanonski naziv. I kod ostalih vrsta, osim bista, ploča, česama i reljefa, vrsta ostaje u nazivu dok korisnik ne odluči drugačije;
@@ -52,6 +53,10 @@ Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borci
 ## Nazivi tura
 
 Ture su deo interfejsa, pa im naziv prati jezik interfejsa, a ne državu (korisnik, 2026-10-19). U `data/ture.json` koristi oblik „Naselje ili oblast u NOB“ za `naziv.sh`, sh latinicom i za Sloveniju i Makedoniju, npr. „Beograd u NOB“, „Dolenjska u NOB“, „Prilep u NOB“ i „Pelagonija u NOB“. Engleski `naziv.en` ima oblik „Place or region in WW2“, npr. „Belgrade in WW2“ i „Eastern Serbia in WW2“, bez dugog prevoda skraćenice NOB. Izostavi prefikse država sa dvotačkom i ponavljanja poput „Srbija: istočna Srbija“. Pravilo važi za sve ture, nezavisno od toga imaju li viki članak; promena prikaznog naziva ne menja ID, obuhvat ni stanice ture.
+
+## Ruski prevod
+
+Postupak i rečnik su u [ruski.md](references/ruski.md).
 
 ## Kad se menja mnogo naziva
 

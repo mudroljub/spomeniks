@@ -1,5 +1,6 @@
 // @ts-check
 import {jezik, t} from './jezik.js'
+import {prevod} from './prevodi.js'
 
 export const naziviStanja = {
   rusevine: t('rusevine'),
@@ -17,8 +18,11 @@ export const bezbedanLink = link => {
   } catch { return '' }
 }
 
-/** @param {Pick<import('../../data/tipovi').Spomenik, 'naziv' | 'nazivEn'>} spomenik */
-export const nazivSpomenika = ({naziv, nazivEn}) => (jezik === 'en' && nazivEn) || naziv || ''
+/** @param {Partial<Pick<import('../../data/tipovi').Spomenik, 'id' | 'naziv' | 'nazivEn'>>} spomenik */
+export const nazivSpomenika = ({id, naziv, nazivEn}) => prevod('nazivi', id) || (jezik === 'en' && nazivEn) || naziv || ''
+
+/** @param {string} ime domaće ime, koje ostaje ključ u adresi i filterima */
+export const imeAutora = ime => prevod('autori', ime) || ime
 
 /** Zvanični ili umetnički nazivi iz opisa, navedeni pod navodnicima; ostatak opisa bi zatrpao pretragu.
  * @param {import('../../data/tipovi').Spomenik} spomenik */
@@ -102,8 +106,12 @@ const cirilica = {
   џ: 'dž', ш: 'š', ѓ: 'ǵ', ќ: 'ć', ѕ: 'dz',
 }
 
-/** @param {Pick<import('../../data/tipovi').Spomenik, 'mesto' | 'drzava'>} spomenik */
-export const prikazMesta = ({mesto, drzava}) => drzava === 'Macedonia' ? mesto
+// ruska slova kojih nema u srpskoj i makedonskoj ćirilici, da i upit na ruskom nađe domaći naziv
+const ruskaCirilica = {й: 'j', ё: 'e', э: 'e', ю: 'ju', я: 'ja', щ: 'šč', ы: 'i', ь: '', ъ: ''}
+
+/** Domaće ime mesta, bez makedonske ćirilice.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'mesto' | 'drzava'>} spomenik */
+export const domaceMesto = ({mesto, drzava}) => drzava === 'Macedonia' ? mesto
   .replace(/ѓ(?=[еи])/gi, slovo => slovo === 'Ѓ' ? 'G' : 'g')
   .replace(/ќ(?=[еи])/gi, slovo => slovo === 'Ќ' ? 'K' : 'k')
   .replace(/[а-шѓќѕјљњџ]/gi, slovo => {
@@ -112,10 +120,13 @@ export const prikazMesta = ({mesto, drzava}) => drzava === 'Macedonia' ? mesto
     return slovo === malo ? latinica : latinica[0].toUpperCase() + latinica.slice(1)
   }) : mesto
 
+/** @param {Pick<import('../../data/tipovi').Spomenik, 'mesto' | 'drzava'>} spomenik */
+export const prikazMesta = spomenik => prevod('mesta', spomenik.mesto) || domaceMesto(spomenik)
+
 export const normalizuj = tekst => tekst
   .toLowerCase()
   .replace(/ќ/g, 'k')
-  .replace(/[а-шѓѕђјљњћџ]/g, z => cirilica[z] || z)
+  .replace(/[а-яёѓѕђјљњћџ]/g, z => cirilica[z] ?? ruskaCirilica[z])
   .replace(/đ/g, 'dj')
   .normalize('NFD')
   .replace(/\p{M}/gu, '')

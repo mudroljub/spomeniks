@@ -14,6 +14,9 @@ test('linkovi prihvataju samo apsolutne HTTP i HTTPS adrese', () => {
 test('pretraga ne razlikuje pismo, velika slova ni dijakritiku', () => {
   for (const oblik of ['Kadinjača', 'KADINJACA', 'Кадињача', 'kadinjaca']) assert.equal(normalizuj(oblik), 'kadinjaca')
   assert.equal(normalizuj('Đurđevac'), normalizuj('Ђурђевац'))
+  // ruska slova: upit na ruskom nalazi i domaći naziv
+  assert.equal(normalizuj('Йосип Любляна'), 'josip ljubljana')
+  assert.equal(normalizuj('Ё щ ы э объезд'), 'e sc i e obezd')
   assert.equal(normalizuj('Đurđevac'), 'djurdjevac')
   assert.equal(normalizuj('Ѓавато'), 'gavato')
 })

@@ -20,8 +20,8 @@ export const jeClanak = adresa => {
 
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'wiki' | 'wikiEn'>} spomenik */
 export const clanakSpomenika = (spomenik, jezik = 'sh') => {
-  const kandidati = jezik === 'en'
-    ? [spomenik.wikiEn, spomenik.wiki]
-    : [spomenik.wiki, spomenik.wikiEn]
+  const kandidati = jezik === 'sh'
+    ? [spomenik.wiki, spomenik.wikiEn]
+    : [spomenik.wikiEn, spomenik.wiki]
   return kandidati.find(jeClanak)
 }

@@ -10,7 +10,7 @@ ture = json.load(open('data/ture.json', encoding='utf8'))
 autori = json.load(open('data/autori.json', encoding='utf8'))
 posvete = json.load(open('data/posvete.json', encoding='utf8'))
 greske = collections.defaultdict(list)
-VRSTE = {'spomen-park', 'spomenik', 'statua', 'bista', 'reljef', 'spomen-kuca', 'spomen-obelezje', 'spomen-cesma', 'spomen-ploca', 'groblje', 'spomen-groblje', 'muzej'}
+VRSTE = {'spomen-park', 'spomenik', 'statua', 'biste', 'bista', 'reljef', 'spomen-kuca', 'spomen-obelezje', 'spomen-cesma', 'spomen-ploca', 'groblje', 'spomen-groblje', 'muzej'}
 STANJA = {'rusevine', 'uklonjen', 'ostecen', 'zatvoren', 'nepoznato'}
 DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro', 'Macedonia', 'Kosovo', 'Italy', 'Austria', 'Hungary', 'Greece'}
 POZNATA = set(REDOSLED)
@@ -114,6 +114,10 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('bela-crkva-start-uprising', 'bela-crkva-spomenicki-kompleks'),
     # Kameni buket i Gržetićeve majke i kćeri: različita dela, potvrđena fotografijama i autorskom arhivom.
     ('topola', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
+    ('topola-glava-darinke-radovic', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
+    ('topola-glava-sofije-ristic', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
+    ('topola-glava-milana-blagojevica', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
+    ('topola-glava-milica-radovanovica', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
     ('aleksinac', 'aleksinac-spomen-park-nob'),
     ('sibenik', 'sibenik-spomen-park-subicevac'),
     ('banja-luka-spomenik-palim-borcima', 'banja-luka-bista-kasim-hadzic'),
@@ -472,6 +476,9 @@ CELINE_NA_ISTOM_MESTU = [
     ('nevesinje-bista-dukice-grahovac', 'nevesinje-bista-obrena-ivkovica', 'nevesinje-bista-save-colovica', 'nevesinje-bista-vuka-torovica', 'nevesinje-biste-narodnih-heroja'),
     ('pazin-bista-giuseppea-budicina-pina', 'pazin-bista-joakima-rakovca', 'pazin-bista-olge-ban', 'pazin-bista-otokara-kersovanija', 'pazin-bista-save-vukelica', 'pazin-bista-vjekoslava-ivancica-didija', 'pazin-spomenik-smrt-fasizmu-sloboda-narodu'),
     ('bugojno-bista-mahmuta-busatlije', 'bugojno-bista-stipe-djereka', 'bugojno-bista-vojina-paleksica', 'bugojno-spomenik-oslobodiocima'),
+    # Zbirni markeri za potvrđene biste uz zasebne spomenike.
+    ('bugojno-biste-ispred-gimnazije', 'bugojno-spomenik-oslobodiocima'),
+    ('secanj-biste-u-centru', 'secanj-spomenik-palim-1941-1945'),
     ('valpovo-bista-djure-salaja', 'valpovo-bista-stjepana-petnjarica-tarzana'),
     ('sarajevo-trg-oslobodjenja-bista-rodoljuba-colakovica', 'sarajevo-trg-oslobodjenja-bista-veselina-maslese'),
     ('struga-bista-na-jovo-stefanovski', 'struga-bista-na-petre-gjonceski', 'struga-bista-na-razme-maleski', 'struga-bista-na-boro-sajn', 'struga-bista-na-krste-jovanoski-botev', 'struga-bista-na-nikola-kukunesoski', 'struga-bista-na-dimce-kosarkoski'),
@@ -615,6 +622,7 @@ for s in d:
         if mala != s['slika'] and not os.path.exists(mala): greske['nema male slike (pokreni male_slike.py)'].append((i, mala))
     if s.get('slikaPotpis') and not s.get('slika'): greske['potpis bez slike'].append(i)
     if 'poredjenje' in s and not poredjenje_u_redu(s): greske['neispravne slike za poredjenje'].append(i)
+    elif 'poredjenje' in s and s['poredjenje'][0]['kada'] == 'sad' and s.get('stanje') != 'uklonjen': greske['glavna slika prikazuje staro stanje'].append(i)
     if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|(sr|sh|hr|bs|mk|sl)\.wikipedia\.org/wiki/[^/\s:]+:|www\.flickr\.com/photos/|www\.google\.com/maps/)\S+', str(s['slikaIzvor']))):
         greske['los izvor slike'].append((i, s['slikaIzvor']))
     if bool(s.get('slika')) != bool(s.get('slikaOdnos')): greske['slika bez odnosa (pokreni slike_odnos.py)'].append(i)
@@ -647,7 +655,7 @@ for s in d:
             greske['neispravan oblik posvete'].append((i, posveta))
 for q, p in posvete.items():
     if not isinstance(p, dict) or not prevod_u_redu(p.get('naziv')): greske['posveta: naziv nije {sh, en}'].append(q)
-    elif p.get('pamtiSe', True) is not True: greske['posveta: pamtiSe nije true'].append(q)
+    elif p.get('ratniDogadjaj', True) is not True: greske['posveta: ratniDogadjaj nije true'].append(q)
 # registar umesto fotografije koje nema salje jednobojnu sliku; WebP od 400 px sa bilo kakvim sadrzajem je veci od 1 KB
 for folder in ('slike/spomenici', 'slike/bez-lokacije', 'slike/poredjenje'):
     greske['prazna slika'] += [f'{folder}/{f.name}' for f in os.scandir(folder) if f.name.endswith('.webp') and f.stat().st_size < 1000]
@@ -701,6 +709,7 @@ greske['slika koju niko ne koristi'] = sorted(slike - koriscene)
 if os.path.exists(EVIDENCIJA_IZVORA):
     for izvor in json.load(open(EVIDENCIJA_IZVORA, encoding='utf8')):
         if izvor.get('status') not in STATUSI: greske['evidencija izvora: nepoznat status'].append((izvor.get('naziv'), izvor.get('status')))
+        if not all(isinstance(l, dict) and l.get('naziv') and l.get('url') for l in izvor.get('linkovi', ())): greske['evidencija izvora: link bez naziva ili adrese'].append(izvor.get('naziv'))
 
 # spisak bez lokacije: obavezna polja i lokalne slike; starije stavke imaju samo ime fajla na Vikipediji
 bez = json.load(open('data/van-mape/bez_lokacije.json', encoding='utf8'))
@@ -725,6 +734,9 @@ for s in arhiva:
     if k is not None and not (isinstance(k.get('lat'), (int, float)) and isinstance(k.get('lng'), (int, float))): greske['arhiva: koordinate'].append(oznaka)
     if str(s.get('slika', '')).startswith('slike/') and not os.path.exists(s['slika']): greske['arhiva: nema slike'].append((oznaka, s['slika']))
 svi_ids = set(ids) | set(bez_ids) | set(arhiva_ids)
+for s in d + bez + arhiva:
+    if 'brojBisti' in s and (s.get('vrsta') != 'biste' or type(s['brojBisti']) is not int or s['brojBisti'] < 2):
+        greske['brojBisti mora biti najmanje 2 i pripadati vrsti biste'].append(s.get('id'))
 zapisi_po_id = {s['id']: s for s in d + bez + arhiva if 'id' in s}
 greske['opis duzi od %d znakova' % NAJDUZI_OPIS] += [i for i, s in zapisi_po_id.items() if predug_opis(s.get('opis'))]
 greske['polozaj nije na latinici'] += [i for i, s in zapisi_po_id.items() if cir.search(s.get('polozaj', ''))]

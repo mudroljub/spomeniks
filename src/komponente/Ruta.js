@@ -4,6 +4,7 @@ import {navigacijaIkonica} from '../utils/ikonice.js'
 import {stilZaglavlja, stilPanela, upravljajPanelom} from '../utils/ui.js'
 import {naziviStanja, nazivSpomenika, malaSlika, navigacijaUrl, bezbedanLink, prikazMesta} from '../utils/helpers.js'
 import {t, jezik, nazivDrzave} from '../utils/jezik.js'
+import {prevod} from '../utils/prevodi.js'
 import {dajRutu, dajNaziv, dajWiki, dajTuruId, postaviRutu, izaberiTuru, ukloniIzRute, pomeri, promeneRute} from '../utils/ruta.js'
 import {sastaviTure} from '../utils/ture.js'
 import {razresiVrste} from '../utils/vaznost.js'
@@ -306,7 +307,7 @@ const najkraciRedosled = (polaziste, tacke) => {
   return put.slice(1)
 }
 
-const prevedi = naziv => naziv?.[jezik] ?? naziv
+const imeTure = (id, naziv) => prevod('ture', id) ?? naziv?.[jezik] ?? naziv?.sh ?? naziv
 
 const otvoriStanicu = marker => mapa.fire('izbor', {marker, izRute: true})
 
@@ -492,7 +493,7 @@ export default class Ruta extends HTMLElement {
     this.lista.replaceChildren(...stanice.map((stavka, i) => this.praviRed(stavka, i, stanice.length)))
     this.panel.querySelector('#prazna').hidden = stanice.length > 0
     this.panel.querySelector('#prazna').innerHTML = t(dajTuruId() ? 'praznaAutomatskaTura' : 'praznaRuta')
-    this.panel.querySelector('#ime-rute').textContent = prevedi(naziv)
+    this.panel.querySelector('#ime-rute').textContent = imeTure(dajTuruId(), naziv)
     this.panel.querySelector('#naslov-rute').hidden = !naziv
     const wiki = /** @type {HTMLAnchorElement} */ (this.panel.querySelector('#wiki-rute'))
     const wikiLink = bezbedanLink(dajWiki())
@@ -539,7 +540,7 @@ export default class Ruta extends HTMLElement {
     const slika = (clanovi.find(s => s.slika && !iskorisceneSlike.has(s.slika)) ?? clanovi.find(s => s.slika))?.slika
     iskorisceneSlike.add(slika)
     if (slika) red.querySelector('.tura').prepend(Object.assign(new Image(), {src: malaSlika(slika), alt: '', loading: 'lazy'}))
-    red.querySelector('.ime').textContent = prevedi(naziv)
+    red.querySelector('.ime').textContent = imeTure(id, naziv)
     const opisMesta = mesta.slice(0, 4).join(', ') + (mesta.length > 4 ? '…' : '')
     const samoCuveni = this.definicije.find(d => d.id === id)?.samoCuveni
     red.querySelector('.opis').textContent = samoCuveni ? t('opisCuvenih') : t('stanice', clanovi.length) + (opisMesta ? `: ${opisMesta}` : '')

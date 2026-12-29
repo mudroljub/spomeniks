@@ -1,9 +1,9 @@
 // @ts-check
 import Filteri from './Filteri.js'
 import {mapa} from '../klase/mapa.js'
-import {malaSlika, nazivSpomenika, naziviIzOpisa, normalizuj, postYu, prikazMesta} from '../utils/helpers.js'
+import {autoriSpomenika, domaceMesto, imeAutora, malaSlika, nazivSpomenika, naziviIzOpisa, normalizuj, postYu, prikazMesta} from '../utils/helpers.js'
 import {izgledMarkera} from '../utils/ikonice.js'
-import {t, domaciNazivDrzave, naziviVrste} from '../utils/jezik.js'
+import {t, domaciNazivDrzave, nazivDrzave, naziviVrste} from '../utils/jezik.js'
 import {dajNaziv, dajRutu} from '../utils/ruta.js'
 import {upravljajPanelom} from '../utils/ui.js'
 import {poOceni, vrstePoVaznosti} from '../utils/vaznost.js'
@@ -34,7 +34,16 @@ style.textContent = `
     padding: 0 44px 0 14px;
   }
 
-  polje-pretraga .dugme-filteri {
+  polje-pretraga input:enabled:not(:placeholder-shown) {
+    padding-right: 80px;
+  }
+
+  polje-pretraga input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  polje-pretraga .dugme-filteri,
+  polje-pretraga .obrisi {
     align-items: center;
     background: none;
     border: none;
@@ -49,6 +58,20 @@ style.textContent = `
     right: 2px;
     top: 2px;
     width: 36px;
+  }
+
+  polje-pretraga .obrisi {
+    display: none;
+    right: 40px;
+  }
+
+  polje-pretraga .obrisi svg {
+    height: 18px;
+    width: 18px;
+  }
+
+  polje-pretraga input:enabled:not(:placeholder-shown) ~ .obrisi {
+    display: flex;
   }
 
   polje-pretraga[aria-busy] :disabled {
@@ -256,7 +279,8 @@ const rezultataPoStrani = 50
 // vrsta stoji ispred naziva da bi se našla i fraza „spomen-ploča palim borcima“, jer je skraćeni nazivi nemaju
 const praviTekst = spomenik => {
   const vrsta = naziviVrste(spomenik.vrsta)
-  const mesto = prikazMesta(spomenik)
+  const mesto = domaceMesto(spomenik)
+  const ruski = vrsta.ru ? [vrsta.ru, nazivSpomenika(spomenik), nazivDrzave(spomenik.drzava), prikazMesta(spomenik), ...autoriSpomenika(spomenik).map(imeAutora)] : []
   return normalizuj([
     ...polja.map(polje => spomenik[polje] || ''),
     vrsta.sh, spomenik.naziv || '',
@@ -264,13 +288,14 @@ const praviTekst = spomenik => {
     ...naziviIzOpisa(spomenik),
     domaciNazivDrzave(spomenik.drzava),
     mesto === spomenik.mesto ? '' : mesto,
+    ...ruski,
   ].join(' '))
 }
 
 const podudaranje = (spomenik, fraza, trazenaVrsta) => {
   if (!fraza) return 0
   if (spomenik.vrsta === trazenaVrsta) return 4
-  const tekstovi = [spomenik.naziv, spomenik.nazivEn, spomenik.mesto, prikazMesta(spomenik)]
+  const tekstovi = [spomenik.naziv, spomenik.nazivEn, nazivSpomenika(spomenik), spomenik.mesto, domaceMesto(spomenik), prikazMesta(spomenik)]
     .filter(Boolean).map(normalizuj)
   if (tekstovi.includes(fraza)) return 3
   if (tekstovi.some(tekst => tekst.startsWith(fraza))) return 2
@@ -301,6 +326,12 @@ export default class Pretraga extends HTMLElement {
     this.polje.type = 'search'
     this.polje.enterKeyHint = 'search'
 
+    this.obrisi = document.createElement('button')
+    this.obrisi.type = 'button'
+    this.obrisi.className = 'obrisi'
+    this.obrisi.innerHTML = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 10 10m0-10L4 14"/></svg>'
+    this.obrisi.setAttribute('aria-label', t('obrisi'))
+
     this.dugme = document.createElement('button')
     this.dugme.className = 'dugme-filteri'
     this.dugme.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="broj-filtera"></span>'
@@ -311,8 +342,7 @@ export default class Pretraga extends HTMLElement {
 
     this.rezultat = document.createElement('div')
     this.rezultat.className = 'rezultat'
-    this.rezultat.innerHTML = `<span><span class="broj" hidden></span><button type="button" class="otvori-rezultate" aria-controls="spisak-rezultata" aria-expanded="false"></button><button class="obrisi">${t('obrisi')}</button></span>`
-    this.rezultat.querySelector('.obrisi').addEventListener('click', () => this.ponisti())
+    this.rezultat.innerHTML = '<span><span class="broj" hidden></span><button type="button" class="otvori-rezultate" aria-controls="spisak-rezultata" aria-expanded="false"></button></span>'
     this.dugmeRezultata = this.rezultat.querySelector('.otvori-rezultate')
 
     this.panelRezultata = document.createElement('section')
@@ -327,6 +357,12 @@ export default class Pretraga extends HTMLElement {
       this.prikazSpiska = false
       this.panelRezultata.hidden = true
     }
+    this.obrisi.addEventListener('click', () => {
+      this.polje.value = ''
+      zatvoriRezultate()
+      this.polje.focus({preventScroll: true})
+      this.pretrazi()
+    })
     this.panelRezultata.querySelector('header button').addEventListener('click', zatvoriRezultate)
     this.josRezultata.addEventListener('click', () => {
       const od = this.listaRezultata.childElementCount
@@ -378,7 +414,7 @@ export default class Pretraga extends HTMLElement {
   }
 
   connectedCallback() {
-    this.append(style, this.polje, this.ucitava, this.dugme, this.rezultat, this.panelRezultata)
+    this.append(style, this.polje, this.ucitava, this.obrisi, this.dugme, this.rezultat, this.panelRezultata)
   }
 
   omoguci() {
@@ -487,6 +523,7 @@ export default class Pretraga extends HTMLElement {
       trazi,
       meriloGustine,
       imaUslova: Boolean(fraza || imaFiltera),
+      saNepoznatim: this.filteri.izbor.lokacija.has('bez'),
     })
   }
 

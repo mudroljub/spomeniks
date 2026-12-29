@@ -56,7 +56,7 @@ Sačuvaj izvorni WKT, koordinatni sistem, način transformacije i rezultat u WGS
 
 ## Proveri knjigu, ne samo opis kataloga
 
-Pre obrade PDF-a proveri `pdfinfo`, `pdftotext -layout`, naslovnicu, impresum i poslednju dostupnu stranu. Sadržaj koji navodi 60 strana ne dokazuje da javni PDF ima svih 60. Razlikuj sken, štampanu stranu i godinu samog dokumenta od datuma u URL-u ili rezultatu pretrage.
+Pre obrade PDF-a proveri `pdfinfo`, `pdftotext -enc UTF-8 -layout` (bez `-enc UTF-8` nestaju ćirilica, ć i đ, pa natpisi izgledaju kao da ih nema u tekstu), naslovnicu, impresum i poslednju dostupnu stranu. Sadržaj koji navodi 60 strana ne dokazuje da javni PDF ima svih 60. Razlikuj sken, štampanu stranu i godinu samog dokumenta od datuma u URL-u ili rezultatu pretrage.
 
 Autora i priređivača uzmi iz impresuma: osoba navedena „za izdavače“ nije automatski autor knjige. Pregled pronađenih izvora vodi u tematskoj belešci, sa dostupnošću punog teksta i ograničenjima; ne računaj bibliografski zapis kao preuzetu knjigu.
 

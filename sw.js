@@ -45,8 +45,11 @@ const fajlovi = [
   'src/komponente/UvecanaSlika.js',
   'src/utils/helpers.js',
   'src/utils/clanci.js',
+  'src/utils/wikiProfilAutora.js',
   'src/utils/ikonice.js',
   'src/utils/jezik.js',
+  'src/utils/paketi.js',
+  'src/utils/prevodi.js',
   'src/utils/skladiste.js',
   'src/utils/ui.js',
   'src/utils/azuriranje.js',
@@ -68,8 +71,16 @@ const fajlovi = [
   'lib/leaflet/leaflet.js',
 ]
 
-// Cuva se tek kad korisnik prvi put zatrazi (natpis, engleski jezik); otisak ih racuna jer ostaju uz izdanje.
-const naZahtev = ['data/natpisi.json', 'data/prevodi-en.json']
+// Cuva se tek kad korisnik prvi put zatrazi (natpis, engleski ili ruski jezik); otisak ih racuna jer ostaju uz izdanje.
+const naZahtev = [
+  'data/natpisi.json',
+  'data/prevodi-en.json',
+  'data/prevodi-ru-ui.json',
+  'data/prevodi-ru-nazivi.json',
+  'data/prevodi-ru-nazivi-bez-lokacije.json',
+  'data/prevodi-ru-detalji.json',
+  'data/prevodi-ru-natpisi.json',
+]
 
 self.addEventListener('install', e => {
   // Nova verzija ceka zatvaranje starih kartica; njihov worker i kes ostaju netaknuti.

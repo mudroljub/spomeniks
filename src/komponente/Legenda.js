@@ -3,7 +3,7 @@ import {mapa, autoriMape} from '../klase/mapa.js'
 import {stilPanela, upravljajPanelom} from '../utils/ui.js'
 import {t} from '../utils/jezik.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
-import {vrstePoVaznosti} from '../utils/vaznost.js'
+import {vrsteFiltera} from '../utils/vaznost.js'
 
 const style = document.createElement('style')
 style.textContent = `
@@ -177,7 +177,7 @@ const opisi = t('opisiVrsta')
 
 const vrsta = type => stavka(znakVrste(type), `<b>${t(type)}</b><br>${opisi[type]}`)
 
-const vrste = vrstePoVaznosti.map(vrsta).join('')
+const vrste = vrsteFiltera.map(vrsta).join('')
 
 const grupa = ([naslov, stavke, klasa = '']) => `<div><h3>${naslov}</h3><div class="stavke ${klasa}">${stavke}</div></div>`
 

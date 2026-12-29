@@ -1170,12 +1170,20 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Spomenik Database",
     "status": "delimično",
-    "obradjeno": "Pojedinačne stranice; od stranica gradova samo Skoplje",
-    "ostaje": "Odeljak „Others of Note“ za ostale gradove: pouzdan za tačke, slabiji za godine. Čitati pojedinačno, sajt blokira brze zahteve.",
+    "obradjeno": "Pojedinačne stranice; spisak svih strana spomenika (obe strane galerije) upoređen sa bazom 2026-12-29; od stranica gradova samo Skoplje",
+    "ostaje": "Odeljak „Others of Note“ za ostale gradove: pouzdan za tačke, slabiji za godine. Čitati pojedinačno kroz alati/pregledac.mjs; zahtevi bez pregledača dobijaju 403.",
     "linkovi": [
       {
         "naziv": "stranica gradova",
         "url": "https://www.spomenikdatabase.org/skopje"
+      },
+      {
+        "naziv": "galerija, 1. strana",
+        "url": "https://www.spomenikdatabase.org/photo-directory"
+      },
+      {
+        "naziv": "galerija, 2. strana",
+        "url": "https://www.spomenikdatabase.org/photo-directory-page-2"
       }
     ]
   },
@@ -1915,10 +1923,10 @@
   },
   {
     "grupa": "Crna Gora",
-    "naziv": "Registar spomen-obilježja Podgorice, knjiga II (2015–2018), `http://stari.podgorica.me/wp-content/uploads/2018/12/REGISTAR-spomen-obilje%C5%BEja-knjiga-II_2015-18.-g..pdf`",
-    "status": "nije obrađeno",
-    "obradjeno": "Nedostupno: stari gradski domen više ne postoji, na novom sajtu knjige nema, u Internet Archive nema kopije (26.12.2026).",
-    "ostaje": "Kopija knjige od Glavnog grada; ne probati ponovo bez nove adrese."
+    "naziv": "Registar spomen-obilježja Podgorice, knjige I–III (2013–2022), `https://podgorica.me/wp-content/uploads/2026/08/REGISTAR-knjiga-II-2015-2018.pdf`",
+    "status": "zatvoreno",
+    "obradjeno": "Sve tri knjige (podgorica.me, wp-content/uploads/2026/08: REGISTAR-knjiga-I-2013-2014.pdf, -II-2015-2018.pdf, -III-2019-2022.pdf) upoređene su sa mapom 29.12.2026: natpisi, autori, godine i položaj su preneti, a novi spomenici upisani. Knjiga III nema spomenika NOB. Fotografija u knjigama nema.",
+    "ostaje": "Knjiga IV (2023–2025) pominje se u knjizi II, ali nije nađena."
   },
   {
     "grupa": "Crna Gora",
@@ -3982,8 +3990,8 @@
     "grupa": "Commons i fotografije",
     "naziv": "Commons: kategorije mesta sa razdvojenim celinama",
     "status": "delimično",
-    "obradjeno": "28.12.2026: nazivi i opisi fajlova za Tijanje, Sokolac, Mavrovo i spomenike Banje Luke, Kotora, Kraljeva i Smedereva. Prekinuto posle dva odbijanja (429).",
-    "ostaje": "Pogledati „Elisie Popovski - bista.jpg“ (Mavrovo; uporediti sa bistom kod Gostivara, gostivar-bista-na-elisie-popovski), „Парк бораца Романије.jpeg“, „Wiki Šumadija XV Monuments and memorials in Smederevo 324–327“ i „Tijanje 18–22“. Tek kad korisnik dozvoli nove zahteve.",
+    "obradjeno": "28.12.2026: nazivi i opisi fajlova za Tijanje, Sokolac, Mavrovo i spomenike Banje Luke, Kotora, Kraljeva i Smedereva. Prekinuto posle dva odbijanja (429). 29.12.2026, uz dozvolu korisnika: Kosjerić, Mavrovo, Trstenik i Klajić; mala mesta (Medveđa, Rajkovac, Kobilje, Krvavci, Bečanj, Tri Češmi) nemaju slike delova parka, a Podi, Pokrvenik i Beloljin nemaju kategoriju sa slikama.",
+    "ostaje": "Pogledati „Парк бораца Романије.jpeg“, „Wiki Šumadija XV Monuments and memorials in Smederevo 324–327“ i „Tijanje 18–22“. Tek kad korisnik dozvoli nove zahteve.",
     "linkovi": [
       {
         "naziv": "Commons: Mavrovo",
@@ -3991,7 +3999,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#slike-novih-zapisa-2026-12-28"
+      "odluke.json#slike-novih-zapisa-2026-12-28",
+      "odluke.json#kosjeric-i-mavrovo-celine-commons-2026-12-29"
     ]
   },
   {
@@ -4014,6 +4023,28 @@
     ],
     "dokazi": [
       "odluke.json#slike-bista-banja-luka-2026-12-29"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Srpski oklop (paluba.info) i Flickr Bri_J: Vojni muzej na Kalemegdanu",
+    "status": "delimično",
+    "prinos": "dobar: svako vozilo i oruđe zasebno, uz tekstove o zaplenjenim tenkovima u NOB",
+    "obradjeno": "29.12.2026: 18 izložaka iz Drugog svetskog rata upisano kao delovi Vojnog muzeja. U zgradi: statua Tita i zastava Prve proleterske brigade.",
+    "ostaje": "Topovi bez pročitanog naziva na snimcima Bri_J od 29.8.2019 (npr. Pak 36 od 37 mm); za Pancer IV H i M13/40 nije nađeno kako su stigli u muzej. Mitraljez iz bitke na Neretvi: muzejska pločica se na snimku ne čita.",
+    "linkovi": [
+      {
+        "naziv": "Galerija vozila",
+        "url": "http://www.srpskioklop.paluba.info/kalemegdan/galerija.html"
+      },
+      {
+        "naziv": "Oklopne jedinice u Drugom svetskom ratu",
+        "url": "http://www.srpskioklop.paluba.info/wwII/drugisvetski.htm"
+      },
+      {
+        "naziv": "Flickr: Bri_J",
+        "url": "https://www.flickr.com/photos/43603376@N05/"
+      }
     ]
   },
   {
@@ -4041,9 +4072,18 @@
     "obradjeno": "29.12.2026: članci o spomenicima sa 12 sajtova (i gradprnjavor.com, krajina.ba, tip.ba, nkp.ba, opstina-novigrad.com, opstinalopare.com, srebrenik.ba, lukavac.ba) ukršteni sa spomenicima u BiH bez slike; pregledano oko 200 snimaka.",
     "ostaje": "Lopare (slike samo na stranama članaka) i Omarska, bista Miloša Mamića spreda. mojagradiska.com, ebrcko.net i ugljevik.info odbijaju zahteve.",
     "linkovi": [
-      "https://derventskilist.net/",
-      "https://kozarski.com/",
-      "https://www.gradprijedor.com/"
+      {
+        "naziv": "derventskilist.net",
+        "url": "https://derventskilist.net/"
+      },
+      {
+        "naziv": "kozarski.com",
+        "url": "https://kozarski.com/"
+      },
+      {
+        "naziv": "gradprijedor.com",
+        "url": "https://www.gradprijedor.com/"
+      }
     ],
     "dokazi": [
       "odluke.json#slike-bih-lokalni-sajtovi-2026-12-29"
@@ -4057,7 +4097,10 @@
     "obradjeno": "29.12.2026: 33 strane mesnih zajednica pregledane jednim zahtevom; slike za 12 naših spomenika.",
     "ostaje": "Hrvaćani i Štrpci-Grnčara: samo sličice od 150 px. Čorle, Kremna i Lužani: slike prikazuju spomenike VRS.",
     "linkovi": [
-      "https://lpbr-prnjavor.info/spomenici/"
+      {
+        "naziv": "lpbr-prnjavor.info",
+        "url": "https://lpbr-prnjavor.info/spomenici/"
+      }
     ],
     "dokazi": [
       "odluke.json#slike-vazniji-i-prnjavor-2026-12-29"
@@ -4072,7 +4115,10 @@
     "obradjeno": "29.12.2026: 1872 članka sa 27 sajtova o spomenicima NOB, ukrštena sa mestima bez slike: osijek031.com, zadarskilist.hr, tris.com.hr, srbi.hr, snv.hr, mnovine.hr, antenazadar.hr, zagorje-international.hr, radio-mreznica.hr, klikaj.hr, epodravina.hr, icv.hr, drava.info, portal53.hr, petrinja.hr, ipazin.net, kronikevg.com, ogportal.com, dalmacijadanas.hr, bjelovar.info, bjelovar.live, glaspodravine.hr, radio-banovina.hr, novosti.hr, makarska-danas.com, radio-daruvar.hr, lika-online.com.",
     "ostaje": "Sajtovi portalnovosti.com, krizevci.info, prigorski.hr, dalmatinskiportal.hr i dulist.hr odbijaju zahtev.",
     "linkovi": [
-      "https://www.radio-daruvar.hr/obiljezena-81-obljetnica-osnutka-1-cehoslovacke-brigade-jan-zizka-z-trocnova/"
+      {
+        "naziv": "radio-daruvar.hr",
+        "url": "https://www.radio-daruvar.hr/obiljezena-81-obljetnica-osnutka-1-cehoslovacke-brigade-jan-zizka-z-trocnova/"
+      }
     ],
     "dokazi": [
       "odluke.json#slike-hrvatska-lokalni-sajtovi-2026-12-29"
@@ -4110,6 +4156,79 @@
     ],
     "dokazi": [
       "odluke.json#slike-hvar-topohvar-2026-12-29"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Historijski muzej BiH (muzej.ba): bašta i dvorište u Sarajevu",
+    "status": "delimično",
+    "prinos": "dobar: oklopni voz, jedrilica iz Drvara i tenk, uz priče o poreklu",
+    "obradjeno": "29.12.2026: sedam izložaka upisano kao delovi muzeja.",
+    "ostaje": "Današnja slika kostura jedrilice DFS 230 u dvorištu (axis.classicwings.com je ima, ali za upotrebu traži dozvolu). Nazivi dva topa sa tablica i kako su voz, topovi i džip Vilis stigli u muzej. Stjuarti M3A1 i M3A3 u Banjoj Luci (Tank Encyclopedia) nisu lokacijski provereni. Isti spisak navodi kosture jedrilica DFS 230 i u Vojnom muzeju u Beogradu (iz desanta na Drvar) i u muzeju u Banjoj Luci (2005); nije provereno da li su i danas izloženi.",
+    "linkovi": [
+      {
+        "naziv": "Bašta muzeja",
+        "url": "https://muzej.ba/historija-pod-otvorenim-nebom/"
+      },
+      {
+        "naziv": "Oklopni voz",
+        "url": "https://muzej.ba/prica-o-najvecem-muzejskom-eksponatu/"
+      },
+      {
+        "naziv": "Stjuarti u jugoslovenskoj službi",
+        "url": "https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/"
+      },
+      {
+        "naziv": "Sačuvane jedrilice DFS 230",
+        "url": "https://axis.classicwings.com/Luftwaffe/dfs/dfs.htm"
+      },
+      {
+        "naziv": "Vitraž",
+        "url": "https://muzej.ba/smrt-fasizmu-sloboda-narodu/"
+      },
+      {
+        "naziv": "Glidov „Ustanak“",
+        "url": "https://muzej.ba/gdje-se-krije-muzejski-jez/"
+      }
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "KRAJI – Slovenija (kraji.eu)",
+    "status": "delimično",
+    "prinos": "srednji: strane izletišta sa imenovanim delovima spomenika i autorima",
+    "obradjeno": "29.12.2026: Dražgoše, tri dela spomenika.",
+    "ostaje": "Slike imaju žig sajta i traže živu vezu ka strani izleta, najviše jedna po strani i deset ukupno; zato služi za podatke, a slike se traže na Partizanstvu i Flickr-u.",
+    "linkovi": [
+      {
+        "naziv": "Dražgoše",
+        "url": "https://kraji.eu/slovenija/drazgose_spomenik_drazgoski_bitki/slo"
+      }
+    ]
+  },
+  {
+    "grupa": "Crna Gora",
+    "naziv": "Crnogorska glasila i sajtovi (CdM, Vijesti, ETV, Antena M, Standard), slike spomenika Podgorice",
+    "status": "zatvoreno",
+    "prinos": "15 fotografija i dva nova spomenika.",
+    "obradjeno": "Google slike po imenu, mestu i školi za sve podgoričke spomenike bez slike, 29.12.2026; strane članaka sa pogotkom.",
+    "linkovi": [
+      {
+        "naziv": "CdM, škole i njihove biste",
+        "url": "https://www.cdm.me/drustvo/ko-su-ljudi-po-kojima-podgoricke-srednje-skole-nose-naziv/"
+      },
+      {
+        "naziv": "Vijesti, Dom „Budo Tomović“",
+        "url": "https://www.vijesti.me/vijesti/drustvo/490857/prozori-i-vrata-razvaljeni-promaja-i-nepozvani-gosti-u-domu-junaka"
+      },
+      {
+        "naziv": "Vijesti, vrtić „Đina Vrbica“",
+        "url": "https://www.vijesti.me/vijesti/drustvo/518115/roditelji-djece-koja-idu-u-jpu-djina-vrbica-za-hranu-placaju-mnogo-vise-nego-je-realno"
+      },
+      {
+        "naziv": "ETV, Jelin Dub i Bioče",
+        "url": "https://etv.me/drustvo/cuvanje-sjecanja-na-borce-i-54-rodoljuba-stradala-na-biocu"
+      }
     ]
   }
 ]

@@ -1,10 +1,12 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
-import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, nazivSpomenika, prikazMesta, slikeSpomenika, bezbedanLink, obicanKlik, malaSlika} from '../utils/helpers.js'
+import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, imeAutora, nazivSpomenika, prikazMesta, slikeSpomenika, bezbedanLink, obicanKlik, malaSlika} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
+import {ucitajPaket} from '../utils/paketi.js'
+import {prevod} from '../utils/prevodi.js'
 import {prijavaUrl} from '../utils/prijava.js'
 import {clanakSpomenika} from '../utils/clanci.js'
 import {znakVrste} from '../utils/ikonice.js'
@@ -154,7 +156,8 @@ style.textContent = `
     text-decoration: none;
   }
 
-  .podaci a[data-autor] {
+  .podaci a[data-autor],
+  .podaci .vise-o-posveti {
     color: var(--boja);
     text-decoration: underline;
     text-underline-offset: 0.15em;
@@ -229,6 +232,10 @@ style.textContent = `
 
   .opis[aria-expanded="true"] svg {
     transform: rotate(180deg);
+  }
+
+  .vise-o-posveti {
+    white-space: nowrap;
   }
 
   .opis.ceo {
@@ -436,14 +443,16 @@ style.textContent = `
     color: #333;
     flex: none;
     font-size: 13px;
+    hyphens: auto;
     line-height: 1.25;
+    overflow-wrap: break-word;
     text-decoration: none;
-    width: 92px;
+    width: 104px;
   }
 
   .clanovi .slicica {
     border-radius: 8px;
-    height: 92px;
+    height: 96px;
     margin-bottom: 4px;
   }
 
@@ -496,11 +505,11 @@ style.textContent = `
     width: 10px;
   }
 
-  .natpis[open] summary::before {
+  .natpis[open] > summary::before {
     transform: rotate(90deg);
   }
 
-  .natpis[aria-busy="true"] summary::before {
+  .natpis[aria-busy="true"] > summary::before {
     animation: okret 0.8s linear infinite;
     border: 2px solid currentColor;
     border-right-color: transparent;
@@ -565,20 +574,29 @@ const osoba = ikonicaReda('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 
 const strelica = ikonicaReda('<path d="m9 5 7 7-7 7"/>')
 const ciodaSaUpitnikom = ikonicaReda('<path d="M12 22s-7.5-6.4-7.5-12.3a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22Z"/><path d="M9.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M12 14v.01"/>', 'cioda')
 
-/** @type {Record<string, string>} */
-let natpisi = {}
-/** @type {Promise<void> | undefined} */
-let preuzimanjeNatpisa
-// Većina korisnika nikad ne otvori natpis, pa se tekstovi preuzimaju tek uz prvi otvoren.
-const preuzmiNatpise = () => preuzimanjeNatpisa ??= fetch('data/natpisi.json')
-  .then(res => res.ok ? res.json() : Promise.reject(new Error(`data/natpisi.json: HTTP ${res.status}`)))
-  .then(preuzeti => { natpisi = preuzeti })
-  .catch(greska => {
-    preuzimanjeNatpisa = undefined
-    throw greska
-  })
+/** Većina korisnika nikad ne otvori natpis, pa se tekstovi preuzimaju tek uz prvi otvoren.
+ * @param {string} putanja */
+const praviNatpise = putanja => {
+  /** @type {Record<string, string>} */
+  let tekstovi = {}
+  /** @type {Promise<void> | undefined} */
+  let preuzimanje
+  return {
+    /** @param {string} id */
+    daj: id => tekstovi[id],
+    preuzmi: () => preuzimanje ??= ucitajPaket(putanja)
+      .then(preuzeti => { tekstovi = preuzeti })
+      .catch(greska => {
+        preuzimanje = undefined
+        console.error(greska)
+      }),
+  }
+}
+const izvorniNatpisi = praviNatpise('data/natpisi.json')
+const prevedeniNatpisi = praviNatpise('data/prevodi-ru-natpisi.json')
+
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'natpis'>} spomen */
-const tekstNatpisa = ({id, natpis}) => natpis === true ? natpisi[id] : natpis
+const izvorniNatpis = ({id, natpis}) => natpis === true ? izvorniNatpisi.daj(id) : natpis
 
 export default class Detalji extends HTMLElement {
   constructor() {
@@ -602,7 +620,7 @@ export default class Detalji extends HTMLElement {
     upravljajPanelom(this.panel, () => mapa.fire('izbor', {marker: null}),
       () => nazivSpomenika(this.marker?.spomen || {}), () => mapa.getContainer())
 
-    mapa.on('izbor', ({marker, izRute}) => marker ? this.prikazi(marker, izRute) : this.sakrij())
+    mapa.on('izbor', ({marker, izRute, izvor}) => marker ? this.prikazi(marker, izRute, izvor !== 'jezik') : this.sakrij())
     mapa.on('click', () => this.marker && performance.now() - this.otvorenU > zastitaOdZatvaranja && mapa.fire('izbor', {marker: null}))
     promene.addEventListener('promena', () => this.marker && this.osveziOznake())
     promeneRute.addEventListener('promena', () => this.marker && this.osveziRutu())
@@ -639,7 +657,8 @@ export default class Detalji extends HTMLElement {
     if (red) red.scrollLeft = levo
   }
 
-  prikazi(marker, izRute) {
+  /** @param {boolean} [pomeriMapu] posle promene jezika mapa ostaje gde je bila */
+  prikazi(marker, izRute, pomeriMapu = true) {
     const prethodni = this.marker?.spomen
     if (prethodni && this.clanovi.has(prethodni.id)) this.napustenaCelina = {id: prethodni.id, skrol: this.dajSkrol()}
     // povratak sa spomenika na njegovu celinu nastavlja red spomenika tamo gde je stao
@@ -653,7 +672,7 @@ export default class Detalji extends HTMLElement {
     this.oznaciCeoOpis()
     this.vratiSkrol(povratak ? this.napustenaCelina.skrol : {gore: 0, levo: 0})
     history.replaceState(null, '', `#${encodeURIComponent(marker.spomen.id)}`)
-    pokaziNaMapi(marker, this.panel)
+    if (pomeriMapu) pokaziNaMapi(marker, this.panel)
   }
 
   // dopuna podataka ne zatvara opis i natpis koje je korisnik već otvorio
@@ -661,11 +680,11 @@ export default class Detalji extends HTMLElement {
     if (!this.marker || this.panel.hidden) return
     const skrol = this.dajSkrol()
     const opisOtvoren = this.opisOtvoren()
-    const natpisOtvoren = Boolean(this.panel.querySelector('.natpis')?.hasAttribute('open'))
+    const otvoreniNatpisi = ['.natpis', '.izvorni'].filter(natpis => this.panel.querySelector(natpis)?.hasAttribute('open'))
     this.iscrtaj()
     this.oznaciCeoOpis()
     this.otvoriOpis(opisOtvoren)
-    this.panel.querySelector('.natpis')?.toggleAttribute('open', natpisOtvoren)
+    otvoreniNatpisi.forEach(natpis => this.panel.querySelector(natpis)?.setAttribute('open', ''))
     this.vratiSkrol(skrol)
   }
 
@@ -696,7 +715,7 @@ export default class Detalji extends HTMLElement {
         <button id="zatvori" title="${t('zatvori')}">×</button>
       </header>
       <div class="sadrzaj">
-        <p class="mesto">${kucica}${[naziv ? mesto : '', escapeHtml(nazivDrzave(spomen.drzava || ''))].filter(Boolean).join(', ')}${spomen.godina ? ` · ${escapeHtml(spomen.godina)}` : ''}</p>
+        <p class="mesto">${kucica}${[naziv ? mesto : '', escapeHtml(nazivDrzave(spomen.drzava || ''))].filter(Boolean).join(', ')}${spomen.godina ? ` · ${escapeHtml(prevod('spomenici', spomen.id)?.godina || spomen.godina)}` : ''}</p>
         ${this.redoviPodataka(spomen).map(red => `<p class="podaci">${red}</p>`).join('')}
         <p class="akcije">
           <a href="${escapeHtml(mestoUrl(spomen))}" target="_blank" class="glavna ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3"/></svg>${t('mesto')}</a>
@@ -710,7 +729,7 @@ export default class Detalji extends HTMLElement {
           </span>
         </p>
         ${this.praviClanove(spomen)}
-        ${spomen.natpis ? `<details class="natpis"><summary>${t('natpis')}</summary><p>${escapeHtml(tekstNatpisa(spomen) || '')}</p></details>` : ''}
+        ${this.praviNatpis(spomen)}
         <p><button id="dopuna">${t('dopuniPodatke')}</button></p>
       </div>
     `
@@ -718,7 +737,7 @@ export default class Detalji extends HTMLElement {
     this.panel.querySelector('#dopuna').addEventListener('click', () => {
       location.href = prijavaUrl(spomen)
     })
-    this.panel.querySelector('.natpis')?.addEventListener('toggle', () => this.ucitajNatpis())
+    this.panel.querySelectorAll('.natpis').forEach(natpis => natpis.addEventListener('toggle', () => this.ucitajNatpis(/** @type {HTMLDetailsElement} */ (natpis))))
     this.poveziSliku()
     this.panel.querySelector('#nazad')?.addEventListener('click', () => mapa.fire('otvoriRutu'))
     this.panel.querySelectorAll('[data-oznaka]').forEach(dugme => dugme.addEventListener('click', () =>
@@ -731,14 +750,34 @@ export default class Detalji extends HTMLElement {
     this.osveziRutu()
   }
 
-  async ucitajNatpis() {
+  /** Uz prevod je u zasebnom, zatvorenom delu i original.
+   * @param {import('../../data/tipovi').Spomenik} spomen */
+  praviNatpis(spomen) {
+    if (!spomen.natpis) return ''
+    const izvorni = escapeHtml(izvorniNatpis(spomen) || '')
+    if (jezik !== 'ru') return `<details class="natpis"><summary>${t('natpis')}</summary><p>${izvorni}</p></details>`
+    return `<details class="natpis"><summary>${t('natpis')}</summary><p>${escapeHtml(prevedeniNatpisi.daj(spomen.id) || '')}</p>
+      <details class="natpis izvorni"><summary>${t('izvorniNatpis')}</summary><p lang="">${izvorni}</p></details></details>`
+  }
+
+  /** @param {HTMLDetailsElement} natpis */
+  async ucitajNatpis(natpis) {
     const {spomen} = this.marker
-    const natpis = this.panel.querySelector('.natpis')
-    if (!natpis?.hasAttribute('open') || tekstNatpisa(spomen)) return
+    const tekst = natpis.querySelector('p')
+    const ucitan = tekst.textContent && tekst.textContent !== t('natpisNedostupan')
+    if (!natpis.open || ucitan) return
+    tekst.textContent = ''
     natpis.setAttribute('aria-busy', 'true')
-    await preuzmiNatpise().catch(console.error)
+    if (jezik === 'ru' && !natpis.matches('.izvorni')) {
+      await prevedeniNatpisi.preuzmi()
+      tekst.textContent = prevedeniNatpisi.daj(spomen.id)
+    }
+    // bez prevoda se odmah prikazuje original
+    if (!tekst.textContent) {
+      if (!izvorniNatpis(spomen)) await izvorniNatpisi.preuzmi()
+      tekst.textContent = izvorniNatpis(spomen) || t('natpisNedostupan')
+    }
     natpis.removeAttribute('aria-busy')
-    natpis.querySelector('p').textContent = tekstNatpisa(spomen) || t('natpisNedostupan')
   }
 
   praviSliku(spomen) {
@@ -783,7 +822,7 @@ export default class Detalji extends HTMLElement {
     const autori = autoriSpomenika(spomen)
     if (!autori.length) return ''
     const imena = autori.map(ime =>
-      `<a href="${escapeHtml(adresaAutora(ime))}" data-autor="${escapeHtml(ime)}">${escapeHtml(ime)}</a>`).join(' & ')
+      `<a href="${escapeHtml(adresaAutora(ime))}" data-autor="${escapeHtml(ime)}">${escapeHtml(imeAutora(ime))}</a>`).join(' & ')
     return `${osoba}${t(autori.length > 1 ? 'autori' : 'grupaAutor')}: ${imena}`
   }
 
@@ -831,9 +870,10 @@ export default class Detalji extends HTMLElement {
     this.osveziPodatke()
   }
 
-  /** @param {Pick<import('../../data/tipovi').Spomenik, 'opis'>} spomen */
-  opisSpomenika({opis}) {
-    return (jezik === 'en' ? opis?.en : opis?.sh) || ''
+  /** Opis bez prevoda se ne prikazuje, da posetilac ne dobije tekst na jeziku koji nije izabrao.
+   * @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'opis'>} spomen */
+  opisSpomenika({id, opis}) {
+    return prevod('opisi', id) || opis?.[jezik] || ''
   }
 
   oznaciCeoOpis() {
@@ -843,8 +883,9 @@ export default class Detalji extends HTMLElement {
   }
 
   // do tačne lokacije vodi mapa, pa opis položaja pomaže samo uz približnu
-  praviPolozaj({priblizno, polozaj}) {
+  praviPolozaj({id, priblizno, polozaj: domaci}) {
     if (!priblizno) return ''
+    const polozaj = prevod('spomenici', id)?.polozaj || domaci
     return ciodaSaUpitnikom + (polozaj ? `${escapeHtml(polozaj)} (${t('bezGeolokacije').toLocaleLowerCase()})` : t('bezPolozaja'))
   }
 
@@ -866,29 +907,39 @@ export default class Detalji extends HTMLElement {
     this.otvoriOpis(opisOtvoren)
   }
 
-  linkPosvete(q, tekst) {
+  adresaPosvete(q) {
     const p = this.posvete[q]
-    const link = p && bezbedanLink(jezik === 'en' && p.wikiEn || p.wiki)
+    return p && bezbedanLink(jezik !== 'sh' && p.wikiEn || p.wiki)
+  }
+
+  nazivPosvete(q) {
+    const {naziv} = this.posvete[q]
+    return escapeHtml(prevod('posvete', q) || jezik === 'en' && naziv.en || naziv.sh)
+  }
+
+  linkPosvete(q, tekst) {
+    const link = this.adresaPosvete(q)
     return link ? `<a href="${escapeHtml(link)}" target="_blank">${tekst}</a>` : tekst
   }
 
-  /** @param {Pick<import('../../data/tipovi').Spomenik, 'posveta' | 'opis'>} spomen */
+  /** @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta' | 'opis'>} spomen */
   praviPosvetu(spomen) {
-    const {posveta = []} = spomen
+    const posveta = prevod('spomenici', spomen.id)?.posveta || spomen.posveta || []
     if (typeof posveta === 'string') return posveta.trim() ? `${t('posveta')}: ${escapeHtml(posveta.trim())}` : ''
     const uOpisu = this.opisSpomenika(spomen)
-    const linkovi = posveta.filter(q => this.posvete[q] && !uOpisu.includes(`](${q})`)).map(q => {
-      const p = this.posvete[q]
-      return this.linkPosvete(q, escapeHtml(jezik === 'en' && p.naziv.en || p.naziv.sh))
-    }).join(', ')
+    const linkovi = posveta.filter(q => this.posvete[q] && !uOpisu.includes(`](${q})`))
+      .map(q => this.linkPosvete(q, this.nazivPosvete(q))).join(', ')
     return linkovi ? `${t('posveta')}: ${linkovi}` : ''
   }
 
-  /** @param {Pick<import('../../data/tipovi').Spomenik, 'opis'>} spomen */
+  /** Link u rečenici se lako previdi, pa članak o glavnoj posveti stoji kao „Više“ na kraju, a u tekstu se ne ponavlja.
+   * @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta' | 'opis'>} spomen */
   praviOpis(spomen) {
     const opis = this.opisSpomenika(spomen)
     if (!opis) return ''
-    const tekst = escapeHtml(opis).replace(/\[([^\]]+)\]\((Q\d+)\)/g, (_, deo, q) => this.linkPosvete(q, deo))
+    const glavna = [spomen.posveta || []].flat().find(q => opis.includes(`](${q})`) && this.adresaPosvete(q))
+    const vise = glavna ? ` <a href="${escapeHtml(this.adresaPosvete(glavna))}" target="_blank" class="vise-o-posveti" title="${this.nazivPosvete(glavna)}">${t('vise')} ›</a>` : ''
+    const tekst = escapeHtml(opis).replace(/\[([^\]]+)\]\((Q\d+)\)/g, (_, deo, q) => q === glavna ? deo : this.linkPosvete(q, deo)) + vise
     return `<span class="opis" tabindex="0" aria-expanded="false"><span class="tekst">${tekst}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>`
   }
 

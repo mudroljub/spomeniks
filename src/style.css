@@ -148,22 +148,8 @@ stranica-autora {
   z-index: 1;
 }
 
-.oznaka-spomenika > .broj-u-celini {
-  background: var(--boja);
-  border: 1px solid #fff;
-  border-radius: 8px;
-  box-sizing: border-box;
-  color: #fff;
-  font: bold 10px/13px system-ui, sans-serif;
-  min-width: 15px;
-  padding: 0 3px;
-  position: absolute;
-  text-align: center;
-  top: -2px;
-}
-
 .leaflet-marker-icon.izabran {
-  filter: drop-shadow(0 0 3px var(--boja)) drop-shadow(0 0 3px var(--boja));
+  filter: drop-shadow(0 0 2px var(--boja)) drop-shadow(0 0 3px var(--boja)) drop-shadow(0 0 4px var(--boja));
   opacity: 1;
 }
 

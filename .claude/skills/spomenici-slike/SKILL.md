@@ -37,7 +37,7 @@ Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](referenc
 | **DERLA** (gams.uni-graz.at) | spomenici žrtvama nacizma u Austriji, za Korušku; CC BY-NC 4.0 |
 | **Komoot** | parkovi i mesta uz planinarske staze, uz opis, godinu i autora dela; slike svih posetilaca sa imenom autora daje `https://api.komoot.de/v007/highlights/<id>/images/`; bez slobodne licence, 400 px |
 | **Spomeniki blog**, **spomenicinob.info**, blogovi na Blogspot-u, Wikiloc | bez slobodne licence, 400 px |
-| **Lokalni i stručni sajtovi** | lpbr-prnjavor.info (spomenici NOR po selima opštine Prnjavor), derventskilist.net, kozarski.com i gradprijedor.com (WordPress vesti sa komemoracija, za Derventu i Prijedor), subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH), krug.rs (Kraljevo i okolina), zrenjaninheritage.com (Zrenjanin) |
+| **Lokalni i stručni sajtovi** | lpbr-prnjavor.info (spomenici NOR po selima opštine Prnjavor), derventskilist.net, kozarski.com i gradprijedor.com (WordPress vesti sa komemoracija, za Derventu i Prijedor), subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH), krug.rs (Kraljevo i okolina), zrenjaninheritage.com (Zrenjanin), cdm.me, vijesti.me i etv.me (Crna Gora: na Google slikama traži „SOBNOR položili cvijeće <mesto>“, a za biste naziv škole) |
 | **Stare knjige i katalozi** | spomenici kojih na mreži nema i izgled pre rušenja |
 
 Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Flickr-u, a na Commons-u tek kad korisnik dozvoli (vidi ispod). Bez tog filtera, uz mesto i ime spomenika, dobro nalazi slike u lokalnim vestima i na sajtovima zavoda, a ne troši zahteve ka izvorima: slika se bira među sličicama, pa se otvara samo strana izabrane.
@@ -84,6 +84,8 @@ Nalazi fajlove van kategorija. Ćirilica i latinica su odvojeni upiti, kao i pad
 ### Lokalne Vikipedije
 
 Deo slika nikad nije prebačen na Commons. Na sr, sh, hr, bs i mk Vikipediji traži u prostoru fajlova (`list=search`, `srnamespace=6`) sa prefiksom `local:` (npr. `local: spomenik`); bez njega svi pogoci su sa Commons-a. Licencu proveri na strani fajla: poštena upotreba nije slobodna.
+
+Za bistu bez slike pročitaj spisak slika u članku o ličnosti (`prop=images`): fajl nazvan samo imenom („Боге Велјановски.jpg“) često je baš bista, a nije u kategoriji bista.
 
 Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-<ime>`), a iz adrese koju daje `imageinfo` prvo skloni sve od `?`; inače server vraća 400, pa ubrzo 429.
 

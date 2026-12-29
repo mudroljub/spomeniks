@@ -1,4 +1,4 @@
-import '../okruzenje.mjs'
+import {postaviNavigator} from '../okruzenje.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {jezik, t, nazivDrzave} from '../../src/utils/jezik.js'
@@ -31,15 +31,18 @@ test('tekst sa više vrednosti i nazivi država', () => {
 test('izbor jezika se pamti na uređaju, a bez skladišta ostaje u adresi', async t => {
   const {promeniJezik} = await import('../../src/utils/jezik.js')
   const ponovo = t.mock.method(location, 'reload', () => {})
-  const prelaz = t.mock.method(location, 'assign', () => {})
-  promeniJezik('en')
-  assert.equal(localStorage.getItem('spomenici-jezik'), 'en')
+  const upis = t.mock.method(history, 'replaceState', () => {})
+  const poslednjaAdresa = () => upis.mock.calls.at(-1).arguments[2]
+  promeniJezik('ru', {pogled: 'prikaz'})
+  assert.equal(localStorage.getItem('spomenici-jezik'), 'ru')
+  assert.equal(poslednjaAdresa(), 'https://spomenici.test/')
+  assert.deepEqual(upis.mock.calls[0].arguments[0], {pogled: 'prikaz'})
   assert.equal(ponovo.mock.callCount(), 1)
   localStorage.removeItem('spomenici-jezik')
 
   t.mock.method(localStorage, 'setItem', () => { throw new Error('zabranjen upis') })
   promeniJezik('en')
-  assert.equal(prelaz.mock.calls[0].arguments[0], 'https://spomenici.test/?jezik=en')
+  assert.equal(poslednjaAdresa(), 'https://spomenici.test/?jezik=en')
 
   const adresa = {href: location.href, search: location.search}
   Object.assign(location, {href: 'https://spomenici.test/?jezik=en', search: '?jezik=en'})
@@ -47,5 +50,24 @@ test('izbor jezika se pamti na uređaju, a bez skladišta ostaje u adresi', asyn
     assert.equal((await import('../../src/utils/jezik.js?iz-adrese')).jezik, 'en')
   } finally {
     Object.assign(location, adresa)
+  }
+})
+
+test('važi prvi podržan jezik sa liste pregledača, a neispravan izbor iz adrese se preskače', async () => {
+  const jezikZa = async (jezici, adresa = '') => {
+    postaviNavigator({jezici})
+    location.search = adresa
+    return (await import(`../../src/utils/jezik.js?proba=${encodeURIComponent(jezici + adresa)}`)).jezik
+  }
+  try {
+    assert.equal(await jezikZa(['de-DE', 'hr-HR', 'en']), 'sh')
+    assert.equal(await jezikZa(['en-US', 'hr']), 'en')
+    assert.equal(await jezikZa(['de-DE']), 'en')
+    localStorage.setItem('spomenici-jezik', 'sh')
+    assert.equal(await jezikZa(['en'], '?jezik=xx'), 'sh')
+  } finally {
+    localStorage.removeItem('spomenici-jezik')
+    location.search = ''
+    postaviNavigator()
   }
 })

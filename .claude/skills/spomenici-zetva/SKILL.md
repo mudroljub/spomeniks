@@ -133,7 +133,7 @@ Izvori, alatke, izbor slike, licence i potpis su u [skilu za slobodne slike](../
   - `naziv.sh` je naslov sh članka;
   - `naziv.en` je engleski naziv sa Wikidate, kad se razlikuje;
   - `wiki` i `wikiEn` su linkovi;
-  - `pamtiSe: true` dobija samo događaj koji se pamti ili mesto stradanja, jer takva posveta nosi [bod](../../../docs/BODOVANJE.md#posveta).
+  - `ratniDogadjaj: true` dobija samo događaj koji ima svoje vreme i mesto, a ne i logor ili stratište, jer takva posveta nosi [bod](../../../docs/BODOVANJE.md#posveta).
 - Bez odgovarajućeg članka u isto polje `posveta` upiši kratak tekst o tome kome je spomenik posvećen, prema potvrđenom opisu ili natpisu. Tekst je običan string, bez HTML-a i bez novog unosa u `posvete.json`; povezane posvete ostaju spisak Q-id oznaka. Ne mešaj opis i Q-id oznake u istom spisku.
 - Stavka iz `posvete.json` koju više nijedan spomenik ne koristi kao povezanu posvetu briše se iz tog spiska.
 - Opšte posvete („palim borcima“, Drugi svetski rat) se ne upisuju.

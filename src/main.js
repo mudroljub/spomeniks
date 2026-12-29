@@ -3,22 +3,29 @@ import Slika from './komponente/Slika.js'
 import Pretraga from './komponente/Pretraga.js'
 import Slajder from './komponente/Slajder.js'
 import Najblizi from './komponente/Najblizi.js'
-import Marker, {pomaciPribliznih, pomaciBliskih, preuzmiVaznost} from './klase/Marker.js'
+import Marker, {preuzmiVaznost} from './klase/Marker.js'
 import './komponente/Jezik.js'
 import './komponente/Legenda.js'
 import './komponente/Prijava.js'
 import './komponente/Lokator.js'
 import {jezik, t} from './utils/jezik.js'
 import {mapa, postaviMarkere, zumIzLinka} from './klase/mapa.js'
-import {dajNaziv, dajRutu, promeneRute, turaIzLinka, upisiTuruUAdresu} from './utils/ruta.js'
+import {dajNaziv, dajRutu, dajTuruId, promeneRute, turaIzLinka, upisiTuruUAdresu} from './utils/ruta.js'
 import {poOceni} from './utils/vaznost.js'
 import {pratiIzdanje} from './utils/azuriranje.js'
 import {devMode} from './utils/podesavanja.js'
 import {pokreniPrikazAutora} from './klase/prikazAutora.js'
 import {adresaMape, autoriSpomenika, autorIzAdrese} from './utils/helpers.js'
+import {ucitajPaket} from './utils/paketi.js'
+import {dodajPrevode} from './utils/prevodi.js'
 
 document.documentElement.lang = jezik
-const PREVODI = 'data/prevodi-en.json'
+
+// Pri promeni jezika stranica se ponovo učitava, a prikaz mape se prenosi i važi samo za to učitavanje.
+const {promenaJezika, ...prenetoStanje} = history.state ?? {}
+if (promenaJezika) history.replaceState(prenetoStanje, '')
+/** @type {{centar: any, zum: number} | undefined} */
+let zadrzanPogled = promenaJezika && !autorIzAdrese() ? prenetoStanje.pogled : undefined
 
 const najblizi = new Najblizi()
 document.querySelector('dugme-legenda').after(najblizi)
@@ -36,7 +43,7 @@ mapa.on('izbor', pamtiIzbor)
 const detalji = prvoCrtanje.then(() => uvezi('./komponente/Detalji.js')).then(({default: Detalji}) => {
   const prozor = document.body.appendChild(new Detalji())
   mapa.off('izbor', pamtiIzbor)
-  if (izborPre?.marker) prozor.prikazi(izborPre.marker, izborPre.izRute)
+  if (izborPre?.marker) prozor.prikazi(izborPre.marker, izborPre.izRute, izborPre.izvor !== 'jezik')
   return prozor
 })
 const ruta = prvoCrtanje.then(() => uvezi('./komponente/Ruta.js')).then(({default: Ruta}) => {
@@ -50,12 +57,17 @@ const pratiPomeranje = () => {
   mapa.once('movestart', () => { mapaPomerena = true })
 }
 pratiPomeranje()
+if (zadrzanPogled) {
+  mapa.setView(zadrzanPogled.centar, zadrzanPogled.zum, {animate: false})
+  mapaPomerena = true
+}
 // Uz sačuvanu turu mapa ne prikazuje ništa drugo, pa bi na početnom položaju mogla da ostane prazna.
 const pokaziSacuvanuTuru = planer => {
   const ucitano = planer.stanice().length
   if (!mapaPomerena && dajNaziv() && ucitano && (potpuniPodaci || ucitano === dajRutu().length)) planer.pokaziTuru(false)
 }
-let trazenaTura = autorIzAdrese() ? '' : turaIzLinka()
+// posle promene jezika aktivna tura je već tu, pa njen link ne pomera mapu
+let trazenaTura = autorIzAdrese() || (promenaJezika && turaIzLinka() === dajTuruId()) ? '' : turaIzLinka()
 const osveziRutu = () => ruta.then(planer => {
   planer.postavi(sveStavke, definicijeTura, potpuniPodaci)
   if (autorIzAdrese()) return
@@ -75,10 +87,9 @@ let filtriraneStavke = []
 
 /**
  * @param {import('../data/tipovi').Spomenik} spomenik
- * @param {[number, number]} [pomak]
  */
-const praviStavku = (spomenik, pomak) => {
-  const marker = new Marker(spomenik, pomak)
+const praviStavku = spomenik => {
+  const marker = new Marker(spomenik)
   let slika
   const dajSliku = spomenik.slika && (() => slika ??= new Slika(spomenik, marker))
   return {spomenik, marker, dajSliku}
@@ -119,8 +130,8 @@ const otvoriIzLinka = stavke => {
   const id = idIzLinka()
   const stavka = id && stavke.find(({spomenik}) => spomenik.id === id)
   if (!stavka) return false
-  mapa.setView(stavka.marker.dajPoziciju(), zumIzLinka, {animate: false})
-  stavka.marker.otvoriProzor('link')
+  if (!zadrzanPogled) mapa.setView(stavka.marker.dajPoziciju(), zumIzLinka, {animate: false})
+  stavka.marker.otvoriProzor(zadrzanPogled ? 'jezik' : 'link')
   return true
 }
 
@@ -158,7 +169,8 @@ const osveziSlajderAkoMiruje = () => {
   otkaziSlajder()
   osveziSlajder()
 }
-const render = ({stavke, trazi, imaUslova, meriloGustine}) => {
+const render = ({stavke, trazi, imaUslova, meriloGustine, saNepoznatim}) => {
+  if (saNepoznatim) ucitajPrevodeBezLokacije()
   filtriraneStavke = stavke
   postaviMarkere(stavke.map(({marker}) => marker), trazi, meriloGustine?.map(({marker}) => marker))
   osveziSlajderAkoMiruje()
@@ -170,8 +182,6 @@ if (devMode) {
   globalThis.caches?.keys().then(imena => imena.filter(ime => ime.startsWith('spomenici-aplikacija-')).forEach(ime => caches.delete(ime)))
 } else if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(pratiIzdanje).catch(console.error)
-  // pri prvoj poseti worker još ne vidi zahteve stranice, pa mu se kaže da nazive sačuva za rad bez interneta
-  if (jezik === 'en') navigator.serviceWorker.ready.then(({active}) => active.postMessage({vrsta: 'SACUVAJ', putanja: PREVODI}))
 }
 
 const ucitaj = putanja => fetch(putanja)
@@ -181,10 +191,11 @@ const ucitaj = putanja => fetch(putanja)
 const saSlikama = spomenici => spomenici.map(s => s.slika === true || (!s.slika && s.slikaOdnos) ? Object.assign(s, {slika: `slike/spomenici/${s.id}.webp`}) : s)
 const ucitajSpomenike = putanja => ucitaj(putanja).then(saSlikama)
 
-const ucitajDodatak = (putanja, prazno) => ucitaj(putanja).catch(greska => {
+const ucitajDodatak = (putanja, prazno, preuzmi = ucitaj) => preuzmi(putanja).catch(greska => {
   console.error(greska)
   return prazno
 })
+const ucitajPrevod = putanja => ucitajDodatak(putanja, {}, ucitajPaket)
 
 const ucitajPosvete = () => ucitajDodatak('data/posvete.json', {}).then(posvete => detalji.then(prozor => prozor.postaviPosvete(posvete)))
 
@@ -210,13 +221,31 @@ const dopuni = spomenici => spomenici.forEach(spomenik => {
   const nazivEn = dopune.prevodi?.[spomenik.id]
   if (nazivEn) spomenik.nazivEn = nazivEn
 })
+const osveziPrikaz = () => {
+  pretraga?.osveziDopune()
+  osveziSlajder()
+  detalji.then(prozor => prozor.osvezi())
+}
 /** @param {typeof dopune} nove */
 const dodajDopune = nove => {
   Object.assign(dopune, nove)
   dopuni(sveStavke.map(({spomenik}) => spomenik))
-  pretraga?.osveziDopune()
-  osveziSlajder()
-  detalji.then(prozor => prozor.osvezi())
+  osveziPrikaz()
+}
+const osveziNaziveTura = () => ruta.then(planer => planer.postavi(sveStavke, definicijeTura, potpuniPodaci))
+
+/** @type {Promise<void> | undefined} */
+let prevodiBezLokacije
+const ucitajPrevodeBezLokacije = async () => {
+  if (jezik !== 'ru') return
+  prevodiBezLokacije ??= ucitajPaket('data/prevodi-ru-nazivi-bez-lokacije.json').then(nazivi => {
+    dodajPrevode({nazivi})
+    osveziPrikaz()
+  }).catch(greska => {
+    console.error(greska)
+    prevodiBezLokacije = undefined
+  })
+  return prevodiBezLokacije
 }
 let javiCrtanje
 const nacrtano = new Promise(resi => javiCrtanje = resi)
@@ -234,15 +263,29 @@ const trazenAutor = new Promise(resi => javiAutora = resi)
 const dopunjeniDetalji = nacrtano.then(() => Promise.race([sviSpomenici, otvorenSpomenik, trazenAutor])).then(() => {
   ucitajPosvete()
   const ucitajDetalje = () => ucitajDodatak('data/detalji.json', {}).then(detalji => dodajDopune({detalji}))
-  if (jezik !== 'en') return ucitajDetalje()
+  if (jezik === 'sh') return ucitajDetalje()
   const dugmeJezik = document.querySelector('#jezik')
   dugmeJezik.setAttribute('aria-busy', 'true')
-  return ucitajDodatak(PREVODI, {}).then(prevodi => {
+  const ucitajNazive = jezik === 'en'
+    ? ucitajPrevod('data/prevodi-en.json').then(prevodi => dodajDopune({prevodi}))
+    : ucitajPrevod('data/prevodi-ru-nazivi.json').then(nazivi => {
+      dodajPrevode({nazivi})
+      osveziPrikaz()
+    })
+  return ucitajNazive.then(() => {
     dugmeJezik.removeAttribute('aria-busy')
-    dodajDopune({prevodi})
-  }).then(ucitajDetalje)
+    osveziNaziveTura()
+    if (jezik === 'en') return ucitajDetalje()
+    // prevodi se upisuju pre domaćih detalja, da se domaći opis ne pokaže pa zameni
+    const prevodi = ucitajPrevod('data/prevodi-ru-detalji.json').then(dodajPrevode)
+    return Promise.all([ucitajDodatak('data/detalji.json', {}), prevodi]).then(([detalji]) => {
+      dodajDopune({detalji})
+      osveziNaziveTura()
+    })
+  })
 })
 addEventListener('hashchange', ({oldURL, newURL}) => {
+  zadrzanPogled = undefined
   // prelaz između mape i autora vodi prikazAutora
   if (autorIzAdrese() || new URL(oldURL).search !== new URL(newURL).search) return
   trazenaTura = turaIzLinka()
@@ -261,7 +304,9 @@ const dajDelaAutora = async ime => {
   ])
   dopuni(bezLokacije)
   const pripadaAutoru = ({spomenik}) => autoriSpomenika(spomenik).includes(ime)
-  return [...sveStavke, ...bezLokacije.map(spomenik => ({spomenik}))].filter(pripadaAutoru)
+  const delaBezLokacije = bezLokacije.map(spomenik => ({spomenik})).filter(pripadaAutoru)
+  if (delaBezLokacije.length) await ucitajPrevodeBezLokacije()
+  return [...sveStavke.filter(pripadaAutoru), ...delaBezLokacije]
 }
 
 // stare adrese dela na stranici autora
@@ -299,10 +344,7 @@ ucitajSpomenike('data/spomenici-istaknuti.json')
     ;(autorIzAdrese() ? Promise.resolve() : posleCrtanja()).then(javiCrtanje)
     return nacrtano.then(() => ucitajSpomenike('data/spomenici-ostali.json')).then(spomenici => {
       dopuni(spomenici)
-      const pomaci = pomaciPribliznih(spomenici)
-      const bliski = pomaciBliskih([...prve.map(stavka => stavka.spomenik), ...spomenici])
-      prve.forEach(({spomenik, marker}) => { if (bliski.has(spomenik)) marker.pomak = bliski.get(spomenik) })
-      const nove = spomenici.map(spomenik => praviStavku(spomenik, pomaci.get(spomenik) ?? bliski.get(spomenik)))
+      const nove = spomenici.map(praviStavku)
       sveStavke = [...prve, ...nove]
       preuzmiVaznost(sveStavke.map(({marker}) => marker))
       potpuniPodaci = true

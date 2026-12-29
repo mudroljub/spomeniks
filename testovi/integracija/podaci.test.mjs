@@ -50,6 +50,18 @@ test('svaka vrsta i stanje iz podataka imaju sliku markera, mesto u redosledu i 
   }
 })
 
+test('deo celine bez tačne lokacije preuzima lokaciju celine, osim kad je celina velika više kilometara', () => {
+  const kilometri = (a, b) => 111.2 * Math.hypot(a.lat - b.lat, (a.lng - b.lng) * Math.cos(a.lat * Math.PI / 180))
+  for (const celina of baza.filter(s => !s.priblizno)) {
+    const delovi = baza.filter(s => s.celina === celina.id)
+    const priblizni = delovi.filter(s => s.priblizno).map(s => s.id)
+    if (!priblizni.length) continue
+    const tacke = [celina, ...delovi.filter(s => !s.priblizno)].map(s => s.koordinate)
+    const raspon = Math.max(...tacke.flatMap(a => tacke.map(b => kilometri(a, b))))
+    assert.ok(raspon >= 2, `${celina.id}: delovi sa približnom lokacijom: ${priblizni.join(', ')}`)
+  }
+})
+
 test('svaka država iz oba spiska ima domaći naziv', () => {
   for (const drzava of new Set([...baza, ...bezLokacije].map(s => s.drzava)))
     assert.ok(drzava === 'Kosovo' || nazivDrzave(drzava) !== drzava, `država bez prevoda: ${drzava}`)

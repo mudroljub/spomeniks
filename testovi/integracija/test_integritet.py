@@ -19,7 +19,7 @@ def spomenik(sid, lat=44, lng=20):
 
 
 class IntegritetTest(unittest.TestCase):
-    def proveri(self, zapisi, visak_slike=False, posvete=None, bez_lokacije=None, knjiga=None, razvrstaj=True, arhiva=None):
+    def proveri(self, zapisi, visak_slike=False, posvete=None, bez_lokacije=None, knjiga=None, razvrstaj=True, arhiva=None, slike_na_disku=()):
         with tempfile.TemporaryDirectory(prefix='spomenici-integritet-') as folder:
             koren = Path(folder)
             for f in ('data/knjige', 'data/provere', 'data/van-mape', 'data/izvori'):
@@ -38,6 +38,9 @@ class IntegritetTest(unittest.TestCase):
                 (koren / f'data/{ime}.json').write_text(json.dumps(podaci), encoding='utf8')
             if knjiga is not None:
                 (koren / 'data/knjige/test.json').write_text(json.dumps(knjiga), encoding='utf8')
+            for putanja in slike_na_disku:
+                (koren / putanja).parent.mkdir(parents=True, exist_ok=True)
+                (koren / putanja).write_bytes(b'0' * 1000)
             if visak_slike:
                 (slike / 'visak.webp').write_bytes(b'')
             return subprocess.run([sys.executable, '-I', str(ALAT)], cwd=koren,
@@ -73,6 +76,16 @@ class IntegritetTest(unittest.TestCase):
                 self.assertIn(poruka, r.stdout)
         r = self.proveri([{**spomenik('test'), 'stanje': 'zatvoren', 'vrediSpolja': True}])
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_staro_stanje_nije_glavna_slika(self):
+        glavna, druga = 'slike/spomenici/test.webp', 'slike/poredjenje/test-1.webp'
+        for stanje, kada, ispravno in (('rusevine', 'sad', False), ('rusevine', 'nekad', True), ('uklonjen', 'sad', True)):
+            with self.subTest(stanje=stanje, kada=kada):
+                r = self.proveri([{**spomenik('test'), 'stanje': stanje, 'slika': glavna, 'slikaOdnos': 1.5, 'slikaPotpis': 'Autor',
+                                   'poredjenje': [{'slika': druga, 'odnos': 1.5, 'kada': kada, 'potpis': 'Autor'}]}],
+                                 slike_na_disku=(glavna, 'slike/male/test.webp', druga))
+                self.assertEqual(r.returncode, 0 if ispravno else 1, r.stdout + r.stderr)
+                self.assertEqual('glavna slika prikazuje staro stanje' in r.stdout, not ispravno, r.stdout)
 
     def test_wiki_van_vikipedije(self):
         r = self.proveri([{**spomenik('test'), 'wiki': 'https://example.com/spomenik'}])

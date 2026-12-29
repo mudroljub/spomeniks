@@ -1,15 +1,15 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilBocnogPanela, stilBrojaOpcije, upravljajPanelom} from '../utils/ui.js'
-import {nestao, ruine, postYu, autoriSpomenika, normalizuj, escapeHtml} from '../utils/helpers.js'
+import {nestao, ruine, postYu, autoriSpomenika, imeAutora, normalizuj, escapeHtml} from '../utils/helpers.js'
 import {dajOznaku, promene} from '../utils/oznake.js'
 import {t, nazivDrzave, grupeDrzava} from '../utils/jezik.js'
-import {vrstePoVaznosti} from '../utils/vaznost.js'
+import {vrstaFiltera, vrsteFiltera} from '../utils/vaznost.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
 import IzborVrsta from './IzborVrsta.js'
 import VisestrukiIzbor from './VisestrukiIzbor.js'
 
-const podrazumevano = {tip: vrstePoVaznosti, drzava: grupeDrzava.flatMap(({drzave}) => drzave), lokacija: ['tacna', 'priblizna'], stanje: ['postoji', 'rusevine'], period: ['sve']}
+const podrazumevano = {tip: vrsteFiltera, drzava: grupeDrzava.flatMap(({drzave}) => drzave), lokacija: ['tacna', 'priblizna'], stanje: ['postoji', 'rusevine'], period: ['sve']}
 
 const pocetniIzbor = grupe => Object.fromEntries(grupe.map(g => [g.kljuc, new Set(podrazumevano[g.kljuc])]))
 
@@ -18,11 +18,11 @@ const obelisk = (stanje, oznake) => znak(izgledMarkera({vrsta: 'spomenik', stanj
 const stanjaZnaka = {rusevine: 'rusevine', nestao: 'uklonjen'}
 
 const praviGrupe = autori => [
-  {kljuc: 'tip', naziv: t('grupaVrste'), opcije: Object.fromEntries(vrstePoVaznosti.map(o => [o, t(o)])),
-    vrednosti: s => [s.vrsta], znak: o => znakVrste(o, razmeraZnaka),
+  {kljuc: 'tip', naziv: t('grupaVrste'), opcije: Object.fromEntries(vrsteFiltera.map(o => [o, t(o)])),
+    vrednosti: s => [vrstaFiltera(s.vrsta)], znak: o => znakVrste(o, razmeraZnaka),
     opisi: t('opisiVrsta'), naslovOpisa: t('objasnjenjaVrsta'),
     brojiKaoJedan: true},
-  {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, a])) }, padajuci: true,
+  {kljuc: 'autor', naziv: t('grupaAutor'), get opcije() { return Object.fromEntries(autori().map(a => [a, imeAutora(a)])) }, padajuci: true,
     vrednosti: autoriSpomenika},
   {kljuc: 'drzava', naziv: t('grupaDrzava'), vrednosti: s => [s.drzava], brojiKaoJedan: true},
   {kljuc: 'lokacija', naziv: t('grupaLokacija'), opcije: {tacna: t('tacnaLokacija'), priblizna: t('pribliznaLokacija'), bez: t('bezLokacije')},
@@ -47,7 +47,7 @@ const grupeZa = stavke => praviGrupe(lenjo(() => praviAutore(stavke)))
 const praviAutore = stavke => {
   const brojDela = {}
   stavke.forEach(({spomenik}) => autoriSpomenika(spomenik).forEach(a => brojDela[a] = (brojDela[a] || 0) + 1))
-  return Object.keys(brojDela).filter(a => brojDela[a] >= 3).sort((a, b) => a.localeCompare(b, 'sh'))
+  return Object.keys(brojDela).filter(a => brojDela[a] >= 3).sort((a, b) => imeAutora(a).localeCompare(imeAutora(b), 'sh'))
 }
 
 const style = document.createElement('style')
@@ -691,7 +691,7 @@ export default class Filteri extends HTMLElement {
       const otvoren = this.otvorenSpisak === g.kljuc
       const izabran = [...this.izbor[g.kljuc]][0]
       kontrola.querySelector('button.polje').setAttribute('aria-expanded', String(otvoren))
-      kontrola.querySelector('.izabrani-autor').textContent = izabran || t('sviAutori')
+      kontrola.querySelector('.izabrani-autor').textContent = izabran ? imeAutora(izabran) : t('sviAutori')
       kontrola.querySelector('.ponisti-autora').hidden = !izabran
       spisak.toggleAttribute('hidden', !otvoren)
       const redovi = spisak.querySelector('ul')
@@ -739,9 +739,11 @@ export default class Filteri extends HTMLElement {
    */
   osveziRedoveAutora(spisak, autori) {
     const postojeci = new Map(Array.from(spisak.querySelectorAll('li'), red => [red.dataset.opcija, red]))
-    const kljucevi = new Set(autori.map(({opcija}) => opcija))
+    const nazivi = new Map(autori.map(({opcija, naziv}) => [opcija, naziv]))
     for (const [opcija, red] of postojeci) {
-      if (!kljucevi.has(opcija)) red.remove()
+      if (nazivi.get(opcija) === red.dataset.naziv) continue
+      red.remove()
+      postojeci.delete(opcija)
     }
 
     // Zadrži red pod mišem i kad se između pritiska i otpuštanja osveži broj spomenika.

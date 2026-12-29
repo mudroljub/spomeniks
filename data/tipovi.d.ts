@@ -3,7 +3,7 @@
 
 export type Drzava = 'Slovenia' | 'Croatia' | 'Bosnia and Herzegovina' | 'Serbia' | 'Montenegro' | 'Macedonia' | 'Kosovo' | 'Italy' | 'Austria' | 'Hungary' | 'Greece'
 
-export type Vrsta = 'spomenik' | 'spomen-obelezje' | 'spomen-cesma' | 'spomen-park' | 'spomen-groblje' | 'muzej' | 'statua' | 'bista' | 'reljef' | 'spomen-kuca' | 'groblje' | 'spomen-ploca'
+export type Vrsta = 'spomenik' | 'spomen-obelezje' | 'spomen-cesma' | 'spomen-park' | 'spomen-groblje' | 'muzej' | 'statua' | 'biste' | 'bista' | 'reljef' | 'spomen-kuca' | 'groblje' | 'spomen-ploca'
 
 /** prazno: nema podatka da spomenik nije očuvan (može biti i nepoznato) */
 export type Stanje = 'rusevine' | 'uklonjen' | 'ostecen' | 'zatvoren' | 'nepoznato'
@@ -39,6 +39,8 @@ export interface Spomenik {
   /** `id` parka, groblja ili druge celine u kojoj spomenik stoji; celina je zaseban zapis na mapi i sama nema ovo polje.
    * Izdaleka se vidi samo celina, sa brojem svojih spomenika i važnošću najvažnijeg među njima. */
   celina?: string
+  /** Ukupan broj bisti u zbirnom zapisu kad sve pojedinačne biste još nisu povezane. */
+  brojBisti?: number
   /** domaći naziv, na jeziku i pismu države; bez poznatog imena samo vrsta („Spomenik“, „Spomen-ploča“) */
   naziv: string
   /** engleski naziv, samo kad se razlikuje od domaćeg; aplikacija ga preuzima samo na engleskom */
@@ -47,7 +49,7 @@ export interface Spomenik {
    * oba obavezna. „[tekst](Q-id)“ je link stavke iz `posveta`; tako povezana posveta nema poseban red. */
   opis?: Prevod
   vrsta: Vrsta
-  /** važnost od 0 do 18, za redosled i zum na mapi (docs/BODOVANJE.md); od 8 je spomenik čuven. Računa se pri čuvanju po alati/bodovanje.py */
+  /** važnost od 0 do 20, za redosled i zum na mapi (docs/BODOVANJE.md); od 8 je spomenik čuven. Računa se pri čuvanju po alati/bodovanje.py */
   ocena: number
   /** redosled među jednako ocenjenim, veći ide prvi; računa se zajedno sa ocenom */
   prednost: number

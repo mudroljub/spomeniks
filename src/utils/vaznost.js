@@ -4,9 +4,13 @@
 /** Redosled u legendi, filterima i izboru za ture.
  * @type {import('../../data/tipovi').Vrsta[]} */
 export const vrstePoVaznosti = [
-  'spomen-park', 'muzej', 'spomenik', 'spomen-groblje', 'statua', 'bista', 'spomen-kuca',
+  'spomen-park', 'muzej', 'spomenik', 'spomen-groblje', 'statua', 'biste', 'bista', 'spomen-kuca',
   'spomen-obelezje', 'reljef', 'spomen-cesma', 'groblje', 'spomen-ploca',
 ]
+
+/** @param {Spomenik['vrsta']} vrsta */
+export const vrstaFiltera = vrsta => vrsta === 'biste' ? 'bista' : vrsta
+export const vrsteFiltera = vrstePoVaznosti.filter(vrsta => vrstaFiltera(vrsta) === vrsta)
 /** Ocenu računa alati/bodovanje.py; pravila i zumovi su u docs/BODOVANJE.md. Isti prag je u bodovanje.py. */
 export const pragCuvenih = 8
 /** Čuven je spomenik sa visokom ocenom, bez obzira na vrstu; u legendi i filterima vodi se samo po vrsti.
@@ -15,7 +19,7 @@ export const cuven = ({ocena}) => ocena >= pragCuvenih
 
 /** @typedef {Pick<Spomenik, 'ocena' | 'prednost' | 'bezLokacije'>} Ocenjen */
 /** Jedan broj za ceo redosled: po oceni, a na kraju oni kojima se zna samo naselje.
- * Prednost pri izjednačenju ima najviše 737, pa vredi manje od jednog boda ocene.
+ * Prednost pri izjednačenju ima najviše 741, pa vredi manje od jednog boda ocene.
  * @param {Ocenjen} spomenik */
 export const prioritetPrikaza = spomenik => spomenik.ocena * 1000 + spomenik.prednost - (spomenik.bezLokacije ? 50000 : 0)
 /** Za sortiranje od najvažnijeg; među jednakima odlučuje id, da redosled bude stalan.
@@ -28,7 +32,6 @@ export const slojSpomenika = spomenik => spomenik.priblizno ? -10000 : Math.roun
 
 const pocetniZum = 0
 export const zumVaznih = 8 // ocena 5 i više
-export const zumPribliznih = 13 // odavde približni ne ustupaju mesto tačnima, da vozač na vreme vidi da su u blizini
 const najvisaOcenaObicnePloce = 2 // ploča bez značaja inače bi prekrila gradove
 /** Na velikom ekranu bi pragovi za telefon na zumu 10 doneli i preko 500 ikonica odjednom. */
 const zumovi = {

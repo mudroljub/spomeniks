@@ -1,7 +1,8 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
-import {adresaMape, bezbedanLink, escapeHtml, malaSlika, nazivSpomenika, naziviStanja, obicanKlik, prikazMesta} from '../utils/helpers.js'
+import {adresaMape, escapeHtml, imeAutora, malaSlika, nazivSpomenika, naziviStanja, obicanKlik, prikazMesta} from '../utils/helpers.js'
 import {jezik, nazivDrzave, t} from '../utils/jezik.js'
+import {ucitajWikiPotpisSlike, ucitajWikiProfilAutora, wikiClanakAutora} from '../utils/wikiProfilAutora.js'
 
 const style = `
   :host {
@@ -23,7 +24,7 @@ const style = `
     color: var(--boja);
   }
 
-  .povratak, #vise-o-autoru {
+  .povratak {
     align-items: center;
     display: inline-flex;
     min-height: 44px;
@@ -44,28 +45,71 @@ const style = `
     overflow-wrap: anywhere;
   }
 
-  .podaci {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 12px;
-    justify-content: space-between;
-    min-height: 36px;
+  .biografija {
+    container-type: inline-size;
+    display: flow-root;
+    margin: 12px 0;
   }
 
-  output, .mesto {
+  .uvod {
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .wiki-slika {
+    --sirina-slike: clamp(72px, 24cqw, 108px);
+    --odnos-visine: 1.25;
+    --visina-slike: calc(var(--sirina-slike) * var(--odnos-visine));
+    animation: prosiri-sliku-autora 200ms ease-out;
+    float: left;
+    height: var(--visina-slike);
+    margin: 0 12px 4px 0;
+    overflow: hidden;
+    position: relative;
+    width: var(--sirina-slike);
+  }
+
+  @keyframes prosiri-sliku-autora {
+    from { height: 0; margin-bottom: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wiki-slika { animation: none; }
+  }
+
+  .wiki-slika img {
+    border-radius: 4px;
+    display: block;
+    height: var(--visina-slike);
+    inset: 0;
+    object-fit: contain;
+    position: absolute;
+    width: 100%;
+  }
+
+  .wiki-link {
+    text-underline-offset: 0.15em;
+    white-space: nowrap;
+  }
+
+  .poruka, .mesto {
     color: #595959;
     font-size: 13px;
   }
 
-  #dela {
+  .sadrzaj {
     flex: 1;
-    list-style: none;
-    margin: 0;
     min-height: 0;
     overflow: auto;
+    overflow-anchor: none;
     overscroll-behavior: contain;
     padding: 0 16px var(--dno);
+  }
+
+  #dela {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   li + li {
@@ -109,7 +153,7 @@ const style = `
     display: block;
   }
 
-  img {
+  .delo img {
     border-radius: 4px;
     grid-column: 1;
     grid-row: 1;
@@ -138,20 +182,28 @@ const prikaziDelo = ({spomenik, marker}) => {
 export default class StranicaAutora extends HTMLElement {
   constructor(ime) {
     super()
+    this.ime = ime
+    this.zahtevProfila = new AbortController()
     this.attachShadow({mode: 'open'}).innerHTML = `
       <style>${style}</style>
       <header>
         <a class="povratak" href="${escapeHtml(adresaMape())}"><span aria-hidden="true">←&nbsp;</span>${t('mapaSpomenika')}</a>
-        <h1 tabindex="-1">${escapeHtml(ime)}</h1>
-        <div class="podaci">
-          <output>${t('ucitavanjeDelaAutora')}</output>
-          <a id="vise-o-autoru" target="_blank" rel="noopener" hidden>${t('viseOAutoru')}</a>
-        </div>
+        <h1 tabindex="-1">${escapeHtml(imeAutora(ime))}</h1>
       </header>
-      <ul id="dela"></ul>
+      <div class="sadrzaj">
+        <div class="biografija" hidden>
+          <a class="wiki-slika" target="_blank" rel="noopener" hidden>
+            <img alt="" decoding="async" referrerpolicy="no-referrer" hidden>
+          </a>
+          <p class="uvod" hidden><span></span> <a class="wiki-link" target="_blank" rel="noopener" hidden>wiki</a></p>
+        </div>
+        <p class="poruka" role="status" hidden></p>
+        <ul id="dela"></ul>
+      </div>
     `
+    this.sadrzaj = /** @type {HTMLElement} */ (this.shadowRoot.querySelector('.sadrzaj'))
     this.spisak = this.shadowRoot.querySelector('#dela')
-    this.broj = this.shadowRoot.querySelector('output')
+    this.poruka = /** @type {HTMLParagraphElement} */ (this.shadowRoot.querySelector('.poruka'))
     /** @type {Delo[]} */
     this.dela = []
     this.shadowRoot.querySelector('.povratak').addEventListener('click', (/** @type {MouseEvent} */ e) => {
@@ -169,35 +221,81 @@ export default class StranicaAutora extends HTMLElement {
   }
 
   get skrol() {
-    return this.spisak.scrollTop
+    return this.sadrzaj.scrollTop
   }
 
   set skrol(skrol) {
-    this.spisak.scrollTop = skrol
+    this.sadrzaj.scrollTop = skrol
   }
 
   fokusiraj() {
     this.shadowRoot.querySelector('h1').focus({preventScroll: true})
   }
 
-  postaviSpoljniLink(url) {
-    const link = /** @type {HTMLAnchorElement} */ (this.shadowRoot.querySelector('a#vise-o-autoru'))
-    const href = bezbedanLink(url)
-    if (href) link.href = href
-    else link.removeAttribute('href')
-    link.hidden = !href
+  disconnectedCallback() {
+    this.zahtevProfila.abort()
+  }
+
+  /** @param {string | undefined} link */
+  async ucitajProfil(link) {
+    const clanak = wikiClanakAutora(link)
+    if (!clanak) return
+    const veza = /** @type {HTMLAnchorElement} */ (this.shadowRoot.querySelector('.wiki-link'))
+    veza.href = clanak.url.href
+    veza.hidden = false
+
+    const signal = this.zahtevProfila.signal
+    const profil = await ucitajWikiProfilAutora(clanak, signal)
+    if (!profil || signal.aborted) return
+    const biografija = /** @type {HTMLDivElement} */ (this.shadowRoot.querySelector('.biografija'))
+    if (profil.uvod) {
+      const pasus = biografija.querySelector('p')
+      const tekst = pasus.querySelector('span')
+      tekst.textContent = profil.uvod
+      tekst.lang = clanak.jezik
+      pasus.hidden = biografija.hidden = false
+    }
+
+    if (!profil.slika) return
+    const izvorSlike = /** @type {HTMLAnchorElement} */ (biografija.querySelector('.wiki-slika'))
+    if (profil.slika.odnosVisine) izvorSlike.style.setProperty('--odnos-visine', String(profil.slika.odnosVisine))
+    izvorSlike.hidden = biografija.hidden = false
+
+    const sakrijSliku = () => {
+      izvorSlike.hidden = true
+      biografija.hidden = !profil.uvod
+    }
+    const podaciOSlici = await ucitajWikiPotpisSlike(profil.slika, signal)
+    if (signal.aborted) return
+    if (!podaciOSlici) {
+      sakrijSliku()
+      return
+    }
+    const fotografija = izvorSlike.querySelector('img')
+    fotografija.addEventListener('load', () => {
+      if (signal.aborted) return
+      izvorSlike.href = podaciOSlici.izvor
+      izvorSlike.title = podaciOSlici.potpis
+      fotografija.alt = podaciOSlici.potpis
+      fotografija.hidden = false
+    }, {once: true})
+    fotografija.addEventListener('error', sakrijSliku, {once: true})
+    fotografija.src = profil.slika.url
   }
 
   /** @param {Delo[]} dela */
   postaviDela(dela) {
     this.dela = dela
-    this.broj.textContent = dela.length ? t('brojSpomenika', dela.length) : t('nemaDelaAutora')
+    this.shadowRoot.querySelector('h1').textContent = imeAutora(this.ime)
+    this.poruka.textContent = dela.length ? '' : t('nemaDelaAutora')
+    this.poruka.hidden = Boolean(dela.length)
     this.spisak.innerHTML = [...dela].sort((a, b) => Number(Boolean(b.marker)) - Number(Boolean(a.marker))
       || nazivSpomenika(a.spomenik).localeCompare(nazivSpomenika(b.spomenik), jezik)).map(prikaziDelo).join('')
   }
 
   prikaziGresku() {
-    this.broj.textContent = t('podaciNedostupni')
+    this.poruka.textContent = t('podaciNedostupni')
+    this.poruka.hidden = false
   }
 }
 

@@ -4,7 +4,7 @@ import {cuven, najmanjiZum, poOceni, pragCuvenih, prioritetPrikaza, slojSpomenik
 
 const spomenik = (id, ocena, ostalo = {}) => ({id, ocena, prednost: 0, ...ostalo})
 const redosled = spomenici => [...spomenici].sort(poOceni).map(s => s.id)
-const najvecaOcena = 18, najvecaPrednost = 737
+const najvecaOcena = 20, najvecaPrednost = 741
 const ekrani = /** @type {const} */ (['telefon', 'racunar'])
 
 test('viša ocena ide prva i nikad se ne pojavljuje kasnije od niže', () => {

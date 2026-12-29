@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je po
 from zapis import putanja_slike, sacuvaj_bazu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
 
 ODLUKE = 'data/provere/odluke.json'
-TEKSTOVI = 'src/utils/jezik.js'
+TEKSTOVI, RUSKI_TEKSTOVI = 'src/utils/jezik.js', 'data/prevodi-ru-ui.json'
 LINK = r'https://mudroljub\.github\.io/spomeniks/#([a-z0-9-]+)'
 # mejl iz starijeg izdanja aplikacije umesto linka na spomenik ima tačku
 LINK_TACKE = r'maps\?q=(-?\d+(?:\.\d+)?)(?:,|%2C)(-?\d+(?:\.\d+)?)'
@@ -21,11 +21,11 @@ BLOKOVI = {'div', 'p', 'li', 'ul', 'ol', 'tr', 'table', 'h1', 'h2', 'h3'}
 
 
 def oznake(kljuc):
-    """Tekst na oba jezika iz jezik.js, istog izvora iz kog aplikacija sastavlja mejl."""
+    """Tekst na svim jezicima, iz istih izvora iz kojih aplikacija sastavlja mejl."""
     with open(TEKSTOVI, encoding='utf-8') as f:
         nadjeno = re.search(rf"^  {kljuc}: {{sh: '([^']+)', en: '([^']+)'}}", f.read(), re.M)
     if not nadjeno: raise ValueError(f'{kljuc} nije u {TEKSTOVI}')
-    return list(nadjeno.groups())
+    with open(RUSKI_TEKSTOVI, encoding='utf-8') as f: return [*nadjeno.groups(), json.load(f)['tekstovi'][kljuc]]
 
 
 class Tekst(HTMLParser):

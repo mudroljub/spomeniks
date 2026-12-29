@@ -147,7 +147,7 @@ class ZapisTest(unittest.TestCase):
         # spomenik na tačnom mestu 3, autokarta 3, članak na stranom jeziku 2: baš prag 8
         cuven = {'id': 'batina', 'vrsta': 'spomenik', 'wikiEn': clanak, 'celina': 'park', **mesto}
         spomenici = [cuven, {'id': 'park', 'vrsta': 'spomen-ploca', **mesto}, {'id': 'bista', 'vrsta': 'bista', 'celina': 'park', **mesto},
-                     {**cuven, 'id': 'podgora', 'celina': 'daleki', 'priblizno': True, 'slika': 'slike/a.webp'}, {'id': 'daleki', 'vrsta': 'bista', **mesto},
+                     {**cuven, 'id': 'podgora', 'celina': 'daleki', 'priblizno': True, 'izvor': 'https://www.spomenikdatabase.org/b'}, {'id': 'daleki', 'vrsta': 'bista', **mesto},
                      {'id': 'ispod-praga', 'vrsta': 'spomenik', 'wikiEn': clanak, 'izvor': 'https://www.spomenikdatabase.org/a', **mesto}]
         with self.izolovana_baza(), zapis.zakljucani_podaci():
             zapis.sacuvaj_bazu(spomenici)

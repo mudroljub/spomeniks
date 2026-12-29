@@ -1,8 +1,0 @@
-{
-  "waves": [
-    {"name": "Prevod", "sequential": ["RU-01", "RU-06", "RU-07", "RU-09"]},
-    {"name": "Kodiranje", "sequential": ["RU-02", "RU-03", "RU-04", "RU-05"]},
-    {"name": "Provera", "sequential": ["RU-08"]}
-  ],
-  "handoffs": [["RU-09", "RU-02"]]
-}

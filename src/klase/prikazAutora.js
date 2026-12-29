@@ -1,6 +1,6 @@
 // @ts-check
 import {mapa, pocetniPogled, postaviDelaAutora, zumIzLinka} from './mapa.js'
-import {adresaAutora, adresaMape, autorIzAdrese} from '../utils/helpers.js'
+import {adresaAutora, adresaMape, autorIzAdrese, imeAutora} from '../utils/helpers.js'
 
 /** @typedef {{centar: any, zum: number}} Pogled */
 /** @typedef {{izMape?: boolean, pogled?: Pogled, skrol?: number} | null} Stanje ono što istorija pregledača pamti uz adresu */
@@ -42,7 +42,8 @@ export const pokreniPrikazAutora = ({uveziStranicu, dajDela, dajLink, markerIzAd
     stranica = null
     prikazan = ime
     document.body.classList.add('prikaz-autora')
-    document.title = `${ime} · ${naslov}`
+    const osveziNaslov = () => { document.title = `${imeAutora(ime)} · ${naslov}` }
+    osveziNaslov()
     osveziVelicinu()
     postaviDelaAutora([])
     if (stanje?.pogled) primeniPogled(stanje.pogled)
@@ -51,10 +52,14 @@ export const pokreniPrikazAutora = ({uveziStranicu, dajDela, dajLink, markerIzAd
     if (ovaj !== zahtev) return
     const nova = stranica = document.body.appendChild(new StranicaAutora(ime))
     nova.fokusiraj()
-    dajLink(ime).then(link => nova.postaviSpoljniLink(link))
+    dajLink(ime).then(link => {
+      if (ovaj !== zahtev) return
+      nova.ucitajProfil(link)
+    })
     try {
       const dela = await dajDela(ime)
       if (ovaj !== zahtev) return
+      osveziNaslov()
       nova.postaviDela(dela)
       nova.skrol = stanje?.skrol ?? 0
       const markeri = dela.flatMap(({marker}) => marker ? [marker] : [])

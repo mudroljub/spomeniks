@@ -22,6 +22,7 @@ Pokreću se iz korena repozitorijuma: Python sa `python -I alati/<alat>.py`, a N
 | `google_slike.mjs <izlaz.json>` | Za spomenike bez slike sa Google id-om pamti adresu glavne fotografije sa Google mapa. |
 | `prijave.py [folder ili fajl.eml]` | Dopune čitalaca iz mejla (`npm run prijave`): čita „Dopuna podataka“ poruke preuzete iz Gmaila (podrazumevano iz Downloads), nalazi spomenik po linku i posle potvrde upisuje fotografiju, natpis, godinu i autora. Postupak je u [skilu žetve](../.claude/skills/spomenici-zetva/SKILL.md#prijave-čitalaca). |
 | `bez_metapodataka.py`, `male_slike.py`, `slike_odnos.py` | Čišćenje metapodataka, male slike i odnos širine/visine; redosled i komande su u [skilu provere](../.claude/skills/spomenici-provera/SKILL.md#obrada-novih-slika). |
+| `ruski.py [prevodi.json \| --proveri]` | Usklađuje ruske prevode sa bazom i ispisuje šta nije prevedeno; imena i mesta transkribuje `transkripcija.py`. Postupak je u [ruski.md](../.claude/skills/spomenici-nazivi/references/ruski.md#dopuna). |
 | `naselja_osm.json` | Naselja iz OSM-a, za polje `mesto`. |
 | `server.py` | Lokalni server za razvoj bez automatskog osvežavanja (`npm start`). |
 | `snimi.mjs <izlaz.png> [js] [ms]` | Snimak aplikacije na ekranu telefona. |
@@ -35,7 +36,7 @@ Pokreću se iz korena repozitorijuma: Python sa `python -I alati/<alat>.py`, a N
 | Grupa | Sadržaj |
 |---|---|
 | `unit/` | Funkcije iz `src/utils/` bez pregledača: pretraga i HTML, jezik i padeži, ruta i oznake na uređaju, raspored oznaka, ikonice, prijava, članci, ture i važnost; odluke `sw.js` o kešu, sa lažnim kešom i mrežom. `okruzenje.mjs` daje `localStorage` i `navigator`. |
-| `integracija/` | Stvarni podaci sa kodom (linkovi članaka, ture iz `data/ture.json`, slike markera, nazivi država i stanja); `test_prijave.py` (dopuna čitaoca od `.eml` fajla do upisa), `test_zapis.py` (zaključavanje između procesa, atomaran upis) i `test_integritet.py` (izlazni status `integritet.py` na izolovanim podacima). |
+| `integracija/` | Stvarni podaci sa kodom (linkovi članaka, ture iz `data/ture.json`, slike markera, nazivi država i stanja); pokrivenost ruskih prevoda; `test_prijave.py` (dopuna čitaoca od `.eml` fajla do upisa), `test_zapis.py` (zaključavanje između procesa, atomaran upis) i `test_integritet.py` (izlazni status `integritet.py` na izolovanim podacima). |
 | `e2e/` | Glavni tokovi aplikacije u Chrome-u bez prozora, na ekranu telefona; sam pokreće server. |
 
 Pri paralelnom radu obuhvati čitanje i upis blokom `with zakljucani_podaci():` iz `zapis.py`; pravila i primer su u [AGENTS.md](../AGENTS.md). Samo zaključavanje završnog upisa ne sprečava prepisivanje novijih podataka starom kopijom.

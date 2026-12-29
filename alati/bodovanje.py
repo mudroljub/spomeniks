@@ -1,8 +1,8 @@
-"""Ocena spomenika od 0 do 18: vrednost mesta (vrsta i značaj) i lakoća posete.
+"""Ocena spomenika od 0 do 20: vrednost mesta (vrsta i značaj) i lakoća posete.
 
 Pravila su u docs/BODOVANJE.md. Ocenu upisuju funkcije za čuvanje iz zapis.py, jer aplikacija autora, opis i članak dobija tek posle prvog crtanja mape.
 Posle promene merila, spiskova ili broja jezika pokreni `python -I alati/bodovanje.py`, koji ponovo računa sve ocene."""
-import json, os, re, sys
+import json, os, re, sys, unicodedata
 from typing import NamedTuple
 from urllib.parse import urlparse
 
@@ -34,6 +34,7 @@ POZNATI_U_SVETU = MOMA_2018 | KEMPENAERS
 
 VODIC_1986, POSVETE = 'data/knjige/jokic-1986.json', 'data/posvete.json'
 DOGADJAJI_BEZ_CLANKA, JEZICI_CLANAKA = 'data/izvori/dogadjaji-bez-clanka.json', 'data/izvori/jezici-clanaka.json'
+UREDNICKI_IZBOR = 'data/izvori/urednicki-izbor.json'  # ID -> 1 ili 2 boda koje dodeljuje urednik
 # članci na ovim jezicima često su prepisani jedan od drugog, pa ne govore da je spomenik poznat u svetu; „simple“ je opet engleski
 DOMACI_JEZICI = {'sh', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'simple'}
 
@@ -41,9 +42,10 @@ DOMACI_JEZICI = {'sh', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'simple'}
 class Znaci(NamedTuple):
     """Znaci značaja koji nisu u zapisu spomenika."""
     vodic: frozenset = frozenset()  # ID-jevi iz Jokićevog vodiča
-    pamte_se: frozenset = frozenset()  # posvete (Q-id) događaju koji se pamti ili mestu stradanja
+    ratni_dogadjaji: frozenset = frozenset()  # posvete (Q-id) događaju koji ima svoje vreme i mesto
     dogadjaji: frozenset = frozenset()  # ID-jevi spomenika takvom događaju koji nema svoj članak
     jezici: dict = {}  # link članka -> broj stranih jezika
+    izbor: dict = {}  # ID -> urednički bodovi
 
 
 def procitaj_json(putanja, prazno):
@@ -55,8 +57,9 @@ def procitaj_json(putanja, prazno):
 def ucitaj_znake():
     vodic = (z.get('upareno') or {} for z in procitaj_json(VODIC_1986, []))
     return Znaci(frozenset(u['cilj'] for u in vodic if u.get('cilj') and not u.get('ciljNepouzdan')),
-                 frozenset(q for q, p in procitaj_json(POSVETE, {}).items() if p.get('pamtiSe')),
-                 frozenset(procitaj_json(DOGADJAJI_BEZ_CLANKA, {})), procitaj_json(JEZICI_CLANAKA, {}))
+                 frozenset(q for q, p in procitaj_json(POSVETE, {}).items() if p.get('ratniDogadjaj')),
+                 frozenset(procitaj_json(DOGADJAJI_BEZ_CLANKA, {})), procitaj_json(JEZICI_CLANAKA, {}),
+                 procitaj_json(UREDNICKI_IZBOR, {}))
 
 
 def _na_sajtu(link, domen):
@@ -78,10 +81,18 @@ def strani_jezici(s, jezici):
     return max((jezici.get(link, int(jezik_clanka(link) not in DOMACI_JEZICI)) for link in clanci(s)), default=0)
 
 
+def adrese_autora(s):
+    """Strana o autoru na sajtu Spomenik Database zove se po njemu: Marko Mušič -> marko-music."""
+    imena = unicodedata.normalize('NFKD', s.get('autor', '').lower().replace('đ', 'd')).encode('ascii', 'ignore').decode()
+    return {ime.strip().replace(' ', '-') for ime in imena.split('&')}
+
+
 def strana_na_spomenik_database(s, izvor):
-    """Uz članak na Vikipediji strana je samo u izvoru. Njihov PDF katalog i blog pominju i sporedne spomenike, pa se ne računaju."""
-    return any(_na_sajtu(link, 'spomenikdatabase.org') and re.fullmatch(r'/[\w-]+/?', urlparse(link).path)
-               for link in (str(s.get('wiki', '')), str(izvor)))
+    """Uz članak na Vikipediji strana je samo u izvoru. Njihov PDF katalog, blog i strane o autorima pominju i sporedne spomenike,
+    pa se ne računaju."""
+    strane = (re.fullmatch(r'/([\w-]+)/?', urlparse(link).path) for link in (str(s.get('wiki', '')), str(izvor))
+              if _na_sajtu(link, 'spomenikdatabase.org'))
+    return any(strana and strana[1] not in adrese_autora(s) for strana in strane)
 
 
 def nema_sta_da_se_obidje(s):
@@ -89,20 +100,21 @@ def nema_sta_da_se_obidje(s):
 
 
 VREDNOST_VRSTE = {
-    'spomen-park': 2, 'spomenik': 2, 'muzej': 2, 'statua': 2, 'spomen-groblje': 2, 'bista': 1, 'spomen-kuca': 1,
+    'spomen-park': 2, 'spomenik': 2, 'muzej': 2, 'statua': 2, 'spomen-groblje': 2, 'biste': 1, 'bista': 1, 'spomen-kuca': 1,
     'spomen-obelezje': 1, 'reljef': 1, 'spomen-cesma': 1, 'groblje': 0, 'spomen-ploca': 0,
 }
 
 
-def pamti_dogadjaj(s, znaci):
+def posvecen_dogadjaju(s, znaci):
     posveta = s.get('posveta')
-    return s.get('id') in znaci.dogadjaji or isinstance(posveta, list) and not znaci.pamte_se.isdisjoint(posveta)
+    return s.get('id') in znaci.dogadjaji or isinstance(posveta, list) and not znaci.ratni_dogadjaji.isdisjoint(posveta)
 
 
 def znacaj(s, izvor, znaci):
     i, jezika = s.get('id'), strani_jezici(s, znaci.jezici)
     return (2 * strana_na_spomenik_database(s, izvor) + bool(clanci(s)) + (jezika >= 1) + (jezika >= 3)
-            + 2 * (i in znaci.vodic) + 3 * (i in AUTOKARTA_1986) + 3 * (i in POZNATI_U_SVETU) + pamti_dogadjaj(s, znaci))
+            + 2 * (i in znaci.vodic) + 3 * (i in AUTOKARTA_1986) + 3 * (i in POZNATI_U_SVETU) + posvecen_dogadjaju(s, znaci)
+            + znaci.izbor.get(i, 0))
 
 
 def vrednost_mesta(s, izvor, znaci):
@@ -119,16 +131,16 @@ def bodovi_polozaja(s):
 
 
 def lakoca_posete(s):
-    return tacno_locirano(s) + bool(s.get('slika'))
+    return tacno_locirano(s) + bool(s.get('slika')) - bool(s.get('priblizno'))
 
 
 def oceni(s, izvor='', znaci=Znaci()):
     """Pri istoj oceni redom odlučuju položaj, opstanak koji nije sporan, upisan autor, vrednost mesta i opis."""
     vrednost = vrednost_mesta(s, izvor, znaci)
-    # Vrednost (do 16) i opis zauzimaju najviše 33, a sve zajedno 737; vaznost.js računa na to da je manje od 1000.
+    # Vrednost (do 18) i opis zauzimaju najviše 37, a sve zajedno 741; vaznost.js računa na to da je manje od 1000.
     prednost = (256 * bodovi_polozaja(s) + 128 * (s.get('stanje') != 'nepoznato') + 64 * bool(s.get('autor'))
                 + 2 * vrednost + bool(s.get('opis')))
-    return {'ocena': 0 if nema_sta_da_se_obidje(s) else vrednost + lakoca_posete(s),
+    return {'ocena': 0 if nema_sta_da_se_obidje(s) else max(0, vrednost + lakoca_posete(s) - (s.get('stanje') == 'rusevine')),
             'prednost': prednost}
 
 

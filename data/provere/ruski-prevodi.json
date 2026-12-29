@@ -1,54 +1,5 @@
 {
-  "obuhvat": {
-    "nazivi": 12711,
-    "opisi": 214,
-    "natpisiZaPrevod": 2012,
-    "natpisiSaPrevodom": 2012,
-    "ture": 46,
-    "posvete": 870,
-    "naziviNaMapi": 10987,
-    "naziviBezLokacije": 1724
-  },
-  "metod": {
-    "rucno": "Ruski rečnik i 214 opisa provereni prema izvorniku.",
-    "masinski": "Ostali tekstovi prevedeni su lokalno. Označene stavke prošle su dodatno poređenje sa izvornikom, provere činjenica koje se mogu automatizovati i ručne ispravke preostalih slučajeva.",
-    "modeli": [
-      "Google MADLAD-400 3B MT",
-      "OPUS-MT zls→en i en→ru",
-      "Qwen3-8B za pojedinačne ispravke"
-    ]
-  },
-  "opisiVanPolaznogIzbora": [
-    "sveti-nikole-spomenik-na-padnatite-borci"
-  ],
-  "natpisiBezPouzdanogPrevoda": {},
-  "zaJezickiPregled": {},
-  "zavrseniJezickiPregled": {
-    "prethodnoOznaceniZapisi": {
-      "naziv": 637,
-      "polozaj": 384,
-      "posveta": 61,
-      "imenovana_posveta": 3,
-      "natpis": 813
-    },
-    "pregledaneStavkeIRedovi": {
-      "naziv": 654,
-      "polozaj": 403,
-      "natpis": 2264,
-      "posveta": 61,
-      "imenovana_posveta": 3,
-      "mesta": 2,
-      "autori": 2
-    },
-    "ispravljeneStavkeIRedovi": {
-      "naziv": 553,
-      "polozaj": 378,
-      "natpis": 1644,
-      "posveta": 54,
-      "imenovana_posveta": 1,
-      "mesta": 2,
-      "autori": 2
-    },
-    "metod": "Poređenje prethodnog ruskog teksta sa izvornikom uz lokalni model Qwen3.5-9B, provere formata, datuma i brojeva, i ručne terminološke i pojedinačne ispravke."
-  }
+  "datum": "2026-12-29",
+  "metod": "Nazivi, natpisi i kratki tekstovi prevedeni ponovo prema izvorniku, bez mašinskog prevodioca; mesta, autori i lična imena transkripcijom (alati/transkripcija.py). Opisi iz prvog paketa zadržani posle pregleda uzorka.",
+  "odbaceno": "Prvi paket naziva, natpisa i kratkih tekstova (MADLAD-400, OPUS-MT, Qwen): pogrešna mesta i pojmovi i posle označavanja i automatskih provera, npr. Banja Luka kao Bangladeš, ZAVNOH kao NSDAP."
 }

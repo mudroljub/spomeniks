@@ -7,17 +7,15 @@ export default class Slika extends HTMLElement {
   /** @param {import('../../data/tipovi').Spomenik} spomen */
   constructor(spomen, marker) {
     super()
-    this.mesto = prikazMesta(spomen)
     this.spomen = spomen
     this.url = malaSlika(spomen.slika)
     this.slika = document.createElement('img')
     this.slika.width = Math.round(116 * spomen.slikaOdnos)
     this.slika.height = 116
-    this.slika.alt = this.slika.title = t('slikaSpomenika', this.mesto)
     this.slika.ondragstart = () => false
     this.slika.onerror = () => this.style.display = 'none'
     this.naziv = document.createElement('small')
-    this.naziv.textContent = this.naziv.title = this.mesto
+    this.prikaziNatpis()
 
     this.addEventListener('click', () => marker.otvoriProzor())
   }
@@ -29,8 +27,10 @@ export default class Slika extends HTMLElement {
     this.replaceChildren(dugme)
   }
 
-  prikaziNatpis(zum) {
-    this.naziv.textContent = this.naziv.title = zum >= 12 ? nazivSpomenika(this.spomen) || this.mesto : this.mesto
+  prikaziNatpis(zum = 0) {
+    this.mesto = prikazMesta(this.spomen)
+    this.slika.alt = this.slika.title = t('slikaSpomenika', this.mesto)
+    this.naziv.textContent = this.naziv.title = zum >= 12 && nazivSpomenika(this.spomen) || this.mesto
   }
 }
 

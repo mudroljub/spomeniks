@@ -1,31 +1,51 @@
 // @ts-check
 import {ucitajIzSkladista, sacuvajUSkladiste} from './skladiste.js'
+import {ucitajPaket} from './paketi.js'
 
 const kljuc = 'spomenici-jezik'
 
-const domaci = ['sh', 'sr', 'hr', 'bs', 'cnr', 'sl', 'mk']
-const izPregledaca = () => navigator.languages.some(j => domaci.includes(j.split('-')[0].toLowerCase())) ? 'sh' : 'en'
+export const jezici = {sh: 'Srpskohrvatski', en: 'English', ru: 'Русский'}
+const podrzan = oznaka => Object.hasOwn(jezici, oznaka)
+
+const domaci = ['sr', 'hr', 'bs', 'cnr', 'sl', 'mk']
+const izPregledaca = () => navigator.languages
+  .map(oznaka => oznaka.split('-')[0].toLowerCase())
+  .map(oznaka => domaci.includes(oznaka) ? 'sh' : oznaka)
+  .find(podrzan) ?? 'en'
 
 const izAdrese = () => new URLSearchParams(location.search).get('jezik')
 
-const izbor = izAdrese() ?? ucitajIzSkladista(kljuc)
-export const jezik = izbor === 'sh' || izbor === 'en' ? izbor : izPregledaca()
+/** @type {string} */
+const izabran = [izAdrese(), ucitajIzSkladista(kljuc)].find(podrzan) ?? izPregledaca()
 
-export const promeniJezik = novi => {
+const najduzeCekanjeRecnika = 5000
+/** Ruski tekstovi interfejsa se preuzimaju samo uz ruski; bez njih se prikazuje engleski.
+ * @type {{tekstovi: Record<string, any>, drzave: Record<string, string>} | undefined} */
+const recnik = izabran === 'ru'
+  ? await ucitajPaket('data/prevodi-ru-ui.json', AbortSignal.timeout(najduzeCekanjeRecnika)).catch(greska => console.error(greska))
+  : undefined
+
+export const jezik = izabran === 'ru' && !recnik ? 'en' : izabran
+
+/** Prelaz na drugi jezik ponovo učitava stranicu; stanje je u istoriji pregledača, pa ga nova stranica zatiče.
+ * @param {string} novi
+ * @param {object} [stanje] */
+export const promeniJezik = (novi, stanje) => {
   const adresa = new URL(location.href)
   if (sacuvajUSkladiste(kljuc, novi)) {
     adresa.searchParams.delete('jezik')
   } else {
     adresa.searchParams.set('jezik', novi)
   }
-  if (adresa.href === location.href) location.reload()
-  else location.assign(adresa.href)
+  history.replaceState({...history.state, ...stanje}, '', adresa.href)
+  location.reload()
 }
 
 const jednina = n => n % 10 === 1 && n % 100 !== 11
 const malo = n => [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)
 
 const tekstovi = {
+  izborJezika: {sh: 'Jezik', en: 'Language'},
   vrste: {sh: 'Vrste', en: 'Types'},
   ukljuciVrste: {sh: 'Uključi', en: 'Include'},
   nijednaVrsta: {sh: 'Nijedna vrsta', en: 'No types'},
@@ -122,13 +142,12 @@ const tekstovi = {
   grupaAutor: {sh: 'Autor', en: 'Artist'},
   autori: {sh: 'Autori', en: 'Artists'},
   mapaSpomenika: {sh: 'Mapa spomenika', en: 'Monuments map'},
-  viseOAutoru: {sh: 'Više o autoru', en: 'About the artist'},
-  ucitavanjeDelaAutora: {sh: 'Učitavanje spomenika…', en: 'Loading monuments…'},
   nemaDelaAutora: {sh: 'Za ovog autora nema evidentiranih spomenika.', en: 'There are no monuments recorded for this artist.'},
   posveta: {sh: 'Posvećeno', en: 'Dedicated to'},
   deoCeline: {sh: 'Deo celine', en: 'Part of'},
   uCelini: {sh: 'U ovoj celini', en: 'In this complex'},
   natpis: {sh: 'Natpis', en: 'Inscription'},
+  izvorniNatpis: {sh: 'Izvorni natpis', en: 'Original inscription'},
   natpisNedostupan: {sh: 'Natpis nije učitan. Proveri internet i otvori ga ponovo.', en: 'Inscription not loaded. Check your connection and open it again.'},
   sviAutori: {sh: 'Svi autori', en: 'All artists'},
   ponistiAutora: {sh: 'Poništi izbor autora', en: 'Clear artist selection'},
@@ -137,6 +156,7 @@ const tekstovi = {
   'spomen-park': {sh: 'Spomen-park', en: 'Memorial park'},
   spomenik: {sh: 'Spomenik', en: 'Monument'},
   statua: {sh: 'Statua', en: 'Statue'},
+  biste: {sh: 'Biste', en: 'Busts'},
   bista: {sh: 'Bista', en: 'Bust'},
   reljef: {sh: 'Reljef', en: 'Relief'},
   'spomen-kuca': {sh: 'Spomen-kuća', en: 'Memorial house'},
@@ -154,31 +174,31 @@ const tekstovi = {
   opisiVrsta: {
     sh: {
       'spomen-park': 'Uređen prostor sa više spomenika.',
-      muzej: 'Muzej ili veća muzejska celina.',
-      spomenik: 'Veće umetničko delo, obično apstraktnog oblika.',
-      'spomen-groblje': 'Memorijalni kompleks sa grobovima boraca i žrtava.',
-      statua: 'Ljudska figura ili grupa figura.',
-      bista: 'Glava ili poprsje jedne osobe.',
-      reljef: 'Ispupčen prizor na zidu ili ploči.',
-      'spomen-kuca': 'Rodna ili druga kuća uređena kao mesto sećanja.',
-      'spomen-obelezje': 'Manji spomenik: kamen, zid ili stub sa natpisom.',
-      'spomen-cesma': 'Česma podignuta u spomen na borce ili žrtve.',
-      groblje: 'Obično groblje ili pojedinačan grob boraca ili žrtava.',
-      'spomen-ploca': 'Samo ploča sa natpisom, najčešće na zgradi.',
+      muzej: 'Muzej ili muzejska celina.',
+      spomenik: 'Veća skulptura, obično apstraktna.',
+      'spomen-groblje': 'Memorijalni kompleks sa grobovima palih boraca i žrtava fašizma.',
+      statua: 'Jedna ili više ljudskih figura.',
+      bista: 'Poprsje istaknute ličnosti iz NOB.',
+      reljef: 'Prizor iz NOB u kamenu ili bronzi.',
+      'spomen-kuca': 'Kuća uređena kao mesto sećanja.',
+      'spomen-obelezje': 'Kamen, zid ili stub podignut u znak sećanja.',
+      'spomen-cesma': 'Česma podignuta kao spomenik.',
+      groblje: 'Jedan ili više ratnih grobova.',
+      'spomen-ploca': 'Natpis o ljudima ili događajima iz NOB.',
     },
     en: {
       'spomen-park': 'A landscaped area with several monuments.',
-      muzej: 'A museum or a larger museum complex.',
-      spomenik: 'A larger work of art, usually abstract.',
-      'spomen-groblje': 'A memorial complex with graves of fighters and victims.',
-      statua: 'A human figure or a group of figures.',
-      bista: 'The head or upper body of one person.',
-      reljef: 'A raised scene on a wall or plaque.',
-      'spomen-kuca': 'A birthplace or other house kept as a memorial.',
-      'spomen-obelezje': 'A smaller monument: a stone, wall or pillar with an inscription.',
-      'spomen-cesma': 'A fountain built in memory of fighters or victims.',
-      groblje: 'An ordinary cemetery or a single grave of fighters or victims.',
-      'spomen-ploca': 'Just a plaque with an inscription, usually on a building.',
+      muzej: 'A museum or museum complex.',
+      spomenik: 'A larger sculpture, usually abstract.',
+      'spomen-groblje': 'A memorial complex with graves of fallen fighters and victims of fascism.',
+      statua: 'One or more human figures.',
+      bista: 'Head and shoulders of a prominent WWII figure.',
+      reljef: 'A scene from WWII in stone or bronze.',
+      'spomen-kuca': 'A house kept as a memorial.',
+      'spomen-obelezje': 'A stone, wall or pillar put up in remembrance.',
+      'spomen-cesma': 'A fountain built as a memorial.',
+      groblje: 'One or more war graves.',
+      'spomen-ploca': 'An inscription about people or events from WWII.',
     },
   },
   ruineJednina: {sh: 'Ruševina', en: 'Ruin'},
@@ -214,13 +234,26 @@ const tekstovi = {
   locirajMe: {sh: 'Lociraj me', en: 'Locate me'},
 }
 
+const mnozina = new Intl.PluralRules('ru')
+
+/** Upisuje vrednosti u oznake {{…}} redom kojim su navedene; oblik po broju bira prva vrednost.
+ * @param {string | Record<string, string>} tekst */
+const popuni = (tekst, vrednosti) => {
+  const oblik = typeof tekst === 'string' ? tekst : tekst[mnozina.select(vrednosti[0])]
+  let i = 0
+  return oblik.replace(/\{\{\w+\}\}/g, () => vrednosti[i++])
+}
+
 export const t = (kljuc, ...vrednosti) => {
-  const tekst = tekstovi[kljuc][jezik]
+  const izRecnika = recnik?.tekstovi[kljuc]
+  if (izRecnika) return vrednosti.length ? popuni(izRecnika, vrednosti) : izRecnika
+  const tekst = tekstovi[kljuc][jezik] ?? tekstovi[kljuc].en
   return typeof tekst === 'function' ? tekst(...vrednosti) : tekst
 }
 
-/** Naziv vrste na oba jezika, za pretragu. */
-export const naziviVrste = vrsta => tekstovi[vrsta]
+/** Naziv vrste na svim učitanim jezicima, za pretragu.
+ * @returns {Record<string, string>} */
+export const naziviVrste = vrsta => recnik ? {...tekstovi[vrsta], ru: recnik.tekstovi[vrsta]} : tekstovi[vrsta]
 
 const drzave = {
   Austria: 'Austrija',
@@ -238,10 +271,10 @@ const drzave = {
 
 export const domaciNazivDrzave = drzava => drzave[drzava] || drzava
 
-export const nazivDrzave = drzava => jezik === 'sh' ? domaciNazivDrzave(drzava) : drzava
+export const nazivDrzave = drzava => recnik?.drzave[drzava] ?? (jezik === 'sh' ? domaciNazivDrzave(drzava) : drzava)
 
 const jugoslovenske = ['Bosnia and Herzegovina', 'Croatia', 'Kosovo', 'Macedonia', 'Montenegro', 'Serbia', 'Slovenia']
-const poNazivu = spisak => spisak.sort((a, b) => nazivDrzave(a).localeCompare(nazivDrzave(b)))
+const poNazivu = spisak => spisak.sort((a, b) => nazivDrzave(a).localeCompare(nazivDrzave(b), jezik))
 
 /** Sve države sa mape, za filtere. */
 export const grupeDrzava = [

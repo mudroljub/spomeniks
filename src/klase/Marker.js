@@ -1,5 +1,5 @@
 // @ts-check
-import {mapa, telefon, zumSvih} from './mapa.js'
+import {mapa, telefon} from './mapa.js'
 import {dajOznaku} from '../utils/oznake.js'
 import {izgledMarkera, senka, velicinaSlike, ikonicaSaOznakama, dodajObrisIkonici} from '../utils/ikonice.js'
 import {nazivSpomenika, prikazMesta, escapeHtml} from '../utils/helpers.js'
@@ -7,7 +7,7 @@ import {cuven, najmanjiZum, prioritetPrikaza, slojSpomenika} from '../utils/vazn
 
 const razmeraZuma = {4: 0.4, 5: 0.45, 6: 0.5, 7: 0.55, 8: 0.65, 9: 0.8, 14: 1.25, 15: 1.5}
 const najveciZumRazmere = 15
-const razmeraVrste = {'spomen-park': 1.25, 'spomen-groblje': 1.25, bista: 0.8, 'spomen-obelezje': 0.6, 'spomen-cesma': 0.7, 'spomen-ploca': 0.6}
+const razmeraVrste = {'spomen-park': 1.25, 'spomen-groblje': 1.25, biste: 0.8, bista: 0.8, 'spomen-obelezje': 0.6, 'spomen-cesma': 0.7, 'spomen-ploca': 0.6}
 
 const slojIzabranog = 17000 // iznad svih slojeva iz slojSpomenika, ispod brojeva stanica
 
@@ -37,71 +37,6 @@ const dajIkonicu = ({slika, sirina, visina, uvlacenjeBroja}, razmera, izabran, [
 
 const imaMis = matchMedia('(hover: hover)').matches
 
-const razmakKruga = 14
-const rasporediUKrug = (grupa, pomaci, razmak = razmakKruga, uKrugu = 4) => grupa.length > 1 && grupa.forEach((s, i) => {
-  const ugao = 2 * Math.PI * i / grupa.length - Math.PI / 2
-  const poluprecnik = razmak * Math.max(1, grupa.length / uKrugu)
-  pomaci.set(s, [Math.round(poluprecnik * Math.cos(ugao)), Math.round(poluprecnik * Math.sin(ugao))])
-})
-
-/** @param {import('../../data/tipovi').Spomenik[]} spomenici */
-export const pomaciPribliznih = spomenici => {
-  const grupe = new Map()
-  spomenici.filter(s => s.priblizno).forEach(s => {
-    const kljuc = `${s.koordinate.lat},${s.koordinate.lng}`
-    grupe.set(kljuc, [...grupe.get(kljuc) || [], s])
-  })
-  const pomaci = new Map()
-  grupe.forEach(grupa => rasporediUKrug(grupa, pomaci))
-  return pomaci
-}
-
-const najviseUKrugu = 6
-const zlatniUgao = Math.PI * (3 - Math.sqrt(5))
-// velika grupa se slaže gusto oko svoje tačke, jer bi širok krug ličio na stvarni raspored na terenu
-const rasporediGusto = (grupa, pomaci) => grupa.forEach((s, i) => {
-  const poluprecnik = 15 * Math.sqrt(i)
-  pomaci.set(s, [Math.round(poluprecnik * Math.cos(i * zlatniUgao)), Math.round(poluprecnik * Math.sin(i * zlatniUgao))])
-})
-
-const najbliziMetara = 30
-const razmakBliskih = 24 // oko širine ikonice, da se tačni spomenici ne preklapaju
-const metaraPoStepenu = 111320
-/**
- * Tačni spomenici na istoj ili skoro istoj tački (npr. delovi jednog kompleksa) razmiču se u krug, da se ikonice ne preklope.
- * @param {import('../../data/tipovi').Spomenik[]} spomenici
- */
-export const pomaciBliskih = spomenici => {
-  const tacni = spomenici.filter(s => !s.priblizno)
-  const korak = najbliziMetara / metaraPoStepenu
-  const celija = (lat, lng) => `${Math.floor(lat / korak)},${Math.floor(lng / korak)}`
-  const mreza = new Map()
-  tacni.forEach((s, i) => {
-    const kljuc = celija(s.koordinate.lat, s.koordinate.lng)
-    mreza.set(kljuc, [...mreza.get(kljuc) || [], i])
-  })
-  const roditelj = tacni.map((_, i) => i)
-  const koren = i => roditelj[i] === i ? i : (roditelj[i] = koren(roditelj[i]))
-  tacni.forEach((s, i) => {
-    const {lat, lng} = s.koordinate
-    const [y, x] = celija(lat, lng).split(',').map(Number)
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      (mreza.get(`${y + dy},${x + dx}`) || []).forEach(j => {
-        if (j <= i) return
-        const drugi = tacni[j].koordinate
-        const sever = (drugi.lat - lat) * metaraPoStepenu
-        const istok = (drugi.lng - lng) * metaraPoStepenu * Math.cos(lat * Math.PI / 180)
-        if (Math.hypot(sever, istok) <= najbliziMetara) roditelj[koren(j)] = koren(i)
-      })
-    }
-  })
-  const grupe = new Map()
-  tacni.forEach((s, i) => grupe.set(koren(i), [...grupe.get(koren(i)) || [], s]))
-  const pomaci = new Map()
-  grupe.forEach(grupa => grupa.length > najviseUKrugu ? rasporediGusto(grupa, pomaci) : rasporediUKrug(grupa, pomaci, razmakBliskih, 3))
-  return pomaci
-}
-
 const opis = spomen => {
   const naziv = nazivSpomenika(spomen)
   const mesto = `<b>${escapeHtml(prikazMesta(spomen))}</b>`
@@ -114,18 +49,23 @@ const opis = spomen => {
  */
 export const preuzmiVaznost = markeri => {
   const poId = new Map(markeri.map(marker => [marker.spomen.id, marker]))
-  markeri.forEach(marker => poId.get(marker.spomen.celina)?.preuzmiVaznost(marker))
+  markeri.forEach(marker => { marker.povezaneBiste = 0 })
+  markeri.forEach(marker => {
+    const celina = poId.get(marker.spomen.celina)
+    if (!celina) return
+    celina.preuzmiVaznost(marker)
+    if (celina.spomen.vrsta === 'biste' && marker.spomen.vrsta === 'bista') celina.povezaneBiste++
+  })
 }
 
 export default class Marker {
 
   /**
    * @param {import('../../data/tipovi').Spomenik} spomen
-   * @param {[number, number]} [pomak]
    */
-  constructor(spomen, pomak) {
+  constructor(spomen) {
     this.spomen = spomen
-    this.pomak = pomak
+    this.povezaneBiste = 0
     this.zumovi = {telefon: najmanjiZum(spomen, 'telefon'), racunar: najmanjiZum(spomen, 'racunar')}
     this.prioritet = prioritetPrikaza(spomen)
     this.sloj = slojSpomenika(spomen)
@@ -137,6 +77,10 @@ export default class Marker {
   /** Zavisi od širine ekrana, koja se menja i okretanjem telefona. */
   get najmanjiZum() {
     return this.zumovi[telefon.matches ? 'telefon' : 'racunar']
+  }
+
+  get brojBisti() {
+    return Math.max(this.spomen.brojBisti ?? 0, this.povezaneBiste)
   }
 
   /** @param {Marker} clan */
@@ -151,7 +95,7 @@ export default class Marker {
     if (!this.oznakaNaMapi) {
       this.oznakaNaMapi = L
         .marker(this.pozicija, {
-          icon: dajIkonicu(this.izgled, 1, false, this.pomak, {priblizno: this.spomen.priblizno}),
+          icon: dajIkonicu(this.izgled, 1, false, undefined, {priblizno: this.spomen.priblizno}),
           zIndexOffset: this.sloj,
         })
         .on('click', () => this.otvoriProzor())
@@ -170,17 +114,11 @@ export default class Marker {
     return rasireno ? Math.max(razmera, 1) : razmera
   }
 
-  // dok se ikonice proređuju, svaka stoji na svojoj tački
-  pomakNa(zum, rasireno) {
-    return this.pomak && (rasireno || zum >= zumSvih) ? this.pomak : [0, 0]
-  }
-
   /** @param {number} [broj] spomenici celine koji nemaju svoju ikonicu */
-  osvezi(zum, izabran, pomakSudara = [0, 0], rasireno = false, broj = 0) {
+  osvezi(zum, izabran, pomakDela = [0, 0], rasireno = false, broj = 0) {
     const razmera = this.razmeraNa(zum, rasireno)
     const oznaka = dajOznaku(this.spomen.id)
-    const [dx, dy] = this.pomakNa(zum, rasireno)
-    const pomak = /** @type {[number, number]} */ ([dx + pomakSudara[0] / razmera, dy + pomakSudara[1] / razmera])
+    const pomak = /** @type {[number, number]} */ ([pomakDela[0] / razmera, pomakDela[1] / razmera])
     const ikonica = dajIkonicu(this.izgled, razmera, izabran === this, pomak, {priblizno: this.spomen.priblizno, oznaka, broj})
     if (ikonica !== this.element.options.icon) this.element.setIcon(ikonica)
     const sloj = izabran === this ? slojIzabranog : this.sloj
@@ -191,13 +129,12 @@ export default class Marker {
   okvirZnaka(zum, rasireno = false) {
     const razmera = this.razmeraNa(zum, rasireno)
     const {x, y} = mapa.project(this.dajPoziciju(), zum)
-    const [dx, dy] = this.pomakNa(zum, rasireno).map(p => p * razmera)
     const sirina = this.izgled.sirina * razmera
     return {
-      levo: x + dx - sirina / 2,
-      desno: x + dx + sirina / 2,
-      gore: y + dy - this.izgled.visina * razmera,
-      dole: y + dy,
+      levo: x - sirina / 2,
+      desno: x + sirina / 2,
+      gore: y - this.izgled.visina * razmera,
+      dole: y,
     }
   }
 

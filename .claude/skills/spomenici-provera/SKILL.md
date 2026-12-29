@@ -26,6 +26,8 @@ Spomenici na mapi su u dva fajla: `data/spomenici-istaknuti.json` (tačno locira
 
 Prolazi kad vrati izlazni status 0; stvarne greške i novi parovi na manje od 30 m vraćaju status 1. Uz skraćen ili filtriran ispis uvek proveri i izlazni status: filter po „manje od“ sakrije i red „novi parovi manje od 30 m“. Poznati parovi (park i spomenik u njemu, grobnica i ploča na Senjaku) ostaju u ispisu, ali ne obaraju proveru: izuzeci su navedeni po tačnim ID-jevima u `POZNATI_BLISKI_PAROVI`, ne samo po ukupnom broju. Ako provera prijavi grešku, utvrdi da li je nastala tvojom izmenom; nemoj je automatski proglasiti poznatim izuzetkom.
 
+Nov ili izmenjen naziv, natpis, mesto, autor, posveta, tura ili opis čuvenog spomenika traži i ruski prevod, inače pada `testovi/integracija/ruski.test.mjs`; postupak je u [ruski.md](../spomenici-nazivi/references/ruski.md#dopuna).
+
 Format JSON-a obezbeđuju funkcije iz `alati/zapis.py`: za spiskove koristi `sacuvaj_bazu` i `sacuvaj_bez_lokacije`, za ostale zajedničke JSON fajlove `upisi_json`. Zaključaj ceo ciklus čitanje–izmena–upis pomoću `zakljucani_podaci`; direktan upis preko `open(..., 'w')` ili `json.dump` zaobilazi ovu zaštitu. Ne formatiraj ručno izdvojene fajlove mape, detalja i prevoda.
 
 Posle upisa `git diff --stat` treba da pokaže samo redove koje si menjao; hiljade izmenjenih redova znače da je format pokvaren.

@@ -6,6 +6,8 @@ Svaki spomen-park, spomen-područje i memorijalni kompleks obrađuje se ovako de
 
 Celina je mesto, a ne njegov najvažniji spomenik (korisnik, 2026-12-28): „Dolina heroja“ je celina, a spomenik Bitka na Sutjesci je njen deo. Glavni spomenik zato dobija svoj zapis i polje `celina`. Delovi do kojih se ide posebno, van samog parka, ostaju samostalni. Bista, česma ili ploča na istom lokalitetu i sa istom temom je deo celine: poveži je bez pitanja, i kad joj je tačka približna (korisnik, 2026-12-29, za biste na Mrakovici). Prazne česme i ploče se ne dodaju u celinu ([standard](standard.md)).
 
+Kad državna granica deli celinu, opis celine navodi u kojoj je državi koji deo i gde je najbliži granični prelaz (korisnik, 2026-12-29): putniku je to važnije od pojedinosti o celini. Uzor je `batina-memorijalni-kompleks`.
+
 ## Delovi se nalaze gledanjem, ne čitanjem
 
 Delove parka daje pregled svih dostupnih slika, bez predubeđenja iz teksta (korisnik, 2026-12-29). Članak na Vikipediji je nepotpun: neko je napisao ono što je znao ili čega se setio. Zato se prvo gledaju slike, a tekst se čita posle, da nađenom delu da ime, autora, godinu i natpis.
