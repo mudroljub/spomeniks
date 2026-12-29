@@ -18,7 +18,7 @@ Primer: „Kladuša je naša“ otkrivena je tokom traženja fotografije Bosansk
 
 ## Prvo naši podaci, zatim zbirni upit
 
-Pre nove mrežne pretrage pogledaj obrađene izvore i sporne slučajeve (`python -I alati/red.py izvori`, odnosno `slucajevi`, uz `--trazi <mesto>`). Raniji nalazi su u `data/`, a izvor se ponovo preuzima samo kad ima neiskorišćen ostatak. Zabeleženi prinos pretrage pomaže izboru sledećeg postupka; ne predstavlja pouzdanost svakog pogotka.
+Pre nove mrežne pretrage pogledaj obrađene izvore, otvorena pitanja i upozorenja (`python -I alati/red.py izvori`, odnosno `slucajevi` i `upozorenja`, uz `--trazi <mesto>`). Raniji nalazi su u `data/`, a izvor se ponovo preuzima samo kad ima neiskorišćen ostatak. Zabeleženi prinos pretrage pomaže izboru sledećeg postupka; ne predstavlja pouzdanost svakog pogotka.
 
 - Ako veliki Wikidata SPARQL upit ne prolazi, suzi ga na jednu državu i potrebna polja (`?item ?coord ?tip`). `wbgetentities` šalji po 50 ID-jeva uz razmak od najmanje 10 s, prema pravilima glavnog skila.
 - Wikidata tačke spomen-obeležja znaju da odstupaju i nekoliko kilometara; ne prepisuj ih bez druge potvrde.

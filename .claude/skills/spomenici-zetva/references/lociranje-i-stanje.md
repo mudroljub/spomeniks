@@ -74,7 +74,12 @@ Koordinate iz spiskova kulturnih dobara na srpskoj Vikipediji i Wikidati mogu da
 
 ### Sporni identiteti
 
-Pre lociranja, spajanja ili vraćanja zapisa pročitaj slučajeve za to mesto: `python -I alati/red.py slucajevi --trazi <mesto, ID ili reč>`. U `data/provere/slucajevi.json` (`mesta`, `beleska`, `ids` kad je zapis poznat, `dokazi`) upisuj samo ono što se iz baze ne vidi: šta nije isti objekat, koji je kandidat odbijen i koji dokaz nedostaje. Razrešen slučaj obriši, a ako i dalje štiti od pogrešnog spajanja, svedi ga na to upozorenje. Arhivirani objekat vraćaj samo uz potvrdu da postoji.
+Pre lociranja, spajanja ili vraćanja zapisa pročitaj pitanja i upozorenja za to mesto: `python -I alati/red.py slucajevi --trazi <mesto, ID ili reč>` i isto sa `upozorenja`. Ne mešaju se (korisnik, 2026-12-29); polja su ista: `mesta`, `beleska`, `ids` kad je zapis poznat, `dokazi`.
+
+- `data/provere/slucajevi.json`: samo otvorena pitanja koja treba rešiti, sa dokazom koji nedostaje. Razrešeno se briše.
+- `data/provere/upozorenja.json`: ono što se ne rešava, a štiti od greške: šta nije isti objekat, šta ne unositi, ne spajati i ne tražiti ponovo.
+
+Stavku koja ima i pitanje i upozorenje podeli na dve. U oba fajla ide samo ono što se iz baze ne vidi. Arhivirani objekat vraćaj samo uz potvrdu da postoji.
 
 ## Literatura i grobni objekti
 

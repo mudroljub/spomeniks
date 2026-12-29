@@ -105,19 +105,6 @@
     "prednost": 0
   },
   {
-    "id": "arandjelovac-spomen-kosturnica",
-    "naselje": {
-      "lat": 44.3072,
-      "lng": 20.5577
-    },
-    "mesto": "Aranđelovac",
-    "naziv": "Spomen-kosturnica",
-    "vrsta": "groblje",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 0
-  },
-  {
     "id": "verici-spomen-ploca-nob",
     "naselje": {
       "lat": 44.9275,
@@ -4180,25 +4167,6 @@
     "prednost": 0
   },
   {
-    "id": "palez-spomen-ploca-na-mjestu-gdje-je-skender-kulen",
-    "naselje": {
-      "lat": 45.17,
-      "lng": 16.8048
-    },
-    "mesto": "Palež",
-    "naziv": "Prvo čitanje „Stojanke majke Knežopoljke“",
-    "nazivEn": "First reading of Stojanka majka Knežopoljka",
-    "opis": {
-      "sh": "Obeležava mesto gde je Skender Kulenović prvi put pročitao svoju pesmu „Stojanka majka Knežopoljka“.",
-      "en": "Marks the place where Skender Kulenović first read his poem \"Stojanka majka Knežopoljka\"."
-    },
-    "godina": "1982",
-    "vrsta": "spomen-ploca",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 2,
-    "prednost": 1
-  },
-  {
     "id": "medjedja-spomen-ploca-ustanku",
     "naselje": {
       "lat": 45.2073,
@@ -5351,25 +5319,6 @@
     "drzava": "Bosnia and Herzegovina",
     "ocena": 3,
     "prednost": 9
-  },
-  {
-    "id": "mrakovica-spomen-ploca-na-mjestu-smrti-narodnog-he",
-    "naselje": {
-      "lat": 45.014,
-      "lng": 16.9152
-    },
-    "mesto": "Mrakovica",
-    "naziv": "Smrt Dragoja Miljatovića Švarca",
-    "nazivEn": "Death site of Dragoje Miljatović Švarc",
-    "opis": {
-      "sh": "Obeležava mesto smrti narodnog heroja Dragoja Miljatovića Švarca.",
-      "en": "Marks the death site of National Hero Dragoje Miljatović Švarc."
-    },
-    "godina": "1960",
-    "vrsta": "spomen-ploca",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 2,
-    "prednost": 1
   },
   {
     "id": "brusovac-mountain-spomenik-na-mjestu-staba-iv-bata",
@@ -7226,19 +7175,6 @@
     },
     "mesto": "Zvečevo",
     "naziv": "Spomen-dom Treće operativne zone Slavonije",
-    "vrsta": "spomen-kuca",
-    "drzava": "Croatia",
-    "ocena": 2,
-    "prednost": 8
-  },
-  {
-    "id": "slavonski-brod-brodski-varos-rodna-kuca-djure-djak",
-    "naselje": {
-      "lat": 45.1584,
-      "lng": 18.0126
-    },
-    "mesto": "Slavonski Brod (Brodski Varoš)",
-    "naziv": "Rodna kuća Đure Đakovića",
     "vrsta": "spomen-kuca",
     "drzava": "Croatia",
     "ocena": 2,
@@ -9450,20 +9386,6 @@
     "prednost": 8
   },
   {
-    "id": "danilovgrad-spomen-kosturnica-palim-borcima",
-    "naselje": {
-      "lat": 42.5524,
-      "lng": 19.1053
-    },
-    "mesto": "Danilovgrad",
-    "naziv": "Spomen-kosturnica palim borcima",
-    "godina": "1966",
-    "vrsta": "groblje",
-    "drzava": "Montenegro",
-    "ocena": 2,
-    "prednost": 0
-  },
-  {
     "id": "plovanija-spomenik",
     "naselje": {
       "lat": 45.4501,
@@ -10291,22 +10213,6 @@
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 3,
-    "prednost": 8
-  },
-  {
-    "id": "zeletovo-spomen-kuca-u-kojoj-je-1919",
-    "naselje": {
-      "lat": 43.0365,
-      "lng": 21.749
-    },
-    "mesto": "Zeletovo",
-    "naziv": "Rodna kuća Stanimira Veljkovića Zeleta",
-    "posveta": [
-      "Q16380587"
-    ],
-    "vrsta": "spomen-kuca",
-    "drzava": "Serbia",
-    "ocena": 2,
     "prednost": 8
   },
   {
@@ -22558,8 +22464,8 @@
   {
     "id": "puhare-spomenik-palim-borcima-srpske-proleterske-b",
     "naselje": {
-      "lat": 43.5003,
-      "lng": 18.2145
+      "lat": 44.7339,
+      "lng": 19.1693
     },
     "mesto": "Puhare",
     "naziv": "Spomenik palim borcima srpske proleterske brigade",
@@ -25142,22 +25048,6 @@
     "prednost": 8
   },
   {
-    "id": "gornja-dragotinja-bista-zarka-zgonjanina",
-    "naselje": {
-      "lat": 45.0421,
-      "lng": 16.6219
-    },
-    "mesto": "Gornja Dragotinja",
-    "naziv": "Žarko Zgonjanin",
-    "godina": "1985-1986",
-    "autor": "Stipe Sikirica",
-    "posveta": "Žarko Zgonjanin",
-    "vrsta": "bista",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 3,
-    "prednost": 8
-  },
-  {
     "id": "miljakovci-bista-mila-vucinovica",
     "naselje": {
       "lat": 44.9232,
@@ -25623,22 +25513,6 @@
     "prednost": 8
   },
   {
-    "id": "blace-bista-trajka-jovanovica-josifa",
-    "naselje": {
-      "lat": 43.2955,
-      "lng": 21.2866
-    },
-    "mesto": "Blace",
-    "naziv": "Trajko Jovanović Josif",
-    "godina": "1971",
-    "autor": "Dušan Nikolić",
-    "posveta": "Trajko Jovanović-Josif",
-    "vrsta": "bista",
-    "drzava": "Serbia",
-    "ocena": 3,
-    "prednost": 8
-  },
-  {
     "id": "svrljig-bista-stavrije-milanovica",
     "naselje": {
       "lat": 43.414,
@@ -26050,48 +25924,6 @@
     "drzava": "Croatia",
     "ocena": 5,
     "prednost": 24
-  },
-  {
-    "id": "zarube-kuca-radivoja-jovanovica-bradonje",
-    "naselje": {
-      "lat": 44.2134,
-      "lng": 19.93
-    },
-    "mesto": "Zarube",
-    "naziv": "Kuća narodnog heroja Radivoja Jovanovića Bradonje",
-    "vrsta": "spomen-kuca",
-    "drzava": "Serbia",
-    "ocena": 2,
-    "prednost": 8
-  },
-  {
-    "id": "toponica-kuca-jovana-mitica-djordja",
-    "naselje": {
-      "lat": 43.2188,
-      "lng": 22.2049
-    },
-    "mesto": "Toponica",
-    "naziv": "Kuća narodnog heroja Jovana Mitića Đorđa",
-    "posveta": [
-      "Q31183732"
-    ],
-    "vrsta": "spomen-kuca",
-    "drzava": "Serbia",
-    "ocena": 2,
-    "prednost": 8
-  },
-  {
-    "id": "gorno-vranovci-sediste-na-ck",
-    "naselje": {
-      "lat": 41.6811,
-      "lng": 21.5557
-    },
-    "mesto": "Горно Врановци",
-    "naziv": "Куќа во која било седиштето на Централниот комитет",
-    "vrsta": "spomen-kuca",
-    "drzava": "Macedonia",
-    "ocena": 2,
-    "prednost": 8
   },
   {
     "id": "oriovcic-spomenik-nob-u",
@@ -26571,23 +26403,6 @@
     "drzava": "Croatia",
     "ocena": 5,
     "prednost": 24
-  },
-  {
-    "id": "dol-hvar-spomenik-palim-borcima",
-    "naselje": {
-      "lat": 43.1688,
-      "lng": 16.6156
-    },
-    "mesto": "Dol",
-    "polozaj": "Ostrvo Hvar",
-    "naziv": "Spomenik palim borcima",
-    "nazivEn": "Monument to Fallen Fighters",
-    "godina": "1985",
-    "autor": "Radoslav Duhović",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "ocena": 6,
-    "prednost": 88
   },
   {
     "id": "vlasina-stojkoviceva-bista-mirka-jovanovica",
@@ -27156,5 +26971,139 @@
     "drzava": "Serbia",
     "ocena": 4,
     "prednost": 73
+  },
+  {
+    "id": "lepavina-spomen-kosturnica",
+    "mesto": "Lepavina",
+    "naziv": "Spomen-kosturnica palih boraca",
+    "nazivEn": "Memorial Ossuary of Fallen Fighters",
+    "stanje": "ostecen",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 46.0977,
+      "lng": 16.6779
+    },
+    "ocena": 1,
+    "prednost": 0
+  },
+  {
+    "id": "strmen-spomenik-palim-borcima-i-zrtvama",
+    "mesto": "Strmen",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "nazivEn": "Monument to Fallen Fighters and Victims of Fascism",
+    "opis": {
+      "sh": "Posvećeno poginulim borcima (33) i civilnim žrtvama (270).",
+      "en": "Dedicated to 33 fallen fighters and 270 civilian victims."
+    },
+    "godina": "1962",
+    "stanje": "ostecen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.353,
+      "lng": 16.6987
+    },
+    "ocena": 3,
+    "prednost": 9
+  },
+  {
+    "id": "hajtic-spomenik-palim-borcima-i-zrtvama",
+    "mesto": "Hajtić",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "nazivEn": "Monument to Fallen Fighters and Victims of Fascism",
+    "opis": {
+      "sh": "Posvećeno palim borcima (46) i civilnim žrtvama (60). Spomen-ploče su uništene.",
+      "en": "Dedicated to 46 fallen fighters and 60 civilian victims. The plaques were destroyed."
+    },
+    "stanje": "ostecen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.2691,
+      "lng": 16.0864
+    },
+    "ocena": 3,
+    "prednost": 9
+  },
+  {
+    "id": "bodegraj-spomenik-palim-borcima-i-zrtvama",
+    "mesto": "Bodegraj",
+    "polozaj": "Ispred Društvenog doma",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "nazivEn": "Monument to Fallen Fighters and Victims of Fascism",
+    "opis": {
+      "sh": "Broj palih boraca i civilnih žrtava kojima je posvećen je 105. Petokraka je oštećena.",
+      "en": "Dedicated to 105 fallen fighters and civilian victims. The red star is damaged."
+    },
+    "godina": "1963",
+    "stanje": "ostecen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.2659,
+      "lng": 17.1832
+    },
+    "ocena": 4,
+    "prednost": 73
+  },
+  {
+    "id": "filipovac-spomenik-palim-borcima-i-zrtvama",
+    "mesto": "Filipovac",
+    "polozaj": "Kod Vatrogasnog doma",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "nazivEn": "Monument to Fallen Fighters and Victims of Fascism",
+    "opis": {
+      "sh": "Posvećeno palim borcima i civilnim žrtvama, ukupno osmoro. Petokraka je zamenjena grbom.",
+      "en": "Dedicated to eight fallen fighters and civilian victims. The red star was replaced by a coat of arms."
+    },
+    "stanje": "ostecen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.4207,
+      "lng": 17.1713
+    },
+    "ocena": 4,
+    "prednost": 73
+  },
+  {
+    "id": "mosor-cikotina-ladja-partizanska-baza",
+    "mesto": "Mosor (Cikotina Lađa)",
+    "naziv": "Spomenik partizanskoj bazi",
+    "nazivEn": "Partisan Base Memorial",
+    "opis": {
+      "sh": "Obeležava partizansku bazu na raskršću glavnih partizanskih puteva. Na njemu su stihovi Jureta Kaštelana, a petokraka je 1990. zamenjena grbom.",
+      "en": "Marks a Partisan base at the junction of the main Partisan routes. It bears verses by Jure Kaštelan; the star was replaced by a coat of arms in 1990."
+    },
+    "godina": "1987",
+    "stanje": "ostecen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 43.533,
+      "lng": 16.7448
+    },
+    "ocena": 3,
+    "prednost": 9
+  },
+  {
+    "id": "kalinovac-spomen-kosturnica",
+    "mesto": "Kalinovac (Đurđevac)",
+    "naziv": "Spomen-kosturnica palih boraca",
+    "nazivEn": "Memorial Ossuary of Fallen Fighters",
+    "opis": {
+      "sh": "Zajednička grobnica palih boraca. Petokraka je skinuta posle 1990.",
+      "en": "A common grave of fallen fighters. Its star was removed after 1990."
+    },
+    "stanje": "ostecen",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 46.0333,
+      "lng": 17.1167
+    },
+    "ocena": 2,
+    "prednost": 1
   }
 ]

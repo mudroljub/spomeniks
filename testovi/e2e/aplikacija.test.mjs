@@ -514,6 +514,62 @@ test('važan spomenik uz još važniji vidi se od zuma 10, a dodir ne pomera iko
   assert.deepEqual(stanje.posle, stanje.pre)
 })
 
+test('izabran deo celine pojavi se pored nje, a zatečene ikonice ostaju na svom mestu', async () => {
+  const izaberiDelove = () => izvrsi(`Promise.all([import('./src/klase/mapa.js'), import('./src/utils/ikonice.js')]).then(([{mapa}, {senka}]) => {
+    const sve = document.querySelector('polje-pretraga').filtrirano.map(({marker}) => marker)
+    const okviri = () => {
+      const ivice = mapa.getPane('mapPane').getBoundingClientRect()
+      return new Map(sve.filter(m => m.oznakaNaMapi?.getElement()).map(m => {
+        const {left, top, width, height} = (m.oznakaNaMapi.getElement().querySelector('img') ?? m.oznakaNaMapi.getElement()).getBoundingClientRect()
+        const razmera = m.razmeraNa(mapa.getZoom())
+        return [m, {levo: left - ivice.left + senka.levo * razmera, gore: top - ivice.top,
+          desno: left - ivice.left + width - senka.desno * razmera, dole: top - ivice.top + height - senka.dole * razmera}]
+      }))
+    }
+    const greske = []
+    let novih = 0
+    ;['koprivnica-spomen-podrucje-danica', 'beograd-aleja-narodnih-heroja'].forEach(id => {
+      const celina = sve.find(m => m.spomen.id === id)
+      for (let zum = 10; zum < 15; zum++) sve.filter(m => m.spomen.celina === id).forEach(deo => {
+        mapa.fire('izbor', {marker: null})
+        mapa.setView(celina.dajPoziciju(), zum, {animate: false})
+        const pre = okviri()
+        mapa.fire('izbor', {marker: deo})
+        const posle = okviri()
+        const izabran = posle.get(deo)
+        const opis = zum + ' ' + deo.spomen.id
+        if (!izabran) return greske.push(opis + ' se ne vidi')
+        pre.forEach((a, m) => {
+          const b = posle.get(m)
+          if (m !== deo && (!b || Math.abs(a.levo - b.levo) > 1 || Math.abs(a.gore - b.gore) > 1)) greske.push(opis + ' pomera ' + m.spomen.id)
+        })
+        if (pre.has(deo)) return
+        novih++
+        if (id === 'koprivnica-spomen-podrucje-danica' && zum === 11) {
+          const uz = posle.get(celina)
+          const razmak = Math.max(izabran.levo - uz.desno, uz.levo - izabran.desno, izabran.gore - uz.dole, uz.gore - izabran.dole)
+          if (razmak > 6) greske.push(opis + ' daleko ' + razmak)
+        }
+        posle.forEach((b, m) => {
+          if (m !== deo && izabran.desno - 2 > b.levo && izabran.levo + 2 < b.desno && izabran.dole - 2 > b.gore && izabran.gore + 2 < b.dole) greske.push(opis + ' preko ' + m.spomen.id)
+        })
+      })
+    })
+    mapa.fire('izbor', {marker: null})
+    return {greske, novih}
+  })`)
+  await otvori()
+  const telefon = await izaberiDelove()
+  assert.ok(telefon.novih > 0)
+  assert.deepEqual(telefon.greske, [])
+  try {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: 1, mobile: false})
+    assert.deepEqual((await izaberiDelove()).greske, [])
+  } finally {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
+  }
+})
+
 test('spomenik koji se jednom pojavi ne nestaje kad se mapa približi', async () => {
   await otvori()
   const nestali = await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
@@ -1349,17 +1405,24 @@ test('približne lokacije ne prekrivaju precizni spomenik u istom mestu', async 
   await otvori(`#${id}`)
   await sacekaj(`document.querySelector('detalji-spomenika').marker?.spomen.id === '${id}'`, 'izabran precizan spomenik')
   for (const zum of [10, 11, 12, 13, 14, 15, 16]) {
-    const rezultat = await izvrsi(`import('./src/klase/mapa.js').then(({mapa, zumSvih}) => {
+    const rezultat = await izvrsi(`Promise.all([import('./src/klase/mapa.js'), import('./src/utils/ikonice.js')]).then(([{mapa, zumSvih}, {senka}]) => {
       const marker = document.querySelector('detalji-spomenika').marker
       mapa.setView(marker.dajPoziciju(), ${zum}, {animate: false})
-      const tacni = marker.element.getElement().getBoundingClientRect()
-      const priblizni = [...document.querySelectorAll('.priblizna-lokacija')]
+      // senke smeju da se dodirnu, a znakovi ne
+      const znak = m => {
+        const {left, top, right, bottom} = m.element.getElement().getBoundingClientRect()
+        const razmera = m.razmeraNa(${zum})
+        return {left: left + senka.levo * razmera, top, right: right - senka.desno * razmera, bottom: bottom - senka.dole * razmera}
+      }
+      const tacni = znak(marker)
+      const priblizni = document.querySelector('polje-pretraga').filtrirano.map(s => s.marker)
+        .filter(m => m.oznakaNaMapi?.getElement()?.matches('.priblizna-lokacija'))
       return {
         broj: priblizni.length,
         sviVidljivi: mapa.getZoom() >= zumSvih,
-        preklapanja: priblizni.filter(el => {
-          const r = el.getBoundingClientRect(), oznaka = el.querySelector('.oznaka-priblizno').getBoundingClientRect()
-          return r.left < tacni.right && r.right > tacni.left && r.top < tacni.bottom && Math.max(r.bottom, oznaka.bottom) > tacni.top
+        preklapanja: priblizni.filter(m => {
+          const r = znak(m), oznaka = m.element.getElement().querySelector('.oznaka-priblizno').getBoundingClientRect()
+          return r.left < tacni.right - 1 && r.right - 1 > tacni.left && r.top < tacni.bottom && Math.max(r.bottom, oznaka.bottom) > tacni.top
         }).length,
       }
     })`)

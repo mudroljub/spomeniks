@@ -33,6 +33,3 @@ MOBILNA APLIKACIJA
   2. uključiti rad bez interneta (korak „Pred objavljivanje“) i u opis na Play-u dodati „Works offline once loaded“
   3. Dashboard → Apply for production, upitnik o testiranju, pregled
 - objaviti crveni logo na sajtu i uključiti ga u sledeće Android izdanje. [Beleška o logotipu](docs/ANDROID_APLIKACIJA.md#početni-ekran)
-
-SPOMENIČKE CELINE
-- razdvojiti zbirne zapise na pojedinačne spomenike ([spisak celina](data/provere/zbirni-zapisi.md))

@@ -1,6 +1,6 @@
 import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
-from red import BELESKE, EVIDENCIJA_IZVORA, SLUCAJEVI, STATUSI
+from red import BELESKE, EVIDENCIJA_IZVORA, PO_MESTU, STATUSI
 from bodovanje import oceni
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, ucitaj_arhivu, ucitaj_mapu, vidljivi_na_pocetku
 sys.stdout.reconfigure(encoding='utf-8')
@@ -68,6 +68,10 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     # izuzetak sprečava lažnu prijavu duplikata, ne potvrđuje tačku drugog obeležja.
     ('ljubljana-spodnja-siska', 'ljubljana-spomenik-padlim-gojencem-uciteljskega-dom'),
     # Potvrđene celine i njihovi delovi: lociranje.json#vazniji-deset-2026-11-09.
+    # zasebna obeležja na istom mestu, odluke.json#slucajevi-tura-4-2026-12-29
+    ('uzice-national-museum', 'uzice-spomenik-radnicima-fabrike-oruzja-mitric'),
+    ('uzice-spomenik-poginulima-u-fabrici-oruzja', 'uzice-spomenik-radnicima-fabrike-oruzja-mitric'),
+    ('boljanici-spomenik-palim-borcima', 'boljanici-bista-jakuba-kubura'),
     # Preseljena Parovićeva statua nije centralni spomenik groblja; plato bisti
     # je navigaciono sidro šireg kompleksa Slana Banja, ne njegov duplikat.
     ('nevesinje', 'nevesinje-spomenik-blagoju-parovicu'),
@@ -214,6 +218,10 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # brdo Karan, odluke.json#slike-bih-lokalni-sajtovi-2026-12-29
+    ('karan-brdo-spomenik-karanskog-bataljona', 'gornja-dragotinja-bista-ivice-marusica-ratka', 'gornja-dragotinja-bista-zarka-zgonjanina'),
+    # Ub, Trg oslobođenja (odluke.json#preciznost-delova-celina-2026-12-29).
+    ('ub', 'ub-biste-rajka-mihailovica-i-milana-munjasa', 'ub-bista-rajka-mihailovica', 'ub-bista-milana-munjasa'),
     # biste u istom parku kao spomenik, odluke.json#biste-priblizne-slike-2026-12-28
     ['poljna-bista-petra-djorica', 'poljna-bista-dusana-stanojevica', 'poljna-bista-branka-brkica', 'poljna-bista-radise-stanojevica', 'poljna-spomenik-palim-borcima-i-zrtvama-fasisticko'],
     ('dupljaja-bista-dejana-brankova', 'dupljaja-spomenik-nob'),
@@ -278,6 +286,10 @@ CELINE_NA_ISTOM_MESTU = [
     ('cecava-spomen-ploca-palim-borcima', 'donja-cecava-bista-mire-jotanovic', 'donja-cecava-bista-zivojina-preradovica'),
     ('gradisce-spomen-ploca-palim-borcima-i-zrtvama-fasi', 'gradisce-spomen-ploca-viii-krajiskoj-narodnooslobo'),
     ('podgorica-bista-mitra-bakica', 'podgorica-bista-mose-pijade'),
+    # pet bista u parku pored spomenika, odluke.json#knoki-parkovi-delovi-2026-12-29
+    ('kolasin-spomenik-palim-borcima', 'kolasin-bista-spasoja-dragovica', 'kolasin-bista-veljka-vlahovica', 'kolasin-bista-vukmana-kruscica', 'kolasin-bista-janka-cirovica', 'kolasin-bista-milutina-lakicevica'),
+    # rodna kuća i statua u njenom dvorištu, odluke.json#lociranje-deset-2026-12-29
+    ('slavonski-brod-brodski-varos-rodna-kuca-djure-djak', 'slavonski-brod-brodski-varos-djuro-djakovic'),
     # stela i bista, odluke.json#slike-commons-naslovi-2026-12-28
     ('prilep-carsija-bista-na-dusko-naumoski', 'prilep-korzo-padnati-borci'),
     # ture lociranja, odluke.json#bliski-parovi-pregled-2026-12-26
@@ -784,10 +796,10 @@ for put in sorted(f for f in os.listdir('data/provere') if f.endswith('.json')):
         if fajl == put:
             for i in podaci.get(kljuc, {}).get('predmeti', {}):
                 if i not in svi_ids: greske['beleška za red.py bez predmeta'].append((kljuc, i))
-    if put == os.path.basename(SLUCAJEVI):
+    if put in map(os.path.basename, PO_MESTU.values()):
         for x in podaci:
             for i in x.get('ids', ()):
-                if i not in svi_ids: greske['slučaj bez predmeta'].append((x['mesta'][0], i))
+                if i not in svi_ids: greske['slučaj ili upozorenje bez predmeta'].append((x['mesta'][0], i))
     for o in pokazivaci(podaci):
         if 'radniIndeks' in o:
             greske['izvestaj: redni broj umesto radniId'].append((put, o['radniIndeks']))

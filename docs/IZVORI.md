@@ -29,7 +29,7 @@ Ustanove koje nisu pretražene: `python -I alati/red.py izvori --trazi "ustanove
 
 ## Preuzete datoteke
 
-Preuzete knjige, registri i odgovori sajtova nisu deo projekta: služe tokom rada, u privremenom folderu. Zato se iz izvora odmah prenosi sve što daje (natpis, slika, autor, godina, adresa), a dokaz je javni link sa stranom ili nazivom kartona, nikad putanja na disku. Obrađeni prepisi knjiga su u `data/knjige/`.
+Preuzete knjige, registri i odgovori sajtova nisu deo projekta: služe tokom rada, u privremenom folderu. Zato se iz izvora odmah prenosi sve što daje (natpis, slika, autor, godina, adresa), a dokaz je javni link sa stranom ili nazivom kartona, nikad putanja na disku. Obrađeni prepisi knjiga su u `data/knjige/`: knjiga koja je često potrebna i važna za projekat čuva se tu i kao PDF (korisnik, 2026-12-29), pod istim imenom kao prepis; sa sajta ih izostavlja [`_config.yml`](../_config.yml). GitHub ne prima fajl veći od 100 MB; za veće knjige ostaju prepis i javni link.
 
 ## Fotografije
 

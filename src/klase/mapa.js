@@ -124,7 +124,8 @@ let delaAutora = null
 
 const ukloni = marker => marker.slojevi.forEach(s => sloj.removeLayer(s))
 
-const uvekVidljiv = marker => marker === izabran || stanice.has(marker.spomen.id) || Boolean(dajOznaku(marker.spomen.id))
+const stalnoVidljiv = marker => stanice.has(marker.spomen.id) || Boolean(dajOznaku(marker.spomen.id))
+const uvekVidljiv = marker => marker === izabran || stalnoVidljiv(marker)
 
 const razmakOdCeline = 40 // oko širine ikonice; bliži spomenik bi na ekranu stajao preko svoje celine
 
@@ -151,12 +152,18 @@ const rasporediPoCelinama = markeri => {
 
 const podCelinom = (marker, zum) => !uPretrazi && zum < (zumoviOdvajanja.get(marker) ?? 0) && !uvekVidljiv(marker)
 
-const vidljiv = (marker, zum) => !podCelinom(marker, zum) && (uPretrazi || zum >= marker.najmanjiZum || uvekVidljiv(marker))
+/** Izabran spomenik celine ne istiskuje druge: njegovo mesto već pokazuje ikonica celine, pa se on crta pored nje. */
+const imaPrvenstvo = marker => stalnoVidljiv(marker) || (marker === izabran && !zumoviOdvajanja.has(marker))
+
+const imaSvojeMesto = (marker, zum) => imaPrvenstvo(marker) || uPretrazi
+  || (zum >= marker.najmanjiZum && zum >= (zumoviOdvajanja.get(marker) ?? 0))
+
+const vidljiv = (marker, zum) => marker === izabran || imaSvojeMesto(marker, zum)
 
 const najviseRasirenih = 30 // toliko rezultata pretrage stane na ekran telefona bez proređivanja
 
 const ispredSvih = Number.MAX_SAFE_INTEGER
-const prednost = marker => uvekVidljiv(marker) ? ispredSvih : marker.prioritet
+const prednost = marker => imaPrvenstvo(marker) ? ispredSvih : marker.prioritet
 
 // među jednako važnima odlučuje id, da redosled bude stalan
 const poVaznosti = (a, b) => prednost(b) - prednost(a) || (a.spomen.id < b.spomen.id ? -1 : 1)
@@ -209,7 +216,7 @@ const bezMesta = (kandidati, zum, pomaci = new Map()) => {
     const pomeren = pomak.some(Boolean)
     if (pomeren) pomaci.set(marker, pomak)
     else zauzeto.dodaj(okvir)
-    return !pomeren && !uvekVidljiv(marker)
+    return !pomeren && !imaPrvenstvo(marker)
   }))
 }
 
@@ -220,7 +227,7 @@ const bezMesta = (kandidati, zum, pomaci = new Map()) => {
 const zadrzani = (skriveni, kandidati, zum) => {
   const ostaju = new Set()
   for (let raniji = zum - 1; raniji >= mapa.getMinZoom() && ostaju.size < skriveni.size; raniji--) {
-    const tadasnji = kandidati.filter(marker => vidljiv(marker, raniji))
+    const tadasnji = kandidati.filter(marker => imaSvojeMesto(marker, raniji))
     const tadaSkriveni = bezMesta(tadasnji, raniji)
     tadasnji.forEach(marker => skriveni.has(marker) && !tadaSkriveni.has(marker) && ostaju.add(marker))
   }
@@ -253,6 +260,13 @@ const skloniPriblizne = (naEkranu, sklanjaSe, zum, pomaciTacnih, rasireno, okvir
   naEkranu.filter(sklanjaSe)
     .forEach(marker => pomaci.set(marker, raspored.pomeri(okvirRasporeda(marker.okvirNaEkranu(zum, rasireno)))))
   return pomaci
+}
+
+/** Izabran spomenik celine staje tik uz zatečene ikonice, pa se njihove senke ne računaju. */
+const pomakUzOstale = (marker, ostali, zum, pomaci) => {
+  const raspored = new Raspored()
+  ostali.forEach(drugi => raspored.dodaj(pomeren(drugi.okvirZnaka(zum), pomaci.get(drugi))))
+  return raspored.pomeri(marker.okvirZnaka(zum), undefined, 4)
 }
 
 const popuniPrikaz = (vidljivi, uKadru, uOkolini, zum, sviPriblizni, pomaci) => {
@@ -300,7 +314,7 @@ const osvezi = () => {
   const rasireno = uPretrazi && naEkranu.length <= najviseRasirenih
   const proredi = !delaAutora && !rasireno && zum < zumSvih
   const sviPriblizni = !proredi || zum >= zumPribliznih
-  const mesta = proredi ? naEkranu : []
+  const mesta = proredi ? naEkranu.filter(marker => imaSvojeMesto(marker, zum)) : []
   const kandidati = sviPriblizni ? mesta.filter(marker => !jePriblizan(marker)) : mesta
   const pomaciVaznih = new Map()
   const skriveni = bezMesta(kandidati, zum, pomaciVaznih)
@@ -310,11 +324,16 @@ const osvezi = () => {
   })
   prethodnoDopunjeni.forEach(marker => vraceni.add(marker))
   vraceni.forEach(marker => skriveni.delete(marker))
+  const izabranBezMesta = proredi && naEkranu.includes(izabran) && (skriveni.delete(izabran) || !imaSvojeMesto(izabran, zum)) ? izabran : null
   skriveni.forEach(ukloni)
-  const vidljivi = [...naEkranu.filter(marker => !skriveni.has(marker)), ...prethodnoDopunjeni]
+  const vidljivi = [...naEkranu.filter(marker => !skriveni.has(marker) && marker !== izabranBezMesta), ...prethodnoDopunjeni]
   const pomaciTacnih = proredi ? pomaciVaznih : razmakniTacne(vidljivi.filter(marker => !jePriblizan(marker)), zum, rasireno)
   const sklanjaSe = marker => (sviPriblizni && jePriblizan(marker)) || ((!sviPriblizni || popunjavaSe || smeDaSePomeri(marker, zum)) && vraceni.has(marker))
   const pomaci = skloniPriblizne(vidljivi, sklanjaSe, zum, pomaciTacnih, rasireno, popunjavaSe ? potrebnoMesto : undefined)
+  if (izabranBezMesta) { // poslednji traži mesto, da se ostale ikonice ne pomere
+    pomaci.set(izabranBezMesta, pomakUzOstale(izabranBezMesta, vidljivi, zum, pomaci))
+    vidljivi.push(izabranBezMesta)
+  }
   if (popunjavaSe) {
     popuniPrikaz(vidljivi, marker => kadar.contains(marker.dajPoziciju()), uOkolini, zum, sviPriblizni, pomaci)
     zadrzanaDopuna = new Set(vidljivi)

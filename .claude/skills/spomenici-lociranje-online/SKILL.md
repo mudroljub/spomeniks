@@ -53,7 +53,7 @@ Spomenik se retko opisuje sam; o njemu piše ono čemu je posvećen. Redom:
   - Red pretraga: OSM zbirno, kućni broj preko Nominatima, pa Google mape. Očekuj da Google reši oko petine preostalih, uglavnom u gradovima i većim selima.
   - Odbaci pogodak kad mesto ima više škola a opis ne daje ime, kad opis kaže „stara zgrada“ i kad je pogodak u drugom delu grada (Zamet i Drenova u Rijeci). „Škola sa njegovim imenom“ prihvati samo ako današnje ime odgovara; škole su često preimenovane.
   - Zvanični spisak osnovnih škola Srbije preuzima se jednim zahtevom (`POST https://opendata.mpn.gov.rs/srv/Oo/PodaciOLOPJSON?whereC=id_ustanove%3E0`, polja `nazivLokacije`, `ulica`, `mesto`). Nema koordinate, a seoska odeljenja vodi na adresi matične škole: koristi ga da potvrdiš koja škola postoji i kako se zove, i za adresu matične škole.
-- Pre spajanja po istom mestu i godini pretraži oba ID-ja u `data/provere/slucajevi.json` i `lociranje.json`: par je možda već ispitan i razdvojen.
+- Pre spajanja po istom mestu i godini pretraži oba ID-ja u `data/provere/slucajevi.json`, `upozorenja.json` i `lociranje.json`: par je možda već ispitan i razdvojen.
 - Svaki trag, i neuspeh sa razlogom, upiši u `data/provere/odluke.json`, da se sledeći put ne ponavlja.
 
 ## Prinos

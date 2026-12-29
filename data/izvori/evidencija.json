@@ -3850,8 +3850,8 @@
     "status": "delimično",
     "prioritet": 2,
     "prinos": "dobar za biste: fotografije, položaj i dokaz da bista još stoji",
-    "obradjeno": "28.12.2026: svi članci sa korenom „бист“ i kategorija „Споменици“ (656 članaka), upoređeni sa spomenicima bez slike; pregledane galerije 20 članaka.",
-    "ostaje": "Članci koji pominju spomenik ili heroja bez reči „bista“; bolja slika za zaječarsku bistu Dobrivoja Radosavljevića, bistu Alekse Dejovića u Sevojnu i bistu Miloja Zakića u „Trajalu“.",
+    "obradjeno": "28.12.2026: svi članci sa korenom „бист“ i kategorija „Споменици“ (656 članaka), upoređeni sa spomenicima bez slike; pregledane galerije 20 članaka. 29.12.2026: svi članci sa rečju „споменик“ (2.256) ukršteni sa spomenicima u Srbiji bez slike; pregledano 23 članka, tri nove slike.",
+    "ostaje": "Bolja slika za zaječarsku bistu Dobrivoja Radosavljevića, bistu Alekse Dejovića u Sevojnu i bistu Miloja Zakića u „Trajalu“.",
     "prviKorak": "`/wp-json/wp/v2/posts?search=споменик&per_page=100`, pa ukrstiti sa zapisima bez slike.",
     "napomena": "Galerije nisu u API-ju: čitaju se iz strane članka.",
     "linkovi": [
@@ -3861,7 +3861,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#boracke-organizacije-2026-12-28"
+      "odluke.json#boracke-organizacije-2026-12-28",
+      "odluke.json#slike-registar-i-subnor-2026-12-29"
     ]
   },
   {
@@ -3892,7 +3893,7 @@
     "grupa": "Commons i fotografije",
     "naziv": "Flickr: Partisanski Spomenici/Partisan Memorials, album Knöki tries again",
     "status": "zatvoreno",
-    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo. 29.12.2026: i članovi celina bez slike upoređeni upitom po mestu; četiri nove slike.",
+    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo. 29.12.2026: i članovi celina bez slike upoređeni upitom po mestu; četiri nove slike. Zatim su pregledane sve slike 19 parkova sa malo delova, radi delova koje nismo imali; upisano 13 novih ili vraćenih zapisa.",
     "ostaje": "Ne ponavljati. Vratiti se samo zbog novih snimaka ili tačke za spomen-česmu u Praštalima.",
     "linkovi": [
       {
@@ -3907,7 +3908,8 @@
       "odluke.json#flickr-knoki-prve-slike-2026-12-28",
       "odluke.json#flickr-knoki-veci-gradovi-2026-12-28",
       "odluke.json#flickr-knoki-zatvaranje-albuma-2026-12-28",
-      "odluke.json#flickr-knoki-clanovi-celina-2026-12-29"
+      "odluke.json#flickr-knoki-clanovi-celina-2026-12-29",
+      "odluke.json#knoki-parkovi-delovi-2026-12-29"
     ]
   },
   {
@@ -4012,6 +4014,87 @@
     ],
     "dokazi": [
       "odluke.json#slike-bista-banja-luka-2026-12-29"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Topohvar (topohvar.at): spomenici ostrva Hvar",
+    "status": "zatvoreno",
+    "prinos": "visok za Hvar: fotografija, tačka, natpis, godina i autor za svaki spomenik",
+    "obradjeno": "29.12.2026: preko API-ja (wp-json, pages?search=) pročitane sve strane spomenika i spomen-ploča; upisane slike, tačke i natpisi.",
+    "ostaje": "Fotografije za Zastražišće i Sućuraj, gde su naše sa Google mapa.",
+    "linkovi": [
+      {
+        "naziv": "Topohvar",
+        "url": "https://www.topohvar.at/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#slike-hvar-topohvar-2026-12-29"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Lokalni sajtovi u BiH (derventskilist.net, kozarski.com, gradprijedor.com, srbac-rs.com i drugi)",
+    "status": "delimično",
+    "prinos": "dobar za Derventu i Prijedor: slike sa komemoracija; za Srbac već imamo bolje",
+    "obradjeno": "29.12.2026: članci o spomenicima sa 12 sajtova (i gradprnjavor.com, krajina.ba, tip.ba, nkp.ba, opstina-novigrad.com, opstinalopare.com, srebrenik.ba, lukavac.ba) ukršteni sa spomenicima u BiH bez slike; pregledano oko 200 snimaka.",
+    "ostaje": "Lopare (slike samo na stranama članaka) i Omarska, bista Miloša Mamića spreda. mojagradiska.com, ebrcko.net i ugljevik.info odbijaju zahteve.",
+    "linkovi": [
+      "https://derventskilist.net/",
+      "https://kozarski.com/",
+      "https://www.gradprijedor.com/"
+    ],
+    "dokazi": [
+      "odluke.json#slike-bih-lokalni-sajtovi-2026-12-29"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "LPBR Prnjavor (lpbr-prnjavor.info)",
+    "status": "zatvoreno",
+    "prinos": "dobar: slike spomenika NOR po selima opštine Prnjavor",
+    "obradjeno": "29.12.2026: 33 strane mesnih zajednica pregledane jednim zahtevom; slike za 12 naših spomenika.",
+    "ostaje": "Hrvaćani i Štrpci-Grnčara: samo sličice od 150 px. Čorle, Kremna i Lužani: slike prikazuju spomenike VRS.",
+    "linkovi": [
+      "https://lpbr-prnjavor.info/spomenici/"
+    ],
+    "dokazi": [
+      "odluke.json#slike-vazniji-i-prnjavor-2026-12-29"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Srpski spomenici (srpskispomenici.rs)",
+    "status": "zatvoreno",
+    "prinos": "dobar za kuće narodnih heroja u Srbiji: fotografija iz zvaničnog registra, tačka i opis",
+    "obradjeno": "29.12.2026: spisak svih strana (oko 2.900) ukršten sa zapisima bez slike; otvorene kuće heroja, partizanske baze i štamparije.",
+    "ostaje": "Kuća Tomislava Boškovića u Radoinji (srušena, gruba tačka) nije dodata.",
+    "linkovi": [
+      {
+        "naziv": "Srpski spomenici",
+        "url": "https://srpskispomenici.rs/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#slike-registar-i-subnor-2026-12-29"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "DERLA: digitalna baza spomenika žrtvama nacizma u Austriji",
+    "status": "delimično",
+    "prinos": "fotografije CC BY-NC 4.0, natpisi i opisi za Korušku",
+    "obradjeno": "29.12.2026: pročitane dve strane (Unteraichwald i Žrelec); upisana slika za Unteraichwald.",
+    "ostaje": "Ostali spomenici koruških Slovenaca i partizana u bazi.",
+    "linkovi": [
+      {
+        "naziv": "DERLA",
+        "url": "https://gams.uni-graz.at/derla"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#slike-hvar-topohvar-2026-12-29"
     ]
   }
 ]

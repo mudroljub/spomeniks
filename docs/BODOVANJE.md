@@ -52,7 +52,7 @@ Kad nema mesta za sve ikonice, manje važan spomenik čeka veći zum. Od zuma 10
 
 Spomenik sa poljem `celina` izdaleka predstavlja ikonica celine, sa brojem spomenika koje zamenjuje. Celina na mapi preuzima zum i redosled svog najvažnijeg spomenika, pa se vidi odakle bi se video i on; ocena u podacima ostaje njena.
 
-Spomenik može da dobije svoju ikonicu čim je na ekranu bar 40 piksela od celine, ako to dozvoljavaju njegova ocena i mesto na mapi, a najkasnije na zumu 15. Mali park se tako otvara na zumu 15, a veliki, poput Šumarica, od zuma 13. Izabran ili označen spomenik, stanica ture i rezultat pretrage vide se uvek, a spomenici celine koju filter isključi prikazuju se kao i ostali.
+Spomenik može da dobije svoju ikonicu čim je na ekranu bar 40 piksela od celine, ako to dozvoljavaju njegova ocena i mesto na mapi, a najkasnije na zumu 15. Mali park se tako otvara na zumu 15, a veliki, poput Šumarica, od zuma 13. Izabran ili označen spomenik, stanica ture i rezultat pretrage vide se uvek, a spomenici celine koju filter isključi prikazuju se kao i ostali. Kad se izabere spomenik celine koji dotle nije imao ikonicu, ona se pojavi pored celine, a zatečene ikonice ostaju na mestu.
 
 Na primer, očuvana bista na tačnom mestu sa slikom i godinom dobija 1 + 5 = 6 i vidi se od zuma 11. Oštećen spomenik sa stranom na Spomenik Database, na tačnom mestu, sa slikom i opisom, dobija 7 + 5 = 12 i vidi se od zuma 8.
 

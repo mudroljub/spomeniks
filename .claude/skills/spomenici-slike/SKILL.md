@@ -32,12 +32,15 @@ Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](referenc
 | **Partizanstvo** | najviše slika posle Commons-a, za Sloveniju i Hrvatsku, CC BY 4.0; [galerija preko API-ja](../spomenici-zetva/references/pretrage-i-fotografije.md#partizanstvo-zbirni-sloj-pa-pojedinačni-opis) |
 | **Flickr** | malo slika, ali spomenika kojih drugde nema, posebno sa ostrva i iz manjih mesta |
 | **Partisan Memorials Wiki** | BiH; za biste kreni od strane grada, koja imenuje svaku bistu i vodi na objave sa slikom; slike autora Knoken često su i na Flickr-u, pod imenom Knöki, sa licencom; uz [proveru porekla slike](../spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-preuzimanje-i-uparivanje) |
+| **Topohvar** (topohvar.at) | svi spomenici i ploče ostrva Hvar, uz tačku, natpis, godinu i autora; strane daje `wp-json/wp/v2/pages?search=Spomenik&per_page=100`; bez licence, 400 px |
+| **Srpski spomenici** (srpskispomenici.rs) | kuće narodnih heroja, baze i štamparije u Srbiji, sa fotografijom zvaničnog registra; spisak daje `sitemap.xml`; neke tačke su približne; bez licence, 400 px |
+| **DERLA** (gams.uni-graz.at) | spomenici žrtvama nacizma u Austriji, za Korušku; CC BY-NC 4.0 |
 | **Komoot** | parkovi i mesta uz planinarske staze, uz opis, godinu i autora dela; slike svih posetilaca sa imenom autora daje `https://api.komoot.de/v007/highlights/<id>/images/`; bez slobodne licence, 400 px |
 | **Spomeniki blog**, **spomenicinob.info**, blogovi na Blogspot-u, Wikiloc | bez slobodne licence, 400 px |
-| **Lokalni i stručni sajtovi** | subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH) |
+| **Lokalni i stručni sajtovi** | lpbr-prnjavor.info (spomenici NOR po selima opštine Prnjavor), derventskilist.net, kozarski.com i gradprijedor.com (WordPress vesti sa komemoracija, za Derventu i Prijedor), subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH), krug.rs (Kraljevo i okolina), zrenjaninheritage.com (Zrenjanin) |
 | **Stare knjige i katalozi** | spomenici kojih na mreži nema i izgled pre rušenja |
 
-Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Commons-u i Flickr-u.
+Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Commons-u i Flickr-u. Bez tog filtera, uz mesto i ime spomenika, dobro nalazi slike u lokalnim vestima i na sajtovima zavoda, a ne troši zahteve ka izvorima: slika se bira među sličicama, pa se otvara samo strana izabrane.
 
 Na WordPress sajtovima (subnor.org.rs, lokalne vesti) umanjena slika ima veličinu u imenu (`dulene-1-113x150.jpg`); bez tog dodatka (`dulene-1.jpg`) obično je original, na kome se čita i natpis. Pregledaj i starije članke o istom mestu, jer svake godine imaju druge slike. Ceo sajt se ne preuzima: `/wp-json/wp/v2/posts?search=<koren reči>&per_page=100` vraća samo članke sa pogotkom (za SUBNOR ćirilicom, „бист“), koji se ukrste sa spomenicima bez slike, a galerija se čita iz strane članka. Pre upisa slike uporedi je sa slikama susednih zapisa istog mesta.
 
@@ -93,10 +96,11 @@ Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-
 
 - `trazi` čita Flickr-ovu pretragu sa filterom slobodnih licenci, bez naloga i ključa. Korisno: `antifašistički spomenik`, `spomenik palim borcima`, `partisan memorial <ostrvo ili oblast>`, `spomenik ww2 yugoslavia`.
 - `grupa 907256@N24` lista grupu posvećenu partizanskim spomenicima, bez obzira na licencu.
-- **Autor pre mesta.** Kad slika odgovara, pregledaj sve spomenike istog autora (`autor <ime iz adrese>`): ko snima jednu oblast, ima i one kojih drugde nema, često sa natpisom, vajarom i godinom. Upiti „<mesto> spomenik“ skoro uvek vraćaju nulu. Pregledani profili su u evidenciji izvora.
+- **Autor pre mesta.** Kad slika odgovara, pregledaj sve spomenike istog autora (`autor <ime iz adrese>`): ko snima jednu oblast, ima i one kojih drugde nema, često sa natpisom, vajarom i godinom. Upiti „<mesto> spomenik“ skoro uvek vraćaju nulu. Pregledani profili su u evidenciji izvora. Kad celina već ima sliku sa Flickr-a, a delovi nemaju, prvo otvori autorove slike istog mesta (`https://www.flickr.com/search/?text=<mesto>&user_id=<NSID>`): isti obilazak obično pokriva i biste i sporedne delove.
 - Naslove i opise za sve licence, bez pregledača, daje strana `https://www.flickr.com/search/?text=<upit>&page=<n>`, a za jednog autora uz `&user_id=<NSID>`: u HTML-u je `modelExport` sa po 25 slika. Između strana pauza 2 s. Tačka i datum snimka su u HTML-u strane fotografije (`latitude`, `dateTaken`).
 - Za već poznate ID-jeve ne otvaraj strane: `https://www.flickr.com/services/oembed/?format=json&url=<strana fotografije>` jednim lakim zahtevom, bez ključa, daje naslov, autora, licencu i sliku širine 1024 px. Datum i tačku daje samo `foto`.
 - Naziv mesta u naslovu ume da bude pogrešan ili tuđ (`Mazera` je Mareza, `Perucice` su Pečurice, `Polaca` je naš Kijevo). Pre novog zapisa pretraži bazu po okolini i po natpisu, ne samo po imenu.
+- Nula pogodaka za park ponovi sa imenom šire oblasti ili planine: snimci Mrakovice su pod „Kozara“.
 - Za fotografiju bez slobodne licence važi [izuzetak za Flickr](references/pravila-za-fotografije.md#izbor-i-upis).
 
 ## Stare knjige

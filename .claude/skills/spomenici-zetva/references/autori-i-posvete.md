@@ -1,6 +1,6 @@
 # Dopuna: autori, godine, opisi i posvete
 
-Postupci dopune postojećih zapisa. Otvorena pitanja i izuzetke za mesto ili autora ispisuje `python -I alati/red.py slucajevi --trazi <mesto ili reč>`, a ranije prolaze `python -I alati/red.py izvori --trazi "prolazi dopune"`. Format zapisa i osnovna pravila posveta ostaju u glavnom skilu i standardu.
+Postupci dopune postojećih zapisa. Otvorena pitanja za mesto ili autora ispisuje `python -I alati/red.py slucajevi --trazi <mesto ili reč>`, izuzetke isto sa `upozorenja`, a ranije prolaze `python -I alati/red.py izvori --trazi "prolazi dopune"`. Format zapisa i osnovna pravila posveta ostaju u glavnom skilu i standardu.
 
 ## Red za dopunu
 

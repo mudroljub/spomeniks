@@ -21,7 +21,7 @@ test('oznake koje se samo dodiruju ivicom se ne preklapaju', () => {
   assert.ok(!r.slobodno(okvir(39, 0)))
 })
 
-test('kada nema mesta u krugu od 96 px, oznaka ostaje na svom mestu', () => {
+test('kada nigde u blizini nema mesta, oznaka ostaje na svom mestu', () => {
   const r = new Raspored()
   r.dodaj({levo: -500, gore: -500, desno: 500, dole: 500})
   assert.deepEqual(r.pomeri(okvir(0, 0)), [0, 0])

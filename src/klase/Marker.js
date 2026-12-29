@@ -185,16 +185,28 @@ export default class Marker {
     if (sloj !== this.element.options.zIndexOffset) this.element.setZIndexOffset(sloj)
   }
 
-  okvirNaEkranu(zum, rasireno = false) {
+  /** Sam znak, bez senke i razmaka oko nje. */
+  okvirZnaka(zum, rasireno = false) {
     const razmera = this.razmeraNa(zum, rasireno)
     const {x, y} = mapa.project(this.dajPoziciju(), zum)
     const [dx, dy] = this.pomakNa(zum, rasireno).map(p => p * razmera)
     const sirina = this.izgled.sirina * razmera
     return {
-      levo: x + dx - sirina / 2 - senka.levo * razmera - 4,
-      desno: x + dx + sirina / 2 + senka.desno * razmera + 4,
-      gore: y + dy - this.izgled.visina * razmera - 4,
-      dole: y + dy + Math.max(senka.dole * razmera, this.spomen.priblizno ? 14 : 0) + 4,
+      levo: x + dx - sirina / 2,
+      desno: x + dx + sirina / 2,
+      gore: y + dy - this.izgled.visina * razmera,
+      dole: y + dy,
+    }
+  }
+
+  okvirNaEkranu(zum, rasireno = false) {
+    const razmera = this.razmeraNa(zum, rasireno)
+    const {levo, desno, gore, dole} = this.okvirZnaka(zum, rasireno)
+    return {
+      levo: levo - senka.levo * razmera - 4,
+      desno: desno + senka.desno * razmera + 4,
+      gore: gore - 4,
+      dole: dole + Math.max(senka.dole * razmera, this.spomen.priblizno ? 14 : 0) + 4,
     }
   }
 
