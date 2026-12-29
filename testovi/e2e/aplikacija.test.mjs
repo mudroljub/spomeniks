@@ -1203,11 +1203,11 @@ test('dugmad u prozoru spomenika staju u jedan red i na najužem telefonu', asyn
   }
 })
 
-test('spomenik dodat u rutu daje Google link', async () => {
+test('spomenik dodat u rutu dobija link za navigaciju', async () => {
   await otvori('#banja-luka-maslesa')
   await sacekaj("document.querySelector('detalji-spomenika').shadowRoot.querySelector('#ruta')", 'dugme za rutu')
   await izvrsi("document.querySelector('detalji-spomenika').shadowRoot.querySelector('#ruta').click()")
-  const link = await sacekaj("[...document.querySelectorAll('*')].find(e => e.shadowRoot?.querySelector('#google'))?.shadowRoot.querySelector('#google').href", 'Google link')
+  const link = await sacekaj("document.querySelector('planer-rute').shadowRoot.querySelector('#stanice .navigacija')?.href", 'link za navigaciju do stanice')
   assert.match(link, /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=\d/)
 })
 
@@ -1337,7 +1337,7 @@ test('gradska tura Niša se približava uz sve stanice na vidljivom delu mape', 
   assert.ok(provera.every(Boolean))
 })
 
-test('svaka stanica ima direktnu navigaciju nezavisnu od cele ture', async () => {
+test('gotova tura nudi navigaciju samo do pojedinačnih stanica', async () => {
   await otvori()
   const ruta = "document.querySelector('planer-rute').shadowRoot"
   await izvrsi(`${ruta}.querySelector('#dugme').click();${ruta}.querySelector('[data-kartica="ture"]').click()`)
@@ -1349,6 +1349,7 @@ test('svaka stanica ima direktnu navigaciju nezavisnu od cele ture', async () =>
   const linkovi = await izvrsi(`[...${ruta}.querySelectorAll('#stanice .navigacija')].map(a => ({href:a.href, label:a.getAttribute('aria-label'),target:a.target}))`)
   assert.ok(linkovi.length > 3)
   assert.equal(linkovi.length, podaci.length)
+  assert.equal(await izvrsi(`[...${ruta}.querySelectorAll('#planer a[href]')].filter(a => a.hostname === 'www.google.com').length`), linkovi.length)
   linkovi.forEach((link, i) => {
     const url = new URL(link.href)
     assert.equal(url.searchParams.get('destination'), `${podaci[i].koordinate.lat},${podaci[i].koordinate.lng}`)

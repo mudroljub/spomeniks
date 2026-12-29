@@ -193,11 +193,6 @@ const tekstovi = {
   },
   redosled: {sh: 'Optimizuj redosled', en: 'Optimize order'},
   ukloniRutu: {sh: 'Ukloni turu', en: 'Remove tour'},
-  googleMape: {sh: 'Otvori u Google mapama', en: 'Open in Google Maps'},
-  ogranicenje: {
-    sh: n => `Google mape primaju samo prvih ${n} stanica.`,
-    en: n => `Google Maps accepts only the first ${n} stops.`,
-  },
   opisIstaknutih: {sh: 'Remek-dela jugoslovenskog brutalizma', en: 'Masterpieces of Yugoslav brutalism'},
   stanice: {
     sh: n => `${n} ${malo(n) ? 'stanice' : 'stanica'}`,

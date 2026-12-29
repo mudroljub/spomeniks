@@ -10,7 +10,6 @@ import {razresiVrste} from '../utils/vaznost.js'
 import {ucitajIzSkladista, sacuvajUSkladiste} from '../utils/skladiste.js'
 import IzborVrsta from './IzborVrsta.js'
 
-const najviseZaGoogle = 10
 const najmanjeStanica = 3
 const grupeSpiska = ['Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Montenegro', 'Serbia', 'Vojvodina', 'Kosovo', 'Macedonia']
 const siroko = matchMedia('(min-width: 600px)')
@@ -240,31 +239,7 @@ style.textContent = `
     padding: 16px;
   }
 
-  footer {
-    background: #fffdf8;
-    border-top: 1px solid #ddd;
-    bottom: 0;
-    padding: 12px 16px calc(12px + var(--dno));
-    position: sticky;
-  }
-
-  .glavna {
-    background: var(--boja);
-    border-radius: 20px;
-    box-sizing: border-box;
-    color: #fff;
-    display: block;
-    padding: 10px 14px;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .napomena {
-    color: #666;
-    font-size: 14px;
-    margin: 8px 0 0;
-  }
-
+  #planer,
   #ture {
     padding-bottom: var(--dno);
   }
@@ -297,13 +272,6 @@ style.textContent = `
     min-width: 0;
   }
 `
-
-const googleUrl = spomenici => {
-  const stanice = spomenici.slice(0, najviseZaGoogle).map(({koordinate: {lat, lng}}) => `${lat},${lng}`)
-  const parametri = new URLSearchParams({api: '1', destination: stanice.pop()})
-  if (stanice.length) parametri.set('waypoints', stanice.join('|'))
-  return `https://www.google.com/maps/dir/?${parametri}`
-}
 
 const najkraciRedosled = (polaziste, tacke) => {
   const tacka = i => i < 0 ? polaziste : tacke[i]
@@ -384,10 +352,6 @@ export default class Ruta extends HTMLElement {
         </p>
         <h2 id="naslov-rute"><span id="ime-rute"></span> <a id="wiki-rute" class="vise" target="_blank" rel="noopener" hidden>${t('vise')} ›</a></h2>
         <ol id="stanice"></ol>
-        <footer>
-          <a id="google" target="_blank" class="glavna">${t('googleMape')}</a>
-          <p class="napomena" id="ogranicenje"></p>
-        </footer>
       </div>
       <div id="ture" role="tabpanel">
         <div id="spisak-tura"></div>
@@ -524,11 +488,6 @@ export default class Ruta extends HTMLElement {
     stanice.forEach(({marker}, i) => this.brojevi.addLayer(praviBroj(marker, i + 1)))
 
     this.lista.replaceChildren(...stanice.map((stavka, i) => this.praviRed(stavka, i, stanice.length)))
-    const google = /** @type {HTMLAnchorElement} */ (this.panel.querySelector('#google'))
-    google.href = googleUrl(stanice.map(({spomenik}) => spomenik))
-    const ogranicenje = this.panel.querySelector('#ogranicenje')
-    ogranicenje.hidden = stanice.length <= najviseZaGoogle
-    ogranicenje.textContent = t('ogranicenje', najviseZaGoogle)
     this.panel.querySelector('#prazna').hidden = stanice.length > 0
     this.panel.querySelector('#prazna').innerHTML = t(dajTuruId() ? 'praznaAutomatskaTura' : 'praznaRuta')
     this.panel.querySelector('#ime-rute').textContent = prevedi(naziv)
@@ -540,7 +499,6 @@ export default class Ruta extends HTMLElement {
     else wiki.removeAttribute('href')
     this.panel.querySelector('#nazad').hidden = !naziv
     this.panel.querySelector('.alati').hidden = !naziv && !stanice.length
-    this.panel.querySelector('footer').hidden = !stanice.length
     this.panel.querySelector('#redosled').hidden = stanice.length < 3 || Boolean(naziv)
   }
 

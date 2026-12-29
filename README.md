@@ -36,4 +36,4 @@ MOBILNA APLIKACIJA
 
 SPOMENIČKE CELINE
 - razdvojiti zbirne zapise na pojedinačne spomenike ([spisak celina](data/provere/zbirni-zapisi.md))
-- detaljno obraditi spomen-parkove, najvažnije prvo ([postupak](.claude/skills/spomenici-zetva/references/spomen-park.md))
+- detaljno obraditi spomen-parkove, jedan po jedan ([plan](docs/SPOMEN_PARKOVI.md))

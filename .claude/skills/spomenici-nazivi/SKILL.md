@@ -26,6 +26,7 @@ Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borci
 
 ## Oblici
 
+- **Naziv pokriva ceo predmet** (korisnik, 2026-12-29): zapis sa više istovrsnih stvari nosi njihov zajednički pojam, a pojedinačne idu u opis i natpis. Primer: dve parole na Sremskom frontu su „Ratne parole“, a ne „Svi na front, sve za front“.
 - **Opšti naziv**: „Spomenik NOB“; makedonski „Споменик на НОБ“.
 - **Skraćenice**: NOB se nikad ne menja („palim borcima NOB“, „poginulima u NOB“; odluka korisnika 2026-10-18); ostale muškog roda menjaju se sa crticom (NOR-u, SKOJ-a, AVNOJ-u); ženski rod se ne menja (KPJ, KPH, NOV, NOVJ: „članovima KPJ“, „borcima NOV“).
 - **Bista** (korisnik, 2026-12-28): samo ime u nominativu, bez „Bista“, „Doprsni kip“, „Биста на“ i „narodni heroj“, jer vrsta piše iznad naziva u prozoru, a u pretrazi se kuca samo ime: „Ivo Lola Ribar“, „Dr Mladen Stojanović“, „Jože Kovačič“, „Васил Антевски – Дрен“. Isto važi kad je zapis vrste `bista`, a izvor ga zove „Spomenik X“.
