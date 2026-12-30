@@ -92,14 +92,20 @@ Postupak agenta za dopunu:
 - **Pre izveštaja „nema dovoljno podataka“, i pre odluke da zapis ide sa mape, prvo traži na mreži** (korisnik, 2026-10-18; 2026-10-20): članak na Vikipediji, vesti, sajt opštine ili muzeja, Google mape, OSM i Commons. Korisniku se javlja nalaz, ili tek posle te pretrage šta je traženo i nije nađeno, uz linkove pregledanih izvora.
 - **Izvor koji ima tačke odmah se meri i preuzima zbirno** (korisnik, 2026-10-18): kad izvor da tačnu tačku makar jednom spomeniku, odmah proveri koliko je velik (npr. MediaWiki `meta=siteinfo&siprop=statistics`) i da li se može preuzeti ceo (API, izvoz, sloj mape). Ne koristi ga samo za mesto zbog kog je nađen. Tako je Partisan Memorials Wiki (xiwl.com, oko 8.300 članaka sa tačkama, uglavnom BiH) ostao neiskorišćen posle žetve za Danilovgrad.
 - **Komentari sa Twittera (X) imaju prednost** (korisnik, 2026-10-18): to su zapažanja i fotografije ljudi sa terena. Njihov podatak (mesto, stanje, autor, godina, fotografija) ima prednost nad starijim katalogom ili bazom; tvit se čita preko `https://cdn.syndication.twimg.com/tweet-result?id=<id>&token=a`, a fotografija ide uz potpis „Ime (@nalog), X“.
+- **Google mesto sa puno ocena je dokaz tačne lokacije** (korisnik, 2026-12-30): mnogo putnika je tamo zaista stiglo. Ima prednost nad tačkom iz OSM-a, wikija i kataloga, pa se igla stavlja na njega. Kad druga tačka pokazuje drugi deo iste celine, taj deo se navodi u opisu, sa udaljenošću i smerom, a Google se ne proglašava netačnim. Pre upisa samo proveri da je to isti spomenik.
 - **Google link od korisnika:**
   - `alati/proveri.py` iz linka čita ime, koordinate i id (heksadecimalni CID posle `0x…:0x`) i nalazi najbliže naše spomenike;
   - `alati/upisi_cid.py` i `alati/dodaj_google.py` upisuju podatke.
   - Kratak link `maps.app.goo.gl` se otvara sa `curl -s -o /dev/null -w "%{redirect_url}"`. Proveri da li link vodi na traženi spomenik: zna da pokazuje na drugi.
+- **Google mape po oblasti** (korisnik, 2026-12-30): za više spomenika odjednom `node alati/google_mesta.mjs oblasti <broj> --ocena 5`, pa `pregled`; ne otvara se mesto po mesto. Pročitano ostaje u `data/provere/google-mesta.json` i tamo se gleda pre svakog novog otvaranja.
+  - Siguran par traži isto ime, ili opšti naziv sa izričitim pomenom NOB-a do 25 m. Ostalo odlučuje fotografija, uporedo sa našom, a natpis se čita uvećan.
+  - Naša tačka ostaje, osim kad je približna ili kad mesto sa puno ocena pokazuje drugde.
+  - Google bez prijave daje samo glavnu fotografiju. Kad zatraži proveru, staje se do naloga korisnika.
+  - Čuven spomenik koji spisak ne da traži se jednom, po imenu. Sitni se povezuju samo usput, jer prolaz donosi uglavnom linkove.
 - **Google mape bez linka:** samo preko Chrome-a bez prozora (CDP), jer bez pregledača pretraga nema rezultata.
   - `maps?cid=<id>` otvara mesto, a `maps/search/<naziv, mesto>` pretragu;
   - kad pretraga vodi pravo na `/maps/place/`, koordinate su posle `!3d` i `!4d`;
-  - fotografije se sa Google mapa **ne preuzimaju** ([pravilo](../spomenici-slike/references/pravila-za-fotografije.md#google-mape)); mesto služi samo za tačku, naziv i id;
+  - fotografija sa Google mapa preuzima se samo uz ime autora i za spomenik bez slike ([pravilo](../spomenici-slike/references/pravila-za-fotografije.md#google-mape));
   - istoimena mesta su česta (Trg mladih u Ćićevcu i u drugom mestu), pa proveri koordinate;
   - NOB spomenik koji pretraga usput vrati, a nemamo ga, dodaje se odmah (korisnik, 2026-10-18), i kad nije onaj koji se traži; ostali pogoci iz pretrage proveravaju se protiv približnih zapisa u istom selu.
 - **Commons i Flickr:** traženje i upis slika su u [skilu za slobodne slike](../spomenici-slike/SKILL.md); [kada GPS slike potvrđuje mesto](../spomenici-slike/references/pravila-za-fotografije.md#tačka-sa-fotografije).
@@ -134,13 +140,15 @@ Izvori, alatke, izbor slike, licence i potpis su u [skilu za slobodne slike](../
 
 ## Posvete
 
+- Prvo pitaj [mrežu znanja](references/autori-i-posvete.md#mreža-znanja): `python -I alati/znanje.py <ime>` daje oznaku, datume, članke, veze i naše spomenike bez interneta.
 - Spomeniku posvećenom događaju, logoru, bici ili ličnosti upisuje se Q-id u `posveta`, a stavka u `data/posvete.json`:
   - `naziv.sh` je naslov sh članka;
   - `naziv.en` je engleski naziv sa Wikidate, kad se razlikuje;
   - `wiki` i `wikiEn` su linkovi;
   - `ratniDogadjaj: true` dobija samo događaj koji ima svoje vreme i mesto, a ne i logor ili stratište, jer takva posveta nosi [bod](../../../docs/BODOVANJE.md#posveta).
 - Bez odgovarajućeg članka u isto polje `posveta` upiši kratak tekst o tome kome je spomenik posvećen, prema potvrđenom opisu ili natpisu. Tekst je običan string, bez HTML-a i bez novog unosa u `posvete.json`; povezane posvete ostaju spisak Q-id oznaka. Ne mešaj opis i Q-id oznake u istom spisku.
-- Stavka iz `posvete.json` koju više nijedan spomenik ne koristi kao povezanu posvetu briše se iz tog spiska.
+- Posle nove stavke pokreni `python -I alati/znanje.py dopuni`, da uđe i u mrežu znanja; bez toga pada integritet.
+- Stavka iz `posvete.json` koju više nijedan spomenik ne koristi kao povezanu posvetu briše se iz tog spiska, a u mreži znanja ostaje: `python -I alati/znanje.py dopuni Q…`.
 - Opšte posvete („palim borcima“, Drugi svetski rat) se ne upisuju.
 
 ## Obuhvat u praksi

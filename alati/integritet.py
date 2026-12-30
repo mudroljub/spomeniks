@@ -3,6 +3,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je po
 from red import BELESKE, EVIDENCIJA_IZVORA, PO_MESTU, STATUSI
 from bodovanje import PRAG_CUVENIH, oceni, ucitaj_znake
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, ucitaj_arhivu, ucitaj_mapu, vidljivi_na_pocetku
+from znanje import ZNANJE, neispravno, ucitaj
 sys.stdout.reconfigure(encoding='utf-8')
 cuveni, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
 d = cuveni + ostali
@@ -251,6 +252,14 @@ CELINE_NA_ISTOM_MESTU = [
     ('lezimir-spomenik-4-ceti-fruskogorskog-partizansk', 'lezimir-spomenik-6-istocnobosanskoj-brigadi'),
     # dva dela istog parka, odluke.json#lociranje-statue-spomenici-preostali-2026-12-28
     ('zaton-memorijalni-zid-palim-borcima-i-zrtvama-fasi', 'zaton-spomenik-borcima-narodne-revolucije-i-zrtvam'),
+    # zasebni kipovi i biste iz slovenačkog spiska, odluke.json#slovenacki-spisak-dopune-i-novi-2026-12-30
+    ('idrija', 'idrija-bista-alesa-beblerja'),
+    ('zaga', 'zaga-kip-partizana'),
+    ('nova-gorica-bebler', 'nova-gorica-bista-jozeta-vilfana'),
+    ('moravce-klanjsek', 'moravce-bista-milana-janezica'),
+    ('nova-vas-monumento-ai-caduti-della-resistenza-spom', 'doberdob-bista-prezihovega-voranca'),
+    ('nova-gorica-doprsni-kip-mileta-spacapana', 'nova-gorica-bista-jozeta-vilfana'),
+    ('koper-bista-danila-petrinje', 'koper-biste-ukmarja-kluna-in-renclja'),
     # zasebni spomenici u istoj zgradi, dvorištu ili parku, odluke.json#bliski-parovi-pregled-2026-12-28
     ('foca', 'foca-spomen-ploca-boravku-josipa-broza-tita-i-vrho', 'musem-of-old-herzegovina'),
     ('dragaljevac-donji-spomen-ploca-ustanku', 'dragaljevac-donji-spomenik-27-palih-boraca'),
@@ -554,6 +563,9 @@ CELINE_NA_ISTOM_MESTU = [
     ('razljevo-spomen-ploca-palim-borcima', 'razljevo-spomen-ploca-vi-istocnobosanskoj-brigadi'),
     # Spomenik usred malog groblja, odluke.json#flickr-knoki-prve-slike-2026-12-28
     ('dobrljin-partizansko-groblje', 'dobrljin-spomenik-palim-borcima-i-zrtvama-fasistic'),
+    # Različita obeležja u istom centru sela, odluke.json#studija-bor-2026-12-30
+    ('gornjane-spomenik-palim-borcima-nob-a', 'gornjane-spomen-cesma-2'),
+    ('krivelj-spomen-cesma', 'krivelj-bista-dragoljuba-simonovica-dragija'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 # spomenik ili bista koji stoje uz niz bista, a nisu deo te celine
@@ -659,6 +671,7 @@ for s in d:
 for q, p in posvete.items():
     if not isinstance(p, dict) or not prevod_u_redu(p.get('naziv')): greske['posveta: naziv nije {sh, en}'].append(q)
     elif p.get('ratniDogadjaj', True) is not True: greske['posveta: ratniDogadjaj nije true'].append(q)
+greske['mreza znanja'] += neispravno(ucitaj(ZNANJE), posvete)
 # registar umesto fotografije koje nema salje jednobojnu sliku; WebP od 400 px sa bilo kakvim sadrzajem je veci od 1 KB
 for folder in ('slike/spomenici', 'slike/bez-lokacije', 'slike/poredjenje'):
     greske['prazna slika'] += [f'{folder}/{f.name}' for f in os.scandir(folder) if f.name.endswith('.webp') and f.stat().st_size < 1000]

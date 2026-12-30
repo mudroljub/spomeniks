@@ -1,117 +1,89 @@
-# Prelazak na slobodne slike
+# Što više slobodnih slika
 
-Zamena slika nepoznatog porekla i slika sa tuđim žigom slobodnim fotografijama.
+Potpuna pokrivenost slobodnim slikama je ideal kome težimo, a ne uslov: 100% nije realno (korisnik, 2026-12-29). Posao je gotov kad su poznati izvori iscrpljeni, prvo za važnije spomenike.
 
 **Stanje:** 📋 čeka · 🔄 u toku · ✅ gotovo · ⛔ blokirano
 
 | # | ID | Korak | Stanje |
 |---|---|---|---|
-| 1 | [S-01](#s-01) | Imgur kao izvor | ✅ |
-| 2 | [S-02](#s-02) | Ukloniti nađene slike sa žigom | ✅ |
-| 3 | [S-03](#s-03) | Alatke da vide Imgur slike kao slike za zamenu | ✅ |
-| 4 | [S-04](#s-04) | Zamene za uklonjene slike | 🔄 |
-| 5 | [S-05](#s-05) | Zamene za Imgur slike | ✅ |
-| 6 | [S-06](#s-06) | Pregled ostalih slika bez licence na žig | ⛔ čeka O-1 |
+| 1 | [S-03](#s-03) | Čuveni i važni bez slike ili sa neslobodnom slikom | 🔄 |
+| 2 | [S-01](#s-01) | Skupno uparivanje već poznatih slobodnih slika | ⛔ |
+| 3 | [S-04](#s-04) | Obeležja, biste, groblja i česme | 📋 |
+| 4 | [S-02](#s-02) | Zamena loših slobodnih slika čuvenih spomenika | 📋 |
 
-| # | ID | Odluka korisnika | Predlog | Razlog |
-|---|---|---|---|---|
-| 1 | O-1 | Pregledati na žig i ostale slike bez slobodne licence | da, posle S-04 | Na žig su pregledane samo slike sa starim potpisom „Wikimedia Commons“; ostalih je oko 3.000. |
+## Pravila
 
-## Obim
+- **Prioritet fotografija** (korisnik, 2026-12-30) ide ovim redom
+  1. Spomenici bez slike.
+  2. Spomenici sa slikom bez potvrđene slobodne licence.
+  3. Spomenici sa slobodnom slikom lošeg kvaliteta.
+  U svakoj grupi prvo idu čuveni, pa važni, pa ostali. Za prve dve grupe koristi `python -I alati/red.py slike`. Usput se uzima ono što izađe iz istog upita.
+- **Slobodna slika** je ona sa CC licencom, CC0 ili u javnom dobru, potvrđenom na strani same fotografije. Slike sa oznakom NC ili ND računaju se u pokrivenost, ali ih potpuno slobodna zamenjuje kad se usput nađe.
+- **Sve neslobodne slike su privremene** (korisnik, 2026-12-29), jednako sa Flickr-a, Imgura i drugih sajtova: uzimaju se samo za spomenik bez slike, kad potraga za slobodnom ne uspe, po [pravilu za neslobodne slike](../.claude/skills/spomenici-slike/references/pravila-za-fotografije.md#izbor-i-upis). Ostaju dok se ne nađe slobodna i nikad se ne menjaju drugom neslobodnom, ni boljom. Bez zamene se uklanja samo slika sa zaštićenim žigom, po pravilu za žig na istom mestu.
+- **Commons je zatvoren do novog naloga korisnika:** 2026-12-30 je dva puta odbio zahtev (429), drugi put već posle 18 sličica, pa mu se ne šalje ništa, ni sličice. Kad ga korisnik ponovo otvori, tura je najviše desetak sličica dnevno i traje do prvog odbijanja; dozvoljeni su pojedinačni fajlovi i čitanje spiskova kategorija (naziv, opis, autor i licenca, bez slika). Samo kroz `alati/slobodne_slike.py`, sa njenim pauzama, po [veštini za slobodne slike](../.claude/skills/spomenici-slike/SKILL.md), bez novih skripti i ručnih upita.
+- **Zahtevi se štede** (korisnik, 2026-12-29): kategorija se čita jednom, u isti sačuvan skup, a preuzimaju se samo sličice izglednih kandidata i nikad dvaput. Ono čega nema u kategorijama, i sve sa Flickr-a, traži se preko Google-a kao posrednika, pa se alatka poziva samo za nađene fajlove.
+- **Google mape nisu deo ovog plana:** privremene fotografije posetilaca uzima [prolaz kroz Google mape](../.claude/skills/spomenici-zetva/SKILL.md), zajedno sa linkom i lokacijom, da se isto mesto ne otvara dva puta. Ovaj plan traži samo slobodne slike koje će ih zameniti.
+- Upisi idu pod bravom, po [AGENTS.md](../AGENTS.md#upis-zajedničkih-podataka); posle svakog se rade provere navedene tamo.
+- Spiskovi i brojevi se čitaju iz podataka i alata, ne prepisuju se ovde. Završen korak se briše; kad su svi gotovi, brišu se ovaj dokument i njegova stavka u README-u.
 
-- **Ulazi:** slike sa potpisom „Imgur“ i slike sa tuđim žigom ili potpisom na samoj fotografiji.
-- **Ne ulazi:** zamena Google slika i slika sa blogova, iz knjiga i sa lokalnih sajtova. Za njih i dalje važe [pravila za fotografije](../.claude/skills/spomenici-slike/references/pravila-za-fotografije.md), osim ako S-06 na njima nađe žig.
-- **Slobodna slika** je ona sa CC licencom, CC0 ili u javnom dobru, potvrđenom na strani same fotografije.
-- **Flickr i bez slobodne licence** (korisnik, 2026-12-29): kad slobodne slike nema, uzima se fotografija sa Flickr-a, sa autorom i linkom, po [pravilu za Flickr](../.claude/skills/spomenici-slike/references/pravila-za-fotografije.md#izbor-i-upis).
-- **Commons je dozvoljen za ovaj plan** (korisnik, 2026-12-29), ali samo po [veštini za slobodne slike](../.claude/skills/spomenici-slike/SKILL.md): isključivo kroz `alati/slobodne_slike.py`, sa njenim pauzama, bez novih skripti i ručnih upita. Na prvi odgovor 429 rad ka Commons-u staje i javlja se korisniku; ponovo se počinje samo na njegov nalog.
-- **Zahtevi se štede** (korisnik, 2026-12-29): i na Commons-u i na Flickr-u slika se prvo traži preko Google-a, kao posrednika. Alatka se zatim poziva samo za nađene fajlove, radi autora, licence i preuzimanja, i nikad dvaput za isti fajl. Kategorija se čita samo kad je Google nađe i kad je posvećena baš tom spomeniku; šire kategorije se ne obilaze.
+## Postupak za svaki spomenik
 
-## Kako se radi
+Važi za S-02, S-03 i S-04.
 
-- Korake redom radi jedan agent. Sledeći korak počinje na korisnikov nalog.
-- Korak je gotov kad je ispunjeno „Gotovo kad“. Tada se menja stanje u tabeli; spiskovi i brojevi se ne prepisuju ovde, nego se čitaju iz podataka i alata.
-- Upisi idu pod bravom, po [AGENTS.md](../AGENTS.md#upis-zajedničkih-podataka). Preuzimanje i obrada slika završavaju se pre zaključavanja.
-- Posle svakog upisa: `python -I -B alati/integritet.py`, `node testovi/pokreni.mjs` i `git diff --check`.
-- Procene trajanja nema: zavisi od pauza prema spoljnim sajtovima i od toga koliko zamena postoji.
-- Kad su svi koraci gotovi, brišu se ovaj dokument i njegova stavka u README-u.
-
-## Koraci
-
-Kod je proveren na komitu `100a51cb`.
-
-<a id="s-01"></a>
-
-### S-01 · Imgur kao izvor
-
-- **Urađeno:** nedokazan potpis „Wikimedia Commons“, ili prazan, zamenjen je potpisom „Imgur“ i proverenim linkom. Spisak i stari potpisi su u `data/provere/odluke.json`, odluka `imgur-izvor-fotografija-2026-12-29`.
-
-<a id="s-02"></a>
-
-### S-02 · Ukloniti nađene slike sa žigom
-
-- **Spisak:** `ids` iz odluke `pogresan-potpis-commons-2026-12-29`, bez `vrbas` (slobodna licenca) i `drca-vrhnika` (nema žiga), uz `kumrovec` i `podgorica-mausoleum-partisans` (odsečen tuđi potpis). Ukupno 22.
-- **Šta:**
-  1. U jednoj bravi iz svakog zapisa ukloniti `slika`, `slikaOdnos`, `slikaPotpis` i `slikaIzvor`, a stare vrednosti upisati u `pre` nove odluke `uklonjene-slike-sa-zigom`. Zapis kome se potpis u međuvremenu promenio preskočiti i ponovo pogledati.
-  2. Posle upisa obrisati `slike/spomenici/<id>.webp` i `slike/male/<id>.webp`.
-  3. U pravila za fotografije, odeljak „Izbor i upis“, dodati: slika sa tuđim žigom se ne objavljuje, ni kad je žig isečen, a spomenik do zamene ostaje bez slike.
-- **Izuzetak:** šest slika iz odluke `vracene-slike-sa-potpisom-autora-2026-12-29` vraćeno je po nalogu korisnika, neisečeno i sa imenom autora ili sajta; slobodna slika ih zamenjuje čim se nađe.
-- **Gotovo kad:** nijedan od ostalih 16 zapisa nema uklonjenu sliku, njihova oba fajla su obrisana, `integritet.py` ne prijavljuje „slika koju niko ne koristi“, a [Kumrovec](http://localhost:8000/#kumrovec) se otvara bez slike i bez praznog okvira.
-- **Paziti:**
-  - Slika nosi jedan bod ocene (`alati/bodovanje.py:134`), pa ocene ovih spomenika padaju za jedan. `podgorica-mausoleum-partisans` i `otesevo` i dalje ostaju čuveni.
-  - Sa javnog sajta slike nestaju tek posle objave, a u istoriji projekta na GitHubu ostaju.
-
-<a id="s-03"></a>
-
-### S-03 · Alatke da vide Imgur slike kao slike za zamenu
-
-- **Zašto:** obe alatke sada preskaču spomenik koji već ima sliku, pa Imgur slike ne bi ušle u red.
-- **Šta:**
-  1. `alati/red.py`, `red_slika`: potpis „Imgur“ računati kao privremenu sliku. Izostaviti spomenik koji u `fotografije-otvoreno` ima `uslov`.
-  2. `alati/slobodne_slike.py`, `upari` (red 163): preskakati samo spomenike čija slika nije sa Imgura.
-  3. Uslov „slika sa Imgura“ napisati na jednom mestu, koje koriste obe alatke.
-- **Gotovo kad:** `python -I alati/red.py slike --broj 1000` ispisuje i Imgur slike kao „slobodna slika“ i uklonjene kao „slika“, a novi testovi u `testovi/integracija/` pokrivaju oba uslova i padaju bez izmene.
-
-<a id="s-04"></a>
-
-### S-04 · Zamene za uklonjene slike
-
-- **Šta:** za svaki spomenik iz S-02 proći izvore ovim redom i stati kod prve dobre slobodne slike:
+- **Izvori** se pregledaju ovim redom:
   1. linkovi u `data/provere/` i `data/izvori/` i ranije sačuvani skupovi slika (`skup.json` u privremenim folderima, najveći ima oko 3.200 slika sa autorom i licencom);
   2. Commons: Google pretraga po mestu i nazivu, ograničena na `commons.wikimedia.org`, pa za nađen fajl `slobodne_slike.py skupi <skup.json> --naslov "<naziv fajla>"`, ili `skupi <skup.json> "<kategorija spomenika>"`, i `pregled`;
   3. Partizanstvo (CC BY 4.0), za Sloveniju i Hrvatsku, po [postupku za galeriju](../.claude/skills/spomenici-zetva/references/pretrage-i-fotografije.md#partizanstvo-zbirni-sloj-pa-pojedinačni-opis);
   4. Flickr: Google pretraga ograničena na `flickr.com`, pa `node alati/flickr.mjs <skup.json> foto <autor>/<id>` samo za izabrane, jer bez pročitane licence upis nije moguć;
-  5. fajlovi samo na sr, sh, hr, bs, mk i sl Vikipediji, pretragom sa prefiksom `local:`.
-- **Izbor:** natpis, oblik ili tačka snimka potvrđuju da je to baš taj spomenik. Bira se najbolja slika, ne prva.
-- **Upis:** Commons i Flickr preko `slobodne_slike.py upisi`, uz tačan `ishod` u odluci; ostalo pod bravom, sa autorom, licencom i linkom na stranu fotografije.
-- **Kad je nema:** u `fotografije-otvoreno` upisati pregledane izvore i datum, a kad su pregledani svi izvori i `uslov` („nov izvor slika“), pa spomenik ispada iz reda.
-- **Gotovo kad:** svaki od 22 spomenika ima slobodnu sliku, sliku sa Flickr-a, vraćenu sliku iz S-02 ili takvu belešku.
+  5. fajlovi samo na sr, sh, hr, bs, mk i sl Vikipediji, preko Google-a; same Vikipedije su odbile zahteve, pa se ne pitaju do korisnikovog naloga.
+- **Izbor:** pregledaju se izgledni kandidati iz tekućeg izvora. Natpis, oblik ili tačka snimka potvrđuju da je to baš taj spomenik. Izabere se najbolja potvrđena slobodna slika. Na sledeći izvor prelazi se ako takve slike nema.
+- **Upis:** Commons i Flickr preko `slobodne_slike.py upisi`, uz tačan `ishod` u odluci, a za postojeću sliku i `"zameni": true`; ostalo pod bravom, sa autorom, licencom i linkom na stranu fotografije.
+- **Kad je nema:** u `fotografije-otvoreno` (`data/provere/fotografije.json`) upisati pregledane izvore i datum, a kad su pregledani svi i `uslov` („nov izvor slika“), pa spomenik ispada iz reda dok se ne pojavi nova slika.
 
-<a id="s-05"></a>
+## Koraci
 
-### S-05 · Zamene za Imgur slike
+<a id="s-01"></a>
 
-- **Redosled:** prvo čuveni spomenici, pa slike sa tragovima snimka ekrana (`gornje-caradje`, `godinje`, `brestanica`, `kupresko-polje`, `prijedor-partisan-cemetery`), pa ostale redom iz `red.py slike`.
-- **Šta:** izvori, izbor i upis su isti kao u S-04, ali se sačuvani skupovi i spisak Partizanstva uparuju sa svim spomenicima odjednom. Zatim se nazivi fajlova uzimaju iz članaka i spiskova „Списак споменика НОБ у …“ (sr) i „Popis antifašističkih spomenika …“ (hr) na Vikipediji, a podaci za njih opcijom `skupi --fajl`, po 50 u zahtevu. Isto se koriste engleski spiskovi i Commons kategorije posvećene jednom spomeniku. Preko Google-a se traže samo oni koji posle toga ostanu bez zamene.
-- **Ishod za svaku sliku:**
+### S-01 · Skupno uparivanje već poznatih slobodnih slika
 
-  | Nađeno | Upis |
-  |---|---|
-  | ista fotografija, slobodna | slika ostaje, menjaju se potpis i link |
-  | druga slobodna fotografija istog stanja | zamenjuje Imgur sliku (`"zameni": true`) |
-  | nema slobodne, ali ima na Flickr-u | zamenjuje Imgur sliku, uz potpis „Autor, Flickr“ i link |
-  | samo autor, bez slobodne licence, na drugom sajtu | „Autor, izvor“ i link; u `fotografije-otvoreno` polje `privremena` sa tim potpisom, da ostane u redu |
-  | ništa | Imgur slika ostaje |
+- **Šta ostaje:** Commons fajlovi zapisani uz spomenike u `fotografije-otvoreno` („nepregledani su …“), kad korisnik ponovo otvori Commons. Sačuvani skupovi, Partizanstvo, Flickr popis Knöki i spiskovi Commons kategorija su upareni i ne ponavljaju se; stanje je u `data/izvori/evidencija.json`.
+- **Pregled kandidata** prati prioritet fotografija iz pravila. Predmeti kojima je slika uklonjena pripadaju grupi bez slike.
+- **Gotovo kad:** svaki uparen kandidat je pogledan i upisan ili odbijen, a pregledani izvori su u `data/izvori/evidencija.json`.
 
-- **Gotovo kad:** nađene zamene su upisane, a pregledani izvori su u `data/izvori/evidencija.json`. Imgur slika sme da ostane tamo gde zamene nema (korisnik, 2026-12-29); posebna beleška za svaku nije potrebna.
+<a id="s-02"></a>
 
-<a id="s-06"></a>
+### S-02 · Zamena loših slobodnih slika čuvenih spomenika
 
-### S-06 · Pregled ostalih slika bez licence na žig
+- **Spisak** (korisnik, 2026-12-30): čuveni spomenici čija je postojeća slobodna fotografija lošeg kvaliteta. Ovaj pregled dolazi posle spomenika bez slike i spomenika sa neslobodnom slikom.
+- **Šta:** postupak iznad, sa više naziva u pretrazi (domaći, engleski, ime autora dela). Kandidat se poredi sa našom slikom uporedo; menja se samo kad je vidno bolji (ceo spomenik, svetlo, oštrina, kadar) i slobodan.
+- **Provereni izvori za pregled u S-02**
+  - **Donald Niebyl / Spomenik Database** nudi fotografije Podgarića, Petrove Gore, Ilirske Bistrice, Obadovog Brijega i Ostre u visokoj rezoluciji za članke i druge publikacije, uz potpis `Donald Niebyl/Spomenik Database`. Za prikaz na mapi proveriti obuhvat dozvole kod autora. [Press kit](https://www.spomenikdatabase.org/press-info) · [Kontakt](https://www.spomenikdatabase.org/contact-me)
+  - **Đorđe Tomić / Fotokratija** objavio je fotografije spomenika Neznanom junaku na Avali i Starog sajmišta pod licencom **CC BY-SA 4.0**. [Avala](https://commons.wikimedia.org/wiki/File:Avala,_Spomenik_Neznanom_Junaku_2023_%C2%A9.jpg) · [Staro sajmište](https://commons.wikimedia.org/wiki/File:BGD_Staro_sajmiste_spomenik_foto_Djordje_Tomic_%C2%A9.jpg)
+  - **Michael Kötter** dopušta nekomercijalnu upotrebu većine svojih fotografija uz potpis. Za fotografiju Tjentišta potvrđena je licenca **CC BY-NC-SA 2.0**. [Profil autora](https://www.flickr.com/people/cmdrcord/) · [Tjentište](https://www.flickr.com/photos/cmdrcord/15302374700)
+  - **Petar Milošević i Sándor Bordás** imaju licencirane fotografije Kamenog cveta u Jasenovcu (**CC BY-SA 4.0**) i spomenika na Petrovoj Gori (**CC BY-SA 3.0**). Milošević navodi da bi cenio obaveštenje o upotrebi van Vikipedije. [Jasenovac](https://commons.wikimedia.org/wiki/File:Logor_Jasenovac.JPG) · [Petrova Gora](https://commons.wikimedia.org/wiki/File:19.08.2010._Petrova_Gora_-_panoramio.jpg)
+- **Šta ostaje:** poređenje sa Knöki popisom je završeno (odluke `slobodne-slike-flickr-cuveni-2026-12-30` i `cuveni-uporedjeni-nasa-slika-bolja-2026-12-30`). Commons fajlovi izabrani za naše najslabije slike čuvenih zapisani su u `data/izvori/evidencija.json`, uz Commons, i čekaju da se Commons otvori.
+- **Gotovo kad:** za svaki je najbolja nađena slobodna slika upisana ili je zabeleženo da je naša bolja.
 
-- **Uslov:** odobrena O-1.
-- **Šta:** napraviti preglede po 36 slika za sve sa potpisom bez slobodne licence, uvećati sumnjive i nađene ukloniti kao u S-02, pa im tražiti zamenu kao u S-04.
-- **Trošak:** oko 85 pregleda, najskuplji korak plana po potrošnji.
-- **Gotovo kad:** svi pregledi su pogledani, a nijedna objavljena slika nema tuđi žig, osim onih koje je korisnik odobrio.
+<a id="s-03"></a>
+
+### S-03 · Čuveni i važni spomenici bez slike ili sa neslobodnom slikom
+
+- **Prvo bez slike**, pa sa neslobodnom slikom. Unutar svake grupe prvo idu čuveni, pa važni.
+- **Među poznatim slučajevima** su:
+  - bez slike, iz odluka `uklonjene-slike-sa-zigom-2026-12-29` i `pregled-slika-na-zig-2026-12-29` (Krnica, Badžula, Plavno, Han Pijesak, Rohalj baze, Rotimlja);
+  - sa poljem `privremena` u `fotografije-otvoreno`, među njima Ulcinj, Travnik, Pula, Bihać i Kaštel Kambelovac.
+- **Ture po deset** biraju se iz `red.py slike` prema prioritetu fotografija. U drugu grupu spadaju i privremene slike sa Imgura. Posle svake ture upisuju se i proveravaju ishodi.
+- **Posle zamene privremene slike:** iz `fotografije-otvoreno` se briše `privremena`, zajedno sa rečenicom o problematičnoj slici.
+- **Gotovo kad:** u redu nema čuvenog ni važnog spomenika bez slobodne slike i bez beleške o pregledanim izvorima.
+
+<a id="s-04"></a>
+
+### S-04 · Obeležja, biste, groblja i česme
+
+- **Prvo bez slike**, pa sa neslobodnom slikom, kao u S-03. Slike istog autora ili sajta traže se zajedno (N. Glišić, SOinfo, NKD, Bljesak.info); Nenad Glišić neke svoje slike objavljuje i na Commons-u, pod slobodnom licencom. Za obe biste u Novom Priboju i njihovu celinu dovoljna je jedna slika. Za seoske česme istočne Srbije slobodne slike verovatno nema.
+- **Zatim ostali**, grupisani po izvoru sadašnje slike i po opštini. Potpis i link menjaju se skupno za fotografije za koje je potvrđeno da ih izvor pokriva slobodnom licencom. Ako izvor ima mešovite licence, licenca se proverava za svaku fotografiju pre izmene.
+- **Biste** se traže po imenu ličnosti u kategorijama narodnih heroja, a ne po mestu.
+- **Gotovo kad:** poznati izvori su iscrpljeni, a preostali spomenici imaju `uslov`.
 
 ## Rizici
 

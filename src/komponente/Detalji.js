@@ -922,22 +922,25 @@ export default class Detalji extends HTMLElement {
     return link ? `<a href="${escapeHtml(link)}" target="_blank">${tekst}</a>` : tekst
   }
 
-  /** @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta' | 'opis'>} spomen */
+  /** Uz opis nema reda „Posvećeno“: opis kaže kome je spomenik posvećen, a članak je iza „Više“.
+   * @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta' | 'opis'>} spomen */
   praviPosvetu(spomen) {
+    if (this.opisSpomenika(spomen)) return ''
     const posveta = prevod('spomenici', spomen.id)?.posveta || spomen.posveta || []
     if (typeof posveta === 'string') return posveta.trim() ? `${t('posveta')}: ${escapeHtml(posveta.trim())}` : ''
-    const uOpisu = this.opisSpomenika(spomen)
-    const linkovi = posveta.filter(q => this.posvete[q] && !uOpisu.includes(`](${q})`))
+    const linkovi = posveta.filter(q => this.posvete[q])
       .map(q => this.linkPosvete(q, this.nazivPosvete(q))).join(', ')
     return linkovi ? `${t('posveta')}: ${linkovi}` : ''
   }
 
   /** Link u rečenici se lako previdi, pa članak o glavnoj posveti stoji kao „Više“ na kraju, a u tekstu se ne ponavlja.
+   * Jedina posveta je glavna i kad u tekstu nije povezana; među više njih glavnu određuje link u tekstu.
    * @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta' | 'opis'>} spomen */
   praviOpis(spomen) {
     const opis = this.opisSpomenika(spomen)
     if (!opis) return ''
-    const glavna = [spomen.posveta || []].flat().find(q => opis.includes(`](${q})`) && this.adresaPosvete(q))
+    const posveta = [spomen.posveta || []].flat()
+    const glavna = posveta.find(q => (posveta.length === 1 || opis.includes(`](${q})`)) && this.adresaPosvete(q))
     const vise = glavna ? ` <a href="${escapeHtml(this.adresaPosvete(glavna))}" target="_blank" class="vise-o-posveti" title="${this.nazivPosvete(glavna)}">${t('vise')} ›</a>` : ''
     const tekst = escapeHtml(opis).replace(/\[([^\]]+)\]\((Q\d+)\)/g, (_, deo, q) => q === glavna ? deo : this.linkPosvete(q, deo)) + vise
     return `<span class="opis" tabindex="0" aria-expanded="false"><span class="tekst">${tekst}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>`

@@ -321,8 +321,17 @@ test('opis položaja i napomena o lokaciji prikazuju se samo uz približnu lokac
   assert.deepEqual(redovi, [null, '? Ispred osnovne škole (bez geolokacije)', '? Bez lokacije'])
 })
 
-test('posveta prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', async () => {
-  await otvori('#kocani')
+test('uz opis nema reda „Posvećeno“, a jedina posveta je link „Više“ i kad u opisu nije povezana', async () => {
+  await otvori('#trzic')
+  const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
+  assert.match(await sacekaj(`${prozor}.querySelector('.vise-o-posveti')?.href`, 'link „Više“ u opisu'), /wikipedia\.org/)
+  assert.doesNotMatch(await izvrsi(`document.querySelector('detalji-spomenika').marker.spomen.opis.sh`), /\]\(Q/)
+  assert.equal(await izvrsi(`[...${prozor}.querySelectorAll('.podaci')].some(p => p.textContent.startsWith('Posvećeno:'))`), false)
+})
+
+test('posveta bez opisa prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', async () => {
+  const id = 'sabac-bista-vere-blagojevic'
+  await otvori('#' + id)
   const detalji = "document.querySelector('detalji-spomenika')"
   const prozor = `${detalji}.shadowRoot`
   const red = `[...${prozor}.querySelectorAll('.podaci')].find(p => p.textContent.startsWith('Posvećeno:'))`
@@ -337,7 +346,7 @@ test('posveta prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', a
     return {tekst: ${red}.textContent, elemenata: ${red}.querySelectorAll('a, b').length}
   })()`)
   assert.deepEqual(izmenjena, {tekst: `Posvećeno: ${opis}`, elemenata: 0})
-  await otvori('#kocani')
+  await otvori('#' + id)
   assert.equal(await sacekaj(`${red}?.querySelector('a')?.href`, 'wiki posveta posle opisa'), link)
 })
 

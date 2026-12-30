@@ -28,6 +28,10 @@ def ocena(mesto='Gornji Milanovac', opis='', tacka=None, naziv='Milan Blagojevi�
 
 
 class SlobodneSlikeTest(unittest.TestCase):
+    def test_nepoznat_autor_sa_commonsa(self):
+        ii = {'extmetadata': {'Artist': {'value': 'Unknown author<span style="display: none;">Unknown author</span>'}}}
+        self.assertEqual(slobodne_slike.cist(ii, 'Artist'), 'Nepoznat autor')
+
     def test_prvo_odbijanje_prekida_rad_i_kad_server_dozvoljava_ponavljanje(self):
         odbijeno = urllib.error.HTTPError('https://primer.org', 429, 'Too Many Requests', {'Retry-After': '1'}, None)
         with patch.object(slobodne_slike.time, 'sleep'), \
@@ -133,8 +137,8 @@ class PovratakIzArhiveTest(unittest.TestCase):
         zapis.upisi_json('skup.json', {'gotovo': [], 'fajlovi': {'File:Cesma.jpg': {
             'opis': 'Česma Milana Blagojevića, Rudo', 'izvori': [], 'autor': 'Autor', 'licenca': 'CC0', 'strana': 'https://commons.wikimedia.org/wiki/File:Cesma.jpg'}}})
 
-    def upisi(self, id):
-        zapis.upisi_json('posao.json', {'odluka': 'proba', 'slike': {id: {'fajl': 'File:Cesma.jpg', 'dokaz': 'Isti natpis.'}}})
+    def upisi(self, id, **dodatno):
+        zapis.upisi_json('posao.json', {'odluka': 'proba', 'slike': {id: {'fajl': 'File:Cesma.jpg', 'dokaz': 'Isti natpis.', **dodatno}}})
         with patch.object(slobodne_slike, 'preuzmi'), contextlib.redirect_stdout(io.StringIO()), \
              patch.object(slobodne_slike.subprocess, 'run', side_effect=lambda naredba, **_: Path(naredba[-1]).write_bytes(b'slika')), \
              patch.object(slobodne_slike.subprocess, 'check_output', return_value=b'400 300'):
@@ -150,19 +154,31 @@ class PovratakIzArhiveTest(unittest.TestCase):
     def spomenici_sa_slikom(self):
         spomenik = {k: v for k, v in self.ZAPIS.items() if k != 'stanje'} | {'naziv': 'Milanu Blagojeviću', 'vrsta': 'spomenik', 'slikaOdnos': 1.333}
         return [{**spomenik, 'id': id, 'slika': f'slike/spomenici/{id}.webp', 'slikaPotpis': potpis}
-                for id, potpis in (('imgur', 'Imgur'), ('trazena', 'Imgur'), ('slobodna', 'Autor, CC0'))]
+                for id, potpis in (('neslobodna', 'Autor, sajt.rs'), ('trazena', 'Imgur'), ('slobodna', 'Autor, CC0'))]
 
-    def test_uparuje_i_slike_sa_imgura(self):
-        with patch.object(slobodne_slike, 'zapisi_za_slike', return_value=self.spomenici_sa_slikom()[1:]), contextlib.redirect_stdout(io.StringIO()) as ispis:
+    def test_uparuje_i_spomenike_sa_neslobodnom_slikom(self):
+        with patch.object(slobodne_slike, 'zapisi_za_slike', return_value=self.spomenici_sa_slikom()), contextlib.redirect_stdout(io.StringIO()) as ispis:
             slobodne_slike.upari(SimpleNamespace(skup='skup.json', vrsta=None, slabi=False))
-        self.assertEqual([r.split(' | ')[0] for r in ispis.getvalue().splitlines() if ' | Rudo | ' in r], ['trazena'])
+        self.assertEqual([r.split(' | ')[0] for r in ispis.getvalue().splitlines() if ' | Rudo | ' in r], ['neslobodna', 'trazena'])
 
-    def test_red_trazi_slobodnu_sliku_umesto_imgura_dok_ne_dobije_uslov(self):
+    def test_slobodna_slika_po_licenci_u_potpisu(self):
+        for potpis in ('A, CC BY 4.0', 'A, CC BY-SA 3.0 rs', 'A, CC BY-NC 2.0', 'CC0', 'A, Public domain', '1970-e, javno vlasništvo', 'A, GFDL 1.2+', 'A, CC BY 4.0 (2023)'):
+            self.assertTrue(zapis.slobodna_slika({'slika': 'x', 'slikaPotpis': potpis}), potpis)
+        for potpis in ('Imgur', 'A, Flickr', 'Google Maps', 'Wikimedia Commons', 'A, ccn-images.hr', ''):
+            self.assertFalse(zapis.slobodna_slika({'slika': 'x', 'slikaPotpis': potpis}), potpis)
+        self.assertFalse(zapis.slobodna_slika({'slikaPotpis': 'A, CC0'}))
+
+    def test_pokrivenost_broji_svaki_spomenik_jednom(self):
+        zapisi = [{**s, 'drzava': 'Serbia'} for s in self.spomenici_sa_slikom()] + [{**self.ZAPIS, 'vrsta': 'bista', 'drzava': 'Croatia'}]
+        redovi = {naziv: brojevi for naziv, *brojevi in red.pokrivenost(zapisi)}
+        self.assertEqual((redovi['ukupno'], redovi['Serbia'], redovi['Croatia']), ([1, 2, 1], [1, 2, 0], [0, 0, 1]))
+
+    def test_red_trazi_slobodnu_sliku_dok_ne_dobije_uslov(self):
         beleske = {'trazena': {'uslov': 'nov izvor slika'}}
         with patch.object(red, 'ucitaj_bazu', return_value=self.spomenici_sa_slikom()), patch.object(red, 'ucitaj_bez_lokacije', return_value=[]), \
              patch.object(red, 'beleske', return_value=beleske), patch.object(red, 'evidencija', side_effect=lambda ids: {i: [] for i in ids}):
             stavke = [(s['id'], sta) for _, s, sta in red.red_slika(lambda s: '')]
-        self.assertEqual(stavke, [('imgur', ['slobodna slika'])])
+        self.assertEqual(stavke, [('neslobodna', ['slobodna slika'])])
 
     def test_slika_vraca_zapis_na_mapu(self):
         self.upisi('cesma')
@@ -171,6 +187,25 @@ class PovratakIzArhiveTest(unittest.TestCase):
         self.assertNotIn('stanje', vracen)
         self.assertEqual({s['id'] for s in zapis.ucitaj_arhivu()}, {'srusena', 'bista'})
         self.assertEqual(json.loads(Path(zapis.IZVORI).read_text(encoding='utf-8')), {'cesma': 'https://primer.rs/cesma'})
+
+    def test_neslobodna_slika_popunjava_prazno_mesto_ali_ne_menja_postojecu(self):
+        skup = json.loads(Path('skup.json').read_text(encoding='utf-8'))
+        def licenca(naziv):
+            skup['fajlovi']['File:Cesma.jpg']['licenca'] = naziv
+            zapis.upisi_json('skup.json', skup)
+        potpis = lambda: zapis.ucitaj_bazu()[0]['slikaPotpis']
+        licenca('Flickr')
+        self.upisi('cesma')
+        self.assertEqual(potpis(), 'Autor, Flickr')
+        with self.assertRaisesRegex(SystemExit, 'samo slobodna'):
+            self.upisi('cesma', zameni=True)
+        licenca('CC BY 4.0')
+        self.upisi('cesma', zameni=True)
+        self.assertEqual(potpis(), 'Autor, CC BY 4.0')
+
+    def test_uz_google_fotografiju_stoji_samo_autor(self):
+        self.assertEqual(slobodne_slike.potpis({'autor': 'Autor', 'licenca': 'Google Maps'}), 'Autor')
+        self.assertEqual(slobodne_slike.potpis({'autor': 'Autor', 'licenca': 'CC BY 4.0'}), 'Autor, CC BY 4.0')
 
     def test_uklonjen_zapis_se_ne_vraca(self):
         with self.assertRaises(SystemExit):

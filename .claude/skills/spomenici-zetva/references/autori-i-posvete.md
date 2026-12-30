@@ -31,10 +31,22 @@ Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--b
 - Geopedia koordinate `_x…_y…` iz slovenačkih članaka su D48/GK, ne WGS84. Koristi postojeći konverter ako je sačuvan i proveri rezultat na poznatoj tački; ne prepisuj te brojeve kao geografsku širinu i dužinu.
   - Raniji `gk.py` koristio je Helmert TOWGS84 `409.545,72.164,486.872,3.085957,5.469110,-11.020289,17.919665`; provera na Poljčama odstupala je 21 m. To je trag za ponovno nalaženje postupka, ne potvrda tačnosti svake prevedene tačke.
 
+## Mreža znanja
+
+`data/izvori/znanje.json` čuva, po Wikidata oznaci, ljude, jedinice, događaje, organizacije i mesta kojima su posvećeni naši spomenici. Čita se bez interneta, i pre svake pretrage na mreži (korisnik, 2026-12-30).
+
+- **Upit:** `python -I alati/znanje.py <ime ili Q-id>` ispisuje datume, opis, članke, povezane stavke i naše spomenike.
+- **Polja:** `vrsta` (`čovek`, `jedinica`, `događaj`, `organizacija`, `mesto`, `pojam`), `od` i `do` (rođenje i smrt, odnosno početak i kraj ili osnivanje i ukidanje), `heroj`, `opis`, `clanci` po jeziku i `veze`. `naziv` se upisuje samo kad stavka nije u `posvete.json`.
+- **Greška u izvoru** ispravlja se u `ISPRAVKE` u alatu, sa razlogom, da ostane i posle ponovnog preuzimanja.
+- **Datum je tačan onoliko koliko se izvori slažu:** `1941-08-04`, `1941-08` ili `1941`. Kad datuma nema, izvori se ne slažu ni o godini ili ga ne navode.
+- **Veza znači da izvor jedne stavke pominje drugu** (Wikidata ili uvod članka), ne i kako su povezane. Pre upisa u opis spomenika odnos potvrdi u članku ili drugom izvoru.
+- **Opis je prva rečenica članka**, radi prepoznavanja osobe i imenjaka. Nije gotov opis spomenika i ne prepisuje se u njega.
+- **Dopuna:** `python -I alati/znanje.py dopuni` preuzima posvete kojih u mreži nema, a `dopuni Q…` dodaje ili osvežava navedene stavke, po pedeset u zahtevu. Preuzimaju se samo podaci sa Wikidate i uvod, ne čitavi članci (korisnik, 2026-12-30). Fajl ne menjaj ručno, jer sledeća dopuna prepisuje stavku.
+
 ## Posvete
 
 - Postojeće povezane posvete ne zamenjuj tekstom. Naziv jedinice po heroju nije posveta tom heroju.
-- Polje `posveta` je spisak Wikidata stavki sa nazivima i linkovima u `data/posvete.json`, ili kratak običan tekst kada nema odgovarajućeg članka. Prozor prikazuje „Posvećeno: …“ sa linkovima za Q-id spisak, odnosno bez linka za tekst. Oblik i primeri su u [standardu zapisa](standard.md).
+- Polje `posveta` je spisak Wikidata stavki sa nazivima i linkovima u `data/posvete.json`, ili kratak običan tekst kada nema odgovarajućeg članka. Prozor prikazuje „Posvećeno: …“ sa linkovima za Q-id spisak, odnosno bez linka za tekst, samo kad spomenik nema opis; uz opis važi [link „Više“](standard.md). Oblik i primeri su u [standardu zapisa](standard.md).
 
 - Kandidate traži preko OSM `subject:wikidata` i Wikidata P547. Uparivanje po OSM ID-ju ili blizini potvrdi nazivom, vrstom i posvetom: susedno obeležje može biti posvećeno drugoj osobi.
 - Za narodne heroje koristi P166 = Q1262166 (Orden narodnog heroja), dopunjeno kategorijama na sr i sh Wikipediji. Za ostale ličnosti koriste se jezička stabla kategorija partizana; pripadnost kategoriji i slična osnova prezimena nisu dovoljan dokaz identiteta.

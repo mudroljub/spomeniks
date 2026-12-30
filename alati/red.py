@@ -1,7 +1,7 @@
 """Redovi za rad na podacima: šta važnijim spomenicima nedostaje i kojim redom to tražiti.
 
     python -I alati/red.py podaci    [--polje opis|godina|autor|"puno ime autora"]   # bez opisa, godine ili autora
-    python -I alati/red.py slike                                                      # bez fotografije ili sa privremenom
+    python -I alati/red.py slike                                                      # pokrivenost slobodnim slikama i spomenici bez slobodne slike
     python -I alati/red.py lokacije                                                   # približni i bez lokacije
     zajedničko: [--drzava Serbia] [--broj 30]
     python -I alati/red.py autori    [--trazi Logo] [--broj 60]   # autori po broju dela, sa delima bez slike
@@ -17,7 +17,7 @@ import argparse, collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from bodovanje import cuven
 from pretraga import norm
-from zapis import IZVORI, sa_imgura, ucitaj_bazu, ucitaj_bez_lokacije
+from zapis import IZVORI, slobodna_slika, ucitaj_bazu, ucitaj_bez_lokacije
 
 BELESKE = {'podaci': ('sredjivanje.json', 'dopuna-nereseno'), 'slike': ('fotografije.json', 'fotografije-otvoreno'),
            'lokacije': ('lociranje.json', 'lociranje-otvoreno')}
@@ -104,23 +104,28 @@ def red_podataka(izvori):
 
 def red_slika(izvori):
     zabelezeno = beleske('slike')
-    def privremena(s):
-        beleska = zabelezeno.get(s['id'], {})
-        return sa_imgura(s) and 'uslov' not in beleska or bool(beleska.get('privremena')) and s.get('slikaPotpis') == beleska['privremena']
-
-    def trazi_sliku(s):
-        return not s.get('slika') and vazan(s) and 'uslov' not in zabelezeno.get(s['id'], {})
-
-    kandidati = [s for s in ucitaj_bazu() + ucitaj_bez_lokacije() if privremena(s) or trazi_sliku(s)]
+    zapisi = ucitaj_bazu() + [s for s in ucitaj_bez_lokacije() if vazan(s)]
+    kandidati = [s for s in zapisi if not slobodna_slika(s) and 'uslov' not in zabelezeno.get(s['id'], {})]
     provere = evidencija({s['id'] for s in kandidati})
     for s in kandidati:
         osnov = 4 if cuven(s) else 3 if autor(s) else 2
-        grupa = 0 if cuven(s) else grupa_vrste(s)
+        grupa = 0 if cuven(s) else grupa_vrste(s) if vazan(s) else 3
         tacna = 'koordinate' in s and not s.get('priblizno')
         trazeno = any(p.startswith('fotografije.json#') for p in provere[s['id']])
         bodovi = (3 * osnov + 3 * trag_slike(s, izvori(s)) + 2 * tacna - 2 * trazeno
                   - (s.get('stanje') in ('uklonjen', 'rusevine')))
-        yield (grupa, -bodovi, -osnov), s, ['slobodna slika' if privremena(s) else 'slika']
+        ima_sliku = bool(s.get('slika'))
+        yield (ima_sliku, grupa, -bodovi, -osnov), s, ['slobodna slika' if ima_sliku else 'slika']
+
+
+def pokrivenost(zapisi):
+    """Broj spomenika sa slobodnom slikom, sa neslobodnom i bez slike: ukupno, po važnosti i po državi."""
+    redovi = collections.defaultdict(lambda: [0, 0, 0])
+    for s in zapisi:
+        stanje = 0 if slobodna_slika(s) else 1 if s.get('slika') else 2
+        for naziv in ('ukupno', 'čuveni' if cuven(s) else 'važni' if vazan(s) else 'ostali', s['drzava']): redovi[naziv][stanje] += 1
+    prvi = ('ukupno', 'čuveni', 'važni', 'ostali')
+    return [(naziv, *redovi[naziv]) for naziv in (*filter(redovi.__contains__, prvi), *sorted(set(redovi) - set(prvi), key=lambda d: -sum(redovi[d])))]
 
 
 def red_lokacija(izvori):
@@ -220,12 +225,16 @@ if __name__ == '__main__':
         sys.exit()
     izabrano = [x for x in red(a.posao) if (not a.polje or a.polje in x[1]) and (not a.drzava or x[0]['drzava'] == a.drzava)]
     print(f'Ukupno {len(izabrano)}: ' + ', '.join(f'{p} {n}' for p, n in collections.Counter(p for x in izabrano for p in x[1]).most_common()))
+    if a.posao == 'slike':
+        print('\nNa mapi: slobodna slika / neslobodna / bez slike')
+        for naziv, slobodna, neslobodna, bez in pokrivenost([s for s in ucitaj_bazu() if not a.drzava or s['drzava'] == a.drzava]):
+            print(f'    {naziv}: {slobodna} / {neslobodna} / {bez} ({slobodna / (slobodna + neslobodna + bez):.0%} slobodnih)')
     zabelezeno, provere = beleske(a.posao), evidencija({x[0]['id'] for x in izabrano[:a.broj]})
     po_mestu = {posao: ucitaj(putanja) for posao, putanja in PO_MESTU.items()}
     for s, trazi, izvor in izabrano[:a.broj]:
         b = zabelezeno.get(s['id'], {})
         print(f"\n{s['id']}\n    {s['naziv']} — {s.get('mesto', '?')} ({', '.join(filter(None, (s['vrsta'], autor(s), s.get('stanje'))))})")
-        for naziv, vrednost in (('sada' if a.posao == 'lokacije' else 'nedostaje', ', '.join(trazi)), ('šansa', b.get('sansa')), ('beleška', b.get('beleska')),
+        for naziv, vrednost in (('sada' if a.posao == 'lokacije' else 'nedostaje', ', '.join(trazi)), ('potpis slike', a.posao == 'slike' and s.get('slikaPotpis')), ('šansa', b.get('sansa')), ('beleška', b.get('beleska')),
                                 ('slučaj', ' / '.join(beleske_po_mestu(s, 'slucajevi', po_mestu['slucajevi']))),
                                 ('upozorenje', ' / '.join(beleske_po_mestu(s, 'upozorenja', po_mestu['upozorenja']))), ('članak', clanak(s)),
                                 ('izvor', izvor), ('provere', ', '.join(provere[s['id']]))):

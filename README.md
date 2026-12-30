@@ -24,11 +24,13 @@ Folder Downloads nalazi sam. Ako je mejl sačuvan drugde, dodaj putanju foldera 
 
 ## TODO
 
+- srediti url-ove spomenika
+
 PRED OBJAVLJIVANJE
 - ručno postaviti `devMode` na `false`, pokrenuti `node alati/otisak.mjs` i proveriti rad bez interneta pre objave na GitHub Pages-u
 
 SLIKE
-- naći slobodne zamene za slike sa tuđim žigom, pa na žig pregledati ostale slike bez slobodne licence ([plan](docs/ZAMENA_SLIKA.md))
+- naći što više slobodnih slika, prvo za važnije spomenike ([plan](docs/ZAMENA_SLIKA.md))
 
 MOBILNA APLIKACIJA
 - objaviti android aplikaciju na Play-u ([plan i stanje](docs/ANDROID_APLIKACIJA.md)):

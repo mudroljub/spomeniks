@@ -43,6 +43,7 @@ Sačuvaj izvorni WKT, koordinatni sistem, način transformacije i rezultat u WGS
 - Za odabrane kandidate čitaj `api/full/partisanmemorial/<id>` ili `api/full/croatianpartisanmemorial/<id>`, redom, uz mrežna ograničenja glavnog skila. Proveri posvetu, opis položaja, galeriju i napomene o uklanjanju ili pogrešnim/približnim koordinatama.
 - Partizanstvo ima fotografije za mnoge objekte; koristi ih za svaki naš spomenik bez slike koji ima potvrđen par. Galerija nije u `api/full` ni u HTML-u stranice, nego u `https://partizanstvo.si/api/get_images/?model_name=<sloj>&object_id=<id>` (sa kosom crtom pre `?`): `url`, `thumbnail_url`, `author`, `license` i `source` za svaku fotografiju. Početak imena fajla (npr. `2024_08_13_MK_…`) daje datum snimka i inicijale autora.
 - Prihvati samo potvrđen identitet i tačku. Isti EŠD, naziv i izgled mogu razrešiti postojeći unos; nesaglasna tačka nije razlog da se postojeća koordinata zameni bez novog dokaza. Hrvatski objekat prolazi i proveru opstanka.
+- Natpis, godinu i autora iz izvora upiši tek kad je i vrsta predmeta ista kao na našoj slici: u istom selu tekst ploče sa rodne kuće lako se pripiše obližnjem spomeniku, jer se poklapaju ime mesta i tačka.
 - Sačuvaj odluku i razlog za svaki pregledani kandidat. Preuzeti, ali još nepročitani odgovori ostaju neobrađeni; sledeća tura prvo proverava njih i ranije odluke, umesto ponovnog preuzimanja.
 
 ## Partisan Memorials Wiki: preuzimanje i uparivanje

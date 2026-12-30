@@ -75,9 +75,13 @@
       "Pljeva",
       "Majevac"
     ],
-    "beleska": "Nedostaje savremen izvor.",
+    "beleska": "Katalog pod Pljevom beleži zajedničku grobnicu iz 1954. na mestu „Majevac, Slatina“. U selu Majevac, 7,5 km od Pljeve, imamo spomen-grobnicu sa tačnim mestom; možda je ista, ali nema dokaza. Zato je grobnica iz kataloga u spisku bez lokacije.",
     "dokazi": [
       "groblja.json#groblja-jajce-literatura-2026-10-18"
+    ],
+    "ids": [
+      "pljeva-zajednicka-grobnica-palih-boraca",
+      "majevac-spomen-grobnica"
     ]
   },
   {
@@ -127,19 +131,7 @@
     "mesta": [
       "Stravče"
     ],
-    "beleska": "„Voda Partizanka“ (StoryMap) nema potvrđenu tačku."
-  },
-  {
-    "mesta": [
-      "Gornji Podgradci"
-    ],
-    "beleska": "Dom „Lepa Radić“: potvrditi postojanje istorijske postavke i današnji pristup.",
-    "ids": [
-      "gornji-podgradci-spomen-dom-naroda-potkozarja-u-re"
-    ],
-    "dokazi": [
-      "lociranje.json#lociranje-husino-2026-10-16"
-    ]
+    "beleska": "„Voda Partizanka“ (StoryMap) nema potvrđenu tačku. Google mape i OSM nemaju to mesto (29.12.2026)."
   },
   {
     "mesta": [
@@ -162,16 +154,6 @@
     "dokazi": [
       "wiki.json#wiki-propusti-paket9-2026-10-19",
       "wiki.json#wiki-propusti-paket10-2026-10-19"
-    ]
-  },
-  {
-    "mesta": [
-      "Pugled"
-    ],
-    "beleska": "Moguće dve celine.",
-    "dokazi": [
-      "wiki.json#wiki-propusti-paket11-2026-10-19",
-      "wiki.json#wiki-propusti-paket12-2026-10-19"
     ]
   },
   {
@@ -219,7 +201,7 @@
     "mesta": [
       "Bugojno"
     ],
-    "beleska": "Bista Mahmuta Bušatlije: katalog navodi da je nastala pre 1963, a potpis na bisti je iz 1977.",
+    "beleska": "Bista Mahmuta Bušatlije: katalog navodi da je nastala pre 1963, a potpis na bisti je iz 1977. Dva izvora (2017. i 2021) potvrđuju da sve tri biste stoje ispred gimnazije, ali ne navode godinu.",
     "ids": [
       "bugojno-bista-mahmuta-busatlije"
     ]
@@ -352,7 +334,7 @@
       "sarajevo-grbavica-statua-boska-buhe",
       "sarajevo-grbavica-mala-partizanka"
     ],
-    "beleska": "Park Boško Buha. Muzejska fotografija i opštinski izvod identifikuju Malu partizanku. Izmeštanje kamenih figura 2026. ne dokumentuje svaki pojedinačni predmet. Potrebna je potvrda dostupnog mesta Male partizanke posle radova i zaseban dokaz o statui Boška Buhe. Marta 2026. sve skulpture su na gradilištu; opština najavljuje vraćanje na zelenu površinu uz novi objekat.",
+    "beleska": "Park Boško Buha. Muzejska fotografija i opštinski izvod identifikuju Malu partizanku. Izmeštanje kamenih figura 2026. ne dokumentuje svaki pojedinačni predmet. Potrebna je potvrda dostupnog mesta Male partizanke posle radova i zaseban dokaz o statui Boška Buhe. Marta 2026. sve skulpture su na gradilištu; opština najavljuje vraćanje na zelenu površinu uz novi objekat. Do 29.12.2026. nema vesti da su skulpture vraćene.",
     "dokazi": [
       "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
       "https://www.muzejsarajeva.ba/wp-content/uploads/2025/11/8-9-Mirha-Sabanovic.pdf#page=25",
@@ -386,7 +368,7 @@
       "gornji-milanovac-bista-svetozara-popovica",
       "gornji-milanovac-bista-desimira-jovovica"
     ],
-    "beleska": "Biste sa Brda mira: Matijević, Luković, Dražević i Grković su 2020. bili zaključani pored hale „Breza“. Utvrditi da li su vraćene i gde su biste Svetozara Popovića i Desimira Jovovića. Biste Tadije Andrića i Radisava Janićijevića Bombe ukradene su i isečene 2007, što potvrđuje i muzej. Direktor muzeja je aprila 2024. najavio povratak bista na Brdo mira; potvrde da su vraćene nema.",
+    "beleska": "Biste sa Brda mira: Matijević, Luković, Dražević i Grković su 2020. bili zaključani pored hale „Breza“. Utvrditi da li su vraćene i gde su biste Svetozara Popovića i Desimira Jovovića. Biste Tadije Andrića i Radisava Janićijevića Bombe ukradene su i isečene 2007, što potvrđuje i muzej. Direktor muzeja je aprila 2024. najavio povratak bista na Brdo mira; potvrde da su vraćene nema. Do 29.12.2026. nema vesti o povratku.",
     "dokazi": [
       "https://gminfo.rs/heroji-u-kavezu/",
       "https://sr.wikipedia.org/wiki/Спомен-парк_Брдо_мира",
@@ -482,10 +464,93 @@
     "mesta": [
       "Gornja Rijeka"
     ],
-    "beleska": "Spomenik NOB iz pedesetih na središnjem trgu (46.109891, 16.391527) uklonjen je pri uređenju trga 2020; općina je najavila obnovu na istom mestu, a na snimku ulice iz 2023. vidi se samo ploča. Nije upisan; treba fotografija današnjeg stanja.",
+    "beleska": "Spomenik NOB iz pedesetih na središnjem trgu (46.109891, 16.391527) uklonjen je pri uređenju trga 2020; općina je najavila obnovu na istom mestu, a na snimku ulice iz 2023. vidi se samo ploča. Nije upisan; treba fotografija današnjeg stanja. Na slikama sa trga iz decembra 2026. spomenik se ne vidi, ali ne prikazuju ceo trg.",
     "dokazi": [
       "https://portalnovosti.com/spomenik-ostaje",
       "https://www.xiwl.com/w/index.php/Gornja_Rijeka_-_Spomenik_NOB"
+    ]
+  },
+  {
+    "mesta": [
+      "Krnjeuša",
+      "Bosanski Petrovac"
+    ],
+    "ids": [
+      "krnjeusa-bista-radivoja-rodica",
+      "bosanski-petrovac-bista-radivoja-rodica"
+    ],
+    "beleska": "Bista iz školskog dvorišta je nestala posle avgusta 1995. Katalog vezuje današnju bistu pred opštinom za gradski park. Za proveru eventualne veze tražiti stare fotografije obe biste ili zapis o premeštanju.",
+    "dokazi": [
+      "odluke.json#krnjeusa-prilog-sinise-sijana-2026-12-29",
+      "https://www.spomenicinob.info/bosanskipetrovac"
+    ]
+  },
+  {
+    "mesta": [
+      "Krnjeuša"
+    ],
+    "ids": [
+      "krnjeusa-spomenik-na-mjestu-logorovanja-krnjeuske"
+    ],
+    "beleska": "Lociran je predeo Cerovača na Grmeču. Za spomenik Krnjeuškoj partizanskoj četi iz 1983. potrebna je tačka obeležja, fotografija ili pouzdan opis prilaza.",
+    "dokazi": [
+      "odluke.json#krnjeusa-spomenik-1966-i-cerovaca-2026-12-30",
+      "https://www.spomenicinob.info/bosanskipetrovac",
+      "https://mapcarta.com/18838666",
+      "https://botanicaserbica.bio.bg.ac.rs/arhiva/pdf/2013_37_2_592_full.pdf#page=6"
+    ]
+  },
+  {
+    "mesta": [
+      "Risovac"
+    ],
+    "ids": [
+      "risovac-spomenik-zrtvama-fasistickog-terora"
+    ],
+    "beleska": "Pod Risovačkom gredom opisana su dva ponora. Utvrditi kod koje jame je obeležje iz 1983. i proveriti da li stoji.",
+    "dokazi": [
+      "odluke.json#krnjeusa-spomenik-1966-i-cerovaca-2026-12-30",
+      "https://www.spomenicinob.info/bosanskipetrovac",
+      "https://www.dinarskogorje.com/polja-u-krscaronu---zapadna-bosna-i-dinara.html"
+    ]
+  },
+  {
+    "mesta": [
+      "Krnjeuša",
+      "Lastve",
+      "Vranovina",
+      "Risovac"
+    ],
+    "beleska": "Dupanović pominje pet spomenika otkrivenih istog dana u oktobru 1966. Identifikovan je glavni spomenik sa 418 imena. Za ostala obeležja potražiti Mutićev izveštaj u bihaćkoj Krajini, br. 385–386, 29.10.1966, str. 1–2. Arhiv USK vodi zbirku lista Krajina; broj nije pronađen javno na internetu.",
+    "dokazi": [
+      "https://ejournals.ff.unsa.ba/index.php/radovihhua/article/download/378/291/1694#page=25",
+      "https://arhivusk.ba/arhivska-grada/fondovi-i-zbirke"
+    ]
+  },
+  {
+    "ids": [
+      "djurdjevica-spomenik-lazaru-jaukovicu"
+    ],
+    "mesta": [
+      "Đurđevića"
+    ],
+    "beleska": "Naša slika i slobodna fotografija Davida Jonesa (Flickr 38043237406, CC BY 2.0) prikazuju istu bistu, a na njenom postolju piše „Božidaru Žugiću“, ne Lazaru Jaukoviću. Utvrditi gde je Jaukovićevo obeležje i kako izgleda; do tada fotografiju ne upisivati.",
+    "dokazi": [
+      "https://www.flickr.com/photos/davidcjones/38043237406"
+    ]
+  },
+  {
+    "ids": [
+      "military-history-museum"
+    ],
+    "mesta": [
+      "Pivka",
+      "Brdo pri Kranju"
+    ],
+    "beleska": "Titov kip i još deset skulptura (partizani, bombaš, kurirček) preneti su 2021–22. sa Brda u Park vojaške zgodovine Pivka, a ministarstvo je 2023–24. najavilo povratak na Brdo. Utvrditi gde sada stoje, pa tek onda upisati; slike su na Partizanstvu 7580.",
+    "dokazi": [
+      "https://partizanstvo.si/sl/podrobno/partizanskispomenik/7580/",
+      "https://siol.net/novice/slovenija/ministrstvo-za-kulturo-se-zavzema-za-vrnitev-vseh-bronastih-kipov-v-park-brdo-643519"
     ]
   }
 ]

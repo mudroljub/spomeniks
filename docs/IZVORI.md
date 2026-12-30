@@ -27,6 +27,10 @@ Pregled po državama: `python -I alati/red.py izvori --trazi "stručne evidencij
 
 Ustanove koje nisu pretražene: `python -I alati/red.py izvori --trazi "ustanove za pretragu"`.
 
+## Prvo lokalno
+
+Pre mreže se čita ono što projekat već ima: ljude, jedinice i događaje daje `python -I alati/znanje.py <ime>`, naše zapise `alati/pretraga.py`, a prepise knjiga `data/knjige/`. Podatak preuzet sa mreže odmah dobija mesto u projektu, da se isti zahtev ne ponavlja (korisnik, 2026-12-30).
+
 ## Preuzete datoteke
 
 Preuzete knjige, registri i odgovori sajtova nisu deo projekta: služe tokom rada, u privremenom folderu. Zato se iz izvora odmah prenosi sve što daje (natpis, slika, autor, godina, adresa), a dokaz je javni link sa stranom ili nazivom kartona, nikad putanja na disku. Obrađeni prepisi knjiga su u `data/knjige/`: knjiga koja je često potrebna i važna za projekat čuva se tu i kao PDF (korisnik, 2026-12-29), pod istim imenom kao prepis; sa sajta ih izostavlja [`_config.yml`](../_config.yml). GitHub ne prima fajl veći od 100 MB; za veće knjige ostaju prepis i javni link.
@@ -38,7 +42,7 @@ Preuzete knjige, registri i odgovori sajtova nisu deo projekta: služe tokom rad
 - Pregledane ID-jeve i odbijene kadrove preskočiti; ponavljanje ima smisla uz bolju fotografiju ili nov izvor. Dokazi su u [`fotografije.json`](../data/provere/fotografije.json) i [`wiki.json`](../data/provere/wiki.json).
 - Kad HTTPS link slike ne radi, probati izvorni HTTP. Datum objave nije datum snimanja.
 
-Red za fotografisanje ispisuje `python -I alati/red.py slike`: važniji spomenici bez slike, na mapi i bez lokacije, i oni sa privremenom slikom koja čeka slobodnu zamenu. To je redosled rada za odobrene pakete, ne procena uspeha.
+Red za fotografisanje ispisuje `python -I alati/red.py slike`: najpre pokrivenost mape slobodnim slikama po važnosti i državi, pa spomenici bez slobodne slike, prvo čuveni i važni. Slobodna je slika sa licencom u potpisu. To je redosled rada za odobrene pakete, ne procena uspeha.
 
 - **Prvo zbirni prolaz:** iz novog izvora sa slikama izdvojiti sve kandidate, pa tek onda raditi redom. Postupak za Partisan Memorials Wiki je u [skilu žetve](../.claude/skills/spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-preuzimanje-i-uparivanje).
 - **Uklonjeni i oštećeni ostaju kandidati:** prihvatljiv je jasno označen istorijski snimak ili fotografija ostataka. Približna lokacija nije prepreka, ali se identitet slike potvrđuje zasebno.

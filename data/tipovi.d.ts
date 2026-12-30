@@ -46,7 +46,7 @@ export interface Spomenik {
   /** engleski naziv, samo kad se razlikuje od domaćeg; aplikacija ga preuzima samo na engleskom */
   nazivEn?: string
   /** jedna ili dve rečenice o tome šta se tu desilo ili čemu je posvećen; sh latinicom (i za Sloveniju i Makedoniju) i en,
-   * oba obavezna. „[tekst](Q-id)“ je link stavke iz `posveta`; tako povezana posveta nema poseban red. */
+   * oba obavezna. „[tekst](Q-id)“ je link stavke iz `posveta`; uz opis se red „Posvećeno“ ne prikazuje. */
   opis?: Prevod
   vrsta: Vrsta
   /** važnost od 0 do 20, za redosled i zum na mapi (docs/BODOVANJE.md); od 8 je spomenik čuven. Računa se pri čuvanju po alati/bodovanje.py */

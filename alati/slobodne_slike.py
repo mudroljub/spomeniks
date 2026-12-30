@@ -1,11 +1,11 @@
-"""Slike sa slobodnom licencom (Commons, Flickr) za spomenike koji ih nemaju. Postupak i mapa izvora: skil spomenici-slike.
+"""Slike sa slobodnom licencom (Commons, Flickr) za spomenike koji nemaju slobodnu sliku. Postupak i mapa izvora: skil spomenici-slike.
 
 python -I alati/slobodne_slike.py skupi <skup.json> "Busts in Serbia" [...] [--dubina 1]   # Commons kategorije: opisi, autori, licence i GPS svih fajlova
 python -I alati/slobodne_slike.py skupi <skup.json> --trazi "intitle:panoramio intitle:spomenik"   # Commons pretraga
 python -I alati/slobodne_slike.py skupi <skup.json> --naslov "Spomenik palim" "Споменик"       # svi Commons fajlovi čiji naziv tako počinje; radi i kad je pretraga „too busy“
 node alati/flickr.mjs <skup.json> trazi|grupa|autor|foto ...                                     # Flickr pretraga, grupa ili pojedinačne fotografije
 python -I alati/slobodne_slike.py skupi <skup.json> --fajl "Naziv.jpg" @spisak.txt               # tačni nazivi, npr. iz članaka na Vikipediji; 50 u jednom zahtevu
-python -I alati/slobodne_slike.py upari <skup.json> [--vrsta bista] [--slabi]              # spomenici bez slike ili sa slikom sa Imgura i fajlovi koji im odgovaraju
+python -I alati/slobodne_slike.py upari <skup.json> [--vrsta bista] [--slabi]              # spomenici bez slike ili sa neslobodnom slikom i fajlovi koji im odgovaraju
 python -I alati/slobodne_slike.py novi <skup.json>                                         # fajlovi koji ne liče ni na jedan naš zapis
 python -I alati/slobodne_slike.py pregled <skup.json> <folder> <fajl ili spisak.txt> [...] # umanjene slike i montaža pregled.png
 python -I alati/slobodne_slike.py upisi <skup.json> <posao.json>                           # posao: {odluka, slike: {id: {fajl, dokaz, [zameni], [isecak], [preuzeto: slika iz foldera za pregled]}}, [tacke: {id: [lat, lng]}]}
@@ -15,7 +15,7 @@ Skup se dopunjuje i nastavlja posle prekida: završene kategorije i upiti se ne 
 import argparse, collections, datetime, html, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pretraga import norm, udaljenost
-from zapis import poredaj, sa_imgura, sacuvaj_arhivu, sacuvaj_bazu, sacuvaj_bez_lokacije, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
+from zapis import poredaj, sacuvaj_arhivu, sacuvaj_bazu, sacuvaj_bez_lokacije, slobodna_slika, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
 
 ADRESA = 'https://commons.wikimedia.org/w/api.php'
 ZAGLAVLJE = {'User-Agent': 'monument-photo-lookup/1.0'}
@@ -55,7 +55,8 @@ def zahtev(parametri, pauza):
 
 
 def cist(ii, polje):
-    return re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', str(ii.get('extmetadata', {}).get(polje, {}).get('value', ''))))).strip()
+    tekst = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', str(ii.get('extmetadata', {}).get(polje, {}).get('value', ''))))).strip()
+    return re.sub(r'\bUnknown author( Unknown author)?\b', 'Nepoznat autor', tekst)  # šablon Commons-a ga ispisuje dvaput
 
 
 def ucitaj_skup(putanja):
@@ -168,7 +169,7 @@ def upari(a):
     arhiva = {s['id'] for s in ucitaj_arhivu()}
     fajlovi = neiskorisceni(ucitaj_skup(a.skup), zapisi)
     for s in zapisi:
-        if (s.get('slika') and not sa_imgura(s)) or (a.vrsta and s['vrsta'] not in a.vrsta):
+        if slobodna_slika(s) or (a.vrsta and s['vrsta'] not in a.vrsta):
             continue
         po_cemu = obelezja(s)
         kandidati = sorted(((oceni(po_cemu, f, tekst), t, f) for t, (f, tekst) in fajlovi.items()), key=lambda x: (-x[0], x[1]))
@@ -220,6 +221,11 @@ def preuzmi(f, cilj):
         izlaz.write(odgovor.read())
 
 
+def potpis(f):
+    """Uz fotografiju sa Google mapa stoji samo autor: licence nema, a na sajt vodi link."""
+    return f['autor'] if f['licenca'] == 'Google Maps' else f"{f['autor']}, {f['licenca']}"
+
+
 def upisi(a):
     skup, posao = ucitaj_skup(a.skup)['fajlovi'], json.load(open(a.posao, encoding='utf-8'))
     slike, tacke, odnosi = posao['slike'], posao.get('tacke', {}), {}
@@ -229,6 +235,8 @@ def upisi(a):
             sys.exit(f'{i}: ' + ('već ima sliku; za zamenu dodaj "zameni": true' if i in pre else 'nema takvog zapisa'))
         if not skup[x['fajl']]['licenca']:
             sys.exit(f"{i}: licenca nije pročitana; pokreni node alati/flickr.mjs {a.skup} foto {skup[x['fajl']]['strana'].split('/photos/')[1]}")
+        if pre[i] and not slobodna_slika({'slika': pre[i], 'slikaPotpis': skup[x['fajl']]['licenca']}):
+            sys.exit(f'{i}: postojeću sliku menja samo slobodna; neslobodna je dozvoljena samo za spomenik bez slike')
     with tempfile.TemporaryDirectory() as privremeni:
         for i, x in slike.items():
             sirova, webp = os.path.join(privremeni, i + '.jpg'), os.path.join(privremeni, i + '.webp')
@@ -252,7 +260,7 @@ def upisi(a):
                     f, putanja = skup[slike[i]['fajl']], f'slike/spomenici/{i}.webp'
                     with open(os.path.join(privremeni, i + '.webp'), 'rb') as ulaz, open(putanja, 'wb') as izlaz:
                         izlaz.write(ulaz.read())
-                    s.update(slika=putanja, slikaOdnos=odnosi[i], slikaPotpis=f"{f['autor']}, {f['licenca']}", slikaIzvor=f['strana'])
+                    s.update(slika=putanja, slikaOdnos=odnosi[i], slikaPotpis=potpis(f), slikaIzvor=f['strana'])
                 if i in tacke:
                     s['koordinate'] = {'lat': tacke[i][0], 'lng': tacke[i][1]}
                     s.pop('priblizno', None)
@@ -275,7 +283,7 @@ def upisi(a):
             dokazi = {i: f"{x['dokaz']} {skup[x['fajl']]['strana']}" for i, x in slike.items()}
             stavka = next((o for o in odluke if o.get('odluka') == posao['odluka']), None)
             if not stavka:
-                stavka = {'odluka': posao['odluka'], 'datum': datetime.date.today().isoformat(), 'ishod': 'Slobodne slike za spomenike koji ih nisu imali.', 'ids': [], 'dokaz': {}}
+                stavka = {'odluka': posao['odluka'], 'datum': datetime.date.today().isoformat(), 'ishod': 'Slobodne slike za spomenike bez slike i umesto neslobodnih.', 'ids': [], 'dokaz': {}}
                 odluke.append(stavka)
             stavka['ids'] += [i for i in dokazi if i not in stavka['ids']]
             stavka['dokaz'].update(dokazi)

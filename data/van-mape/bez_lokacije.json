@@ -9179,19 +9179,6 @@
     "prednost": 130
   },
   {
-    "id": "luka-spomenik-nob-2",
-    "naselje": {
-      "lat": 44.1701,
-      "lng": 22.1839
-    },
-    "mesto": "Luka",
-    "naziv": "Spomenik NOB",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "pocuta-spomen-cesma",
     "naselje": {
       "lat": 44.2083,
@@ -9207,20 +9194,6 @@
     "drzava": "Serbia",
     "ocena": 1,
     "prednost": 131
-  },
-  {
-    "id": "radovis-spomenik-na-nob-2",
-    "naselje": {
-      "lat": 41.6398,
-      "lng": 22.4646
-    },
-    "mesto": "Радовиш",
-    "naziv": "Споменик на НОБ",
-    "godina": "1984",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Macedonia",
-    "ocena": 1,
-    "prednost": 130
   },
   {
     "id": "rakov-dol-spomenik-nob",
@@ -9726,35 +9699,6 @@
     "mesto": "Podgorac",
     "naziv": "Kameni beleg",
     "natpis": "Овде је Окружни комитет КПЈ 28. јула 1941. основао Бољевачки партизански одред.",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "donja-bela-reka-spomen-beleg",
-    "naselje": {
-      "lat": 44.0733,
-      "lng": 22.2053
-    },
-    "mesto": "Donja Bela Reka",
-    "naziv": "Spomen-beleg",
-    "godina": "1979",
-    "autor": "R. Radović",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 194
-  },
-  {
-    "id": "donja-bela-reka-spomen-beleg-2",
-    "naselje": {
-      "lat": 44.0733,
-      "lng": 22.2053
-    },
-    "mesto": "Donja Bela Reka",
-    "naziv": "Spomen beleg",
-    "natpis": "На овом месту дошло је 1941.године до прве борбе Бољевачког партизанског одреда са фашистичким окупаторима, у којој је убијено и заробљено десетак окупаторских војника.",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -14224,8 +14168,8 @@
   {
     "id": "ada-spomenik-jevrejskim-zrtvama-na-gradskom-groblj",
     "naselje": {
-      "lat": 45.2196,
-      "lng": 20.0113
+      "lat": 45.8014,
+      "lng": 20.1222
     },
     "mesto": "Ada",
     "naziv": "Spomenik jevrejskim žrtvama na gradskom groblju",
@@ -14726,19 +14670,6 @@
     "drzava": "Serbia",
     "ocena": 1,
     "prednost": 130
-  },
-  {
-    "id": "novi-knezevac-zajednicka-grobnica-i-spomenik",
-    "naselje": {
-      "lat": 46.0448,
-      "lng": 20.0929
-    },
-    "mesto": "Novi Kneževac",
-    "naziv": "Zajednička grobnica i spomenik",
-    "vrsta": "groblje",
-    "drzava": "Serbia",
-    "ocena": 0,
-    "prednost": 128
   },
   {
     "id": "backi-gracac-spomen-biblioteka-palim-borcima-i-zrt",
@@ -16716,8 +16647,9 @@
     "godina": "1983",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "polozaj": "Cerovača na Grmeču, severoistočno od Krnjeuše",
     "ocena": 1,
-    "prednost": 130
+    "prednost": 386
   },
   {
     "id": "rasinovac-spomenik-pripremama-za-ustanak",
@@ -17331,25 +17263,6 @@
     "prednost": 128
   },
   {
-    "id": "izgori-spomenik-na-mjestu-formiranja-iv-i-v-crnogo",
-    "naselje": {
-      "lat": 43.2466,
-      "lng": 18.6457
-    },
-    "mesto": "Izgori",
-    "naziv": "Spomenik formiranju IV i V crnogorske brigade",
-    "nazivEn": "Monument marking the formation of the IV and V Montenegrin Brigades",
-    "opis": {
-      "sh": "Obeležava mesto formiranja IV i V crnogorske proleterske brigade.",
-      "en": "Marks the place where the 4th and 5th Montenegrin Proletarian Brigades were formed."
-    },
-    "godina": "pre 1963",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
-  },
-  {
     "id": "novi-dulici-spomenik-palim-borcima",
     "naselje": {
       "lat": 43.0556,
@@ -17471,26 +17384,6 @@
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
     "prednost": 128
-  },
-  {
-    "id": "gornji-podgradci-spomen-dom-naroda-potkozarja-u-re",
-    "naselje": {
-      "lat": 45.0565,
-      "lng": 17.0455
-    },
-    "mesto": "Gornji Podgradci",
-    "naziv": "Spomen-dom naroda Potkozarja u revoluciji",
-    "nazivEn": "Memorial hall of the People of Potkozarija in the Revolution",
-    "opis": {
-      "sh": "Memorijalna dvorana narodu Potkozarja u revoluciji, s reljefima I. Dugonjića.",
-      "en": "A memorial hall to the people of Potkozarje in the revolution, with reliefs by I. Dugonjić."
-    },
-    "godina": "pre 1975",
-    "autor": "I. Dugonjić",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 195
   },
   {
     "id": "donji-mamici-spomenik-na-mjestu-strijeljanja-grge",
@@ -25671,22 +25564,6 @@
     "prednost": 450
   },
   {
-    "id": "ada-bista-karolja-ceha",
-    "naselje": {
-      "lat": 45.2196,
-      "lng": 20.0113
-    },
-    "mesto": "Ada",
-    "naziv": "Karolj Čeh",
-    "godina": "1967",
-    "autor": "Trifun Mrkšić",
-    "posveta": "Karolj Čeh",
-    "vrsta": "bista",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 194
-  },
-  {
     "id": "despotovo-bista-dusana-cubica",
     "naselje": {
       "lat": 45.4579,
@@ -27252,6 +27129,37 @@
     "posveta": [
       "Q10992018"
     ],
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "pljeva-zajednicka-grobnica-palih-boraca",
+    "mesto": "Pljeva",
+    "naziv": "Zajednička grobnica palih boraca",
+    "nazivEn": "Collective grave of fallen fighters",
+    "godina": "1954",
+    "vrsta": "groblje",
+    "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.2425,
+      "lng": 17.1313
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "zlot-spomen-ploca-petru-jokanovicu",
+    "naselje": {
+      "lat": 44.0093,
+      "lng": 21.9852
+    },
+    "mesto": "Zlot",
+    "naziv": "Petru Jokanoviću",
+    "nazivEn": "Petar Jokanović",
+    "godina": "1979",
+    "natpis": "На овом месту 5. јула 1943. г. убијен је на зверски начин од стране четника Д. М. члан КПЈ и првоборац НОП-а Петар Јокановић из Злота.",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia",
     "ocena": 0,
     "prednost": 128
   }

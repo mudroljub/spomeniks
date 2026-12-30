@@ -13,7 +13,8 @@ import zapis
 from bodovanje import Znaci
 
 
-FAJLOVI_PODATAKA = ('ISTAKNUTI', 'OSTALI', 'BEZ_LOKACIJE', 'ARHIVA', 'IZVORI', 'IZVORI_STANJA', 'PROVERE_SPOMENIKA', 'PREVODI_EN', 'DETALJI', 'NATPISI')
+FAJLOVI_PODATAKA = ('ISTAKNUTI', 'OSTALI', 'BEZ_LOKACIJE', 'ARHIVA', 'IZVORI', 'IZVORI_STANJA', 'PROVERE_SPOMENIKA', 'PREVODI_EN', 'DETALJI', 'NATPISI',
+                    'PREVODI_RU_NAZIVI', 'PREVODI_RU_DETALJI', 'PREVODI_RU_NATPISI')
 
 
 class ZapisTest(unittest.TestCase):
@@ -132,6 +133,20 @@ class ZapisTest(unittest.TestCase):
             self.assertEqual(zapis.ucitaj_bazu(), [ceo])
             zapis.sacuvaj_bazu([{'id': 'a', 'vrsta': 'spomenik'}])
             self.assertEqual(json.loads(Path(zapis.NATPISI).read_bytes()), {})
+
+    def test_promenjen_tekst_brise_svoj_ruski_prevod(self):
+        a = {'id': 'a', 'vrsta': 'spomenik', 'naziv': 'Spomenik NOB', 'natpis': 'PALIM', 'opis': {'sh': 'Opis', 'en': 'Text'}, 'posveta': 'Borcima'}
+        with self.izolovana_baza(), zapis.zakljucani_podaci():
+            zapis.sacuvaj_bazu([dict(a), {**a, 'id': 'b'}])
+            zapis.upisi_json(zapis.PREVODI_RU_NAZIVI, {'a': 'Памятник', 'b': 'Памятник'})
+            zapis.upisi_json(zapis.PREVODI_RU_NATPISI, {'a': 'ПАВШИМ', 'b': 'ПАВШИМ'})
+            zapis.upisi_json(zapis.PREVODI_RU_DETALJI, {'opisi': {'a': 'Текст', 'b': 'Текст'}, 'spomenici': {'a': {'posveta': 'Бойцам'}, 'b': {'posveta': 'Бойцам'}}})
+            novi = {**a, 'naziv': 'Spomenik bataljonu', 'natpis': 'PALIMA', 'opis': {'sh': 'Nov', 'en': 'Text'}, 'posveta': 'Kuririma'}
+            zapis.sacuvaj_bazu([novi, {**a, 'id': 'b'}])
+            procitaj = lambda p: json.loads(Path(p).read_bytes())
+            self.assertEqual(procitaj(zapis.PREVODI_RU_NAZIVI), {'b': 'Памятник'})
+            self.assertEqual(procitaj(zapis.PREVODI_RU_NATPISI), {'b': 'ПАВШИМ'})
+            self.assertEqual(procitaj(zapis.PREVODI_RU_DETALJI), {'opisi': {'b': 'Текст'}, 'spomenici': {'a': {}, 'b': {'posveta': 'Бойцам'}}})
 
     def test_standardna_putanja_slike_se_ne_upisuje(self):
         spomenici = [{'id': 'a', 'vrsta': 'spomenik', 'slika': 'slike/spomenici/a.webp', 'slikaOdnos': 1.5},

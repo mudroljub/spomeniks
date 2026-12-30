@@ -12,7 +12,7 @@ Provere lokacije i opstanka čuvaju se u data/provere/provere-spomenika.json, ta
 Arhiva (data/van-mape/arhiva.json, ucitaj_arhivu / sacuvaj_arhivu) čuva cele zapise koje aplikacija ne prikazuje, sa istim
 trajnim ID-jem, izvorima i proverama; ID je jedinstven u mapi, spisku bez lokacije i arhivi zajedno.
 Tip polja je u data/tipovi.d.ts; novo polje se dodaje i u REDOSLED, inače ga integritet.py prijavi."""
-import errno, hashlib, json, os, tempfile, threading, time
+import errno, hashlib, json, os, re, tempfile, threading, time
 from contextlib import contextmanager
 from pathlib import Path
 from bodovanje import cuven, oceni, ucitaj_znake
@@ -85,6 +85,7 @@ IZVORI_STANJA = 'data/izvori/izvori-stanja.json'
 STARO_STANJE_DO = 2015  # stanje iz ovako starog izvora mozda vise ne vazi, pa se uz njega prikazuje godina podatka
 PREVODI_EN, DETALJI, NATPISI = 'data/prevodi-en.json', 'data/detalji.json', 'data/natpisi.json'
 PROVERE_SPOMENIKA = 'data/provere/provere-spomenika.json'
+PREVODI_RU_NAZIVI, PREVODI_RU_DETALJI, PREVODI_RU_NATPISI = 'data/prevodi-ru-nazivi.json', 'data/prevodi-ru-detalji.json', 'data/prevodi-ru-natpisi.json'
 POLJA_PROVERE = ('proveraLokacije', 'proveraOpstanka')
 
 
@@ -148,9 +149,12 @@ def putanja_slike(s):
     return f"slike/spomenici/{s['id']}.webp"
 
 
-def sa_imgura(s):
-    """Slika nepoznatog autora, koju treba zameniti slobodnom (docs/ZAMENA_SLIKA.md)."""
-    return s.get('slikaPotpis') == 'Imgur'
+SLOBODNA_LICENCA = re.compile(r'\b(CC0|CC BY|Public domain|javno vlasništvo|GFDL)\b', re.I)
+
+
+def slobodna_slika(s):
+    """Spomenik ima sliku čija je licenca navedena u potpisu; svaku drugu slobodna zamenjuje čim se nađe."""
+    return bool(s.get('slika') and SLOBODNA_LICENCA.search(s.get('slikaPotpis') or ''))
 
 
 def rasiri_sliku(s):
@@ -222,9 +226,30 @@ def _upisi_ocene(zapisi):
         s.update(oceni(s, izvori.get(s['id'], ''), znaci))
 
 
+def _skloni_zastarele_prevode(spomenici):
+    """Ruski prevod važi samo za tekst sa kog je preveden: kad se tekst promeni, prevod se briše, pa ga alati/ruski.py opet traži."""
+    stari = {s['id']: s for s in ucitaj_bazu()}
+    nazivi, detalji, natpisi = (_ucitaj(p, {}) for p in (PREVODI_RU_NAZIVI, PREVODI_RU_DETALJI, PREVODI_RU_NATPISI))
+    domaci = lambda s: (s.get('opis') or {}).get('sh')
+    brisano = set()
+    for s in spomenici:
+        i, star = s['id'], stari.get(s['id'])
+        if not star: continue
+        if star.get('naziv') != s.get('naziv') and nazivi.pop(i, None): brisano.add(PREVODI_RU_NAZIVI)
+        if star.get('natpis') != s.get('natpis') and natpisi.pop(i, None): brisano.add(PREVODI_RU_NATPISI)
+        if domaci(star) != domaci(s) and detalji.get('opisi', {}).pop(i, None): brisano.add(PREVODI_RU_DETALJI)
+        kartica = detalji.get('spomenici', {}).get(i, {})
+        for polje in [p for p in kartica if star.get(p) != s.get(p)]:
+            del kartica[polje]
+            brisano.add(PREVODI_RU_DETALJI)
+    for putanja, paket in ((PREVODI_RU_NAZIVI, nazivi), (PREVODI_RU_DETALJI, detalji), (PREVODI_RU_NATPISI, natpisi)):
+        if putanja in brisano: upisi_json(putanja, paket)
+
+
 @zakljucani_podaci()
 def sacuvaj_bazu(spomenici):
     """Upisuje cele zapise mape: osnovu u dva fajla po važnosti, detalje, natpise i engleske nazive u svoje fajlove, a izvore posebno."""
+    _skloni_zastarele_prevode(spomenici)
     ostali_ids = _ids(BEZ_LOKACIJE, ARHIVA)
     _izdvoj_izvore(spomenici, ostali_ids)
     _izdvoj_provere(spomenici, ostali_ids)

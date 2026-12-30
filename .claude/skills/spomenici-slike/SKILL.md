@@ -17,7 +17,7 @@ Commons i Flickr idu preko dve alatke, ne preko novih skripti. Obe pune isti `sk
 4. **Novi:** `slobodne_slike.py novi <skup.json>` ispisuje slike koje ne liče ni na jedan zapis sa mape, spiska bez lokacije ili arhive. Tu su i biste koje imamo bez slike, jer naziv fajla često ima samo selo i broj, a ime piše na postolju.
 5. **Pregled:** `slobodne_slike.py pregled <skup.json> <folder> "File:…"` pravi `pregled.png`. Pogledaj svaku sliku i uvećaj postolje: natpis potvrđuje ličnost i ispravlja naše ime.
 6. **Licenca sa Flickr-a:** `node alati/flickr.mjs <skup.json> foto <autor>/<id>` čita licencu, datum, opis i tačku. Pokreni samo za izabrane; bez toga ih `upisi` odbija.
-7. **Upis:** `slobodne_slike.py upisi <skup.json> <posao.json>` upisuje sliku, potpis i link, prebacuje na mapu zapis sa spiska bez lokacije ili arhiviranu česmu i ploču i beleži dokaz u `odluke.json`. `isecak` se meri na umanjenoj slici od 500 px, koju alatka preuzima, a ne na originalu. Pri zameni postojeće slike (`zameni`) ispravi `ishod` u odluci, jer alatka upisuje da slike nije bilo. Zatim [obrada novih slika](../spomenici-provera/SKILL.md#obrada-novih-slika) i [provera vrste](references/pravila-za-fotografije.md#izbor-i-upis).
+7. **Upis:** `slobodne_slike.py upisi <skup.json> <posao.json>` upisuje sliku, potpis i link, prebacuje na mapu zapis sa spiska bez lokacije ili arhiviranu česmu i ploču i beleži dokaz u `odluke.json`. `isecak` se meri na umanjenoj slici od 500 px, koju alatka preuzima, a ne na originalu. Postojeću sliku (`zameni`) menja samo slobodna, neslobodnu alatka odbija; pri zameni ispravi `ishod` u odluci, jer alatka upisuje da slike nije bilo. Zatim [obrada novih slika](../spomenici-provera/SKILL.md#obrada-novih-slika) i [provera vrste](references/pravila-za-fotografije.md#izbor-i-upis).
 8. **Evidencija:** obrađenu kategoriju ili upit upiši u `data/izvori/evidencija.json`, grupa „Commons i fotografije“.
 
 Nov spomenik sa geotagovane slike dodaje `alati/commons_dodaj.py` (naslovi sa prefiksom `File:`).
@@ -48,7 +48,7 @@ Kad sajt van tabele da upotrebljivu sliku našeg spomenika, dodaj ga ovde; nepro
 
 ## Commons
 
-**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Dozvoljen je za [zamenu Imgur slika i slika sa žigom](../../../docs/ZAMENA_SLIKA.md), samo alatkom `alati/slobodne_slike.py` i samo za fajlove prethodno nađene Google pretragom; prvi odgovor 429 prekida rad. Do tada traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
+**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Da li je trenutno otvoren za [plan slobodnih slika](../../../docs/ZAMENA_SLIKA.md) piše u njegovim pravilima; kad jeste, samo alatkom `alati/slobodne_slike.py`: za nađene fajlove i za čitanje spiskova kategorija bez slika; prvo odbijanje prekida rad. Do tada traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
 
 ### Kategorije
 
@@ -105,7 +105,7 @@ Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-
 - Za već poznate ID-jeve ne otvaraj strane: `https://www.flickr.com/services/oembed/?format=json&url=<strana fotografije>` jednim lakim zahtevom, bez ključa, daje naslov, autora, licencu i sliku širine 1024 px. Datum i tačku daje samo `foto`.
 - Naziv mesta u naslovu ume da bude pogrešan ili tuđ (`Mazera` je Mareza, `Perucice` su Pečurice, `Polaca` je naš Kijevo). Pre novog zapisa pretraži bazu po okolini i po natpisu, ne samo po imenu.
 - Nula pogodaka za park ponovi sa imenom šire oblasti ili planine: snimci Mrakovice su pod „Kozara“.
-- Za fotografiju bez slobodne licence važi [izuzetak za Flickr](references/pravila-za-fotografije.md#izbor-i-upis).
+- Za fotografiju bez slobodne licence važi [pravilo za neslobodne slike](references/pravila-za-fotografije.md#izbor-i-upis).
 
 ## Stare knjige
 
