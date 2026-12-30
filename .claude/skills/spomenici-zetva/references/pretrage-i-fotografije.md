@@ -64,3 +64,13 @@ Autora i priređivača uzmi iz impresuma: osoba navedena „za izdavače“ nije
 Kad OCR ne daje pouzdan natpis, čitaj sken na najmanje 150 dpi. Fotografija natpisa ima prednost nad suprotnim štampanim prepisom; nečitka mesta označi u sirovim zapisima i ne objavljuj nepotpun natpis kao celovit. Proveri uzorak od 20 zapisa prema izvornim stranama; više od dve greške zahteva ispravku postupka i širu proveru pogođenog dela. Godina stradanja, osnivanja ustanove ili početka gradnje nije automatski godina podizanja spomenika.
 
 Posle rada ažuriraj odgovarajući unos u [evidenciji izvora](../../../../docs/IZVORI.md#održavanje-evidencije): datum, tačno obrađen skup i vrstu posla, rezultat, preostali deo i uslov za ponavljanje. Razlikuj preuzet, delimično obrađen i završen prolaz; ako obim nije poznat, napiši to. Nemoj ponovo prepisivati ceo izvor radi nekoliko otvorenih identiteta.
+
+## Studentski radovi
+
+- **Najviše vrede radovi o jednom kraju i terenski popisi.** Radovi o čuvenim spomenicima i poznatim autorima uglavnom ponavljaju ono što imamo. Obrađene radove i ishode daje `python -I alati/red.py izvori --trazi "<autor, naslov ili mesto>"`.
+- **PDF** se preuzima jednom u `izvori/studentski-radovi/` (van Gita) i briše posle obrade. Nalaz se beleži uz stranu, a podatak prenet iz knjige proverava u toj knjizi; dva rada sa istom tvrdnjom iz iste knjige su jedan dokaz. Nalaz iz seminarskog rada traži drugi izvor.
+- **Fotografije iz radova** su bez potvrđene licence privremene i služe samo spomeniku bez slike.
+- **Redosled:** sve republike i Kosovo, svi veći univerziteti; Slovenija na kraju i samo za konkretnu prazninu (korisnik, 2026-12-30).
+- **Repozitorijumi:** Banja Luka `pub.unibl.org`, `eteze.unibl.org`; Srbija `phaidrabg.bg.ac.rs`, `cris.uns.ac.rs`, `phaidrani.ni.ac.rs`, `phaidrakg.kg.ac.rs`, a NaRDUS umesto PDF-a vraća stranu; Crna Gora `eteze.ucg.ac.me`; Priština `filozofiku.uni-pr.edu`; Makedonija `repository.ukim.mk`, `eprints.ugd.edu.mk`, `eprints.uklo.edu.mk`; zbirno OpenAIRE (`api.openaire.eu`), slab za ćirilicu i albanski. Ostali preko pretraživača, uz ograničenje na domen.
+- **Upiti:** „spomenik“, „partizansko groblje“, „спомен-обележје“, „përmendore“, „lapidar“, „Lufta Nacionalçlirimtare“, uz mesto ili vajara.
+- **Odbili zahtev 2026-12-30**, ne koriste se do korisnikovog naloga: CORE, `repozitorij.uni-lj.si` (umesto njega openscience.si), hrvatski repozitorijumi na platformi Dabar, `dspace.cuni.cz`, `mdpi.com`, `tracesofwar.com`, `ahnp.ub.uni-heidelberg.de`.

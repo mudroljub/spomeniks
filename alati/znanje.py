@@ -238,6 +238,7 @@ class Mreza:
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('tekst', nargs='*'); p.add_argument('--broj', type=int, default=15)
     a = p.parse_args()

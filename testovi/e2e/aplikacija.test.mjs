@@ -2973,6 +2973,30 @@ test('stara adresa dela na stranici autora vodi na standardne detalje spomenika'
   assert.equal(await izvrsi('location.href'), `${server.adresa}?jezik=en#${id}`)
 })
 
+test('zadrzane plocice podloge ne blokiraju pretragu i ture', async () => {
+  const {send, slusaj} = pregledac
+  let aktivno = true
+  let zaustavljeni = 0
+  slusaj(m => {
+    if (aktivno && m.method === 'Fetch.requestPaused') zaustavljeni++
+  })
+  await send('Network.setBypassServiceWorker', {bypass: true})
+  await send('Network.setCacheDisabled', {cacheDisabled: true})
+  await send('Fetch.enable', {patterns: ['server.arcgisonline.com', 'tiles.stadiamaps.com'].map(domen => ({urlPattern: `*${domen}/*`}))})
+  try {
+    await otvori()
+    assert.ok(zaustavljeni > 0, 'pločice su još zadržane')
+    assert.equal(await izvrsi("document.querySelector('polje-pretraga input').disabled"), false)
+    await sacekaj("document.querySelector('planer-rute').definicije.length", 'učitane ture dok pločice čekaju')
+  } finally {
+    aktivno = false
+    await send('Page.navigate', {url: 'about:blank'})
+    await send('Fetch.disable')
+    await send('Network.setCacheDisabled', {cacheDisabled: false})
+    await send('Network.setBypassServiceWorker', {bypass: false})
+  }
+})
+
 test('zadrzane posvete i ture ne blokiraju mapu i naknadno dopune otvorene detalje', async () => {
   const {send, slusaj} = pregledac
   const zaustavljeni = []

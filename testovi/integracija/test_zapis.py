@@ -134,6 +134,38 @@ class ZapisTest(unittest.TestCase):
             zapis.sacuvaj_bazu([{'id': 'a', 'vrsta': 'spomenik'}])
             self.assertEqual(json.loads(Path(zapis.NATPISI).read_bytes()), {})
 
+    def test_baza_se_cita_posle_prekida_izmedju_natpisa_i_detalja(self):
+        upisi = zapis.upisi_json
+        stari = {'id': 'a', 'vrsta': 'spomenik', 'natpis': 'STARI'}
+        novi = {'id': 'b', 'vrsta': 'spomenik', 'natpis': 'NOVI'}
+        with self.izolovana_baza():
+            zapis.sacuvaj_bazu([dict(stari)])
+
+            def prekid_pre_detalja(putanja, podaci):
+                if putanja == zapis.DETALJI:
+                    raise OSError('prekid pre detalja')
+                return upisi(putanja, podaci)
+
+            with patch.object(zapis, 'upisi_json', prekid_pre_detalja):
+                with self.assertRaisesRegex(OSError, 'prekid pre detalja'):
+                    zapis.sacuvaj_bazu([dict(novi)])
+            self.assertEqual(zapis.ucitaj_bazu()[0]['natpis'], 'STARI')
+            self.assertEqual(json.loads(Path(zapis.NATPISI).read_bytes()), {'a': 'STARI', 'b': 'NOVI'})
+
+            def prekid_pre_brisanja(putanja, podaci):
+                if putanja == zapis.NATPISI:
+                    raise OSError('prekid pre brisanja')
+                return upisi(putanja, podaci)
+
+            with patch.object(zapis, 'upisi_json', prekid_pre_brisanja):
+                with self.assertRaisesRegex(OSError, 'prekid pre brisanja'):
+                    zapis.sacuvaj_bazu([dict(novi)])
+            self.assertNotIn('natpis', zapis.ucitaj_bazu()[0])
+
+            zapis.sacuvaj_bazu([dict(novi)])
+            self.assertEqual(zapis.ucitaj_bazu()[0]['natpis'], 'NOVI')
+            self.assertEqual(json.loads(Path(zapis.NATPISI).read_bytes()), {'b': 'NOVI'})
+
     def test_promenjen_tekst_brise_svoj_ruski_prevod(self):
         a = {'id': 'a', 'vrsta': 'spomenik', 'naziv': 'Spomenik NOB', 'natpis': 'PALIM', 'opis': {'sh': 'Opis', 'en': 'Text'}, 'posveta': 'Borcima'}
         with self.izolovana_baza(), zapis.zakljucani_podaci():

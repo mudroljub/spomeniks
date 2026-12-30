@@ -365,3 +365,20 @@ L.tileLayer('https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}{r}.pn
   referrerPolicy: 'strict-origin-when-cross-origin',
   ...ucitajTokomPrevlacenja,
 }).addTo(mapa)
+
+// Podloga ima kratak prioritet na sporoj vezi. Pretraga i ture zatim mogu da se učitaju i dok pločice kasne.
+export const sacekajPodlogu = () => new Promise(resi => requestAnimationFrame(() => {
+  const slojevi = []
+  mapa.eachLayer(sloj => { if (sloj instanceof L.GridLayer && sloj.isLoading()) slojevi.push(sloj) })
+  let preostalo = slojevi.length
+  if (!preostalo) return resi()
+
+  const zavrsi = () => {
+    clearTimeout(rok)
+    slojevi.forEach(sloj => sloj.off('load', ucitan))
+    resi()
+  }
+  const ucitan = () => { if (--preostalo === 0) zavrsi() }
+  const rok = setTimeout(zavrsi, 1000)
+  slojevi.forEach(sloj => sloj.once('load', ucitan))
+}))

@@ -1994,6 +1994,7 @@
     },
     "mesto": "Postira",
     "naziv": "Spomenik palim borcima",
+    "autor": "Budimir Pervan",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia"
@@ -10904,6 +10905,7 @@
     "priblizno": true,
     "mesto": "Zmijavci",
     "naziv": "Spomenik NOB",
+    "godina": "1956",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia"
@@ -13397,6 +13399,10 @@
   },
   {
     "id": "alan-spomenik-na-vrtlini",
+    "koordinate": {
+      "lat": 45.06471,
+      "lng": 14.93332
+    },
     "mesto": "Alan",
     "polozaj": "Proplanak Vrtlina, levo od ceste Alan–Senj",
     "naziv": "Spomenik na Vrtlini",
@@ -13416,6 +13422,10 @@
   },
   {
     "id": "antunovac-spomenik-palim-borcima",
+    "koordinate": {
+      "lat": 45.48698,
+      "lng": 18.67272
+    },
     "mesto": "Antunovac",
     "naziv": "Spomenik palim borcima NOR-a i žrtvama fašističkog terora",
     "godina": "1960",
@@ -13444,6 +13454,10 @@
   },
   {
     "id": "laskovica-spomen-kosturnica-boraca-sjevernodalmati",
+    "koordinate": {
+      "lat": 43.91436,
+      "lng": 15.94491
+    },
     "mesto": "Laškovica",
     "polozaj": "Raskrižje puta Rupe–Ićevo u Laškovici",
     "naziv": "Spomen-kosturnica boraca Sjevernodalmatinskog odreda i V. brigade XIX. divizije",
@@ -13986,6 +14000,7 @@
     "slikaPotpis": "ccn-images.hr",
     "naziv": "Biste u Parku narodnih heroja",
     "nazivEn": "Busts in the Park of National Heroes",
+    "autor": "Stanislav Mišić & Kosta Angeli Radovani & Želimir Janeš & Belizar Bahorić & Stevan Luketić & Ksenija Kantoci & Vjekoslav Poljan",
     "posveta": [
       "Q1288702",
       "Q1253890"
@@ -14074,6 +14089,7 @@
     "slikaPotpis": "ccn-images.hr",
     "naziv": "Spomen-kosturnica 11 streljanih komunista",
     "nazivEn": "Memorial Ossuary of 11 Executed Communists",
+    "godina": "1950",
     "posveta": "11 komunista streljanih 1942. godine",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
@@ -14598,6 +14614,7 @@
       "sh": "Preko ploče je postavljena ploča braniteljima Domovinskog rata, a na betonskoj zastavi zvezda je zamenjena hrvatskim grbom.",
       "en": "A plaque to defenders in the Croatian War of Independence was mounted over the original one, and the star on the concrete flag was replaced by the Croatian coat of arms."
     },
+    "godina": "1967",
     "stanje": "ostecen",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia"
@@ -14702,6 +14719,10 @@
   },
   {
     "id": "podvinje-spomenik-palim-borcima",
+    "koordinate": {
+      "lat": 45.19077,
+      "lng": 18.0288
+    },
     "mesto": "Podvinje",
     "polozaj": "Središte",
     "naziv": "Spomenik palim borcima",
@@ -14714,6 +14735,10 @@
   },
   {
     "id": "stari-perkovci-spomenik-palim-borcima",
+    "koordinate": {
+      "lat": 45.21969,
+      "lng": 18.3491
+    },
     "mesto": "Stari Perkovci",
     "naziv": "Spomenik palim borcima",
     "nazivEn": "Monument to Fallen Fighters",
@@ -14725,6 +14750,10 @@
   },
   {
     "id": "zaton-nin-spomenik-palim-borcima",
+    "koordinate": {
+      "lat": 44.2193,
+      "lng": 15.17688
+    },
     "mesto": "Zaton",
     "polozaj": "Kod Nina",
     "naziv": "Spomenik palim borcima",
@@ -14947,6 +14976,10 @@
   },
   {
     "id": "ivanci-spomenik-nob",
+    "koordinate": {
+      "lat": 45.15385,
+      "lng": 19.04887
+    },
     "mesto": "Ivanci",
     "naziv": "Spomenik NOB",
     "godina": "1957",
@@ -19385,19 +19418,6 @@
     "mesto": "Novo Selo",
     "naziv": "Spomen-česma",
     "godina": "1969",
-    "stanje": "nepoznato",
-    "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "ostrovo-spomen-cesma",
-    "koordinate": {
-      "lat": 44.713556,
-      "lng": 21.115667
-    },
-    "mesto": "Ostrovo",
-    "naziv": "Spomen-česma",
-    "godina": "1968",
     "stanje": "nepoznato",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia"
@@ -35381,5 +35401,1030 @@
     "stanje": "nepoznato",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "crno-spomenik-palim-borcima-i-zrtvama",
+    "koordinate": {
+      "lat": 44.11358,
+      "lng": 15.29005
+    },
+    "priblizno": true,
+    "mesto": "Crno",
+    "polozaj": "Ispred osnovne škole",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+    "opis": {
+      "sh": "Bio je posvećen jedanaestorici palih boraca i žrtava fašizma. Srušen je do temelja 1990-ih.",
+      "en": "It was dedicated to 11 fallen fighters and victims of fascism. It was razed in the 1990s."
+    },
+    "godina": "1984",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "omis-mozaik-na-prelomu-vjekova",
+    "koordinate": {
+      "lat": 43.4447,
+      "lng": 16.6886
+    },
+    "priblizno": true,
+    "mesto": "Omiš",
+    "naziv": "Na prelomu vjekova",
+    "nazivEn": "At the Turn of the Ages",
+    "opis": {
+      "sh": "Spomen-mozaik NOB-u je srušen 1990-ih.",
+      "en": "The mosaic to the People’s Liberation Struggle was destroyed in the 1990s."
+    },
+    "godina": "1981",
+    "autor": "Joko Knežević",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "karlovac-bista-mate-mejasica",
+    "koordinate": {
+      "lat": 45.4929,
+      "lng": 15.5553
+    },
+    "priblizno": true,
+    "mesto": "Karlovac",
+    "polozaj": "Ispred Hrvatskog doma",
+    "naziv": "Mate Mejašić",
+    "autor": "Stanislav Mišić",
+    "posveta": "Mate Mejašić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "karlovac-bista-ive-lole-ribara-kod-zorin-doma",
+    "koordinate": {
+      "lat": 45.4929,
+      "lng": 15.5553
+    },
+    "priblizno": true,
+    "mesto": "Karlovac",
+    "polozaj": "Ispred kazališta Zorin dom",
+    "naziv": "Ivo Lola Ribar",
+    "autor": "Kosta Angeli Radovani",
+    "posveta": [
+      "Q1265884"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "karlovac-bista-dragomira-drakulica",
+    "koordinate": {
+      "lat": 45.4929,
+      "lng": 15.5553
+    },
+    "priblizno": true,
+    "mesto": "Karlovac",
+    "polozaj": "Ispred Opće bolnice",
+    "naziv": "Dragomir Drakulić Puba",
+    "autor": "Ivan Pavičić",
+    "posveta": "Dragomir Drakulić Puba",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "karlovac-bista-herte-turze",
+    "koordinate": {
+      "lat": 45.4929,
+      "lng": 15.5553
+    },
+    "priblizno": true,
+    "mesto": "Karlovac",
+    "polozaj": "Ispred Osnovne škole Banija",
+    "naziv": "Herta Turza",
+    "autor": "Ante Despot",
+    "posveta": "Herta Turza",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "karlovac-bista-josipa-bencica",
+    "koordinate": {
+      "lat": 45.4929,
+      "lng": 15.5553
+    },
+    "priblizno": true,
+    "mesto": "Karlovac",
+    "polozaj": "Ispred nekadašnje tvornice „ŽE-ČE“",
+    "naziv": "Josip Benčić",
+    "autor": "Vjekoslav Poljan",
+    "posveta": "Josip Benčić",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "karlovac-bista-rase-stanisavljevica",
+    "koordinate": {
+      "lat": 45.4929,
+      "lng": 15.5553
+    },
+    "priblizno": true,
+    "mesto": "Karlovac",
+    "polozaj": "Ispred Osnovne škole Dragojle Jarnević",
+    "naziv": "Raša Stanisavljević",
+    "autor": "Franjo Vlahović",
+    "posveta": "Raša Stanisavljević",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "karlovac-bista-ivice-gojaka-u-turnju",
+    "koordinate": {
+      "lat": 45.4929,
+      "lng": 15.5553
+    },
+    "priblizno": true,
+    "mesto": "Karlovac",
+    "polozaj": "Ispred Osnovne škole Turanj",
+    "naziv": "Ivica Gojak",
+    "autor": "Stanislav Mišić",
+    "posveta": "Ivica Gojak",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "pancevo-spomenik-streljanim-rodoljubima-iz-borce",
+    "koordinate": {
+      "lat": 44.86963,
+      "lng": 20.63668
+    },
+    "mesto": "Pančevo",
+    "naziv": "Spomenik streljanim rodoljubima iz Borče",
+    "nazivEn": "Monument to Executed Patriots from Borča",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "gornja-rijeka-spomenik-nob",
+    "koordinate": {
+      "lat": 46.109891,
+      "lng": 16.391527
+    },
+    "mesto": "Gornja Rijeka",
+    "polozaj": "Trg Sidonije Rubido Erdödy",
+    "naziv": "Spomenik NOB",
+    "nazivEn": "WW2 Monument",
+    "godina": "1950-ih",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "dragalovci-spomenik-nob",
+    "mesto": "Dragalovci",
+    "naziv": "Spomenik NOB",
+    "godina": "1951-1952",
+    "posveta": [
+      "Q20437028"
+    ],
+    "stanje": "nepoznato",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "kostajnica-spomenik-omladinskih-brigada",
+    "mesto": "Kostajnica",
+    "polozaj": "Bašta Vojina Paravca",
+    "naziv": "Spomenik NOB",
+    "godina": "1951",
+    "posveta": [
+      "Q20437028"
+    ],
+    "stanje": "nepoznato",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "zagreb-bista-marice-pataki",
+    "mesto": "Zagreb",
+    "polozaj": "Dvorište vrtića „Marica Pataki“, danas „Potočnica“",
+    "naziv": "Marica Pataki",
+    "godina": "1970",
+    "autor": "Stanko Mišić",
+    "posveta": "Marica Pataki",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-zaprudje-bista-kate-pejnovic",
+    "mesto": "Zagreb (Zapruđe)",
+    "polozaj": "Ispred vrtića „Kata Pejnović“",
+    "naziv": "Kata Pejnović",
+    "autor": "Vanja Radauš",
+    "posveta": "Kata Pejnović",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-radnicki-dom-bista-anke-butorac",
+    "mesto": "Zagreb",
+    "polozaj": "Radnički dom „Đuro Salaj“, Trg kralja Petra Krešimira IV 2",
+    "naziv": "Anka Butorac",
+    "godina": "1962",
+    "autor": "Vanja Radauš",
+    "posveta": [
+      "Q3438424"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-bista-josipe-vardijan",
+    "mesto": "Zagreb",
+    "polozaj": "Lašćinska cesta 32, ulaz u vrtić „Josipa Vardijan“, danas „Mali princ“",
+    "naziv": "Josipa Vardijan",
+    "posveta": "Josipa Vardijan",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-bista-ljubice-gerovac",
+    "mesto": "Zagreb",
+    "polozaj": "Ugao Odranske i Stupničke ulice",
+    "naziv": "Ljubica Gerovac",
+    "autor": "Ivan Sabolić",
+    "posveta": "Ljubica Gerovac",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-reljef-andjele-cvetkovic",
+    "mesto": "Zagreb",
+    "polozaj": "Vrtić koji je nosio njeno ime",
+    "naziv": "Anđela Cvetković",
+    "autor": "Stjepan Gračan",
+    "posveta": "Anđela Cvetković",
+    "stanje": "uklonjen",
+    "vrsta": "reljef",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-skola-bista-kate-dumbovic",
+    "mesto": "Zagreb (Trešnjevka)",
+    "polozaj": "Ispred škole „Kata Dumbović“, danas OŠ Julija Klovića",
+    "naziv": "Kata Dumbović",
+    "autor": "Luka Ilić",
+    "posveta": [
+      "Q12752637"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zajecar-bista-vasilija-djurovica-zarkog",
+    "koordinate": {
+      "lat": 43.90311,
+      "lng": 22.27855
+    },
+    "priblizno": true,
+    "mesto": "Zaječar",
+    "polozaj": "Kasarna „Nikola Pašić“",
+    "naziv": "Vasilije Đurović Žarki",
+    "nazivEn": "Vasilije Đurović Žarki",
+    "posveta": [
+      "Q16081689"
+    ],
+    "stanje": "zatvoren",
+    "vrsta": "bista",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "vis-skola-statua-josipa-broza-tita",
+    "mesto": "Vis",
+    "polozaj": "Trijem osnovne škole",
+    "naziv": "Josip Broz Tito",
+    "godina": "1964",
+    "autor": "Antun Augustinčić",
+    "posveta": [
+      "Q9161"
+    ],
+    "stanje": "nepoznato",
+    "vrsta": "statua",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "donji-kucan-spomenik-florijanu-bobicu",
+    "koordinate": {
+      "lat": 46.282979,
+      "lng": 16.390091
+    },
+    "mesto": "Donji Kučan",
+    "slika": "slike/arhiva/donji-kucan-spomenik-florijanu-bobicu.webp",
+    "slikaOdnos": 1.039,
+    "slikaPotpis": "Putovima revolucije, 1979",
+    "naziv": "Spomenik Florijanu Bobiću",
+    "nazivEn": "Monument to Florijan Bobić",
+    "opis": {
+      "sh": "Srušen je 2024. pri rušenju ostataka tvornice namještaja koja je nosila njegovo ime. Reljef s likom heroja i najvredniji dijelovi su spašeni.",
+      "en": "Demolished in 2024 with the remains of the furniture factory that bore his name. The relief portrait and the most valuable parts were saved."
+    },
+    "posveta": "Florijan Bobić",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "gorica-svetojanska-spomenik",
+    "koordinate": {
+      "lat": 45.71568,
+      "lng": 15.59284
+    },
+    "priblizno": true,
+    "mesto": "Gorica Svetojanska",
+    "slika": "slike/arhiva/gorica-svetojanska-spomenik.webp",
+    "slikaOdnos": 1.153,
+    "slikaPotpis": "Hrženjak, 2002, str. 300",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to Fallen Fighters",
+    "opis": {
+      "sh": "U sjećanje na 30 palih boraca. Ploča i skulptura partizana uništene su 1991, a na istom mjestu podignut je spomenik braniteljima Domovinskog rata.",
+      "en": "In memory of 30 fallen fighters. The plaque and Partisan sculpture were destroyed in 1991, and a monument to Croatian War of Independence defenders was built on the spot."
+    },
+    "autor": "Julije Papić",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "hrascina-spomenik-palim-borcima",
+    "mesto": "Hrašćina",
+    "naziv": "Spomenik palim borcima",
+    "opis": {
+      "sh": "Skulptura partizana srušena je devedesetih traktorom i navodno rastaljena. Na postolju je danas ploča „Svima palima za Hrvatsku“.",
+      "en": "The Partisan sculpture was pulled down with a tractor in the 1990s and reportedly melted. The pedestal now has a plaque “To all who fell for Croatia”."
+    },
+    "autor": "Vanja Radauš",
+    "stanje": "uklonjen",
+    "vrsta": "statua",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "lobor-spomenik-nob",
+    "mesto": "Lobor",
+    "polozaj": "Trg svete Ane",
+    "naziv": "Spomenik NOB",
+    "opis": {
+      "sh": "Betonski spomenik s pločom i petnaestak imena boraca srušen je 9. travnja 2002.",
+      "en": "The concrete monument, with a plaque naming about fifteen fighters, was demolished on 9 April 2002."
+    },
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "mursko-sredisce-bista-karla-mrazovica",
+    "mesto": "Mursko Središće",
+    "naziv": "Karlo Mrazović Gašpar",
+    "posveta": "Karlo Mrazović",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "novaki-spomenik-palim-borcima",
+    "koordinate": {
+      "lat": 45.79499,
+      "lng": 15.80012
+    },
+    "mesto": "Novaki",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "opis": {
+      "sh": "Srušen je na Uskrs 1991. Na njegovom mjestu je križ braniteljima Domovinskog rata.",
+      "en": "Demolished at Easter 1991. A cross to Croatian War of Independence defenders stands in its place."
+    },
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "ivanec-bistranski-spomenik-omladinskom-bataljonu",
+    "mesto": "Ivanec Bistranski",
+    "naziv": "Spomenik Omladinskom bataljonu Zagrebačkog partizanskog odreda",
+    "opis": {
+      "sh": "Posvećen osnivanju i borbi bataljona, poginulim borcima i 36 obješenih talaca. Uništen je eksplozivom 6. kolovoza 1992.",
+      "en": "Dedicated to the founding and battle of the battalion, its fallen fighters and 36 hanged hostages. Destroyed with explosives on 6 August 1992."
+    },
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "samobor-biste-sedam-sekretara-skoj-a",
+    "mesto": "Samobor",
+    "polozaj": "Ispred nekadašnje vojarne „7 sekretara SKOJ-a“",
+    "brojBisti": 7,
+    "naziv": "Sedam sekretara SKOJ-a",
+    "opis": {
+      "sh": "Svih sedam brončanih bista nestalo je krajem rujna 1991.",
+      "en": "All seven bronze busts disappeared at the end of September 1991."
+    },
+    "stanje": "uklonjen",
+    "vrsta": "biste",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-pescenica-bista-miloja-pavlovica",
+    "mesto": "Zagreb (Peščenica)",
+    "polozaj": "Laurenčićeva, nekadašnja Osnovna škola „Miloje Pavlović“",
+    "naziv": "Miloje Pavlović",
+    "opis": {
+      "sh": "Posvećeno direktoru kragujevačke gimnazije, strijeljanom sa svojim đacima 21. listopada 1941.",
+      "en": "Dedicated to the headmaster of the Kragujevac grammar school, shot with his pupils on 21 October 1941."
+    },
+    "posveta": "Miloje Pavlović",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zagreb-petreticev-trg-bista-josipa-preskara",
+    "mesto": "Zagreb",
+    "polozaj": "Petretićev trg",
+    "naziv": "Josip Preskar",
+    "posveta": "Josip Preskar",
+    "stanje": "uklonjen",
+    "vrsta": "bista",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "sarajevo-gradski-park-bista-danijela-ozme",
+    "mesto": "Sarajevo",
+    "polozaj": "Gradski park",
+    "naziv": "Danijel Ozmo",
+    "godina": "pre 1974",
+    "posveta": "Danijel Ozmo",
+    "stanje": "nepoznato",
+    "vrsta": "bista",
+    "drzava": "Bosnia and Herzegovina"
+  },
+  {
+    "id": "vinkovci-spomen-kosturnica-boraca-nor-a",
+    "koordinate": {
+      "lat": 45.2883997,
+      "lng": 18.8045661
+    },
+    "mesto": "Vinkovci",
+    "polozaj": "Središnji gradski park, Trg bana Josipa Šokčevića",
+    "slika": "slike/arhiva/vinkovci-spomen-kosturnica-boraca-nor-a.webp",
+    "slikaOdnos": 1.333,
+    "slikaPotpis": "Andrija Ćavar, Registar kulturnih dobara RH",
+    "naziv": "Spomen-kosturnica boraca NOR-a",
+    "nazivEn": "Ossuary of WWII Fighters",
+    "opis": {
+      "sh": "Pod spomenikom su bili ostaci 15 boraca ubijenih 1942. Izvađeni su 2015. pri obnovi parka, a spomenik je uklonjen.",
+      "en": "The remains of 15 fighters killed in 1942 lay beneath the monument. They were exhumed in 2015 during the park renovation and the monument was removed."
+    },
+    "godina": "1986",
+    "autor": "Ivan Križanac",
+    "stanje": "uklonjen",
+    "vrsta": "groblje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "donji-muc-spomen-ploca-palim-borcima-i-zrtvama",
+    "koordinate": {
+      "lat": 43.69486,
+      "lng": 16.46014
+    },
+    "priblizno": true,
+    "mesto": "Donji Muć",
+    "polozaj": "Pročelje društvenog doma",
+    "naziv": "Palim borcima i žrtvama fašističkog terora",
+    "nazivEn": "To Fallen Fighters and Victims of Fascist Terror",
+    "opis": {
+      "sh": "Na četiri kamene ploče bila su imena 73 pala borca i 24 civilne žrtve. Skinute su 2021. pri obnovi doma.",
+      "en": "Four stone slabs bore the names of 73 fallen fighters and 24 civilian victims. They were taken down in 2021 during the renovation of the hall."
+    },
+    "stanje": "uklonjen",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zadar-spomen-obiljezje-prvoj-celiji-kpj",
+    "koordinate": {
+      "lat": 44.1168594,
+      "lng": 15.2353257
+    },
+    "priblizno": true,
+    "mesto": "Zadar",
+    "polozaj": "Bastion sv. Roka, Bedem zadarskih pobuna",
+    "naziv": "Spomen-obilježje osnivanju prve ćelije KPJ u Zadru",
+    "nazivEn": "Memorial to the First Communist Party Cell in Zadar",
+    "opis": {
+      "sh": "Premješteno je sa bastiona u Narodni muzej Zadar.",
+      "en": "Moved from the bastion to the National Museum Zadar."
+    },
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zdenci-palim-borcima",
+    "koordinate": {
+      "lat": 45.58351,
+      "lng": 17.95133
+    },
+    "mesto": "Zdenci",
+    "naziv": "Spomenik palim borcima",
+    "godina": "1956",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "zazina-palim-borcima",
+    "koordinate": {
+      "lat": 45.51291,
+      "lng": 16.23914
+    },
+    "mesto": "Žažina",
+    "naziv": "Spomenik palim borcima",
+    "godina": "1954",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "velike-sredice-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.88615,
+      "lng": 16.81971
+    },
+    "mesto": "Velike Sredice",
+    "naziv": "Spomenik žrtvama fašističkog terora",
+    "godina": "1960",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "velika-pisanica-palim-borcima-i-zrtvama",
+    "koordinate": {
+      "lat": 45.80196,
+      "lng": 17.06598
+    },
+    "mesto": "Velika Pisanica",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1955",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "trnava-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.25904,
+      "lng": 18.2548
+    },
+    "mesto": "Trnava",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "tobolic-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.12963,
+      "lng": 15.44257
+    },
+    "mesto": "Tobolić",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "sumetlica-milanu-tomicu-slobodanu",
+    "koordinate": {
+      "lat": 45.31418,
+      "lng": 17.3929
+    },
+    "mesto": "Šumetlica",
+    "naziv": "Spomenik Milanu Tomiću Slobodanu",
+    "godina": "1982",
+    "autor": "Svan Vujučić",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "sumetlica-palim-borcima-i-zrtvama-fasistickog",
+    "koordinate": {
+      "lat": 45.31903,
+      "lng": 17.3948
+    },
+    "mesto": "Šumetlica",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1953",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "sadilovac-palim-borcima",
+    "koordinate": {
+      "lat": 44.94032,
+      "lng": 15.71736
+    },
+    "mesto": "Sadilovac",
+    "naziv": "Spomenik palim borcima",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "prgomelje-cast-palih-boraca-i-zrtava-fasistickog",
+    "koordinate": {
+      "lat": 45.88825,
+      "lng": 16.75052
+    },
+    "mesto": "Prgomelje",
+    "naziv": "Spomenik u čast palih boraca i žrtava fašističkog terora",
+    "godina": "1960",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "poljica-nin-palim-borcima-i-zrtvama-fasistickog",
+    "koordinate": {
+      "lat": 44.21689,
+      "lng": 15.28571
+    },
+    "mesto": "Poljica (Nin)",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "orljavac-odrzavanju-i-konferencije-skoj-a-za-kotar",
+    "koordinate": {
+      "lat": 45.41121,
+      "lng": 17.49639
+    },
+    "mesto": "Orljavac",
+    "naziv": "Spomenik održavanju I. konferencije SKOJ-a za kotar Požegu, formiranju VI Slavonskog korpusa i palim borcima",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "obrovnica-palim-borcima-i-zrtvama-fasistickog",
+    "koordinate": {
+      "lat": 45.82754,
+      "lng": 16.88287
+    },
+    "mesto": "Obrovnica",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1961",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "novoseljani-cast-palih-boraca-i-zrtava-fasistickog",
+    "koordinate": {
+      "lat": 45.89349,
+      "lng": 16.87071
+    },
+    "mesto": "Novoseljani",
+    "naziv": "Spomenik u čast palih boraca i žrtava fašističkog terora",
+    "godina": "1961",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "mravince-palim-borcima-i-zrtvama-fasistickog",
+    "koordinate": {
+      "lat": 43.53203,
+      "lng": 16.51813
+    },
+    "mesto": "Mravince",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1974",
+    "autor": "Mirko Ostoja",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "miljanovac-palim-borcima-i-zrtvama-fasizma",
+    "koordinate": {
+      "lat": 45.52977,
+      "lng": 17.21593
+    },
+    "mesto": "Miljanovac",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "godina": "1961",
+    "autor": "Nikola Kečanin",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "medari-trnava-palim-borcima-i-zrtvama-fasistickog",
+    "koordinate": {
+      "lat": 45.26656,
+      "lng": 17.28977
+    },
+    "mesto": "Medari - Trnava",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1953",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "krs-palim-borcima",
+    "koordinate": {
+      "lat": 44.72922,
+      "lng": 15.31946
+    },
+    "mesto": "Krš",
+    "naziv": "Spomenik palim borcima",
+    "godina": "1953",
+    "autor": "Miroslav Vertačnik",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "kricke-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.3698,
+      "lng": 17.09392
+    },
+    "mesto": "Kričke",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1981",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "kotezi-mjestu-ubojstva-ante-martinca",
+    "koordinate": {
+      "lat": 43.20161,
+      "lng": 17.35186
+    },
+    "mesto": "Kotezi",
+    "naziv": "Spomenik na mjestu ubojstva Ante Martinca",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "kostajnica-palim-borcima-ustanik",
+    "koordinate": {
+      "lat": 45.22755,
+      "lng": 16.54082
+    },
+    "mesto": "Kostajnica",
+    "naziv": "Spomenik palim borcima „Ustanik“",
+    "godina": "1956",
+    "autor": "Ivan Sabolić",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "kosijersko-selo-palim-borcima",
+    "koordinate": {
+      "lat": 45.37393,
+      "lng": 15.5742
+    },
+    "mesto": "Kosijersko Selo",
+    "naziv": "Spomenik palim borcima",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "koranski-lug-palim-borcima-i-zrtvama-fasistickog",
+    "koordinate": {
+      "lat": 45.04752,
+      "lng": 15.73297
+    },
+    "mesto": "Koranski Lug",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "kakma-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 43.99159,
+      "lng": 15.48962
+    },
+    "mesto": "Kakma",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "kakinac-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.9669,
+      "lng": 16.77202
+    },
+    "mesto": "Kakinac",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1951",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "hrgovljani-spomen-osnivanja-prve-bjelovarske",
+    "koordinate": {
+      "lat": 45.92175,
+      "lng": 16.80659
+    },
+    "mesto": "Hrgovljani",
+    "naziv": "Spomenik u spomen osnivanja Prve bjelovarske partizanske grupe",
+    "godina": "1961",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "gusce-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.41479,
+      "lng": 16.56984
+    },
+    "mesto": "Gušće",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1957",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "gornje-plavnice-cast-palih-boraca-i-zrtava",
+    "koordinate": {
+      "lat": 45.94007,
+      "lng": 16.85423
+    },
+    "mesto": "Gornje Plavnice",
+    "naziv": "Spomenik u čast palih boraca i žrtava fašističkog terora",
+    "godina": "1959",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "donji-grahovljani-palim-borcima-i-zrtvama",
+    "koordinate": {
+      "lat": 45.49321,
+      "lng": 17.25429
+    },
+    "mesto": "Donji Grahovljani",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1954",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "dobropoljci-spomen-kosturnica-palih-boraca",
+    "koordinate": {
+      "lat": 43.99025,
+      "lng": 15.81038
+    },
+    "mesto": "Dobropoljci",
+    "naziv": "Spomen-kosturnica palih boraca",
+    "godina": "1955",
+    "stanje": "uklonjen",
+    "vrsta": "groblje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "cetingrad-palim-borcima-i-zrtvama-fasistickog",
+    "koordinate": {
+      "lat": 45.15932,
+      "lng": 15.74071
+    },
+    "mesto": "Cetingrad",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "cenkovo-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.34066,
+      "lng": 18.10516
+    },
+    "mesto": "Čenkovo",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1983",
+    "autor": "Nikola Uzelac",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "brodjanci-palim-borcima-i-zrtvama-fasistickog",
+    "koordinate": {
+      "lat": 45.54385,
+      "lng": 18.44988
+    },
+    "mesto": "Brođanci",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1955",
+    "autor": "Nikola Kečanin",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "brdjani-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.37669,
+      "lng": 16.495
+    },
+    "mesto": "Brđani",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1961",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "bol-palim-borcima",
+    "koordinate": {
+      "lat": 43.26125,
+      "lng": 16.65484
+    },
+    "mesto": "Bol",
+    "naziv": "Spomenik palim borcima",
+    "godina": "1951",
+    "autor": "Mirko Ostoja",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "bibinje-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 44.06982,
+      "lng": 15.28512
+    },
+    "mesto": "Bibinje",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "berek-palim-borcima-i-zrtvama-fasistickog-terora",
+    "koordinate": {
+      "lat": 45.74218,
+      "lng": 16.83026
+    },
+    "mesto": "Berek",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1960",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "bijeli-potoci-kamensko-tifusari",
+    "mesto": "Bijeli Potoci - Kamensko",
+    "naziv": "Tifusari",
+    "godina": "1984",
+    "autor": "Vanja Radauš",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
   }
 ]

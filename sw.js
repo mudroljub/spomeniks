@@ -51,6 +51,7 @@ const fajlovi = [
   'src/utils/jezik.js',
   'src/utils/padezi.js',
   'src/utils/paketi.js',
+  'src/utils/podaci.js',
   'src/utils/prevodi.js',
   'src/utils/skladiste.js',
   'src/utils/ui.js',

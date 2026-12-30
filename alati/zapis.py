@@ -272,8 +272,14 @@ def sacuvaj_bazu(spomenici):
         if detalj: detalji[s['id']] = detalj
         if 'nazivEn' in s: prevodi[s['id']] = s['nazivEn']
         osnove.append({k: v for k, v in s.items() if k not in POLJA_DETALJA and k != 'nazivEn'})
-    upisi_json(NATPISI, dict(sorted(natpisi.items())))  # pre detalja, da prekid ne ostavi oznaku bez teksta
+    stari_natpisi = _ucitaj(NATPISI, {})
+    svi_natpisi = {**stari_natpisi, **natpisi}
+    # Dok se detalji ne zamene, njihovim oznakama još trebaju stari tekstovi.
+    if svi_natpisi != stari_natpisi or not os.path.exists(NATPISI):
+        upisi_json(NATPISI, dict(sorted(svi_natpisi.items())))
     upisi_json(DETALJI, dict(sorted(detalji.items())))
+    if natpisi != svi_natpisi:
+        upisi_json(NATPISI, dict(sorted(natpisi.items())))
     upisi_json(PREVODI_EN, dict(sorted(prevodi.items())))
     na_pocetku = vidljivi_na_pocetku(osnove)
     upisi_json(ISTAKNUTI, [s for s in osnove if s['id'] in na_pocetku])

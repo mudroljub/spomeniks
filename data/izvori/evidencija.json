@@ -1969,7 +1969,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#samostalno-crna-gora-cdt-2026-12-25"
+      "odluke.json#samostalno-crna-gora-cdt-2026-12-25",
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
     ]
   },
   {
@@ -2077,9 +2078,10 @@
     ],
     "dokazi": [
       "odluke.json#radovi-rijeka-gorski-kotar-i-vodic-uzice-2026-12-25",
-      "odluke.json#rijeka-tabela-spomenika-2026-12-25"
+      "odluke.json#rijeka-tabela-spomenika-2026-12-25",
+      "odluke.json#radovi-rijeka-beograd-2026-12-30"
     ],
-    "napomena": "Fotografije iz rada nisu pregledane: repozitorijum traži proveru „nisam robot“ (28.12.2026), pa PDF treba da preuzme korisnik; bez slike je 25 zapisa iz ovog rada i 12 iz rada ffri:53."
+    "napomena": "Sve 23 fotografije pregledane: prikazuju spomenike koji već imaju sliku, pa za zapise bez slike treba drugi izvor."
   },
   {
     "grupa": "Akademski portali i regionalni katalozi",
@@ -3425,7 +3427,7 @@
     "grupa": "Commons i fotografije",
     "naziv": "Panoramax, slobodne ulične slike",
     "status": "zatvoreno",
-    "obradjeno": "Hrvatska: okolina približnih tačaka važnijih spomenika. 30.12.2026: od 20 važnijih spomenika u Hrvatskoj bez slike pokrivena su dva, i to snimcima iz kola na kojima se spomenik ne vidi. Snimci koje OSM vezuje baš za spomenik su dobri: iz njih su uzeti Jezero Posavsko i Ruča",
+    "obradjeno": "Hrvatska: okolina približnih tačaka važnijih spomenika. 30.12.2026: od 20 važnijih spomenika u Hrvatskoj bez slike pokrivena su dva, i to snimcima iz kola na kojima se spomenik ne vidi. Snimci koje OSM vezuje baš za spomenik su dobri: iz njih su uzeti Jezero Posavsko i Ruča. 30.12.2026: svi spomenici sa oznakom panoramax ili image na OSM-u u celoj oblasti.",
     "ostaje": "Koristiti samo snimke vezane za spomenik na OSM-u (oznaka panoramax), ne ulične snimke iz okoline.",
     "linkovi": [
       {
@@ -3434,7 +3436,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#lociranje-hrvatska-ulicne-slike-2026-12-25"
+      "odluke.json#lociranje-hrvatska-ulicne-slike-2026-12-25",
+      "odluke.json#slike-osm-panoramax-2026-12-30"
     ]
   },
   {
@@ -3677,8 +3680,8 @@
     "oblast": "BiH — Sarajevo",
     "naziv": "Smail Tihić, Kataloški pregled spomen-obilježja grada Sarajeva (1974)",
     "status": "delimično",
-    "obradjeno": "Proba od 20 stavki iz grupa ploča i obeliska; dopune i razlike su upisane uz postojeće zapise. Iz grupe bista uparene su stavke za Krndelja, Brkića i Mladena Stojanovića.",
-    "ostaje": "Ostatak ploča i obeliska, ostale biste, grobnice i kosturnice. Za lokaciju i stanje istorijski opis upariti sa novijim dokazima.",
+    "obradjeno": "Proba od 20 stavki iz grupa ploča i obeliska; dopune i razlike su upisane uz postojeće zapise. Iz grupe bista uparene su stavke za Krndelja, Brkića i Mladena Stojanovića. 30.12.2026: pročitane sve biste, obelisci, grobnice i groblja.",
+    "ostaje": "Ploče na zgradama, osim proverenih u probi od 20 stavki. Obelisk u Nemanjićima (1967) Tihić nije video, pa nije unet.",
     "linkovi": [
       {
         "naziv": "Muzej Sarajeva, javni PDF",
@@ -3687,7 +3690,8 @@
     ],
     "dokazi": [
       "lociranje.json#sarajevo-tihic-proba-20-2026-12-28",
-      "lociranje.json#sarajevo-poznate-adrese-2026-12-28"
+      "lociranje.json#sarajevo-poznate-adrese-2026-12-28",
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
     ]
   },
   {
@@ -4158,16 +4162,21 @@
     "naziv": "LPBR Prnjavor (lpbr-prnjavor.info)",
     "status": "zatvoreno",
     "prinos": "dobar: slike spomenika NOR po selima opštine Prnjavor",
-    "obradjeno": "29.12.2026: 33 strane mesnih zajednica pregledane jednim zahtevom; slike za 12 naših spomenika.",
-    "ostaje": "Hrvaćani i Štrpci-Grnčara: samo sličice od 150 px. Čorle, Kremna i Lužani: slike prikazuju spomenike VRS.",
+    "obradjeno": "29.12.2026: 33 strane mesnih zajednica pregledane jednim zahtevom; slike za 12 naših spomenika. 30.12.2026: strane sela upoređene sa svim našim zapisima u opštini, zbog primedbe čitaoca; devet dvostrukih zapisa spojeno.",
+    "ostaje": "Hrvaćani i Štrpci-Grnčara: samo sličice od 150 px. Rukopis Mladena Jotanovića „Spomenici i spomen-obilježja NOR-a“ (Prnjavor, 2017), opis i slika svakog spomenika: na mreži su samo dve strane, u celini nije nađen.",
     "linkovi": [
       {
         "naziv": "lpbr-prnjavor.info",
         "url": "https://lpbr-prnjavor.info/spomenici/"
+      },
+      {
+        "naziv": "dve strane rukopisa",
+        "url": "https://lpbr-prnjavor.info/prnjavor-zut/"
       }
     ],
     "dokazi": [
-      "odluke.json#slike-vazniji-i-prnjavor-2026-12-29"
+      "odluke.json#slike-vazniji-i-prnjavor-2026-12-29",
+      "odluke.json#prnjavor-provera-2026-12-30"
     ]
   },
   {
@@ -4432,13 +4441,17 @@
   {
     "grupa": "Commons i fotografije",
     "naziv": "Flickr-Geo, javni spisak Flickr slika sa tačkom (Hugging Face)",
-    "status": "nije obrađeno",
-    "ostaje": "Proba na jednom delu; potreban je čitač formata Parquet. Pregled na samom sajtu za ovaj skup ne radi.",
+    "status": "zatvoreno",
+    "ostaje": "Ponoviti uz izvoz ograničen na našu oblast ili novi indeks sa prepoznatljivim opisima spomenika. Ovaj uzorak ne opravdava preuzimanje cijelog skupa.",
     "linkovi": [
       {
         "naziv": "Flickr-Geo",
         "url": "https://huggingface.co/datasets/do-me/Flickr-Geo"
       }
+    ],
+    "obradjeno": "30.12.2026: proba jednog Parquet dijela (47.322 reda, oko 21 MB). Nađeno je 16 snimaka na do 100 m od zapisa bez prihvaćene fotografije, svi iz iste serije s Kalemegdana. Pregled tri različita kadra nije dao odgovarajuću prvu fotografiju ili zamjenu.",
+    "dokazi": [
+      "odluke.json#flickr-geo-proba-jednog-dela-2026-12-30"
     ]
   },
   {
@@ -4475,6 +4488,276 @@
     ]
   },
   {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Čović, Denkmäler der Revolution (BiH), diplomski, TU Wien, 2019",
+    "status": "zatvoreno",
+    "obradjeno": "Svih devet celina; jedna dopuna.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-proba-r03-2026-12-30"
+    ],
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://repositum.tuwien.at/bitstream/20.500.12708/7586/2/Covic%20Melisa%20-%202019%20-%20Denkmaeler%20der%20Revolution%20aus%20dem%20ehemaligen%20Jugoslawien...pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "D. Adžemović-Anđelković, Simbolika arhitektonskog izraza u memorijalnoj arhitekturi u Srbiji, doktorat, Beograd, 2017",
+    "status": "zatvoreno",
+    "obradjeno": "Svih pet studija slučaja; jedna dopuna.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-proba-r03-2026-12-30"
+    ],
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://phaidrabg.bg.ac.rs/open/o:16061"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Ćetković, Kulturno nasleđe Nikšića, master, Nikšić, 2024",
+    "status": "zatvoreno",
+    "obradjeno": "Poglavlje 6.1 o spomen-obeležjima; četiri dopune.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-proba-r03-2026-12-30"
+    ],
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://www.ucg.ac.me/skladiste/blog_1277/objava_153302/fajlovi/Miodrag%20%c4%86etkovi%c4%87-KULTURNO%20NASLE%c4%90E%20NIK%c5%a0I%c4%86A.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "R. E. Isto, Monumental Endeavors, doktorat, University of Maryland, 2018",
+    "status": "zatvoreno",
+    "obradjeno": "Poglavlje 3 o Makedoniji; bez dopuna, dve sporne godine.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-proba-r03-2026-12-30"
+    ],
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://drum.lib.umd.edu/items/e2b799f4-919b-4eb5-bda8-a231e271fa77"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Mitev, Образованието и културата во пробиштипско-злетовската област, Skoplje, 2011",
+    "status": "zatvoreno",
+    "obradjeno": "Ne opisuje spomenike NOB-a.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-proba-r03-2026-12-30"
+    ],
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://repository.ukim.mk/handle/20.500.12188/1996"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "S. Horvatinčić, doktorat o spomenicima socijalizma u Hrvatskoj, Zadar, 2017",
+    "status": "delimično",
+    "obradjeno": "Glavni tekst i Prilog II (slikovni, 217 ilustracija).",
+    "dokazi": [
+      "odluke.json#studentski-radovi-proba-r03-2026-12-30",
+      "odluke.json#horvatincic-prilog-ii-2026-12-30",
+      "odluke.json#horvatincic-glavni-tekst-2026-12-30",
+      "odluke.json#horvatincic-mapa-spomenika-2026-12-30",
+      "odluke.json#horvatincic-novi-spomenici-2026-12-30",
+      "lociranje.json#horvatincic-lociranje-prva-tura-2026-12-30",
+      "lociranje.json#horvatincic-lociranje-druga-tura-2026-12-30"
+    ],
+    "ostaje": "Mesta sa više spomenika (tačke sa spojenim nazivima) i razlike u godinama; novi spomenici bez potvrde opstanka su na spisku bez lokacije. Neiskorišćeni lokalni popisi iz bibliografije (str. 317–321): Banda, Karlovac 1979; Dabelić i Šuraš, Dubrovnik 1987; Pleše, Delnice 1987; Horvatić, Koprivnica 1986; Jandl, Bjelovar 1989; Jakovljević, Buzeština 2003; Šonje, Poreština 1971; Božanić-Bezić, Vis 1968; Urlić, Makarska 1979; „U spomen revoluciji“, Split 1976; Korać, Zagreb 1958; Ugarković Očak, Zagreb 1979.",
+    "linkovi": [
+      {
+        "naziv": "Prilog II",
+        "url": "https://urn.nsk.hr/urn:nbn:hr:162:181628"
+      },
+      {
+        "naziv": "glavni tekst",
+        "url": "https://urn.nsk.hr/urn:nbn:hr:162:258793"
+      },
+      {
+        "naziv": "mapa baze (Prilog I)",
+        "url": "https://public.tableau.com/app/profile/sanja3940/viz/spomeniciHR2/Dashboard2"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Ivana Barić: Javna skulptura 20. stoljeća u Karlovcu, diplomski, Zagreb, 2022",
+    "status": "zatvoreno",
+    "ostaje": "Vodič koji rad koristi, A. Živčić, Spomenici revolucije općine Karlovac (1979), popisuje 118 spomenika opštine; nije nađen na mreži.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://repozitorij.ffzg.unizg.hr/islandora/object/ffzg:6941"
+      }
+    ],
+    "obradjeno": "Ceo rad",
+    "dokazi": [
+      "odluke.json#radovi-karlovac-vinkovci-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Matea Čurčinac: Javna skulptura grada Vinkovaca, završni, Osijek, 2023",
+    "status": "zatvoreno",
+    "ostaje": "Rad nema spomenika NOB-a.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://repozitorij.ffos.hr/islandora/object/ffos:6771"
+      }
+    ],
+    "obradjeno": "Ceo rad",
+    "dokazi": [
+      "odluke.json#radovi-karlovac-vinkovci-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Mate Džaja: komisija SUBNOR-a Hrvatske za njegovanje tradicija NOB-a, diplomski, Zagreb, 2021",
+    "status": "zatvoreno",
+    "ostaje": "Nema popisa spomenika; upućuje na arhivske spiskove SUBNOR-a u Hrvatskom državnom arhivu.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://repozitorij.ffzg.unizg.hr/islandora/object/ffzg:4781"
+      }
+    ],
+    "obradjeno": "Pretraga spomenika po mestima u celom tekstu.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Tena Starčević: brisanje pamćenja na memorijalnoj plastici u Zagrebu, diplomski, Zagreb, 2021",
+    "status": "zatvoreno",
+    "ostaje": "Ništa.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://repozitorij.ffzg.unizg.hr/islandora/object/ffzg:4197"
+      }
+    ],
+    "obradjeno": "Poglavlja o zagrebačkim spomenicima i njihovom uklanjanju.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Davorin Vujčić: Kiparski opus Vanje Radauša, doktorat, Zagreb, 2021",
+    "status": "nije obrađeno",
+    "ostaje": "Ima katalog javne plastike, ali rad nije nađen na mreži; link je obaveštenje o odbrani.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://hrcak.srce.hr/274555"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Bojan Ivanov: Споменичното творештво на Јордан Грабуловски, magistarski",
+    "status": "nije obrađeno",
+    "ostaje": "Verovatno opus po Makedoniji; rad nije nađen na mreži, link je tekst B. Petkovskog koji ga navodi.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://repository.ukim.mk/handle/20.500.12188/13149"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Violeta Obrenović: Srpska memorijalna arhitektura 1918–1955, doktorat, Beograd, 2013",
+    "status": "zatvoreno",
+    "ostaje": "Međuratni deo je van obuhvata.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://nardus.mpn.gov.rs/handle/123456789/3299"
+      }
+    ],
+    "obradjeno": "Posleratni deo, od str. 470; pretraga mesta, autora i godina.",
+    "dokazi": [
+      "odluke.json#radovi-rijeka-beograd-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Nenad Lajbenšperger: Žrtve Drugog svetskog rata u politici jugoslovenske države, doktorat, Beograd, 2019",
+    "status": "zatvoreno",
+    "ostaje": "Opšti pregled politike podizanja; nema novih spomenika.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://phaidrabg.bg.ac.rs/open/o:19945"
+      }
+    ],
+    "obradjeno": "Poglavlje o podizanju spomenika (PDF str. 331–357) i prilozi.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Katarina Mitrović: Spomen-park „Kragujevački oktobar“ i memorijalna umetnost u Srbiji, doktorat, Beograd, 2023",
+    "status": "zatvoreno",
+    "ostaje": "Nema novih spomenika; Šumarice su već potpune.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://nardus.mpn.gov.rs/handle/123456789/22305"
+      }
+    ],
+    "obradjeno": "Pretraga autora i godina u celom tekstu.",
+    "dokazi": [
+      "odluke.json#radovi-rijeka-beograd-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Dijana Adžemović-Anđelković: Simbolika arhitektonskog izraza u memorijalnoj arhitekturi u Srbiji, doktorat, Beograd, 2017",
+    "status": "zatvoreno",
+    "ostaje": "Nema novih spomenika.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://nardus.mpn.gov.rs/handle/123456789/8485"
+      }
+    ],
+    "obradjeno": "Pretraga autora i godina u celom tekstu i spisku slika.",
+    "dokazi": [
+      "odluke.json#radovi-rijeka-beograd-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Maksimilijan Doroslovački: Spomenička arhitektura Bogdana Bogdanovića, doktorat, Beograd, 2023",
+    "status": "zatvoreno",
+    "ostaje": "Svi ratni spomenici su već u bazi, sa istim godinama; Adonisov oltar u Labinu (1974) posvećen je prirodi, pa je van obuhvata.",
+    "linkovi": [
+      {
+        "naziv": "zapis",
+        "url": "https://phaidrabg.bg.ac.rs/open/o:32974"
+      }
+    ],
+    "obradjeno": "Sadržaj, godine otkrivanja i poglavlje o Labinu."
+  },
+  {
     "grupa": "Commons i fotografije",
     "naziv": "Lokalni sajtovi sa tačno poznatom adresom slike",
     "status": "zatvoreno",
@@ -4492,6 +4775,489 @@
     "ostaje": "Ploča na spaljenoj domaćiji Davovšek (2014) nije uneta: novija obeležja nemaju prednost.",
     "dokazi": [
       "odluke.json#davovec-grobisce-i-park-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Partizanstvo: galerije važnih spomenika u Sloveniji i Hrvatskoj",
+    "status": "delimično",
+    "linkovi": [
+      {
+        "naziv": "Slovenački zbirni sloj",
+        "url": "https://partizanstvo.si/api/brief/partisanmemorial/"
+      },
+      {
+        "naziv": "Hrvatski zbirni sloj",
+        "url": "https://partizanstvo.si/api/brief/croatianpartisanmemorial/"
+      }
+    ],
+    "obradjeno": "30.12.2026: uparene tačke i nazivi, pregledane galerije za deset spomenika. Zamenjene privremene slike u Puntu, Korčuli, Šentvidu, na Milanovom Vrhu, u Domžalama, Novom Mestu i na Golovcu. Galerije za Kozanu i Kalnik su prazne. Kadar iz galerije 243 u Drežnici je zaseban spomenik.",
+    "ostaje": "Po nazivu i blizini izdvojene su galerije slovenačkog sloja: Planica 7933, Podsreda 1895, Kvasica 3856, Šentjur 2863, Stari Trg pri Ložu 1328 i Topolšica 5858. Pre upisa proveriti svaku fotografiju i njenu licencu.",
+    "dokazi": [
+      "odluke.json#fotografija-punat-spomenik-nob-partizanstvo-2026-12-30",
+      "odluke.json#fotografija-korcula-partizanstvo-2026-12-30",
+      "odluke.json#fotografija-ljubljana-sentvid-partizanstvo-2026-12-30",
+      "odluke.json#fotografija-milanov-vrh-spomen-kosturnica-partizanstvo-2026-12-30",
+      "odluke.json#fotografija-domzale-partizanstvo-2026-12-30",
+      "odluke.json#fotografija-novo-mesto-partizanstvo-2026-12-30",
+      "odluke.json#fotografija-golovec-hill-in-celje-partizanstvo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "S. Stamatović Vučković: Ustanak i revolucija, memorijalna arhitektura Crne Gore, Istorijski zapisi, 2022",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo tekst; autori i godine upoređeni.",
+    "ostaje": "Ništa.",
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://istorijskizapisi.me/wp-content/uploads/2022/04/28-S-Stamatovic-Vuckovic-345-360.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "S. Stamatović Vučković: Oblici arhitektonske komunikacije na objektima kulture u Crnoj Gori, doktorat, Beograd, 2013",
+    "status": "zatvoreno",
+    "obradjeno": "Delovi o spomen-domovima i spomenicima.",
+    "ostaje": "Domovi kulture su van obuhvata.",
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://phaidrabg.bg.ac.rs/open/o:8407"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "A. Lawler: Partizansko groblje u Mostaru, master, Leven, 2013",
+    "status": "zatvoreno",
+    "obradjeno": "Pretraga ostalih spomenika i podataka o rušenju.",
+    "ostaje": "Obrađuje Bogdanovićeve spomenike, koji su već potpuni.",
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://www.cidom.org/wp-content/uploads/2015/12/Partizanski-spomenik-Andrew-Lawler-diplomski-rad_opt.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "A. Čusto: Uloga spomenika u Sarajevu u izgradnji kolektivnog sjećanja, 2013",
+    "status": "delimično",
+    "obradjeno": "Javni izvod (uvod i sadržaj).",
+    "ostaje": "Glavni deo knjige nije dostupan na mreži.",
+    "linkovi": []
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "L. West: Memento Park and Skopje 2014, master, Džordžija, 2015",
+    "status": "zatvoreno",
+    "obradjeno": "Pretraga celog teksta.",
+    "ostaje": "Nema spomenika NOB-a.",
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://openscholar.uga.edu/record/7006/files/west_linnea_201505_ma.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Doktorske disertacije Univerziteta Crne Gore 1974–2022, bibliografija",
+    "status": "zatvoreno",
+    "obradjeno": "Pretraga naslova.",
+    "ostaje": "Nijedan rad o spomenicima NOB-a.",
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://www.ucg.ac.me/skladiste/blog_3/objava_177792/fajlovi/disertacije.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Barać: spomenici Svetomira Arsića Basare na Kosovu i Metohiji, Baština 55, 2021",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo tekst: Landovica i Brezovica.",
+    "ostaje": "Nema novih spomenika.",
+    "linkovi": [
+      {
+        "naziv": "rad",
+        "url": "https://doi.org/10.5937/bastina31-33676"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Cvijanović: Spomen-obilježja NOR-a na području Doboja, Topola 11, 2025",
+    "status": "zatvoreno",
+    "ostaje": "Sporni nalazi su u slučajevima.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://doisrpska.nub.rs/index.php/TDG/article/view/13433"
+      }
+    ],
+    "obradjeno": "Ceo članak, 55 obeležja.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "A. Lawler: Enumerating Monuments to the NOB in Bosnia & Herzegovina, 2024",
+    "status": "zatvoreno",
+    "ostaje": "Svi navedeni spomenici su već u bazi.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://doi.org/10.62215/2744-2365.2024.5.5.141"
+      }
+    ],
+    "obradjeno": "Ceo članak.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "R. Simovic: Beyond Communist Spectres, doktorat o Crnoj Gori, London, 2025",
+    "status": "zatvoreno",
+    "ostaje": "Nema novih podataka; autori i godine se slažu s bazom.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://eprints.bbk.ac.uk/id/eprint/56719/"
+      }
+    ],
+    "obradjeno": "Spisak slika, autori, godine i mesta sa prazninama.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "A. Rogoś: spomenici i patriotski turizam na Kosovu, 2019",
+    "status": "zatvoreno",
+    "ostaje": "Navedeni spomenici su već u bazi.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://doi.org/10.11649/sm.1970"
+      }
+    ],
+    "obradjeno": "Pretraga pomena spomenika.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "N. Božanić-Bezić: Spomenici najnovijeg doba na otoku Visu",
+    "status": "zatvoreno",
+    "ostaje": "Ploče na kućama nisu unete; stanje spomenika je u slučajevima.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://hrcak.srce.hr/file/216061"
+      }
+    ],
+    "obradjeno": "Ceo članak.",
+    "dokazi": [
+      "odluke.json#spomenici-na-visu-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "V. Rajčević i T. Mišlicki Tomić: Pejzažni predjeli sliva Vrbanje, Banja Luka, 2023",
+    "status": "zatvoreno",
+    "ostaje": "Spisak bez godina i tačaka.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://pmf.unibl.org/wp-content/uploads/2023/05/pejzazni_predjeli_sliva_vrbanje.pdf"
+      }
+    ],
+    "obradjeno": "Spisak spomenika opština Čelinac i Kotor Varoš.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "D. Damjanović i Z. Maković: Memorials to the Red Army in Croatia, 2024",
+    "status": "zatvoreno",
+    "ostaje": "Otvoren je samo identitet spomenika u Borovu Naselju.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://doi.org/10.48633/ksttx.2024.1.102645"
+      }
+    ],
+    "obradjeno": "Ceo članak, deset spomenika.",
+    "dokazi": [
+      "odluke.json#spomenici-crvenoj-armiji-hrvatska-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "B. Eminagić: završni rad, Filozofski fakultet Sarajevo, 2021",
+    "status": "nije obrađeno",
+    "ostaje": "Stranica fakulteta vraća 404.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://www.ff.unsa.ba/files/zavDipl/20_21/kbh/Belma-Eminagic.pdf"
+      }
+    ],
+    "obradjeno": "",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Univerzitet u Prištini, Filozofski fakultet: master radovi o spomenicima (Mališevo, kulturno nasleđe Prištine)",
+    "status": "zatvoreno",
+    "ostaje": "Rad o Mališevu je o obeležjima posle 1999, van obuhvata.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://filozofiku.uni-pr.edu/"
+      }
+    ],
+    "obradjeno": "Naslovi i sažetak rada V. Arifija (2026) o nasleđu Prištine.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "OpenAIRE, zbirna pretraga radova",
+    "status": "delimično",
+    "ostaje": "Radovi o Hrvatskoj, BiH, Crnoj Gori i Kosovu su izdvojeni; slovenački nisu pregledani.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://explore.openaire.eu/"
+      }
+    ],
+    "obradjeno": "22 upita na srpskom, hrvatskom, makedonskom, albanskom i engleskom.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Univerziteti u Sarajevu, Tuzli, Mostaru, Istočnom Sarajevu, Zenici i Banjoj Luci: pretraga po domenu",
+    "status": "zatvoreno",
+    "ostaje": "Nije nađen drugi diplomski rad o spomenicima NOB-a.",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://ff.unsa.ba/"
+      }
+    ],
+    "obradjeno": "Po jedan upit pretraživača za Sarajevo i za ostale zajedno.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "D. Škandul: Spomen-obilježja stradanja Drugog svjetskog rata, 2025",
+    "status": "zatvoreno",
+    "ostaje": "Pregled čuvenih spomenika, bez novih podataka.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://hrcak.srce.hr/file/491583"
+      }
+    ],
+    "obradjeno": "Ceo članak.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Dva spomenika žrtvama Drugog svetskog rata u Prištini (M. Živković, S. Ličina)",
+    "status": "zatvoreno",
+    "ostaje": "",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://aseestant.ceon.rs/index.php/zrffp/article/download/60060/29072"
+      }
+    ],
+    "obradjeno": "Ceo članak; koautor partizanskog groblja.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "M. Šimunković, Reinterpretacija sjećanja u sjeverozapadnoj Hrvatskoj, Tragovi 8/2, 2025",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo članak: uklanjanja, obnove i nova obilježja.",
+    "ostaje": "Obnovljeni spomenici navedeni samo po mestu, bez opisa.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://hrcak.srce.hr/file/487964"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "H. Petrić, Spomenička baština koprivničke Podravine, 2012",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo članak i tabela 80 obeležja.",
+    "ostaje": "Tabela daje samo vrstu, broj i godinu po naselju, prema F. Horvatiću, Spomenici NOB-a općine Koprivnica (1986), koji nije pribavljen.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://hrcak.srce.hr/file/331463"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "J. Bracanović, Sudbina Spomenika Oslobođenja u Hvaru, 2025",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo članak.",
+    "ostaje": "Spomenik iz 1927, van obuhvata; nije isti kao naš iz 1945.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://hrcak.srce.hr/file/487744"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Univerziteti u Zagrebu, Splitu, Rijeci, Osijeku, Zadru i Puli: pretraga po domenu i na Hrčku",
+    "status": "zatvoreno",
+    "obradjeno": "Po republici i regijama; svi pronađeni radovi o spomenicima NOB-a obrađeni.",
+    "ostaje": "Nije nađen rad o jednoj opštini iz Splita i Osijeka. Fakultetski repozitorijumi Dabar odbijaju zahteve.",
+    "linkovi": [
+      {
+        "naziv": "Hrčak",
+        "url": "https://hrcak.srce.hr/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Univerziteti u Beogradu, Novom Sadu, Nišu i Kragujevcu: pretraga po domenu",
+    "status": "zatvoreno",
+    "obradjeno": "Doktorati sa NaRDUS-a i pretraživač; pronađeni radovi obrađeni.",
+    "ostaje": "NaRDUS umesto PDF-a vraća običnu stranu, pa celi radovi traže ručno preuzimanje.",
+    "linkovi": [
+      {
+        "naziv": "NaRDUS",
+        "url": "https://nardus.mpn.gov.rs/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Univerziteti u Skoplju, Štipu, Bitoli i Tetovu: OAI i pretraživač",
+    "status": "zatvoreno",
+    "obradjeno": "Upit „споменици НОБ“ u repozitorijumima i pretraživaču; šest bitoljskih pogodaka nije o spomenicima.",
+    "ostaje": "Nijedan rad o spomenicima NOB-a.",
+    "linkovi": [
+      {
+        "naziv": "Repozitorijum UKIM",
+        "url": "https://repository.ukim.mk/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "S. Milenković i A. Ereš, „Aušvic 49865“ Vide Jocić, 2024",
+    "status": "zatvoreno",
+    "obradjeno": "Celo poglavlje; svih deset navedenih dela već imamo.",
+    "ostaje": "Bistu u parku Fabrike duvana u Nišu rad vezuje za Veru Jocić, a naš zapis za Oliveru Jocić Valjevku.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "http://doi.fil.bg.ac.rs/pdf/eb_book/2024/uns_arsfid/uns_arsfid-2024-ch6.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Seminarski radovi, pretraga po republikama",
+    "status": "zatvoreno",
+    "obradjeno": "Pet upita: BiH, Srbija, Hrvatska, Makedonija i Kosovo sa Makedonijom po Bogdanoviću.",
+    "ostaje": "Nijedan seminarski rad; pogoci su izvori koje već imamo.",
+    "linkovi": [
+      {
+        "naziv": "Academia.edu",
+        "url": "https://www.academia.edu/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "P. Dukić: Damnatio memoriae – památníky 2. světové války v Chorvatsku, master rad, Prag 2024",
+    "status": "zatvoreno",
+    "ostaje": "",
+    "linkovi": [
+      {
+        "naziv": "izvor",
+        "url": "https://dspace.cuni.cz/handle/20.500.11956/188121"
+      }
+    ],
+    "obradjeno": "Izdvojena sva mesta sa spomenicima; rad je antropološki, bez popisa.",
+    "dokazi": [
+      "odluke.json#studentski-rad-dukic-hrvatska-2026-12-30",
+      "odluke.json#sporni-slucajevi-noskovacka-dubrava-sarajevo-johovac-2026-12-30"
     ]
   }
 ]

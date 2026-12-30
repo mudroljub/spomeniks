@@ -262,6 +262,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('nova-vas-monumento-ai-caduti-della-resistenza-spom', 'doberdob-bista-prezihovega-voranca'),
     ('nova-gorica-doprsni-kip-mileta-spacapana', 'nova-gorica-bista-jozeta-vilfana'),
     ('koper-bista-danila-petrinje', 'koper-biste-ukmarja-kluna-in-renclja'),
+    # dva spomenika na istom groblju, odluke.json#sporni-slucajevi-noskovacka-dubrava-sarajevo-johovac-2026-12-30
+    ('noskovacka-dubrava-skupna-grobnica-i-spomenik-djec', 'noskovacka-dubrava-spomen-kosturnica-vojvodanskih-brigada'),
     # zasebni spomenici u istoj zgradi, dvorištu ili parku, odluke.json#bliski-parovi-pregled-2026-12-28
     ('foca', 'foca-spomen-ploca-boravku-josipa-broza-tita-i-vrho', 'musem-of-old-herzegovina'),
     ('dragaljevac-donji-spomen-ploca-ustanku', 'dragaljevac-donji-spomenik-27-palih-boraca'),
@@ -304,15 +306,21 @@ CELINE_NA_ISTOM_MESTU = [
     ('gradisce-spomen-ploca-palim-borcima-i-zrtvama-fasi', 'gradisce-spomen-ploca-viii-krajiskoj-narodnooslobo'),
     ('podgorica-bista-mitra-bakica', 'podgorica-bista-mose-pijade'),
     # pet bista u parku pored spomenika, odluke.json#knoki-parkovi-delovi-2026-12-29
-    ('kolasin-spomenik-palim-borcima', 'kolasin-bista-spasoja-dragovica', 'kolasin-bista-veljka-vlahovica', 'kolasin-bista-vukmana-kruscica', 'kolasin-bista-janka-cirovica', 'kolasin-bista-milutina-lakicevica'),
+    ('kolasin-spomenik-palim-borcima', 'kolasin-bista-spasoja-dragovica', 'kolasin-bista-veljka-vlahovica', 'kolasin-bista-vukmana-kruscica', 'kolasin-bista-janka-cirovica', 'kolasin-bista-milutina-lakicevica', 'kolasin-bista-sava-drljevica'),
     # rodna kuća i statua u njenom dvorištu, odluke.json#lociranje-deset-2026-12-29
     ('slavonski-brod-brodski-varos-rodna-kuca-djure-djak', 'slavonski-brod-brodski-varos-djuro-djakovic'),
     # stela i bista, odluke.json#slike-commons-naslovi-2026-12-28
     ('prilep-carsija-bista-na-dusko-naumoski', 'prilep-korzo-padnati-borci'),
+    # Jaukovićev stub i Žugićeva bista kod mosta na Tari, odluke.json#nejasni-slucajevi-tura-6-2026-12-30
+    ('djurdjevica-bozidar-zugic', 'djurdjevica-spomenik-lazaru-jaukovicu'),
+    # dva spomenika na istom groblju, odluke.json#novi-sporni-slucajevi-2026-12-30
+    ('vis-prirovo-grobnica-strijeljanih-talaca', 'vis-prirovo-spomenik-prvoborcima'),
     # ture lociranja, odluke.json#bliski-parovi-pregled-2026-12-26
     ['gradacac', 'gradacac-bista-hasana-kikica', 'gradacac-bista-pere-bosica', 'gradacac-bista-josipa-sibera'],
     ['rama-hydro-power-station', 'heljdovi-reljef-revoluciji'],
-    ['donji-vijacani', 'donji-vijacani-spomenik-nor-u', 'donji-vijacani-bista-novaka-pivasevica', 'donji-vijacani-bista-vida-njezica', 'donji-vijacani-bista-zivojina-preradovica'],
+    # reljef u spomen-domu, odluke.json#prnjavor-provera-2026-12-30
+    ('strpci-reljef-nob', 'strpci-spomen-dom-srednjobosanske-nou-brigade'),
+    ['donji-vijacani', 'donji-vijacani-bista-novaka-pivasevica', 'donji-vijacani-bista-vida-njezica', 'donji-vijacani-bista-zivojina-preradovica'],
     ['svrljig', 'svrljig-bista-2'],
     ['medjuvodje-uremovac-spomenik-kluzu-i-cajavecu', 'medjuvodje-bista-dragoja-miljatovica-svarca', 'medjuvodje-bista-mileta-mecave', 'medjuvodje-bista-mirka-pekica', 'medjuvodje-bista-milosa-siljegovica'],
     ['potkozarje', 'potkozarje-spomen-cesma', 'potkozarje-bista-boska-karalica'],

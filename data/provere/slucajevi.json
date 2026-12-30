@@ -61,7 +61,7 @@
       "Čačak",
       "Jezdina"
     ],
-    "beleska": "Katalog navodi bistu O. Berbelje kod škole „Ratko Mitrović“, a slikom je potvrđena samo bista u Jezdini. Ta škola se do 1969. zvala „Jezdina“, a odeljenja ima samo u Pakovraću i Parmencu, pa je to možda ista bista. Treba slika škole ili potpis na bisti. Na slikama ulaza i dvorišta posle obnove škole 2020. bista se ne vidi.",
+    "beleska": "Katalog navodi bistu O. Berbelje kod škole „Ratko Mitrović“, a slikom je potvrđena samo bista u Jezdini. Ta škola se do 1969. zvala „Jezdina“, a odeljenja ima samo u Pakovraću i Parmencu, pa je to možda ista bista. Treba slika škole ili potpis na bisti. Na slikama ulaza i dvorišta posle obnove škole 2020. bista se ne vidi. Na snimku ulice iz septembra 2025. biste nema ni pred ulazom gradske škole.",
     "dokazi": [
       "https://skolarmitrovic.edu.rs/contact/"
     ],
@@ -88,7 +88,7 @@
     "mesta": [
       "Dobrljin"
     ],
-    "beleska": "Dobrljin: katalog iz 1961. ima partizansko groblje, spomenik i zajedničku grobnicu na istom mestu. Grobnica je bez lokacije; nije potvrđeno da li je deo istog groblja.",
+    "beleska": "Dobrljin: katalog iz 1961. ima partizansko groblje, spomenik i zajedničku grobnicu na istom mestu. Grobnica je bez lokacije; nije potvrđeno da li je deo istog groblja. Pretraga 30.12.2026. bez novog traga.",
     "dokazi": [
       "groblja.json#groblja-preciziranje-2026-10-18"
     ],
@@ -137,17 +137,21 @@
     "mesta": [
       "Kamenica"
     ],
-    "beleska": "Kamenica kod Aleksinca: bista između dve ploče kod ulaza u selo, bez imena; možda je deo spomenika iz 1956.",
+    "beleska": "Kamenica kod Aleksinca: ime na bisti između dve ploče, na jugozapadnom ulazu u selo, nije poznato. Knjiga za selo navodi jedan spomenik, iz 1956, sa 11 palih; možda se to odnosi na bistu, a ne na piramidu. Na tom mestu nema snimka ulice.",
     "dokazi": [
       "wiki.json#wiki-propusti-paket3-2026-10-19",
       "wiki.json#wiki-propusti-paket5-2026-10-19"
+    ],
+    "ids": [
+      "kamenica-spomenik-palim-1941-1945",
+      "kamenica-aleksinac-spomenik-nob"
     ]
   },
   {
     "mesta": [
       "Samoš"
     ],
-    "beleska": "Katalog navodi 44 poginula i 19 obešenih, a na obelisku je prema ranijem čitanju natpis o 35 žrtava. Opis više ne tvrdi šta piše na spomeniku. Treba čitljiva slika natpisa. Ni opis slike ni snimak ulice ne daju natpis (29.12.2026).",
+    "beleska": "Katalog navodi 44 poginula i 19 obešenih, a na obelisku je prema ranijem čitanju natpis o 35 žrtava. Opis više ne tvrdi šta piše na spomeniku. Treba čitljiva slika natpisa. Ni opis slike ni snimak ulice ne daju natpis (29.12.2026). Ni pretraga 30.12.2026. nije dala tekst natpisa.",
     "ids": [
       "samos-spomenik-palim-1941-1945"
     ],
@@ -160,7 +164,7 @@
     "mesta": [
       "Garešnica"
     ],
-    "beleska": "[Vest](https://www.garesnica.garesnica.hr/index.php/vijesti/2275-sa-skupstine-garesnickih-antifasista.html) 31.3.2025: premeštanje ploča kod Doma zdravlja, parkovski spomenik postaje pozornica. Treba dokaz izvršenih radova i tačka ploča. Do 29.12.2026. nema vesti da su radovi izvedeni.",
+    "beleska": "[Vest](https://www.garesnica.garesnica.hr/index.php/vijesti/2275-sa-skupstine-garesnickih-antifasista.html) 31.3.2025: premeštanje ploča kod Doma zdravlja, parkovski spomenik postaje pozornica. Treba dokaz izvršenih radova i tačka ploča. Do 29.12.2026. nema vesti da su radovi izvedeni. Ni u junu 2025. ploče još nisu bile premeštene; kasnijih vesti nema (30.12.2026).",
     "ids": [
       "garesnica"
     ]
@@ -169,7 +173,7 @@
     "mesta": [
       "Ljubljenica"
     ],
-    "beleska": "U groblju je jedna grobnica žrtava (naša iz 1988); mesto spaljivanja ima poseban spomenik iz 2000, koji je dodat. Kosturnicu 34 žrtve iz 1961. pominje samo katalog; možda je ista grobnica pre obnove.",
+    "beleska": "U groblju je jedna grobnica žrtava (naša iz 1988); mesto spaljivanja ima poseban spomenik iz 2000, koji je dodat. Kosturnicu 34 žrtve iz 1961. pominje samo katalog; možda je ista grobnica pre obnove. Svedočenje i spisak imena (Jahura) pominju samo jednu grobnicu na groblju; za kosturnicu iz 1961. nema drugog traga (30.12.2026).",
     "ids": [
       "ljubljenica-kosturnica-34-zrtve-fasistickog-terora",
       "ljubljenica-masovna-grobnica"
@@ -181,7 +185,7 @@
       "Bijeljina",
       "Novo Naselje"
     ],
-    "beleska": "Tri zapisa iz 1951. za borce I srpske proleterske brigade: grobnica i spomenik u Puharama i spomenik u Novom Naselju. Katalog grobnicu i Novo Naselje navodi odvojeno, a spomenik u Puharama ima samo Wiki. Mogući duplikati, bez dokaza.",
+    "beleska": "Tri zapisa iz 1951. za borce I srpske proleterske brigade: grobnica i spomenik u Puharama i spomenik u Novom Naselju. Katalog grobnicu i Novo Naselje navodi odvojeno, a spomenik u Puharama ima samo Wiki. Mogući duplikati, bez dokaza. Na snimku ulice iz novembra 2025. oko škole u Hasama, gde je naša približna tačka, obeležja nema (30.12.2026).",
     "ids": [
       "puhare-zajednicka-grobnica-48-boraca-i-srpske-prol",
       "puhare-spomenik-palim-borcima-srpske-proleterske-b",
@@ -192,18 +196,9 @@
     "mesta": [
       "Bosanska Krupa"
     ],
-    "beleska": "Safet Krupić: spomenicinob.info, pored biste kod Doma kulture, navodi i bistu unutar srednje škole koja nosi njegovo ime, bez godine i stanja; nije potvrđeno da postoji, pa nije na mapi.",
+    "beleska": "Safet Krupić: spomenicinob.info, pored biste kod Doma kulture, navodi i bistu unutar srednje škole koja nosi njegovo ime, bez godine i stanja; nije potvrđeno da postoji, pa nije na mapi. Ni sajt škole ni slike sa mreže (30.12.2026) ne pokazuju bistu.",
     "ids": [
       "bosanska-krupa-safet-krupic"
-    ]
-  },
-  {
-    "mesta": [
-      "Bugojno"
-    ],
-    "beleska": "Bista Mahmuta Bušatlije: katalog navodi da je nastala pre 1963, a potpis na bisti je iz 1977. Dva izvora (2017. i 2021) potvrđuju da sve tri biste stoje ispred gimnazije, ali ne navode godinu.",
-    "ids": [
-      "bugojno-bista-mahmuta-busatlije"
     ]
   },
   {
@@ -211,7 +206,7 @@
       "Turjak",
       "Mašići"
     ],
-    "beleska": "Turjak: grobnica iz 1973–1978. (S. Petrović) možda je deo groblja iz 1961. Mašići: četiri starija kataloška reda možda opisuju objekte koje je zamenio memorijal iz 1978.",
+    "beleska": "Turjak: grobnica iz 1973–1978. (S. Petrović) možda je deo groblja iz 1961. Mašići: četiri starija kataloška reda možda opisuju objekte koje je zamenio memorijal iz 1978. Na snimku ulice iz jula 2025. vidi se samo ceo spomen-park; grobnica se ne raspoznaje.",
     "ids": [
       "turjak-spomen-grobnica-palih-boraca-nor-a",
       "turjak-partizansko-groblje",
@@ -222,7 +217,7 @@
     "mesta": [
       "Zavidovići"
     ],
-    "beleska": "Autor današnjeg spomenika: biografija Mladena Marinkova navodi izvedeno delo iz 1978. sa arhitektima Nebojšom Popovićem i Peđom Arsićem, a spomenicinob.info Peru Jelisića i 1981. Jelisićev sajt svoj „Plamen“ iz 1979. zove nagrađenim predlogom. Godina 1952. pripada prethodnoj kosturnici. Zato je upisan Marinkov, sa „(?)“; isto navodi i Spomenik Database (Zrenjanin), bez izvora; potreban je nezavisan dokaz, npr. natpis ili vest o otkrivanju. Ni vest opštine o obnovi ne navodi autora.",
+    "beleska": "Autor današnjeg spomenika: biografija Mladena Marinkova navodi izvedeno delo iz 1978. sa arhitektima Nebojšom Popovićem i Peđom Arsićem, a spomenicinob.info Peru Jelisića i 1981. Jelisićev sajt svoj „Plamen“ iz 1979. zove nagrađenim predlogom. Godina 1952. pripada prethodnoj kosturnici. Zato je upisan Marinkov, sa „(?)“; isto navodi i Spomenik Database (Zrenjanin), bez izvora; potreban je nezavisan dokaz, npr. natpis ili vest o otkrivanju. Ni vest opštine o obnovi ne navodi autora. Marinkovljeva biografija navodi i otkupnu nagradu na konkursu 1978, a Denkovićeva drugu nagradu 1979, pa konkurs nije dokaz ko je izveo spomenik.",
     "ids": [
       "zavidovici"
     ],
@@ -236,15 +231,11 @@
   },
   {
     "mesta": [
-      "Deč",
-      "Belegiš",
       "Vučak",
       "Zvečka"
     ],
-    "beleska": "Deč: 1946. iz knjige možda pripada ranijem spomeniku, a ne Sunajčevom. Belegiš: 1950. ili 1956. Vučak: prezime arhitekte Srđević, ime nije potvrđeno. Zvečka: knjiga (str. 42) navodi i spomenik za 29 boraca palih u oslobođenju Obrenovca 1944; nije potvrđeno da je to statua u parku, čije ploče nose imena meštana.",
+    "beleska": "Vučak: prezime arhitekte Srđević, ime nije potvrđeno. Zvečka: knjiga (str. 42) navodi i spomenik za 29 boraca palih u oslobođenju Obrenovca 1944; nije potvrđeno da je to statua u parku, čije ploče nose imena meštana. Pretraga 30.12.2026. nije dala ime arhitekte Srđevića.",
     "ids": [
-      "dec",
-      "belegis",
       "vucak",
       "zvecka-spomenik-palim-borcima-i-zrtvama-fasisticko"
     ],
@@ -254,29 +245,18 @@
   },
   {
     "mesta": [
-      "Aleksandrovac",
       "Vrbnica"
     ],
-    "beleska": "Hrženjak 2002, nije uneto: spomenici u Aleksandrovcu i Vrbnici, jer selo nije utvrđeno.",
+    "beleska": "Hrženjak 2002, str. 271: spomenik poginulim borcima u centru Vrbnice, kraj Vinkovaca; selo tog imena nije nađeno. Možda je Vrbica kod Semeljaca, ali na snimku ulice iz 2011. u centru Vrbice nema spomenika.",
     "dokazi": [
       "odluke.json#hrzenjak-preskoceni-priblizni-2026-10-20"
     ]
   },
   {
     "mesta": [
-      "Markovci",
-      "Ptuj"
-    ],
-    "beleska": "Prezime autora Gaiser nije razrešeno.",
-    "dokazi": [
-      "sredjivanje.json#autori-puna-imena-2026-10-19"
-    ]
-  },
-  {
-    "mesta": [
       "Brasina"
     ],
-    "beleska": "Knjiga beleži samo spomen-česmu iz 1973, palim borcima NOR-a i žrtvama. Na mapi je stub sa pločom od 7.7.1973. za ratove 1912–1918. i 1941–1945. Na snimku ulice iz juna 2026. nema slavina ni korita, samo tamne pločice na bočnim zidovima, pa nije dokazano da je to nekadašnja česma.",
+    "beleska": "Knjiga beleži samo spomen-česmu iz 1973, palim borcima NOR-a i žrtvama. Na mapi je stub sa pločom od 7.7.1973. za ratove 1912–1918. i 1941–1945. Na snimku ulice iz juna 2026. nema slavina ni korita, samo tamne pločice na bočnim zidovima, pa nije dokazano da je to nekadašnja česma. Pretraga 30.12.2026. bez novog traga.",
     "ids": [
       "brasina",
       "brasina-spomen-cesma-palim-borcima-nor-a-i-zrtvama"
@@ -290,7 +270,7 @@
       "Vlasina Okruglica",
       "Vlasina Rid"
     ],
-    "beleska": "Knjiga spomenik Ratku Pavloviću Ćićku (1969) stavlja u park škole u Okruglici, 7 km od onog u Vlasini Rid (1966). Na Street View-u iz marta 2026. ne vidi se sa puta; nije potvrđeno da još stoji.",
+    "beleska": "Knjiga spomenik Ratku Pavloviću Ćićku (1969) stavlja u park škole u Okruglici, 7 km od onog u Vlasini Rid (1966). Na Street View-u iz marta 2026. ne vidi se sa puta; nije potvrđeno da još stoji. Pretraga 30.12.2026. nije dala nov trag.",
     "dokazi": [
       "odluke.json#dopuna-vlasina-2026-12-27",
       "odluke.json#dopuna-surdulica-studija-2026-12-27"
@@ -312,29 +292,13 @@
   },
   {
     "mesta": [
-      "Sarajevo (Novi Grad)",
-      "Reljevo",
-      "Perivoj"
-    ],
-    "ids": [
-      "novi-grad-sarajevo-spomen-kosturnica"
-    ],
-    "beleska": "Aktuelna kosturnica je u porti Svetog Nikolaja u Reljevu. Stara kosturnica iz 1954. obnovljena je 2007. i fotografisana u Perivoju tokom ekshumacije 2021. Za staro obeležje ostaju otvoreni tačna parcela i stanje posle ekshumacije.",
-    "dokazi": [
-      "lociranje.json#sarajevo-i-okolina-lociranje-treci-2026-12-28",
-      "https://www.mitropolijadabrobosanska.org/vijest1947.html",
-      "https://www.mitropolijadabrobosanska.org/vijest1920.html"
-    ]
-  },
-  {
-    "mesta": [
       "Sarajevo (Grbavica)"
     ],
     "ids": [
       "sarajevo-grbavica-statua-boska-buhe",
       "sarajevo-grbavica-mala-partizanka"
     ],
-    "beleska": "Park Boško Buha. Muzejska fotografija i opštinski izvod identifikuju Malu partizanku. Izmeštanje kamenih figura 2026. ne dokumentuje svaki pojedinačni predmet. Potrebna je potvrda dostupnog mesta Male partizanke posle radova i zaseban dokaz o statui Boška Buhe. Marta 2026. sve skulpture su na gradilištu; opština najavljuje vraćanje na zelenu površinu uz novi objekat. Do 29.12.2026. nema vesti da su skulpture vraćene.",
+    "beleska": "Park Boško Buha. Muzejska fotografija i opštinski izvod identifikuju Malu partizanku. Izmeštanje kamenih figura 2026. ne dokumentuje svaki pojedinačni predmet. Potrebna je potvrda dostupnog mesta Male partizanke posle radova i zaseban dokaz o statui Boška Buhe. Marta 2026. sve skulpture su na gradilištu; opština najavljuje vraćanje na zelenu površinu uz novi objekat. Do 29.12.2026. nema vesti da su skulpture vraćene. Ni 30.12.2026. nema vesti o vraćanju.",
     "dokazi": [
       "lociranje.json#sarajevo-novo-sarajevo-provera-izvora-2026-12-28",
       "https://www.muzejsarajeva.ba/wp-content/uploads/2025/11/8-9-Mirha-Sabanovic.pdf#page=25",
@@ -368,7 +332,7 @@
       "gornji-milanovac-bista-svetozara-popovica",
       "gornji-milanovac-bista-desimira-jovovica"
     ],
-    "beleska": "Biste sa Brda mira: Matijević, Luković, Dražević i Grković su 2020. bili zaključani pored hale „Breza“. Utvrditi da li su vraćene i gde su biste Svetozara Popovića i Desimira Jovovića. Biste Tadije Andrića i Radisava Janićijevića Bombe ukradene su i isečene 2007, što potvrđuje i muzej. Direktor muzeja je aprila 2024. najavio povratak bista na Brdo mira; potvrde da su vraćene nema. Do 29.12.2026. nema vesti o povratku.",
+    "beleska": "Biste sa Brda mira: Matijević, Luković, Dražević i Grković su 2020. bili zaključani pored hale „Breza“. Utvrditi da li su vraćene i gde su biste Svetozara Popovića i Desimira Jovovića. Biste Tadije Andrića i Radisava Janićijevića Bombe ukradene su i isečene 2007, što potvrđuje i muzej. Direktor muzeja je aprila 2024. najavio povratak bista na Brdo mira; potvrde da su vraćene nema. Do 29.12.2026. nema vesti o povratku. Ni 30.12.2026. nema vesti o povratku.",
     "dokazi": [
       "https://gminfo.rs/heroji-u-kavezu/",
       "https://sr.wikipedia.org/wiki/Спомен-парк_Брдо_мира",
@@ -410,7 +374,7 @@
     "ids": [
       "bogdanci"
     ],
-    "beleska": "U nizu od sedam bista pet ima pojedinačne zapise. Imena na dve krajnje leve ploče nisu čitljiva; potrebno je utvrditi kome su te biste posvećene. Pretraga 29.12.2026. nije dala imena.",
+    "beleska": "U nizu od sedam bista pet ima pojedinačne zapise. Imena na dve krajnje leve ploče nisu čitljiva; potrebno je utvrditi kome su te biste posvećene. Pretraga 29.12.2026. nije dala imena. Ni lokalni portal bogdanci.mk ne pominje biste (30.12.2026).",
     "dokazi": [
       "odluke.json#nerazdvojene-celine-provera-2026-12-29",
       "odluke.json#zbirni-zapisi-ostatak-2026-12-28"
@@ -423,7 +387,7 @@
     "ids": [
       "klajic-spomen-park"
     ],
-    "beleska": "Spomen-park ima zid i bistu. Bista se vidi na fotografiji, ali pločica nije čitljiva; potreban je čitljiv natpis ili drugi izvor koji potvrđuje identitet. Slike biste sa Google mapa više nisu dostupne (29.12.2026).",
+    "beleska": "Spomen-park ima zid i bistu. Bista se vidi na fotografiji, ali pločica nije čitljiva; potreban je čitljiv natpis ili drugi izvor koji potvrđuje identitet. Slike biste sa Google mapa više nisu dostupne (29.12.2026). Pretraga 30.12.2026. bez novog traga.",
     "dokazi": [
       "odluke.json#nerazdvojene-celine-provera-2026-12-29",
       "odluke.json#zbirni-zapisi-ostatak-2026-12-28"
@@ -436,7 +400,7 @@
     "ids": [
       "tri-cesmi-spomen-park"
     ],
-    "beleska": "Na istom malom platou su bista, česma i kameno obeležje. Na snimcima ulice iz 2025. i 2026. pločica biste čita se kao ГОШО С…КОВ (Савиков, Славков?) 1921–1943 (?); osoba tog imena nije nađena, pa ime nije upisano.",
+    "beleska": "Na istom malom platou su bista, česma i kameno obeležje. Na snimcima ulice iz 2025. i 2026. pločica biste čita se kao ГОШО С…КОВ (Савиков, Славков?) 1921–1943 (?); osoba tog imena nije nađena, pa ime nije upisano. Pretraga 30.12.2026. bez novog traga.",
     "dokazi": [
       "odluke.json#nerazdvojene-celine-provera-2026-12-29",
       "odluke.json#zbirni-zapisi-2-2026-12-28",
@@ -447,7 +411,7 @@
     "mesta": [
       "Topola"
     ],
-    "beleska": "Potvrditi koja glava „Kamenog buketa“ predstavlja kog heroja (sada po poređenju sa portretima).",
+    "beleska": "Potvrditi koja glava „Kamenog buketa“ predstavlja kog heroja (sada po poređenju sa portretima). Pretraga 30.12.2026. nije dala sliku sa imenima.",
     "ids": [
       "topola-glava-darinke-radovic",
       "topola-glava-sofije-ristic",
@@ -458,16 +422,6 @@
       "https://nonument.org/nonument/the-stone-bouquet-monument/",
       "https://www.kathmanduandbeyond.com/?p=230460",
       "https://www.instagram.com/reel/DUwPR0pCpwz/"
-    ]
-  },
-  {
-    "mesta": [
-      "Gornja Rijeka"
-    ],
-    "beleska": "Spomenik NOB iz pedesetih na središnjem trgu (46.109891, 16.391527) uklonjen je pri uređenju trga 2020; općina je najavila obnovu na istom mestu, a na snimku ulice iz 2023. vidi se samo ploča. Nije upisan; treba fotografija današnjeg stanja. Na slikama sa trga iz decembra 2026. spomenik se ne vidi, ali ne prikazuju ceo trg.",
-    "dokazi": [
-      "https://portalnovosti.com/spomenik-ostaje",
-      "https://www.xiwl.com/w/index.php/Gornja_Rijeka_-_Spomenik_NOB"
     ]
   },
   {
@@ -529,132 +483,16 @@
   },
   {
     "ids": [
-      "djurdjevica-spomenik-lazaru-jaukovicu"
-    ],
-    "mesta": [
-      "Đurđevića"
-    ],
-    "beleska": "Naša slika i slobodna fotografija Davida Jonesa (Flickr 38043237406, CC BY 2.0) prikazuju istu bistu, a na njenom postolju piše „Božidaru Žugiću“, ne Lazaru Jaukoviću. Utvrditi gde je Jaukovićevo obeležje i kako izgleda; do tada fotografiju ne upisivati.",
-    "dokazi": [
-      "https://www.flickr.com/photos/davidcjones/38043237406"
-    ]
-  },
-  {
-    "ids": [
       "military-history-museum"
     ],
     "mesta": [
       "Pivka",
       "Brdo pri Kranju"
     ],
-    "beleska": "Titov kip i još deset skulptura (partizani, bombaš, kurirček) preneti su 2021–22. sa Brda u Park vojaške zgodovine Pivka, a ministarstvo je 2023–24. najavilo povratak na Brdo. Utvrditi gde sada stoje, pa tek onda upisati; slike su na Partizanstvu 7580.",
+    "beleska": "Titov kip i još deset skulptura (partizani, bombaš, kurirček) preneti su 2021–22. sa Brda u Park vojaške zgodovine Pivka, a ministarstvo je 2023–24. najavilo povratak na Brdo. Utvrditi gde sada stoje, pa tek onda upisati; slike su na Partizanstvu 7580. U septembru 2024. „Kurirček“ i „Žanjica“ su bili na restauraciji; do 30.12.2026. nema vesti da je iko vraćen.",
     "dokazi": [
       "https://partizanstvo.si/sl/podrobno/partizanskispomenik/7580/",
       "https://siol.net/novice/slovenija/ministrstvo-za-kulturo-se-zavzema-za-vrnitev-vseh-bronastih-kipov-v-park-brdo-643519"
-    ]
-  },
-  {
-    "ids": [],
-    "mesta": [
-      "Izbište (Resen)",
-      "Izbišta"
-    ],
-    "beleska": "Na fotografiji sa tačkom 41.131405, 21.004549 vidi se stela kod škole. Utvrditi da li je to poseban spomenik ili ga već imamo.",
-    "dokazi": [
-      "pogledane-slike.json"
-    ]
-  },
-  {
-    "ids": [],
-    "mesta": [
-      "Stevanske livade"
-    ],
-    "beleska": "Kameni spomenik na tački 44.18836, 22.27777, sa natpisom o Ljubi Nešiću i datumom 29. IX 1941. Utvrditi da li ga već imamo.",
-    "dokazi": [
-      "pogledane-slike.json"
-    ]
-  },
-  {
-    "ids": [
-      "muzinac-spomenik"
-    ],
-    "mesta": [
-      "Mužinac"
-    ],
-    "beleska": "U selu stoji moderan betonski spomenik NOB, na modelu Zavoda iz Niša. Nije isti kao spomenik Dušanki Spasić iz 1954; utvrditi tačku i dodati ga.",
-    "dokazi": [
-      "https://zenodo.org/records/21568393"
-    ]
-  },
-  {
-    "ids": [
-      "vrelo-spomenik-palim-1941-1945"
-    ],
-    "mesta": [
-      "Vrelo"
-    ],
-    "beleska": "Model Zavoda iz Niša prikazuje spomenik sa godinama 1941 i 1961 na ploči, a naš zapis ima 1953. Utvrditi da li je isti.",
-    "dokazi": [
-      "https://zenodo.org/records/21294501"
-    ]
-  },
-  {
-    "ids": [
-      "gevgelija-mala-reka-spomen-obelezje-na-strelani-borci"
-    ],
-    "mesta": [
-      "Гевгелија"
-    ],
-    "beleska": "Portal 2023. pokazuje spomenik streljanima iz Konskog i Negoraca (natpis: decembar 1943, podignut 1973) u spomen-šumi kod bivše kasarne. Nije potvrđeno da je to naš spomenik na mestu Mala Reka.",
-    "dokazi": [
-      "https://gevgelijanet.com/2023/11/08/%d1%86%d0%b2%d0%b5%d1%9c%d0%b5-%d0%b7%d0%b0-%d0%b3%d0%b5%d0%b2%d0%b3%d0%b5%d0%bb%d0%b8%d1%81%d0%ba%d0%b8%d1%82%d0%b5-%d0%bf%d1%80%d0%b2%d0%be%d0%b1%d0%be%d1%80%d1%86%d0%b8-%d0%b2%d0%b0%d1%81%d0%be/"
-    ]
-  },
-  {
-    "ids": [
-      "nova-ves-zajednicka-grobnica-zrtava-fasistickog-te"
-    ],
-    "mesta": [
-      "Nova Ves"
-    ],
-    "beleska": "Fotografije sa pomena 2024. i 2025. pokazuju ploču na grobu 10 Čehinja koje su četnici ubili 22. avgusta 1944. Nije potvrđeno da je to zajednička grobnica iz 1960. iz našeg zapisa.",
-    "dokazi": [
-      "https://srbac-rs.com/%d1%83-%d0%bd%d0%be%d0%b2%d0%be%d1%98-%d0%b2%d0%b5%d1%81%d0%b8-%d0%be%d0%b4%d1%80%d0%b6%d0%b0%d0%bd-%d0%bf%d0%be%d0%bc%d0%b5%d0%bd-%d0%bd%d0%b0-%d1%81%d1%82%d1%80%d0%b0%d0%b4%d0%b0%d1%9a%d0%b5-10-3/"
-    ]
-  },
-  {
-    "ids": [
-      "ljubija-spomenik-rudarima-poginulim-u-nob",
-      "ljubija-spomenik-ustanku-i-palim-rudarima"
-    ],
-    "mesta": [
-      "Ljubija"
-    ],
-    "beleska": "Fotografije iz 2022–2024. pokazuju reljefni zid i bar dve biste u parku u Ljubiji. Nije jasno koji je to od naša dva spomenika rudarima (jedan je u arhivi kao uklonjen) i čije su biste (Perić, Lukić, Antunović?).",
-    "dokazi": [
-      "https://www.gradprijedor.com/drustvo/obiljezen-dan-pobjede-u-omarskoj-i-ljubiji-2"
-    ]
-  },
-  {
-    "ids": [],
-    "mesta": [
-      "Zaječar"
-    ],
-    "beleska": "Bista narodnog heroja Vasilija Đurovića Žarkog stoji u kasarni „Nikola Pašić“ (natpis na postolju, 2020); nemamo je u podacima, a mesto nije javno dostupno.",
-    "dokazi": [
-      "https://zajecaronline.com/u-kasarni-nikola-pasic-obelezen-dan-9-srpske-udarne-brigade-foto/"
-    ]
-  },
-  {
-    "ids": [
-      "dobanovci-spomenik-palim-borcima-i-zrtvama-fasisti"
-    ],
-    "mesta": [
-      "Dobanovci"
-    ],
-    "beleska": "Naša slika (Novosti) i slika sa Commons-a prikazuju različite skulpture dva borca. Utvrditi koja je iz Dobanovaca ili ima li ih dve.",
-    "dokazi": [
-      "https://commons.wikimedia.org/wiki/File:Wiki_Expedition_Serbia_01_014,_Dobanovci.jpg"
     ]
   },
   {
@@ -664,22 +502,215 @@
     "mesta": [
       "Скопје (Козле)"
     ],
-    "beleska": "Na Commons-u je kamen sa natpisom „Тука падна народниот херој … Кузман Јосифовски-Питу“ (25. 2. 1944). Utvrditi da li je to naša „spomen-grobnica“ i gde tačno stoji.",
+    "beleska": "Na Commons-u je kamen sa natpisom „Тука падна народниот херој … Кузман Јосифовски-Питу“ (25. 2. 1944), blizu statue iz 2013. u Kozlu, koju imamo. Vesti iz 2013. i 2020. ne pominju kamen ni grobnicu. Utvrditi gde tačno stoji i da li je to registrovana „spomen-grobnica“. Makedonska Vikipedija navodi spomen-ploču na mestu pogibije kod nekadašnje fabrike „Alumina“, a opština Karpoš 2024. samo bistu; grobnicu ne pominje niko (30.12.2026).",
     "dokazi": [
-      "https://commons.wikimedia.org/wiki/File:Споменик_на_паднатиот_борец_Кузман_Јосифовски_-_Питу_(Скопје)_4.JPG"
+      "https://commons.wikimedia.org/wiki/File:Споменик_на_паднатиот_борец_Кузман_Јосифовски_-_Питу_(Скопје)_4.JPG",
+      "https://a1on.mk/macedonia/postaven-spomenik-na-kuzman-josifov/",
+      "https://denesmagazin.mk/odbelezhani-76-godini-od-zaginuvaneto-na-kuzman-josifovski-pitu/"
     ]
   },
   {
-    "ids": [
-      "drazevac-spomen-beleg",
-      "drazevac-spomenik-podignut-u-neposrednoj-blizini-m"
-    ],
     "mesta": [
-      "Draževac"
+      "Plavno",
+      "Kijevo"
     ],
-    "beleska": "Slika sa Commons-a, sa tačkom 44.599413, 20.226444, prikazuje ograđeno mesto sa kamenom i pločom sa petokrakom napred i belim spomenikom pozadi. Verovatno su to oba naša zapisa; potvrditi čitljivom slikom ploče, pa upisati tačku i slike.",
+    "beleska": "Autor: Jozo Drnas ili Jozo Drnasin? Pretraga 30.12.2026. nije našla nijedan drugi pomen tog vajara.",
+    "ids": [
+      "plavno",
+      "kijevo"
+    ],
     "dokazi": [
-      "https://commons.wikimedia.org/wiki/File:Draževac_(Obrenovac)_-_Monument_from_the_street.jpg"
+      "odluke.json#horvatincic-prilog-ii-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Rudanka",
+      "Mala Bukovica"
+    ],
+    "beleska": "Groblje u Maloj Bukovici (1960, preuređeno 1979–1981) imamo. Za groblje na Rudanki iz 1958. spomenicinob.info navodi da su grobovi možda preneti u Malu Bukovicu, a Cvijanović (2025) vodi Rudanku kao posebno groblje iz 1979 (27 grobnica, 39 boraca). Postoji li još?",
+    "ids": [
+      "rudanka-partizansko-groblje-sa-14-palih-boraca",
+      "bukovica-mala-partizansko-groblje"
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Doboj"
+    ],
+    "beleska": "Spomen-obilježja na Ruju i Bajića brdu (oba 23. 8. 1951, Ozrenski odred) nemamo; nije poznato kod kog su sela. Pretraga 30.12.2026. bez traga.",
+    "dokazi": [
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Vis",
+      "Komiža"
+    ],
+    "beleska": "Stoje li još prizme u Kutu i Komiži iz 1964. i Titova statua u školi? Komiški HDZ (2011) navodi da su 1992. uklonjeni spomenik ispred Pošte i još pet obeležja; prizma na Trgu 18. travnja možda je među njima, ali se ne imenuje.",
+    "ids": [
+      "vis-kut-spomenik-ustanku",
+      "komiza-spomenik-ustanku",
+      "vis-skola-statua-josipa-broza-tita"
+    ],
+    "dokazi": [
+      "odluke.json#spomenici-na-visu-2026-12-30",
+      "odluke.json#novi-sporni-slucajevi-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Sarajevo"
+    ],
+    "beleska": "Da li je bista Danijela Ozme kod Akademije likovnih umjetnosti ona koja je ranije bila u gradskom parku? Ko je autor bista Boriše Kovačevića i Alekse Bojovića: Savo Bjelošević (Tihić, potpis) ili Luka Ilić i Pero Jelisić?",
+    "ids": [
+      "sarajevo-gradski-park-bista-danijela-ozme",
+      "sarajevo-grbavica-bista-borise-kovacevica",
+      "sarajevo-vraca-bista-alekse-bojovica-brka",
+      "sarajevo-alu-bista-danijela-ozme"
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30",
+      "odluke.json#sporni-slucajevi-noskovacka-dubrava-sarajevo-johovac-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Sveti Ivan Zelina"
+    ],
+    "beleska": "Da li je spomenik vraćen ispred gradske uprave? Na snimku iz vazduha objavljenom u julu 2026. se ne vidi, a vesti o povratku nema.",
+    "ids": [
+      "sveti-ivan-zelina-spomenik-nob"
+    ],
+    "dokazi": [
+      "odluke.json#studentski-radovi-severozapadna-hrvatska-sarajevo-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Zečevo (Rogoznica)"
+    ],
+    "beleska": "Mapa S. Horvatinčić ima spomenik obalskoj artiljeriji (1952) na 43.554, 15.939; na istom mestu OSM ima spomenik iz Domovinskog rata. Naš zapis istog naziva je na Zečevu 48 km dalje. Koja je lokacija tačna?",
+    "ids": [
+      "zecevo-spomenik-partizanskoj-obalskoj-artiljeriji"
+    ],
+    "dokazi": [
+      "odluke.json#horvatincic-novi-spomenici-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Rušnjak"
+    ],
+    "beleska": "Mapa S. Horvatinčić stavlja spomenik na Rušnjaku (Džamonja, 1953) na 45.234, 13.736, a naš spomenik i spomen-dom su 4,9 km dalje. Koja je tačka tačna i da li je Džamonja autor i spomenika?",
+    "ids": [
+      "rusnjak-spomen-dom",
+      "jurici-spomenik-nob"
+    ],
+    "dokazi": [
+      "odluke.json#horvatincic-novi-spomenici-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Sveti Filip i Jakov"
+    ],
+    "beleska": "Na mestu spomenika iz 1960. OSM ima „Svim žrtvama u II. svjetskom ratu i poraću“. Da li je izvorni spomenik zamenjen?",
+    "dokazi": [
+      "odluke.json#horvatincic-novi-spomenici-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Lisina"
+    ],
+    "beleska": "Da li je „Spomenik na mjestu oružanog ustanka Istre“ (1955, 45.391, 14.228) isti kao naš spomenik Operativnom štabu iz 1955. na 1,8 km?",
+    "ids": [
+      "zvoneca-nob"
+    ],
+    "dokazi": [
+      "odluke.json#horvatincic-novi-spomenici-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Gustovara"
+    ],
+    "beleska": "Spomenik formiranju Zmijanjskog odreda (Roljići, uz glavni seoski put, 1954) verovatno je isti kao Spomenik NOB Saračevac iz iste godine, ali natpis na Saračevcu nije viđen, pa nije spojeno.",
+    "ids": [
+      "gustovara-spomenik-na-mjestu-formiranja-zmijanjsko",
+      "gustovara-spomenik-nob-saracevac"
+    ],
+    "dokazi": [
+      "https://www.spomenicinob.info/mrkonjicgrad",
+      "https://www.openstreetmap.org/node/7760603927"
+    ]
+  },
+  {
+    "mesta": [
+      "Graberje Ivanićko"
+    ],
+    "beleska": "Koja je godina prvobitnog podizanja kosturnice i spomenika? Tableau navodi 1954, doktorat 1956.",
+    "ids": [
+      "graberje-ivanicko-spomen-kosturnica-i-spomenik"
+    ],
+    "dokazi": [
+      "lociranje.json#horvatincic-lociranje-prva-tura-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Bijeli Potoci – Kamensko"
+    ],
+    "beleska": "Kada je postavljen stalni postav Tifusara na Bijelim Potocima? Tableau navodi 1984, Spomenik Database 1959, a šumarski pregled opisuje postavljanje posle početka uređenja 1974.",
+    "ids": [
+      "bijeli-potoci-kamensko-tifusari"
+    ],
+    "dokazi": [
+      "lociranje.json#horvatincic-lociranje-prva-tura-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Drenovci"
+    ],
+    "beleska": "Da li je neimenovani OSM čvor potvrđeni spomenik palim borcima i civilnim žrtvama iz Hrženjakovog opisa? Treba fotografija sa natpisom ili datirani lokalni prikaz.",
+    "ids": [
+      "drenovci-palim-borcima-i-zrtvama-fasistickog"
+    ],
+    "dokazi": [
+      "lociranje.json#horvatincic-lociranje-prva-tura-2026-12-30"
+    ]
+  },
+  {
+    "mesta": [
+      "Drmno"
+    ],
+    "beleska": "Fotografija Lazara Stanića iz decembra 2026. prikazuje bistu na postolju uz ploču sa petokrakom, na raskrsnici u selu. Da li je to Božidar Dimitrijević Kozica ili Radomir Stefanović? Ime na ploči se ne čita, a poređenje sa Kozičinom bistom u Požarevcu nije pouzdano. Popović i Žuma (str. 189) navode obe biste bez položaja: Kozičinu „u rodnom mestu“ i Stefanovićevu (1977, S. Nikolić; poginuo kod Gračanice 1944). Pretraga mreže, lokalnih vesti, OSM-a i Google mapa 2026-12-30. nije dala odgovor.",
+    "ids": [
+      "drmno-bista",
+      "drmno-bista-radomira-stefanovica"
+    ],
+    "dokazi": [
+      "https://www.facebook.com/groups/partizanskispomenici/posts/4564529133877180/"
+    ]
+  },
+  {
+    "mesta": [
+      "Srednje Prilišće",
+      "Donje Prilišće"
+    ],
+    "ids": [
+      "srednje-prilisce-palim-borcima"
+    ],
+    "beleska": "Da li je Tableau spomenik iz Srednjeg Prilišća isti kao MG01, koji opštinski plan vodi u Donjem Prilišću? Potreban je kartografski prilog plana ili natpis na OSM tački.",
+    "dokazi": [
+      "lociranje.json#horvatincic-lociranje-druga-tura-2026-12-30",
+      "lociranje.json#horvatincic-dopunska-provera-prinosa-2026-12-30"
     ]
   }
 ]

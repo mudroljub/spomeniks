@@ -24,16 +24,11 @@ Folder Downloads nalazi sam. Ako je mejl sačuvan drugde, dodaj putanju foldera 
 
 ## TODO
 
-- UI: bilo bi mi zgodno kada imam otvoren prozor nekog spomenika i kada ga zatvorim, da ga istorija pamti i da se ponovo otvori na back. jel to teško dodati?
-
 PRED OBJAVLJIVANJE
-- ručno postaviti `devMode` na `false`, pokrenuti `node alati/otisak.mjs` i proveriti rad bez interneta pre objave na GitHub Pages-u
+- pokrenuti `npm run izdanje` i proveriti rad bez interneta pre objave na GitHub Pages-u
 
 SLIKE
 - naći što više slobodnih slika, prvo za važnije spomenike ([plan](docs/ZAMENA_SLIKA.md))
-
-IZVORI
-- izvući podatke i slike iz diplomskih i seminarskih radova ([plan](docs/STUDENTSKI_RADOVI.md))
 
 MOBILNA APLIKACIJA
 - objaviti android aplikaciju na Play-u ([plan i stanje](docs/ANDROID_APLIKACIJA.md)):

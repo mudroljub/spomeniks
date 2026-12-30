@@ -2,19 +2,6 @@
   "napomena": "Kandidati za plan docs/ZAMENA_SLIKA.md, redom rada. spomenici: fajlovi izdvojeni bez gledanja slike, osim gde stoji gledano; verovatnoca je ocena uparivanja po tekstu i udaljenosti. modeli: 3D modeli na zenodo.org/records/<id>, CC BY 4.0, sa gotovom slikom thumb0.jpeg. adrese: strane na kojima je slika spomenika bez ikakve slike. Obrađen unos se briše, a ishod ide u odluke.json ili fotografije.json.",
   "datum": "2026-12-30",
   "spomenici": {
-    "cetinje-bista-marka-masanovica": [
-      {
-        "fajl": "File:Cetinje, busta Marka Mašanoviće.jpg",
-        "verovatnoca": 0.9
-      }
-    ],
-    "dolneni-spomenik-na-padnatite-borci": [
-      {
-        "fajl": "File:Споменик на Пеце Атанасовски во Долнени.jpg",
-        "autor": "Kiril Simeonovski",
-        "verovatnoca": 0.77
-      }
-    ],
     "zabare-spomenik-palim-borcima-i-zrtvama-fasisticko": [
       {
         "fajl": "File:Žabar, Kuća sa memorijalnom pločom palim borcima u Drugom svetskom ratu, 03.jpg",
@@ -31,10 +18,6 @@
     ],
     "pancevo-spomenik-streljanim-rodoljubima-iz-borce": [
       {
-        "fajl": "File:Pančevo spomenik streljanim rodoljubima iz Borče 1.jpg",
-        "verovatnoca": 0.6
-      },
-      {
         "fajl": "File:Pančevo spomenik streljanim rodoljubima iz Borče 2.jpg",
         "verovatnoca": 0.6
       },
@@ -43,27 +26,11 @@
         "verovatnoca": 0.6
       }
     ],
-    "becej-bista-zdravka-glozanskog": [
-      {
-        "fajl": "File:Osnovna škola Zdravko Gložanski, Bečej 01.jpg",
-        "autor": "Miljan Simonović",
-        "licenca": "CC BY-SA 4.0",
-        "procena": "moguć"
-      }
-    ],
     "drakulic-streljana": [
       {
         "fajl": "File:Memorijalni centar Rakovačke bare.jpg",
         "autor": "130309p",
         "licenca": "CC BY-SA 4.0",
-        "procena": "moguć"
-      }
-    ],
-    "livno-bista-ivana-gorana-kovacica": [
-      {
-        "fajl": "File:Osnovna škola Ivan Goran Kovačić, Livno.jpg",
-        "autor": "Igor Brcic",
-        "licenca": "CC BY-SA 3.0",
         "procena": "moguć"
       }
     ],
@@ -75,29 +42,7 @@
         "procena": "jak"
       }
     ],
-    "postojna-spomenik-nob": [
-      {
-        "fajl": "File:Postojna Cemetery P1014800mod.jpg",
-        "autor": "JYB Devot",
-        "licenca": "CC BY-SA 4.0",
-        "procena": "moguć"
-      }
-    ],
-    "smederevska-palanka-bista-olge-milosevic": [
-      {
-        "fajl": "File:Osnovna škola Olga Milošević, Smederevska Palanka 01.jpg",
-        "autor": "Katarina Cvetkovic",
-        "licenca": "CC BY-SA 4.0",
-        "procena": "moguć"
-      }
-    ],
     "bacina-spomenik-nob": [
-      {
-        "fajl": "File:Partizanski spomenik, Baćina 00186.jpg",
-        "autor": "Quahadi",
-        "licenca": "CC BY-SA 3.0",
-        "verovatnoca": 0.38
-      },
       {
         "fajl": "File:Partizanski spomenik, Baćina 00251.jpg",
         "autor": "Quahadi",
@@ -159,14 +104,6 @@
         "autor": "Pinki",
         "licenca": "CC BY 4.0",
         "verovatnoca": 0.22
-      }
-    ],
-    "gospodjinci-spomenik-palim-borcima-nora-i-zrtvama": [
-      {
-        "fajl": "File:Споменик борцима НОР-а и жртвама фашизма.jpg",
-        "autor": "PredZoru",
-        "licenca": "CC0",
-        "verovatnoca": 0.3
       }
     ],
     "planinica-spomen-cesma-akcijama-partizanskog-odred": [
@@ -433,32 +370,12 @@
         "verovatnoca": 0.71
       }
     ],
-    "batina-spomen-dom-batinske-bitke": [
-      {
-        "fajl": "File:Spomen-dom Batinske bitke.jpg",
-        "autor": "Plamen",
-        "licenca": "CC0",
-        "verovatnoca": 0.57
-      },
-      {
-        "fajl": "File:Ploča na spomen-domu Batinske bitke.jpg",
-        "autor": "Plamen",
-        "licenca": "CC0",
-        "verovatnoca": 0.56
-      },
-      {
-        "fajl": "File:Spomen-dom bitke kod Batine 03.jpg",
-        "autor": "Plamen",
-        "licenca": "CC BY-SA 4.0",
-        "verovatnoca": 0.28
-      }
-    ],
     "tetovo-regional-museum": [
       {
-        "fajl": "File:Muzej na KPM- Tetovo (8).JPG",
-        "autor": "Tamara Saveska",
-        "licenca": "CC BY-SA 3.0",
-        "verovatnoca": 0.88
+        "fajl": "File:Muzej na CK KPM - Dva Bresta, Tetovo.JPG",
+        "autor": "ARistoska",
+        "licenca": "CC BY 3.0",
+        "procena": "jak"
       },
       {
         "fajl": "File:Muzej na KPM- Tetovo (7).JPG",
@@ -477,25 +394,19 @@
     ],
     "beograd-vojni-muzej-statua-tita": [
       {
-        "fajl": "File:Spomenik Josipu Brozu Titu.jpg",
-        "autor": "August Dominus",
-        "licenca": "CC BY-SA 4.0",
-        "verovatnoca": 0.44
-      },
-      {
         "fajl": "File:Spomenik Titu.jpg",
         "autor": "August Dominus",
         "licenca": "CC BY-SA 4.0",
         "verovatnoca": 0.26
       }
     ],
-    "vela-luka": [
-      {
-        "fajl": "File:Vela Luka spomenik 092002.jpg",
-        "verovatnoca": 0.28
-      }
-    ],
     "zagreb-dotrscina-ruzic": [
+      {
+        "fajl": "File:Dotrscina spomenik 2.jpg",
+        "autor": "Plamen at Serbian Wikipedia",
+        "licenca": "Public domain",
+        "procena": "moguć"
+      },
       {
         "fajl": "File:Dotrscina ploca01.jpg",
         "autor": "Plamen at Serbian Wikipedia",
@@ -527,32 +438,20 @@
     ],
     "krupanj": [
       {
-        "fajl": "File:Krupanj spomenik.jpg",
-        "verovatnoca": 0.2
-      }
-    ],
-    "moscenicka-draga": [
-      {
-        "fajl": "File:Memorial Mošćenička Draga.jpg",
-        "autor": "Ivan Ruggiero",
+        "fajl": "File:Dom kulture Politika, Krupanj 003.jpg",
+        "autor": "Ванилица",
         "licenca": "CC BY-SA 4.0",
         "procena": "jak"
-      }
-    ],
-    "rovinj-spomenik-antonu-buckovicu": [
+      },
       {
-        "fajl": "File:Sculpture in Rovinj.jpg",
-        "autor": "Vyacheslav Bukharov",
+        "fajl": "File:Dom kulture Politika, Krupanj 004.jpg",
+        "autor": "Ванилица",
         "licenca": "CC BY-SA 4.0",
-        "procena": "moguć"
-      }
-    ],
-    "tuk-vojni-matic-poljana": [
+        "procena": "jak"
+      },
       {
-        "fajl": "File:Monument near Matić Poljana.jpg",
-        "autor": "istra1977",
-        "licenca": "CC BY 3.0",
-        "procena": "moguć"
+        "fajl": "File:Krupanj spomenik.jpg",
+        "verovatnoca": 0.2
       }
     ],
     "malo-golovode-spomen-kuca-u-kojoj-je-1912": [
@@ -577,66 +476,10 @@
         "verovatnoca": 0.39
       }
     ],
-    "beograd-spomen-park-topovske-supe": [
-      {
-        "fajl": "File:Topovske supe3.jpg",
-        "autor": "Orion1964 at Serbian Wikipedia",
-        "licenca": "CC BY 4.0",
-        "verovatnoca": 0.33
-      }
-    ],
-    "korcula": [
-      {
-        "fajl": "File:Partizani Korčula.jpg",
-        "autor": "August Dominus",
-        "licenca": "CC BY-SA 3.0",
-        "verovatnoca": 0.33
-      },
-      {
-        "fajl": "File:Ploča borcima NOB-a, Korčula.06192.JPG",
-        "autor": "Mario Knezović",
-        "licenca": "CC BY-SA 3.0",
-        "verovatnoca": 0.26
-      }
-    ],
     "rama-hydro-power-station": [
       {
         "fajl": "File:Partizani u dolini Rame 1943.jpg",
         "verovatnoca": 0.3
-      }
-    ],
-    "kruscica-spomenik-zrtvama-fasistickog-terora": [
-      {
-        "fajl": "File:Logor Kruscica 8.JPG",
-        "autor": "AnToni",
-        "licenca": "CC BY-SA 4.0",
-        "verovatnoca": 0.28
-      },
-      {
-        "fajl": "File:Logor Kruscica 7.JPG",
-        "autor": "AnToni",
-        "licenca": "CC BY-SA 4.0",
-        "verovatnoca": 0.28
-      }
-    ],
-    "zrenjanin-spomenik-streljanim-rodoljubima": [
-      {
-        "fajl": "File:Spomenik streljanim rodoljubima 1942, Zrenjanin, 06.jpg",
-        "autor": "Mickey Mystique",
-        "verovatnoca": 0.27
-      },
-      {
-        "fajl": "File:Spomenik streljanim rodoljubima 1942, Zrenjanin, 07.jpg",
-        "autor": "Mickey Mystique",
-        "verovatnoca": 0.27
-      }
-    ],
-    "bezena": [
-      {
-        "fajl": "File:Spomenik OF Ruše 1.jpg",
-        "autor": "M. Hladnik",
-        "licenca": "CC BY 4.0",
-        "verovatnoca": 0.25
       }
     ],
     "barbaros": [
@@ -649,21 +492,7 @@
         "verovatnoca": 0.24
       }
     ],
-    "topolsica": [
-      {
-        "fajl": "File:Topolšica monument.jpg",
-        "autor": "MORS",
-        "licenca": "CC BY 3.0",
-        "verovatnoca": 0.23
-      }
-    ],
     "nis-spomen-grobnica": [
-      {
-        "fajl": "File:Wiki.Niš foto I Grobnica Narodnih Heroja 01.jpg",
-        "autor": "Ванилица",
-        "licenca": "CC BY-SA 4.0",
-        "verovatnoca": 0.21
-      },
       {
         "fajl": "File:Wiki.Niš foto Grobnica Narodnih Heroja 297.jpg",
         "autor": "Ванилица",
@@ -694,12 +523,6 @@
     "busovaca-spomen-kosturnica": [
       {
         "fajl": "File:Busovaca spomenik.jpg",
-        "verovatnoca": 0.2
-      }
-    ],
-    "cerje": [
-      {
-        "fajl": "File:Cerje spomenik.jpg",
         "verovatnoca": 0.2
       }
     ],
