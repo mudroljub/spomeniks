@@ -44,6 +44,7 @@ Glavne celine moraju biti nađene, a svaka ploča ne mora da bude zaseban zapis 
 2. **Sve slike parka:** spisak delova [gledanjem](#delovi-se-nalaze-gledanjem-ne-čitanjem).
 3. **Spomenik Database:** cela strana, ne samo uvod. Odeljak „Plaques, Engravings and Graffiti“ opisuje sporedna obeležja sa natpisima, a mapa pri dnu strane ucrtava delove parka.
 4. **Vikipedija, registar kulturnih dobara, stručni rad i vesti:** radovi iz literature članka daju istoriju uređenja; vesti daju današnje stanje i nova istraživanja.
+   Za godinu pojedinačnog dela traži potvrdu koja se odnosi na taj deo. Grad Šibenik, na primer, navodi da je park Šubićevac otvoren 1962, a ulazni reljef otkriven 1984. [Objava Grada Šibenika](https://www.sibenik.hr/clanci/obiljezava-se-71-godisnjica-strijeljanja-rade-koncara-i-antifasista/3844.html)
 5. **Mesto delova:** svi OSM objekti u granicama parka, i oni bez imena ili bez oznake spomenika (spomen-česma ume da bude samo `drinking_water`, zgrada logora samo `building`), zatim satelitski snimak. Široka fotografija pokazuje raspored delova i potvrđuje tačku.
 6. **Izbor slika:** prema [skilu za slike](../../spomenici-slike/SKILL.md). Na uvećanoj slici pročitaj natpis i potpis autora, obično u donjem uglu reljefa.
 7. **Nazivi delova:** prvo [zvanična imena celina](#zvanična-imena-celina), pa po [pravilima za nazive](../../spomenici-nazivi/SKILL.md#odakle-naziv-redom). Imena svih delova pročitaj zajedno, jer u prozoru parka stoje jedno do drugog: svako mora samo da kaže šta je to.

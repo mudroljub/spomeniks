@@ -199,6 +199,12 @@ def _ids(*putanje):
     return {s['id'] for putanja in putanje for s in _ucitaj(putanja)}
 
 
+@zakljucani_podaci()
+def zauzeti_idjevi(spomenici):
+    """Za dodelu novih ID-jeva pozvati unutar iste brave kao čitanje mape i upis."""
+    return {s['id'] for s in spomenici} | _ids(BEZ_LOKACIJE, ARHIVA)
+
+
 def godina_starog_stanja(s, izvori_stanja):
     godina = izvori_stanja.get(s['id'], {}).get('godina')
     return godina if s.get('stanje') and godina and godina <= STARO_STANJE_DO else None

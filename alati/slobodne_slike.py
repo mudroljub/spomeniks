@@ -8,13 +8,13 @@ python -I alati/slobodne_slike.py skupi <skup.json> --fajl "Naziv.jpg" @spisak.t
 python -I alati/slobodne_slike.py upari <skup.json> [--vrsta bista] [--slabi]              # spomenici bez slike ili sa neslobodnom slikom i fajlovi koji im odgovaraju
 python -I alati/slobodne_slike.py novi <skup.json>                                         # fajlovi koji ne liče ni na jedan naš zapis
 python -I alati/slobodne_slike.py pregled <skup.json> <folder> <fajl ili spisak.txt> [...] # umanjene slike i montaža pregled.png
-python -I alati/slobodne_slike.py upisi <skup.json> <posao.json>                           # posao: {odluka, slike: {id: {fajl, dokaz, [zameni], [isecak], [preuzeto: slika iz foldera za pregled]}}, [tacke: {id: [lat, lng]}]}
+python -I alati/slobodne_slike.py upisi <skup.json> <posao.json>                           # posao: {odluka, slike: {id: {fajl, dokaz, [zameni], [isecak], [preuzeto: slika iz foldera za pregled]}}, [tacke: {id: [lat, lng]}], [odbijeno: {fajl: {id ili „*“: razlog}}]}
 
 Skup se dopunjuje i nastavlja posle prekida: završene kategorije i upiti se ne ponavljaju. „fajl“ je ključ iz skupa („File:…“ ili „Flickr:…“).
 """
-import argparse, collections, datetime, html, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, collections, datetime, html, json, math, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pretraga import norm, udaljenost
+from uparivanje_slika import sanse
 from zapis import poredaj, sacuvaj_arhivu, sacuvaj_bazu, sacuvaj_bez_lokacije, slobodna_slika, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
 
 ADRESA = 'https://commons.wikimedia.org/w/api.php'
@@ -23,27 +23,44 @@ PAUZA, PAUZA_PRETRAGE, PAUZA_SLIKE = 6, 10, 3  # pretraga na 3 s vraća 429 posl
 OSOBINE = {'prop': 'imageinfo|coordinates', 'coprimary': 'all', 'colimit': '500', 'iiprop': 'url|user|extmetadata', 'iiurlwidth': '500',
            'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription|DateTimeOriginal'}
 ODLUKE = 'data/provere/odluke.json'
-OPSTE = re.compile('spom|monum|memor|bist|bust|doprs|popr|statu|narod|heroj|hero|pali|borc|bora|zrtv|fas|nob|nor|kuc|grob|ces|park|drug|svet|rat|partiz|jpg|jpeg|png|wiki|file|the|and|from')
-
-PRIDEV = re.compile('(donj|gornj|srednj|velik|mal|nov|star|svet)[a-z]{0,3}$')  # „Donja Trnava“ i „Donja Rečica“ nisu isto mesto
-
-def reci(tekst):
-    return re.findall('[a-z0-9]+', norm(tekst))
+POGLEDANE, ZAHTEVI = 'data/provere/pogledane-slike.json', 'data/provere/zahtevi.json'
+GRANICE = {'upload.wikimedia.org': 100}  # sličica dnevno (korisnik, 2026-12-30)
 
 
-def koren(rec):
-    return rec[:max(4, len(rec) - 2)]  # „Kovačevića“ i „Kovačević“ imaju isti koren
+def zabelezi(adresa, odbijeno=None):
+    """Broji zahteve po serveru za današnji dan i ne pušta preko granice, ni posle odbijanja; odbijanje briše samo korisnikov nalog."""
+    server, danas = urllib.parse.urlsplit(adresa).hostname, datetime.date.today().isoformat()
+    with zakljucani_podaci():
+        svi = json.load(open(ZAHTEVI, encoding='utf-8')) if os.path.exists(ZAHTEVI) else {}
+        s = svi.setdefault(server, {})
+        if odbijeno:
+            s['odbijeno'] = f"{datetime.datetime.now().isoformat(' ', 'minutes')} {odbijeno}"
+        elif s.get('odbijeno'):
+            sys.exit(f"{server} je odbio zahtev ({s['odbijeno']}); nastavlja se samo na korisnikov nalog, brisanjem polja „odbijeno“ iz {ZAHTEVI}.")
+        else:
+            if s.get('dan') != danas:
+                s.update(dan=danas, broj=0)
+            if s['broj'] >= GRANICE.get(server, math.inf):
+                sys.exit(f'{server}: dostignuta dnevna granica od {GRANICE[server]}; sačuvano do sada, nastavi sutra.')
+            s['broj'] += 1
+        upisi_json(ZAHTEVI, svi)
 
 
-def licna(tekst):
-    return [koren(r) for r in reci(tekst) if len(r) > 3 and not OPSTE.match(r)]
+def otvori(zahtev_, vreme=60):
+    zabelezi(zahtev_.full_url)
+    try:
+        return urllib.request.urlopen(zahtev_, timeout=vreme)
+    except urllib.error.HTTPError as g:
+        if g.code in (401, 403, 429):
+            zabelezi(zahtev_.full_url, f"HTTP {g.code}, Retry-After: {g.headers.get('Retry-After', 'nema')}")
+        raise
 
 
 def zahtev(parametri, pauza):
     podaci = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'formatversion': '2', **parametri}).encode()
     time.sleep(pauza)
     try:
-        with urllib.request.urlopen(urllib.request.Request(ADRESA, podaci, ZAGLAVLJE), timeout=60) as odgovor:
+        with otvori(urllib.request.Request(ADRESA, podaci, ZAGLAVLJE)) as odgovor:
             o = json.load(odgovor)
     except urllib.error.HTTPError as g:  # prvo odbijanje je kraj, i kad Retry-After dozvoljava ponavljanje
         sys.exit(f'HTTP {g.code}: sačuvano do sada; javi korisniku, nastavlja se samo na njegov nalog.')
@@ -129,35 +146,18 @@ def strana_slike(veza):
     return urllib.parse.unquote(veza).replace('_', ' ').rstrip('/')
 
 
-def ima_koren(koreni, tekst):
-    return all(any(r.startswith(k) for r in tekst) for k in koreni)
-
-
 def neiskorisceni(skup, zapisi):
     iskorisceno = {strana_slike(s['slikaIzvor']) for s in zapisi if s.get('slikaIzvor')}
-    return {t: (f, reci(t.split(':', 1)[1]) + reci(f['opis']) + reci(' '.join(f['izvori']))) for t, f in skup['fajlovi'].items() if 'strana' in f and strana_slike(f['strana']) not in iskorisceno}
+    return {t: f for t, f in skup['fajlovi'].items() if 'strana' in f and strana_slike(f['strana']) not in iskorisceno}
 
 
-def obelezja(s):
-    """Po čemu se spomenik prepoznaje u opisu slike; računa se jednom, jer se poredi sa hiljadama fajlova."""
-    osoba = licna(s['naziv'])
-    mesto = reci(s['mesto'].split('(')[0])
-    mesto = [koren(r) for r in [r for r in mesto if len(r) > 3 and not PRIDEV.match(r)][:1] or mesto]  # „Novi Sad“ i „Novska“ nemaju drugu reč, pa se traži ceo naziv
-    return s, osoba[:1] + osoba[-1:], mesto
-
-
-def oceni(obelezja_zapisa, f, tekst):
-    """3: ime i mesto, 2: ime i tačka snimka, 1: samo ime ili samo tačka, 0: ništa."""
-    s, osoba, mesto = obelezja_zapisa
-    ime = bool(osoba) and ima_koren(osoba, tekst)
-    k = s.get('koordinate')
-    blizu = bool(k and f.get('tacka')) and udaljenost(*f['tacka'], k['lat'], k['lng']) < (3000 if s.get('priblizno') else 100)
-    return 3 if ime and mesto and ima_koren(mesto, tekst) else 2 if ime and blizu else 1 if ime or (blizu and not s.get('priblizno')) else 0
+def pogledane():
+    return json.load(open(POGLEDANE, encoding='utf-8'))['fajlovi'] if os.path.exists(POGLEDANE) else {}
 
 
 def ceka_sliku(s):
-    """Česma ili ploča iz arhive koja još stoji, a na mapi je nema samo zato što ne znamo kako izgleda."""
-    return s['vrsta'] in ('spomen-cesma', 'spomen-ploca') and bool(s.get('koordinate')) and not s.get('slika') and s.get('stanje') not in ('uklonjen', 'rusevine', 'zatvoren')
+    """Bista, česma ili ploča iz arhive koja još stoji, a na mapi je nema samo zato što ne znamo kako izgleda."""
+    return s['vrsta'] in ('bista', 'spomen-cesma', 'spomen-ploca') and bool(s.get('koordinate')) and not s.get('slika') and s.get('stanje') not in ('uklonjen', 'rusevine', 'zatvoren')
 
 
 def zapisi_za_slike():
@@ -165,31 +165,31 @@ def zapisi_za_slike():
 
 
 def upari(a):
-    zapisi = zapisi_za_slike()
+    zapisi, vec, po_zapisu = zapisi_za_slike(), pogledane(), collections.defaultdict(list)
     arhiva = {s['id'] for s in ucitaj_arhivu()}
     fajlovi = neiskorisceni(ucitaj_skup(a.skup), zapisi)
-    for s in zapisi:
-        if slobodna_slika(s) or (a.vrsta and s['vrsta'] not in a.vrsta):
-            continue
-        po_cemu = obelezja(s)
-        kandidati = sorted(((oceni(po_cemu, f, tekst), t, f) for t, (f, tekst) in fajlovi.items()), key=lambda x: (-x[0], x[1]))
-        kandidati = [x for x in kandidati if x[0] >= (1 if a.slabi else 2)]
-        if kandidati:
-            print(f"\n{s['id']} | {s['naziv']} | {s['mesto']} | {s.get('polozaj', '-')}{' ≈' if s.get('priblizno') else ''}{' (bez lokacije)' if 'naselje' in s else ' (arhiva)' if s['id'] in arhiva else ''}")
-            for ocena, t, f in kandidati[:8]:
-                print(f"  {ocena} {t} | {f.get('opis', '')[:160]} | {f.get('tacka', '')}")
+    for t, ocene in sanse(zapisi, fajlovi).items():
+        for p, n in ocene:
+            if p < (.03 if a.slabi else .1) or p < ocene[0][0] / 2:
+                break
+            s = zapisi[n]
+            if not (slobodna_slika(s) or (a.vrsta and s['vrsta'] not in a.vrsta) or vec.get(t, {}).keys() & {s['id'], '*'}):
+                po_zapisu[n].append((p, t))
+    for n, kandidati in sorted(po_zapisu.items()):
+        s = zapisi[n]
+        print(f"\n{s['id']} | {s['naziv']} | {s['mesto']} | {s.get('polozaj', '-')}{' ≈' if s.get('priblizno') else ''}{' (bez lokacije)' if 'naselje' in s else ' (arhiva)' if s['id'] in arhiva else ''}")
+        for p, t in sorted(kandidati, key=lambda x: (-x[0], x[1]))[:8]:
+            print(f"  {p:.2f} {t} | {fajlovi[t].get('opis', '')[:160]} | {fajlovi[t].get('tacka', '')}")
 
 
 def novi(a):
     zapisi = ucitaj_bazu() + ucitaj_bez_lokacije()
-    fajlovi = neiskorisceni(ucitaj_skup(a.skup), zapisi)
-    zapisi = [obelezja(s) for s in zapisi + ucitaj_arhivu()]
-    broj = 0
-    for t, (f, tekst) in fajlovi.items():
-        if not any(oceni(s, f, tekst) for s in zapisi):
-            broj += 1
-            print(f"{t} | {f.get('opis', '')[:160]} | {f.get('tacka', '')} | {f['izvori'][0]}")
-    print(broj, 'od', len(fajlovi))
+    fajlovi, vec = neiskorisceni(ucitaj_skup(a.skup), zapisi), pogledane()
+    slicnost = sanse(zapisi + ucitaj_arhivu(), fajlovi)
+    ostalo = [(t, f) for t, f in fajlovi.items() if '*' not in vec.get(t, {}) and not (slicnost[t] and slicnost[t][0][0] >= .1)]
+    for t, f in ostalo:
+        print(f"{t} | {f.get('opis', '')[:160]} | {f.get('tacka', '')} | {f['izvori'][0]}")
+    print(len(ostalo), 'od', len(fajlovi))
 
 
 def pregled(a):
@@ -217,18 +217,18 @@ def pregled(a):
 
 def preuzmi(f, cilj):
     time.sleep(PAUZA_SLIKE)
-    with urllib.request.urlopen(urllib.request.Request(f['umanjena'], headers=ZAGLAVLJE), timeout=60) as odgovor, open(cilj, 'wb') as izlaz:
+    with otvori(urllib.request.Request(f['umanjena'], headers=ZAGLAVLJE)) as odgovor, open(cilj, 'wb') as izlaz:
         izlaz.write(odgovor.read())
 
 
 def potpis(f):
     """Uz fotografiju sa Google mapa stoji samo autor: licence nema, a na sajt vodi link."""
-    return f['autor'] if f['licenca'] == 'Google Maps' else f"{f['autor']}, {f['licenca']}"
+    return f['autor'] if f['licenca'] == 'Google Maps' else ', '.join(filter(None, (f['autor'], f['licenca'])))
 
 
 def upisi(a):
     skup, posao = ucitaj_skup(a.skup)['fajlovi'], json.load(open(a.posao, encoding='utf-8'))
-    slike, tacke, odnosi = posao['slike'], posao.get('tacke', {}), {}
+    slike, tacke, odnosi = posao.get('slike', {}), posao.get('tacke', {}), {}
     pre = {s['id']: s.get('slika') for s in zapisi_za_slike()}
     for i, x in slike.items():
         if i not in pre or (pre[i] and not x.get('zameni')):
@@ -279,15 +279,21 @@ def upisi(a):
             if premesteni:
                 sacuvaj_bez_lokacije([s for s in bez if s['id'] not in premesteni])
                 sacuvaj_arhivu([s for s in arhiva if s['id'] not in premesteni])
-            odluke = json.load(open(ODLUKE, encoding='utf-8'))
-            dokazi = {i: f"{x['dokaz']} {skup[x['fajl']]['strana']}" for i, x in slike.items()}
-            stavka = next((o for o in odluke if o.get('odluka') == posao['odluka']), None)
-            if not stavka:
-                stavka = {'odluka': posao['odluka'], 'datum': datetime.date.today().isoformat(), 'ishod': 'Slobodne slike za spomenike bez slike i umesto neslobodnih.', 'ids': [], 'dokaz': {}}
-                odluke.append(stavka)
-            stavka['ids'] += [i for i in dokazi if i not in stavka['ids']]
-            stavka['dokaz'].update(dokazi)
-            upisi_json(ODLUKE, odluke)
+            if slike:
+                odluke = json.load(open(ODLUKE, encoding='utf-8'))
+                dokazi = {i: f"{x['dokaz']} {skup[x['fajl']]['strana']}" for i, x in slike.items()}
+                stavka = next((o for o in odluke if o.get('odluka') == posao['odluka']), None)
+                if not stavka:
+                    stavka = {'odluka': posao['odluka'], 'datum': datetime.date.today().isoformat(), 'ishod': 'Slobodne slike za spomenike bez slike i umesto neslobodnih.', 'ids': [], 'dokaz': {}}
+                    odluke.append(stavka)
+                stavka['ids'] += [i for i in dokazi if i not in stavka['ids']]
+                stavka['dokaz'].update(dokazi)
+                upisi_json(ODLUKE, odluke)
+            if posao.get('odbijeno'):
+                vec = pogledane()
+                for t, razlozi in posao['odbijeno'].items():
+                    vec.setdefault(t, {}).update(razlozi)
+                upisi_json(POGLEDANE, {'napomena': 'Pogledane slike koje se ne uzimaju: fajl, naš zapis („*“ za sve), razlog. slobodne_slike.py takav par više ne nudi.', 'fajlovi': dict(sorted(vec.items()))})
     print('slika', len(slike), 'na mapu', sorted(premesteni))
 
 

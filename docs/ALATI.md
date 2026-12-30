@@ -15,7 +15,7 @@ Pokreću se iz korena repozitorijuma: Python sa `python -I alati/<alat>.py`, a N
 | `bodovanje.py` | Ocena spomenika za redosled i zum na mapi (polja `ocena` i `prednost`), koju `zapis.py` računa pri svakom čuvanju. Pokreće se samo posle promene merila ili spiskova, da ponovo oceni sve; pravila su u [BODOVANJE.md](BODOVANJE.md). |
 | `jezici_clanaka.py [--sve]` | Broj stranih jezika na kojima postoji članak o spomeniku, za ocenu; upisuje ga u `data/izvori/jezici-clanaka.json`. Pokreće se posle dodavanja linkova ka Vikipediji i broji samo nove članke; `--sve` ponovo broji sve. |
 | `commons_dodaj.py <spisak.json> <fajlovi.json>` | Dodaje spomenike ili fotografije sa Commons-a: preuzima sliku, pravi webp, potpis i mesto iz najbližeg naselja. |
-| `slobodne_slike.py skupi\|upari\|novi\|pregled\|upisi <skup.json> …` | Slobodne slike za spomenike koji ih nemaju: skuplja Commons kategorije i pretrage, uparuje ih sa zapisima (i sa arhiviranim česmama i pločama, koje se uz sliku vraćaju na mapu), ispisuje slike spomenika koje nemamo, pravi montažu i upisuje izabrane sa potpisom, linkom i dokazom. Postupak je u [skilu za slobodne slike](../.claude/skills/spomenici-slike/SKILL.md). |
+| `slobodne_slike.py skupi\|upari\|novi\|pregled\|upisi <skup.json> …` | Slobodne slike za spomenike koji ih nemaju: skuplja Commons kategorije i pretrage, uparuje ih sa zapisima (i sa arhiviranim česmama i pločama, koje se uz sliku vraćaju na mapu), ispisuje slike spomenika koje nemamo, pravi montažu i upisuje izabrane sa potpisom, linkom i dokazom. Uparivanje računa `uparivanje_slika.py`; odbijene parove pamti `data/provere/pogledane-slike.json`, a dnevni broj zahteva `data/provere/zahtevi.json`. Postupak je u [skilu za slobodne slike](../.claude/skills/spomenici-slike/SKILL.md). |
 | `flickr.mjs <skup.json> trazi\|grupa\|foto …` | Dodaje Flickr slike u isti skup, kroz Chrome bez prozora: pretraga slobodnih licenci, grupa ili licenca, datum i tačka izabranih fotografija. |
 | `proveri.py <link>` | Iz Google linka čita ime, koordinate i id i nalazi najbliže spomenike u bazi. |
 | `upisi_cid.py <id> <link>` | Upisuje Google id i lokaciju postojećem spomeniku. |
@@ -38,7 +38,7 @@ Pokreću se iz korena repozitorijuma: Python sa `python -I alati/<alat>.py`, a N
 
 | Grupa | Sadržaj |
 |---|---|
-| `unit/` | Funkcije iz `src/utils/` bez pregledača: pretraga i HTML, jezik i padeži, ruta i oznake na uređaju, raspored oznaka, ikonice, prijava, članci, ture i važnost; odluke `sw.js` o kešu, sa lažnim kešom i mrežom. `okruzenje.mjs` daje `localStorage` i `navigator`. |
+| `unit/` | Funkcije iz `src/utils/` bez pregledača: pretraga (`indeks.js`: MiniSearch iz `lib/minisearch/`, uz osnove reči i ijekavicu iz `padezi.js`) i HTML, jezik i padeži, ruta i oznake na uređaju, raspored oznaka, ikonice, prijava, članci, ture i važnost; odluke `sw.js` o kešu, sa lažnim kešom i mrežom. `okruzenje.mjs` daje `localStorage` i `navigator`. |
 | `integracija/` | Stvarni podaci sa kodom (linkovi članaka, ture iz `data/ture.json`, slike markera, nazivi država i stanja); pokrivenost ruskih prevoda; `test_prijave.py` (dopuna čitaoca od `.eml` fajla do upisa), `test_zapis.py` (zaključavanje između procesa, atomaran upis) i `test_integritet.py` (izlazni status `integritet.py` na izolovanim podacima). |
 | `e2e/` | Glavni tokovi aplikacije u Chrome-u bez prozora, na ekranu telefona; sam pokreće server. |
 

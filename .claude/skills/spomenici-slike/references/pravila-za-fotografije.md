@@ -54,6 +54,10 @@ Koordinate fotografije često označavaju mesto fotografa, ne spomenika. Proveri
 
 ## Licenca i datum
 
+Pri zameni privremene slike prvo proveri licencu njenog izvora. Ako izvor potvrđuje isti kadar i licenca važi baš za njega, zadrži postojeći WebP i dopuni `slikaPotpis` i `slikaIzvor`. Tako je potvrđena slika iz Kljajićeva u [popisu SOinfo](https://www.soinfo.org/sombor/turizam/znamenitosti/spomenici/). Izjava o licenci celog sajta ili časopisa važi za fotografiju samo ako je obuhvata i nema izuzetka u potpisu slike ili kod prenetog materijala. U evidenciji sačuvaj i vezu do izjave o licenci ako je odvojena od fotografije.
+
+CC licence sa oznakama NC i ND računaju se u pokrivenost mape. Prenesi punu oznaku licence u potpis i proveri njene uslove pre izrezivanja ili druge obrade.
+
 Kod prenete galerije proveri autora i licencu u izvornom zapisu fotografije. Podrazumevana oznaka galerije ne nadjačava izvornu licencu: Partizanstvo ume da navede CC BY 4.0, a izvorni Commons CC BY-SA 3.0/4.0. Partizanstvo prenosi i slike sa žigom drugog sajta (Kamra, kraji.eu): njegova oznaka licence tu ne važi, pa posle skupnog upisa pregledaj uglove slika. Potpis i uslove prenesi iz izvora. Kad dozvola nije poznata, slika se ipak objavljuje u maloj rezoluciji uz navođenje izvora, po [pravilu iznad](#izbor-i-upis); nejasno poreklo (čija je fotografija, koji objekat prikazuje) treba razrešiti pre upisa.
 
 Autor na strani Commons fajla može biti vajar, a ne fotograf, naročito kod slika prenetih sa Vikipedije. Kad se ime poklapa sa autorom spomenika, fotografa pročitaj iz dnevnika prvobitnog otpremanja na istoj strani i ispravi `autor` u `skup.json` pre `slobodne_slike.py upisi`, jer ga alatka prepisuje u potpis.

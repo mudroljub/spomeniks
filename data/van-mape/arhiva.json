@@ -11140,20 +11140,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "ruca-bista-ivana-mladena",
-    "koordinate": {
-      "lat": 45.64239,
-      "lng": 16.28477
-    },
-    "priblizno": true,
-    "mesto": "Ruča",
-    "naziv": "Ivan Mladen",
-    "posveta": "Ivan Mladen",
-    "stanje": "uklonjen",
-    "vrsta": "bista",
-    "drzava": "Croatia"
-  },
-  {
     "id": "sveta-nedjelja-spomenik-nob",
     "koordinate": {
       "lat": 43.13889,
@@ -15690,20 +15676,6 @@
     "drzava": "Slovenia"
   },
   {
-    "id": "mamolj-spominsko-znamenje-narodoosvobodilnemu-giba",
-    "koordinate": {
-      "lat": 46.056131,
-      "lng": 14.898929
-    },
-    "mesto": "Mamolj",
-    "naziv": "Spominsko znamenje narodoosvobodilnemu gibanju",
-    "nazivEn": "Memorial to the National Liberation Movement",
-    "godina": "1978",
-    "stanje": "nepoznato",
-    "vrsta": "spomen-ploca",
-    "drzava": "Slovenia"
-  },
-  {
     "id": "moste-spominska-plosca-vojku-skolarisu-na-zirovnis",
     "koordinate": {
       "lat": 46.425478,
@@ -16962,20 +16934,6 @@
     "naziv": "Spomen-česma",
     "nazivEn": "Memorial Fountain",
     "godina": "1970",
-    "stanje": "nepoznato",
-    "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "crveni-breg-spomen-cesma",
-    "koordinate": {
-      "lat": 42.820417,
-      "lng": 22.198083
-    },
-    "mesto": "Crveni Breg",
-    "naziv": "Spomen-česma",
-    "nazivEn": "Memorial Fountain",
-    "godina": "1954",
     "stanje": "nepoznato",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia"
@@ -18630,20 +18588,6 @@
     "drzava": "Serbia"
   },
   {
-    "id": "sopotnica-spomen-cesma",
-    "koordinate": {
-      "lat": 43.159822,
-      "lng": 22.137373
-    },
-    "mesto": "Sopotnica",
-    "naziv": "Spomen-česma",
-    "nazivEn": "Memorial Fountain",
-    "godina": "1958",
-    "stanje": "nepoznato",
-    "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
-  },
-  {
     "id": "solotusa-spomen-cesma",
     "koordinate": {
       "lat": 43.915333,
@@ -19611,18 +19555,6 @@
       "en": "Dedicated to fighters from Zabrnjica killed in the National Liberation War and to all fighters who fell in the village area in 1941–1945."
     },
     "godina": "1979",
-    "stanje": "nepoznato",
-    "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
-  },
-  {
-    "id": "cukljenik-spomen-cesma",
-    "koordinate": {
-      "lat": 42.866472,
-      "lng": 21.960306
-    },
-    "mesto": "Čukljenik",
-    "naziv": "Spomen-česma",
     "stanje": "nepoznato",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia"
@@ -32669,24 +32601,6 @@
     "drzava": "Serbia"
   },
   {
-    "id": "dimitrovgrad-ploca-caribrodskoj-brigadi",
-    "koordinate": {
-      "lat": 43.0159545,
-      "lng": 22.7779918
-    },
-    "mesto": "Dimitrovgrad",
-    "naziv": "Prvoj caribrodskoj brigadi",
-    "nazivEn": "To the First Caribrod Brigade",
-    "opis": {
-      "sh": "Posvećeno osnivanju Prve caribrodske brigade u septembru 1944.",
-      "en": "Dedicated to the founding of the 1st Caribrod Brigade in September 1944."
-    },
-    "godina": "1966",
-    "stanje": "nepoznato",
-    "vrsta": "spomen-ploca",
-    "drzava": "Serbia"
-  },
-  {
     "id": "mostanica-spomen-cesma-formiranju-pete-krajiske-ko",
     "koordinate": {
       "lat": 45.088481,
@@ -34668,19 +34582,6 @@
     "drzava": "Serbia"
   },
   {
-    "id": "mackatica-bista-bore-stamenkovica-leke",
-    "koordinate": {
-      "lat": 42.752083,
-      "lng": 22.190722
-    },
-    "mesto": "Mačkatica",
-    "naziv": "Bora Stamenković Leka",
-    "posveta": "Bora Stamenković Leka",
-    "stanje": "nepoznato",
-    "vrsta": "bista",
-    "drzava": "Serbia"
-  },
-  {
     "id": "dreznica-bista-djure-trbovica",
     "koordinate": {
       "lat": 45.1377577,
@@ -35467,5 +35368,18 @@
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Slovenia"
+  },
+  {
+    "id": "drakulic-streljana",
+    "koordinate": {
+      "lat": 44.8000829,
+      "lng": 17.18274
+    },
+    "mesto": "Drakulić",
+    "naziv": "Streljana",
+    "nazivEn": "Shooting Range",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina"
   }
 ]

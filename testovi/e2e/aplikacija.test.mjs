@@ -463,8 +463,14 @@ test('pretraga nalazi vrstu ispred skraćenog naziva, na oba jezika', async () =
   ]) {
     await otvori(adresa)
     await izvrsi(`(() => { const p = document.querySelector('polje-pretraga input'); p.value = ${JSON.stringify(fraza)}; p.dispatchEvent(new Event('input', {bubbles: true})) })()`)
-    await sacekaj(`(() => { const s = document.querySelector('polje-pretraga').filtrirano; return s.length > 0 && s.every(({spomenik}) => spomenik.vrsta === ${JSON.stringify(vrsta)}) && s.some(({spomenik}) => spomenik.naziv.startsWith(${JSON.stringify(pocetak)})) })()`, fraza)
+    await sacekaj(`(() => { const p = document.querySelector('polje-pretraga'); if (!p.filtrirano.length) return false; p.prikaziSpisak(); const s = p.poredjaniRezultati.slice(0, 5); return s.length > 0 && s.every(({spomenik}) => spomenik.vrsta === ${JSON.stringify(vrsta)}) && s.some(({spomenik}) => spomenik.naziv.startsWith(${JSON.stringify(pocetak)})) })()`, fraza)
   }
+})
+
+test('pretraga nalazi bistu i kad je korisnik zove spomenikom', async () => {
+  await otvori()
+  await izvrsi(`(() => { const p = document.querySelector('polje-pretraga input'); p.value = 'Spomenik Petru Drapšinu'; p.dispatchEvent(new Event('input', {bubbles: true})) })()`)
+  await sacekaj(`document.querySelector('polje-pretraga').filtrirano.some(({spomenik}) => spomenik.id === 'banja-luka-bista-petra-drapsina')`, 'bista u rezultatima')
 })
 
 test('traka se osvezi jednom posle touchpad pokreta i ceka zavrsetak prevlacenja', async () => {
@@ -1353,6 +1359,7 @@ test('pretraga briše upit u polju, a reset filtera vraća početni prikaz', asy
     const stanje = () => [p.polje.value, p.filteri.brojAktivnih(), p.filtrirano.length, p.odlozena !== undefined]
     const pocetno = stanje()
     const praznoPolje = p.obrisi.getClientRects().length === 0
+    const lupaPre = p.lupa.getBoundingClientRect()
     p.polje.value = 'nepostojeci-spomenik-12345'
     p.pretrazi()
     p.filteri.obrni('period', 'yu')
@@ -1364,6 +1371,9 @@ test('pretraga briše upit u polju, a reset filtera vraća početni prikaz', asy
     const unutarPolja = dugme.width > 0 && dugme.left >= polje.left && dugme.right <= polje.right
       && dugme.top >= polje.top && dugme.bottom <= polje.bottom
     const sredinaPoVisini = okvir => okvir.top + okvir.height / 2
+    const lupa = p.lupa.getBoundingClientRect()
+    const lupaStoji = lupa.width > 0 && lupa.left === lupaPre.left && sredinaPoVisini(lupa) === sredinaPoVisini(polje)
+      && lupa.right < polje.left + parseFloat(getComputedStyle(p.polje).paddingLeft)
     const centrirano = sredinaPoVisini(ikona) === sredinaPoVisini(polje)
       && sredinaPoVisini(ikona) === sredinaPoVisini(filteri)
       && ikona.left + ikona.width / 2 === dugme.left + dugme.width / 2
@@ -1374,9 +1384,10 @@ test('pretraga briše upit u polju, a reset filtera vraća početni prikaz', asy
     p.polje.value = 'nepostojeci-spomenik-12345'
     p.polje.dispatchEvent(new Event('input'))
     p.filteri.panel.querySelector('#ponisti').click()
-    return {pocetno, praznoPolje, suzeno, unutarPolja, centrirano, obrisano, fokus, reset: stanje()}
+    return {pocetno, praznoPolje, suzeno, unutarPolja, lupaStoji, centrirano, obrisano, fokus, reset: stanje()}
   })()`)
   assert.deepEqual(stanja.suzeno, ['nepostojeci-spomenik-12345', 1, 0, false])
+  assert.equal(stanja.lupaStoji, true, 'lupa ostaje levo i dok se kuca')
   assert.ok(stanja.praznoPolje && stanja.unutarPolja && stanja.centrirano && stanja.fokus)
   assert.deepEqual(stanja.obrisano, ['', 1, stanja.obrisano[2], false])
   assert.ok(stanja.obrisano[2] > 0)
@@ -1840,7 +1851,7 @@ test('uz gotovu turu pretraga i rezultati obuhvataju stanice, a opšti filteri s
     assert.deepEqual(await ids(`${planer}.stanice()`), stanice)
 
     const stanica = await izvrsi(`${planer}.stanice().find(({spomenik}) => !spomenik.priblizno && !spomenik.bezLokacije).spomenik.id`)
-    await upit(await izvrsi(`${pretraga}.tekst(${planer}.stavke.get('${stanica}'))`))
+    await upit(await izvrsi(`(({naziv, mesto}) => naziv + ' ' + mesto)(${planer}.stavke.get('${stanica}').spomenik)`))
     const podudaranja = await ids(`${pretraga}.filtrirano`)
     assert.ok(podudaranja.includes(stanica))
     assert.ok(podudaranja.every(id => stanice.includes(id)))
@@ -1880,6 +1891,22 @@ test('aplikacija se otvara na sačuvanoj turi, a link na spomenik ima prednost',
   await izvrsi("import('./src/utils/ruta.js').then(m => m.postaviRutu([]))")
 })
 
+test('istorija vraća zatvoreni prozor spomenika', async () => {
+  await otvori('#mostar-partisan-cemetery')
+  const detalji = "document.querySelector('detalji-spomenika')"
+  const otvoren = `${detalji}.marker?.spomen.id === 'mostar-partisan-cemetery' && location.hash === '#mostar-partisan-cemetery'`
+  const zatvoren = `${detalji}.panel.hidden && location.hash === ''`
+  await sacekaj(otvoren, 'otvoren prozor spomenika')
+  const duzina = await izvrsi('history.length')
+  await klikni(`${detalji}.shadowRoot.querySelector('#zatvori')`)
+  await sacekaj(zatvoren, 'zatvoren prozor spomenika')
+  await izvrsi('history.back()')
+  await sacekaj(otvoren, 'Nazad vraća prozor istog spomenika')
+  await izvrsi('history.forward()')
+  await sacekaj(zatvoren, 'Napred ponovo zatvara prozor')
+  assert.equal(await izvrsi('history.length'), Math.min(duzina + 1, 50))
+})
+
 test('svaka gotova tura ima svoj link', async () => {
   const drina = 'serbia-and-bosnia-along-the-drina'
   const stanje = () => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
@@ -1902,10 +1929,21 @@ test('svaka gotova tura ima svoj link', async () => {
   await izvrsi(`location.hash = '#tura=${drina}'`)
   await proveri(drina, 'link promenjen u otvorenoj aplikaciji')
 
-  await izvrsi("document.querySelector('planer-rute').stanice()[0].marker.otvoriProzor()")
-  assert.ok(!(await stanje()).hash.startsWith('#tura='), 'otvoren spomenik ima svoj link')
-  await izvrsi("document.querySelector('detalji-spomenika').sakrij()")
-  assert.equal((await stanje()).hash, `#tura=${drina}`)
+  const detalji = "document.querySelector('detalji-spomenika')"
+  await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+    const marker = document.querySelector('planer-rute').stanice()[0].marker
+    mapa.fire('izbor', {marker, izRute: true})
+  })`)
+  const hashSpomenika = (await stanje()).hash
+  assert.ok(hashSpomenika && !hashSpomenika.startsWith('#tura='), 'otvoren spomenik ima svoj link')
+  await klikni(`${detalji}.shadowRoot.querySelector('#zatvori')`)
+  const zatvoren = `${detalji}.panel.hidden && location.hash === '#tura=${drina}'`
+  await sacekaj(zatvoren, 'zatvaranje spomenika vraća adresu ture')
+  await izvrsi('history.back()')
+  await sacekaj(`location.hash === ${JSON.stringify(hashSpomenika)} && !!${detalji}.shadowRoot.querySelector('#nazad')`,
+    'Nazad vraća detalje stanice i dugme za povratak na turu')
+  await izvrsi('history.forward()')
+  await sacekaj(zatvoren, 'Napred vraća turu bez otvorenog spomenika')
 
   await izvrsi("import('./src/utils/ruta.js').then(m => m.postaviRutu([]))")
   assert.equal((await stanje()).hash, '')
@@ -2130,7 +2168,7 @@ test('ruska pretraga nalazi ruski i lokalni naziv, a dolazak prevoda osvežava v
       await sacekaj("document.querySelector('#jezik').getAttribute('aria-busy') === 'true'", 'nazivi u putu')
       await trazi('цветок')
       await sleep(600)
-      assert.deepEqual(await izvrsi(nadjeni), [])
+      assert.ok(!(await izvrsi(nadjeni)).includes('jasenovac'))
       await send('Fetch.fulfillRequest', {requestId: zadrzan, responseCode: 200, body: Buffer.from(JSON.stringify(nazivi)).toString('base64')})
       await sacekaj(`${nadjeni}.includes('jasenovac')`, 'ruski naziv u otvorenoj pretrazi')
       for (const fraza of ['Kameni cvijet', 'каменный цветок']) {
@@ -2515,7 +2553,7 @@ test('široka pretraga crta ograničen broj najvažnijih obeliska, a ostale pri 
   await otvori()
   await izvrsi(`(() => { const p = document.querySelector('polje-pretraga'); p.polje.value = 'k'; p.pretrazi() })()`)
   assert.equal(await izvrsi(`document.querySelector('polje-pretraga .rezultat').hidden`), true, 'jedno slovo ne pretražuje')
-  await izvrsi(`(() => { const p = document.querySelector('polje-pretraga input'); p.value = 'en'; p.dispatchEvent(new Event('input', {bubbles: true})) })()`)
+  await izvrsi(`(() => { const p = document.querySelector('polje-pretraga input'); p.value = 'spomen'; p.dispatchEvent(new Event('input', {bubbles: true})) })()`)
   const pronadjeno = Number(await sacekaj(BROJ, 'broj pronađenih'))
   const nacrtani = () => izvrsi(SLIKE_MARKERA)
   const izdaleka = await nacrtani()
@@ -2585,7 +2623,7 @@ test('brzo kucanje pretražuje jednom posle zastoja, a Enter odmah', async () =>
   await izvrsi(`${kucaj}('Kozara'); document.querySelector('polje-pretraga input').dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter'}))`)
   assert.equal(await izvrsi('window.pretraga'), 2, 'Enter pretražuje odmah')
   // na engleskom se trazi i po engleskom nazivu, koji nije u zapisu spomenika
-  assert.ok(await izvrsi("(p => p.filtrirano.every(stavka => p.tekst(stavka).includes('kozar')))(document.querySelector('polje-pretraga'))"))
+  assert.ok(await izvrsi("document.querySelector('polje-pretraga').filtrirano.some(({spomenik}) => spomenik.mesto.startsWith('Kozara'))"))
   await sleep(400)
   assert.equal(await izvrsi('window.pretraga'), 2, 'odložena pretraga se ne ponavlja posle Enter-a')
 })

@@ -10,7 +10,7 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {otvoriPregledac, sleep} from './pregledac.mjs'
 
 const PAUZA = 3000
-const SLOBODNE = '1,2,3,4,5,6,9,10' // Flickr-ove oznake CC licenci, CC0 i javnog dobra
+const SLOBODNE = '1,2,3,4,5,6,9,10,11,12,13,14,15,16' // Flickr-ove oznake CC licenci (od 11 izdanje 4.0), CC0 i javnog dobra
 const LICENCE = {'by-nc-sa': 'CC BY-NC-SA', 'by-nc': 'CC BY-NC', 'by-nc-nd': 'CC BY-NC-ND', by: 'CC BY', 'by-sa': 'CC BY-SA', 'by-nd': 'CC BY-ND', zero: 'CC0', mark: 'Public domain'}
 const [putanja, radnja, ...ostalo] = process.argv.slice(2)
 if (!putanja || !['trazi', 'grupa', 'autor', 'foto'].includes(radnja) || !ostalo.length) {

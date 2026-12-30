@@ -47,7 +47,9 @@ const fajlovi = [
   'src/utils/clanci.js',
   'src/utils/wikiProfilAutora.js',
   'src/utils/ikonice.js',
+  'src/utils/indeks.js',
   'src/utils/jezik.js',
+  'src/utils/padezi.js',
   'src/utils/paketi.js',
   'src/utils/prevodi.js',
   'src/utils/skladiste.js',
@@ -69,6 +71,7 @@ const fajlovi = [
   'slike/ikone/logo-192.png',
   'lib/leaflet/leaflet.css',
   'lib/leaflet/leaflet.js',
+  'lib/minisearch/minisearch.js',
 ]
 
 // Cuva se tek kad korisnik prvi put zatrazi (natpis, engleski ili ruski jezik); otisak ih racuna jer ostaju uz izdanje.

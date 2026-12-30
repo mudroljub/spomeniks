@@ -59,8 +59,11 @@ export const turaIzLinka = () => {
 }
 
 /** Dok je otvoren spomenik, adresa vodi na njega, a inače na izabranu gotovu turu. */
-export const upisiTuruUAdresu = () =>
-  history.replaceState(null, '', location.pathname + location.search + (ruta.turaId ? oznakaTure + encodeURIComponent(ruta.turaId) : ''))
+export const upisiTuruUAdresu = (dodajUIstoriju = false) => {
+  const adresa = location.pathname + location.search + (ruta.turaId ? oznakaTure + encodeURIComponent(ruta.turaId) : '')
+  if (dodajUIstoriju) history.pushState(null, '', adresa)
+  else history.replaceState(null, '', adresa)
+}
 
 export const postaviRutu = spomenici => zameni(spomenici.length ? {...ruta, spomenici} : prazna)
 

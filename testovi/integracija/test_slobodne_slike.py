@@ -15,16 +15,73 @@ import urllib.parse
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'alati'))
 import red
 import slobodne_slike
+import uparivanje_slika
 import zapis
 
 
 TACKA = {'lat': 44.0, 'lng': 20.0}
 
 
-def ocena(mesto='Gornji Milanovac', opis='', tacka=None, naziv='Milan Blagojević', **dodatno):
-    zapis = {'naziv': naziv, 'mesto': mesto, 'koordinate': TACKA, **dodatno}
-    f = {'tacka': tacka} if tacka else {}
-    return slobodne_slike.oceni(slobodne_slike.obelezja(zapis), f, slobodne_slike.reci(opis))
+BLIZU, KILOMETAR, DALEKO = [44.0002, 20.0], [44.009, 20.0], [44.2, 20.0]
+
+
+def spomenik(naziv='Spomenik palim borcima', mesto='Ripanj', vrsta='spomenik', drzava='Serbia', **dodatno):
+    return {'naziv': naziv, 'mesto': mesto, 'vrsta': vrsta, 'drzava': drzava, 'koordinate': TACKA, **dodatno}
+
+
+BISTA = spomenik('Milan Blagojević', 'Gornji Milanovac', 'bista')
+
+
+def sanse(zapisi, naslov, izvori=(), tacka=None):
+    """Šansa svakog zapisa da je baš on na slici."""
+    [ocene] = uparivanje_slika.sanse(zapisi, {f'File:{naslov}.jpg': {'opis': '', 'izvori': list(izvori), 'tacka': tacka}}).values()
+    po_zapisu = {n: p for p, n in ocene}
+    return [po_zapisu.get(n, 0) for n in range(len(zapisi))]
+
+
+class UparivanjeTest(unittest.TestCase):
+    def nudi(self, *a, **k):
+        self.assertGreaterEqual(sanse(*a, **k)[0], .1, a[1])
+
+    def ne_nudi(self, *a, **k):
+        self.assertLess(sanse(*a, **k)[0], .1, a[1])
+
+    def test_opsti_naziv_padez_i_spojene_reci(self):
+        self.nudi([spomenik()], 'Spomenik palim borcima, Ripanj')
+        self.nudi([spomenik('Spomenik ustanku', 'Konjic')], 'KonjicSpomenikUstanka')
+        for mesto, tekst in (('Čačak', 'u Čačku'), ('Pula', 'u Puli'), ('Rijeka', 'u Rijeci'), ('Požarevac', 'u Požarevcu'), ('Bajina Bašta', 'u Bajinoj Bašti')):
+            self.nudi([spomenik(mesto=mesto)], 'Spomenik palim borcima ' + tekst)
+
+    def test_ime_mesto_i_tacka_snimka(self):
+        self.nudi([BISTA], 'Bista Milana Blagojevića, Gornji Milanovac')
+        self.nudi([BISTA], 'Milan Blagojević', tacka=BLIZU)
+        self.ne_nudi([BISTA], 'Milan Blagojević', tacka=DALEKO)
+        self.ne_nudi([BISTA], 'Pogled na reku', tacka=DALEKO)
+
+    def test_kod_priblizne_lokacije_sama_blizina_ne_vredi(self):
+        priblizna = {**BISTA, 'priblizno': True}
+        self.nudi([priblizna], 'Milan Blagojević, Gornji Milanovac', tacka=KILOMETAR)
+        self.ne_nudi([priblizna], 'Pogled na reku', tacka=BLIZU)
+
+    def test_drugi_predmet_u_istom_mestu(self):
+        self.ne_nudi([spomenik(mesto='Kula Norinska')], 'Bista Stjepana Radića, Kula Norinska')
+        sused, tacan = sanse([BISTA, spomenik(mesto='Gornji Milanovac')], 'Spomenik palim borcima, Gornji Milanovac')
+        self.assertLess(sused, tacan / 2)
+
+    def test_isto_ime_mesta_u_drugoj_drzavi(self):
+        ovde, tamo = spomenik(mesto='Trnava'), spomenik(mesto='Trnava', drzava='Croatia', koordinate={'lat': 45.4, 'lng': 18.4})
+        a, b = sanse([ovde, tamo], 'Spomenik palim borcima Trnava', izvori=['World War II memorials in Croatia'])
+        self.assertLess(a, .1)
+        self.assertGreater(b, .1)
+
+    def test_isti_pridev_ne_spaja_razlicita_mesta(self):
+        self.ne_nudi([spomenik(mesto='Donja Rečica')], 'Spomenik palim borcima, Donja Trnava')
+        self.ne_nudi([spomenik(mesto='Novi Sad')], 'Spomenik palim borcima, Novi Pazar')
+        self.nudi([spomenik(mesto='Novi Sad')], 'Spomenik palim borcima, Novi Sad')
+
+    def test_ono_sto_smo_trazili_nije_opis_slike(self):
+        self.ne_nudi([BISTA], 'DSC 0123', izvori=['intitle:"Milan Blagojević" Gornji Milanovac'])
+        self.nudi([BISTA], 'DSC 0123', izvori=['Bust of Milan Blagojević in Gornji Milanovac'])
 
 
 class SlobodneSlikeTest(unittest.TestCase):
@@ -34,11 +91,12 @@ class SlobodneSlikeTest(unittest.TestCase):
 
     def test_prvo_odbijanje_prekida_rad_i_kad_server_dozvoljava_ponavljanje(self):
         odbijeno = urllib.error.HTTPError('https://primer.org', 429, 'Too Many Requests', {'Retry-After': '1'}, None)
-        with patch.object(slobodne_slike.time, 'sleep'), \
+        with patch.object(slobodne_slike.time, 'sleep'), patch.object(slobodne_slike, 'zabelezi') as belezi, \
                 patch.object(slobodne_slike.urllib.request, 'urlopen', side_effect=odbijeno) as poziv:
             with self.assertRaises(SystemExit):
                 slobodne_slike.zahtev({'titles': 'File:A.jpg'}, 0)
         self.assertEqual(poziv.call_count, 1)
+        self.assertEqual(belezi.call_args.args[1], 'HTTP 429, Retry-After: 1')
 
     def test_razliciti_oblici_adrese_slike_daju_isto(self):
         oblici = ['https://commons.wikimedia.org/wiki/File:Spomenik_Šumarice.jpg',
@@ -46,35 +104,6 @@ class SlobodneSlikeTest(unittest.TestCase):
                   'https://commons.wikimedia.org/wiki/File:Spomenik_%C5%A0umarice.jpg/']
         self.assertEqual({slobodne_slike.strana_slike(v) for v in oblici},
                          {'https://commons.wikimedia.org/wiki/File:Spomenik Šumarice.jpg'})
-
-    def test_ocena_po_imenu_mestu_i_blizini(self):
-        blizu, daleko = [44.0005, 20.0], [44.01, 20.0]
-        ime = 'Milan Blagojević'
-        self.assertEqual(ocena(opis=ime + ', Gornji Milanovac'), 3)
-        self.assertEqual(ocena(opis='Bista Milana Blagojevića, Gornji Milanovac'), 3)
-        self.assertEqual(ocena(opis=ime, tacka=blizu), 2)
-        self.assertEqual(ocena(opis=ime, tacka=daleko), 1)
-        self.assertEqual(ocena(opis='Pogled na reku', tacka=blizu), 1)
-        self.assertEqual(ocena(opis='Pogled na reku', tacka=daleko), 0)
-        self.assertEqual(ocena(opis='Pogled na reku'), 0)
-
-    def test_priblizna_lokacija_siri_krug_ali_sama_blizina_ne_vredi(self):
-        oko_kilometar = [44.01, 20.0]
-        self.assertEqual(ocena(opis='Milan Blagojević', tacka=oko_kilometar, priblizno=True), 2)
-        self.assertEqual(ocena(opis='Pogled na reku', tacka=oko_kilometar, priblizno=True), 0)
-
-    def test_isti_pridev_ne_spaja_razlicita_mesta(self):
-        opis = 'Milan Blagojević, Donja Trnava'
-        self.assertEqual(ocena(mesto='Donja Rečica', opis=opis), 1)
-        self.assertEqual(ocena(mesto='Donja Rečica', opis='Milan Blagojević, Donja Rečica'), 3)
-
-    def test_mesto_iz_dve_reci_se_poklapa(self):
-        self.assertEqual(ocena(mesto='Bajina Bašta', opis='Milan Blagojević u Bajinoj Bašti'), 3)
-
-    def test_mesto_koje_je_samo_pridev_i_kratka_rec_trazi_se_celo(self):
-        self.assertEqual(ocena(mesto='Novi Sad', opis='Milan Blagojević, Novi Sad'), 3)
-        self.assertEqual(ocena(mesto='Novi Sad', opis='Milan Blagojević, Novi Pazar'), 1)
-        self.assertEqual(ocena(mesto='Novska', opis='Milan Blagojević, Novska'), 3)
 
     def test_iskoriscena_slika_ispada(self):
         strana = 'https://commons.wikimedia.org/wiki/File:'
@@ -106,7 +135,7 @@ class SlobodneSlikeTest(unittest.TestCase):
 
     def test_greska_umanjene_slike_ponavlja_zahtev_bez_sirine(self):
         odgovori = [{'error': {'code': 'urlparamnormal'}}, {'query': {'pages': []}}]
-        with patch.object(slobodne_slike.time, 'sleep') as pauza, \
+        with patch.object(slobodne_slike.time, 'sleep') as pauza, patch.object(slobodne_slike, 'zabelezi'), \
              patch.object(slobodne_slike.urllib.request, 'urlopen',
                           side_effect=[io.BytesIO(json.dumps(o).encode()) for o in odgovori]) as mreza:
             self.assertEqual(slobodne_slike.zahtev({'titles': 'File:A.jpg', 'iiurlwidth': '500'}, 6), odgovori[1])
@@ -143,6 +172,31 @@ class PovratakIzArhiveTest(unittest.TestCase):
              patch.object(slobodne_slike.subprocess, 'run', side_effect=lambda naredba, **_: Path(naredba[-1]).write_bytes(b'slika')), \
              patch.object(slobodne_slike.subprocess, 'check_output', return_value=b'400 300'):
             slobodne_slike.upisi(SimpleNamespace(skup='skup.json', posao='posao.json'))
+
+    def test_dnevna_granica_i_odbijanje_zatvaraju_server(self):
+        slika = 'https://upload.wikimedia.org/a.jpg'
+        with patch.dict(slobodne_slike.GRANICE, {'upload.wikimedia.org': 2}):
+            for _ in range(2):
+                slobodne_slike.zabelezi(slika)
+            with self.assertRaisesRegex(SystemExit, 'dnevna granica'):
+                slobodne_slike.zabelezi(slika)
+        slobodne_slike.zabelezi(slika)
+        slobodne_slike.zabelezi(slika, 'HTTP 429')
+        with self.assertRaisesRegex(SystemExit, 'nalog'):
+            slobodne_slike.zabelezi(slika)
+        slobodne_slike.zabelezi('https://live.staticflickr.com/b.jpg')
+
+    def test_odbijen_par_se_vise_ne_nudi(self):
+        def ponudjeni():
+            with contextlib.redirect_stdout(io.StringIO()) as ispis:
+                slobodne_slike.upari(SimpleNamespace(skup='skup.json', vrsta=None, slabi=False))
+            return ispis.getvalue()
+        self.assertIn('Cesma.jpg', ponudjeni())
+        zapis.upisi_json('posao.json', {'odluka': 'proba', 'odbijeno': {'File:Cesma.jpg': {'cesma': 'druga česma'}}})
+        with contextlib.redirect_stdout(io.StringIO()):
+            slobodne_slike.upisi(SimpleNamespace(skup='skup.json', posao='posao.json'))
+        self.assertNotIn('Cesma.jpg', ponudjeni())
+        self.assertEqual(json.loads(Path(slobodne_slike.ODLUKE).read_text(encoding='utf-8')), [])
 
     def test_uparuje_samo_cesme_i_ploce_koje_jos_stoje(self):
         with contextlib.redirect_stdout(io.StringIO()) as ispis:

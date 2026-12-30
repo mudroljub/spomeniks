@@ -3,7 +3,7 @@ import {mapa, pocetniPogled, postaviDelaAutora, zumIzLinka} from './mapa.js'
 import {adresaAutora, adresaMape, autorIzAdrese, imeAutora} from '../utils/helpers.js'
 
 /** @typedef {{centar: any, zum: number}} Pogled */
-/** @typedef {{izMape?: boolean, pogled?: Pogled, skrol?: number} | null} Stanje ono što istorija pregledača pamti uz adresu */
+/** @typedef {{izMape?: boolean, pogled?: Pogled, skrol?: number, izRute?: boolean} | null} Stanje ono što istorija pregledača pamti uz adresu */
 
 const dajPogled = () => ({centar: mapa.getCenter(), zum: mapa.getZoom()})
 
@@ -92,7 +92,7 @@ export const pokreniPrikazAutora = ({uveziStranicu, dajDela, dajLink, markerIzAd
     const zapamcen = stanje?.pogled ?? (izLinka || pogledMape)
     izadji(zapamcen ?? pocetniPogled)
     if (marker !== izabran) {
-      mapa.fire('izbor', {marker, izvor: 'link'})
+      mapa.fire('izbor', {marker, izvor: marker ? 'link' : 'istorija', izRute: stanje?.izRute})
       // otvaranje prozora pomera mapu ka spomeniku, a povratak treba da zatekne isti prikaz
       if (stanje?.pogled) primeniPogled(stanje.pogled)
     } else if (!marker) bezMarkera()

@@ -1,7 +1,8 @@
 // @ts-check
 import Filteri from './Filteri.js'
 import {mapa} from '../klase/mapa.js'
-import {autoriSpomenika, domaceMesto, imeAutora, malaSlika, nazivSpomenika, naziviIzOpisa, normalizuj, postYu, prikazMesta} from '../utils/helpers.js'
+import Indeks, {zaPoredjenje} from '../utils/indeks.js'
+import {autoriSpomenika, domaceMesto, imeAutora, malaSlika, nazivSpomenika, naziviIzOpisa, postYu, prikazMesta} from '../utils/helpers.js'
 import {izgledMarkera} from '../utils/ikonice.js'
 import {t, domaciNazivDrzave, nazivDrzave, naziviVrste} from '../utils/jezik.js'
 import {dajNaziv, dajRutu} from '../utils/ruta.js'
@@ -31,7 +32,7 @@ style.textContent = `
     font: 16px system-ui, sans-serif;
     height: 40px;
     min-width: 0;
-    padding: 0 44px 0 14px;
+    padding: 0 44px 0 40px;
   }
 
   polje-pretraga input:enabled:not(:placeholder-shown) {
@@ -98,7 +99,18 @@ style.textContent = `
     width: 16px;
   }
 
-  polje-pretraga input:enabled + .ucitava {
+  polje-pretraga .lupa {
+    color: #666;
+    height: 18px;
+    left: 14px;
+    pointer-events: none;
+    position: absolute;
+    top: 11px;
+    width: 18px;
+  }
+
+  polje-pretraga input:enabled + .ucitava,
+  polje-pretraga input:disabled ~ .lupa {
     display: none;
   }
 
@@ -270,34 +282,35 @@ style.textContent = `
   }
 `
 
-const polja = ['mesto', 'autor', 'godina', 'drzava']
-
 const odlaganjePretrage = 250
 const najmanjeSlova = 2
 const rezultataPoStrani = 50
 
-// vrsta stoji ispred naziva da bi se našla i fraza „spomen-ploča palim borcima“, jer je skraćeni nazivi nemaju
-const praviTekst = spomenik => {
+const zaIndeks = spomenik => {
   const vrsta = naziviVrste(spomenik.vrsta)
-  const mesto = domaceMesto(spomenik)
-  const ruski = vrsta.ru ? [vrsta.ru, nazivSpomenika(spomenik), nazivDrzave(spomenik.drzava), prikazMesta(spomenik), ...autoriSpomenika(spomenik).map(imeAutora)] : []
-  return normalizuj([
-    ...polja.map(polje => spomenik[polje] || ''),
-    vrsta.sh, spomenik.naziv || '',
-    vrsta.en, spomenik.nazivEn || '',
-    ...naziviIzOpisa(spomenik),
-    domaciNazivDrzave(spomenik.drzava),
-    mesto === spomenik.mesto ? '' : mesto,
-    ...ruski,
-  ].join(' '))
+  const spoji = delovi => [...new Set(delovi.filter(Boolean))].join(' ')
+  return {
+    naziv: spoji([spomenik.naziv, spomenik.nazivEn, nazivSpomenika(spomenik), ...naziviIzOpisa(spomenik)]),
+    vrsta: spoji(Object.values(vrsta)),
+    mesto: spoji([spomenik.mesto, domaceMesto(spomenik), prikazMesta(spomenik)]),
+    ostalo: spoji([
+      ...autoriSpomenika(spomenik), ...autoriSpomenika(spomenik).map(imeAutora), spomenik.godina,
+      spomenik.drzava, domaciNazivDrzave(spomenik.drzava), nazivDrzave(spomenik.drzava),
+    ]),
+    ocena: spomenik.ocena,
+  }
 }
 
 const podudaranje = (spomenik, fraza, trazenaVrsta) => {
   if (!fraza) return 0
   if (spomenik.vrsta === trazenaVrsta) return 4
   const tekstovi = [spomenik.naziv, spomenik.nazivEn, nazivSpomenika(spomenik), spomenik.mesto, domaceMesto(spomenik), prikazMesta(spomenik)]
-    .filter(Boolean).map(normalizuj)
-  if (tekstovi.includes(fraza)) return 3
+    .filter(Boolean).map(zaPoredjenje)
+  // „spomen-ploča palim borcima“: vrsta stoji ispred naziva, koji je sam ne navodi
+  const vrsta = naziviVrste(spomenik.vrsta)
+  const saVrstom = [[vrsta.sh, spomenik.naziv], [vrsta.en, spomenik.nazivEn]]
+    .some(([ime, naziv]) => naziv && fraza.length > zaPoredjenje(ime).length && zaPoredjenje(`${ime} ${naziv}`).startsWith(fraza))
+  if (saVrstom || tekstovi.includes(fraza)) return 3
   if (tekstovi.some(tekst => tekst.startsWith(fraza))) return 2
   return Number(tekstovi.some(tekst => tekst.includes(fraza)))
 }
@@ -311,7 +324,9 @@ export default class Pretraga extends HTMLElement {
   constructor(stavke, callback, ucitajBezLokacije) {
     super()
     this.stavke = stavke
-    this.tekstovi = new Map()
+    this.indeks = new Indeks()
+    /** @type {Map<string, number>} */
+    this.pogoci = new Map()
     this.callback = callback
     this.filtrirano = stavke
     this.nazivTure = ''
@@ -325,6 +340,10 @@ export default class Pretraga extends HTMLElement {
     this.polje.id = 'pretraga'
     this.polje.type = 'search'
     this.polje.enterKeyHint = 'search'
+
+    const lupa = document.createElement('template')
+    lupa.innerHTML = '<svg class="lupa" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m11.7 11.7 4.3 4.3"/></svg>'
+    this.lupa = lupa.content.children[0]
 
     this.obrisi = document.createElement('button')
     this.obrisi.type = 'button'
@@ -397,11 +416,11 @@ export default class Pretraga extends HTMLElement {
       this.preuzmiBezLokacije()
     })
     this.polje.addEventListener('input', () => {
-      this.prikazSpiska = normalizuj(this.polje.value).length >= najmanjeSlova
+      this.prikazSpiska = Boolean(this.fraza())
       clearTimeout(this.odlozena)
       this.odlozena = setTimeout(() => this.pretrazi(), odlaganjePretrage)
     })
-    this.polje.addEventListener('focus', () => this.pripremiTekstove(), {once: true})
+    this.polje.addEventListener('focus', () => this.pripremiIndeks(), {once: true})
     this.polje.addEventListener('keydown', e => {
       if (e.key === 'Enter') this.potvrdi()
       if (e.key === 'Escape' && !this.panelRezultata.hidden) {
@@ -414,7 +433,7 @@ export default class Pretraga extends HTMLElement {
   }
 
   connectedCallback() {
-    this.append(style, this.polje, this.ucitava, this.obrisi, this.dugme, this.rezultat, this.panelRezultata)
+    this.append(style, this.polje, this.ucitava, this.lupa, this.obrisi, this.dugme, this.rezultat, this.panelRezultata)
   }
 
   omoguci() {
@@ -427,7 +446,7 @@ export default class Pretraga extends HTMLElement {
     this.dugme.disabled = this.polje.disabled || Boolean(this.nazivTure)
     if (this.polje.disabled) return
     const opis = this.nazivTure ? t('pretragaTure') : t('pretraga', this.stavke.length)
-    this.polje.placeholder = `🔍 ${opis}`
+    this.polje.placeholder = opis
     this.polje.setAttribute('aria-label', opis)
   }
 
@@ -473,31 +492,39 @@ export default class Pretraga extends HTMLElement {
     this.pocetne = this.filteri.pocetniPrikaz(this.stavke)
   }
 
-  pripremiTekstove(od = 0) {
-    const deo = this.stavke.slice(od, od + 500)
-    deo.forEach(stavka => this.tekst(stavka))
-    if (deo.length) setTimeout(() => this.pripremiTekstove(od + deo.length))
+  pripremiIndeks(od = 0) {
+    const deo = this.stavke.slice(od, od + 300)
+    deo.forEach(stavka => this.uIndeks(stavka))
+    if (deo.length) setTimeout(() => this.pripremiIndeks(od + deo.length))
   }
 
   osveziDopune() {
-    this.tekstovi.clear()
+    this.indeks = new Indeks()
     this.filteri.dodaj(this.stavke)
     this.pretrazi()
   }
 
-  tekst(stavka) {
-    let tekst = this.tekstovi.get(stavka)
-    if (tekst === undefined) this.tekstovi.set(stavka, tekst = praviTekst(stavka.spomenik))
-    return tekst
+  uIndeks({spomenik}) {
+    this.indeks.dodaj(spomenik.id, () => zaIndeks(spomenik))
+  }
+
+  fraza() {
+    const unos = zaPoredjenje(this.polje.value)
+    return unos.length >= najmanjeSlova ? unos : ''
+  }
+
+  slicnost({spomenik}) {
+    return this.pogoci.get(spomenik.id) || 0
   }
 
   pretrazi() {
     clearTimeout(this.odlozena)
     this.odlozena = undefined
     this.osveziTuru()
-    const unos = normalizuj(this.polje.value)
-    const fraza = unos.length >= najmanjeSlova ? unos : ''
-    const nadji = stavke => fraza ? stavke.filter(stavka => this.tekst(stavka).includes(fraza)) : stavke
+    const fraza = this.fraza()
+    if (fraza) [...this.stavke, ...this.bezLokacije].forEach(stavka => this.uIndeks(stavka))
+    this.pogoci = fraza ? this.indeks.trazi(fraza) : new Map()
+    const nadji = stavke => fraza ? stavke.filter(({spomenik}) => this.pogoci.has(spomenik.id)) : stavke
     if (this.nazivTure) {
       const idStanica = new Set(dajRutu())
       const stanice = this.stavke.filter(({spomenik}) => idStanica.has(spomenik.id))
@@ -559,13 +586,14 @@ export default class Pretraga extends HTMLElement {
   }
 
   popuniRezultate(koliko) {
-    const unos = normalizuj(this.polje.value)
-    const fraza = unos.length >= najmanjeSlova ? unos : ''
+    const fraza = this.fraza()
     const trazenaVrsta = vrstePoVaznosti.find(vrsta =>
-      Object.values(naziviVrste(vrsta)).some(naziv => normalizuj(naziv) === fraza))
+      Object.values(naziviVrste(vrsta)).some(naziv => naziv && zaPoredjenje(naziv) === fraza))
     this.poredjaniRezultati = this.filtrirano
       .map(stavka => ({stavka, pogodak: podudaranje(stavka.spomenik, fraza, trazenaVrsta)}))
-      .sort((a, b) => b.pogodak - a.pogodak || poOceni(a.stavka.spomenik, b.stavka.spomenik))
+      .sort((a, b) => b.pogodak - a.pogodak
+        || (a.pogodak ? 0 : this.slicnost(b.stavka) - this.slicnost(a.stavka))
+        || poOceni(a.stavka.spomenik, b.stavka.spomenik))
       .map(({stavka}) => stavka)
     this.listaRezultata.replaceChildren()
     this.dodajRedoveRezultata(koliko)

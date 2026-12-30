@@ -10,6 +10,8 @@ Posle svake izmene naziva, natpisa, mesta, autora, posvete, ture ili opisa čuve
 2. Prevedi ih po rečniku ispod i upiši: `python -I alati/ruski.py nedostaje.json`.
 3. Alat ne vidi da je domaći tekst prevedenog zapisa izmenjen: takav prevod zadaj ponovo istim JSON-om (`{domaći tekst: ruski}`).
 
+`sacuvaj_bazu()` uklanja ruski prevod kad se promeni domaći tekst. Pri čistoj jezičkoj izmeni koja čuva smisao, npr. „severno“ → „sjeverno“, sačuvaj postojeći odgovarajući prevod po ID-ju i polju i vrati ga u istom zaključanom ciklusu. Zatim pokreni `python -I -B alati/ruski.py --proveri`.
+
 Nov tekst interfejsa se u istoj izmeni dodaje u `src/utils/jezik.js` i u ruski rečnik; vrednosti su `{{ime}}`, redom kao argumenti, a množina `one`, `few`, `many`, `other`.
 
 ## Prevođenje

@@ -9,15 +9,17 @@ Pre prvog upisa pročitaj [pravila za fotografije](references/pravila-za-fotogra
 
 ## Postupak
 
+Pre traženja pročitaj [kako tražimo](references/kako-trazimo.md): redosled od besplatnog ka skupom, izvori po državi, sito pre svake sličice i dnevne granice.
+
 Commons i Flickr idu preko dve alatke, ne preko novih skripti. Obe pune isti `skup.json` u privremenom folderu, van projekta, i posle prekida nastavljaju istom komandom.
 
 1. **Šta je već obrađeno:** `python -I alati/red.py izvori --trazi Commons` (ili `Flickr`). Spomenike bez slike ispisuje `python -I alati/red.py slike`.
 2. **Skupi:** `python -I alati/slobodne_slike.py skupi <skup.json> "Busts in Serbia" --dubina 1` ili `--trazi "intitle:…"`; za Flickr `node alati/flickr.mjs <skup.json> trazi "spomenik NOB"`. Jedan zahtev ka Commons-u daje opis, autora, licencu i GPS za 50 slika, pa strane fajlova ne otvaraj pojedinačno.
-3. **Upari:** `slobodne_slike.py upari <skup.json> [--vrsta bista]`. Ocena 3 je ime i mesto, 2 je ime i tačka snimka; `--slabi` dodaje samo ime ili samo tačku. Opšti naziv („palim borcima“) i ocena 3 daju i lažne parove iz sela sličnog imena.
+3. **Upari:** `slobodne_slike.py upari <skup.json> [--vrsta bista]`. Broj ispred fajla je šansa da slika prikazuje baš taj spomenik: za svaki fajl se nadmeću svi naši zapisi, pa ne nudi sliku koja bolje odgovara drugom. `--slabi` dodaje i slabije parove. Pravilo je u `alati/uparivanje_slika.py`; menjaj ga samo uz merenje na slikama čiji je spomenik potvrđen.
 4. **Novi:** `slobodne_slike.py novi <skup.json>` ispisuje slike koje ne liče ni na jedan zapis sa mape, spiska bez lokacije ili arhive. Tu su i biste koje imamo bez slike, jer naziv fajla često ima samo selo i broj, a ime piše na postolju.
-5. **Pregled:** `slobodne_slike.py pregled <skup.json> <folder> "File:…"` pravi `pregled.png`. Pogledaj svaku sliku i uvećaj postolje: natpis potvrđuje ličnost i ispravlja naše ime.
+5. **Pregled:** `slobodne_slike.py pregled <skup.json> <folder> "File:…"` pravi `pregled.png`. Pogledaj svaku sliku i uvećaj postolje: natpis potvrđuje ličnost i ispravlja naše ime. Uporedi je sa našom sadašnjom slikom i sa slikama ostalih spomenika istog mesta: najčešća greška je drugi spomenik u istom mestu. Alatka broji zahteve po danu (`data/provere/zahtevi.json`), staje na dnevnoj granici, a posle odbijanja ne šalje više ništa tom serveru.
 6. **Licenca sa Flickr-a:** `node alati/flickr.mjs <skup.json> foto <autor>/<id>` čita licencu, datum, opis i tačku. Pokreni samo za izabrane; bez toga ih `upisi` odbija.
-7. **Upis:** `slobodne_slike.py upisi <skup.json> <posao.json>` upisuje sliku, potpis i link, prebacuje na mapu zapis sa spiska bez lokacije ili arhiviranu česmu i ploču i beleži dokaz u `odluke.json`. `isecak` se meri na umanjenoj slici od 500 px, koju alatka preuzima, a ne na originalu. Postojeću sliku (`zameni`) menja samo slobodna, neslobodnu alatka odbija; pri zameni ispravi `ishod` u odluci, jer alatka upisuje da slike nije bilo. Zatim [obrada novih slika](../spomenici-provera/SKILL.md#obrada-novih-slika) i [provera vrste](references/pravila-za-fotografije.md#izbor-i-upis).
+7. **Upis:** `slobodne_slike.py upisi <skup.json> <posao.json>` upisuje sliku, potpis i link, prebacuje na mapu zapis sa spiska bez lokacije ili arhiviranu česmu i ploču i beleži dokaz u `odluke.json`. `isecak` se meri na umanjenoj slici od 500 px, koju alatka preuzima, a ne na originalu. Postojeću sliku (`zameni`) menja samo slobodna, neslobodnu alatka odbija; pri zameni ispravi `ishod` u odluci, jer alatka upisuje da slike nije bilo. Pogledane slike koje ne valjaju navedi u `odbijeno` (fajl, naš id ili `*`, razlog), pa se više ne nude. Zatim [obrada novih slika](../spomenici-provera/SKILL.md#obrada-novih-slika) i [provera vrste](references/pravila-za-fotografije.md#izbor-i-upis).
 8. **Evidencija:** obrađenu kategoriju ili upit upiši u `data/izvori/evidencija.json`, grupa „Commons i fotografije“.
 
 Nov spomenik sa geotagovane slike dodaje `alati/commons_dodaj.py` (naslovi sa prefiksom `File:`).
@@ -42,13 +44,13 @@ Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](referenc
 
 Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Flickr-u, a na Commons-u tek kad korisnik dozvoli (vidi ispod). Bez tog filtera, uz mesto i ime spomenika, dobro nalazi slike u lokalnim vestima i na sajtovima zavoda, a ne troši zahteve ka izvorima: slika se bira među sličicama, pa se otvara samo strana izabrane.
 
-Na WordPress sajtovima (subnor.org.rs, lokalne vesti) umanjena slika ima veličinu u imenu (`dulene-1-113x150.jpg`); bez tog dodatka (`dulene-1.jpg`) obično je original, na kome se čita i natpis. Pregledaj i starije članke o istom mestu, jer svake godine imaju druge slike. Ceo sajt se ne preuzima: `/wp-json/wp/v2/posts?search=<koren reči>&per_page=100` vraća samo članke sa pogotkom (za SUBNOR ćirilicom, „бист“), koji se ukrste sa spomenicima bez slike, a galerija se čita iz strane članka. Pre upisa slike uporedi je sa slikama susednih zapisa istog mesta.
+Na WordPress sajtovima (subnor.org.rs, lokalne vesti) umanjena slika ima veličinu u imenu (`dulene-1-113x150.jpg`); bez tog dodatka (`dulene-1.jpg`) obično je original, na kome se čita i natpis. Pregledaj i starije članke o istom mestu, jer svake godine imaju druge slike. Ceo sajt se ne preuzima: `/wp-json/wp/v2/posts?search=<koren reči>&per_page=100` vraća samo članke sa pogotkom (za SUBNOR ćirilicom, „бист“), koji se ukrste sa spomenicima bez slike, a galerija se čita iz strane članka. Pre upisa slike uporedi je sa slikama susednih zapisa istog mesta. Opštinski borački odbori retko imaju sajt: njihove obilaske prenose lokalni portali, pa se ovako pretražuje portal, a ime mesta traži samo uz reč „spomen“ i u području tog portala. Pretraženi portali su u evidenciji izvora.
 
 Kad sajt van tabele da upotrebljivu sliku našeg spomenika, dodaj ga ovde; neproveren sajt ide samo u evidenciju izvora.
 
 ## Commons
 
-**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Da li je trenutno otvoren za [plan slobodnih slika](../../../docs/ZAMENA_SLIKA.md) piše u njegovim pravilima; kad jeste, samo alatkom `alati/slobodne_slike.py`: za nađene fajlove i za čitanje spiskova kategorija bez slika; prvo odbijanje prekida rad. Do tada traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
+**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Da li je trenutno otvoren za [plan slobodnih slika](../../../docs/ZAMENA_SLIKA.md) piše u njegovim pravilima; kad jeste, samo alatkom `alati/slobodne_slike.py`: za nađene fajlove i za čitanje spiskova kategorija bez slika; prvo odbijanje prekida rad. Do tada nazive, tačke, autore i licence daje [javna kopija Commons-a](references/kopija-commonsa.md), bez ijednog zahteva ka njemu, a ostalo traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
 
 ### Kategorije
 

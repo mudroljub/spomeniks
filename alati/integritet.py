@@ -18,6 +18,8 @@ POZNATA = set(REDOSLED)
 # Ranije proverene celine i pojedinacna obelezja na istoj lokaciji.
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('sikole-spomen-dom-i-spomen-muzej-na-stevanskim-liv', 'negotin-bista-save-dragojevica'),  # bista je u muzeju
+    ('jursce-spomenik-na-pokopaliscu', 'jursce-grob-neznanega-partizana'),  # isto groblje
+    ('ruca', 'ruca-bista-ivana-mladena'),  # bista stoji ispred spomenika
     ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-zdravka-celara'),
     ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-radivoja-rodica'),
     ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
@@ -355,7 +357,7 @@ CELINE_NA_ISTOM_MESTU = [
     ['donja-recica-spomenik-palim-borcima-i-zrtvama-fasi', 'donja-recica-bista-hranislava-dinica-novaka'],
     ['gornje-grgure-spomen-cesma', 'gornje-grgure-biste-narodnih-heroja-i-boraca'],
     # južna Srbija, odluke.json#dopuna-juzna-srbija-2026-12-24
-    ['mackatica-spomen-kompleks', 'mackatica-bista-tome-ivanovica-pere-mackatovca', 'mackatica-spomen-cesma-tomi-ivanovicu'],
+    ['mackatica-spomen-kompleks', 'mackatica-bista-tome-ivanovica-pere-mackatovca', 'mackatica-spomen-cesma-tomi-ivanovicu', 'mackatica-bista-bore-stamenkovica-leke'],
     ['bajinci-spomenik-ratnicima-mlacista-i-bajinca', 'mlaciste-bista-sinadina-milenovica', 'mlaciste-bista-aleksandra-sinadinovica'],
     ['crna-trava-bista-aleksandra-stojanovica', 'crna-trava-bista-mirka-sotirovica'],
     ['suvojnica-spomen-cesma', 'suvojnica-bista-ljubomira-djokica'],
@@ -566,6 +568,8 @@ CELINE_NA_ISTOM_MESTU = [
     # Različita obeležja u istom centru sela, odluke.json#studija-bor-2026-12-30
     ('gornjane-spomenik-palim-borcima-nob-a', 'gornjane-spomen-cesma-2'),
     ('krivelj-spomen-cesma', 'krivelj-bista-dragoljuba-simonovica-dragija'),
+    # Spomenik je u školskom dvorištu, bista ispred susedne mesne zajednice, odluke.json#lokacije-novih-priblizne-2026-12-30
+    ('krusevac-spomenik-palim-borcima', 'krusevac-bista-nade-markovic'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 # spomenik ili bista koji stoje uz niz bista, a nisu deo te celine

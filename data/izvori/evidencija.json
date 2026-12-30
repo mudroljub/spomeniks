@@ -1133,13 +1133,16 @@
     "status": "zatvoreno",
     "prioritet": 12,
     "prinos": "nizak",
-    "obradjeno": "Svi modeli, `data/provere/sketchfab.json`",
-    "ostaje": "Samo dvosmisleni modeli (`odbaceno` u `data/provere/sketchfab.json`). Model nije dokaz današnjeg stanja, a autor modela nije autor spomenika.",
-    "prviKorak": "Novi modeli profila, prema `data/provere/sketchfab.json`",
+    "obradjeno": "Modeli sa Sketchfab-a, `data/provere/sketchfab.json`; 30.12.2026. preuzet je ceo spisak sa Zenoda (308 modela, CC BY 4.0). Svi modeli upareni sa spomenicima bez slike; upisani samo potvrđeni natpisom, godinom ili wikijem.",
+    "ostaje": "Modeli spomenika koje nemamo mogu biti povod za nov zapis. Model nije dokaz današnjeg stanja, a autor modela nije autor spomenika.",
     "linkovi": [
       {
         "naziv": "HeritagePhotogrammetry",
         "url": "https://sketchfab.com/HeritagePhotogrammetry"
+      },
+      {
+        "naziv": "Zenodo, 3DBigDataSpace",
+        "url": "https://zenodo.org/communities/3dbigdataspace"
       }
     ]
   },
@@ -2018,12 +2021,24 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "J. Nedić, Spomenici NOB na području Baranje, 2022 — puni PDF",
     "status": "zatvoreno",
-    "obradjeno": "Sve jedinice",
+    "obradjeno": "Sve jedinice. Provera licence 30.12.2026: impresum navodi više izvora fotografija. U PDF-u, objavi muzeja i objavi nakladnika nije nađena licenca za ponovno objavljivanje fotografija Ane Mutnjaković i Konzervatorskog odjela u Osijeku. Sve slike iz te grupe na mapi (42) ostaju privremene.",
     "ostaje": "Ploča iz Zelenog Polja i skinute ploče iz Luča i Novog Nevesinja se ne dodaju.",
     "linkovi": [
       {
         "naziv": "puni PDF",
         "url": "https://mab.hr/wp-content/uploads/2023/09/spomen-6x-0610-2022-2.pdf"
+      },
+      {
+        "naziv": "Impresum i izvori fotografija",
+        "url": "https://mab.hr/wp-content/uploads/2023/09/spomen-6x-0610-2022-2.pdf#page=2"
+      },
+      {
+        "naziv": "Predstavljanje monografije u Muzeju antifašističke borbe",
+        "url": "https://mab.hr/naslov-novosti-02/"
+      },
+      {
+        "naziv": "Objava nakladnika SABA RH",
+        "url": "https://sabh.hr/spomen-na-batinsku-bitku/"
       }
     ],
     "dokazi": [
@@ -3409,9 +3424,9 @@
   {
     "grupa": "Commons i fotografije",
     "naziv": "Panoramax, slobodne ulične slike",
-    "status": "delimično",
-    "obradjeno": "Hrvatska: okolina približnih tačaka važnijih spomenika",
-    "ostaje": "Ostale države; korisno samo uz objekat na karti ili adresu.",
+    "status": "zatvoreno",
+    "obradjeno": "Hrvatska: okolina približnih tačaka važnijih spomenika. 30.12.2026: od 20 važnijih spomenika u Hrvatskoj bez slike pokrivena su dva, i to snimcima iz kola na kojima se spomenik ne vidi. Snimci koje OSM vezuje baš za spomenik su dobri: iz njih su uzeti Jezero Posavsko i Ruča",
+    "ostaje": "Koristiti samo snimke vezane za spomenik na OSM-u (oznaka panoramax), ne ulične snimke iz okoline.",
     "linkovi": [
       {
         "naziv": "Panoramax",
@@ -3476,7 +3491,7 @@
     "grupa": "Commons i fotografije",
     "naziv": "Flickr: grupa 907256@N24 i pretraga slobodnih licenci",
     "status": "zatvoreno",
-    "obradjeno": "28.12.2026: 666 fotografija grupe i oko 50 upita na srpskohrvatskom i engleskom; upisane potvrđene slike sa slobodnom licencom. Pregledana i 142 naslova sa profila Inappropriate Monuments (70) i Stefana Tonevskog (72), uz 11 pojedinačno proverenih snimaka iz profila i dodatnih pretraga. Zatim 67 širih upita i 195 upita „<mesto> spomenik“ za najvažnija mesta bez slike, sa svim licencama: nijedan nov par. Pregledani i profili sean and nina (20923094@N04, 527 slika), Stefan Tonevski po posvetama i vajarima, dfsmith (Vis), tomislavmedak, marko krojac (23162282@N05), 149875687@N06, paul-mcclure, mdunisk, 158331334@N05, 30536324@N04, 132127591@N03, 14836631@N04 i 87568038@N06; album ourlifeat10 je turistički i nema drugih spomenika bez slike; profil 70619264@N00 (Varvarin, 30 slika) ima samo bistu koju već koristimo. 29.12.2026: 31 upit po nazivu za najpoznatije spomenike radi lepših slika, prva strana slobodnih rezultata svakog upita; zamenjene tri slike (odluka lepse-slike-flickr-poznati-2026-12-29). 29.12.2026: ceo profil Spomenik Database (149875687@N06, 331 slika) uparen i sa slikama sa Imgura: zamenjena Vogošća, ostala mesta već imaju bolju ili slobodnu sliku.",
+    "obradjeno": "28.12.2026: 666 fotografija grupe i oko 50 upita na srpskohrvatskom i engleskom; upisane potvrđene slike sa slobodnom licencom. Pregledana i 142 naslova sa profila Inappropriate Monuments (70) i Stefana Tonevskog (72), uz 11 pojedinačno proverenih snimaka iz profila i dodatnih pretraga. Zatim 67 širih upita i 195 upita „<mesto> spomenik“ za najvažnija mesta bez slike, sa svim licencama: nijedan nov par. Pregledani i profili sean and nina (20923094@N04, 527 slika), Stefan Tonevski po posvetama i vajarima, dfsmith (Vis), tomislavmedak, marko krojac (23162282@N05), 149875687@N06, paul-mcclure, mdunisk, 158331334@N05, 30536324@N04, 132127591@N03, 14836631@N04 i 87568038@N06; album ourlifeat10 je turistički i nema drugih spomenika bez slike; profil 70619264@N00 (Varvarin, 30 slika) ima samo bistu koju već koristimo. 29.12.2026: 31 upit po nazivu za najpoznatije spomenike radi lepših slika, prva strana slobodnih rezultata svakog upita; zamenjene tri slike (odluka lepse-slike-flickr-poznati-2026-12-29). 29.12.2026: ceo profil Spomenik Database (149875687@N06, 331 slika) uparen i sa slikama sa Imgura: zamenjena Vogošća, ostala mesta već imaju bolju ili slobodnu sliku. 30.12.2026: deset opštih upita samo sa licencama CC 4.0 dalo je 72 slike, uglavnom čuvenih spomenika koji već imaju slobodnu; pregledano i 59 ranijih kandidata, 13 upisano.",
     "ostaje": "Ne ponavljati, ni upite po mestima. Vratiti se samo zbog novog autora sa serijom iz jedne oblasti ili utvrđenog mesta za skopski reljef Bore Mitriḱeskog iz 1977. i spomenik borcima Azota (odluka flickr-stefan-tonevski-2026-12-28).",
     "linkovi": [
       {
@@ -3901,6 +3916,20 @@
   },
   {
     "grupa": "Commons i fotografije",
+    "naziv": "Lokalni portali i borački odbori, zbirna pretraga",
+    "status": "delimično",
+    "prioritet": 2,
+    "prinos": "mali za sela, dobar za biste i opštinske spomenike; daje i godinu i natpis",
+    "obradjeno": "30.12.2026: opštinski odbori SUBNOR-a i SABNOR-a uglavnom nemaju svoj sajt, vesti o njima nose lokalni portali. Na 56 portala po 3–6 zbirnih upita, oko 4.900 članaka ukršteno sa svim spomenicima bez slike; pregledane 144 slike iz 21 članka, upisano 7. Pretraženi: 013info.rs, barinfo.me, bitolanews.mk, bjelovar.live, bugojno-danas.info, dalmacijanews.hr, direkt-portal.com, epodravina.hr, fiuman.hr, gevgelijanet.com, ilovezrenjanin.com, istmedia.rs, jugmedia.rs, jugpress.com, klikaj.hr, kozarski.com, krusevacpress.com, makarska-danas.com, makpress.mk, medjimurje.info, mojabanjaluka.info, ohridpress.com.mk, p-portal.net, pirotskevesti.rs, podrinske.com, portal53.hr, ppmedia.rs, primorski.me, prnjavor.info, pvportal.me, radio-banovina.hr, radio-mreznica.hr, radiotivat.com, rtvslon.ba, sandzakpress.net, skalaradio.com, snv.hr, srbac-rs.com, sremskenovine.co.rs, srpskainfo.com, strumicadenes.mk, tera.mk, toplickevesti.com, travnik.ba, vamedia.info, www.derventacafe.com, www.gminfo.rs, www.gradprijedor.com, www.icv.hr, www.lika-online.com, www.modricainfo.com, www.ohridnews.com, www.pvinformer.me, www.trstenik.rs, zajecaronline.com, zoomue.rs.",
+    "ostaje": "Odbili zahtev, ne ponavljati bez naloga: bokanews.me, bor030.net, gerila.info, infovranjske.rs, kikindski.rs, lukavac.info, ozonpress.net, prigorski.hr, saba-pgz.hr, sibenik.in, subnora.me, www.portalnovosti.com. Portali koji nisu WordPress nisu pretraženi zbirno (među njima Glas Podrinja, Istra24, Regional Express, SiB, Torpedo, Kumanovo News). Fajl sa uzickanedelja.rs zaštita računara ne otvara.",
+    "prviKorak": "`/wp-json/wp/v2/posts?search=<reč>&per_page=100&_fields=id,link,date,title,content`, pa ukrstiti ime mesta uz reč „spomen“ sa zapisima bez slike u području portala.",
+    "linkovi": [],
+    "dokazi": [
+      "odluke.json#slobodne-slike-po-planu-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
     "naziv": "SABA RH, Savez antifašističkih boraca i antifašista Hrvatske",
     "status": "delimično",
     "prioritet": 3,
@@ -4316,10 +4345,10 @@
   {
     "grupa": "Stručne evidencije",
     "naziv": "Partizanski spomeniki po občinah, slovenački spisak (slov.si)",
-    "status": "delimično",
+    "status": "zatvoreno",
     "prinos": "Oko 7.930 slovenačkih obeležja sa natpisom, opisom, autorom i lokacijom.",
     "obradjeno": "Ceo spisak upoređen sa našim slovenačkim zapisima: stanja, tačke, duplikati, natpisi, autori i godine; dodati kipovi i biste na otvorenom kojih nismo imali.",
-    "ostaje": "Ostali spomenici, grobnice i ploče sa spiska kojih nemamo, po važnosti, u turama od četrdesetak; upisane ture su odluke slovenacki-spisak-tura-N. Korisnik je odobrio više od 500 zahteva ka partizanstvo.si.",
+    "ostaje": "Ne nastavljati: sitna obeležja, grobnice i ploče koje nemamo se ne dodaju (odluka korisnika, 30.12.2026). Upisane ture su odluke slovenacki-spisak-tura-N i slovenacki-spisak-zavrsna-tura-2026-12-30.",
     "linkovi": [
       {
         "naziv": "Tabela, decembar 2023",
@@ -4384,6 +4413,85 @@
     "dokazi": [
       "odluke.json#slobodne-slike-rudusa-i-ciljani-pregled-2026-12-30",
       "odluke.json#architectuul-uporedni-pregled-pet-galerija-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "QLever, javna kopija Commons-a i OSM-a",
+    "status": "delimično",
+    "obradjeno": "30.12.2026: tačke u oblasti, nazivi koji počinju imenom svakog mesta bez slobodne slike, i svi fajlovi 43 autora. Izdvojeni kandidati su u `data/provere/kandidati-slika.json`. Upit za OSM objekte sa slikom istog dana odbijen (429, potrošena kvota vremena po minutu).",
+    "ostaje": "Novi fajlovi, i nazivi koji ne počinju mestom. OSM objekti sa slikom pregledani su samo sa oznakom historic. Server ne zvati do korisnikovog naloga.",
+    "prviKorak": "Upiti iz veštine spomenici-slike, `references/kopija-commonsa.md`",
+    "linkovi": [
+      {
+        "naziv": "QLever",
+        "url": "https://qlever.dev"
+      }
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Flickr-Geo, javni spisak Flickr slika sa tačkom (Hugging Face)",
+    "status": "nije obrađeno",
+    "ostaje": "Proba na jednom delu; potreban je čitač formata Parquet. Pregled na samom sajtu za ovaj skup ne radi.",
+    "linkovi": [
+      {
+        "naziv": "Flickr-Geo",
+        "url": "https://huggingface.co/datasets/do-me/Flickr-Geo"
+      }
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Openverse",
+    "status": "zatvoreno",
+    "obradjeno": "30.12.2026: deset pretraga dnevno bez naloga, bez pretrage po tački, a umanjene slike sa Commons-a ne rade. Ne zamenjuje Commons ni Flickr.",
+    "linkovi": [
+      {
+        "naziv": "Openverse",
+        "url": "https://openverse.org"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Časopisi sa Hrčka, slobodne fotografije (Geoadria, Senjski zbornik)",
+    "status": "zatvoreno",
+    "obradjeno": "30.12.2026: Geoadria i Senjski zbornik imaju CC BY 4.0. Vojnović 2023. donosi slike Magrana, Šajina, Prostine i Gortanove uvale; Glavičić 1973. i 1975. slike Nede Knifić, Nehaja, Tri mornara i Jablanca. Za Podravski zbornik, Pirotski zbornik, NCD Review i Čačanski zbornik slobodna licenca nije potvrđena.",
+    "ostaje": "Slike Šajina i Gortanove uvale su slabije od sadašnjih neslobodnih, pa su rezerva.",
+    "linkovi": [
+      {
+        "naziv": "Vojnović, južna Istra",
+        "url": "https://hrcak.srce.hr/clanak/433194"
+      },
+      {
+        "naziv": "Glavičić, spomenici u Senju",
+        "url": "https://hrcak.srce.hr/clanak/202871"
+      },
+      {
+        "naziv": "Glavičić, senjska okolica",
+        "url": "https://hrcak.srce.hr/clanak/201390"
+      }
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Lokalni sajtovi sa tačno poznatom adresom slike",
+    "status": "zatvoreno",
+    "obradjeno": "30.12.2026: 123 adrese za spomenike bez slike; upisano 19 slika (PV Informer, Pirot i pirotski kraj, Portal Novosti, Generalni konzulat u Vukovaru i drugi). Ostale adrese su mrtve, odbijaju zahteve ili ne prikazuju spomenik.",
+    "ostaje": "Ne ponavljati iste adrese.",
+    "dokazi": [
+      "odluke.json#slobodne-slike-po-planu-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Literatura za spomen-groblja",
+    "naziv": "Marko Pušavec, „Partizan kot udeleženec NOV 1941–1945“, diplomski rad (2015)",
+    "status": "zatvoreno",
+    "obradjeno": "30.12.2026: spomenici pod Krvavcem upoređeni sa mapom; dopunjeno grobišče na Davovcu. https://bb.si/f/docs/diplomska-dela/pusavec_marko_2.pdf",
+    "ostaje": "Ploča na spaljenoj domaćiji Davovšek (2014) nije uneta: novija obeležja nemaju prednost.",
+    "dokazi": [
+      "odluke.json#davovec-grobisce-i-park-2026-12-30"
     ]
   }
 ]

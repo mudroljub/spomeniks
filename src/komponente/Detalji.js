@@ -620,7 +620,7 @@ export default class Detalji extends HTMLElement {
     upravljajPanelom(this.panel, () => mapa.fire('izbor', {marker: null}),
       () => nazivSpomenika(this.marker?.spomen || {}), () => mapa.getContainer())
 
-    mapa.on('izbor', ({marker, izRute, izvor}) => marker ? this.prikazi(marker, izRute, izvor !== 'jezik') : this.sakrij())
+    mapa.on('izbor', ({marker, izRute, izvor}) => marker ? this.prikazi(marker, izRute, izvor !== 'jezik') : this.sakrij(izvor !== 'istorija'))
     mapa.on('click', () => this.marker && performance.now() - this.otvorenU > zastitaOdZatvaranja && mapa.fire('izbor', {marker: null}))
     promene.addEventListener('promena', () => this.marker && this.osveziOznake())
     promeneRute.addEventListener('promena', () => this.marker && this.osveziRutu())
@@ -671,7 +671,8 @@ export default class Detalji extends HTMLElement {
     this.panel.hidden = false
     this.oznaciCeoOpis()
     this.vratiSkrol(povratak ? this.napustenaCelina.skrol : {gore: 0, levo: 0})
-    history.replaceState(null, '', `#${encodeURIComponent(marker.spomen.id)}`)
+    const hash = `#${encodeURIComponent(marker.spomen.id)}`
+    if (location.hash !== hash) history.replaceState(null, '', hash)
     if (pomeriMapu) pokaziNaMapi(marker, this.panel)
   }
 
@@ -946,10 +947,14 @@ export default class Detalji extends HTMLElement {
     return `<span class="opis" tabindex="0" aria-expanded="false"><span class="tekst">${tekst}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>`
   }
 
-  sakrij() {
+  sakrij(upisiAdresu = true) {
+    if (!this.marker) return
+    if (upisiAdresu) {
+      if (this.izRute) history.replaceState({...history.state, izRute: true}, '')
+      upisiTuruUAdresu(true)
+    }
     this.marker = null
     this.panel.hidden = true
-    upisiTuruUAdresu()
   }
 
   osveziOznake() {

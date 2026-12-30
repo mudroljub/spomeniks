@@ -37,7 +37,7 @@ Preuzete knjige, registri i odgovori sajtova nisu deo projekta: služe tokom rad
 
 ## Fotografije
 
-- **Fotografije sa Google mapa više se ne preuzimaju** (korisnik, 20.10.2026), ni preko posredničkih sajtova.
+- **Fotografije sa Google mapa** preuzimaju se samo uz ime autora i samo za spomenik bez slike, po [pravilu za Google mape](../.claude/skills/spomenici-slike/references/pravila-za-fotografije.md#google-mape).
 - Fotografije sa potpisom „HeritagePhotogrammetry“ su sličice 3D modela; prava fotografija ih zamenjuje.
 - Pregledane ID-jeve i odbijene kadrove preskočiti; ponavljanje ima smisla uz bolju fotografiju ili nov izvor. Dokazi su u [`fotografije.json`](../data/provere/fotografije.json) i [`wiki.json`](../data/provere/wiki.json).
 - Kad HTTPS link slike ne radi, probati izvorni HTTP. Datum objave nije datum snimanja.

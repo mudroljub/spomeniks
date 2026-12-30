@@ -131,7 +131,7 @@ const otvoriIzLinka = stavke => {
   const stavka = id && stavke.find(({spomenik}) => spomenik.id === id)
   if (!stavka) return false
   if (!zadrzanPogled) mapa.setView(stavka.marker.dajPoziciju(), zumIzLinka, {animate: false})
-  stavka.marker.otvoriProzor(zadrzanPogled ? 'jezik' : 'link')
+  mapa.fire('izbor', {marker: stavka.marker, izvor: zadrzanPogled ? 'jezik' : 'link', izRute: history.state?.izRute})
   return true
 }
 
@@ -289,8 +289,11 @@ addEventListener('hashchange', ({oldURL, newURL}) => {
   // prelaz između mape i autora vodi prikazAutora
   if (autorIzAdrese() || new URL(oldURL).search !== new URL(newURL).search) return
   trazenaTura = turaIzLinka()
-  if (!trazenaTura) otvoriIzLinka(sveStavke) || (potpuniPodaci && otvoriBezLokacije())
-  else if (spremni) osveziRutu()
+  if (trazenaTura || !location.hash) {
+    mapa.fire('izbor', {marker: null, izvor: 'istorija'})
+    if (trazenaTura === dajTuruId()) trazenaTura = ''
+    if (trazenaTura && spremni) osveziRutu()
+  } else otvoriIzLinka(sveStavke) || (potpuniPodaci && otvoriBezLokacije())
 })
 
 // Autora određuju detalji, pa bez njih ili bez dela spomenika spisak dela ne bi bio potpun.
