@@ -63,6 +63,7 @@ const fajlovi = [
   'src/utils/ture.js',
   'src/utils/vaznost.js',
   'src/utils/raspored.js',
+  'src/utils/vidljivost.js',
   'slike/markeri/priblizno.svg',
   'slike/markeri/posecen.svg',
   'slike/markeri/lista.svg',

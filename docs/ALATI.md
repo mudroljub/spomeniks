@@ -38,7 +38,7 @@ Pokreću se iz korena repozitorijuma: Python sa `python -I alati/<alat>.py`, a N
 
 | Grupa | Sadržaj |
 |---|---|
-| `unit/` | Funkcije iz `src/utils/` bez pregledača: pretraga (`indeks.js`: MiniSearch iz `lib/minisearch/`, uz osnove reči i ijekavicu iz `padezi.js`) i HTML, jezik i padeži, ruta i oznake na uređaju, raspored oznaka, ikonice, prijava, članci, ture i važnost; odluke `sw.js` o kešu, sa lažnim kešom i mrežom. `okruzenje.mjs` daje `localStorage` i `navigator`. |
+| `unit/` | Funkcije iz `src/utils/` bez pregledača: pretraga (`indeks.js`: MiniSearch iz `lib/minisearch/`, uz osnove reči i ijekavicu iz `padezi.js`) i HTML, jezik i padeži, ruta i oznake na uređaju, raspored oznaka, izbor spomenika koji se vide na datom zumu (`vidljivost.js`), ikonice, prijava, članci, ture i važnost; odluke `sw.js` o kešu, sa lažnim kešom i mrežom. `okruzenje.mjs` daje `localStorage` i `navigator`. |
 | `integracija/` | Stvarni podaci sa kodom (linkovi članaka, ture iz `data/ture.json`, slike markera, nazivi država i stanja); pokrivenost ruskih prevoda; `test_prijave.py` (dopuna čitaoca od `.eml` fajla do upisa), `test_zapis.py` (zaključavanje između procesa, atomaran upis) i `test_integritet.py` (izlazni status `integritet.py` na izolovanim podacima). |
 | `e2e/` | Glavni tokovi aplikacije u Chrome-u bez prozora, na ekranu telefona; sam pokreće server. |
 

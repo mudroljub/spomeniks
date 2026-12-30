@@ -74,7 +74,7 @@ Obične ploče su spomen-ploče sa ocenom do 2. Pragovi su isti za tačne i za p
 
 ## Raspored ikonica
 
-Ikonice ostaju na tačkama iz baze. Mapa uzima spomenike po važnosti i prikazuje svaku ikonicu koja staje bez preklapanja. Ako se dve ikonice preklapaju, manje važna čeka slobodan prostor. Isto pravilo važi u pretrazi i pri najvećem zumu. Izabrani spomenik i stanice ture imaju prednost, a korisničke oznake dolaze pre običnih. Kada se izabere skriveni deo memorijalne celine, njegova ikonica pojavljuje se neposredno uz ikonicu celine.
+Ova pravila primenjuje [vidljivost.js](../src/utils/vidljivost.js). Ikonice ostaju na tačkama iz baze. Mapa uzima spomenike po važnosti i prikazuje svaku ikonicu koja staje bez preklapanja. Ako se dve ikonice preklapaju, manje važna čeka slobodan prostor. Isto pravilo važi u pretrazi i pri najvećem zumu. Izabrani spomenik i stanice ture imaju prednost, a korisničke oznake dolaze pre običnih. Kada se izabere skriveni deo memorijalne celine, njegova ikonica pojavljuje se neposredno uz ikonicu celine.
 
 Kad je uključen filter pa u kadru ostane mesta, dopuna dodaje i niže ocenjene pre njihovog zuma, istim redosledom, dok ih ne bude koliko i inače.
 

@@ -125,10 +125,15 @@ export default class Marker {
     if (sloj !== this.element.options.zIndexOffset) this.element.setZIndexOffset(sloj)
   }
 
+  /** Mesto na mapi datog zuma, u pikselima. */
+  tacka(zum) {
+    return mapa.project(this.dajPoziciju(), zum)
+  }
+
   /** Sam znak, bez senke i razmaka oko nje. */
   okvirZnaka(zum, rasireno = false) {
     const razmera = this.razmeraNa(zum, rasireno)
-    const {x, y} = mapa.project(this.dajPoziciju(), zum)
+    const {x, y} = this.tacka(zum)
     const sirina = this.izgled.sirina * razmera
     return {
       levo: x - sirina / 2,

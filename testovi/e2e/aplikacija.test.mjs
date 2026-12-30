@@ -1568,7 +1568,7 @@ test('približna lokacija ima upitnik preko ikonice i istu oznaku u legendi', as
     const oznaka = el.querySelector('.oznaka-priblizno').getBoundingClientRect()
     return oznaka.top < ikonica.bottom && oznaka.bottom <= ikonica.bottom && oznaka.left >= ikonica.left && oznaka.right <= ikonica.right
   })()`))
-  await izvrsi("import('./src/klase/mapa.js').then(({mapa, zumSvih}) => void mapa.setView(document.querySelector('detalji-spomenika').marker.dajPoziciju(), zumSvih, {animate: false}))")
+  await izvrsi("Promise.all([import('./src/klase/mapa.js'), import('./src/utils/vidljivost.js')]).then(([{mapa}, {zumSvih}]) => void mapa.setView(document.querySelector('detalji-spomenika').marker.dajPoziciju(), zumSvih, {animate: false}))")
   await izvrsi(`${detalji}.querySelector('#zatvori').click()`)
   await izvrsi("document.querySelector('.priblizna-lokacija').click()")
   await sacekaj(`${detalji}.querySelector('.podaci')?.textContent.includes('Bez lokacije') && !${detalji}.querySelector('#panel').hidden`, 'otvaranje tačke')
