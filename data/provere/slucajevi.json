@@ -245,15 +245,6 @@
   },
   {
     "mesta": [
-      "Vrbnica"
-    ],
-    "beleska": "Hrženjak 2002, str. 271: spomenik poginulim borcima u centru Vrbnice, kraj Vinkovaca; selo tog imena nije nađeno. Možda je Vrbica kod Semeljaca, ali na snimku ulice iz 2011. u centru Vrbice nema spomenika.",
-    "dokazi": [
-      "odluke.json#hrzenjak-preskoceni-priblizni-2026-10-20"
-    ]
-  },
-  {
-    "mesta": [
       "Brasina"
     ],
     "beleska": "Knjiga beleži samo spomen-česmu iz 1973, palim borcima NOR-a i žrtvama. Na mapi je stub sa pločom od 7.7.1973. za ratove 1912–1918. i 1941–1945. Na snimku ulice iz juna 2026. nema slavina ni korita, samo tamne pločice na bočnim zidovima, pa nije dokazano da je to nekadašnja česma. Pretraga 30.12.2026. bez novog traga.",
@@ -502,11 +493,12 @@
     "mesta": [
       "Скопје (Козле)"
     ],
-    "beleska": "Na Commons-u je kamen sa natpisom „Тука падна народниот херој … Кузман Јосифовски-Питу“ (25. 2. 1944), blizu statue iz 2013. u Kozlu, koju imamo. Vesti iz 2013. i 2020. ne pominju kamen ni grobnicu. Utvrditi gde tačno stoji i da li je to registrovana „spomen-grobnica“. Makedonska Vikipedija navodi spomen-ploču na mestu pogibije kod nekadašnje fabrike „Alumina“, a opština Karpoš 2024. samo bistu; grobnicu ne pominje niko (30.12.2026).",
+    "beleska": "Kamen „Тука падна…“ je postolje starijeg spomenika bez biste, nekoliko metara od statue iz 2013, i ima svoj zapis. Ostaje: da li registar pod „спомен-гробница“ u Kozlu vodi baš taj spomenik? Grobnicu ne pominje nijedan drugi izvor (30.12.2026).",
     "dokazi": [
       "https://commons.wikimedia.org/wiki/File:Споменик_на_паднатиот_борец_Кузман_Јосифовски_-_Питу_(Скопје)_4.JPG",
       "https://a1on.mk/macedonia/postaven-spomenik-na-kuzman-josifov/",
-      "https://denesmagazin.mk/odbelezhani-76-godini-od-zaginuvaneto-na-kuzman-josifovski-pitu/"
+      "https://denesmagazin.mk/odbelezhani-76-godini-od-zaginuvaneto-na-kuzman-josifovski-pitu/",
+      "odluke.json#otvorena-pitanja-facebook-doboj-skoplje-2026-12-30"
     ]
   },
   {
@@ -514,13 +506,14 @@
       "Plavno",
       "Kijevo"
     ],
-    "beleska": "Autor: Jozo Drnas ili Jozo Drnasin? Pretraga 30.12.2026. nije našla nijedan drugi pomen tog vajara.",
+    "beleska": "Autor: Jozo Drnas ili Jozo Drnasin? Pretraga 30.12.2026. nije našla nijedan drugi pomen tog vajara. Scribble Maps navodi „Jozo Drnas“ za spomenik u Plavnu i prikazuje isti predmet. Stručna potvrda prezimena i eventualnog autorstva u Kijevu ostaje otvorena.",
     "ids": [
       "plavno",
       "kijevo"
     ],
     "dokazi": [
-      "odluke.json#horvatincic-prilog-ii-2026-12-30"
+      "odluke.json#horvatincic-prilog-ii-2026-12-30",
+      "izvori.json#scribble-maps-spomenik-database-2026-12-30"
     ]
   },
   {
@@ -528,22 +521,15 @@
       "Rudanka",
       "Mala Bukovica"
     ],
-    "beleska": "Groblje u Maloj Bukovici (1960, preuređeno 1979–1981) imamo. Za groblje na Rudanki iz 1958. spomenicinob.info navodi da su grobovi možda preneti u Malu Bukovicu, a Cvijanović (2025) vodi Rudanku kao posebno groblje iz 1979 (27 grobnica, 39 boraca). Postoji li još?",
+    "beleska": "Da li je groblje na Rudanki (1958; kod Cvijanovića iz 1979, 27 grobnica, 39 boraca) isto što i groblje u Maloj Bukovici? Za to govori: Cvijanović i Malu Bukovicu zove „Mala Bukovica — Rudanka“, na njenoj ploči je prvo pisalo 1979, opština komemoraciju u njoj najavljuje kao „Rudanka“, a obilazak 2019. drugo groblje nije našao. Cvijanović ih ipak navodi odvojeno.",
     "ids": [
       "rudanka-partizansko-groblje-sa-14-palih-boraca",
       "bukovica-mala-partizansko-groblje"
     ],
     "dokazi": [
-      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
-    ]
-  },
-  {
-    "mesta": [
-      "Doboj"
-    ],
-    "beleska": "Spomen-obilježja na Ruju i Bajića brdu (oba 23. 8. 1951, Ozrenski odred) nemamo; nije poznato kod kog su sela. Pretraga 30.12.2026. bez traga.",
-    "dokazi": [
-      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30"
+      "odluke.json#studentski-radovi-doboj-zagreb-2026-12-30",
+      "https://doisrpska.nub.rs/index.php/TDG/article/view/13433",
+      "https://www.spomenicinob.info/pdf/report/en/GRAD%20DOBOJ%20FINAL.pdf#page=132"
     ]
   },
   {
@@ -566,11 +552,9 @@
     "mesta": [
       "Sarajevo"
     ],
-    "beleska": "Da li je bista Danijela Ozme kod Akademije likovnih umjetnosti ona koja je ranije bila u gradskom parku? Ko je autor bista Boriše Kovačevića i Alekse Bojovića: Savo Bjelošević (Tihić, potpis) ili Luka Ilić i Pero Jelisić?",
+    "beleska": "Da li je bista Danijela Ozme kod Akademije likovnih umjetnosti ona koja je pre 1974. bila u gradskom parku? Akademija navodi samo da je kod nje postavljena osamdesetih, uz biste Mice Todorović i Voje Dimitrijevića (30.12.2026).",
     "ids": [
       "sarajevo-gradski-park-bista-danijela-ozme",
-      "sarajevo-grbavica-bista-borise-kovacevica",
-      "sarajevo-vraca-bista-alekse-bojovica-brka",
       "sarajevo-alu-bista-danijela-ozme"
     ],
     "dokazi": [
@@ -582,7 +566,7 @@
     "mesta": [
       "Sveti Ivan Zelina"
     ],
-    "beleska": "Da li je spomenik vraćen ispred gradske uprave? Na snimku iz vazduha objavljenom u julu 2026. se ne vidi, a vesti o povratku nema.",
+    "beleska": "Da li je spomenik vraćen ispred gradske uprave? Na snimku iz vazduha objavljenom u julu 2026. se ne vidi, a vesti o povratku nema. Pretraga 30.12.2026. bez novog traga.",
     "ids": [
       "sveti-ivan-zelina-spomenik-nob"
     ],
@@ -592,55 +576,9 @@
   },
   {
     "mesta": [
-      "Zečevo (Rogoznica)"
-    ],
-    "beleska": "Mapa S. Horvatinčić ima spomenik obalskoj artiljeriji (1952) na 43.554, 15.939; na istom mestu OSM ima spomenik iz Domovinskog rata. Naš zapis istog naziva je na Zečevu 48 km dalje. Koja je lokacija tačna?",
-    "ids": [
-      "zecevo-spomenik-partizanskoj-obalskoj-artiljeriji"
-    ],
-    "dokazi": [
-      "odluke.json#horvatincic-novi-spomenici-2026-12-30"
-    ]
-  },
-  {
-    "mesta": [
-      "Rušnjak"
-    ],
-    "beleska": "Mapa S. Horvatinčić stavlja spomenik na Rušnjaku (Džamonja, 1953) na 45.234, 13.736, a naš spomenik i spomen-dom su 4,9 km dalje. Koja je tačka tačna i da li je Džamonja autor i spomenika?",
-    "ids": [
-      "rusnjak-spomen-dom",
-      "jurici-spomenik-nob"
-    ],
-    "dokazi": [
-      "odluke.json#horvatincic-novi-spomenici-2026-12-30"
-    ]
-  },
-  {
-    "mesta": [
-      "Sveti Filip i Jakov"
-    ],
-    "beleska": "Na mestu spomenika iz 1960. OSM ima „Svim žrtvama u II. svjetskom ratu i poraću“. Da li je izvorni spomenik zamenjen?",
-    "dokazi": [
-      "odluke.json#horvatincic-novi-spomenici-2026-12-30"
-    ]
-  },
-  {
-    "mesta": [
-      "Lisina"
-    ],
-    "beleska": "Da li je „Spomenik na mjestu oružanog ustanka Istre“ (1955, 45.391, 14.228) isti kao naš spomenik Operativnom štabu iz 1955. na 1,8 km?",
-    "ids": [
-      "zvoneca-nob"
-    ],
-    "dokazi": [
-      "odluke.json#horvatincic-novi-spomenici-2026-12-30"
-    ]
-  },
-  {
-    "mesta": [
       "Gustovara"
     ],
-    "beleska": "Spomenik formiranju Zmijanjskog odreda (Roljići, uz glavni seoski put, 1954) verovatno je isti kao Spomenik NOB Saračevac iz iste godine, ali natpis na Saračevcu nije viđen, pa nije spojeno.",
+    "beleska": "Spomenik formiranju Zmijanjskog odreda (Roljići, uz glavni seoski put, 1954) verovatno je isti kao Spomenik NOB Saračevac iz iste godine, ali natpis na Saračevcu nije viđen, pa nije spojeno. Pretraga 30.12.2026. bez novog traga.",
     "ids": [
       "gustovara-spomenik-na-mjestu-formiranja-zmijanjsko",
       "gustovara-spomenik-nob-saracevac"
@@ -654,21 +592,9 @@
     "mesta": [
       "Graberje Ivanićko"
     ],
-    "beleska": "Koja je godina prvobitnog podizanja kosturnice i spomenika? Tableau navodi 1954, doktorat 1956.",
+    "beleska": "Koja je godina prvobitnog podizanja kosturnice i spomenika? Tableau navodi 1954, doktorat 1956. Biografski leksikon ovaj rad ne navodi (30.12.2026).",
     "ids": [
       "graberje-ivanicko-spomen-kosturnica-i-spomenik"
-    ],
-    "dokazi": [
-      "lociranje.json#horvatincic-lociranje-prva-tura-2026-12-30"
-    ]
-  },
-  {
-    "mesta": [
-      "Bijeli Potoci – Kamensko"
-    ],
-    "beleska": "Kada je postavljen stalni postav Tifusara na Bijelim Potocima? Tableau navodi 1984, Spomenik Database 1959, a šumarski pregled opisuje postavljanje posle početka uređenja 1974.",
-    "ids": [
-      "bijeli-potoci-kamensko-tifusari"
     ],
     "dokazi": [
       "lociranje.json#horvatincic-lociranje-prva-tura-2026-12-30"
@@ -701,16 +627,82 @@
   },
   {
     "mesta": [
-      "Srednje Prilišće",
-      "Donje Prilišće"
+      "Zabojnica"
+    ],
+    "beleska": "Pročitati natpis na spomeniku kod raskrsnice u središtu sela (43.9953719, 20.7481889). Izvoz navodi 1977. i opšti naziv „palim borcima“. Zasebna ploča NOB-a iz kataloga na staroj školi ne potvrđuje posvetu ovog spomenika.",
+    "dokazi": [
+      "izvori.json#scribble-maps-spomenik-database-2026-12-30",
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2022/08/Spomenici-narodnooslobodilacke-borbe-i-revolucije-SR-Srbije1941-45.-Part2-hronologijaizlaganja.pdf#page=19"
+    ]
+  },
+  {
+    "mesta": [
+      "Hrašćina"
+    ],
+    "beleska": "Autor srušenog spomenika: Vanja Radauš (Šimunković 2025, prema Večernjem listu iz 2000) ili Miroslav Vertačnik (mapa S. Horvatinčić). Upisan je Radauš, sa „(?)“. Treba izvor stariji od rušenja.",
+    "ids": [
+      "hrascina-spomenik-palim-borcima"
+    ],
+    "dokazi": [
+      "odluke.json#horvatincic-mapa-zavrsna-obrada-2026-12-30",
+      "https://public.tableau.com/app/profile/sanja3940/viz/spomeniciHR2/Dashboard2"
+    ]
+  },
+  {
+    "mesta": [
+      "Beška"
     ],
     "ids": [
-      "srednje-prilisce-palim-borcima"
+      "beska-spomenik-palim-1941-1945"
     ],
-    "beleska": "Da li je Tableau spomenik iz Srednjeg Prilišća isti kao MG01, koji opštinski plan vodi u Donjem Prilišću? Potreban je kartografski prilog plana ili natpis na OSM tački.",
+    "beleska": "Jesu li četiri ploče građana Beške palim borcima i žrtvama fašizma (1959) u jednoj zgradi isto što i naš spomenik palim 1941–1945, i gde je ta zgrada?",
     "dokazi": [
-      "lociranje.json#horvatincic-lociranje-druga-tura-2026-12-30",
-      "lociranje.json#horvatincic-dopunska-provera-prinosa-2026-12-30"
+      "https://www.facebook.com/groups/partizanskispomenici/posts/4389018494761579/"
+    ]
+  },
+  {
+    "mesta": [
+      "Prisoje",
+      "Stara Dubrava"
+    ],
+    "ids": [
+      "prisoje-spomenik-narodnom-heroju-novaku-pivasevicu",
+      "stara-dubrava-spomenik-narodnom-heroju-novaku-piva"
+    ],
+    "beleska": "Slika kamena „U spomen narodnom heroju Novaku Pivaševiću“, sa pločom graditelja pruge: Prisoje ili Stara Dubrava? Za Prisoje govori to što su ga podigli omladinci na radnoj akciji, ali katalog navodi da mu je ploča uništena; u Staroj Dubravi je bleda bela ploča, kod stanice Ukrina. Oba su kose kamene ploče od oko 1,5 m.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=10228118349086520",
+      "https://www.xiwl.com/w/index.php/Prisoje_-_Spomenik_Novaku_Piva%C5%A1evi%C4%87u",
+      "https://www.xiwl.com/w/index.php/Stara_Dubrava_-_Spomenik_Novaku_Piva%C5%A1evi%C4%87u"
+    ]
+  },
+  {
+    "mesta": [
+      "Žepče",
+      "Jaruge"
+    ],
+    "ids": [
+      "zepce",
+      "jaruge-bista-rade-kondica"
+    ],
+    "beleska": "Da li slika spomenika Radi Kondiću iz objave prikazuje Mahnjaču? U Jarugama je bista, a na Mahnjači betonski stub sa crnom pločom („…borci V Kozaračke brigade i njihov komandant…“), između dve smrče i u drvenoj ogradi. Uporediti.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=10228107217968249",
+      "https://analiziraj.ba/prica-o-hodzi-koji-je-spasio-mrtvog-partizanskog-komandanta/"
+    ]
+  },
+  {
+    "mesta": [
+      "Duga Rijeka",
+      "Ludbreški Ivanac"
+    ],
+    "ids": [
+      "duga-rijeka",
+      "ludbreski-ivanac-spomenik-nob"
+    ],
+    "beleska": "Spomenik osnivanju brigade „Braća Radić“ stoji u šumi između dva sela. Zapis za Ludbreški Ivanac (1956, oko 850 m dalje, bez slike) možda je isti spomenik; potrebna je slika ili natpis.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=116614933489992"
     ]
   }
 ]

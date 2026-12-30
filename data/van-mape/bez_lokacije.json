@@ -6144,21 +6144,6 @@
     "prednost": 128
   },
   {
-    "id": "donja-tinja-partizansko-groblje",
-    "naselje": {
-      "lat": 44.6342,
-      "lng": 18.5555
-    },
-    "mesto": "Donja Tinja",
-    "naziv": "Partizansko groblje",
-    "nazivEn": "Partisans' cemetery",
-    "godina": "1955",
-    "vrsta": "groblje",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 0,
-    "prednost": 128
-  },
-  {
     "id": "osredak-spomen-ploca-sjedistu-mjesnog-komiteta-kpj",
     "naselje": {
       "lat": 44.7595,
@@ -7129,6 +7114,7 @@
     "naziv": "Spomen-kosturnica boraca Bugarske armije",
     "vrsta": "groblje",
     "drzava": "Croatia",
+    "godina": "1960",
     "ocena": 2,
     "prednost": 132
   },
@@ -8953,20 +8939,6 @@
     "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "brezje-spomenik-nob-2",
-    "naselje": {
-      "lat": 46.4168,
-      "lng": 16.3943
-    },
-    "mesto": "Brezje",
-    "naziv": "Spomenik NOB",
-    "godina": "1968",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
     "ocena": 1,
     "prednost": 130
   },
@@ -14696,19 +14668,6 @@
     "prednost": 130
   },
   {
-    "id": "zarkovac-spomen-obelezje",
-    "naselje": {
-      "lat": 45.003,
-      "lng": 19.9356
-    },
-    "mesto": "Žarkovac",
-    "naziv": "Spomen-obeležje",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "mali-radinci-spomenik-palim-1941-1945",
     "naselje": {
       "lat": 45.0205,
@@ -15093,8 +15052,8 @@
   {
     "id": "skopje-kozle-spomen-grobnica-na-kuzman-josifovski-pitu",
     "naselje": {
-      "lat": 41.9953,
-      "lng": 21.5082
+      "lat": 41.9963,
+      "lng": 21.3983
     },
     "mesto": "Скопје (Козле)",
     "naziv": "Спомен-гробница на Кузман Јосифовски-Питу",
@@ -19315,21 +19274,22 @@
   },
   {
     "id": "holici-spomenik-josipu-brozu-titu",
-    "naselje": {
-      "lat": 43.9464,
-      "lng": 18.1963
-    },
     "mesto": "Holići",
     "naziv": "Spomenik Josipu Brozu Titu",
     "nazivEn": "Monument to Josip Broz Tito",
     "godina": "1986",
+    "autor": "Džemail Ahmić",
     "posveta": [
       "Q9161"
     ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.9464,
+      "lng": 18.1963
+    },
     "ocena": 1,
-    "prednost": 130
+    "prednost": 194
   },
   {
     "id": "podvolujak-spomen-cesma-palim-borcima",
@@ -24358,21 +24318,6 @@
     "prednost": 130
   },
   {
-    "id": "viskovo-spomenik-siroli-paji-i-braci-cetina",
-    "naselje": {
-      "lat": 45.3781,
-      "lng": 14.3858
-    },
-    "mesto": "Viškovo",
-    "naziv": "Spomenik Vitomiru Široli Paji i braći Cetina",
-    "nazivEn": "Monument to Vitomir Širola Pajo and the Cetina Brothers",
-    "posveta": "Vitomir Širola Pajo i braća Fran, Ivan i Joža Cetina",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "cetinje-spomenik-fudbalerima-i-sportskim-radnicima",
     "naselje": {
       "lat": 42.3896,
@@ -25529,6 +25474,7 @@
     "autor": "Nenad Krivić",
     "vrsta": "spomenik",
     "drzava": "Croatia",
+    "godina": "1971",
     "ocena": 2,
     "prednost": 196
   },
@@ -25745,8 +25691,10 @@
     "stanje": "ostecen",
     "vrsta": "groblje",
     "drzava": "Croatia",
+    "autor": "Filip Dobrošević",
+    "godina": "1959",
     "ocena": 0,
-    "prednost": 128
+    "prednost": 192
   },
   {
     "id": "ilovik-spomenik-palim-borcima-novj",
@@ -25778,20 +25726,6 @@
     "drzava": "Croatia",
     "ocena": 1,
     "prednost": 131
-  },
-  {
-    "id": "kirin-spomenik-zrtvama-fasistickog-terora",
-    "naselje": {
-      "lat": 45.4274,
-      "lng": 15.9015
-    },
-    "mesto": "Kirin",
-    "naziv": "Spomenik žrtvama fašističkog terora",
-    "godina": "1980",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "ocena": 1,
-    "prednost": 130
   },
   {
     "id": "krcko-brdo-spomenik-zrtvama-fasistickog-terora",
@@ -26305,26 +26239,6 @@
     "naselje": {
       "lat": 45.41033,
       "lng": 16.27116
-    },
-    "ocena": 1,
-    "prednost": 131
-  },
-  {
-    "id": "kostresa-spomenik-palim-borcima-i-civilnim-zrtvama",
-    "mesto": "Kostreši Šaški",
-    "naziv": "Spomenik palim borcima i civilnim žrtvama",
-    "nazivEn": "Monument to Fallen Fighters and Civilian Victims",
-    "opis": {
-      "sh": "Spomenik u sećanje na deset palih boraca i 24 civilne žrtve.",
-      "en": "A monument to ten fallen fighters and 24 civilian victims."
-    },
-    "godina": "1961",
-    "stanje": "ostecen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "naselje": {
-      "lat": 45.294201,
-      "lng": 16.639548
     },
     "ocena": 1,
     "prednost": 131
@@ -29768,7 +29682,7 @@
     "naziv": "Spomenik palim borcima",
     "vrsta": "spomenik",
     "drzava": "Croatia",
-    "autor": "Ante Ušljebrk",
+    "autor": "Ante Ušljebrka",
     "godina": "1955",
     "naselje": {
       "lat": 44.05148,
@@ -29943,20 +29857,6 @@
     "naselje": {
       "lat": 45.63019,
       "lng": 16.29064
-    },
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "srednje-prilisce-palim-borcima",
-    "mesto": "Srednje Prilišće",
-    "naziv": "Spomenik palim borcima",
-    "nazivEn": "Monument to Fallen Fighters",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "naselje": {
-      "lat": 45.46925,
-      "lng": 15.36073
     },
     "ocena": 1,
     "prednost": 130
@@ -30421,5 +30321,1937 @@
     },
     "ocena": 1,
     "prednost": 130
+  },
+  {
+    "id": "sisak-mosi-pijade",
+    "mesto": "Sisak",
+    "naziv": "Spomenik Moši Pijade",
+    "nazivEn": "Monument to Moša Pijade",
+    "godina": "1960",
+    "autor": "Antun Augustinčić",
+    "posveta": [
+      "Q453472"
+    ],
+    "vrsta": "statua",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.4851,
+      "lng": 16.3731
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "zvecevo-trifunu-karanovicu-karanu",
+    "mesto": "Zvečevo",
+    "naziv": "Spomenik Trifunu Karanoviću Karanu",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Nikola Kečanin",
+    "godina": "1950",
+    "naselje": {
+      "lat": 45.54503,
+      "lng": 17.5103
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "zvecevo-partizanskom-aerodromu",
+    "mesto": "Zvečevo",
+    "naziv": "Spomenik partizanskom aerodromu",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1974",
+    "naselje": {
+      "lat": 45.54249,
+      "lng": 17.51027
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "zrin-mjestu-prvog-srusenog-neprijateljskog-aviona",
+    "mesto": "Zrin",
+    "naziv": "Spomenik na mjestu prvog srušenog neprijateljskog aviona",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.1952,
+      "lng": 16.37027
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "zezevica-spomen-kosturnica-palih-boraca",
+    "mesto": "Žeževica",
+    "naziv": "Spomen-kosturnica palih boraca",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1954",
+    "naselje": {
+      "lat": 43.43263,
+      "lng": 16.95315
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "zagreb-mjestu-pogibije-j-kolumba-i-p-popovic-age",
+    "mesto": "Zagreb",
+    "polozaj": "Zelengaj",
+    "naziv": "Spomenik na mjestu pogibije J. Kolumba i P. Popović Age",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1949",
+    "naselje": {
+      "lat": 45.81888,
+      "lng": 15.96458
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "zagreb-palim-clanovima-sboticj",
+    "mesto": "Zagreb",
+    "polozaj": "Trg burze",
+    "naziv": "Palim članovima SBOTIČJ",
+    "vrsta": "reljef",
+    "drzava": "Croatia",
+    "autor": "Ivan Sabolić",
+    "godina": "1959",
+    "naselje": {
+      "lat": 45.81193,
+      "lng": 15.98437
+    },
+    "ocena": 1,
+    "prednost": 450
+  },
+  {
+    "id": "zagreb-palim-lijecnicima-i-bolnickom-osoblju",
+    "mesto": "Zagreb",
+    "polozaj": "Sveti Duh",
+    "naziv": "Palim liječnicima i bolničkom osoblju",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.81998,
+      "lng": 15.93882
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "zagreb-palim-studentima-profesorima-i-radnicima",
+    "mesto": "Zagreb",
+    "polozaj": "Šumarski fakultet",
+    "naziv": "Palim studentima, profesorima i radnicima Poljoprivredno-šumarskog fakulteta",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia",
+    "autor": "Ante Despot",
+    "godina": "1951",
+    "naselje": {
+      "lat": 45.82612,
+      "lng": 16.03078
+    },
+    "ocena": 0,
+    "prednost": 448
+  },
+  {
+    "id": "zagreb-mjestu-ubojstva-krste-ljubicica",
+    "mesto": "Zagreb",
+    "polozaj": "Runjaninova",
+    "naziv": "Spomenik na mjestu ubojstva Krste Ljubičića",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1948",
+    "naselje": {
+      "lat": 45.80467,
+      "lng": 15.96925
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "zabno-ivo-lasic-franjo-ogulinec-selja-i-ivo",
+    "mesto": "Žabno",
+    "naziv": "Ivo Lasić, Franjo Ogulinec Selja i Ivo Ogulinec",
+    "vrsta": "biste",
+    "drzava": "Croatia",
+    "autor": "Želimir Janeš",
+    "godina": "1980",
+    "naselje": {
+      "lat": 45.50349,
+      "lng": 16.34698
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "vrsine-mjestu-strijeljanja-11-mjestana-sela",
+    "mesto": "Vrsine",
+    "naziv": "Spomenik na mjestu strijeljanja 11 mještana sela",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Tonči Martinić",
+    "godina": "1975",
+    "naselje": {
+      "lat": 43.52809,
+      "lng": 16.14623
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "vrgorac-mirku-i-srecku-rakicu",
+    "mesto": "Vrgorac",
+    "naziv": "Spomenik Mirku i Srećku Rakiću",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1981",
+    "naselje": {
+      "lat": 43.2048,
+      "lng": 17.37227
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "vrebac-palim-borcima-i-civilnim-zrtvama-iz-vrebca",
+    "mesto": "Vrebac",
+    "naziv": "Spomenik palim borcima i civilnim žrtvama iz Vrebca, Zavođa i Pavlovca",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1955",
+    "naselje": {
+      "lat": 44.52764,
+      "lng": 15.50551
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "vinkovci-groblje-i-spomenik-palim-borcima-u",
+    "mesto": "Vinkovci",
+    "polozaj": "Groblje",
+    "naziv": "Groblje i spomenik palim borcima u borbama za oslobođenje grada",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1960",
+    "naselje": {
+      "lat": 45.29043,
+      "lng": 18.78868
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "vinkovci-borcima-tenkistima",
+    "mesto": "Vinkovci",
+    "naziv": "Spomenik borcima tenkistima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1969",
+    "naselje": {
+      "lat": 45.30278,
+      "lng": 18.8123
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "velika-gorica-spomen-kosturnica-palih-boraca",
+    "mesto": "Velika Gorica",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-kosturnica palih boraca",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1956",
+    "naselje": {
+      "lat": 45.72053,
+      "lng": 16.0595
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "velika-gorica-palim-borcima",
+    "mesto": "Velika Gorica",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Emil Bohutinsky",
+    "godina": "1951",
+    "naselje": {
+      "lat": 45.71541,
+      "lng": 16.06843
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "veli-iz-spomen-kosturnica-zrtava-fasistickog",
+    "mesto": "Veli Iž",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-kosturnica žrtava fašističkog terora",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1987",
+    "naselje": {
+      "lat": 44.05271,
+      "lng": 15.10658
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "velesevec-palim-borcima-i-zrtvama-fasistickog",
+    "mesto": "Veleševec",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1949",
+    "naselje": {
+      "lat": 45.65297,
+      "lng": 16.26282
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "varazdin-florijanu-bobicu",
+    "mesto": "Varaždin",
+    "polozaj": "Bivša tvornica Florijan Bobić",
+    "naziv": "Spomenik Florijanu Bobiću",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Pavle Vojković",
+    "godina": "1961",
+    "naselje": {
+      "lat": 46.30747,
+      "lng": 16.36365
+    },
+    "ocena": 2,
+    "prednost": 452
+  },
+  {
+    "id": "trogir-spomen-grobnica-zrtvama-fasistickog-terora",
+    "mesto": "Trogir",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-grobnica žrtvama fašističkog terora",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "autor": "Ivan Marinović",
+    "naselje": {
+      "lat": 43.5235,
+      "lng": 16.25798
+    },
+    "ocena": 0,
+    "prednost": 448
+  },
+  {
+    "id": "trogir-spomen-kosturnica-palim-borcima",
+    "mesto": "Trogir",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-kosturnica palim borcima",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "autor": "Filip Dobrošević",
+    "godina": "1956",
+    "naselje": {
+      "lat": 43.52322,
+      "lng": 16.25781
+    },
+    "ocena": 0,
+    "prednost": 448
+  },
+  {
+    "id": "trogir-spomen-kosturnica-palim-borcima-bataljona",
+    "mesto": "Trogir",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-kosturnica palim borcima bataljona VII Kosovske brigade",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1981",
+    "naselje": {
+      "lat": 43.52334,
+      "lng": 16.25833
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "tomica-cast-konferencije-partijske-organizacije",
+    "mesto": "Tomica",
+    "naziv": "Spomenik u čast konferencije partijske organizacije",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.20769,
+      "lng": 18.04944
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "tkon-pomorskoj-partizanskoj-vezi",
+    "mesto": "Tkon",
+    "naziv": "Spomenik pomorskoj partizanskoj vezi",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1980",
+    "naselje": {
+      "lat": 43.92179,
+      "lng": 15.41935
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "sveticko-hrasce-spomen-grobnica-palim-istarskim",
+    "mesto": "Svetičko Hrašće",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-grobnica palim istarskim partizanima",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.56905,
+      "lng": 15.43385
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "sunja-zrtvama-fasistickog-terora",
+    "mesto": "Sunja",
+    "naziv": "Spomenik žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1961",
+    "naselje": {
+      "lat": 45.37515,
+      "lng": 16.57073
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "ston-prvoborcu-baldu-mekisicu",
+    "mesto": "Ston",
+    "naziv": "Spomenik prvoborcu Baldu Mekišiću",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Ante Jović",
+    "naselje": {
+      "lat": 42.83793,
+      "lng": 17.69617
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "srimska-lokva-spomen-kosturnica-palih-boraca",
+    "mesto": "Srimska Lokva",
+    "naziv": "Spomen-kosturnica palih boraca",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 43.75953,
+      "lng": 15.82457
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "srijemske-laze-spomen-kosturnica-palim-borcima",
+    "mesto": "Srijemske Laze",
+    "naziv": "Spomen-kosturnica palim borcima izviđačke čete V. krajiške divizije",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1968",
+    "naselje": {
+      "lat": 45.23,
+      "lng": 18.93102
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "srijane-posvecen-titu",
+    "mesto": "Srijane",
+    "naziv": "Spomen-park posvećen Titu",
+    "vrsta": "spomen-park",
+    "drzava": "Croatia",
+    "autor": "Krunoslav Buljević",
+    "godina": "1982",
+    "naselje": {
+      "lat": 43.5296,
+      "lng": 16.74384
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "srednje-selo-palim-borcima-i-zrtvama-fasizma",
+    "mesto": "Srednje Selo",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1970",
+    "naselje": {
+      "lat": 43.39807,
+      "lng": 16.27572
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "sovlje-partizanskoj-vezi-sa-otocima",
+    "mesto": "Sovlje",
+    "naziv": "Spomenik partizanskoj vezi sa otocima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1962",
+    "naselje": {
+      "lat": 43.77714,
+      "lng": 15.72513
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "soljani-spomen-kosturnica-palih-partizana",
+    "mesto": "Soljani",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-kosturnica palih partizana",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "autor": "Stjepan Brlošić",
+    "naselje": {
+      "lat": 44.95298,
+      "lng": 18.96271
+    },
+    "ocena": 0,
+    "prednost": 448
+  },
+  {
+    "id": "slavonski-brod-palim-zeljeznicarima",
+    "mesto": "Slavonski Brod",
+    "polozaj": "Željeznička stanica",
+    "naziv": "Spomenik palim željezničarima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1950",
+    "naselje": {
+      "lat": 45.16346,
+      "lng": 18.00878
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "slavonski-brod-mjestu-ustaskog-zatvora-metalac",
+    "mesto": "Slavonski Brod",
+    "polozaj": "Trg žrtava fašističkog terora",
+    "naziv": "Spomen-obilježje na mjestu ustaškog zatvora „Metalac“",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Dušan Džamonja",
+    "godina": "1981",
+    "naselje": {
+      "lat": 45.1528,
+      "lng": 18.01797
+    },
+    "ocena": 2,
+    "prednost": 452
+  },
+  {
+    "id": "skradin-strijeljanim-borcima",
+    "mesto": "Skradin",
+    "naziv": "Spomenik strijeljanim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1951",
+    "naselje": {
+      "lat": 43.83947,
+      "lng": 15.93346
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "sisak-palim-borcima",
+    "mesto": "Sisak",
+    "polozaj": "Tromeđa",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1948",
+    "naselje": {
+      "lat": 45.49476,
+      "lng": 16.35471
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "sisak-palim-clanovima-nk-segesta",
+    "mesto": "Sisak",
+    "polozaj": "Stadion",
+    "naziv": "Spomenik palim članovima NK „Segesta“",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1966",
+    "naselje": {
+      "lat": 45.47965,
+      "lng": 16.37726
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "sisak-groblje-savskih-zrtava",
+    "mesto": "Sisak",
+    "polozaj": "Groblje",
+    "naziv": "Groblje savskih žrtava",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "autor": "Želimir Janeš",
+    "godina": "1956",
+    "naselje": {
+      "lat": 45.46964,
+      "lng": 16.37753
+    },
+    "ocena": 0,
+    "prednost": 448
+  },
+  {
+    "id": "sisak-zrtvama-fasistickog-terora",
+    "mesto": "Sisak",
+    "polozaj": "Groblje Viktorovac",
+    "naziv": "Spomenik žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1957",
+    "naselje": {
+      "lat": 45.47027,
+      "lng": 16.37671
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "sisak-palim-zeljeznicarima",
+    "mesto": "Sisak",
+    "polozaj": "Željeznička stanica",
+    "naziv": "Spomenik palim željezničarima",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Kiril Halačev",
+    "godina": "1952",
+    "naselje": {
+      "lat": 45.49205,
+      "lng": 16.37221
+    },
+    "ocena": 2,
+    "prednost": 452
+  },
+  {
+    "id": "sisak-aleja-narodnih-heroja",
+    "mesto": "Sisak",
+    "naziv": "Aleja narodnih heroja",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Želimir Janeš",
+    "godina": "1961",
+    "naselje": {
+      "lat": 45.47121,
+      "lng": 16.37012
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "seget-gornji-palim-borcima-i-zrtvama-fasistickog",
+    "mesto": "Seget Gornji",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Ante Ušljebrka",
+    "godina": "1960",
+    "naselje": {
+      "lat": 43.54087,
+      "lng": 16.2098
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "rujevac-prvoj-partizanskoj-gimnaziji-na",
+    "mesto": "Rujevac",
+    "naziv": "Spomenik prvoj partizanskoj gimnaziji na oslobođenom teritoriju",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.13058,
+      "lng": 16.2654
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "rijeka-palim-radnicima-brodogradilista-treci-maj",
+    "mesto": "Rijeka",
+    "polozaj": "Treći maj",
+    "naziv": "Spomenik palim radnicima brodogradilišta „Treći maj“",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1955",
+    "naselje": {
+      "lat": 45.339,
+      "lng": 14.38839
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "rijeka-mjestu-titova-govora",
+    "mesto": "Rijeka",
+    "polozaj": "Rječina",
+    "naziv": "Spomenik na mjestu Titova govora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1956",
+    "naselje": {
+      "lat": 45.32736,
+      "lng": 14.44819
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "rijeka-eugenu-culinovicu",
+    "mesto": "Rijeka",
+    "polozaj": "Park Eugena Čulinovića",
+    "naziv": "Spomenik Eugenu Čulinoviću",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1983",
+    "naselje": {
+      "lat": 45.33035,
+      "lng": 14.43674
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "recica-spomen-grobnica-palim-borcima-10-krajiske",
+    "mesto": "Rečica",
+    "naziv": "Spomen-grobnica palim borcima 10. krajiške divizije i sela Rečica",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.50803,
+      "lng": 15.663
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "raskrizje-spomen-groblje-palih-boraca-i-zrtava",
+    "mesto": "Raskrižje",
+    "naziv": "Spomen-groblje palih boraca i žrtava fašističkog terora",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1949",
+    "naselje": {
+      "lat": 43.7102,
+      "lng": 15.92178
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "rakov-potok-palim-borcima",
+    "mesto": "Rakov Potok",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1961",
+    "naselje": {
+      "lat": 45.73895,
+      "lng": 15.79802
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "punat-partizanskoj-vezi-s-dalmacijom",
+    "mesto": "Punat",
+    "polozaj": "Uvala Konobe",
+    "naziv": "Spomenik partizanskoj vezi s Dalmacijom",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1952",
+    "naselje": {
+      "lat": 44.98888,
+      "lng": 14.62587
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "pula-palim-borcima",
+    "mesto": "Pula",
+    "polozaj": "Veli Vrh",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Šime Vidulin",
+    "godina": "1963",
+    "naselje": {
+      "lat": 44.89007,
+      "lng": 13.84827
+    },
+    "ocena": 2,
+    "prednost": 452
+  },
+  {
+    "id": "pula-zrtvama-fasistickog-terora",
+    "mesto": "Pula",
+    "polozaj": "Veli Vrh",
+    "naziv": "Spomenik žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1946",
+    "naselje": {
+      "lat": 44.89193,
+      "lng": 13.84593
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "pula-mornaru-borcu",
+    "mesto": "Pula",
+    "polozaj": "Park Marije Valerije",
+    "naziv": "Spomenik mornaru borcu",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Pavao Perić",
+    "godina": "1953",
+    "naselje": {
+      "lat": 44.87368,
+      "lng": 13.84904
+    },
+    "ocena": 2,
+    "prednost": 452
+  },
+  {
+    "id": "pula-spomen-grobnica-neznanih-boraca",
+    "mesto": "Pula",
+    "polozaj": "Mornaričko groblje",
+    "naziv": "Spomen-grobnica neznanih boraca",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1957",
+    "naselje": {
+      "lat": 44.86067,
+      "lng": 13.82831
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "pula-palim-radnicima-elektroistre",
+    "mesto": "Pula",
+    "polozaj": "Elektroistra",
+    "naziv": "Spomenik palim radnicima „Elektroistre“",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1961",
+    "naselje": {
+      "lat": 44.86484,
+      "lng": 13.84919
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "pula-palim-radnicima-bolnice",
+    "mesto": "Pula",
+    "polozaj": "Bolnica",
+    "naziv": "Spomenik palim radnicima bolnice",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1951",
+    "naselje": {
+      "lat": 44.86678,
+      "lng": 13.8554
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "pokupsko-palim-borcima",
+    "mesto": "Pokupsko",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Ante Jakić",
+    "godina": "1965",
+    "naselje": {
+      "lat": 45.48583,
+      "lng": 15.99165
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "podstrana-strijeljanim-borcima",
+    "mesto": "Podstrana",
+    "naziv": "Spomenik strijeljanim borcima",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Filip Dobrošević",
+    "godina": "1973",
+    "naselje": {
+      "lat": 43.4883,
+      "lng": 16.54976
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "slatina-palim-borcima-i-zrtvama-fasizma",
+    "mesto": "Slatina",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1956",
+    "naselje": {
+      "lat": 45.70157,
+      "lng": 17.70316
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "pijavicino-zrtvama-fasistickog-terora",
+    "mesto": "Pijavičino",
+    "naziv": "Spomenik žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1946",
+    "naselje": {
+      "lat": 42.94034,
+      "lng": 17.36986
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "pazin-palim-borcima",
+    "mesto": "Pazin",
+    "polozaj": "Željeznička stanica",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1955",
+    "naselje": {
+      "lat": 45.23994,
+      "lng": 13.9459
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "paucje-spomen-groblje-450-boraca-nor-a",
+    "mesto": "Paučje",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-groblje 450 boraca NOR-a",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1957",
+    "naselje": {
+      "lat": 45.35617,
+      "lng": 18.13787
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "pakrac-rade-knezevic-tihi",
+    "mesto": "Pakrac",
+    "naziv": "Rade Knežević Tihi",
+    "vrsta": "bista",
+    "drzava": "Croatia",
+    "godina": "1989",
+    "naselje": {
+      "lat": 45.43998,
+      "lng": 17.19299
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "otocac-palim-borcima-i-zrtvama-fasizma",
+    "mesto": "Otočac",
+    "polozaj": "Park",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Petar Kos",
+    "godina": "1955",
+    "naselje": {
+      "lat": 44.86882,
+      "lng": 15.23588
+    },
+    "ocena": 2,
+    "prednost": 452
+  },
+  {
+    "id": "osijek-radnicima-secerane-zrtvama-fasistickog",
+    "mesto": "Osijek",
+    "polozaj": "Tvornica šećera",
+    "naziv": "Spomenik radnicima Šećerane, žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1945",
+    "naselje": {
+      "lat": 45.55039,
+      "lng": 18.723
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "osijek-zrtvama-fasistickog-terora",
+    "mesto": "Osijek",
+    "polozaj": "OLT",
+    "naziv": "Žrtvama fašističkog terora",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia",
+    "godina": "1946",
+    "naselje": {
+      "lat": 45.55555,
+      "lng": 18.70441
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "rijeka-orehovica-palim-borcima-i-zrtvama-fasizma",
+    "mesto": "Rijeka (Orehovica)",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1954",
+    "naselje": {
+      "lat": 45.33858,
+      "lng": 14.46803
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "orahovica-robert-domany",
+    "mesto": "Orahovica",
+    "polozaj": "Kupalište",
+    "naziv": "Robert Domany",
+    "vrsta": "bista",
+    "drzava": "Croatia",
+    "autor": "Vjekoslav Rukljač",
+    "godina": "1959",
+    "naselje": {
+      "lat": 45.5193,
+      "lng": 17.86063
+    },
+    "ocena": 1,
+    "prednost": 450
+  },
+  {
+    "id": "olib-vladi-bagatu",
+    "mesto": "Olib",
+    "naziv": "Vladi Bagatu",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia",
+    "godina": "1954",
+    "naselje": {
+      "lat": 44.38018,
+      "lng": 14.77557
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "okucani-radnicima-strajkacima-i-palim-borcima-nob",
+    "mesto": "Okučani",
+    "polozaj": "Pilana",
+    "naziv": "Spomenik radnicima štrajkačima i palim borcima NOB",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1959",
+    "naselje": {
+      "lat": 45.25534,
+      "lng": 17.21231
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "ocestovo-palim-borcima-i-zrtvama-fasizma",
+    "mesto": "Oćestovo",
+    "polozaj": "Centar",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 44.0583,
+      "lng": 16.12563
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "novo-pracno-palim-borcima-i-zrtvama-fasistickog",
+    "mesto": "Novo Pračno",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1960",
+    "naselje": {
+      "lat": 45.43729,
+      "lng": 16.37114
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "novi-jankovci-palim-borcima-i-zrtvama-fasistickog",
+    "mesto": "Novi Jankovci",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1956",
+    "naselje": {
+      "lat": 45.24504,
+      "lng": 18.90369
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "morozola-mjestu-partizanske-stanice-br-16",
+    "mesto": "Morozola",
+    "naziv": "Spomenik na mjestu partizanske stanice br. 16",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Šime Vidulin",
+    "godina": "1987",
+    "naselje": {
+      "lat": 45.13852,
+      "lng": 13.80589
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "mlaka-logorasicama-zenskog-radnog-logora-mlaka",
+    "mesto": "Mlaka",
+    "naziv": "Spomenik logorašicama ženskog radnog logora Mlaka",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1970",
+    "naselje": {
+      "lat": 45.23662,
+      "lng": 17.02234
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "milna-palim-borcima",
+    "mesto": "Milna",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1951",
+    "naselje": {
+      "lat": 43.32865,
+      "lng": 16.44861
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "marinovic-brdo-palim-borcima-i-zrtvama-fasistickog",
+    "mesto": "Marinović Brdo",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1981",
+    "naselje": {
+      "lat": 45.42312,
+      "lng": 18.03985
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "marina-palim-borcima-i-zrtvama-fasistickog-terora",
+    "mesto": "Marina",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1980",
+    "naselje": {
+      "lat": 43.51275,
+      "lng": 16.11043
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "mali-iz-palim-borcima",
+    "mesto": "Mali Iž",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Velibor Mačukatin",
+    "godina": "1949",
+    "naselje": {
+      "lat": 44.02837,
+      "lng": 15.13843
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "mala-mlaka-palim-borcima",
+    "mesto": "Mala Mlaka",
+    "naziv": "Palim borcima",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia",
+    "godina": "1960",
+    "naselje": {
+      "lat": 45.72881,
+      "lng": 15.97705
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "lipik-spomen-grobnica-palim-borcima-makedonskih",
+    "mesto": "Lipik",
+    "naziv": "Spomen-grobnica palim borcima makedonskih jedinica",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.42157,
+      "lng": 17.16355
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "lestakovec-narodnom-heroju-stjepanu-bubanicu",
+    "mesto": "Leštakovec",
+    "naziv": "Spomenik narodnom heroju Stjepanu Bubaniću Elektriki",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 46.25362,
+      "lng": 16.44657
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "kuna-peljeska-palim-borcima-i-zrtvama-fasistickog",
+    "mesto": "Kuna Pelješka",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Mate Čvrljak",
+    "godina": "1959",
+    "naselje": {
+      "lat": 42.96399,
+      "lng": 17.34483
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "kuje-liznjan-partizanskoj-mornarickoj-jedinici",
+    "mesto": "Kuje (Ližnjan)",
+    "naziv": "Spomenik partizanskoj mornaričkoj jedinici NOVJ",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1984",
+    "naselje": {
+      "lat": 44.8175,
+      "lng": 13.9759
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "kruge-partizanskoj-diverziji-i-preuzimanju-prve",
+    "mesto": "Kruge",
+    "naziv": "Spomenik partizanskoj diverziji i preuzimanju prve haubice",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1954",
+    "naselje": {
+      "lat": 44.63562,
+      "lng": 15.9441
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "krk-borcima-palim-za-oslobodjenje-krka",
+    "mesto": "Krk",
+    "polozaj": "Groblje",
+    "naziv": "Spomenik borcima palim za oslobođenje Krka",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1946",
+    "naselje": {
+      "lat": 45.0282,
+      "lng": 14.57202
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "korcula-palim-borcima",
+    "mesto": "Korčula",
+    "naziv": "Palim borcima",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia",
+    "autor": "Ivan Mirković",
+    "godina": "1947",
+    "naselje": {
+      "lat": 42.96092,
+      "lng": 17.13575
+    },
+    "ocena": 0,
+    "prednost": 192
+  },
+  {
+    "id": "knin-bosko-zunic-bozo-bilic-marjan-gojko-bjedov",
+    "mesto": "Knin",
+    "polozaj": "Park heroja",
+    "naziv": "Boško Žunić, Božo Bilić Marjan, Gojko Bjedov, Krsto Ljubičić i Stevo Opačić",
+    "vrsta": "biste",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 44.04066,
+      "lng": 16.19656
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "kastav-bani-palim-borcima",
+    "mesto": "Kastav (Bani)",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1954",
+    "naselje": {
+      "lat": 45.37669,
+      "lng": 14.36157
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "kali-palim-borcima-i-zrtvama-fasizma",
+    "mesto": "Kali",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Franc Anakej",
+    "godina": "1951",
+    "naselje": {
+      "lat": 44.06424,
+      "lng": 15.2048
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "ivanec-bistranski-palim-borcima",
+    "mesto": "Ivanec Bistranski",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1955",
+    "naselje": {
+      "lat": 45.85485,
+      "lng": 15.83544
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "ilok-zenama-zrtvama-fasistickog-terora",
+    "mesto": "Ilok",
+    "naziv": "Spomenik ženama žrtvama fašističkog terora",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Milan Hinić",
+    "godina": "1974",
+    "naselje": {
+      "lat": 45.22381,
+      "lng": 19.36855
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "gunja-spomen-kosturnica-zrtava-fasistickog-terora",
+    "mesto": "Gunja",
+    "polozaj": "Šuma Radiševo",
+    "naziv": "Spomen-kosturnica žrtava fašističkog terora",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1961",
+    "naselje": {
+      "lat": 44.91661,
+      "lng": 18.85116
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "gradac-nasicki-palim-borcima",
+    "mesto": "Gradac Našički",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1955",
+    "naselje": {
+      "lat": 45.43777,
+      "lng": 18.03607
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "gornji-dragicevci-palim-borcima",
+    "mesto": "Gornji Dragičevci",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1960",
+    "naselje": {
+      "lat": 45.79613,
+      "lng": 16.56192
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "gornje-dubrave-palim-borcima",
+    "mesto": "Gornje Dubrave",
+    "polozaj": "Željeznička stanica",
+    "naziv": "Spomenik palim borcima",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.27917,
+      "lng": 15.30721
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "gornja-selnica-mjestu-formiranja-i-zagorske",
+    "mesto": "Gornja Selnica",
+    "naziv": "Spomenik na mjestu formiranja I. zagorske brigade",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1951",
+    "naselje": {
+      "lat": 46.15069,
+      "lng": 16.13742
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "gornja-cemernica-palim-borcima-i-zrtvama",
+    "mesto": "Gornja Čemernica",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Vitomir Brujić",
+    "naselje": {
+      "lat": 45.35106,
+      "lng": 15.90273
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "gojlo-narodnom-heroju-ivici-bujicu",
+    "mesto": "Gojlo",
+    "naziv": "Spomenik narodnom heroju Ivici Bujiću",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.48657,
+      "lng": 16.85077
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "globocec-ludbreski-spomen-dom-antun-blazic-simun",
+    "mesto": "Globočec Ludbreški",
+    "naziv": "Spomen-dom „Antun Blažić Šimun“",
+    "vrsta": "spomen-kuca",
+    "drzava": "Croatia",
+    "godina": "1980",
+    "naselje": {
+      "lat": 46.2365,
+      "lng": 16.64575
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "garesnica-carev-jarak-mjestu-odrzavanja-sastanka",
+    "mesto": "Garešnica (Carev Jarak)",
+    "naziv": "Spomenik na mjestu održavanja sastanka KK KPJ Garešnica",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1959",
+    "naselje": {
+      "lat": 45.58157,
+      "lng": 16.96016
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "garesnica-palim-borcima-i-zrtvama-fasistickog",
+    "mesto": "Garešnica",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Grga Antunac",
+    "godina": "1948",
+    "naselje": {
+      "lat": 45.57703,
+      "lng": 16.94143
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "garesnica-spomen-dom-zdravlja-sa-freskama",
+    "mesto": "Garešnica",
+    "naziv": "Spomen-dom zdravlja sa freskama",
+    "vrsta": "spomen-kuca",
+    "drzava": "Croatia",
+    "godina": "1948",
+    "naselje": {
+      "lat": 45.57714,
+      "lng": 16.94171
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "djurdjanci-djurdjenacki-lug-spomen-bajta",
+    "mesto": "Đurđanci (Đurđenački Lug)",
+    "naziv": "Spomen-bajta",
+    "vrsta": "spomen-kuca",
+    "drzava": "Croatia",
+    "godina": "1981",
+    "naselje": {
+      "lat": 45.28892,
+      "lng": 18.51569
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "dubrovnik-nikola-masanovic",
+    "mesto": "Dubrovnik",
+    "polozaj": "TUP „Nikola Mašanović“",
+    "naziv": "Nikola Mašanović",
+    "vrsta": "bista",
+    "drzava": "Croatia",
+    "autor": "Ivo Jašić",
+    "naselje": {
+      "lat": 42.6593,
+      "lng": 18.08737
+    },
+    "ocena": 1,
+    "prednost": 450
+  },
+  {
+    "id": "drvenik-mali-prometnoj-vezi-izmedju-kopna-i-visa",
+    "mesto": "Drvenik Mali",
+    "naziv": "Spomenik prometnoj vezi između kopna i Visa",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1959",
+    "naselje": {
+      "lat": 43.44106,
+      "lng": 16.08514
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "drvenik-selo-spomen-kosturnica-palim-borcima",
+    "mesto": "Drvenik (Selo)",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-kosturnica palim borcima",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 43.16225,
+      "lng": 17.25407
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "drnis-skupna-spomen-grobnica-osam-prvoboraca",
+    "mesto": "Drniš",
+    "naziv": "Skupna spomen-grobnica osam prvoboraca",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 43.86028,
+      "lng": 16.15586
+    },
+    "ocena": 0,
+    "prednost": 128
+  },
+  {
+    "id": "dramalj-mjestu-sastanka",
+    "mesto": "Dramalj",
+    "polozaj": "Sopaljska",
+    "naziv": "Spomenik na mjestu sastanka",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1954",
+    "naselje": {
+      "lat": 45.18432,
+      "lng": 14.68986
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "donji-kraljevec-palim-borcima-i-zrtvama",
+    "mesto": "Donji Kraljevec",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1949",
+    "naselje": {
+      "lat": 46.36515,
+      "lng": 16.64607
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "donja-bacuga-palim-borcima-i-zrtvama-fasizma",
+    "mesto": "Donja Bačuga",
+    "naziv": "Spomenik palim borcima i žrtvama fašizma",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.35118,
+      "lng": 16.25035
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "djelekovec-mihovil-pavlek-miskina",
+    "mesto": "Đelekovec",
+    "naziv": "Mihovil Pavlek Miškina",
+    "vrsta": "bista",
+    "drzava": "Croatia",
+    "autor": "Stipe Sikirica",
+    "godina": "1968",
+    "naselje": {
+      "lat": 46.24928,
+      "lng": 16.86442
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "budacka-rijeka-mili-basari-i-palim-borcima",
+    "mesto": "Budačka Rijeka",
+    "naziv": "Mili Basari i palim borcima",
+    "vrsta": "spomen-cesma",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.29074,
+      "lng": 15.63691
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "bucje-spomen-skola-xii-proleterske-udarne-brigade",
+    "mesto": "Bučje",
+    "naziv": "Spomen-škola XII. proleterske udarne brigade",
+    "vrsta": "spomen-kuca",
+    "drzava": "Croatia",
+    "autor": "Stevan Luketić",
+    "godina": "1966",
+    "naselje": {
+      "lat": 45.46727,
+      "lng": 17.40001
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "brodski-stupnik-palim-borcima-i-zrtvama",
+    "mesto": "Brodski Stupnik",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1975",
+    "naselje": {
+      "lat": 45.16797,
+      "lng": 17.7999
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "borovo-palim-clanovima-nk-sloga",
+    "mesto": "Borovo",
+    "naziv": "Spomenik palim članovima NK „Sloga“",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "V. Kulić",
+    "godina": "1976",
+    "naselje": {
+      "lat": 45.40458,
+      "lng": 18.98051
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "bobota-palim-borcima-i-zrtvama-fasistickog-terora",
+    "mesto": "Bobota",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora sa bistom Bogoljuba Vukajlovića Lale",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.42167,
+      "lng": 18.85713
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "blato-spomen-kosturnica-boraca-i-zrtava-fasizma",
+    "mesto": "Blato",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-kosturnica boraca i žrtava fašizma",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 42.94448,
+      "lng": 16.79693
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "begovaca-spomen-kompleks-partizanskog-logorista",
+    "mesto": "Begovača",
+    "naziv": "Spomen-kompleks partizanskog logorišta",
+    "vrsta": "spomen-park",
+    "drzava": "Croatia",
+    "godina": "1956",
+    "naselje": {
+      "lat": 45.41122,
+      "lng": 17.31136
+    },
+    "ocena": 2,
+    "prednost": 132
+  },
+  {
+    "id": "bapska-palim-borcima-4-proleterske-crnogorske",
+    "mesto": "Bapska",
+    "naziv": "Spomenik palim borcima 4. proleterske crnogorske brigade",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1976",
+    "naselje": {
+      "lat": 45.19565,
+      "lng": 19.26275
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "bakar-spomen-kosturnica-zrtvama-sa-parobroda",
+    "mesto": "Bakar",
+    "polozaj": "Groblje",
+    "naziv": "Spomen-kosturnica žrtvama sa parobroda „Ljubljana“",
+    "vrsta": "groblje",
+    "drzava": "Croatia",
+    "godina": "1957",
+    "naselje": {
+      "lat": 45.3082,
+      "lng": 14.5391
+    },
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "ajduk-ivanu-ajduku",
+    "mesto": "Ajduk",
+    "naziv": "Spomenik Ivanu Ajduku",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 43.23928,
+      "lng": 17.25229
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "klostar-vojakovacki-konferenciji-ok-kp-cazma",
+    "mesto": "Kloštar Vojakovački",
+    "naziv": "Spomenik konferenciji OK KP Čazma",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1981",
+    "naselje": {
+      "lat": 46.04297,
+      "lng": 16.62437
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "prvic-luka-borcima-2-cete-ii-bataljona-vi",
+    "mesto": "Prvić Luka",
+    "naziv": "Spomenik borcima 2. čete II. bataljona VI. dalmatinske brigade",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "godina": "1962",
+    "naselje": {
+      "lat": 43.72383,
+      "lng": 15.80041
+    },
+    "ocena": 1,
+    "prednost": 130
+  },
+  {
+    "id": "kastel-sucurac-ustanak-naroda",
+    "mesto": "Kaštel Sućurac",
+    "naziv": "Ustanak naroda",
+    "vrsta": "reljef",
+    "drzava": "Croatia",
+    "autor": "Pero Ružić",
+    "godina": "1956",
+    "naselje": {
+      "lat": 43.54676,
+      "lng": 16.42656
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "svinica-palim-borcima-i-zrtvama-fasistickog-terora",
+    "mesto": "Svinica",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "autor": "Stanislav Mišić",
+    "godina": "1971",
+    "naselje": {
+      "lat": 45.3058,
+      "lng": 16.49514
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "osojnica-ruj-borcima-ozrenskog-partizanskog-odreda",
+    "naselje": {
+      "lat": 44.64181,
+      "lng": 18.11897
+    },
+    "mesto": "Osojnica (Ruj)",
+    "polozaj": "Brdo Ruj, između Osojnice i Paklenice",
+    "naziv": "Spomen-obilježje borcima Ozrenskog partizanskog odreda",
+    "nazivEn": "Memorial to the Fighters of the Ozren Partisan Detachment",
+    "opis": {
+      "sh": "Posvećeno palim borcima Ozrenskog odreda, koji su Ruj branili početkom decembra 1941.",
+      "en": "Dedicated to the fallen of the Ozren Detachment, which defended Ruj hill in early December 1941."
+    },
+    "godina": "1951",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
+    "ocena": 1,
+    "prednost": 387
+  },
+  {
+    "id": "trbuk-bajica-brdo-bici-na-bajica-brdu",
+    "naselje": {
+      "lat": 44.65035,
+      "lng": 18.08989
+    },
+    "mesto": "Trbuk (Bajića brdo)",
+    "polozaj": "Bajića brdo, istočno od Trbuka",
+    "naziv": "Spomen-obilježje bici na Bajića brdu",
+    "nazivEn": "Memorial to the Battle of Bajića Brdo",
+    "opis": {
+      "sh": "Početkom decembra 1941. Ozrenski odred je ovdje odbijao napade njemačke i ustaške vojske.",
+      "en": "In early December 1941 the Ozren Detachment repelled attacks by German and Ustasha forces here."
+    },
+    "godina": "1951",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
+    "ocena": 1,
+    "prednost": 387
+  },
+  {
+    "id": "sveti-filip-i-jakov-vjeki-mikasu",
+    "naselje": {
+      "lat": 43.9613,
+      "lng": 15.4287
+    },
+    "mesto": "Sveti Filip i Jakov",
+    "polozaj": "Rodna kuća u centru mjesta",
+    "naziv": "Vjeki Mikasu",
+    "nazivEn": "To Vjeko Mikas",
+    "opis": {
+      "sh": "Prvi borac i organizator ustanka u mjestu, rođen 1906. u ovoj kući. Talijanski fašisti su ga mučili i strijeljali 13. ožujka 1943.",
+      "en": "The first fighter and organiser of the uprising in the town, born in this house in 1906. Italian Fascists tortured and shot him on 13 March 1943."
+    },
+    "godina": "1961",
+    "posveta": "Vjeko Mikas",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia",
+    "ocena": 0,
+    "prednost": 385
   }
 ]

@@ -4860,5 +4860,383 @@
       "aplikacija": "Prikaz u pregledaču nije potvrđen; isti prethodni pad CDP veze nije ponavljan bez novog razloga.",
       "testovi": "Nisu pokretani prema korisnikovoj pauzi."
     }
+  },
+  "scribble-maps-spomenik-database-2026-12-30": {
+    "datum": "2026-12-30",
+    "izvor": "https://www.scribblemaps.com/maps/view/Spomenik-Database-Yugoslav-WWII-Abstract-Monument-Locations/hiE8SCaBzP",
+    "lokalniIzvoz": "smjsonLocal.json",
+    "rezultat": {
+      "markeri": 891,
+      "ostaliGeometrijskiElementi": 19,
+      "blizuMapeDo10m": 757,
+      "blizuMapeDo100m": 805,
+      "blizuMapeIliArhiveDo100m": 815,
+      "noviNaMapi": 6,
+      "noviUArhivi": 1,
+      "dopunjeniPostojeci": 10,
+      "predmetiDopunskeProvere": 10
+    },
+    "metod": "Svaka tačka iz izvoza upoređena je sa koordinatama cele mape i arhive, a razlikovani predmeti provereni su i po nazivu, mestu i posveti u mapi, spisku bez lokacije i arhivi. Brojevi udaljenosti mere geografsko poklapanje. U istom parku ili naselju mogu postojati odvojena obeležja, a isti predmet može imati različite tačke.",
+    "zapisi": [
+      {
+        "mesto": "Morovićka šuma",
+        "naziv": "Spomen-obeležje Domu skela",
+        "ishod": "upisano na mapu",
+        "dokaz": "Prostorni plan i Arhiv Vojvodine potvrđuju obeležje prelaska partizana iz Srema u Bosnu. Naši spomenici u Moroviću su drugi objekti.",
+        "dopunskiIzvori": [
+          "https://sid.rs/wp-content/uploads/2025/11/%D0%91%D1%80%D0%BE%D1%98-9-%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B3-1-%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D1%80%D0%BD%D0%B8-%D0%BF%D0%BB%D0%B0%D0%BD-%D0%BE%D0%BF%D1%88%D1%82%D0%B8%D0%BD%D0%B5-%D0%A8%D0%B8%D0%B4.pdf#page=88",
+          "https://arhivvojvodine.org.rs/wp-content/uploads/2024/03/Arheon-br5-2023.pdf#page=324"
+        ],
+        "markerIzvora": "sm7bff48da",
+        "tackaIzvoza": {
+          "lat": 44.9272282,
+          "lng": 19.1909516
+        },
+        "nasId": "morovic-morovicka-suma-domu-skela",
+        "upis": "Luk između dva manja objekta na fotografiji iz izvoza odgovara terenskom snimku Arhiva Vojvodine i rasporedu vidljivom na satelitskom snimku."
+      },
+      {
+        "mesto": "Kočevje",
+        "naziv": "Šeškov dom",
+        "ishod": "upisano na mapu",
+        "dokaz": "Pokrajinski muzej Kočevje potvrđuje zgradu i zasjedanje zbora odposlanaca slovenačkog naroda u oktobru 1943.",
+        "dopunskiIzvori": [
+          "https://pmk-kocevje.si/lokacije/seskov-dom"
+        ],
+        "markerIzvora": "sma0231d8a",
+        "tackaIzvoza": {
+          "lat": 45.6369439,
+          "lng": 14.8655638
+        },
+        "nasId": "kocevje-seskov-dom",
+        "upis": "Prešernova ulica 11 prema muzeju. Tačka iz izvoza je na istoj zgradi kao oznaka nacionalne turističke organizacije."
+      },
+      {
+        "mesto": "Mislinja",
+        "naziv": "Spomenik NOB iz 1978.",
+        "ishod": "upisano na mapu",
+        "dokaz": "Koroški pokrajinski muzej potvrđuje samostalan spomenik. Naša obližnja ploča Radu Iršiču je drugo obeležje.",
+        "dopunskiIzvori": [
+          "https://www.kpm.si/wp-content/uploads/2021/03/spomeniki-in-kulturna-dediscina-v-obcini-mislinja.pdf#page=69"
+        ],
+        "markerIzvora": "smb4ef15ac",
+        "tackaIzvoza": {
+          "lat": 46.4424384,
+          "lng": 15.1939613
+        },
+        "nasId": "mislinja-nob",
+        "upis": "Muzejski katalog daje tačku pred Mercatorom i razlaže autorstvo projekta, likovne izvedbe i teksta. U izvozu nije upisan projektant."
+      },
+      {
+        "mesto": "Poznanovec",
+        "naziv": "Dom boraca NOB",
+        "ishod": "upisano na mapu",
+        "dokaz": "Muzej antifašističke borbe potvrđuje otvaranje Doma 1966. Obližnji spomenik palih boraca u Lugu Poznanovečkom je zasebno obeležje.",
+        "dopunskiIzvori": [
+          "https://mab.hr/naslov-novosti-03/"
+        ],
+        "markerIzvora": "sm07aa9bff",
+        "tackaIzvoza": {
+          "lat": 46.0493331,
+          "lng": 16.0181592
+        },
+        "nasId": "lug-poznanovecki-dom-boraca-nob-a",
+        "upis": "Opština daje adresu Ulica Rudolfa Jakuša-Španca 37 i parcelu 875/3 u Lugu Poznanovečkom. Naziv na fasadi i tačka iz izvoza se poklapaju sa objektom."
+      },
+      {
+        "mesto": "Divoselo",
+        "naziv": "Spomen-dom žrtvama fašističkog terora",
+        "ishod": "upisano u arhivu",
+        "dokaz": "Istorijska studija potvrđuje memorijalni muzej u centru sela i uništenje 1993. Arhivirani spomenik u selu je drugi objekat. Položaj ruševina iz izvoza nije nezavisno potvrđen.",
+        "dopunskiIzvori": [
+          "https://www.cms.hr/wp-content/uploads/KULTURNA_BASTINA_I_POLITIKE_SJECANJA.pdf#page=198"
+        ],
+        "markerIzvora": "sm4c70c32f",
+        "tackaIzvoza": {
+          "lat": 44.4979312,
+          "lng": 15.3586229
+        },
+        "nasId": "divoselo-spomen-dom-zrtvama-fasistickog-terora",
+        "upis": "Arhivski zapis za memorijalni muzej u središtu sela. Spomenik Pavla Perića je drugi predmet. Tačka iz izvoza ostaje kandidat."
+      },
+      {
+        "mesto": "Zabojnica",
+        "naziv": "Spomenik palim borcima",
+        "ishod": "otvoren slučaj",
+        "dokaz": "Fotografija prikazuje spomenik na uređenom platou; natpis nije čitljiv. Izvoz navodi 1977. Katalog NOB-a beleži posebnu ploču na staroj školi, pa posveta obeležja iz izvoza ostaje otvorena.",
+        "markerIzvora": "smc28a5cbf",
+        "tackaIzvoza": {
+          "lat": 43.9953719,
+          "lng": 20.7481889
+        },
+        "dopunskiIzvori": [
+          "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2022/08/Spomenici-narodnooslobodilacke-borbe-i-revolucije-SR-Srbije1941-45.-Part2-hronologijaizlaganja.pdf#page=19"
+        ]
+      },
+      {
+        "mesto": "Vinkovci",
+        "naziv": "Bista Mirka Romčevića",
+        "ishod": "ispravljena u arhivi",
+        "nasId": "vinkovci-spomenik-mirku-romcevicu",
+        "dokaz": "Stručni rad potvrđuje brončanu bistu Vanje Radauša, otkrivenu 13. travnja 1973. pred kolodvorom i nestalu početkom 1990-ih. Izvoz prikazuje drugu skulpturu; tačka ostaje raniji nepotvrđen kandidat.",
+        "markerIzvora": "sm5dc2ba37",
+        "tackaIzvoza": {
+          "lat": 45.2990657,
+          "lng": 18.8046881
+        },
+        "dopunskiIzvori": [
+          "https://www.mipro.hr/LinkClick.aspx?fileticket=3xgUJ4NV0Ts%3D&language=hr-HR&tabid=172#page=111",
+          "https://grad-vinkovci.hr/preuzmi/prostorniplanovi/Obrazlozenje%20prostornog%20plana%20%28za%20javnu%20raspravu%29.pdf#page=173"
+        ]
+      },
+      {
+        "mesto": "Otočac",
+        "naziv": "Muzej Gacke",
+        "markerIzvora": "fe3f1beeb0",
+        "tackaIzvoza": {
+          "lat": 44.8698238,
+          "lng": 15.2383798
+        },
+        "ishod": "upisano na mapu",
+        "nasId": "otocac-muzej-gacke",
+        "upis": "Muzejski registar potvrđuje Trg Dražena Bobinca 2. Zgrada prvog zasjedanja ZAVNOH-a i muzej u izvozu isti su objekat."
+      },
+      {
+        "mesto": "Ivanje (Radan)",
+        "naziv": "Spomen-dom Prve južnomoravske brigade",
+        "markerIzvora": "smb8b2db9c",
+        "tackaIzvoza": {
+          "lat": 43.0000662,
+          "lng": 21.5467787
+        },
+        "ishod": "upisano na mapu",
+        "nasId": "ivanje-radan-spomen-dom-prve-juznomoravske-brigade",
+        "upis": "Fotografija izvoza i postojeća fotografija statue pokazuju istu fasadu i ploču. Spomen-dom je zgrada uz statuu; godina 1973. je iz izvoza."
+      }
+    ],
+    "oznakaMape": "hiE8SCaBzP",
+    "datumIzmeneMape": "2026-12-30T00:16:17.19Z",
+    "provereneRazlike": [
+      {
+        "mesto": "Plavno",
+        "markerIzvora": "a0dce552b0",
+        "nasId": "plavno",
+        "ishod": "spomenik već na mapi, otvoreno pitanje autora",
+        "dokaz": "Na obe fotografije isti je spomenik. Izvoz navodi Jozo Drnas i tačku udaljenu 313 m od postojećeg zapisa. Fotografija identifikuje spomenik, ali ne potvrđuje novu tačku ni oblik prezimena.",
+        "dopunskiIzvori": [
+          "slucajevi.json"
+        ]
+      },
+      {
+        "mesto": "Broćanac",
+        "markerIzvora": "smb2b52c6e",
+        "nasId": "brocanac",
+        "ishod": "zadržana lokacija",
+        "dokaz": "Reljef na slici izvoza već je u projektu. Tačka iz izvoza odstupa oko 470 m, a postojeći pin se slaže s kartiranim spomenikom uz cestu.",
+        "dopunskiIzvori": [
+          "https://www.openstreetmap.org/node/13458885919",
+          "https://rakovica.hr/wp-content/uploads/2026/01/Procjena-ugrozenosti-od-pozara-i-tehnoloske-eksplozije-Opcina-Rakovica.pdf#page=11"
+        ]
+      },
+      {
+        "mesto": "Kruščica",
+        "ishod": "već na mapi",
+        "nasId": "kruscica-crna-kuca",
+        "dokaz": "Izložbeni i memorijalni objekat logora je kuća „Crna kuća“, već ima zaseban zapis.",
+        "dopunskiIzvori": [
+          "https://www.slobodnaevropa.org/a/vitez-crna-kuca-logor-jevreji/33362110.html"
+        ]
+      },
+      {
+        "mesto": "Drvar",
+        "markerIzvora": "d31ab85247",
+        "nasId": "tito-s-cave-museum-at-drvar",
+        "ishod": "već na mapi",
+        "dokaz": "Titova pećina i muzejski kompleks „25. maj“ vode se zasebno u projektu. Zbirnom markeru izvoza ne dodaje se treći zapis."
+      },
+      {
+        "mesto": "Trnovče",
+        "markerIzvora": "sma278ba5b",
+        "nasId": "trnovce-spomenik-palim-borcima",
+        "ishod": "potvrđeni spomenik već na mapi",
+        "dokaz": "Zapis o NOB-u već postoji, dok opis markera pominje oba rata. Izvoz ne potvrđuje poseban spomenik NOB-u ni izmenu popisa posvete."
+      },
+      {
+        "mesto": "Trbovlje",
+        "markerIzvora": "bedf334448",
+        "ishod": "van obuhvata",
+        "dokaz": "Delavski dom je kulturni centar s prikazima radništva i rudarstva. Muzej revolucije ima poseban postojeći zapis.",
+        "dopunskiIzvori": [
+          "https://www.lex-localis.info/files/3aa960eb-d0c7-40de-918f-1abc9a6cf065/637995007300000000_predlog_7_tocke_dnevnega_reda%20%281%29.pdf#page=100"
+        ]
+      },
+      {
+        "mesto": "Bileća",
+        "ishod": "van obuhvata",
+        "dokaz": "Ruševine zavičajnog muzeja regionalne baštine. Muzej Stare Hercegovine vodi se zasebno.",
+        "dopunskiIzvori": [
+          "https://muzejbileca.com/article/zavicajni-muzej-cuvanje-kulturnih-vrijednosti-nasljedje-je-ono-sto-od-njega-cinimo"
+        ]
+      },
+      {
+        "mesto": "Струмица",
+        "markerIzvora": "b79b3e04af",
+        "ishod": "van obuhvata",
+        "dokaz": "Dom kulture nosi ime Blagoja Jankova Mučeta. Zasebna spomen-obeležja posvećena njemu već su evidentirana.",
+        "dopunskiIzvori": [
+          "https://jugoinfo.mk/35-godini-dom-na-kulturata-vo-strumica/",
+          "https://arhiva.strumica.gov.mk/memorijalni-spomenici/"
+        ]
+      },
+      {
+        "mesto": "Komiža",
+        "ishod": "van obuhvata",
+        "nasId": "komiza-spomenik-palim-borcima",
+        "dokaz": "Marker izvoza označava Vitićev bivši Dom JNA. Planićev Spomen-dom palih boraca je druga zgrada, već na mapi.",
+        "dopunskiIzvori": [
+          "https://d-a-z.hr/hr/vijesti/zavrsena-obnova-kulturnog-centra-ivan-vitic-u-komizi%2C1970.html",
+          "https://www.komiza.hr/wp-content/uploads/2015/11/Akcijski-plan-EnU-grad-Komiza-2016-2018.pdf#page=59"
+        ]
+      },
+      {
+        "mesto": "Čantavir",
+        "ishod": "van obuhvata",
+        "dokaz": "Katalog Bele Durancija potvrđuje zasebno obeležje žetelačkog štrajka 1936, van obuhvata NOB-a i Drugog svetskog rata.",
+        "dopunskiIzvori": [
+          "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1988/05/Bela-Duranci-Spomenici-revolucije-u-Vojvodini-1988-hronologijaizlaganja.pdf#page=52"
+        ]
+      },
+      {
+        "mesto": "Koprivnica",
+        "markerIzvora": "ca7cd8e7cd",
+        "nasId": "koprivnica-spomen-podrucje-danica",
+        "ishod": "autorstvo provereno po delovima celine",
+        "dokaz": "Lenko Pleština projektovao je uređenje i Vješala. Muzejski registar za celinu navodi i djelo Ivana Sabolića, pa se autor ne pripisuje celom području.",
+        "dopunskiIzvori": [
+          "https://hvm.mdc.hr/koprivnica-municipal-museum---memorial-site-danica%2C700%3AKPR/hr/info/"
+        ]
+      }
+    ],
+    "dopunePostojecih": [
+      {
+        "nasId": "becej-1942-raid-victims",
+        "markerIzvora": "a678c4e705",
+        "polja": [
+          "autor"
+        ],
+        "dokaz": "Arhitekt memorijala na Šlajzu prema registru Centra za jevrejsku umetnost.",
+        "dopunskiIzvori": [
+          "https://cja.huji.ac.il/hmm/browser.php?id=49978&mode=set"
+        ]
+      },
+      {
+        "nasId": "pljevlja-garibaldi-division",
+        "markerIzvora": "12bfbbaf8e",
+        "polja": [
+          "autor"
+        ],
+        "dokaz": "Autor spomenika kod Mrzovića prema turističkoj organizaciji.",
+        "dopunskiIzvori": [
+          "https://pljevlja.travel/wp-content/uploads/2025/07/Spomenicko-bago-adobe.pdf#page=21"
+        ]
+      },
+      {
+        "nasId": "kikinda-nob-obelisk",
+        "markerIzvora": "c8b2beca93",
+        "polja": [
+          "autor"
+        ],
+        "dokaz": "Autor skulpture i arhitekt spomenika „Plamen“. Dokumentarni film ćerke vajara prikazuje isto delo.",
+        "dopunskiIzvori": [
+          "https://www.spomenikdatabase.org/kikinda"
+        ]
+      },
+      {
+        "nasId": "jasenovac-museum",
+        "markerIzvora": "f03a8226b9",
+        "polja": [
+          "autor"
+        ],
+        "dokaz": "Javna ustanova navodi autore zgrade i unutrašnjosti izložbene dvorane izvornog muzeja iz 1968.",
+        "dopunskiIzvori": [
+          "https://www.jusp-jasenovac.hr/Default.aspx?sid=6469"
+        ]
+      },
+      {
+        "nasId": "pristina-prishtine-spomen-dom-boro",
+        "markerIzvora": "8d17305938",
+        "polja": [
+          "autor"
+        ],
+        "dokaz": "Sadikijeva disertacija potvrđuje tri autora izvedenog projekta; izvoz izostavlja Sretka Ešpeka.",
+        "dopunskiIzvori": [
+          "https://www.arh.bg.ac.rs/wp-content/uploads/2019/07/Arber_Sadiki_Doktorska_Disertacija.pdf#page=76"
+        ]
+      },
+      {
+        "nasId": "babusnica",
+        "markerIzvora": "cd40ff7c02",
+        "polja": [
+          "autor",
+          "godina",
+          "opis"
+        ],
+        "dokaz": "Turistička organizacija navodi vajara inicijalom, otkrivanje u novembru 1954. i posvetu borcima oba svetska rata.",
+        "dopunskiIzvori": [
+          "https://www.tobabusnica.com/spomenici"
+        ]
+      },
+      {
+        "nasId": "rasevica",
+        "markerIzvora": "45ce3b4b4d",
+        "polja": [
+          "autor",
+          "mesto",
+          "godina",
+          "opis"
+        ],
+        "dokaz": "Lokalni reportažni izvor potvrđuje autora i otkrivanje 1982. Broj 18 pripada starijoj ploči na Domu kulture; spomenik ima 22 imena boraca i tri imena žrtava.",
+        "dopunskiIzvori": [
+          "https://stari.rtvparacin.rs/spomenik-palim-borcima-nob-a-u-rasevici/"
+        ]
+      },
+      {
+        "nasId": "capljina-fallen-fighters",
+        "markerIzvora": "sm83566929",
+        "polja": [
+          "autor"
+        ],
+        "dokaz": "Terenska evidencija potvrđuje autora srušenog spomenika iz 1974. na Modriča brdu.",
+        "dopunskiIzvori": [
+          "https://www.spomenicinob.info/capljina"
+        ]
+      },
+      {
+        "nasId": "pazin",
+        "markerIzvora": "322bae9758",
+        "polja": [
+          "godina"
+        ],
+        "dokaz": "Grad i katalog Muzeja grada Pazina potvrđuju otvaranje 26. septembra 1981. Autorstvo iz izvoza nije potvrđeno.",
+        "dopunskiIzvori": [
+          "https://www.pazin.hr/i-ove-godine-pazin-slavi-rujanske-odluke/"
+        ]
+      },
+      {
+        "nasId": "vinkovci-spomenik-mirku-romcevicu",
+        "markerIzvora": "sm5dc2ba37",
+        "polja": [
+          "naziv",
+          "nazivEn",
+          "vrsta",
+          "autor",
+          "polozaj"
+        ],
+        "dokaz": "Bista u arhivi identifikovana prema stručnoj studiji.",
+        "dopunskiIzvori": [
+          "https://www.mipro.hr/LinkClick.aspx?fileticket=3xgUJ4NV0Ts%3D&language=hr-HR&tabid=172#page=111"
+        ]
+      }
+    ]
   }
 }

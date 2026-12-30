@@ -1195,7 +1195,7 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Spomenik Database",
     "status": "delimično",
-    "obradjeno": "Pojedinačne stranice; spisak svih strana spomenika (obe strane galerije) upoređen sa bazom 2026-12-29; od stranica gradova samo Skoplje",
+    "obradjeno": "Pojedinačne stranice; spisak svih strana spomenika (obe strane galerije) upoređen sa bazom 2026-12-29; od stranica gradova samo Skoplje. 30.12.2026. svih 891 markera dostavljenog Scribble Maps izvoza upoređeno je sa bazom. Upisano šest novih objekata na mapu i porušeni spomen-dom u Divoselu u arhivu. Dopunjeno deset postojećih zapisa. Zabojnica je otvoren slučaj.",
     "ostaje": "Odeljak „Others of Note“ za ostale gradove: pouzdan za tačke, slabiji za godine. Čitati pojedinačno kroz alati/pregledac.mjs; zahtevi bez pregledača dobijaju 403.",
     "linkovi": [
       {
@@ -1210,6 +1210,9 @@
         "naziv": "galerija, 2. strana",
         "url": "https://www.spomenikdatabase.org/photo-directory-page-2"
       }
+    ],
+    "dokazi": [
+      "izvori.json#scribble-maps-spomenik-database-2026-12-30"
     ]
   },
   {
@@ -1935,12 +1938,15 @@
     "grupa": "Crna Gora",
     "naziv": "Facebook „Spomenici NOB u Crnoj Gori“",
     "status": "zatvoreno",
-    "obradjeno": "Dostavljene objave, ne cela arhiva",
+    "obradjeno": "Pregledano svih 26 objava (do poslednje, 28. 12. 2020).",
     "linkovi": [
       {
         "naziv": "Facebook „Spomenici NOB u Crnoj Gori“",
         "url": "https://www.facebook.com/spomenicinobucrnojgori/"
       }
+    ],
+    "dokazi": [
+      "data/provere/odluke.json#fb-spomenici-nob-crna-gora-2026-12-30"
     ]
   },
   {
@@ -4566,7 +4572,7 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "S. Horvatinčić, doktorat o spomenicima socijalizma u Hrvatskoj, Zadar, 2017",
     "status": "delimično",
-    "obradjeno": "Glavni tekst i Prilog II (slikovni, 217 ilustracija).",
+    "obradjeno": "Glavni tekst, Prilog II (slikovni, 217 ilustracija) i cela mapa baze (1.599 tačaka; 83 sa spojenim nazivima ne mogu se razdvojiti).",
     "dokazi": [
       "odluke.json#studentski-radovi-proba-r03-2026-12-30",
       "odluke.json#horvatincic-prilog-ii-2026-12-30",
@@ -4574,9 +4580,10 @@
       "odluke.json#horvatincic-mapa-spomenika-2026-12-30",
       "odluke.json#horvatincic-novi-spomenici-2026-12-30",
       "lociranje.json#horvatincic-lociranje-prva-tura-2026-12-30",
-      "lociranje.json#horvatincic-lociranje-druga-tura-2026-12-30"
+      "lociranje.json#horvatincic-lociranje-druga-tura-2026-12-30",
+      "odluke.json#horvatincic-mapa-zavrsna-obrada-2026-12-30"
     ],
-    "ostaje": "Mesta sa više spomenika (tačke sa spojenim nazivima) i razlike u godinama; novi spomenici bez potvrde opstanka su na spisku bez lokacije. Neiskorišćeni lokalni popisi iz bibliografije (str. 317–321): Banda, Karlovac 1979; Dabelić i Šuraš, Dubrovnik 1987; Pleše, Delnice 1987; Horvatić, Koprivnica 1986; Jandl, Bjelovar 1989; Jakovljević, Buzeština 2003; Šonje, Poreština 1971; Božanić-Bezić, Vis 1968; Urlić, Makarska 1979; „U spomen revoluciji“, Split 1976; Korać, Zagreb 1958; Ugarković Očak, Zagreb 1979.",
+    "ostaje": "Neiskorišćeni lokalni popisi iz bibliografije (str. 317–321): Banda, Karlovac 1979; Dabelić i Šuraš, Dubrovnik 1987; Pleše, Delnice 1987; Horvatić, Koprivnica 1986; Jandl, Bjelovar 1989; Jakovljević, Buzeština 2003; Šonje, Poreština 1971; Božanić-Bezić, Vis 1968; Urlić, Makarska 1979; „U spomen revoluciji“, Split 1976; Korać, Zagreb 1958; Ugarković Očak, Zagreb 1979.",
     "linkovi": [
       {
         "naziv": "Prilog II",
@@ -5258,6 +5265,71 @@
     "dokazi": [
       "odluke.json#studentski-rad-dukic-hrvatska-2026-12-30",
       "odluke.json#sporni-slucajevi-noskovacka-dubrava-sarajevo-johovac-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Facebook grupa „Partizanski spomenici“",
+    "status": "zatvoreno",
+    "obradjeno": "Sve objave od prve, iz maja 2016, do 30. decembra 2026, i sve objave Vanje Tomaševa (slike CC BY-SA 4.0).",
+    "linkovi": [
+      {
+        "naziv": "grupa",
+        "url": "https://www.facebook.com/groups/partizanskispomenici/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#fb-partizanski-spomenici-vojvodina-2026-12-30",
+      "odluke.json#fb-partizanski-spomenici-hrvatska-2026-12-30",
+      "odluke.json#fb-partizanski-spomenici-jesen-2026-12-30",
+      "odluke.json#fb-partizanski-spomenici-nastavak-2026-12-30",
+      "odluke.json#fb-partizanski-spomenici-2024-2026",
+      "odluke.json#fb-partizanski-spomenici-2016-2024"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Facebook stranica „Spomenici NOB-e u Subotici i okolini“",
+    "status": "zatvoreno",
+    "obradjeno": "Pregledani svi albumi do 30. 12. 2026; obične ploče preskočene.",
+    "linkovi": [
+      {
+        "naziv": "stranica",
+        "url": "https://www.facebook.com/profile.php?id=100064813386107"
+      }
+    ],
+    "dokazi": [
+      "data/provere/odluke.json#fb-spomenici-subotica-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Facebook stranica 100077382262436",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 30 objava pregledano: devet novih slika i tri nova spomenika u okolini Križevaca i Koprivnice.",
+    "linkovi": [
+      {
+        "naziv": "stranica",
+        "url": "https://www.facebook.com/profile.php?id=100077382262436"
+      }
+    ],
+    "dokazi": [
+      "odluka fb-prigorje-podravina-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Facebook stranica spomenicinob.info",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 78 objava pregledano: jedanaest novih slika i reljef u Prijedoru.",
+    "linkovi": [
+      {
+        "naziv": "stranica",
+        "url": "https://www.facebook.com/spomenicinob.info"
+      }
+    ],
+    "dokazi": [
+      "odluka fb-spomenicinob-info-2026-12-30"
     ]
   }
 ]

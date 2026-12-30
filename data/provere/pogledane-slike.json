@@ -1,5 +1,5 @@
 {
-  "napomena": "Pogledane slike koje se ne uzimaju: fajl → naš zapis → razlog. Ključ „*“ važi za sve zapise. slobodne_slike.py takve parove više ne nudi.",
+  "napomena": "Pogledane slike koje se ne uzimaju: fajl, naš zapis („*“ za sve), razlog. slobodne_slike.py takav par više ne nudi.",
   "fajlovi": {
     "File:151789-MoscenickaDragaMonument.jpg": {
       "moscenicka-draga": "odsečen vrh, slabija od naše"
@@ -10,8 +10,20 @@
     "File:Arkanj - panoramio (1).jpg": {
       "kovilj-spomenik-nob": "čarda, spomenik se ne vidi"
     },
+    "File:Barbaros Monument 20220227.jpg": {
+      "barbaros": "Turski obelisk s figurom i zastavama nije spomenik maršu Makedonsko-kosovske brigade, koji ima reljef na nepravilnoj betonskoj ploči."
+    },
     "File:Brijuni, the museum.jpg": {
       "tito-museum-on-brijuni": "slabija od naše, zgrada je zaklonjena"
+    },
+    "File:Busovaca spomenik.jpg": {
+      "busovaca-spomen-kosturnica": "Opis navodi spomenik Hrvatima poginulim u ratu. Zapis projekta je zasebna partizanska kosturnica."
+    },
+    "File:Cerje spomenik.jpg": {
+      "cerje": "Drugi spomenik u Cerju Jesenjskom, četiri nagnute ploče."
+    },
+    "File:Dom kulture Politika, Krupanj 003.jpg": {
+      "krupanj": "Fotografija potvrđuje identitet doma, a postojeći zapis bilježi posvetu poginulima 1914. Kandidat nije korišćen u turi za NOB."
     },
     "File:Donji Lapac – partizanski spomenik 2.jpg": {
       "donji-lapac-fallen-fighters": "samo reljefi na zidu, nepotvrđeno da je isti predmet"
@@ -58,14 +70,32 @@
     "File:Kraljevica, partizanski spomenik.jpg": {
       "kraljevica-spomen-grobnica": "drugi spomenik u Kraljevici (palim borcima)"
     },
+    "File:Kuća narodnog heroja Alekse Markišića 3.jpg": {
+      "kuca-narodnog-heroja-aleksa-markisic": "Kadar pokazuje samo memorijalnu ploču. Cjelina kuće je upisana sa zasebnog kadra iste autorice."
+    },
     "File:Lipik spomenik2.jpg": {
       "lipik-spomen-kosturnica": "fontana, ne kosturnica"
+    },
+    "File:Logor Kruscica 7.JPG": {
+      "kruscica-spomenik-zrtvama-fasistickog-terora": "Kadar 7 prikazuje zasebno obilježje sa manjom pločom uz zgradu, a ne visoki reljef."
+    },
+    "File:Logor Kruscica 8.JPG": {
+      "kruscica-spomenik-zrtvama-fasistickog-terora": "Kadar 8 prikazuje nisku ploču, a ne reljef sa figurama na visokom zidu."
     },
     "File:Logor Kruscica 9.JPG": {
       "kruscica-spomenik-zrtvama-fasistickog-terora": "drugi deo spomen-područja"
     },
+    "File:Mokliste spomenik 03.jpg": {
+      "mokliste-spomenik-nob": "Natpis i opis potvrđuju strijeljane mladiće iz Vataše u sjevernomakedonskom Moklištu. Zapis kandidata nalazi se u Srbiji i odnosi se na drugi spomenik."
+    },
     "File:Mokliste spomenik.jpg": {
       "mokliste-spomenik-nob": "Moklište kod Kavadaraca, a naše je kod Bele Palanke"
+    },
+    "File:Monument near Matić Poljana.jpg": {
+      "tuk-vojni-matic-poljana": "Kadar prikazuje zaseban kamen sa okruglom pločom kraj puta. Traženo obilježje je niz kamenih figura na poljani."
+    },
+    "File:Muzej na KPM- Tetovo (8).JPG": {
+      "tetovo-regional-museum": "Kadar prikazuje dvorište i grobove. Objekat Memorijalnog muzeja CK KPM nije jasno prikazan."
     },
     "File:Muzej na KPM- Tetovo (9).JPG": {
       "tetovo-regional-museum": "vidi se samo stepenište, ne muzej"
@@ -73,8 +103,23 @@
     "File:Odkritje spomenika padlim borcem NOB na Velikem Ubeljskem 1958.jpg": {
       "veliko-ubeljsko-spomenik-nob": "spomenik je pokriven zastavom"
     },
+    "File:Osnovna škola Ivan Goran Kovačić, Livno.jpg": {
+      "livno-bista-ivana-gorana-kovacica": "Prikazana je školska zgrada izdaleka. Bista nije vidljiva."
+    },
+    "File:Osnovna škola Olga Milošević, Smederevska Palanka 01.jpg": {
+      "smederevska-palanka-bista-olge-milosevic": "Snimljena je škola iza ograde. Bista nije vidljiva."
+    },
+    "File:Osnovna škola Zdravko Gložanski, Bečej 01.jpg": {
+      "becej-bista-zdravka-glozanskog": "Vidi se ulaz u školu. Bista nije vidljiva."
+    },
+    "File:Pančevo spomenik streljanim rodoljubima iz Borče 1.jpg": {
+      "pancevo-spomenik-streljanim-rodoljubima-iz-borce": "Fotografija prikazuje predmet iz Prvog svetskog rata. Pančevački zavod potvrđuje posvetu streljanima 1914."
+    },
     "File:Park narodnih heroja Doboj.jpg": {
       "*": "šetalište, bez spomenika"
+    },
+    "File:Partizanski spomenik, Baćina 00186.jpg": {
+      "bacina-spomenik-nob": "Isti kadar statue već je upisan pod ID bacina. Traženi zapis je na drugoj lokaciji."
     },
     "File:Partizanski spomenik, Baćina 00187.jpg": {
       "bacina-spomenik-nob": "spomenik zapisa bacina, isti snimak"
@@ -83,8 +128,14 @@
       "vela-luka": "figura u senci palme se ne vidi",
       "vela-luka-spomen-grobica": "to je vela-luka"
     },
+    "File:Planinica - spomenik.jpg": {
+      "planinica-spomen-cesma-akcijama-partizanskog-odred": "Na slici je krilata figura na visokom stubu kraj crkve; izvor ne potvrđuje spomenik Zvijezdanskom partizanskom odredu u Planinici kod Olova."
+    },
     "File:Pomnik NOB ob Poti spominov in tovarištva št.2.jpg": {
       "ljubljana-stari-vic": "drugi spomenik na Putu"
+    },
+    "File:Postojna Cemetery P1014800mod.jpg": {
+      "postojna-spomenik-nob": "Panorama crkve i groblja pod snijegom. Traženi spomenik se ne može izdvojiti."
     },
     "File:Prižig napisa Tito na Sabotinu 11.JPG": {
       "sabotin-mountain": "noćni snimak, natpis se ne čita"
@@ -109,6 +160,12 @@
     },
     "File:Spomenik Bravsko.jpg": {
       "bravsko-spomenik-na-mjestu-logorovanja-bravskog-pa": "to je bravsko"
+    },
+    "File:Spomenik Josipu Brozu Titu.jpg": {
+      "beograd-vojni-muzej-statua-tita": "Statua s dugim kaputom na postolju na otvorenom ne odgovara skulpturi iz Vojnog muzeja koja je prikazana na postojećoj slici."
+    },
+    "File:Spomenik NOB Batajnica 1.JPG": {
+      "dobanovci-batajnica-spomenik-nastradalim-zeleznick": "Poređenjem potvrđena je statua iz centra Batajnice (beograd-batajnica), drugi spomenik od traženog kod željezničke stanice. U prvom planu je i gužva."
     },
     "File:Spomenik NOB Batajnica 2.JPG": {
       "dobanovci-batajnica-spomenik-nastradalim-zeleznick": "statua zapisa beograd-batajnica"
@@ -143,8 +200,14 @@
     "File:Spomenik poginulim borcima Ribare 1.JPG": {
       "ribare-spomenik-palim-borcima": "spomenik iz 1927. ratnicima 1912–1918"
     },
+    "File:Spomenik streljanim rodoljubima 1942, Zrenjanin, 06.jpg": {
+      "zrenjanin-spomenik-streljanim-rodoljubima": "Slika 06 prikazuje samo ploču pri dnu. Upisana je slika 07 iz iste serije koja prikazuje cijeli spomenik."
+    },
     "File:Spomenik u Kljevcima - panoramio.jpg": {
       "kljevci-spomenik-nob": "grb sa polumesecom, spomenik iz devedesetih"
+    },
+    "File:Spomenik ustanku naroda Hrvatske-detalj.JPG": {
+      "srb-croatian-people-s": "Opis fajla navodi samo ploču na zidu kuće; kadar ne pokazuje kuću kao cjelinu."
     },
     "File:Spomenik, Korčula 161316.jpg": {
       "korcula": "druga spomen-ploča, ne ovaj spomenik"
@@ -152,11 +215,20 @@
     "File:Statue trg Seljačke sloge, Buševec.jpg": {
       "busevec-spomenik-palim-borcima": "narodna nošnja, nije spomenik NOB"
     },
+    "File:Topolšica monument.jpg": {
+      "topolsica": "Prikazana je ploča na zidu zgrade sa počasnom stražom. Traženi spomenik je na padini sa bijelim kamenim nizom."
+    },
+    "File:Topovske supe3.jpg": {
+      "beograd-spomen-park-topovske-supe": "Detalj ploče na zidu, bez prikaza spomen-parka."
+    },
     "File:Trg Revolucije u Deliblatu 03.jpg": {
       "deliblato": "zgrada, bez spomenika"
     },
     "File:Valjevo, Bista Stevana Filipovića, 01.JPG": {
       "valjevo-bista-stjepana-filipovica-2": "bista kod Doma kulture, drugi zapis"
+    },
+    "File:Vela Luka spomenik 092002.jpg": {
+      "vela-luka": "Opis fajla potvrđuje da je predmet posvećen susretu umjetnika 1968. godine."
     },
     "File:War Memorial Trsa - panoramio.jpg": {
       "trsa": "izdaleka, slabija od naše"
@@ -164,23 +236,47 @@
     "File:Wiki Expedition Serbia 01 014, Dobanovci.jpg": {
       "dobanovci-spomenik-palim-borcima-i-zrtvama-fasisti": "skulptura se razlikuje od one na našoj slici, nerazjašnjeno"
     },
+    "File:Wiki.Biseri IV Donja Kamenica 320.jpg": {
+      "donja-kamenica-spomenik-ratnicima-borcima-i-zrtvam": "Na slici je kameni obelisk uz kuću. Naš spomenik ima razgranat stub od svijetlog kamena i dvije ploče na tlu."
+    },
+    "File:Wiki.Niš foto Grobnica Narodnih Heroja 297.jpg": {
+      "nis-spomen-grobnica": "Prikazan je spomenik s bistom u gradskom trgu. Tražena spomen-grobnica je oblikovani zid s reljefom."
+    },
+    "File:Wiki.Niš foto I Grobnica Narodnih Heroja 01.jpg": {
+      "nis-spomen-grobnica": "Kadar prikazuje parkovsku stazu i zelenilo. Traženi reljef na crvenom zidu nije vidljiv."
+    },
     "File:Wiki.Vojvodina IX Partizansko spomen groblje (Sombor) 413.jpg": {
       "sombor": "samo grobovi"
     },
     "File:Wiki.Vojvodina IX Partizansko spomen groblje (Sombor) 414.jpg": {
       "sombor": "jedan nadgrobnik"
     },
+    "File:Šipovo – spomenik ratu.jpg": {
+      "sipovo": "Opis fajla izričito kaže da je riječ o poginulima u jugoslovenskim ratovima devedesetih; zapis je statua Sime Šolaje."
+    },
+    "File:Велико Градиште споменик 1.jpg": {
+      "veliko-gradiste": "Natpis navodi Vlastimira Pavlovića Carevca. Traženi spomenik je druga skulptura s tri figure."
+    },
     "File:Дом културе \"Политика\" - Спомен дом - библиотека, базени - panoramio.jpg": {
       "krupanj": "slabija od naše, zgrada iza bazena"
     },
+    "File:Кућа Анке Матић Грозде у Иригу.JPG": {
+      "kuca-narodnog-heroja-anka-matic-grozda": "Ista je kuća, ali u ovom kadru je u dubokoj sjeni i većinom zaklonjena stablom. Slobodan kadar ostaje zabeležen kao referenca, bez zamene postojeće slike."
+    },
     "File:Споменик - panoramio (1).jpg": {
       "petrovac-na-moru": "samo silueta"
+    },
+    "File:Споменик борцима НОР-а и жртвама фашизма.jpg": {
+      "gospodjinci-spomenik-palim-borcima-nora-i-zrtvama": "Fajl je povezan sa selom Grabovo kod Beočina i prikazuje niz ploča sa imenima. Objavljeni opis spomenika u Gospođincima potvrđuje da nema spiska imena."
     },
     "File:Споменик на НОБ во Избишта.jpg": {
       "izbista-spomen-park": "kamena stela kod škole, a ne park sa česmom i bistama; moguć zaseban spomenik"
     },
     "File:Споменик на НОБ во село Дихово.jpg": {
       "dihovo": "samo ploča sa natpisom"
+    },
+    "File:Споменик на Пеце Атанасовски во Долнени.jpg": {
+      "dolneni-spomenik-na-padnatite-borci": "Opis fajla potvrđuje muzičara Pecea Atanasoskog umjesto spomenika palim borcima."
     },
     "File:Споменик на паднатиот борец Кузман Јосифовски - Питу (Скопје) 4.JPG": {
       "skopje-kozle-spomen-grobnica-na-kuzman-josifovski-pitu": "kamen na mestu pogibije, nije utvrđeno da je isto što i grobnica"
@@ -388,63 +484,6 @@
     },
     "Panoramax:df1403c9-e789-49b2-8a67-28d1cd8b732c": {
       "*": "deo ploče je zamagljen"
-    },
-    "File:Споменик на Пеце Атанасовски во Долнени.jpg": {
-      "dolneni-spomenik-na-padnatite-borci": "Opis fajla potvrđuje muzičara Pecea Atanasoskog umjesto spomenika palim borcima."
-    },
-    "File:Pančevo spomenik streljanim rodoljubima iz Borče 1.jpg": {
-      "pancevo-spomenik-streljanim-rodoljubima-iz-borce": "Fotografija prikazuje predmet iz Prvog svetskog rata. Pančevački zavod potvrđuje posvetu streljanima 1914."
-    },
-    "File:Osnovna škola Zdravko Gložanski, Bečej 01.jpg": {
-      "becej-bista-zdravka-glozanskog": "Vidi se ulaz u školu. Bista nije vidljiva."
-    },
-    "File:Osnovna škola Ivan Goran Kovačić, Livno.jpg": {
-      "livno-bista-ivana-gorana-kovacica": "Prikazana je školska zgrada izdaleka. Bista nije vidljiva."
-    },
-    "File:Postojna Cemetery P1014800mod.jpg": {
-      "postojna-spomenik-nob": "Panorama crkve i groblja pod snijegom. Traženi spomenik se ne može izdvojiti."
-    },
-    "File:Osnovna škola Olga Milošević, Smederevska Palanka 01.jpg": {
-      "smederevska-palanka-bista-olge-milosevic": "Snimljena je škola iza ograde. Bista nije vidljiva."
-    },
-    "File:Partizanski spomenik, Baćina 00186.jpg": {
-      "bacina-spomenik-nob": "Isti kadar statue već je upisan pod ID bacina. Traženi zapis je na drugoj lokaciji."
-    },
-    "File:Споменик борцима НОР-а и жртвама фашизма.jpg": {
-      "gospodjinci-spomenik-palim-borcima-nora-i-zrtvama": "Fajl je povezan sa selom Grabovo kod Beočina i prikazuje niz ploča sa imenima. Objavljeni opis spomenika u Gospođincima potvrđuje da nema spiska imena."
-    },
-    "File:Muzej na KPM- Tetovo (8).JPG": {
-      "tetovo-regional-museum": "Kadar prikazuje dvorište i grobove. Objekat Memorijalnog muzeja CK KPM nije jasno prikazan."
-    },
-    "File:Spomenik Josipu Brozu Titu.jpg": {
-      "beograd-vojni-muzej-statua-tita": "Statua s dugim kaputom na postolju na otvorenom ne odgovara skulpturi iz Vojnog muzeja koja je prikazana na postojećoj slici."
-    },
-    "File:Vela Luka spomenik 092002.jpg": {
-      "vela-luka": "Opis fajla potvrđuje da je predmet posvećen susretu umjetnika 1968. godine."
-    },
-    "File:Monument near Matić Poljana.jpg": {
-      "tuk-vojni-matic-poljana": "Kadar prikazuje zaseban kamen sa okruglom pločom kraj puta. Traženo obilježje je niz kamenih figura na poljani."
-    },
-    "File:Topovske supe3.jpg": {
-      "beograd-spomen-park-topovske-supe": "Detalj ploče na zidu, bez prikaza spomen-parka."
-    },
-    "File:Logor Kruscica 8.JPG": {
-      "kruscica-spomenik-zrtvama-fasistickog-terora": "Kadar 8 prikazuje nisku ploču, a ne reljef sa figurama na visokom zidu."
-    },
-    "File:Wiki.Niš foto I Grobnica Narodnih Heroja 01.jpg": {
-      "nis-spomen-grobnica": "Kadar prikazuje parkovsku stazu i zelenilo. Traženi reljef na crvenom zidu nije vidljiv."
-    },
-    "File:Topolšica monument.jpg": {
-      "topolsica": "Prikazana je ploča na zidu zgrade sa počasnom stražom. Traženi spomenik je na padini sa bijelim kamenim nizom."
-    },
-    "File:Logor Kruscica 7.JPG": {
-      "kruscica-spomenik-zrtvama-fasistickog-terora": "Kadar 7 prikazuje zasebno obilježje sa manjom pločom uz zgradu, a ne visoki reljef."
-    },
-    "File:Spomenik streljanim rodoljubima 1942, Zrenjanin, 06.jpg": {
-      "zrenjanin-spomenik-streljanim-rodoljubima": "Slika 06 prikazuje samo ploču pri dnu. Upisana je slika 07 iz iste serije koja prikazuje cijeli spomenik."
-    },
-    "File:Cerje spomenik.jpg": {
-      "cerje": "Drugi spomenik u Cerju Jesenjskom, četiri nagnute ploče."
     }
   }
 }

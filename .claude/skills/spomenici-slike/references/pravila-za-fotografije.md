@@ -11,7 +11,7 @@
 - **Odbacuje se:**
   - fotografija bez vidljivog spomenika (pejzaž, zgrada, crkva, automobil, životinje);
   - kolaž;
-  - fotografija sa čovekom u prvom planu;
+  - fotografija na kojoj se u prvom planu vide lica ljudi (korisnik, 2026-12-30); ljudske figure u daljini su u redu, a kad isečak skloni lice i ostavi ceo spomenik, uzima se isečak;
   - drugo mesto;
   - natpis koji pokazuje drugi rat, npr. ploča udruženja solunskih dobrovoljaca.
 - Grafiti nisu razlog za odbacivanje: nisu ozbiljno oštećenje i lako se čiste (korisnik, 2026-10-21).
@@ -26,6 +26,8 @@
 - `slikaIzvor` je link na stranu sa koje je baš ta fotografija (korisnik, 2026-12-29): strana fajla na Commons-u ili lokalnoj Vikipediji, strana fotografije na Flickr-u ili Google mapama, članak na drugom sajtu. Kad se ne zna ništa osim da je preuzeta sa Imgura, potpis je „Imgur“, a link njena adresa tamo. „Wikimedia Commons“ se ne upisuje bez strane fajla.
 
 ## Google mape
+
+**Facebook grupa „Partizanski spomenici“** (korisnik, 2026-12-30): potpis je samo ime i prezime autora objave, bez naziva grupe, osim kad objava navodi drugog autora ili licencu; kod anonimne objave potpis je „Partizanski spomenici“. U `slikaIzvor` ide link na fotografiju u objavi. Konačan oblik potpisa korisnik bira kasnije, pa se autor uvek čuva.
 
 **Google mape jesu izvor fotografija kada je autor naveden po imenu** (korisnik, 2026-12-30): to su ljudi koji telefonom slikaju spomenike i vole kad ih neko prenese. U `slikaPotpis` ide samo ime autora, bez naziva sajta, a u `slikaIzvor` link na tu fotografiju ili mesto na Google mapama; bez pročitanog imena autora slika se ne uzima. Fotografije nemaju slobodnu licencu, pa za njih važi pravilo za sve neslobodne slike: samo za spomenik bez slike, kad slobodne nema, privremeno i u 400 px. Uzima se fotografija posetioca, ne Street View ni slika sa tuđim žigom. Mesta se otvaraju jedno po jedno uz pauzu, a kad Google zatraži proveru, staje se. Za ranije slike sa potpisom „Google Maps“ autori se ne traže bez novog naloga.
 

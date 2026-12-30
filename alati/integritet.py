@@ -227,6 +227,10 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # statua iz 2013. i postolje starijeg spomenika, odluke.json#otvorena-pitanja-facebook-doboj-skoplje-2026-12-30
+    ('skopje-karpos-spomenik-kuzman-josifovski', 'skopje-kozle-mestoto-na-zaginuvanje-na-kuzman'),
+    # groblje u Viškovu (odluke.json#fb-partizanski-spomenici-nastavak-2026-12-30)
+    ('viskovo-groblje-spomenik-palim-borcima', 'viskovo-spomenik-siroli-paji-i-braci-cetina'),
     # brdo Karan, odluke.json#slike-bih-lokalni-sajtovi-2026-12-29
     ('karan-brdo-spomenik-karanskog-bataljona', 'gornja-dragotinja-bista-ivice-marusica-ratka', 'gornja-dragotinja-bista-zarka-zgonjanina'),
     # Ub, Trg oslobođenja (odluke.json#preciznost-delova-celina-2026-12-29).
