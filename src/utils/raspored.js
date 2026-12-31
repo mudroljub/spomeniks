@@ -25,6 +25,7 @@ export default class Raspored {
     ))
   }
 
+  /** @returns {[number, number]} */
   pomeri(okvir, najdalje = 128, korak = 16) {
     for (let r = 0; r <= najdalje; r += korak) {
       const koraka = r ? Math.ceil(2 * Math.PI * r / korak) : 1

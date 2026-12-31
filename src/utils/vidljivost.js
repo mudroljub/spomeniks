@@ -1,5 +1,6 @@
 // @ts-check
 import Raspored from './raspored.js'
+import {zumVaznih} from './vaznost.js'
 
 /** @typedef {import('../klase/Marker').default} Marker */
 /** @typedef {{levo: number, desno: number, gore: number, dole: number}} Okvir */
@@ -7,9 +8,10 @@ import Raspored from './raspored.js'
  * Stanje mape za koje se bira šta se vidi.
  * @typedef {object} Prikaz
  * @property {number} zum
+ * @property {boolean} [najveciZum] mapa se ne može više približiti, pa svaki spomenik dobija ikonicu
  * @property {boolean} telefon
  * @property {(marker: Marker) => boolean} uKadru
- * @property {(marker: Marker) => boolean} uOkolini kadar i pojas oko njega
+ * @property {(marker: Marker) => boolean} uOkolini kadar i pojas oko njega, do ivica delova mape koje dodiruje
  * @property {Marker | null} izabran
  * @property {Set<string>} stanice
  * @property {(id: string) => boolean} oznacen
@@ -19,12 +21,15 @@ import Raspored from './raspored.js'
 
 const razmakOdCeline = 40 // oko širine ikonice; bliži spomenik bi na ekranu stajao preko svoje celine
 export const zumSvih = 15 // odavde svi spomenici dolaze na red ako za njih ima mesta
+export const stranaDela = 256 // piksela; mapa je izdeljena na kvadrate vezane za tlo, pa izbor u njima ne zavisi od kadra
+const najviseUDelu = 4 // oko 200 ikonica na ekranu 1920×1080 sa pojasom oko njega; više njih koči mapu
 const najviseUvecanih = 30 // u manjem rezultatu pretrage koriste se veće ikonice
 const zumPocetneMape = 7 // dotle na telefonu ima mesta samo za čuvene, pa se slažu gušće
 const razmakNaTelefonu = 6
 const zumManjeVaznih = 10 // na telefonu ocena 3 i manje
 const najmanjeMesto = 48 // sitne ikonice, npr. grobalja, inače bi se nagomilale na ekranu
 const razmakUzCelinu = 4
+const najdaljiPomak = 400 // piksela; toliko mesta traži i dvadesetak bista upisanih na istoj tački
 
 /** Od ovog zuma spomenik može da ima svoju ikonicu, a dotle ga predstavlja celina.
  * @param {Marker} marker
@@ -61,6 +66,17 @@ const poVaznosti = (a, b) => b.prioritet - a.prioritet || (a.spomen.id < b.spome
 
 const jeStanica = (marker, {stanice}) => stanice.has(marker.spomen.id)
 const stalnoVidljiv = (marker, prikaz) => jeStanica(marker, prikaz) || prikaz.oznacen(marker.spomen.id)
+
+/** Veliki ekran bi u gustom kraju prikazao stotine ikonica; važni i označeni ostaju, a izbliza i svi za koje ima mesta.
+ * @param {Marker} marker @param {Prikaz} prikaz */
+const ogranicen = (marker, prikaz) => !prikaz.telefon && prikaz.zum < zumSvih
+  && marker.najmanjiZum > zumVaznih && !stalnoVidljiv(marker, prikaz)
+
+/** @param {Marker} marker @param {number} zum */
+const deoMape = (marker, zum) => {
+  const {x, y} = marker.tacka(zum)
+  return `${Math.floor(x / stranaDela)},${Math.floor(y / stranaDela)}`
+}
 
 /** @param {Okvir} okvir @param {number} x @param {number} [y] @returns {Okvir} */
 const prosiri = ({levo, desno, gore, dole}, x, y = x) => ({levo: levo - x, desno: desno + x, gore: gore - y, dole: dole + y})
@@ -137,17 +153,32 @@ export default class Vidljivost {
     return marker.najmanjiZum >= zumManjeVaznih ? doNajmanjegMesta(mesto) : mesto
   }
 
-  /** Slaže ikonice po važnosti; ona za koju nema mesta otpada, osim obavezne.
+  /** Slaže ikonice po važnosti; ona za koju nema mesta ili joj je deo mape popunjen otpada, osim obavezne.
    * @param {Marker[]} kandidati @param {Prikaz} prikaz @param {boolean} uvecano @param {(marker: Marker) => boolean} obavezan */
   slozi(kandidati, prikaz, uvecano, obavezan) {
     const zauzeto = new Raspored()
+    /** @type {Map<string, number>} */
+    const popunjenost = new Map()
+    const popunjen = (deo, marker) => !uvecano && popunjenost.get(deo) >= najviseUDelu && ogranicen(marker, prikaz)
     const prvenstvo = marker => obavezan(marker) ? 2 : Number(stalnoVidljiv(marker, prikaz))
     return [...kandidati].sort((a, b) => prvenstvo(b) - prvenstvo(a) || poVaznosti(a, b)).filter(marker => {
+      const deo = deoMape(marker, prikaz.zum)
       const okvir = this.mesto(marker, prikaz, uvecano)
-      if (!obavezan(marker) && !zauzeto.slobodno(okvir)) return false
+      if (!obavezan(marker) && (popunjen(deo, marker) || !zauzeto.slobodno(okvir))) return false
       zauzeto.dodaj(okvir)
+      popunjenost.set(deo, (popunjenost.get(deo) ?? 0) + 1)
       return true
     })
+  }
+
+  /** Na najvećem zumu niko ne čeka mesto: najvažniji ostaje na svojoj tački, a ostali koji bi ga preklopili staju oko njega.
+   * Tačno locirani su ispred približnih. Izabran nema prednost, da se raspored ne menja na dodir. Stanice stoje na tački, jer je tu i njihov broj.
+   * @param {Marker[]} kandidati @param {Prikaz} prikaz @param {boolean} uvecano @returns {Map<Marker, [number, number]>} */
+  razmakni(kandidati, prikaz, uvecano) {
+    const zauzeto = new Raspored()
+    const prvenstvo = marker => jeStanica(marker, prikaz) ? 2 : Number(!marker.spomen.priblizno)
+    return new Map([...kandidati].sort((a, b) => prvenstvo(b) - prvenstvo(a) || poVaznosti(a, b)).map(marker =>
+      [marker, zauzeto.pomeri(this.mesto(marker, prikaz, uvecano), jeStanica(marker, prikaz) ? 0 : najdaljiPomak)]))
   }
 
   /** Spomenici koji popunjavaju filtrirani prikaz dok ih u kadru ne bude koliko i u merilu.
@@ -187,7 +218,8 @@ export default class Vidljivost {
 
     const uvecano = this.trazi && kandidati.length <= najviseUvecanih
     const znak = marker => marker.okvirZnaka(zum, uvecano)
-    let vidljivi = this.slozi(kandidati, prikaz, uvecano, obavezan)
+    const pomaci = prikaz.najveciZum ? this.razmakni(kandidati, prikaz, uvecano) : null
+    let vidljivi = pomaci ? [...pomaci.keys()] : this.slozi(kandidati, prikaz, uvecano, obavezan)
     /** @type {[number, number] | undefined} */
     let pomakDela
     if (deo && !vidljivi.includes(deo)) {
@@ -197,7 +229,7 @@ export default class Vidljivost {
       vidljivi = vidljivi.filter(marker => obavezan(marker) || zauzeto.slobodno(znak(marker)))
       vidljivi.push(deo)
     }
-    const pomakMarkera = marker => marker === deo ? pomakDela : undefined
+    const pomakMarkera = marker => pomaci ? pomaci.get(marker) : marker === deo ? pomakDela : undefined
     if (this.meriloGustine !== null && zum < zumSvih) vidljivi.push(...this.dopuna(vidljivi, prikaz, uvecano, pomakMarkera))
 
     const saIkonicom = new Set(vidljivi)

@@ -532,6 +532,60 @@ test('traka se osvezi jednom posle touchpad pokreta i ceka zavrsetak prevlacenja
   }
 })
 
+test('pomeranje točkićem bira ikonice tek kad točkić stane', async () => {
+  await otvori()
+  assert.deepEqual(await izvrsi(`(async () => {
+    const {mapa} = await import('./src/klase/mapa.js')
+    const javljeno = {movestart: 0, move: 0, moveend: 0}
+    const broj = ({type}) => { javljeno[type]++ }
+    const pocetak = mapa.getCenter()
+    mapa.on('movestart move moveend', broj)
+    for (let i = 0; i < 8; i++) {
+      mapa.getContainer().dispatchEvent(new WheelEvent('wheel', {deltaX: 8, cancelable: true}))
+      await new Promise(r => setTimeout(r, 25))
+    }
+    const uToku = {...javljeno}
+    await new Promise(r => setTimeout(r, 400))
+    mapa.off('movestart move moveend', broj)
+    return {pomerena: mapa.getCenter().lng > pocetak.lng, vise: uToku.move > 1,
+      uToku: [uToku.movestart, uToku.moveend], posle: [javljeno.movestart, javljeno.moveend]}
+  })()`), {pomerena: true, vise: true, uToku: [1, 0], posle: [1, 1]})
+})
+
+test('na velikom ekranu ikonica ima umereno, a pri pomeranju ne nestaju dok su u vidiku', async () => {
+  try {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false})
+    await otvori()
+    const ishod = await izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
+      const ekran = L.bounds([0, 0], [1920, 1080])
+      const mesta = () => {
+        const nadjena = new Map()
+        mapa.eachLayer(sloj => {
+          if (sloj.options.icon?.options.className?.includes('oznaka-spomenika')) nadjena.set(sloj, mapa.latLngToContainerPoint(sloj.getLatLng()))
+        })
+        return nadjena
+      }
+      return [[[44.81, 20.46], 9], [[46.05, 14.5], 11], [[45.4, 15.5], 11]].map(([centar, zum]) => {
+        const nestalo = [[480, 0], [-480, 0], [0, 270], [0, -270]].map(pomeraj => {
+          mapa.setView(centar, zum, {animate: false})
+          const pre = mesta()
+          mapa.panBy(pomeraj, {animate: false})
+          const posle = mesta()
+          return [...pre].filter(([sloj, mesto]) => ekran.contains(mesto) && ekran.contains(mesto.subtract(pomeraj)) && !posle.has(sloj)).length
+        })
+        mapa.setView(centar, zum, {animate: false})
+        return {nestalo, broj: mesta().size}
+      })
+    })`)
+    for (const {nestalo, broj} of ishod) {
+      assert.deepEqual(nestalo, [0, 0, 0, 0])
+      assert.ok(broj > 100 && broj < 280, `ikonica ${broj}`)
+    }
+  } finally {
+    await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true})
+  }
+})
+
 test('traka prati mapu, važnost i filtere, a prazan predeo je sakriva', async () => {
   await otvori()
   const proveri = async () => izvrsi(`(async () => {
@@ -1593,6 +1647,47 @@ test('približna lokacija ima upitnik preko ikonice i istu oznaku u legendi', as
   const legenda = "document.querySelector('dugme-legenda').shadowRoot"
   await izvrsi(`${legenda}.querySelector('#dugme').click()`)
   assert.ok(await izvrsi(`[...${legenda}.querySelectorAll('img')].some(img => img.getAttribute('src') === ${JSON.stringify(slika)})`))
+})
+
+test('na najvećem zumu se vide sve ikonice i ne preklapaju se, ni kad je mnogo spomenika na istoj tački', async () => {
+  await otvori()
+  const {uKadru, bezIkonice, preklopljeni} = await izvrsi(`Promise.all([import('./src/klase/mapa.js'), import('./src/utils/ikonice.js')]).then(([{mapa}, {senka}]) => {
+    const markeri = document.querySelector('polje-pretraga').filtrirano.map(s => s.marker)
+    const poTacki = new Map()
+    markeri.forEach(m => poTacki.set(String(m.dajPoziciju()), [...poTacki.get(String(m.dajPoziciju())) ?? [], m]))
+    const [najgusca] = [...poTacki.values()].sort((a, b) => b.length - a.length)
+    mapa.setView(najgusca[0].dajPoziciju(), mapa.getMaxZoom(), {animate: false})
+    const uKadru = markeri.filter(m => mapa.getBounds().contains(m.dajPoziciju()))
+    const razmera = m => m.razmeraNa(mapa.getZoom())
+    const znak = m => {
+      const {left, top, right, bottom} = m.element.getElement().getBoundingClientRect()
+      return {left: left + senka.levo * razmera(m), top, right: right - senka.desno * razmera(m), bottom: bottom - senka.dole * razmera(m)}
+    }
+    const nacrtani = uKadru.filter(m => m.oznakaNaMapi?.getElement())
+    const preklopljeni = nacrtani.flatMap((m, i) => nacrtani.slice(i + 1).filter(n => {
+      const a = znak(m), b = znak(n)
+      return a.right - 1 > b.left && a.left < b.right - 1 && a.bottom - 1 > b.top && a.top < b.bottom - 1
+    }).map(n => m.spomen.id + ' ' + n.spomen.id))
+    return {uKadru: uKadru.length, bezIkonice: uKadru.filter(m => !nacrtani.includes(m)).map(m => m.spomen.id), preklopljeni}
+  })`)
+  assert.ok(uKadru >= 10, `spomenika u kadru ${uKadru}`)
+  assert.deepEqual({bezIkonice, preklopljeni}, {bezIkonice: [], preklopljeni: []})
+})
+
+test('na najvećem zumu nijedna celina ne ostaje skrivena, a ni ijedan drugi spomenik', async () => {
+  await otvori()
+  const {celina, skrivene, skriveno} = await izvrsi(`Promise.all([import('./src/klase/mapa.js'), import('./src/utils/vidljivost.js')]).then(([{mapa}, {default: Vidljivost}]) => {
+    const markeri = document.querySelector('polje-pretraga').filtrirano.map(s => s.marker)
+    const sviVide = () => true
+    const {vidljivi} = new Vidljivost(markeri).izaberi({zum: mapa.getMaxZoom(), najveciZum: true, telefon: true, uKadru: sviVide, uOkolini: sviVide,
+      izabran: null, stanice: new Set(), oznacen: () => false})
+    const saIkonicom = new Set(vidljivi.map(({marker}) => marker))
+    const roditelji = new Set(markeri.map(m => m.spomen.celina))
+    const celine = markeri.filter(m => roditelji.has(m.spomen.id))
+    return {celina: celine.length, skrivene: celine.filter(m => !saIkonicom.has(m)).map(m => m.spomen.id), skriveno: markeri.length - saIkonicom.size}
+  })`)
+  assert.ok(celina > 100, `celina ${celina}`)
+  assert.deepEqual({skrivene, skriveno}, {skrivene: [], skriveno: 0})
 })
 
 test('približne lokacije ne prekrivaju precizni spomenik u istom mestu', async () => {

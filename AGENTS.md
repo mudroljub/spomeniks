@@ -12,6 +12,8 @@ Svaku odluku o podacima i aplikaciji meri iskustvom putnika (korisnik, 2026-10-2
 
 **Mreža znanja, prvo lokalno** (korisnik, 30.12.2026): ljudi, jedinice, događaji i organizacije kojima su posvećeni naši spomenici, sa datumima, kratkim opisom, člancima i međusobnim vezama, čuvaju se u `data/izvori/znanje.json`. Pre traženja na mreži pitaj `python -I alati/znanje.py <ime>`: daje i naše spomenike te ličnosti, jedinice ili događaja. Ono što se sa mreže jednom preuzme ostaje u projektu, da se isti zahtev ne ponavlja: stavku koje nema dodaje `python -I alati/znanje.py dopuni Q…`. Pravila su u [autorima i posvetama](.claude/skills/spomenici-zetva/references/autori-i-posvete.md#mreža-znanja).
 
+**Izrazi iz razgovora** (celina, prozor, žetva, „izbaci“…) objašnjeni su u [pojmovniku](docs/POJMOVNIK.md).
+
 ## Raspored podataka
 
 U `data/` su samo fajlovi koje aplikacija učitava i njihovi tipovi. Sve ostalo ide u podfoldere: podaci van mape (arhiva i bez lokacije) u `data/van-mape/`, odakle aplikacija učitava samo spisak bez lokacije, za filter po lokaciji, izvori u `data/izvori/`, knjige u `data/knjige/`, a provere i beleške u `data/provere/`.

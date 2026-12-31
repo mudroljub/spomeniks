@@ -90,9 +90,13 @@ Ocena između dva praga pripada nižem: 7,5 se vidi od zuma 8, kao i 7. Obične 
 
 ## Raspored ikonica
 
-Ova pravila primenjuje [vidljivost.js](../src/utils/vidljivost.js). Ikonice ostaju na tačkama iz baze. Mapa uzima spomenike po važnosti i prikazuje svaku ikonicu koja staje bez preklapanja. Ako se dve ikonice preklapaju, manje važna čeka slobodan prostor. Isto pravilo važi u pretrazi i pri najvećem zumu. Izabrani spomenik i stanice ture imaju prednost, a korisničke oznake dolaze pre običnih. Kada se izabere skriveni deo memorijalne celine, njegova ikonica pojavljuje se neposredno uz ikonicu celine.
+Ova pravila primenjuje [vidljivost.js](../src/utils/vidljivost.js). Ikonice ostaju na tačkama iz baze. Mapa uzima spomenike po važnosti i prikazuje svaku ikonicu koja staje bez preklapanja. Ako se dve ikonice preklapaju, manje važna čeka slobodan prostor. Isto pravilo važi u pretrazi. Izabrani spomenik i stanice ture imaju prednost, a korisničke oznake dolaze pre običnih. Kada se izabere skriveni deo memorijalne celine, njegova ikonica pojavljuje se neposredno uz ikonicu celine.
 
 Kad je uključen filter pa u kadru ostane mesta, dopuna dodaje i niže ocenjene pre njihovog zuma, istim redosledom, dok ih ne bude koliko i inače.
+
+**Na najvećem zumu (18)** moraju se prikazati sve ikonice, a memorijalne celine su obavezan minimum: nijedna ne sme ostati skrivena (korisnik, 2026-12-31). Najvažnija ostaje na svojoj tački, a one koje bi se sa njom preklopile razmiču se oko nje, na najbliže slobodno mesto; koordinate se ne menjaju. Tačno locirani imaju prednost nad približnim, a stanice ture ostaju na svojim tačkama.
+
+**Na računaru** je do zuma 14 mapa podeljena na kvadrate od 256 piksela i u svakom su najviše četiri najvažnije ikonice, da ih na velikom ekranu ne bude previše i da pri pomeranju ne nestaju. Ostale se pojavljuju kad se mapa približi. Spomenici sa ocenom 5 i više, stanice ture, korisničke oznake i mali rezultat pretrage (do 30) prikazuju se i preko te granice.
 
 **Na telefonu** pri rasporedu se računa i prostor za dodir:
 

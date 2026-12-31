@@ -1,7 +1,7 @@
 // @ts-check
 import {dajOznaku, promene} from '../utils/oznake.js'
 import {dajNaziv, dajRutu, promeneRute} from '../utils/ruta.js'
-import Vidljivost from '../utils/vidljivost.js'
+import Vidljivost, {stranaDela} from '../utils/vidljivost.js'
 
 const link = (adresa, ime) => `© <a href="${adresa}" target="_blank" rel="noopener">${ime}</a>`
 
@@ -69,15 +69,34 @@ mapa.on('dragstart', () => {
 })
 
 const pragZuma = 40
+const mirovanjeTockica = 120 // ms bez pomeraja posle kojih je točkić stao
 let zbirZuma = 0
 let pomerajTockica = L.point(0, 0)
 let frejmPomeranja
+let krajPomeranja
+
+// Na `moveend` se iznova biraju sve ikonice, pa bi javljanje u svakom kadru kočilo pomeranje.
+const zavrsiPomeranje = () => {
+  krajPomeranja = undefined
+  mapa.fire('moveend')
+}
+
+// Prevlačenje ili zum preuzima započeto pomeranje i sam javlja kraj.
+mapa.on('movestart', () => {
+  clearTimeout(krajPomeranja)
+  krajPomeranja = undefined
+})
 
 const primeniPomerajTockica = () => {
   const pomeraj = mapa._limitOffset(pomerajTockica.round(), mapa.options.maxBounds)
   pomerajTockica = L.point(0, 0)
   frejmPomeranja = undefined
-  if (pomeraj.x || pomeraj.y) mapa.panBy(pomeraj, {animate: false})
+  if (!pomeraj.x && !pomeraj.y) return
+  if (krajPomeranja === undefined) mapa.fire('movestart')
+  mapa._rawPanBy(pomeraj)
+  mapa.fire('move')
+  clearTimeout(krajPomeranja)
+  krajPomeranja = setTimeout(zavrsiPomeranje, mirovanjeTockica)
 }
 
 mapa.getContainer().addEventListener('wheel', e => {
@@ -135,17 +154,29 @@ const ukloni = marker => marker.slojevi.forEach(s => sloj.removeLayer(s))
 /** Spomenik iz linka koji pretraga i filteri isključuju. */
 const dajVanIzbora = () => otvorenIzLinka && !vidljivost.markeri.includes(otvorenIzLinka) ? otvorenIzLinka : null
 
+/** Granice proširene do ivica delova mape; u presečenom delu izbor bi se menjao sa pomeranjem. */
+const doIvicaDelova = (granice, zum) => {
+  const ivica = (ugao, zaokruzi) => {
+    const {x, y} = mapa.project(ugao, zum).divideBy(stranaDela)
+    return mapa.unproject([zaokruzi(x) * stranaDela, zaokruzi(y) * stranaDela], zum)
+  }
+  return L.latLngBounds(ivica(granice.getNorthWest(), Math.floor), ivica(granice.getSouthEast(), Math.ceil))
+}
+
 const osvezi = () => {
   const kadar = mapa.getBounds()
-  const okolina = kadar.pad(0.15)
   const zum = mapa.getZoom()
+  const najveciZum = zum === mapa.getMaxZoom()
+  const zaCrtanje = kadar.pad(najveciZum ? 0.5 : 0.15) // na najvećem zumu ikonica može stajati dalje od svoje tačke
+  const okolina = doIvicaDelova(zaCrtanje, zum)
   const uOkolini = marker => okolina.contains(marker.dajPoziciju())
   const vanIzbora = dajVanIzbora()
   const vidiSeVanIzbora = vanIzbora && !delaAutora && (dajNaziv() || otvorenSaStraniceAutora) && uOkolini(vanIzbora)
   if (vanIzbora && !vidiSeVanIzbora) ukloni(vanIzbora)
 
-  const {vidljivi, uvecano} = vidljivost.izaberi({
+  const {vidljivi: izabrani, uvecano} = vidljivost.izaberi({
     zum,
+    najveciZum,
     telefon: telefon.matches,
     uKadru: marker => kadar.contains(marker.dajPoziciju()),
     uOkolini,
@@ -154,6 +185,7 @@ const osvezi = () => {
     oznacen: id => Boolean(dajOznaku(id)),
     vanIzbora: vidiSeVanIzbora ? vanIzbora : null,
   })
+  const vidljivi = izabrani.filter(({marker}) => zaCrtanje.contains(marker.dajPoziciju()))
   const nacrtani = new Set(vidljivi.map(({marker}) => marker))
   vidljivost.markeri.forEach(marker => { if (!nacrtani.has(marker)) ukloni(marker) })
   vidljivi.forEach(({marker, pomak, broj}) => {
