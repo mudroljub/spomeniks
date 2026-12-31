@@ -6,7 +6,7 @@
     zajedničko: [--drzava Serbia] [--broj 30]
     python -I alati/red.py celine    [--grupe | --spisak]   # spomenici viših vrsta koje treba pregledati za podelu na delove
     python -I alati/red.py autori    [--trazi Logo] [--broj 60]   # autori po broju dela, sa delima bez slike
-    python -I alati/red.py slucajevi [--trazi Topola]    # otvorena pitanja koja treba rešiti, po mestu, ID-ju ili reči
+    python -I alati/red.py slucajevi [--trazi Topola]    # otvorena pitanja, grupisana po državi i najbližem većem gradu; traži po mestu, ID-ju ili reči
     python -I alati/red.py upozorenja [--trazi Topola]   # trajna upozorenja: šta ne spajati, ne unositi i ne tražiti ponovo
     python -I alati/red.py izvori    [--trazi Makedonija]  # šta je od izvora obrađeno i šta ostaje; prvo prioriteti
 
@@ -18,7 +18,7 @@ import argparse, collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 import celine
 from bodovanje import cuven
-from pretraga import Zapisi, norm
+from pretraga import Zapisi, norm, udaljenost
 from zapis import IZVORI, slobodna_slika, ucitaj_bazu, ucitaj_bez_lokacije
 
 BELESKE = {'podaci': ('sredjivanje.json', 'dopuna-nereseno'), 'slike': ('fotografije.json', 'fotografije-otvoreno'),
@@ -29,6 +29,7 @@ EVIDENCIJA_IZVORA = 'data/izvori/evidencija.json'
 STATUSI = ('delimično', 'nije obrađeno', 'zatvoreno')
 VAZNOST = {'spomen-park': 8, 'muzej': 8, 'spomenik': 8, 'spomen-groblje': 7, 'statua': 7, 'reljef': 6, 'freska': 6, 'spomen-kuca': 5}
 VAZNOST_CUVENOG = 10
+VECI_GRAD = 20  # toliko spomenika ima mesto oko koga se grupišu otvoreni slučajevi
 DELA = {'spomenik', 'statua', 'reljef', 'freska'}  # pojedinačna dela: za podatke samo čuvena, sa autorom ili sa člankom
 PRVI_ZA_LOCIRANJE = {'spomenik', 'statua'}
 STRUCNI_IZVORI = ('hrcak.srce.hr', 'academia.edu', 'registar.kulturnadobra.hr', 'eid.gov.si', 'uzkn.gov.mk', 'nasledje.gov.rs')
@@ -179,6 +180,28 @@ def beleske_po_mestu(s, posao, stavke):
     return vezani + ([f'bez ID-ja za ovo mesto: {ostali} (red.py {posao} --trazi "{s['mesto']}")'] if ostali else [])
 
 
+def grupisi_po_mestima(stavke, zapisi):
+    """Grupe (država, najbliži veći grad) sa stavkama: pitanja iz istog kraja rešavaju se zajedno, iz istih izvora."""
+    def tacka(s): return s.get('koordinate') or s.get('naselje')
+    po_id, po_mestu, broj = {s['id']: s for s in zapisi}, collections.defaultdict(list), collections.Counter()
+    for s in zapisi:
+        if tacka(s):
+            po_mestu[s.get('mesto')].append(s)
+            if '(' not in s.get('mesto', '('): broj[s['drzava'], s['mesto']] += 1
+    gradovi = [(drzava, mesto, tacka(po_mestu[mesto][0])) for (drzava, mesto), n in broj.items() if n >= VECI_GRAD]
+    grupe = collections.defaultdict(list)
+    for x in stavke:
+        s = next((po_id[i] for i in x.get('ids', ()) if i in po_id and tacka(po_id[i])), None) or next((po_mestu[m][0] for m in x['mesta'] if m in po_mestu), None)
+        if not s:
+            grupe['', 'mesto nije u bazi'].append(x)
+            continue
+        t = tacka(s)
+        blizu = [g for g in gradovi if g[0] == s['drzava']]
+        grad = min(blizu, key=lambda g: udaljenost(t['lat'], t['lng'], g[2]['lat'], g[2]['lng']))[1] if blizu else s['mesto']
+        grupe[s['drzava'], grad].append(x)
+    return sorted(grupe.items(), key=lambda g: (not g[0][0], g[0]))
+
+
 def ispisi_spisak(posao, trazi):
     stavke = ucitaj({**PO_MESTU, 'izvori': EVIDENCIJA_IZVORA}[posao])
     if trazi: stavke = [x for x in stavke if norm(trazi) in norm(json.dumps(x, ensure_ascii=False))]
@@ -187,7 +210,13 @@ def ispisi_spisak(posao, trazi):
         print(f'Ukupno {len(stavke)}: ' + ', '.join(f'{k} {n}' for k, n in collections.Counter(x['status'] for x in stavke).items()))
     else:
         print(f'Ukupno {len(stavke)}')
+    naslovi = {}
+    if posao == 'slucajevi':
+        grupe = grupisi_po_mestima(stavke, ucitaj_bazu() + ucitaj_bez_lokacije())
+        stavke = [x for _, g in grupe for x in g]
+        naslovi = {id(g[0]): f"{', '.join(filter(None, kljuc))} ({len(g)})" for kljuc, g in grupe}
     for x in stavke:
+        if id(x) in naslovi: print(f'\n== {naslovi[id(x)]} ==')
         if posao in PO_MESTU:
             print(f"\n{', '.join(x['mesta'])}: {x['beleska']}")
             polja = (('ID', ', '.join(x.get('ids', ()))),)

@@ -68,6 +68,8 @@ KATEGORIJE = {
 ISPRAVKE = {
     'Q110045570': {'vrsta': 'čovek'}, 'Q110045285': {'vrsta': 'čovek'}, 'Q110045286': {'vrsta': 'čovek'},  # Wikidata stavke bez ijednog podatka
     'Q12757672': {'vrsta': 'događaj'}, 'Q8030830': {'vrsta': 'organizacija'}, 'Q12284195': {'vrsta': 'mesto'},  # naziv vara: pohod brigada, front žena, logor Krsto Pole
+    'Q3541457': {'do': '1943-04-12'},  # Stjepan Abrlić: dan pogibije sa spomenika u Lisoviću, Wikidata ima samo godinu
+    'Q135594466': {'do': '1944-07-04', 'opis': 'sudija iz Valjeva i politički komesar partizanskog bataljona'},  # Andra Savčić: ploča na spomeniku daje dan smrti, a Wikidata samo godinu
     'Q134367603': {'od': '1921-04-14', 'do': None},  # Blaže Džunov: datum rođenja upisan kao datum smrti
 }
 PAUZA_VIKIPEDIJE = 10  # na 3,5 s srpska Vikipedija posle dvadesetak zahteva vraća 429

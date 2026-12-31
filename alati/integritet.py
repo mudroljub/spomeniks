@@ -473,6 +473,31 @@ CELINE_NA_ISTOM_MESTU = [
     ['nova-gorica-bebler', 'nova-gorica-kipi-poveljnikov-bataljona-gregorcic'],
     ['mavrovi-anovi-bista-na-zlate-malakovski', 'mavrovi-anovi-bista-na-cede-filipovski-dame'],
     ['laze', 'klana-spomenik-palim-borcima'],
+    # Bista kraj spomenika, ploče na istoj sinagogi i dva dela istog spomenika, odluke.json#pregled-po-planu-9-commons-2026-12-31.
+    ['kladanj-spomenik-palim-borcima', 'kladanj-bista-akifa-seremeta'],
+    ['novi-sad-sinagoga-spomenik-palim-jevrejima', 'novi-sad-sinagoga-deportovanim-jevrejima'],
+    ['kostunici-ratku-mitrovicu', 'kostunici-odlazak-mestana-u-borbu-1941-godine'],
+    # Karta uz spomenik i ploče na istoj zgradi, odluke.json#pregled-po-planu-8-knoki-2026-12-31.
+    ['tavankut', 'tavankut-karta-partizanskih-baza'],
+    ['bosanski-petrovac-spomen-ploca-prvom-kongresu-sani', 'bosanski-petrovac-spomen-ploce-u-domu-kulture'],
+    ['bijeljina-spomen-ploca-konferenciji-skoj-a-u-martu', 'bijeljina-spomen-ploca-sastanku-odrzanom-u-januaru'],
+    # Spomenik i ploča na istom mestu, odluke.json#pregled-po-planu-14-commons-2026-12-31.
+    ['markusica-spomenik-palim-borcima-i-zrtvama-fasizma', 'markusica-kosti-rakinu'],
+    # Reljef u muzeju kod spomenika, dva spomenika u istom parku i bista uz mauzolej, odluke.json#pregled-po-planu-15-knoki-2026-12-31.
+    ['rudo', 'rudo-reljef-u-muzeju'],
+    ['centa-spomenik-streljanim-rodoljubima', 'centa-spomenik-poginulim-cencanima'],
+    ['preljina-bista-radovana-jovanovica', 'preljina-palim-borcima-za-slobodu'],
+    ['preljina-bista-radovana-jovanovica', 'preljina-reljef-na-mauzoleju'],
+    # Mozaik u pločniku oko spomenika i muzej na istom trgu, dve grobnice na gradskom groblju i dve biste pred školom,
+    # odluke.json#pregled-po-planu-16-knoki-2026-12-31 i 18.
+    ['museum-to-1st-prolet-brigade', 'rudo-mozaik-puta-prve-proleterske'],
+    ['rudo-bista-filipa-kljajica-fice', 'rudo-mozaik-puta-prve-proleterske'],
+    ['rudo-bista-josipa-broza-tita', 'rudo-mozaik-puta-prve-proleterske'],
+    ['rudo-reljef-u-muzeju', 'rudo-mozaik-puta-prve-proleterske'],
+    ['danilovgrad-spomen-kosturnica', 'danilovgrad-grobnica-vukotica-i-kalezica'],
+    ['plav-bista-beca-basica', 'plav-bista-jusufa-redzepagica'],
+    # Bista u zgradi stare VMA i spomen-obeležje na njenoj fasadi, odluke.json#pregled-po-planu-12-commons-2026-12-31.
+    ['beograd-bista-ravijojle-jankovic', 'beograd-palim-lekarima-farmaceutima-i-studentima'],
     ['cestereg-bista-trive-latinovica', 'cestereg-spomenik-palim-borcima-i-zrtvama-fasistickog-terora'],
     ['leskovac-spomenik-pionirima', 'leskovac-bista-stojana-ljubica', 'leskovac-spomenik-kosti-stamenkovicu'],
     ['gornji-milanovac-spomenik-na-zajednickoj-grobnici', 'gornji-milanovac-spomenik-na-zajednickoj-grobnici-2'],
@@ -588,6 +613,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('krivelj-spomen-cesma', 'krivelj-bista-dragoljuba-simonovica-dragija'),
     # Spomenik je u školskom dvorištu, bista ispred susedne mesne zajednice, odluke.json#lokacije-novih-priblizne-2026-12-30
     ('krusevac-spomenik-palim-borcima', 'krusevac-bista-nade-markovic'),
+    # Biste na istom travnjaku pored pošte, nekoliko metara od spomenika, odluke.json#dopuna-kolubarski-okrug-2026-12-31
+    ('pecka-spomenik-zrtvama-fasistickog-terora', 'pecka-bista-dragutina-andrica', 'pecka-bista-koste-andrica'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 # spomenik ili bista koji stoje uz niz bista, a nisu deo te celine

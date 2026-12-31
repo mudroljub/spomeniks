@@ -61,6 +61,8 @@ Pre obrade PDF-a proveri `pdfinfo`, `pdftotext -enc UTF-8 -layout` (bez `-enc UT
 
 Autora i priređivača uzmi iz impresuma: osoba navedena „za izdavače“ nije automatski autor knjige. Pregled pronađenih izvora vodi u tematskoj belešci, sa dostupnošću punog teksta i ograničenjima; ne računaj bibliografski zapis kao preuzetu knjigu.
 
+**Knjiga je obrađena tek kad je sa skena prepisano svako polje svakog predmeta**, i za ploče i česme: godina, autor, položaj, natpis, broj palih, datumi događaja. Uvoz samo naziva, tačaka ili fotografija ostavlja izvor „delimično“ obrađenim. Prepis prati i tabla čitljiva samo na fotografiji: njen natpis se vezuje za zapis kao i tekst strane, jer ga poređenje po tekstu preskoči.
+
 Kad OCR ne daje pouzdan natpis, čitaj sken na najmanje 150 dpi. Fotografija natpisa ima prednost nad suprotnim štampanim prepisom; nečitka mesta označi u sirovim zapisima i ne objavljuj nepotpun natpis kao celovit. Proveri uzorak od 20 zapisa prema izvornim stranama; više od dve greške zahteva ispravku postupka i širu proveru pogođenog dela. Godina stradanja, osnivanja ustanove ili početka gradnje nije automatski godina podizanja spomenika.
 
 Posle rada ažuriraj odgovarajući unos u [evidenciji izvora](../../../../docs/IZVORI.md#održavanje-evidencije): datum, tačno obrađen skup i vrstu posla, rezultat, preostali deo i uslov za ponavljanje. Razlikuj preuzet, delimično obrađen i završen prolaz; ako obim nije poznat, napiši to. Nemoj ponovo prepisivati ceo izvor radi nekoliko otvorenih identiteta.

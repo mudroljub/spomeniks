@@ -9456,47 +9456,6 @@
         "dokaz": "Pregledani slika i opis.",
         "datum": "2026-12-31"
       },
-      "kolasin-spomenik-palim-borcima": {
-        "ishod": "celina",
-        "delovi": [
-          {
-            "naziv": "Janko Ćirović",
-            "vrsta": "bista",
-            "id": "kolasin-bista-janka-cirovica"
-          },
-          {
-            "naziv": "Milutin Lakićević",
-            "vrsta": "bista",
-            "id": "kolasin-bista-milutina-lakicevica"
-          },
-          {
-            "naziv": "Savo Drljević",
-            "vrsta": "bista",
-            "id": "kolasin-bista-sava-drljevica"
-          },
-          {
-            "naziv": "Spasoje Dragović",
-            "vrsta": "bista",
-            "id": "kolasin-bista-spasoja-dragovica"
-          },
-          {
-            "naziv": "Veljko Vlahović",
-            "vrsta": "bista",
-            "id": "kolasin-bista-veljka-vlahovica"
-          },
-          {
-            "naziv": "Vukman Kruščić",
-            "vrsta": "bista",
-            "id": "kolasin-bista-vukmana-kruscica"
-          }
-        ],
-        "dokaz": "Spomenik Database: spomenik stoji u centralnom parku, okružen bistama heroja.",
-        "datum": "2026-12-31",
-        "susedi": [
-          "kolasin"
-        ],
-        "podeljeno": "2026-12-31"
-      },
       "komarna-vas": {
         "ishod": "jedno-delo",
         "dokaz": "Pregledani slika i opis.",
@@ -9534,12 +9493,20 @@
         "datum": "2026-12-31"
       },
       "kotor": {
-        "ishod": "susedi",
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Reljefi na obelisku",
+            "vrsta": "reljef",
+            "id": "kotor-reljefi"
+          }
+        ],
+        "dokaz": "Biste su u istom parku (Park slobode, ranije Slavija), snimci na Google mapama 2026. Gradski park sa igralištem, nije spomen-park: https://lovinmontenegro.com/attractions/kotor-municipality/kotor/freedom-park-kotor/",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31",
         "susedi": [
           "kotor-bista-masa-brguljana"
-        ],
-        "dokaz": "Posebna mesta, do 51 m.",
-        "datum": "2026-12-31"
+        ]
       },
       "kovacica": {
         "ishod": "susedi",
@@ -10924,11 +10891,6 @@
         "datum": "2026-12-31",
         "podeljeno": "2026-12-31"
       },
-      "sremska-mitrovitca": {
-        "ishod": "jedno-delo",
-        "dokaz": "Pregledani slika i opis.",
-        "datum": "2026-12-31"
-      },
       "srpenica": {
         "ishod": "jedno-delo",
         "dokaz": "Uz figuru su samo topovi.",
@@ -11401,6 +11363,123 @@
         "datum": "2026-12-31",
         "podeljeno": "2026-12-31",
         "mesto": "Spomen-park"
+      },
+      "kolasin": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik palim borcima",
+            "vrsta": "statua",
+            "id": "kolasin-spomenik-palim-borcima"
+          },
+          {
+            "naziv": "Janko Ćirović",
+            "vrsta": "bista",
+            "id": "kolasin-bista-janka-cirovica"
+          },
+          {
+            "naziv": "Jelica Mašković",
+            "vrsta": "bista",
+            "id": "kolasin-bista-jelice-maskovic"
+          },
+          {
+            "naziv": "Milutin Lakićević",
+            "vrsta": "bista",
+            "id": "kolasin-bista-milutina-lakicevica"
+          },
+          {
+            "naziv": "Savo Drljević",
+            "vrsta": "bista",
+            "id": "kolasin-bista-sava-drljevica"
+          },
+          {
+            "naziv": "Spasoje Dragović",
+            "vrsta": "bista",
+            "id": "kolasin-bista-spasoja-dragovica"
+          },
+          {
+            "naziv": "Veljko Vlahović",
+            "vrsta": "bista",
+            "id": "kolasin-bista-veljka-vlahovica"
+          },
+          {
+            "naziv": "Vukman Kruščić",
+            "vrsta": "bista",
+            "id": "kolasin-bista-vukmana-kruscica"
+          }
+        ],
+        "dokaz": "Spomenik i biste stoje u parku uz Spomen-dom, oko 110 m od njega; korisnik, 31.12.2026: jedna celina, jer putnik nalazi sve odjednom.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "sremska-mitrovitca": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Urna",
+            "vrsta": "spomenik",
+            "id": "sremska-mitrovitca-urna"
+          },
+          {
+            "naziv": "Plamenovi",
+            "vrsta": "spomenik",
+            "id": "sremska-mitrovitca-plamenovi"
+          },
+          {
+            "naziv": "Spomen-kamen narodnim herojima",
+            "vrsta": "spomen-obelezje",
+            "id": "sremska-mitrovitca-kamen-heroja"
+          },
+          {
+            "naziv": "Triglav",
+            "vrsta": "spomenik",
+            "id": "sremska-mitrovitca-triglav"
+          },
+          {
+            "naziv": "Crnogorska skulptura",
+            "vrsta": "spomenik",
+            "id": "sremska-mitrovitca-crnogorska-skulptura"
+          }
+        ],
+        "dokaz": "https://www.spomenikdatabase.org/sremska-mitrovica ; https://nasledje.gov.rs/index.cfm/spomenici/pregled_spomenika?spomenik_id=103632 ; https://zavodsm.rs/spomen-groblje-sremska-mitrovica-2/",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "skela-obrenovac": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Reljefi na spomeniku",
+            "vrsta": "reljef",
+            "id": "skela-obrenovac-reljefi"
+          }
+        ],
+        "dokaz": "Spomenik je sarkofag sa bronzanim reljefima, isti autor: sr Vikipedija i snimci Dungodung (Commons).",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "kotor-bista-masa-brguljana": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Mašo Brguljan",
+            "vrsta": "bista",
+            "id": "kotor-slavija-bista-masa-brguljana"
+          },
+          {
+            "naziv": "Nikola Đurković",
+            "vrsta": "bista",
+            "id": "kotor-slavija-bista-nikole-djurkovica"
+          },
+          {
+            "naziv": "Savo Ilić",
+            "vrsta": "bista",
+            "id": "kotor-slavija-bista-sava-ilica"
+          }
+        ],
+        "dokaz": "Tri biste u nizu, imena na postoljima čitljiva na snimku iz juna 2026.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
       }
     },
     "pregledanaSlika": [
@@ -11639,7 +11718,6 @@
       "dolenja-vas-2",
       "dolenja-vas-lesen-kip-kurircek",
       "dolga-vas-spomenik-judovskim-zrtvam-fasizma",
-      "doli-piva-spomenik-u-dolima",
       "dolno-melnicani-spomenik-na-nob",
       "dolovi-kovacevica-spomenik-nob-u",
       "dolz-grob-s-spomenikom-padlim",

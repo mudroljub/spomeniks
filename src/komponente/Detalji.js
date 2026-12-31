@@ -194,9 +194,7 @@ style.textContent = `
   .opis {
     align-items: flex-end;
     color: #000;
-    cursor: pointer;
     display: flex;
-    gap: 4px;
   }
 
   .opis .tekst {
@@ -207,28 +205,36 @@ style.textContent = `
     overflow: hidden;
   }
 
-  .opis svg {
+  /* Prostor za klik širi se preko praznine oko strelice: ne pomera susedne elemente i ne pokriva tekst, da može da se označi. */
+  .opis button {
+    align-items: flex-end;
+    align-self: stretch;
+    background: none;
+    border: none;
     color: var(--boja);
+    cursor: pointer;
+    display: flex;
     flex: none;
+    margin: -6px -16px -22px 0;
+    padding: 6px 16px 22px 4px;
+  }
+
+  .opis svg {
     height: 22px;
     transition: transform 0.2s;
     width: 22px;
   }
 
-  .opis[aria-expanded="true"] .tekst {
+  .opis:has([aria-expanded="true"]) .tekst {
     -webkit-line-clamp: unset;
     line-clamp: none;
   }
 
-  .opis[aria-expanded="true"] svg {
+  .opis [aria-expanded="true"] svg {
     transform: rotate(180deg);
   }
 
-  .opis.ceo {
-    cursor: auto;
-  }
-
-  .opis.ceo svg {
+  .opis.ceo button {
     display: none;
   }
 
@@ -237,8 +243,11 @@ style.textContent = `
     border: none;
     color: var(--boja);
     cursor: pointer;
+    display: block;
     font: inherit;
-    min-height: 44px;
+    font-size: 14px;
+    margin-left: auto;
+    min-height: 36px;
     padding: 0;
     text-decoration: underline;
   }
@@ -278,13 +287,18 @@ style.textContent = `
     display: block;
     height: 100%;
     object-fit: contain;
+    object-position: top;
     width: 100%;
+  }
+
+  .popunjena img {
+    object-fit: cover;
   }
 
   figcaption {
     background: rgba(0, 0, 0, 0.5);
     border-radius: 4px 0 0 0;
-    bottom: 0;
+    bottom: max(0px, 100% - 100cqw / var(--odnos, 1));
     box-sizing: border-box;
     color: #fff;
     font-size: 11px;
@@ -466,9 +480,12 @@ style.textContent = `
   .natpis summary {
     color: var(--boja);
     cursor: pointer;
-    line-height: 44px;
+    line-height: 36px;
     list-style: none;
-    min-height: 44px;
+  }
+
+  .sadrzaj > .natpis + p {
+    margin-top: 0;
   }
 
   .natpis summary::-webkit-details-marker {
@@ -580,6 +597,10 @@ const prevedeniNatpisi = praviNatpise('data/prevodi-ru-natpisi.json')
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'natpis'>} spomen */
 const izvorniNatpis = ({id, natpis}) => natpis === true ? izvorniNatpisi.daj(id) : natpis
 
+const najuziOkvir = 4 / 3
+/** Koliki deo širine položene slike sme da ostane van okvira da bi ga popunila; šira se vidi cela. */
+const najviseSkriveno = 0.15
+
 export default class Detalji extends HTMLElement {
   constructor() {
     super()
@@ -609,15 +630,9 @@ export default class Detalji extends HTMLElement {
     mapa.on('click', () => this.marker && performance.now() - this.otvorenU > zastitaOdZatvaranja && mapa.fire('izbor', {marker: null}))
     promene.addEventListener('promena', () => this.marker && this.osveziOznake())
     promeneRute.addEventListener('promena', () => this.marker && this.osveziRutu())
-    const prosiri = e => {
-      const opis = e.target.closest?.('.opis')
-      if (!opis || opis.classList.contains('ceo') || e.target.closest('a')) return
-      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return
-      e.preventDefault()
-      opis.setAttribute('aria-expanded', String(opis.getAttribute('aria-expanded') !== 'true'))
-    }
-    this.panel.addEventListener('click', prosiri)
-    this.panel.addEventListener('keydown', prosiri)
+    this.panel.addEventListener('click', e => {
+      if (/** @type {HTMLElement} */ (e.target).closest('.opis button')) this.otvoriOpis(!this.opisOtvoren())
+    })
     this.panel.addEventListener('click', e => {
       const autor = /** @type {HTMLElement} */ (e.target).closest('[data-autor]')
       if (!autor || !obicanKlik(e)) return
@@ -693,11 +708,11 @@ export default class Detalji extends HTMLElement {
   }
 
   opisOtvoren() {
-    return this.panel.querySelector('.opis')?.getAttribute('aria-expanded') === 'true'
+    return this.panel.querySelector('.opis button')?.getAttribute('aria-expanded') === 'true'
   }
 
   otvoriOpis(otvoren) {
-    this.panel.querySelector('.opis')?.setAttribute('aria-expanded', String(otvoren))
+    this.panel.querySelector('.opis button')?.setAttribute('aria-expanded', String(otvoren))
   }
 
   iscrtaj() {
@@ -788,12 +803,15 @@ export default class Detalji extends HTMLElement {
     const slike = slikeSpomenika(spomen)
     if (!slike.length) return ''
     const izabrana = this.indeksSlike(slike)
-    const {slika} = slike[izabrana]
+    const {slika, odnos} = slike[izabrana]
     const potpis = potpisSlike(slike[izabrana])
-    // okvir prati najvišu sliku, da se prozor ne pomera pri prebacivanju
+    // okvir prati najvišu sliku, da se prozor ne pomera pri prebacivanju; potpis prati ivicu prikazane
     const odnosi = slike.map(({odnos}) => Number(odnos)).filter(odnos => odnos > 0)
+    const odnosOkvira = Math.max(Math.min(...odnosi), najuziOkvir)
+    const odnosSlike = Number(odnos) || 1
+    const popunjena = odnosSlike > odnosOkvira && 1 - odnosOkvira / odnosSlike <= najviseSkriveno
     return `
-      <figure class="slika" ${odnosi.length ? `style="aspect-ratio: ${Math.min(...odnosi)}"` : ''}>
+      <figure class="slika${popunjena ? ' popunjena' : ''}" ${odnosi.length ? `style="aspect-ratio: ${Math.min(...odnosi)}; --odnos: ${popunjena ? odnosOkvira : odnosSlike}"` : ''}>
         <button id="uvecaj" aria-label="${t('uvecajSliku')}"><img src="${escapeHtml(slika)}" alt="" onerror="${slike.length > 1 ? 'this.hidden = true' : "this.closest('figure').remove()"}"></button>
         ${prekidacSlika(slike, izabrana)}
         ${potpis ? `<figcaption>${potpis}</figcaption>` : ''}
@@ -943,7 +961,7 @@ export default class Detalji extends HTMLElement {
     const opis = this.opisSpomenika(spomen)
     if (!opis) return ''
     const tekst = escapeHtml(opis).replace(/\[([^\]]+)\]\((Q\d+)\)/g, (_, deo, q) => this.linkPosvete(q, deo))
-    return `<span class="opis" tabindex="0" aria-expanded="false"><span class="tekst">${tekst}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>`
+    return `<span class="opis"><span class="tekst">${tekst}</span><button aria-label="${t('ceoOpis')}" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span>`
   }
 
   sakrij(upisiAdresu = true) {

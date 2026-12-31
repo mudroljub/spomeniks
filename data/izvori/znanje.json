@@ -431,7 +431,6 @@
     ]
   },
   "Q112493": {
-    "naziv": "Đoko Pavićević",
     "vrsta": "čovek",
     "opis": "veteran balkanskih ratova i prvog svetskog rata, narodni heroj iz Crne Gore i verovatno najstariji partizanski borac Jugoslavije",
     "od": "1872-05-06",
@@ -1526,7 +1525,6 @@
     ]
   },
   "Q276677": {
-    "naziv": "Siniša Nikolajević",
     "vrsta": "čovek",
     "opis": "intendantski poručnik Jugoslovenske vojske, učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1914-12-11",
@@ -1799,6 +1797,16 @@
       ]
     ]
   },
+  "Q328394": {
+    "vrsta": "čovek",
+    "opis": "muzikolog, kompozitor i dirigent, i pripadnik pokreta otpora u okupiranom Beogradu",
+    "od": "1910-10-18",
+    "do": "1942-12",
+    "clanci": {
+      "sh": "Vojislav Vučković",
+      "sr": "Војислав Вучковић"
+    }
+  },
   "Q334130": {
     "naziv": "Olga Humo",
     "vrsta": "čovek",
@@ -1939,6 +1947,23 @@
       ]
     ]
   },
+  "Q391214": {
+    "vrsta": "čovek",
+    "opis": "poručnik bojnog broda prve klase Kraljevske mornarice",
+    "od": "1906-06-13",
+    "do": "1941-04-12",
+    "clanci": {
+      "sr": "Александар Берић",
+      "sl": "Aleksandar Berić",
+      "en": "Aleksandar Berić"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q697842"
+      ]
+    ]
+  },
   "Q391224": {
     "vrsta": "čovek",
     "opis": "student, politički komesar brigade „Franjo Ogulinac Seljo“ i narodni heroj Jugoslavije",
@@ -1998,7 +2023,6 @@
     ]
   },
   "Q401268": {
-    "naziv": "Nada Naumović",
     "vrsta": "čovek",
     "opis": "streljana studentkinja iz Kragujevca, učesnica Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1922-04-22",
@@ -2012,7 +2036,9 @@
     "veze": [
       [
         "član",
-        "Q641691"
+        "Q641691",
+        "1940",
+        null
       ]
     ]
   },
@@ -2499,6 +2525,16 @@
       ]
     ]
   },
+  "Q544583": {
+    "vrsta": "čovek",
+    "opis": "svećenik talijansko-hrvatskog porijekla, franjevac konventualac, mučenik",
+    "od": "1907-03-07",
+    "do": "1944-11",
+    "clanci": {
+      "hr": "Placido Cortese",
+      "en": "Nicolò Cortese"
+    }
+  },
   "Q548147": {
     "vrsta": "čovek",
     "opis": "bosanskohercegovački književnik koji je pisao i poeziju i prozu",
@@ -2511,6 +2547,28 @@
       "bs": "Hasan Kikić",
       "en": "Hasan Kikić"
     }
+  },
+  "Q551371": {
+    "vrsta": "čovek",
+    "opis": "privatni nameštenik i sekretar Crvene pomoći",
+    "od": "1900-11-04",
+    "do": "1929-04-25",
+    "clanci": {
+      "sh": "Nikola Hećimović",
+      "sr": "Никола Хећимовић",
+      "hr": "Nikola Hećimović",
+      "en": "Nikola Hećimović"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q1267791"
+      ]
+    ]
   },
   "Q558137": {
     "naziv": "Gušenje ustanka u istočnoj Bosni",
@@ -3179,6 +3237,19 @@
       ]
     ]
   },
+  "Q726025": {
+    "vrsta": "čovek",
+    "opis": "jedan od najznačajnijih slikara srpske umetnosti 20. veka",
+    "od": "1896-01-22",
+    "do": "1942-08",
+    "clanci": {
+      "sh": "Sava Šumanović",
+      "sr": "Сава Шумановић",
+      "hr": "Sava Šumanović",
+      "mk": "Сава Шумановиќ",
+      "en": "Sava Šumanović"
+    }
+  },
   "Q726274": {
     "vrsta": "čovek",
     "opis": "jugoslovenski fudbaler, lekar i rezervni sanitetski poručnik Jugoslovenske vojske",
@@ -3386,6 +3457,24 @@
       [
         "pominje",
         "Q11005418"
+      ]
+    ]
+  },
+  "Q793996": {
+    "vrsta": "čovek",
+    "opis": "lekar, učesnik Balkanskih ratova i Narodnooslobodilačke borbe i prvi predsednik NR Bosne i Hercegovine",
+    "od": "1881-08-12",
+    "do": "1961-03-25",
+    "clanci": {
+      "sh": "Vojislav Kecmanović",
+      "sr": "Војислав Кецмановић",
+      "bs": "Vojislav Kecmanović",
+      "en": "Vojislav Kecmanović"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
       ]
     ]
   },
@@ -3890,6 +3979,26 @@
       ]
     ]
   },
+  "Q965595": {
+    "vrsta": "čovek",
+    "opis": "rođen u Mostaru, gdje je i odrastao kao potomak ugledne trgovačke porodice",
+    "od": "1917-04-12",
+    "do": "1977-01-18",
+    "clanci": {
+      "sh": "Džemal Bijedić",
+      "sr": "Џемал Биједић",
+      "hr": "Džemal Bijedić",
+      "bs": "Džemal Bijedić",
+      "sl": "Džemal Bijedić",
+      "en": "Džemal Bijedić"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
+  },
   "Q974170": {
     "naziv": "1. lička proleterska udarna brigada",
     "vrsta": "jedinica",
@@ -4212,6 +4321,24 @@
       [
         "pominje",
         "Q2987146"
+      ]
+    ]
+  },
+  "Q1254973": {
+    "vrsta": "čovek",
+    "opis": "obućarski radnik, jugoslovenski komunist i jedan od sedmorice sekretara SKOJ-a",
+    "od": "1904-03-17",
+    "do": "1929-07-30",
+    "clanci": {
+      "sh": "Pavle Marganović",
+      "sr": "Павле Маргановић",
+      "hr": "Paja Marganović",
+      "en": "Pavle Marganović"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
       ]
     ]
   },
@@ -5529,7 +5656,6 @@
     }
   },
   "Q1280056": {
-    "naziv": "Milan Spasić",
     "vrsta": "čovek",
     "opis": "mornarički poručnik Kraljevske jugoslavenske vojske, koji je za Aprilskog rata zajedno sa svojim kolegom Sergejom Mašerom raznio i potopio razarač Zagreb da ne …",
     "od": "1909-11-08",
@@ -5756,6 +5882,27 @@
       [
         "pominje",
         "Q2987146"
+      ]
+    ]
+  },
+  "Q1282890": {
+    "vrsta": "čovek",
+    "opis": "rođen 2. 9. 1910. godine u Bosanskom Petrovcu, je bio jugoslovenski književnik i akademik",
+    "od": "1910-09-02",
+    "do": "1978-01",
+    "clanci": {
+      "sh": "Skender Kulenović",
+      "sr": "Скендер Куленовић",
+      "hr": "Skender Kulenović",
+      "bs": "Skender Kulenović",
+      "sl": "Skender Kulenović",
+      "mk": "Скендер Куленовиќ",
+      "en": "Skender Kulenović"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
       ]
     ]
   },
@@ -6477,8 +6624,19 @@
       ]
     ]
   },
+  "Q1562928": {
+    "vrsta": "čovek",
+    "opis": "srpski socijalistički političar, novinar i profesor, \"jedno od najkrupnijih imena srpske levice 20. veka\"",
+    "od": "1886-06-03",
+    "do": "1938",
+    "clanci": {
+      "sh": "Kosta Novaković",
+      "sr": "Коста Новаковић (политичар)",
+      "mk": "Коста Новаковиќ",
+      "en": "Kosta Novaković"
+    }
+  },
   "Q1562975": {
-    "naziv": "Janko Lisjak Puška",
     "vrsta": "čovek",
     "opis": "narodni heroj Jugoslavije",
     "od": "1914-02-09",
@@ -6487,7 +6645,13 @@
     "clanci": {
       "sh": "Janko Lisjak Puška",
       "sr": "Јанко Лисјак"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q1273209"
+      ]
+    ]
   },
   "Q1563157": {
     "vrsta": "čovek",
@@ -6522,6 +6686,18 @@
         "Q12761160"
       ]
     ]
+  },
+  "Q1563265": {
+    "vrsta": "čovek",
+    "opis": "narodni heroj",
+    "od": "1919-06-27",
+    "do": "1943-09-04",
+    "heroj": true,
+    "clanci": {
+      "sh": "Jovan Lazić",
+      "sr": "Јован Лазић",
+      "hr": "Jovan Lazić"
+    }
   },
   "Q1563528": {
     "naziv": "Grga Jankes",
@@ -6803,7 +6979,6 @@
     ]
   },
   "Q1564174": {
-    "naziv": "Aleksandar Vojinović",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, general-potpukovnik JNA, književnik i narodni heroj Jugoslavije",
     "od": "1922-03-07",
@@ -7042,6 +7217,28 @@
       ]
     ]
   },
+  "Q1564896": {
+    "vrsta": "čovek",
+    "opis": "pekarski radnik, jugoslovenski komunist i jedan od sedmorice sekretara SKOJ-a",
+    "od": "1902-11-27",
+    "do": "1931-10-15",
+    "clanci": {
+      "sh": "Josip Debeljak",
+      "sr": "Јосип Дебељак",
+      "hr": "Josip Debeljak"
+    }
+  },
+  "Q1564945": {
+    "vrsta": "čovek",
+    "opis": "mašinbravarski radnik, jugoslovenski komunist i jedan od sedmorice sekretara SKOJ-a",
+    "od": "1905-11-11",
+    "do": "1930-08-14",
+    "clanci": {
+      "sh": "Josip Kolumbo",
+      "sr": "Јосип Колумбо",
+      "hr": "Josip Kolumbo"
+    }
+  },
   "Q1564958": {
     "vrsta": "događaj",
     "opis": "naziv za skupinu šesnaestorice antifašista, koje su ustaše javno objesili u zagrebačkoj Dubravi 20. prosinca 1943. godine",
@@ -7051,6 +7248,18 @@
       "sr": "Децембарске жртве 1943.",
       "hr": "Prosinačke žrtve 20. prosinca 1943.",
       "en": "1943 Zagreb street execution"
+    }
+  },
+  "Q1564970": {
+    "vrsta": "čovek",
+    "opis": "jugoslovenski komunist i jedan od sedmorice sekretara SKOJ-a",
+    "od": "1903-03-05",
+    "do": "1931-08-14",
+    "clanci": {
+      "sh": "Zlatko Šnajder",
+      "sr": "Златко Шнајдер",
+      "hr": "Zlatko Šnajder",
+      "mk": "Златко Шнајдер"
     }
   },
   "Q1565242": {
@@ -7063,6 +7272,17 @@
       "sh": "Vasilj Gaćeša",
       "sr": "Васиљ Гаћеша",
       "hr": "Vasilj Gaćeša"
+    }
+  },
+  "Q1565289": {
+    "vrsta": "čovek",
+    "opis": "jugoslovenski komunist i jedan od sedmorice sekretara SKOJ-a",
+    "od": "1900",
+    "do": "1929-07-27",
+    "clanci": {
+      "sh": "Janko Mišić",
+      "sr": "Јанко Мишић",
+      "hr": "Janko Mišić"
     }
   },
   "Q1565291": {
@@ -7084,7 +7304,6 @@
     ]
   },
   "Q1565380": {
-    "naziv": "Vojin Zirojević",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1901-03-11",
@@ -7158,6 +7377,20 @@
         "Q12755442"
       ]
     ]
+  },
+  "Q1566039": {
+    "vrsta": "čovek",
+    "opis": "bosanskohercegovački historičar",
+    "od": "1899-01-03",
+    "do": "1974-01-12",
+    "clanci": {
+      "sh": "Anto Babić",
+      "sr": "Анто Бабић",
+      "hr": "Anto Babić",
+      "bs": "Anto Babić",
+      "mk": "Анто Бабиќ",
+      "en": "Anto Babić"
+    }
   },
   "Q1566635": {
     "vrsta": "čovek",
@@ -7593,6 +7826,24 @@
       ]
     ]
   },
+  "Q1567728": {
+    "vrsta": "čovek",
+    "opis": "hrvatski pjesnik, književnik i političar, član Hrvatske seljačke stranke",
+    "od": "1887-09-24",
+    "do": "1942-06-11",
+    "clanci": {
+      "sh": "Mihovil Pavlek Miškina",
+      "sr": "Миховил Павлек Мишкина",
+      "hr": "Mihovil Pavlek Miškina",
+      "en": "Mihovil Pavlek Miškina"
+    },
+    "veze": [
+      [
+        "umro",
+        "Q1561708"
+      ]
+    ]
+  },
   "Q1567788": {
     "vrsta": "čovek",
     "opis": "hrvatski komunist, organizator ustanka u Hrvatskom Zagorju, partizan i narodni heroj Jugoslavije",
@@ -7870,6 +8121,26 @@
       [
         "deo",
         "Q10859"
+      ]
+    ]
+  },
+  "Q2065531": {
+    "vrsta": "čovek",
+    "opis": "učitelj, učesnik Narodnooslobodilačke borbe i društveno-politički radnik SFR Jugoslavije i SR Makedonije",
+    "od": "1915-11-02",
+    "do": "1997-04-06",
+    "clanci": {
+      "sr": "Никола Минчев",
+      "mk": "Никола Минчев"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ],
+      [
+        "član",
+        "Q1563709"
       ]
     ]
   },
@@ -8384,7 +8655,6 @@
     }
   },
   "Q2338632": {
-    "naziv": "Karlo Mrazović",
     "vrsta": "čovek",
     "opis": "hrvatski politički radnik, predsjednik Prezidija Sabora NR Hrvatske od 15. listopada 1942. do 1952",
     "od": "1902-10-26",
@@ -8792,6 +9062,17 @@
         "Q641691"
       ]
     ]
+  },
+  "Q2500995": {
+    "vrsta": "čovek",
+    "opis": "novinar i revolucionar",
+    "od": "1902-02-23",
+    "do": "1941-07-09",
+    "clanci": {
+      "sr": "Отокар Кершовани",
+      "hr": "Otokar Keršovani",
+      "en": "Otokar Keršovani"
+    }
   },
   "Q2614258": {
     "vrsta": "čovek",
@@ -9375,7 +9656,6 @@
     ]
   },
   "Q3304157": {
-    "naziv": "Dževdet Doda",
     "vrsta": "čovek",
     "opis": "učitelj, učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1906-05-18",
@@ -9745,6 +10025,27 @@
       [
         "pominje",
         "Q3394557"
+      ]
+    ]
+  },
+  "Q3402589": {
+    "vrsta": "čovek",
+    "opis": "učesnik Španskog građanskog rata i Narodnooslobodilačke borbe i general-major JNA",
+    "od": "1916-04-18",
+    "do": "1981-06-19",
+    "clanci": {
+      "sr": "Боро Поцков",
+      "sl": "Boro Pockov",
+      "mk": "Боро Поцков"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q10859"
+      ],
+      [
+        "pominje",
+        "Q155198"
       ]
     ]
   },
@@ -10611,6 +10912,20 @@
       ]
     ]
   },
+  "Q3498411": {
+    "vrsta": "čovek",
+    "opis": "pripadnik revolucionarne organizacije Mlada Bosna, koja je 28. juna 1914. godine izvršila atentat na austrougarskog prijestolonasljednika Franju Ferdinanda u …",
+    "do": "1943-05-29",
+    "clanci": {
+      "sh": "Muhamed Mehmedbašić",
+      "sr": "Мухамед Мехмедбашић",
+      "hr": "Muhamed Mehmedbašić",
+      "bs": "Muhamed Mehmedbašić",
+      "sl": "Muhamed Mehmedbašić",
+      "mk": "Мухамед Мехмедбашиќ",
+      "en": "Muhamed Mehmedbašić"
+    }
+  },
   "Q3500984": {
     "vrsta": "čovek",
     "opis": "jugoslavenski partizan, ubijen u borbi u Italiji",
@@ -10958,11 +11273,10 @@
     ]
   },
   "Q3541457": {
-    "naziv": "Stjepan Abrlić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1913-04-10",
-    "do": "1943",
+    "do": "1943-04-12",
     "heroj": true,
     "clanci": {
       "sh": "Stjepan Abrlić",
@@ -11052,7 +11366,6 @@
     ]
   },
   "Q3623810": {
-    "naziv": "Dara Dragišić",
     "vrsta": "čovek",
     "opis": "učesnica Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1921",
@@ -11171,6 +11484,25 @@
       [
         "pominje",
         "Q155198"
+      ]
+    ]
+  },
+  "Q3848690": {
+    "vrsta": "čovek",
+    "opis": "jugoslavenski književnik",
+    "od": "1916-02-18",
+    "do": "1942",
+    "clanci": {
+      "sh": "Zija Dizdarević",
+      "sr": "Зија Диздаревић",
+      "hr": "Zija Dizdarević",
+      "bs": "Zija Dizdarević",
+      "en": "Zija Dizdarević"
+    },
+    "veze": [
+      [
+        "umro",
+        "Q155032"
       ]
     ]
   },
@@ -11412,7 +11744,6 @@
     ]
   },
   "Q4074403": {
-    "naziv": "Nikola Babić Mika",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1917-11-26",
@@ -11538,7 +11869,6 @@
     }
   },
   "Q4090468": {
-    "naziv": "Radoš Bojović",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919",
@@ -11808,6 +12138,24 @@
       ]
     ]
   },
+  "Q4142422": {
+    "vrsta": "čovek",
+    "opis": "pripadnik Crne ruke, jugoslovenski komunista i sovjetski obaveštajac",
+    "od": "1889-10-24",
+    "do": "1941-07-29",
+    "clanci": {
+      "sh": "Mustafa Golubić",
+      "sr": "Мустафа Голубић",
+      "bs": "Mustafa Golubić",
+      "en": "Mustafa Golubić"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
+  },
   "Q4148256": {
     "vrsta": "čovek",
     "opis": "makedonski komunist, učesnik vo NOV, prvoborec",
@@ -11828,7 +12176,6 @@
     }
   },
   "Q4154115": {
-    "naziv": "Božidar Dakić",
     "vrsta": "čovek",
     "opis": "učesnik Španskog građanskog rata i Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1909-01-03",
@@ -11944,7 +12291,6 @@
     }
   },
   "Q4167826": {
-    "naziv": "Milan Mraović",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919-10-06",
@@ -11952,7 +12298,17 @@
     "heroj": true,
     "clanci": {
       "sr": "Милан Мраовић"
-    }
+    },
+    "veze": [
+      [
+        "borac",
+        "Q402503"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q4167828": {
     "vrsta": "čovek",
@@ -12096,7 +12452,6 @@
     }
   },
   "Q4205867": {
-    "naziv": "Radivoje Jovanović Bradonja",
     "vrsta": "čovek",
     "opis": "jedan od vođa srpskih partizana, učesnik narodnooslobodilačke borbe, general-potpukovnik JNA i narodni heroj Jugoslavije",
     "od": "1918-11-10",
@@ -12116,6 +12471,10 @@
       [
         "učesnik",
         "Q697842"
+      ],
+      [
+        "pominje",
+        "Q155198"
       ]
     ]
   },
@@ -12238,6 +12597,16 @@
     "heroj": true,
     "clanci": {
       "sr": "Радослав Ковачевић"
+    }
+  },
+  "Q4242665": {
+    "vrsta": "čovek",
+    "opis": "lekarka i učesnica Narodnooslobodilačke borbe, supruga Vladimira Dedijera",
+    "od": "1914-07-03",
+    "do": "1943-06-20",
+    "clanci": {
+      "sh": "Olga Dedijer",
+      "sr": "Олга Поповић Дедијер"
     }
   },
   "Q4268973": {
@@ -12720,6 +13089,28 @@
       "sr": "Милан Егић"
     }
   },
+  "Q4533411": {
+    "vrsta": "čovek",
+    "opis": "poznat po nadimku Huska bio je bosanskohercegovački vojni komandant odnosno gospodar rata iz doba drugog svjetskog rata čija je biografija predmet kontroverzi",
+    "od": "1905",
+    "do": "1944-05-27",
+    "clanci": {
+      "sh": "Husein Huska Miljković",
+      "sr": "Хусеин Миљковић",
+      "bs": "Huska Miljković",
+      "en": "Husein Miljković"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q3447981"
+      ],
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
+  },
   "Q4536660": {
     "naziv": "Pavel Jakimov",
     "vrsta": "čovek",
@@ -12730,6 +13121,22 @@
     "clanci": {
       "sr": "Павел Јакимов"
     }
+  },
+  "Q4614851": {
+    "vrsta": "čovek",
+    "opis": "hrvatski književnik",
+    "od": "1913",
+    "do": "1942",
+    "clanci": {
+      "sh": "Grgur Karlovčan",
+      "hr": "Grgur Karlovčan"
+    },
+    "veze": [
+      [
+        "umro",
+        "Q155032"
+      ]
+    ]
   },
   "Q4616422": {
     "vrsta": "čovek",
@@ -12958,6 +13365,25 @@
       ]
     ]
   },
+  "Q6102020": {
+    "vrsta": "čovek",
+    "opis": "a Yugoslav physician and member of the Partisan resistance movement",
+    "od": "1912-07-02",
+    "do": "1944-01-24",
+    "clanci": {
+      "en": "Izidor Perera-Matić"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q127872674"
+      ]
+    ]
+  },
   "Q6154837": {
     "vrsta": "čovek",
     "opis": "komunist i narodni heroj",
@@ -13002,7 +13428,6 @@
     }
   },
   "Q6372425": {
-    "naziv": "Boško Žunić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1920-12-12",
@@ -13351,6 +13776,26 @@
       [
         "pominje",
         "Q12760693"
+      ]
+    ]
+  },
+  "Q6871001": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe i general-potpukovnik JNA",
+    "od": "1916-03-26",
+    "do": "1970-06-26",
+    "clanci": {
+      "sr": "Жарко Згоњанин",
+      "sl": "Žarko Zgonjanin"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q334193"
+      ],
+      [
+        "pominje",
+        "Q155198"
       ]
     ]
   },
@@ -13801,6 +14246,23 @@
       "en": "Mate Blažina"
     }
   },
+  "Q10974498": {
+    "vrsta": "čovek",
+    "opis": "jugoslavenski komunist i učesnik Narodnooslobodilačke borbe",
+    "od": "1913",
+    "do": "1942-11-22",
+    "clanci": {
+      "sh": "Moša Albahari",
+      "sr": "Моша Албахари",
+      "hr": "Moša Albahari"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q10975196": {
     "vrsta": "organizacija",
     "opis": "ilegalna borbena organizacija u službi Centralnog komiteta Komunističke partije Slovenije od 1941. do 1944. godine",
@@ -14065,6 +14527,17 @@
       "en": "Vančo Prke"
     }
   },
+  "Q11012154": {
+    "vrsta": "čovek",
+    "opis": "zidarski radnik i jugoslovenski komunist, najpoznatiji kao jedan od sedmorice sekretara SKOJ-a",
+    "od": "1905-09-06",
+    "do": "1929-07-27",
+    "clanci": {
+      "sh": "Mijo Oreški",
+      "sr": "Мијо Орешки",
+      "hr": "Mijo Oreški"
+    }
+  },
   "Q11012274": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -14287,6 +14760,22 @@
       "sr": "Милош Матијевић"
     }
   },
+  "Q11129130": {
+    "vrsta": "čovek",
+    "opis": "učesnik ruske revolucije i narodnooslobodilačke borbe Jugoslavije, a nakon rata društveno-politički radnik FNR Jugoslavije, NR Srbije i AP Vojvodine",
+    "od": "1888-12-04",
+    "do": "1959-02-19",
+    "clanci": {
+      "sh": "Nikola Grulović",
+      "sr": "Никола Груловић"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
+  },
   "Q11132841": {
     "naziv": "Ofanziva u Lici",
     "vrsta": "događaj",
@@ -14449,6 +14938,16 @@
         "Q2190821"
       ]
     ]
+  },
+  "Q11166674": {
+    "vrsta": "čovek",
+    "opis": "lekar, učesnik Narodnooslobodilačke borbe i član Izvršnog odbora AVNOJ-a",
+    "od": "1896-09-05",
+    "do": "1943",
+    "clanci": {
+      "sh": "Simo Milošević",
+      "sr": "Симо Милошевић"
+    }
   },
   "Q11187685": {
     "vrsta": "čovek",
@@ -14653,6 +15152,17 @@
       "sr": "Војин Ђурашиновић"
     }
   },
+  "Q11290530": {
+    "vrsta": "čovek",
+    "opis": "student Pravnog fakulteta u Zagrebu",
+    "od": "1915-03-20",
+    "do": "1937-04-14",
+    "clanci": {
+      "sh": "Krsto Ljubičić",
+      "sr": "Крсто Љубичић",
+      "hr": "Krsto Ljubičić"
+    }
+  },
   "Q11295127": {
     "vrsta": "mesto",
     "opis": "prvi koncentracioni logor koji je osnovao ustaški režim Nezavisne Države Hrvatske",
@@ -14846,6 +15356,24 @@
       "mk": "Даме Крапчев"
     }
   },
+  "Q12278117": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan, učesnik vo NOB, voen rakovoditel",
+    "od": "1913",
+    "do": "1945-10-19",
+    "clanci": {
+      "mk": "Диме Туриманџовски"
+    }
+  },
+  "Q12278187": {
+    "vrsta": "čovek",
+    "opis": "ili Dimkata Angelov - Gaberot — makedonski partizan od Tikvešijata, pripadnik na komunističkoto dviženje",
+    "od": "1916-10-14",
+    "do": "1943-06-10",
+    "clanci": {
+      "mk": "Димката Ангелов Габерот"
+    }
+  },
   "Q12278749": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -14865,6 +15393,15 @@
     "do": "1943-05-17",
     "clanci": {
       "mk": "Душко Поповиќ"
+    }
+  },
+  "Q12280149": {
+    "vrsta": "čovek",
+    "opis": "makedonski prvoborec, učesnik vo NOV, političar i opštestvenik",
+    "od": "1917-09-05",
+    "do": "1963-08-20",
+    "clanci": {
+      "mk": "Живко Брајковски"
     }
   },
   "Q12281603": {
@@ -14983,6 +15520,11 @@
       "mk": "Михо Михајловски"
     }
   },
+  "Q12287207": {
+    "vrsta": "čovek",
+    "od": "1916-08-16",
+    "do": "1942-11-18"
+  },
   "Q12287741": {
     "naziv": "Prvi bataljon Mirče Acev",
     "vrsta": "jedinica",
@@ -15099,6 +15641,33 @@
       "mk": "Баталјон „Јордан Николов“"
     }
   },
+  "Q12293964": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan i deec na Narodnoosloboditelnata borba vo Vardarska Makedonija",
+    "od": "1922-03-30",
+    "do": "1944-09-01",
+    "clanci": {
+      "mk": "Славко Лумбарковски"
+    }
+  },
+  "Q12294193": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan, učesnik vo NOB",
+    "od": "1914-11-15",
+    "do": "1944-09-09",
+    "clanci": {
+      "mk": "Сотир Брбевски"
+    }
+  },
+  "Q12296456": {
+    "vrsta": "čovek",
+    "opis": "megju narodot poznat kako Tošo Daskalot, bil makedonski komunist, učitel, borec protiv fašističkiot okupator i eden od prvite učesnici vo NOV vo Makedonija",
+    "od": "1908-07-16",
+    "do": "1943-06-12",
+    "clanci": {
+      "mk": "Тодор Ангелевски"
+    }
+  },
   "Q12296781": {
     "vrsta": "čovek",
     "opis": "makedonski komunist i prvoborec vo NOB",
@@ -15120,6 +15689,15 @@
       "mk": "Трајко Стојковски"
     }
   },
+  "Q12296817": {
+    "vrsta": "čovek",
+    "opis": "makedonski učitel i partizan, učesnik vo NOV",
+    "od": "1919-10-07",
+    "do": "1943-08-06",
+    "clanci": {
+      "mk": "Трајче Петкановски"
+    }
+  },
   "Q12296994": {
     "vrsta": "čovek",
     "opis": "učesnik vo NOV, prv partizanski lekar vo Narodnoosloboditelnata vojska na Makedonija",
@@ -15128,6 +15706,40 @@
     "clanci": {
       "mk": "Трифун Пановски"
     }
+  },
+  "Q12298221": {
+    "vrsta": "čovek",
+    "opis": "revolucioner, organizator na NOB vo Gevgelisko, makedonski komunist i političar",
+    "od": "1916-09-27",
+    "do": "1999-03-02",
+    "clanci": {
+      "mk": "Ристо Бајалски"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q311464"
+      ]
+    ]
+  },
+  "Q12626708": {
+    "vrsta": "čovek",
+    "opis": "talijanski antifašist i partizan, diplomirani inženjer pomorskih znanosti",
+    "od": "1914",
+    "do": "1944-05-08",
+    "clanci": {
+      "hr": "Aldo Negri"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q12626945": {
     "naziv": "Anka Berus",
@@ -15375,6 +15987,13 @@
     "clanci": {
       "sr": "Јозо Шуран",
       "hr": "Jože Šuran"
+    }
+  },
+  "Q12636519": {
+    "vrsta": "čovek",
+    "opis": "antifašistički borac, sindikalni i stranački aktivist iz zajednice bačkih Hrvata",
+    "clanci": {
+      "hr": "Matko Vuković"
     }
   },
   "Q12636988": {
@@ -15824,7 +16443,6 @@
     }
   },
   "Q12747699": {
-    "naziv": "Jefto Bošnjak",
     "vrsta": "čovek",
     "opis": "borac-puškomitraljezac Južnohercegovačkog partizanskog odreda i narodni heroj Jugoslavije",
     "od": "1918-05-10",
@@ -15857,6 +16475,32 @@
       "sr": "Јоаким Раковац",
       "hr": "Joakim Rakovac",
       "en": "Joakim Rakovac"
+    }
+  },
+  "Q12747767": {
+    "vrsta": "čovek",
+    "opis": "pravnik i organizator komunističke partije u Crnoj Gori",
+    "od": "1892-02-13",
+    "do": "1924-04-03",
+    "clanci": {
+      "sh": "Jovan Tomašević",
+      "sr": "Јован Томашевић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q641691"
+      ]
+    ]
+  },
+  "Q12747770": {
+    "vrsta": "čovek",
+    "opis": "službenik, jedan učesnika bega robijaša-komunista iz Sremskomitrovačkog zatvora, avgusta 1941. godine",
+    "od": "1907-11-27",
+    "do": "1942-02-25",
+    "clanci": {
+      "sh": "Jovan Trajković",
+      "sr": "Јован Трајковић"
     }
   },
   "Q12747774": {
@@ -16021,15 +16665,37 @@
     }
   },
   "Q12747866": {
-    "naziv": "Jurica Ribar",
     "vrsta": "čovek",
+    "opis": "jugoslovenski pravnik, slikar, revolucionar i učesnik Narodnooslobodilačke borbe",
     "od": "1918-03-26",
     "do": "1943-10-03",
     "clanci": {
       "sh": "Jurica Ribar",
       "sr": "Јурица Рибар",
       "en": "Jurica Ribar"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q1273209"
+      ],
+      [
+        "pominje",
+        "Q1419973"
+      ],
+      [
+        "pominje",
+        "Q127872674"
+      ]
+    ]
   },
   "Q12747905": {
     "vrsta": "čovek",
@@ -16147,6 +16813,29 @@
       "sr": "Алекса Маркишић"
     }
   },
+  "Q12748272": {
+    "vrsta": "čovek",
+    "opis": "crvenopravdaš i atentator, poznat po tome što je 1921. godine u Delnicama izvršio atentat na Milorada Draškovića, ministra unutrašnjih poslova u Vladi …",
+    "od": "1895-11-20",
+    "do": "1922-03-08",
+    "clanci": {
+      "sh": "Alija Alijagić",
+      "sr": "Алија Алијагић",
+      "hr": "Alija Alijagić",
+      "sl": "Alija Alijagić",
+      "en": "Alija Alijagić"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q1292473"
+      ]
+    ]
+  },
   "Q12748276": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -16187,7 +16876,6 @@
     }
   },
   "Q12748395": {
-    "naziv": "Ante Jonić",
     "vrsta": "čovek",
     "opis": "zapovjednik Prvog udarnog bataljona srednje Dalmacije i narodni heroj Jugoslavije",
     "od": "1918-03-08",
@@ -16333,7 +17021,6 @@
     }
   },
   "Q12749036": {
-    "naziv": "Blažo Popivoda",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, kapetan NOVJ i narodni heroj Jugoslavije",
     "od": "1911",
@@ -16418,6 +17105,21 @@
     "clanci": {
       "sr": "Божидар Стојановић"
     }
+  },
+  "Q12749123": {
+    "vrsta": "čovek",
+    "opis": "poručnik Jugoslovenske vojske, učesnik Aprilskog rata i nosilac Zlatne medalje za hrabrost \"Miloš Obilić\"",
+    "od": "1915",
+    "do": "1941-04-13",
+    "clanci": {
+      "sr": "Божидар Жугић"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q697842"
+      ]
+    ]
   },
   "Q12749132": {
     "vrsta": "čovek",
@@ -16727,6 +17429,21 @@
       "sr": "Видоје Ђуровић"
     }
   },
+  "Q12749776": {
+    "vrsta": "čovek",
+    "opis": "publicista i društveno-politički radnik",
+    "od": "1909-07-17",
+    "do": "1970-11-16",
+    "clanci": {
+      "sr": "Вилко Винтерхалтер"
+    },
+    "veze": [
+      [
+        "član",
+        "Q533141"
+      ]
+    ]
+  },
   "Q12749785": {
     "vrsta": "čovek",
     "opis": "železničarski radnik i učesnik Narodnooslobodilačke borbe",
@@ -16873,6 +17590,23 @@
       "sr": "Војин Катнић"
     }
   },
+  "Q12749954": {
+    "vrsta": "čovek",
+    "opis": "srpski revolucionar i komunista, prvi sekretar Komunističke omladinske internacionale",
+    "od": "1897-01-15",
+    "do": "1936-11-03",
+    "clanci": {
+      "sh": "Vojislav Vujović",
+      "sr": "Војислав Вујовић",
+      "mk": "Воислав Вујовиќ"
+    },
+    "veze": [
+      [
+        "brat ili sestra",
+        "Q12758120"
+      ]
+    ]
+  },
   "Q12750030": {
     "naziv": "Vukadin Vukadinović",
     "vrsta": "čovek",
@@ -16904,7 +17638,6 @@
     }
   },
   "Q12750377": {
-    "naziv": "Gojko Kruška",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1922-08-22",
@@ -17084,6 +17817,16 @@
     "clanci": {
       "sh": "Dobrila Ojdanić",
       "sr": "Добрила Ојданић"
+    }
+  },
+  "Q12751125": {
+    "vrsta": "čovek",
+    "opis": "srpski lekar i komunista",
+    "od": "1898-03-04",
+    "do": "1939-01-18",
+    "clanci": {
+      "sh": "Dragiša Mišović",
+      "sr": "Драгиша Мишовић"
     }
   },
   "Q12751131": {
@@ -17318,7 +18061,6 @@
     }
   },
   "Q12751764": {
-    "naziv": "Živko Bronzić",
     "vrsta": "čovek",
     "opis": "zemljoradnik, komandant Prvog udarnog bataljona Sedme banijske udarne brigade i narodni heroj Jugoslavije",
     "od": "1921-04-07",
@@ -17326,7 +18068,13 @@
     "heroj": true,
     "clanci": {
       "sr": "Живко Бронзић"
-    }
+    },
+    "veze": [
+      [
+        "borac",
+        "Q2193798"
+      ]
+    ]
   },
   "Q12751881": {
     "vrsta": "čovek",
@@ -17726,6 +18474,16 @@
       "sr": "Марко Ковач Шнајдер"
     }
   },
+  "Q12754965": {
+    "vrsta": "čovek",
+    "opis": "član Politbiroa CK KP Jugoslavije",
+    "od": "1894",
+    "do": "1930-04-19",
+    "clanci": {
+      "sh": "Marko Mašanović",
+      "sr": "Марко Машановић"
+    }
+  },
   "Q12754972": {
     "naziv": "Marko Mrkoci",
     "vrsta": "čovek",
@@ -17862,7 +18620,6 @@
     }
   },
   "Q12755305": {
-    "naziv": "Milan Marković Lika",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1906-07-14",
@@ -17870,7 +18627,13 @@
     "heroj": true,
     "clanci": {
       "sr": "Милан Марковић Лика"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q12755335": {
     "naziv": "Milan Čakširan",
@@ -17938,6 +18701,24 @@
       [
         "borac",
         "Q155198"
+      ]
+    ]
+  },
+  "Q12755375": {
+    "vrsta": "čovek",
+    "opis": "liječnik, sudionik Prvog balkanskog rata, Prvog svjetskog rata i Narodnooslobodilačke borbe, član Predsjedništva ZAVNOH-a i Nacionalnog komiteta oslobođenja …",
+    "od": "1878-04-15",
+    "do": "1943-12-10",
+    "clanci": {
+      "sh": "Milivoj Jambrišak",
+      "sr": "Миливој Јамбришак",
+      "hr": "Milivoj Jambrišak",
+      "en": "Milivoj Jambrišak"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q2273313"
       ]
     ]
   },
@@ -18495,7 +19276,6 @@
     ]
   },
   "Q12756098": {
-    "naziv": "Nedeljko Barnić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1922-09-13",
@@ -18557,7 +19337,6 @@
     }
   },
   "Q12756212": {
-    "naziv": "Nikola Božić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1910-05-01",
@@ -18565,10 +19344,15 @@
     "heroj": true,
     "clanci": {
       "sr": "Никола Божић"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q12756219": {
-    "naziv": "Nikola Bubalo",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1921-02-15",
@@ -18581,6 +19365,10 @@
       [
         "borac",
         "Q2190675"
+      ],
+      [
+        "pominje",
+        "Q155198"
       ]
     ]
   },
@@ -18666,7 +19454,6 @@
     ]
   },
   "Q12756409": {
-    "naziv": "Obren Šupić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1907",
@@ -18679,6 +19466,10 @@
       [
         "borac",
         "Q137842"
+      ],
+      [
+        "pominje",
+        "Q155198"
       ]
     ]
   },
@@ -18717,6 +19508,21 @@
       [
         "zatočen",
         "Q698270"
+      ]
+    ]
+  },
+  "Q12756527": {
+    "vrsta": "čovek",
+    "opis": "zemljoradnik, učesnik Narodnooslobodilačke borbe i većnik AVNOJ-a i ZAVNOBiH-a",
+    "od": "1883",
+    "do": "1944-12-11",
+    "clanci": {
+      "sr": "Омер Осмић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q311464"
       ]
     ]
   },
@@ -19161,13 +19967,19 @@
     }
   },
   "Q12757740": {
-    "naziv": "1. šumadijska brigada",
     "vrsta": "jedinica",
+    "opis": "partizanska brigada koja je dejstvovala u okupiranoj Srbiji tokom drugog svetskog rata",
     "clanci": {
       "sh": "1. šumadijska brigada",
       "sr": "Прва шумадијска бригада",
       "sl": "1. šumadijska brigada (NOVJ)"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q127172450"
+      ]
+    ]
   },
   "Q12757768": {
     "vrsta": "čovek",
@@ -19347,6 +20159,16 @@
       ]
     ]
   },
+  "Q12758120": {
+    "vrsta": "čovek",
+    "opis": "srpski revolucionar i jedan od najznačajnijih komunističkih intelektualaca svog vremena",
+    "od": "1895-09-08",
+    "do": "1938",
+    "clanci": {
+      "sh": "Radomir Vujović",
+      "sr": "Радомир Вујовић"
+    }
+  },
   "Q12758205": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, general-pukovnik JNA i narodni heroj Jugoslavije",
@@ -19418,6 +20240,13 @@
     "heroj": true,
     "clanci": {
       "sr": "Родољуб Стевовић"
+    }
+  },
+  "Q12758396": {
+    "vrsta": "čovek",
+    "opis": "za vrijeme Drugog svetskog rata brinula se o stotinu siročadi sa janjske i kupreške visoravni",
+    "clanci": {
+      "sr": "Роса Шебез"
     }
   },
   "Q12758507": {
@@ -19510,6 +20339,16 @@
       "sh": "Silvira Tomasini",
       "sr": "Силвира Томазини",
       "sl": "Silvira Tomasini"
+    }
+  },
+  "Q12758830": {
+    "vrsta": "čovek",
+    "opis": "bosanskohercegovački revolucionar i komunista, jedan od osnivača KPJ",
+    "od": "1894",
+    "do": "1939-04-19",
+    "clanci": {
+      "sh": "Simo Miljuš",
+      "sr": "Сима Миљуш"
     }
   },
   "Q12758834": {
@@ -19887,7 +20726,6 @@
     }
   },
   "Q12760178": {
-    "naziv": "Trajko Grković",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919-12-19",
@@ -19895,7 +20733,13 @@
     "heroj": true,
     "clanci": {
       "sr": "Трајко Грковић"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q12760203": {
     "vrsta": "jedinica",
@@ -20518,6 +21362,16 @@
     "clanci": {
       "sr": "Антон Видмар",
       "sl": "Anton Vidmar (častnik)"
+    }
+  },
+  "Q12785694": {
+    "vrsta": "čovek",
+    "opis": "hrvatski admiral",
+    "od": "1914-04-01",
+    "do": "1976-01-04",
+    "clanci": {
+      "hr": "Benko Matulić",
+      "sl": "Benko Matulić"
     }
   },
   "Q12785932": {
@@ -21994,6 +22848,27 @@
       "sl": "Vojislav Biljanović"
     }
   },
+  "Q12806069": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe i general-major JNA",
+    "od": "1913-10-30",
+    "do": "1962-10-02",
+    "clanci": {
+      "sh": "Vojin Popović (general)",
+      "sr": "Војин Поповић (генерал)",
+      "sl": "Vojin Popović (general)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q821495"
+      ]
+    ]
+  },
   "Q12806093": {
     "naziv": "Vojo Kovačević",
     "vrsta": "čovek",
@@ -22095,6 +22970,16 @@
       "sl": "Štefan Kovač"
     }
   },
+  "Q12904468": {
+    "vrsta": "čovek",
+    "opis": "makedonski prvoborec od NOB roden vo Kočani i proizleguva od zanaetčisko semejstvo",
+    "od": "1920-04-19",
+    "do": "1944-10-17",
+    "clanci": {
+      "mk": "Ѓошо Викентиев",
+      "en": "Gošo Vikentiev"
+    }
+  },
   "Q12905650": {
     "vrsta": "događaj",
     "opis": "e akt na antifašističkoto i nacionalnoosloboditelno dviženje na makedonskiot narod",
@@ -22108,6 +22993,13 @@
     "clanci": {
       "mk": "Депортација на Евреите од Македонија",
       "en": "The Holocaust in North Macedonia"
+    }
+  },
+  "Q12906104": {
+    "vrsta": "čovek",
+    "opis": "učesnik vo NOB i prva žrtva na bugarskata okupacija na Makedonija vo Vtorata svetska vojna",
+    "clanci": {
+      "mk": "Диме Поп Атанасов"
     }
   },
   "Q12906471": {
@@ -22128,6 +23020,17 @@
       "sr": "Масакр у Ваташи",
       "mk": "Масакр во Ваташа",
       "en": "Vataša massacre"
+    }
+  },
+  "Q12956074": {
+    "vrsta": "čovek",
+    "opis": "bosanskohercegovački komunistički aktivist, poznat kao \"crveni profesor\"",
+    "od": "1895-09-19",
+    "do": "1939-04-19",
+    "clanci": {
+      "sh": "Akif Šeremet",
+      "sr": "Акиф Шеремет",
+      "en": "Akif Šeremet"
     }
   },
   "Q12956415": {
@@ -22262,6 +23165,18 @@
         "Q11117229"
       ]
     ]
+  },
+  "Q12959750": {
+    "vrsta": "čovek",
+    "opis": "narodni heroj",
+    "od": "1919-12-21",
+    "do": "1941-11-16",
+    "heroj": true,
+    "clanci": {
+      "sh": "Sara Bertić",
+      "sr": "Сара Бертић",
+      "hr": "Sara Bertić"
+    }
   },
   "Q12959781": {
     "vrsta": "jedinica",
@@ -22469,7 +23384,6 @@
     ]
   },
   "Q13566202": {
-    "naziv": "Josip Ružička",
     "vrsta": "čovek",
     "opis": "sudionik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919-08-10",
@@ -23168,6 +24082,27 @@
       "hr": "Rade Janjanin"
     }
   },
+  "Q15148945": {
+    "vrsta": "čovek",
+    "opis": "srpski veterinar, političar i akademik",
+    "od": "1902-12-05",
+    "do": "1974-05-15",
+    "clanci": {
+      "sr": "Васо Бутозан",
+      "bs": "Vaso Butozan",
+      "sl": "Vaso Butozan"
+    },
+    "veze": [
+      [
+        "član",
+        "Q533141"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q15150346": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -23205,6 +24140,21 @@
       "sr": "Аркадије Попов",
       "en": "Arkadije Popov"
     }
+  },
+  "Q15177445": {
+    "vrsta": "čovek",
+    "opis": "vojni pilot, major NOVJ i komandir Prve vazduhoplovne eskadrile NOVJ",
+    "od": "1913-06-21",
+    "do": "1944-12-19",
+    "clanci": {
+      "sr": "Милета Протић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q15294051": {
     "vrsta": "čovek",
@@ -23252,6 +24202,17 @@
         "Q137842"
       ]
     ]
+  },
+  "Q15522512": {
+    "vrsta": "čovek",
+    "opis": "historičar književnosti i član ANU BiH",
+    "od": "1904-06-10",
+    "do": "1970-02-17",
+    "clanci": {
+      "sh": "Salko Nazečić",
+      "hr": "Salko Nazečić",
+      "bs": "Salko Nazečić"
+    }
   },
   "Q15695279": {
     "vrsta": "čovek",
@@ -23661,6 +24622,21 @@
       "sr": "Даринка Павловић"
     }
   },
+  "Q16083170": {
+    "vrsta": "čovek",
+    "opis": "stolarski radnik, član Centralnog komiteta KP Hrvatske",
+    "od": "1901",
+    "do": "1941-07-14",
+    "clanci": {
+      "sr": "Андрија Жаја"
+    },
+    "veze": [
+      [
+        "član",
+        "Q1268048"
+      ]
+    ]
+  },
   "Q16083211": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -23930,14 +24906,19 @@
     }
   },
   "Q16084752": {
-    "naziv": "Milan Tomić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1921-02-03",
     "heroj": true,
     "clanci": {
       "sr": "Милан Томић (народни херој)"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q16084761": {
     "vrsta": "čovek",
@@ -24297,6 +25278,22 @@
       "bs": "Petar Borojević"
     }
   },
+  "Q16086524": {
+    "vrsta": "čovek",
+    "opis": "jugoslavenska studentkinja medicine i istaknuta sudionica Narodno oslobodilačkog pokreta na teritoriju Vojvodine",
+    "od": "1921-01-29",
+    "do": "1943-11-12",
+    "clanci": {
+      "sh": "Klara Feješ",
+      "sr": "Клара Фејеш"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q1273209"
+      ]
+    ]
+  },
   "Q16086560": {
     "naziv": "Rade Brkić",
     "vrsta": "čovek",
@@ -24553,8 +25550,23 @@
       "sr": "Слободан Шумењак"
     }
   },
+  "Q16087561": {
+    "vrsta": "čovek",
+    "opis": "komunistički revolucionar, pripadnik tajne organizacije pelagićevaca i atentator na regenta Aleksandra Karađorđevića 1921. godine",
+    "od": "1904",
+    "do": "1943-06",
+    "clanci": {
+      "sh": "Spasoje Stejić",
+      "sr": "Спасоје Стејић Баћо"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
+  },
   "Q16087570": {
-    "naziv": "Mirko Kesić",
     "vrsta": "čovek",
     "opis": "narodni heroj Jugoslavije",
     "od": "1923-02-11",
@@ -24568,6 +25580,10 @@
       [
         "član",
         "Q641691"
+      ],
+      [
+        "pominje",
+        "Q155198"
       ]
     ]
   },
@@ -24591,6 +25607,24 @@
     "clanci": {
       "sr": "Раде Личина"
     }
+  },
+  "Q16087883": {
+    "vrsta": "čovek",
+    "opis": "rođen 1921. godine u Prilepu",
+    "od": "1921",
+    "clanci": {
+      "sr": "Раде Металац"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q1273209"
+      ]
+    ]
   },
   "Q16087953": {
     "vrsta": "čovek",
@@ -24630,7 +25664,6 @@
     ]
   },
   "Q16088198": {
-    "naziv": "Stojan Komljenović Čoka",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1920",
@@ -24638,7 +25671,17 @@
     "heroj": true,
     "clanci": {
       "sr": "Стојан Комљеновић Чока"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q697842"
+      ]
+    ]
   },
   "Q16088317": {
     "vrsta": "čovek",
@@ -24694,7 +25737,6 @@
     }
   },
   "Q16088597": {
-    "naziv": "Velizar Stanković Veca",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1922-03-09",
@@ -24916,6 +25958,44 @@
       "sr": "Ђуро Трбовић"
     }
   },
+  "Q16101975": {
+    "vrsta": "čovek",
+    "opis": "novinar i politički radnik",
+    "od": "1905-03-10",
+    "clanci": {
+      "sr": "Мартин Франекић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q1268048"
+      ],
+      [
+        "pominje",
+        "Q1284521"
+      ]
+    ]
+  },
+  "Q16116185": {
+    "vrsta": "čovek",
+    "opis": "sekretar Pokrajinskog sindikalnog veća i član Pokrajinskog komiteta za Hrvatsku i Slavoniju",
+    "od": "1888-11-03",
+    "do": "1941-07-17",
+    "clanci": {
+      "sr": "Иван Крндељ",
+      "hr": "Ivan Krndelj"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q641691"
+      ]
+    ]
+  },
   "Q16116316": {
     "vrsta": "čovek",
     "opis": "odgovorni urednik mađarskog časopisa „Hid”, član KPJ, sekretar Okružnog komiteta za severnu Bačku i član Pokrajinskog komiteta za Vojvodinu",
@@ -24924,6 +26004,20 @@
     "clanci": {
       "sr": "Отмар Мајер"
     }
+  },
+  "Q16347579": {
+    "vrsta": "čovek",
+    "opis": "učesnik NOB-a, prvoborac i jedan od oslobodilaca Preševa u Drugom svetskom ratu",
+    "od": "1917",
+    "clanci": {
+      "sr": "Абдула Крашница"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q641691"
+      ]
+    ]
   },
   "Q16380499": {
     "vrsta": "čovek",
@@ -25084,7 +26178,6 @@
     ]
   },
   "Q16380644": {
-    "naziv": "Jelica Mašković",
     "vrsta": "čovek",
     "opis": "učesnica Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1924-12-01",
@@ -25093,7 +26186,13 @@
     "clanci": {
       "sh": "Jelica Mašković",
       "sr": "Јелица Машковић"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q16380649": {
     "vrsta": "čovek",
@@ -25314,6 +26413,22 @@
       ]
     ]
   },
+  "Q17400403": {
+    "vrsta": "čovek",
+    "opis": "vodeći jugoslovenski komunista, urednik Borbe i sekretar CK KPJ",
+    "od": "1899-06-30",
+    "clanci": {
+      "sh": "Antun Mavrak",
+      "sr": "Антун Маврак",
+      "en": "Antun Mavrak"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
+  },
   "Q17402284": {
     "vrsta": "čovek",
     "opis": "slovenski smučar in partizan, * 20. marec 1921, Ljubljana, † 3. avgust 1943, Lajše, Železniki",
@@ -25322,6 +26437,21 @@
     "clanci": {
       "sl": "Danimir Ažman"
     }
+  },
+  "Q17402296": {
+    "vrsta": "čovek",
+    "opis": "slovenski pesnik, protifašist * 29. oktober 1904, Vipava, † 25. oktober 1928, Bilje",
+    "od": "1904-10-29",
+    "do": "1928-10-25",
+    "clanci": {
+      "sl": "Drago Bajc (pesnik)"
+    },
+    "veze": [
+      [
+        "član",
+        "Q278630"
+      ]
+    ]
   },
   "Q17402374": {
     "vrsta": "čovek",
@@ -25402,6 +26532,33 @@
       "hr": "Miro Višić"
     }
   },
+  "Q17431619": {
+    "vrsta": "čovek",
+    "opis": "makedonski komunist, učesnik vo NOB",
+    "od": "1928",
+    "clanci": {
+      "mk": "Јонче Мурџевски"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q1273209"
+      ],
+      [
+        "pominje",
+        "Q3400945"
+      ]
+    ]
+  },
+  "Q17431991": {
+    "vrsta": "čovek",
+    "opis": "makedonski revolucioner, ličnost koja bespoštedno i se predava na osloboditelnata i antifašistička borba na makedonskiot narod za sloboda",
+    "od": "1920",
+    "do": "1943",
+    "clanci": {
+      "mk": "Стево Христовски"
+    }
+  },
   "Q17490543": {
     "vrsta": "događaj",
     "clanci": {
@@ -25475,6 +26632,16 @@
         "Q15736711"
       ]
     ]
+  },
+  "Q18326091": {
+    "vrsta": "čovek",
+    "opis": "istaknuti crnogorski revolucionar i komunista",
+    "od": "1897",
+    "do": "1939-03",
+    "clanci": {
+      "sh": "Gojko Samardžić",
+      "sr": "Гојко Самарџић"
+    }
   },
   "Q18327386": {
     "naziv": "1. armija",
@@ -25727,6 +26894,21 @@
       ]
     ]
   },
+  "Q18529698": {
+    "vrsta": "čovek",
+    "opis": "slovenski narodni delavec, profesor, časnikar in politik, * 7. november 1898, Vrabče, † 4. maj 1962, Trst",
+    "od": "1898-11-07",
+    "do": "1962-05-04",
+    "clanci": {
+      "sl": "Ivan Rudolf (politik)"
+    },
+    "veze": [
+      [
+        "član",
+        "Q278630"
+      ]
+    ]
+  },
   "Q18529707": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -25941,6 +27123,11 @@
     "clanci": {
       "sr": "Драгомир Дражевић"
     }
+  },
+  "Q19204186": {
+    "vrsta": "čovek",
+    "od": "1915",
+    "do": "1943"
   },
   "Q19610626": {
     "vrsta": "čovek",
@@ -26164,6 +27351,15 @@
       "sl": "Tržaški udarni bataljon"
     }
   },
+  "Q19937714": {
+    "vrsta": "čovek",
+    "opis": "bosansko-hercegovski politik in častnik, * 30. avgust 1914, † 4. maj 1961",
+    "od": "1914-08-30",
+    "do": "1961-05-04",
+    "clanci": {
+      "sl": "Nemanja Vlatković"
+    }
+  },
   "Q19937745": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, general-potpukovnik JNA i narodni heroj Jugoslavije",
@@ -26254,7 +27450,6 @@
     }
   },
   "Q20310169": {
-    "naziv": "Marko Jokić",
     "vrsta": "čovek",
     "opis": "1944,narodni heroj Jugoslavije, rukovodilac oficirske škole",
     "od": "1914",
@@ -26263,7 +27458,13 @@
     "clanci": {
       "sh": "Marko Jokić",
       "sr": "Марко Јокић"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q20310182": {
     "vrsta": "čovek",
@@ -26277,7 +27478,6 @@
     }
   },
   "Q20310188": {
-    "naziv": "Pero Kecman",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, komandant bataljona 7. krajiške brigade i Narodni heroj Jugoslavije",
     "od": "1921",
@@ -26324,7 +27524,6 @@
     ]
   },
   "Q20310513": {
-    "naziv": "Branko Surla",
     "vrsta": "čovek",
     "opis": "narodni heroj Jugoslavije, komandir vrtočke čete i trećeg bataljona Desete krajiške brigade",
     "od": "1922",
@@ -26333,7 +27532,13 @@
     "clanci": {
       "sh": "Branko Surla",
       "sr": "Бранко Сурла"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q20310536": {
     "vrsta": "čovek",
@@ -26405,7 +27610,6 @@
     }
   },
   "Q20435627": {
-    "naziv": "Nikola Vojvodić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1910-12-16",
@@ -26413,7 +27617,17 @@
     "heroj": true,
     "clanci": {
       "sr": "Никола Војводић"
-    }
+    },
+    "veze": [
+      [
+        "borac",
+        "Q142122"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q20436095": {
     "naziv": "Mirko Rokvić Šoša",
@@ -26466,6 +27680,17 @@
       "sr": "Лазар Лопичић"
     }
   },
+  "Q20437325": {
+    "vrsta": "čovek",
+    "opis": "književnik, književni kritičar, i partizanski borac u drugom svetskom ratu",
+    "od": "1909-10-27",
+    "do": "1943-07-24",
+    "clanci": {
+      "sh": "Đorđe Jovanović Jarac",
+      "sr": "Ђорђе Јовановић (књижевник)",
+      "en": "Đorđe Jovanović (writer)"
+    }
+  },
   "Q20437326": {
     "naziv": "Albina Mali",
     "vrsta": "čovek",
@@ -26489,6 +27714,36 @@
         "član",
         "Q155198"
       ],
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
+  },
+  "Q20437416": {
+    "vrsta": "čovek",
+    "opis": "komunistički revolucionar i učesnik Narodnooslobodilačke borbe",
+    "od": "1909-07-07",
+    "do": "1941-11-29",
+    "clanci": {
+      "sr": "Венијамин Маринковић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q20437459": {
+    "vrsta": "čovek",
+    "opis": "bravarski radnik i komunistički revolucionar",
+    "od": "1901-08-11",
+    "do": "1933-08-11",
+    "clanci": {
+      "sr": "Милош Марковић (револуционар)"
+    },
+    "veze": [
       [
         "član",
         "Q641691"
@@ -26540,6 +27795,19 @@
       "sr": "Петар Шкондрић"
     }
   },
+  "Q20525250": {
+    "vrsta": "čovek",
+    "opis": "hrvatski graditelj, revolucionar i političar",
+    "clanci": {
+      "hr": "Stjepan Supanc"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
+  },
   "Q20525800": {
     "naziv": "Lav Znidarčić",
     "vrsta": "čovek",
@@ -26547,6 +27815,13 @@
     "do": "2001-12-23",
     "clanci": {
       "hr": "Lav Znidarčić"
+    }
+  },
+  "Q20525832": {
+    "vrsta": "čovek",
+    "opis": "hrvatski biolog i istraživač morskih algi",
+    "clanci": {
+      "hr": "Josip Linardić"
     }
   },
   "Q20567088": {
@@ -26615,6 +27890,11 @@
       "sr": "Антон Шибеља"
     }
   },
+  "Q21556300": {
+    "vrsta": "čovek",
+    "od": "1902-11-12",
+    "do": "1942-08-18"
+  },
   "Q22250366": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -26651,6 +27931,21 @@
       "sr": "Решид Чолаку"
     }
   },
+  "Q24287835": {
+    "vrsta": "čovek",
+    "opis": "bh. filozof i esejist",
+    "od": "1911-03-08",
+    "do": "1942",
+    "clanci": {
+      "hr": "Safet Krupić"
+    },
+    "veze": [
+      [
+        "umro",
+        "Q155032"
+      ]
+    ]
+  },
   "Q24809402": {
     "naziv": "Dragoljub Petrović Rade",
     "vrsta": "čovek",
@@ -26664,7 +27959,6 @@
     }
   },
   "Q24846626": {
-    "naziv": "Drago Đukić",
     "vrsta": "čovek",
     "opis": "učesnik NOB i narodni heroj",
     "od": "1920-11-13",
@@ -26674,6 +27968,19 @@
       "sh": "Drago Đukić",
       "sr": "Драго Ђукић"
     }
+  },
+  "Q25426175": {
+    "vrsta": "čovek",
+    "opis": "student i partijski funkcioner",
+    "clanci": {
+      "sh": "Radovan Vuković"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q11228472"
+      ]
+    ]
   },
   "Q25459349": {
     "naziv": "Ante Vučić",
@@ -26715,7 +28022,6 @@
     }
   },
   "Q25459371": {
-    "naziv": "Miloš Ždero",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1912-09-26",
@@ -27027,7 +28333,6 @@
     }
   },
   "Q25460232": {
-    "naziv": "Kosta Bosnić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1923-01-21",
@@ -27110,6 +28415,15 @@
     "clanci": {
       "sr": "Михајло Бјелаковић",
       "bs": "Mihajlo Bjelaković"
+    }
+  },
+  "Q25460263": {
+    "vrsta": "čovek",
+    "opis": "revolucionar i učesnik Narodnooslobodilačke borbe",
+    "od": "1905-08-08",
+    "do": "1942-07-25",
+    "clanci": {
+      "sr": "Павле Ковачевић"
     }
   },
   "Q25460266": {
@@ -27286,7 +28600,6 @@
     }
   },
   "Q25461831": {
-    "naziv": "Slobodan Surčević",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919",
@@ -27294,7 +28607,36 @@
     "heroj": true,
     "clanci": {
       "sr": "Слободан Сурчевић"
-    }
+    },
+    "veze": [
+      [
+        "borac",
+        "Q2190702"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q25462135": {
+    "vrsta": "čovek",
+    "opis": "komunističke revolucije i učesnik Oktobarske revolucije i Narodnooslobodilačke borbe",
+    "od": "1885",
+    "do": "1943-06-05",
+    "clanci": {
+      "sr": "Благоје Николић"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q2193775"
+      ],
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
   },
   "Q25464459": {
     "vrsta": "čovek",
@@ -27326,6 +28668,30 @@
       "sl": "Dimitrije Vrbica"
     }
   },
+  "Q25465088": {
+    "vrsta": "čovek",
+    "opis": "stolarski radnik i učesnik Narodnooslobodilačke borbe",
+    "od": "1914-02-13",
+    "do": "1942-04-04",
+    "clanci": {
+      "sr": "Тодор Дукин"
+    }
+  },
+  "Q25465094": {
+    "vrsta": "čovek",
+    "opis": "pravnik i učesnik Narodnooslobodilačke borbe",
+    "od": "1913",
+    "do": "1942-07-19",
+    "clanci": {
+      "sr": "Бошко Ђуричић"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q2193775"
+      ]
+    ]
+  },
   "Q25465352": {
     "naziv": "Spaso Drakić",
     "vrsta": "čovek",
@@ -27344,6 +28710,14 @@
     "do": "1942-03-06",
     "clanci": {
       "sr": "Јелисавета Беба Петров"
+    }
+  },
+  "Q25465491": {
+    "vrsta": "čovek",
+    "opis": "srpski književni istoričar i kritičar",
+    "od": "1898",
+    "clanci": {
+      "sr": "Јован Кршић"
     }
   },
   "Q25465505": {
@@ -27391,6 +28765,31 @@
         "Q641691"
       ]
     ]
+  },
+  "Q25552076": {
+    "vrsta": "čovek",
+    "clanci": {
+      "mk": "Киро Крстев"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q2334991"
+      ]
+    ]
+  },
+  "Q25565408": {
+    "vrsta": "čovek",
+    "do": "1943-04"
+  },
+  "Q26162347": {
+    "vrsta": "čovek",
+    "opis": "istarska antifašistkinja, istaknuta heroina NOP-a i žrtva nacifašističkog terora",
+    "do": "1945-03-01",
+    "clanci": {
+      "hr": "Irma Benčić",
+      "en": "Irma Benčić"
+    }
   },
   "Q27016263": {
     "vrsta": "događaj",
@@ -27443,7 +28842,6 @@
     }
   },
   "Q31181091": {
-    "naziv": "Makso Dakić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, društveno-politički radnik Socijalističke Federativne Republike Jugoslavije i narodni heroj Jugoslavije",
     "od": "1913-03-11",
@@ -27456,6 +28854,14 @@
       [
         "borac",
         "Q61133922"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q697842"
       ]
     ]
   },
@@ -27517,8 +28923,21 @@
       "sr": "Благоје Костић Црни"
     }
   },
+  "Q31181410": {
+    "vrsta": "čovek",
+    "opis": "mlinarski radnik, revolucionar, član Komunističke partije Jugoslavije i pripadnik NOVJ",
+    "od": "1900",
+    "clanci": {
+      "sr": "Тома Костић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q31181475": {
-    "naziv": "Jovan Bobot",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1908",
@@ -27559,7 +28978,6 @@
     }
   },
   "Q31182115": {
-    "naziv": "Milan Ličina",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1917",
@@ -27623,7 +29041,6 @@
     ]
   },
   "Q31182187": {
-    "naziv": "Vid Bodiroža Vicuka",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919",
@@ -27632,7 +29049,17 @@
     "clanci": {
       "sr": "Вид Бодирожа Вицука",
       "bs": "Vid Bodiroža Vicuka"
-    }
+    },
+    "veze": [
+      [
+        "borac",
+        "Q12960730"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q31182189": {
     "naziv": "Radislav Božović",
@@ -27673,7 +29100,6 @@
     ]
   },
   "Q31182406": {
-    "naziv": "Rajko Bosnić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919-08-19",
@@ -27683,13 +29109,27 @@
       "sh": "Rajko Bosnić",
       "sr": "Рајко Боснић",
       "bs": "Rajko Bosnić"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q31182474": {
     "vrsta": "događaj",
     "opis": "naziv za masovna streljanja stanovnika Jadra koja su izvršile nemačke okupacijske snage u periodu od 14. do 19. oktobra 1941. godine za vreme Drugog svetskog …",
     "clanci": {
       "sr": "Масакр у Драгинцу"
+    }
+  },
+  "Q31182518": {
+    "vrsta": "čovek",
+    "opis": "rudar iz Ravne Reke, učesnik Narodnooslobodilačke borbe, sekretar prve ćelije KPJ u Senjsko-resavskom basenu za vreme okupacije, jedan od organizatora ustanka …",
+    "od": "1898",
+    "clanci": {
+      "sr": "Петар Жалац"
     }
   },
   "Q31182715": {
@@ -27712,7 +29152,6 @@
     }
   },
   "Q31183112": {
-    "naziv": "Vujadin Zogović",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1914-03-17",
@@ -27938,6 +29377,15 @@
       "hr": "Josip Kajfeš"
     }
   },
+  "Q31364918": {
+    "vrsta": "čovek",
+    "opis": "sarajevski antifašista i borac NOB-a",
+    "od": "1920",
+    "clanci": {
+      "sr": "Џавид Хаверић",
+      "bs": "Džavid Haverić"
+    }
+  },
   "Q43145733": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -27959,6 +29407,15 @@
       "hr": "Žarko Broz"
     }
   },
+  "Q45906371": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe i društveno-politički radnik SR Slovenije",
+    "od": "1908-07-06",
+    "do": "1987-11-21",
+    "clanci": {
+      "sr": "Јоже Вилфан"
+    }
+  },
   "Q46222088": {
     "vrsta": "čovek",
     "opis": "jugoslovenski komunista i učesnik Narodnooslobodilačke borbe",
@@ -27967,6 +29424,11 @@
     "clanci": {
       "sr": "Александар Синадиновић"
     }
+  },
+  "Q47005358": {
+    "vrsta": "čovek",
+    "od": "1912-02-17",
+    "do": "1944-05-28"
   },
   "Q47506000": {
     "vrsta": "čovek",
@@ -28027,6 +29489,15 @@
       "mk": "Олга Наумовска"
     }
   },
+  "Q55239544": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe",
+    "od": "1927",
+    "do": "1944-08-28",
+    "clanci": {
+      "sr": "Ганимете Тербеши"
+    }
+  },
   "Q56334000": {
     "naziv": "Judita Alargić",
     "vrsta": "čovek",
@@ -28061,6 +29532,21 @@
     "clanci": {
       "sl": "Jože Lampret"
     }
+  },
+  "Q59918213": {
+    "vrsta": "čovek",
+    "od": "1913-05-08",
+    "do": "1942-06-23"
+  },
+  "Q59926145": {
+    "vrsta": "čovek",
+    "od": "1901-08-11",
+    "do": "1969-08-25"
+  },
+  "Q60024817": {
+    "vrsta": "čovek",
+    "od": "1897-04-20",
+    "do": "1943-04-15"
   },
   "Q60029355": {
     "naziv": "Franc Vresk",
@@ -28136,6 +29622,15 @@
       "sl": "Franc Stadler"
     }
   },
+  "Q60233689": {
+    "vrsta": "čovek",
+    "opis": "patizansko ime Katja, slovenska učiteljica in partizanka, * 22. januar 1920, Mirna Peč, † 27. februar 1945, Mala vas pri Ormožu",
+    "od": "1920-01-22",
+    "do": "1945-02-27",
+    "clanci": {
+      "sl": "Zora Rupena"
+    }
+  },
   "Q60368262": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, društveno-politički radnik NR Slovenije i narodni heroj Jugoslavije",
@@ -28181,6 +29676,16 @@
       "hr": "Petar Miljanović"
     }
   },
+  "Q61079611": {
+    "vrsta": "čovek",
+    "opis": "jugoslovenski književnik albanskog porekla",
+    "od": "1910-07-05",
+    "do": "1975-07-10",
+    "clanci": {
+      "sr": "Хивзи Сулејмани",
+      "en": "Hivzi Sylejmani"
+    }
+  },
   "Q61122939": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -28192,7 +29697,6 @@
     }
   },
   "Q61122956": {
-    "naziv": "Antonije Ivić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919",
@@ -28350,7 +29854,6 @@
     ]
   },
   "Q61125051": {
-    "naziv": "Dušan Milutinović",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1920-11-25",
@@ -28410,7 +29913,6 @@
     }
   },
   "Q61125295": {
-    "naziv": "Dojčin Lukić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, društveno-politički radnik Narodne Republike Bosne i Hercegovine i narodni heroj Jugoslavije",
     "od": "1912",
@@ -28418,7 +29920,13 @@
     "heroj": true,
     "clanci": {
       "sr": "Дојчин Лукић"
-    }
+    },
+    "veze": [
+      [
+        "borac",
+        "Q16761390"
+      ]
+    ]
   },
   "Q61125346": {
     "vrsta": "čovek",
@@ -28439,6 +29947,15 @@
     "clanci": {
       "sr": "Јездимир Ловић",
       "en": "Jezdimir Lović"
+    }
+  },
+  "Q61125595": {
+    "vrsta": "čovek",
+    "opis": "lekarka i učesnica Narodnooslobodilačke borbe",
+    "od": "1912-11-13",
+    "do": "1942-02-22",
+    "clanci": {
+      "sr": "Роса Хаџивуковић"
     }
   },
   "Q61126512": {
@@ -28468,6 +29985,15 @@
     "heroj": true,
     "clanci": {
       "sr": "Ратомир Јовић"
+    }
+  },
+  "Q61126570": {
+    "vrsta": "čovek",
+    "opis": "učesnica Narodnooslobodilačke borbe",
+    "od": "1912",
+    "do": "1942-08-27",
+    "clanci": {
+      "sr": "Мира Цикота"
     }
   },
   "Q61126581": {
@@ -28582,7 +30108,6 @@
     }
   },
   "Q61127731": {
-    "naziv": "Pavle Vukoje",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1909-06-29",
@@ -28620,7 +30145,6 @@
     }
   },
   "Q61129453": {
-    "naziv": "Radisav Janićijević",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1917-02-23",
@@ -28628,7 +30152,17 @@
     "heroj": true,
     "clanci": {
       "sr": "Радисав Јанићијевић"
-    }
+    },
+    "veze": [
+      [
+        "borac",
+        "Q2193775"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q61129457": {
     "vrsta": "čovek",
@@ -28784,7 +30318,6 @@
     ]
   },
   "Q61129811": {
-    "naziv": "Dušan Metlić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1912",
@@ -28841,7 +30374,6 @@
     ]
   },
   "Q61129825": {
-    "naziv": "Slobodan Minić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1920-01-16",
@@ -29096,7 +30628,6 @@
     ]
   },
   "Q61130052": {
-    "naziv": "Jandrija Tomić Ćić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1888-12-22",
@@ -29259,7 +30790,6 @@
     ]
   },
   "Q61130318": {
-    "naziv": "Dujo Rikić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1918",
@@ -29811,6 +31341,24 @@
       "sr": "Душан Вујовић (народни херој)"
     }
   },
+  "Q61133200": {
+    "vrsta": "čovek",
+    "opis": "borac u narodnooslobodilačkom ratu u pirotskom kraju",
+    "od": "1923-12-21",
+    "do": "1944-04-02",
+    "clanci": {
+      "sr": "Синиша Николић Драгош"
+    }
+  },
+  "Q61133201": {
+    "vrsta": "čovek",
+    "opis": "student Pravnog fakulteta u Beogradu, partizanski borac i rukovodilac, jedan od organizatora Narodnooslobodilačkog pokreta u pirotskom kraju",
+    "od": "1921-08-22",
+    "do": "1944-11-02",
+    "clanci": {
+      "sr": "Предраг Бошковић Павле"
+    }
+  },
   "Q61133389": {
     "naziv": "Stanko Menjić",
     "vrsta": "čovek",
@@ -29888,6 +31436,17 @@
       "sr": "Десета крајишка ударна бригада"
     }
   },
+  "Q61469828": {
+    "vrsta": "čovek",
+    "od": "1911-03-16",
+    "do": "1942-02-20",
+    "veze": [
+      [
+        "član",
+        "Q278630"
+      ]
+    ]
+  },
   "Q61470378": {
     "vrsta": "čovek",
     "od": "1926-06-21",
@@ -29961,6 +31520,20 @@
       "sr": "Миланко Витомир"
     }
   },
+  "Q66203714": {
+    "vrsta": "čovek",
+    "od": "1910",
+    "do": "1942"
+  },
+  "Q68701847": {
+    "vrsta": "čovek",
+    "opis": "tudi Ivan Röck - Biba, slovenski partizan in komunist, * 11. november 1914, Šoštanj, † 6. marec 1942, Maribor",
+    "od": "1914-11-11",
+    "do": "1942-03-06",
+    "clanci": {
+      "sl": "Ivan Blaž Röck"
+    }
+  },
   "Q85990976": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -29986,6 +31559,15 @@
     "heroj": true,
     "clanci": {
       "sr": "Вицко Милат"
+    }
+  },
+  "Q85994632": {
+    "vrsta": "čovek",
+    "opis": "profesorka, učesnica Narodnooslobodilačke borbe i društveno-politička radnica Narodne Republike Srbije",
+    "od": "1914-03-03",
+    "do": "1961-03-05",
+    "clanci": {
+      "sr": "Зора Крџалић"
     }
   },
   "Q85995757": {
@@ -30052,7 +31634,6 @@
     ]
   },
   "Q85997705": {
-    "naziv": "Petar Vojvodić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, društveno-politički radnik SFRJ i SR Crne Gore i narodni heroj Jugoslavije",
     "od": "1914-07-02",
@@ -30060,7 +31641,17 @@
     "heroj": true,
     "clanci": {
       "sr": "Петар Војводић"
-    }
+    },
+    "veze": [
+      [
+        "borac",
+        "Q12761191"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q85998234": {
     "vrsta": "čovek",
@@ -30109,15 +31700,38 @@
       "sl": "Vida Šturm"
     }
   },
-  "Q92601820": {
-    "naziv": "Andrija Habuš",
+  "Q88782546": {
     "vrsta": "čovek",
+    "opis": "italijanska partizanka slovenskega porekla, * 23. januar 1911, Čampore, † 28. junij, 1943, Trst",
+    "od": "1911-01-23",
+    "do": "1943-06-28",
+    "clanci": {
+      "sl": "Alma Vivoda"
+    }
+  },
+  "Q92601820": {
+    "vrsta": "čovek",
+    "opis": "komunistički revolucionar i učesnik Narodnooslobodilačke borbe",
     "od": "1913-09-17",
     "do": "1944-06-18",
     "clanci": {
       "sh": "Andrija Habuš",
       "sr": "Андрија Хабуш"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q1273209"
+      ],
+      [
+        "pominje",
+        "Q11117229"
+      ]
+    ]
+  },
+  "Q95983849": {
+    "vrsta": "čovek",
+    "do": "1942-08-02"
   },
   "Q97189627": {
     "vrsta": "čovek",
@@ -30151,6 +31765,47 @@
       "sr": "Матија Вердник"
     }
   },
+  "Q97212432": {
+    "vrsta": "čovek",
+    "opis": "Mirko\", hrvatski pripadnik pokreta otpora u Drugome svjetskom ratu i komunist",
+    "clanci": {
+      "hr": "Ante Marasović"
+    }
+  },
+  "Q97212699": {
+    "vrsta": "čovek",
+    "opis": "hrvatski pripadnik pokreta otpora u Drugome svjetskom ratu",
+    "clanci": {
+      "hr": "Bruno Ivanović"
+    }
+  },
+  "Q97214127": {
+    "vrsta": "čovek",
+    "opis": "hrvatski pripadnik pokreta otpora u Drugome svjetskom ratu i komunist",
+    "clanci": {
+      "hr": "Dragan Britvić"
+    }
+  },
+  "Q97214164": {
+    "vrsta": "čovek",
+    "opis": "hrvatski sindikalist i komunist",
+    "clanci": {
+      "hr": "Duško Mrduljaš (sindikalist)"
+    }
+  },
+  "Q97217551": {
+    "vrsta": "čovek",
+    "opis": "hrvatski pripadnik pokreta otpora u Drugome svjetskom ratu",
+    "clanci": {
+      "hr": "Đordano Borovčić Kurir"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q12640709"
+      ]
+    ]
+  },
   "Q97328915": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -30160,6 +31815,17 @@
     "clanci": {
       "sr": "Душан Ремих"
     }
+  },
+  "Q99670839": {
+    "vrsta": "čovek",
+    "od": "1913",
+    "do": "1943-06-04",
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ]
+    ]
   },
   "Q104713732": {
     "naziv": "Jože Mirtič",
@@ -30198,6 +31864,11 @@
       "en": "Podhum massacre"
     }
   },
+  "Q107556779": {
+    "vrsta": "čovek",
+    "od": "1918-01-29",
+    "do": "1942-08-17"
+  },
   "Q108805953": {
     "vrsta": "jedinica",
     "opis": "formiran 1944. godine u mestu Studena",
@@ -30210,6 +31881,25 @@
         "Q16084761"
       ]
     ]
+  },
+  "Q109453633": {
+    "vrsta": "čovek",
+    "od": "1910",
+    "do": "1980"
+  },
+  "Q109787082": {
+    "vrsta": "čovek",
+    "od": "1923-02-03",
+    "do": "1944-06-14"
+  },
+  "Q109916731": {
+    "vrsta": "čovek",
+    "opis": "srpski hirurg",
+    "od": "1900-01-09",
+    "do": "1969-01-17",
+    "clanci": {
+      "sr": "Мирослав Зотовић"
+    }
   },
   "Q109916810": {
     "vrsta": "čovek",
@@ -30265,6 +31955,21 @@
       "sr": "Слободан Ковачевић Профа"
     }
   },
+  "Q110045692": {
+    "vrsta": "čovek",
+    "opis": "učitelj i učesnik Narodnooslobodilačke borbe",
+    "od": "1909",
+    "do": "1943-11-27",
+    "clanci": {
+      "sr": "Сава Керковић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q110046889": {
     "vrsta": "jedinica",
     "opis": "formiran u julu 1941. godine prema upustvima Vojnog komiteta PK KPJ",
@@ -30279,6 +31984,16 @@
       "sr": "Владимир Живановић Влада"
     }
   },
+  "Q110047872": {
+    "vrsta": "čovek",
+    "opis": "lekar i učesnik Narodnooslobodilačke borbe",
+    "od": "1900-05-13",
+    "do": "1942-02-20",
+    "clanci": {
+      "sh": "Mustafa Mujbegović",
+      "sr": "Мустафа Мујбеговић"
+    }
+  },
   "Q110050106": {
     "vrsta": "jedinica",
     "opis": "partizanski odred formiran septembra 1941. u okolini Belegiša",
@@ -30291,6 +32006,15 @@
         "Q703200"
       ]
     ]
+  },
+  "Q110118567": {
+    "vrsta": "čovek",
+    "opis": "prekar Jančica — makedonski partizan, borec za sloboda na Makedonija i učesnik vo NOV",
+    "od": "1919",
+    "do": "1943",
+    "clanci": {
+      "mk": "Јанко Михајлоски"
+    }
   },
   "Q110118569": {
     "vrsta": "čovek",
@@ -30308,6 +32032,42 @@
       "sl": "Molniška četa"
     }
   },
+  "Q110127392": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan, borec za sloboda na Makedonija i učesnik vo NOV",
+    "od": "1922",
+    "do": "1945-04-16",
+    "clanci": {
+      "mk": "Досе Смилевски"
+    }
+  },
+  "Q110132509": {
+    "vrsta": "čovek",
+    "opis": "makedonska partizanka, borec za sloboda na Makedonija i učesnik vo NOV",
+    "od": "1926",
+    "do": "1943-10-01",
+    "clanci": {
+      "mk": "Олга Мицеска"
+    }
+  },
+  "Q110132664": {
+    "vrsta": "čovek",
+    "opis": "poznat kako Tane Caleski — makedonski partizan, borec za sloboda na Makedonija i pripadnik na NOV",
+    "od": "1918",
+    "do": "1943-11-19",
+    "clanci": {
+      "mk": "Тане Цалески"
+    }
+  },
+  "Q110132927": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan, borec za sloboda na Makedonija i učesnik vo NOB",
+    "od": "1921-09-21",
+    "do": "1944-07-22",
+    "clanci": {
+      "mk": "Јове Михајловски"
+    }
+  },
   "Q110135272": {
     "vrsta": "čovek",
     "opis": "Skube — makedonski komunistički deec i organizator na NOAVM",
@@ -30316,6 +32076,36 @@
     "clanci": {
       "mk": "Перо Наков"
     }
+  },
+  "Q110135474": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan, borec za sloboda na Makedonija i učesnik vo NOV",
+    "od": "1925",
+    "do": "1942-07-12",
+    "clanci": {
+      "mk": "Славе Георгиевски"
+    }
+  },
+  "Q110135639": {
+    "vrsta": "čovek",
+    "opis": "i — makedonski partizan, borec za sloboda na Makedonija i učesnik vo NOV",
+    "od": "1926-02-25",
+    "do": "1944-08-16",
+    "clanci": {
+      "mk": "Тошо Куковски"
+    }
+  },
+  "Q110150103": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan, učesnik vo NOB",
+    "od": "1920",
+    "do": "1943-06",
+    "clanci": {
+      "mk": "Трајче Дојчиноски"
+    }
+  },
+  "Q110844425": {
+    "vrsta": "čovek"
   },
   "Q112968013": {
     "vrsta": "događaj",
@@ -30346,10 +32136,51 @@
       "mk": "Јосиф Христовски-Ѕвончаро"
     }
   },
+  "Q113918899": {
+    "vrsta": "čovek",
+    "od": "1910-03-25",
+    "do": "1942-11-04"
+  },
+  "Q113950850": {
+    "vrsta": "čovek",
+    "od": "1907-11-19",
+    "do": "1942-01-03"
+  },
+  "Q113961541": {
+    "vrsta": "čovek",
+    "od": "1925-06-09",
+    "do": "1945-04-19"
+  },
+  "Q113988558": {
+    "vrsta": "čovek",
+    "od": "1900-08-26",
+    "do": "1942-12-29"
+  },
   "Q114008347": {
     "vrsta": "čovek",
     "od": "1922-02-20",
     "do": "2002-02-26"
+  },
+  "Q114050720": {
+    "vrsta": "čovek",
+    "od": "1911-11-04",
+    "do": "1942-09-06"
+  },
+  "Q114132150": {
+    "vrsta": "čovek",
+    "od": "1919-11-19",
+    "do": "1945-04-19"
+  },
+  "Q114165237": {
+    "vrsta": "čovek",
+    "od": "1891",
+    "do": "1944-11-26",
+    "veze": [
+      [
+        "umro",
+        "Q7341"
+      ]
+    ]
   },
   "Q115119869": {
     "vrsta": "čovek",
@@ -30397,6 +32228,30 @@
       ]
     ]
   },
+  "Q121434125": {
+    "vrsta": "čovek",
+    "opis": "jugoslavenski partizan",
+    "od": "1922",
+    "do": "1970",
+    "clanci": {
+      "bs": "Zuhdija Žalić"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q61130538"
+      ]
+    ]
+  },
+  "Q121435934": {
+    "vrsta": "čovek",
+    "od": "1914-10-03",
+    "do": "1945-01-22"
+  },
   "Q123478162": {
     "vrsta": "čovek",
     "opis": "makedonski komunist, kulturno-nacionalen deec i kniževen tvorec",
@@ -30405,6 +32260,19 @@
     "clanci": {
       "mk": "Борис Џонов"
     }
+  },
+  "Q124076169": {
+    "vrsta": "čovek",
+    "opis": "Srbin iz Miljevića u opštini Gradiške bio je jedan od glavnih organizatora i heroja najvećeg bega zatvorenika iz logora Jasenovac",
+    "clanci": {
+      "sr": "Миле Ристић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155032"
+      ]
+    ]
   },
   "Q124172206": {
     "naziv": "Operacija Schwarz",
@@ -30421,6 +32289,73 @@
       ]
     ]
   },
+  "Q124303397": {
+    "vrsta": "čovek",
+    "opis": "jugoslovenski likovni stvaralac između dva svjetska rata i jedan od istaknutijih jugoslovenskih komunista i revolucionara",
+    "od": "1902-01-04",
+    "do": "1941-07-14",
+    "clanci": {
+      "sh": "Muhamed Kulenović",
+      "sr": "Мухамед Куленовић"
+    }
+  },
+  "Q124303472": {
+    "vrsta": "čovek",
+    "opis": "obućarski radnik iz Pirota, aktivista SKOJ i KPJ, borac Babičkog partizanskog odreda i Nišavske partizanske čete",
+    "od": "1921",
+    "do": "1943-08-20",
+    "clanci": {
+      "sr": "Милорад Манчић Лукањац"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q1273209"
+      ]
+    ]
+  },
+  "Q124303509": {
+    "vrsta": "čovek",
+    "opis": "srpska učiteljica, prvoborac i partizanka",
+    "od": "1914",
+    "do": "1944",
+    "clanci": {
+      "sr": "Христина Маркишић"
+    }
+  },
+  "Q124303531": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe, službenik Republičkog sekretarijata za unutrašnje poslove SR Srbije i pesnik",
+    "od": "1920-02-15",
+    "do": "1972-09-21",
+    "clanci": {
+      "sr": "Жива Чиклован"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q124303538": {
+    "vrsta": "čovek",
+    "opis": "crnogorski slikar i komandir gerilske partizanske čete",
+    "od": "1907",
+    "do": "1941-07-20",
+    "clanci": {
+      "sr": "Иво Новаковић"
+    }
+  },
+  "Q124365278": {
+    "vrsta": "čovek",
+    "od": "1917-02-27",
+    "do": "1987-04-10"
+  },
   "Q124368533": {
     "vrsta": "čovek",
     "opis": "slovenska aktivistka OF, * 28. julij 1920, Trst – Sveti Jakob, Furlanija – Julijska krajina, Italija, † 31. avgust 1942, Ljubljana",
@@ -30435,6 +32370,80 @@
         "Q172071"
       ]
     ]
+  },
+  "Q124386290": {
+    "vrsta": "čovek",
+    "od": "1905-01-11",
+    "do": "1970-02-25"
+  },
+  "Q124451857": {
+    "vrsta": "čovek",
+    "od": "1908-03-13",
+    "do": "1943-11-07"
+  },
+  "Q124461046": {
+    "vrsta": "čovek",
+    "od": "1925-11-22",
+    "do": "1944-05-03"
+  },
+  "Q124556210": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe, general-major JNA",
+    "clanci": {
+      "sr": "Милан Атлагић (генерал)"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q142122"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q124743950": {
+    "vrsta": "čovek",
+    "od": "1887-02-26",
+    "do": "1944-02"
+  },
+  "Q124805326": {
+    "vrsta": "čovek",
+    "od": "1907-04-29",
+    "do": "1942-01-19"
+  },
+  "Q124969528": {
+    "vrsta": "čovek",
+    "od": "1924-07-14",
+    "do": "1944-11-06"
+  },
+  "Q125534610": {
+    "vrsta": "čovek",
+    "opis": "jugoslovenski revolucionar i sindikalni aktivista",
+    "clanci": {
+      "sr": "Мухамед Казаз"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q125565716": {
+    "vrsta": "čovek",
+    "od": "1906-06-23",
+    "do": "1945-04"
+  },
+  "Q126406895": {
+    "vrsta": "čovek",
+    "opis": "makedonski komunist, učesnik vo NOB",
+    "od": "1918",
+    "do": "1944-10-30",
+    "clanci": {
+      "mk": "Борис Стрезовски"
+    }
   },
   "Q127172450": {
     "vrsta": "događaj",
@@ -30503,6 +32512,23 @@
       [
         "pominje",
         "Q128305042"
+      ]
+    ]
+  },
+  "Q128281937": {
+    "vrsta": "čovek",
+    "opis": "studentkinja Učiteljske škole, aktivista i rukovodilac SKOJ i borac Kopaoničkog i Drugog južnomoravskog partizanskog odreda",
+    "clanci": {
+      "sr": "Драгица Жарковић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q1273209"
+      ],
+      [
+        "pominje",
+        "Q61123448"
       ]
     ]
   },
@@ -30595,6 +32621,11 @@
       "mk": "Мара Угриновска"
     }
   },
+  "Q131694653": {
+    "vrsta": "čovek",
+    "od": "1910-07-12",
+    "do": "1942-11-28"
+  },
   "Q132459457": {
     "vrsta": "jedinica",
     "opis": "partizanska jedinica u sastavu Narodnooslobodilačke vojske i partizanskih odreda Jugoslavije tokom Drugog svetskog rata na teritoriji Kosova i Metohije, Srbija",
@@ -30609,6 +32640,14 @@
       ]
     ]
   },
+  "Q133294499": {
+    "vrsta": "čovek",
+    "opis": "srpski partizan, obaveštajac u četničkim redovima, te načelnik Štaba 6. istočnobosanske brigade i komandant 1. južnomoravske brigade NOVJ",
+    "clanci": {
+      "sh": "Predrag Marković Alimpije",
+      "sr": "Предраг Марковић Алимпије"
+    }
+  },
   "Q133864850": {
     "vrsta": "mesto",
     "opis": "u Kragujevcu je bio nemački zatvor tokom Drugog svetskog rata za pripadnike partizanskog pokreta, njihove simpatizere, Rome i Jevreje, koji su na tom mestu …",
@@ -30618,12 +32657,36 @@
       "sr": "Логор Метино брдо"
     }
   },
+  "Q133934235": {
+    "vrsta": "čovek",
+    "opis": "srpski lekar i partizan u drugom svetskom ratu",
+    "od": "1909",
+    "do": "1942-02-15",
+    "clanci": {
+      "sh": "Dimitrije Pitović"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q134367603": {
     "vrsta": "čovek",
     "opis": "makedonski revolucioner, učesnik vo NOV na Makedonija, člen na Narodnoosloboditelen mladinski sojuz na Makedonija",
     "od": "1921-04-14",
     "clanci": {
       "mk": "Блаже Џунов"
+    }
+  },
+  "Q134367636": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan, učesnik vo NOV na Makedonija",
+    "od": "1915-09-25",
+    "do": "1944-09-08",
+    "clanci": {
+      "mk": "Пано Калајџиев"
     }
   },
   "Q134430097": {
@@ -30654,6 +32717,22 @@
       ]
     ]
   },
+  "Q135594466": {
+    "vrsta": "čovek",
+    "opis": "sudija iz Valjeva i politički komesar partizanskog bataljona",
+    "od": "1909-12-18",
+    "do": "1944-07-04",
+    "heroj": true,
+    "clanci": {
+      "sh": "Andra Savčić"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q136221176": {
     "vrsta": "čovek",
     "opis": "makedonski partizan, borec za sloboda na Makedonija i učesnik vo NOV",
@@ -30662,6 +32741,26 @@
     "clanci": {
       "mk": "Киро Бајрамоски"
     }
+  },
+  "Q136326104": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe",
+    "od": "1918",
+    "do": "1981-12-26",
+    "clanci": {
+      "sr": "Сима Релић"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q136509349": {
+    "vrsta": "čovek",
+    "od": "1924",
+    "do": "1943"
   },
   "Q136657386": {
     "naziv": "Radisav S. Nedeljković",
@@ -30680,6 +32779,15 @@
       ]
     ]
   },
+  "Q137041328": {
+    "vrsta": "čovek",
+    "opis": "učiteljica i diplomirani filozof",
+    "od": "1916-02-22",
+    "do": "1944-04-06",
+    "clanci": {
+      "sr": "Славка Недић Милојевић"
+    }
+  },
   "Q138261591": {
     "naziv": "Angela Kerin Kotnik",
     "vrsta": "čovek",
@@ -30688,6 +32796,42 @@
     "clanci": {
       "sl": "Angela Kerin Kotnik"
     }
+  },
+  "Q138779217": {
+    "vrsta": "čovek",
+    "opis": "učesnik vo NOV na Makedonija",
+    "od": "1918",
+    "clanci": {
+      "mk": "Мара Димова"
+    }
+  },
+  "Q140295107": {
+    "vrsta": "čovek",
+    "opis": "učitelj i učesnik Narodnooslobodilačke borbe",
+    "od": "1921",
+    "do": "1944",
+    "clanci": {
+      "sr": "Драган Ђоковић Учо"
+    }
+  },
+  "Q141582957": {
+    "vrsta": "čovek",
+    "opis": "aktivista i sekretar organizacije SKOJ-a u selu Crvena Jabuka",
+    "od": "1923",
+    "do": "1944-05-17",
+    "clanci": {
+      "sr": "Добринка Богдановић"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1273209"
+      ]
+    ]
   },
   "Q141830084": {
     "vrsta": "čovek",
@@ -30703,6 +32847,14 @@
         "Q172071"
       ]
     ]
+  },
+  "Q142093894": {
+    "vrsta": "čovek",
+    "opis": "bivša učiteljica i aktivistkinja iz Pančeva",
+    "do": "1942-06-21",
+    "clanci": {
+      "sr": "Мара Мандић"
+    }
   },
   "Q142272209": {
     "vrsta": "čovek",

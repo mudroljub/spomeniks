@@ -735,8 +735,8 @@
     "naziv": "Popović-Žuma, *Spomenici NOB i revolucije SR Srbije 1941–45* (PDF)",
     "status": "zatvoreno",
     "prinos": "srednji: natpisi u Srbiji",
-    "obradjeno": "Preuzeti spomenici i natpisi, i za mesta sa više sličnih spomenika. Mesta svih bista pročitana 25.12.2026. Pregledane i sve fotografije 28.12.2026.",
-    "ostaje": "Natpisi koji se ne mogu pripisati jednom spomeniku, u odluci popovic-zuma-natpisi-slicni-spomenici-2026-12-25.",
+    "obradjeno": "Prepisane su i upoređene sve strane sa skena (9–156): spomenici, biste, ploče i česme, sa godinama, autorima, natpisima, brojem palih i položajem. Fotografije pregledane 28.12.2026.",
+    "ostaje": "Mogući duplikati koje knjiga ne razrešava su u slučajevima.",
     "linkovi": [
       {
         "naziv": "PDF",
@@ -748,7 +748,9 @@
       "odluke.json#popovic-zuma-godine-autori-2026-11-11",
       "odluke.json#popovic-zuma-natpisi-2026-12-24",
       "odluke.json#samostalno-biste-2026-12-25",
-      "odluke.json#slike-popovic-zuma-2026-12-28"
+      "odluke.json#slike-popovic-zuma-2026-12-28",
+      "odluke.json#dopuna-kolubarski-okrug-2026-12-31",
+      "odluke.json#popovic-zuma-cela-knjiga-2026-12-31"
     ],
     "napomena": "Izdvojeni tekst meša susedne stupce i zaglavlja, pa mesto i autora proveriti na skenu strane."
   },
@@ -1363,7 +1365,7 @@
     "grupa": "Commons i fotografije",
     "naziv": "Commons, Kosovo i koren World War II memorials in Yugoslavia",
     "status": "delimično",
-    "obradjeno": "Obrađeno 20.10.2026. 30.12.2026: pročitani spiskovi svih potkategorija do četvrtog nivoa (11.450 fajlova sa licencom i tačkom) i upareni sa zapisima bez slobodne slike.",
+    "obradjeno": "Obrađeno 20.10.2026. 30.12.2026: pročitani spiskovi svih potkategorija do četvrtog nivoa (11.450 fajlova sa licencom i tačkom) i upareni sa zapisima bez slobodne slike. 31.12.2026: kandidati iz lokalnog popisa pregledani u 19 tura, sa beleškama uz fajlove; izdvojeni mozaici u Kočanima, Plovaniji i niškom logoru.",
     "ostaje": "Soko 522 (dilema). Za Šentvid pri Grobelnem i Strmcu u „fotografije-otvoreno“ su zapisani nepregledani fajlovi.",
     "dokazi": [
       "odluke.json#slobodne-slike-commons-kategorije-2026-12-30",
@@ -3284,6 +3286,16 @@
   },
   {
     "grupa": "Gradovi sa okolinom",
+    "naziv": "Kolubarski okrug: Mionica, Ljig, Lajkovac, Osečina, Ub",
+    "status": "zatvoreno",
+    "obradjeno": "Popović–Žuma 1981 sa skena, Partisan Memorials Wiki, OSM, Commons i vesti.",
+    "ostaje": "Tačke za seoske belege, bilo koji noviji dokaz za Sepekovac i grobnicu u ubskom parku.",
+    "dokazi": [
+      "odluke.json#dopuna-kolubarski-okrug-2026-12-31"
+    ]
+  },
+  {
+    "grupa": "Gradovi sa okolinom",
     "naziv": "Mladenovac",
     "status": "zatvoreno",
     "ostaje": "Slike seoskih spomenika i tačna mesta bista u školama.",
@@ -3991,8 +4003,8 @@
     "status": "delimično",
     "prioritet": 1,
     "prinos": "visok: jedan od dva najvažnija izvora slika, nije iscrpljen (korisnik, 2026-12-31)",
-    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo. 29.12.2026: i članovi celina bez slike upoređeni upitom po mestu; četiri nove slike. Zatim su pregledane sve slike 19 parkova sa malo delova, radi delova koje nismo imali; upisano 13 novih ili vraćenih zapisa. 30.12.2026: ceo popis uparen i sa zapisima koji imaju neslobodnu sliku; mnoge slike sa Partisan Memorials Wiki su iste ove fotografije, pa sada imaju autora i licencu. 31.12.2026: serija kod Doma kulture u Bosanskoj Krupi (57 snimaka) dala je sliku biste Safeta Krupića; ranije je promakla jer naslovi imaju samo skraćeno ime mesta. Prvih 25 prizora po planu (31.12.2026): jedna prva slika i 13 zamena. Druga tura (31.12.2026): dve prve slike i 13 zamena.",
-    "ostaje": "Snimci sa skraćenim imenom mesta u naslovu, delovi celina, novi spomenici i tačka za spomen-česmu u Praštalima. Album se ne indeksira ponovo. Mesta kojih nemamo, a imaju snimke: Kruževo (posle Nevesinja), Preslica (kod Doboja), Rabitlje kod Pljevalja, Morača, Jelenak kod Danilovgrada i Teharje. Spomenik „Bolk“ u Sloveniji (https://www.flickr.com/photos/91998646@N00/50301097516/, natpis „Ko plat zvona udaril je na naša srca…“) nije prepoznat: nije ni Boleč ni Bolč.",
+    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo. 29.12.2026: i članovi celina bez slike upoređeni upitom po mestu; četiri nove slike. Zatim su pregledane sve slike 19 parkova sa malo delova, radi delova koje nismo imali; upisano 13 novih ili vraćenih zapisa. 30.12.2026: ceo popis uparen i sa zapisima koji imaju neslobodnu sliku; mnoge slike sa Partisan Memorials Wiki su iste ove fotografije, pa sada imaju autora i licencu. 31.12.2026: serija kod Doma kulture u Bosanskoj Krupi (57 snimaka) dala je sliku biste Safeta Krupića; ranije je promakla jer naslovi imaju samo skraćeno ime mesta. Prvih 25 prizora po planu (31.12.2026): jedna prva slika i 13 zamena. Druga tura (31.12.2026): dve prve slike i 13 zamena. Zatim su istog dana pregledane sve ture sa spomenicima kadar po kadar: viđeno je zabeleženo uz snimke (`vidi`, `spomenici`), a delovi celina, pre svega reljefi i mozaici, dobili su svoje zapise.",
+    "ostaje": "Album je pregledan ceo i ne pregleda se ponovo; beleške su uz snimke (`python -I alati/popisi_slika.py`). Bez zapisa su ostali spomenici kojima nedostaje tačka: Gubavac (2023_0919_005), Kočevje, kamen sa zvezdom (2020 Dag09_044), Praštali (2023_0919_098), Piperi (2019 Dag18_065–087), Kruževo posle Nevesinja, Rabitlje kod Pljevalja i Jelenak kod Danilovgrada. Spomenik „Bolk“ u Sloveniji nije prepoznat (50301097516).",
     "prviKorak": "`python -I alati/popisi_slika.py plan --izvor flickr`, bez zahteva ka mreži; zatim pregled prvih 25 prizora.",
     "linkovi": [
       {
@@ -5787,6 +5799,32 @@
         "naziv": "Spisak boraca Prve proleterske",
         "url": "https://znaci.org/00001/97.htm"
       }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Dimitrijević, Kosmajski partizani II",
+    "status": "delimično",
+    "obradjeno": "Samo strane o borbi u Lisoviću (70–75) i streljanju u Ralji (106), i potpisi pod fotografijama spomenika u drugom delu, 31.12.2026.",
+    "ostaje": "Datumi, imena poginulih i mesta borbi 1943–1944. za ostale spomenike u opštinama Barajevo, Sopot, Mladenovac, Grocka i Smederevo.",
+    "napomena": "Tekst je pretraživ (ćirilica, sa OCR greškama). Datum streljanja u Ralji se razlikuje od ploče.",
+    "linkovi": [
+      {
+        "naziv": "Prvi deo",
+        "url": "https://znaci.org/00001/247_1.pdf"
+      },
+      {
+        "naziv": "Drugi deo",
+        "url": "https://znaci.org/00001/247_2.pdf"
+      },
+      {
+        "naziv": "Treći deo",
+        "url": "https://znaci.org/00001/247_3.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lisovic-spomenik-palim-partizanima-2026-12-31",
+      "odluke.json#ralja-streljani-logorasi-2026-12-31"
     ]
   }
 ]

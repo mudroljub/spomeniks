@@ -168,6 +168,7 @@ const tekstovi = {
   narodniHeroji: {sh: 'Narodni heroji', en: 'People’s Heroes'},
   deoCeline: {sh: 'Deo celine', en: 'Part of'},
   uCelini: {sh: 'U ovoj celini', en: 'In this complex'},
+  ceoOpis: {sh: 'Ceo opis', en: 'Full description'},
   natpis: {sh: 'Natpis', en: 'Inscription'},
   izvorniNatpis: {sh: 'Izvorni natpis', en: 'Original inscription'},
   natpisNedostupan: {sh: 'Natpis nije učitan. Proveri internet i otvori ga ponovo.', en: 'Inscription not loaded. Check your connection and open it again.'},

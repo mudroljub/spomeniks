@@ -8,7 +8,7 @@ Celina je mesto, a ne njegov najvažniji spomenik (korisnik, 2026-12-28): „Dol
 
 **I jedan spomenik može biti celina** (korisnik, 2026-12-31, za Kranj, Begunje, Pljevlja i Iriški venac): skulptura, grupa figura ili reljef koji se na terenu prepoznaju kao posebno delo dobijaju svoj zapis kad imaju svoju sliku.
 
-**Razlog za podelu je vredno ili umetničko delo** (korisnik, 2026-12-31): spomenik, skulptura, bista ili reljef pored glavnog spomenika. Grobovi, ploče i slični sporedni delovi sami nisu razlog, pa spomenik sa grobnicom i pločama ostaje jedan zapis. Kad se celina već deli, i ploča ili grob mogu postati njen deo.
+**Posebna slika postaje deo, a ne još jedna slika istog spomenika** (korisnik, 2026-12-31): pošto ne gomilamo slike istog objekta, reljef, ploča, skulptura, bista ili obeležje pored glavnog spomenika dobija svoj zapis čim ima svoju upotrebljivu sliku. Drugi ugao ili detalj istog dela ne dobija zapis. Deo bez svoje slike sam nije razlog za podelu.
 
 Biste ili drugo vredno delo uz spomenik palima čine celinu. Dva samostalna spomenika na istom trgu, bez zajedničkog imena, ostaju susedi.
 

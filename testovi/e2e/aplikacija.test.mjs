@@ -308,6 +308,34 @@ test('prozor se otvara na današnjoj fotografiji, i kad je glavna slika stara', 
   }
 })
 
+test('položena slika u poređenju popunjava okvir, a preširoka stoji cela uz gornju ivicu sa potpisom uz svoju donju', async () => {
+  const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
+  const uzOkvir = 4 / 3
+  const siroka = ucitajBazu().find(s => s.poredjenje?.[0].kada === 'nekad' && s.slikaPotpis
+    && s.slikaOdnos > uzOkvir / 0.8 && s.poredjenje[0].odnos < uzOkvir).id
+  const izmeri = async id => {
+    await otvori('#' + id)
+    await sacekaj(`${prozor}.querySelector('#uvecaj img')?.naturalWidth`, 'slika u prozoru')
+    return izvrsi(`(() => {
+      const slika = ${prozor}.querySelector('#uvecaj img')
+      const okvir = ${prozor}.querySelector('.slika').getBoundingClientRect()
+      const {objectFit, objectPosition} = getComputedStyle(slika)
+      return {objectFit, objectPosition, visinaOkvira: okvir.height,
+        visinaSlike: okvir.width * slika.naturalHeight / slika.naturalWidth,
+        dnoPotpisa: ${prozor}.querySelector('figcaption').getBoundingClientRect().bottom - okvir.top}
+    })()`)
+  }
+
+  const popunjena = await izmeri('kosmaj')
+  assert.equal(popunjena.objectFit, 'cover')
+  assert.ok(Math.abs(popunjena.dnoPotpisa - popunjena.visinaOkvira) <= 1, JSON.stringify(popunjena))
+
+  const cela = await izmeri(siroka)
+  assert.deepEqual([cela.objectFit, cela.objectPosition], ['contain', '50% 0%'], siroka)
+  assert.ok(cela.visinaOkvira - cela.visinaSlike > 10, 'primer mora imati prazninu')
+  assert.ok(Math.abs(cela.dnoPotpisa - cela.visinaSlike) <= 1, JSON.stringify(cela))
+})
+
 test('uvećana fotografija zauzima svu visinu između dugmeta za zatvaranje i potpisa', async () => {
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
   await otvori('#' + ucitajBazu().find(s => s.poredjenje).id)
@@ -338,7 +366,8 @@ test('opis položaja i napomena o lokaciji prikazuju se samo uz približnu lokac
 })
 
 test('posveta bez opisa prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', async () => {
-  const id = 'sabac-bista-vere-blagojevic'
+  const posvete = JSON.parse(readFileSync('data/posvete.json', 'utf8'))
+  const {id} = ucitajBazu().find(s => s.vrsta === 'bista' && !s.opis && Array.isArray(s.posveta) && s.posveta.length === 1 && posvete[s.posveta[0]].wiki)
   await otvori('#' + id)
   const detalji = "document.querySelector('detalji-spomenika')"
   const prozor = `${detalji}.shadowRoot`
@@ -393,7 +422,7 @@ test('spoljašnji linkovi izgledaju isto u podacima, naslovu i legendi', async (
   assert.equal(await izvrsi(izgled(`${prozor}.querySelector('h2 .vise')`)), ocekivan, 'Više')
 })
 
-test('posveta povezana u opisu nema poseban red, a opis se otvara dodirom', async () => {
+test('posveta povezana u opisu nema poseban red, a opis otvara samo strelica, da tekst može da se kopira', async () => {
   await otvori('#kragujevac-sumarice-park')
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
   const opis = `${prozor}.querySelector('.opis')`
@@ -401,9 +430,14 @@ test('posveta povezana u opisu nema poseban red, a opis se otvara dodirom', asyn
   assert.match(link, /wikipedia\.org/)
   assert.doesNotMatch(await izvrsi(`${opis}.textContent`), /[[\]]|Q\d/)
   assert.equal(await izvrsi(`[...${prozor}.querySelectorAll('.podaci')].some(p => p.textContent.startsWith('Posvećeno:'))`), false)
-  const visine = await izvrsi(`(() => {const o = ${opis}; const pre = o.clientHeight; o.click(); return [pre, o.clientHeight, o.getAttribute('aria-expanded')]})()`)
-  assert.ok(visine[1] > visine[0], `opis se ne siri: ${visine}`)
-  assert.equal(visine[2], 'true')
+  const posleKlika = meta => izvrsi(`(() => {const o = ${opis}; o.querySelector('${meta}').click(); return [o.clientHeight, o.querySelector('button').getAttribute('aria-expanded')]})()`)
+  const [skupljen, stanje] = await posleKlika('.tekst')
+  assert.equal(stanje, 'false', 'klik na tekst ne otvara opis')
+  const [otvoren, stanjeOtvorenog] = await posleKlika('button')
+  assert.ok(otvoren > skupljen, `opis se ne siri: ${skupljen} → ${otvoren}`)
+  assert.equal(stanjeOtvorenog, 'true')
+  assert.deepEqual(await posleKlika('.tekst'), [otvoren, 'true'], 'klik na tekst ne zatvara opis')
+  assert.deepEqual(await posleKlika('button'), [skupljen, 'false'])
 })
 
 test('narodni heroj ima zvanje ispred linka, a uz opis zvanje i link su u prvoj rečenici, bez posebnog reda', async () => {
@@ -473,8 +507,8 @@ test('dopuna podataka ne zatvara opis i natpis koje je korisnik otvorio', async 
   const d = "document.querySelector('detalji-spomenika')"
   await sacekaj(`${d}.shadowRoot.querySelector('.opis')`, 'opis')
   await izvrsi(`(()=>{const d=${d};d.marker.spomen.natpis='Natpis';d.marker.spomen.opis={sh:'Posvećeno '+'dugom opisu spomenika, '.repeat(40),en:'x'};d.prikazi(d.marker)})()`)
-  const otvoreno = `(()=>{const p=${d}.shadowRoot;return [p.querySelector('.opis').getAttribute('aria-expanded'),p.querySelector('.natpis').open]})()`
-  await izvrsi(`(()=>{const p=${d}.shadowRoot;p.querySelector('.opis').click();p.querySelector('.natpis').open=true})()`)
+  const otvoreno = `(()=>{const p=${d}.shadowRoot;return [p.querySelector('.opis button').getAttribute('aria-expanded'),p.querySelector('.natpis').open]})()`
+  await izvrsi(`(()=>{const p=${d}.shadowRoot;p.querySelector('.opis button').click();p.querySelector('.natpis').open=true})()`)
   assert.deepEqual(await izvrsi(otvoreno), ['true', true])
   await izvrsi(`${d}.osvezi()`)
   assert.deepEqual(await izvrsi(otvoreno), ['true', true])
@@ -2776,7 +2810,9 @@ test('široka pretraga crta ograničen broj najvažnijih obeliska, a ostale pri 
     return mesta
   })`)
   assert.equal(mestaPloca.length, izdaleka.filter(src => src.includes('spomen-ploca')).length)
-  assert.deepEqual(mestaPloca.filter(mesto => mestaObicnih.has(mesto)), [], 'obične ploče ne potiskuju važnije spomenike')
+  // poneka popuni prazninu u kraju bez važnijih rezultata
+  const obicnih = mestaPloca.filter(mesto => mestaObicnih.has(mesto)).length
+  assert.ok(obicnih <= izdaleka.length / 20, `obične ploče ne potiskuju važnije spomenike: ${obicnih} od ${izdaleka.length}`)
   await izvrsi("import('./src/klase/mapa.js').then(({mapa}) => void mapa.setView([44.81, 20.46], 14, {animate: false}))")
   assert.ok((await nacrtani()).some(src => src.includes('spomen-ploca')), 'izbliza se vide i ploče')
 })

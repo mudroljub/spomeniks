@@ -3,6 +3,7 @@ import contextlib
 import io
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -82,6 +83,11 @@ class PretragaTest(unittest.TestCase):
         for razlog in ({'*': 'drugi rat'}, {bez['id']: 'drugi spomenik'}):
             self.assertNotIn(self.DOM, self.pokreni(popisi_slika.plan, [bez], {self.DOM: slika()}, vec={self.DOM: razlog}))
 
+    def test_neoznacene_slike_traze_oznacavanje(self):
+        with patch.object(popisi_slika, 'POPISI', ('popis',)), patch.object(popisi_slika, 'ucitaj_skup', return_value={'fajlovi': {self.DOM: slika()}}), \
+                patch.object(popisi_slika, 'pogledane', return_value={}), self.assertRaisesRegex(SystemExit, 'oznaci'):
+            popisi_slika.popis()
+
     def test_serija_trazi_samo_jednu_slicicu(self):
         serija = {f'Flickr:2023_Balkan_0920_{i:03d}_BosKrupa_Spomenik [{i}]': slika(broj=i) for i in range(1, 6)}
         ispis = self.pokreni(popisi_slika.plan, [zapis('Bosanska Krupa')], serija)
@@ -131,6 +137,53 @@ class PretragaTest(unittest.TestCase):
     def test_nasa_potvrdjena_slika_daje_najbolju_tacku(self):
         priblizan = zapis('Trebinje', priblizno=True, slika='x.webp', slikaIzvor=STRANA + '1/')
         self.assertIn('naša slika | 42.71, 18.34', self.pokreni(popisi_slika.tacke, [priblizan], {'File:DSC 1.jpg': slika(tacka=[42.71, 18.34])}))
+
+
+class BeleskeTest(unittest.TestCase):
+    """Ono što je jednom viđeno na snimku nalazi se po mestu, spomeniku i reči."""
+    ALBUM = popisi_slika.ALBUM
+
+    def zabelezi(self, tekst, fajlovi):
+        skupovi = {p: {'fajlovi': fajlovi if p == self.ALBUM else {}} for p in popisi_slika.POPISI}
+        with tempfile.TemporaryDirectory() as folder, patch.object(popisi_slika, 'ucitaj_skup', skupovi.get), patch.object(popisi_slika, 'sacuvaj_skup') as upis, \
+                patch.object(popisi_slika, 'zakljucani_podaci', contextlib.nullcontext), patch.object(popisi_slika, 'svi_zapisi', return_value=[zapis('Elemir')]), \
+                patch.object(popisi_slika, 'ucitaj_arhivu', return_value=[]), contextlib.redirect_stdout(io.StringIO()):
+            putanja = Path(folder) / 'beleske.txt'
+            putanja.write_text(tekst, encoding='utf-8')
+            try:
+                popisi_slika.zabelezi(SimpleNamespace(beleske=str(putanja)))
+            finally:
+                self.upisano = upis.called
+        return skupovi[self.ALBUM]
+
+    def serija(self):
+        return {f'Flickr:2017_Balkan_Dag05_{i:03d}_Elemir [{100000 + i}]': slika(broj=i, mesto=['Elemir'], vrsta=[]) for i in (1, 2, 3, 11)}
+
+    def test_raspon_vezuje_snimke_a_tekst_ide_na_prvi(self):
+        skup = self.zabelezi('2017_Balkan_Dag05 | 001-003 | elemir | mozaik | deo celine\n2017_Balkan_Dag05 | *\n', self.serija())
+        f = list(skup['fajlovi'].values())
+        self.assertEqual([x.get('spomenici') for x in f], [['elemir']] * 3 + [None])
+        self.assertEqual([x.get('vidi') for x in f], ['mozaik', None, None, None])
+        self.assertEqual(f[0]['dalje'], 'deo celine')
+        self.assertEqual(skup['pregledano'], ['2017_Balkan_Dag05'])
+
+    def test_nepoznat_snimak_ili_zapis_ne_upisuje_nista(self):
+        for red in ('2017_Balkan_Dag05 | 004 | elemir | x', '2017_Balkan_Dag05 | 001 | nema-ga | x'):
+            with self.assertRaises(ValueError):
+                self.zabelezi(red, self.serija())
+            self.assertFalse(self.upisano)
+
+    def test_ispravka_skida_vezu_i_tekst(self):
+        skup = self.zabelezi('2017_Balkan_Dag05 | 001 | elemir | mozaik | posao\n2017_Balkan_Dag05 | 001 | -elemir | - | -\n', self.serija())
+        self.assertFalse({'spomenici', 'vidi', 'dalje'} & skup['fajlovi']['Flickr:2017_Balkan_Dag05_001_Elemir [100001]'].keys())
+
+    def test_pretraga_po_reci(self):
+        fajlovi = self.zabelezi(' | 100002 | elemir | veliki mozaik\n | 100011 | | česma | koja je', self.serija())['fajlovi']
+        for upit, otvoreno, ima, nema in (('mozaik', False, 'veliki mozaik', 'česma'), (None, True, 'česma', 'veliki mozaik'), ('elemir', False, 'veliki mozaik', 'nema')):
+            with patch.object(popisi_slika, 'popis', return_value=fajlovi), patch.object(popisi_slika, 'ucitaj_skup', return_value={'fajlovi': fajlovi}), contextlib.redirect_stdout(io.StringIO()) as ispis:
+                popisi_slika.beleske(SimpleNamespace(rec=upit, otvoreno=otvoreno))
+            self.assertIn(ima, ispis.getvalue())
+            self.assertNotIn(nema + ' ', ispis.getvalue().replace('Dani albuma koji nisu', ''))
 
 
 if __name__ == '__main__':

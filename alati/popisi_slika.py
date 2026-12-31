@@ -2,6 +2,8 @@
 
 python -I alati/popisi_slika.py oznaci                                   # svakoj slici upisuje oznake `mesto` i `vrsta`; ponoviti posle dopune popisa ili novih mesta u bazi
 python -I alati/popisi_slika.py mesto "Bosanska Krupa" [--vrsta bista]   # neiskorišćene slike iz mesta; umesto mesta može id spomenika
+python -I alati/popisi_slika.py beleske [mozaik] [--otvoreno]            # šta je viđeno na snimcima: po reči, mestu ili id-ju; --otvoreno samo ono što traži dalji posao
+python -I alati/popisi_slika.py zabelezi <beleske.txt>                   # upisuje viđeno; oblik reda je uz funkciju `zabelezi`
 python -I alati/popisi_slika.py plan [--izvor flickr] [--broj 100]       # koju sličicu prvo pogledati da sa najmanje zahteva dobijemo najviše slika
 python -I alati/popisi_slika.py tacke [--slabi]                          # spomenici bez tačne lokacije i slike sa tačkom koje im odgovaraju
 
@@ -15,6 +17,8 @@ from uparivanje_slika import DRZAVE, NASE_VRSTE, OPSTE, PRAZNE, PRIDEV, UPIT, VR
 from zapis import slobodna_slika, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, zakljucani_podaci
 
 POPISI = ('data/izvori/slobodne-slike-commons.json', 'data/izvori/slobodne-slike-knoki.json', 'data/izvori/slobodne-slike-ostalo.json')
+ALBUM = POPISI[1]
+DAN = re.compile(r'Flickr:(\d{4}_\w*?Balkan(?:_?[A-Za-z]+)*?_(?:Dag\d+|\d{4})) ?_')  # dan puta; ponegde je iza njega razmak
 VRSTE_SLIKA = {**VRSTE, 'spomenik': re.compile('spomen|monum|memor|obel|obil')}
 # imena mesta kako ih piše Knöki, strana ili pogrešna, a potvrđena slikom ili zapisom
 DRUGA_IMENA = {'belgrado': 'beograd', 'belgrade': 'beograd', 'trbovnje': 'trbovlje', 'trebjne': 'trebinje', 'pisejak': 'pijesak', 'sutjetska': 'tjentiste', 'sutjeska': 'tjentiste',
@@ -145,6 +149,8 @@ def popis(zapisi=None):
     for putanja in POPISI:
         skup = ucitaj_skup(putanja)
         slike |= neiskorisceni(skup, zapisi) if zapisi else skup['fajlovi']
+    if any('mesto' not in f for f in slike.values()):
+        sys.exit('Popis je dopunjen, a nove slike nemaju oznake; pokreni: python -I alati/popisi_slika.py oznaci')
     vec = pogledane()
     return {t: f for t, f in slike.items() if not zapisi or '*' not in vec.get(t, {})}
 
@@ -183,7 +189,11 @@ def po_mestu(slike, vrsta=None):
 
 def mesto(a):
     zapisi = svi_zapisi()
-    ime = next((glavno(s['mesto']) for s in zapisi + ucitaj_arhivu() if s['id'] == a.mesto), a.mesto)
+    svi = zapisi + ucitaj_arhivu()
+    ime = next((glavno(s['mesto']) for s in svi if s['id'] == a.mesto), a.mesto)
+    u_mestu = {s['id'] for s in svi if norm(glavno(s['mesto'])) == norm(ime)}
+    zabelezene = {t: f for t, f in popis().items() if u_mestu & set(f.get('spomenici', ())) or ('vidi' in f and norm(ime) in map(norm, f['mesto']))}
+    ispisi_beleske({t: f for t, f in zabelezene.items() if a.mesto not in u_mestu or a.mesto in f.get('spomenici', ())})
     slike = po_mestu(popis(zapisi), a.vrsta)[norm(ime)]
     for naslov, fajlovi in sorted(serije(slike).items()):
         print(f'\n{naslov} ({len(fajlovi)})')
@@ -191,6 +201,83 @@ def mesto(a):
             f = slike[t]
             print(f"  {t} | {f['licenca'] or 'licenca nije pročitana'} | {f['opis'][:120]} | {f.get('tacka', '')} | {f['strana']}")
     print(f'\n{ime}: {len(slike)} neiskorišćenih slika')
+
+
+def ispisi_beleske(slike):
+    """Jedan red po belešci; snimci istog spomenika bez svoje beleške samo se broje."""
+    ostali = collections.defaultdict(list)
+    for t, f in slike.items():
+        if 'vidi' in f or 'dalje' in f:
+            print(f"{', '.join(f['mesto']) or '?'} | {', '.join(f.get('spomenici', ())) or 'bez našeg zapisa'} | {f.get('vidi', '')}{' | DALJE: ' + f['dalje'] if 'dalje' in f else ''} | {t} | {f['strana']}")
+        else:
+            ostali[', '.join(f['spomenici'])].append(f['strana'])
+    for ids, strane in sorted(ostali.items()):
+        print(f"  {ids}: još {len(strane)} snimaka, npr. {strane[0]}")
+
+
+def beleske(a):
+    slike = {t: f for t, f in popis().items() if 'vidi' in f or 'dalje' in f}
+    trazeno = norm(a.rec or '')
+    ispisi_beleske({t: f for t, f in sorted(slike.items(), key=lambda x: (x[1]['mesto'], x[0]))
+                    if (not a.otvoreno or 'dalje' in f) and trazeno in norm(' '.join((t, f.get('vidi', ''), f.get('dalje', ''), *f['mesto'], *f.get('spomenici', ()))))})
+    skup = ucitaj_skup(ALBUM)
+    ostali = sorted({m[1] for t in skup['fajlovi'] if (m := DAN.match(t))} - set(skup.get('pregledano', ())))
+    print(f"\nDani albuma koji nisu pregledani u celini: {len(ostali)}{', prvi ' + ostali[0] if ostali else ''}")
+
+
+def snimci_reda(dan, brojevi, fajlovi):
+    """„011-030, 034“ su snimci tog dana, a `File:…` i broj fotografije važe i bez dana. Naziv fajla sa zarezom stoji sam u polju."""
+    if brojevi in fajlovi:
+        return [brojevi]
+    izlaz = []
+    for deo in filter(None, (x.strip() for x in brojevi.split(','))):
+        if re.fullmatch(r'\d{1,3}(-\d{1,3})?', deo):
+            od, do = (int(x) for x in (deo.split('-') * 2)[:2])
+            nadjeni = [t for t in fajlovi if (m := re.match(rf'Flickr:{re.escape(dan)} ?_(?:\d{{4}}_)?0*(\d+)[_ ]', t)) and od <= int(m[1]) <= do]
+        else:
+            nadjeni = [t for t in fajlovi if t == deo or t.endswith(f'[{deo}]')]
+        if not nadjeni:
+            raise ValueError(f'nema snimka {dan} {deo}')
+        izlaz += sorted(nadjeni)
+    return list(dict.fromkeys(izlaz))
+
+
+def upisi_polje(f, polje, vrednost):
+    if vrednost:
+        f[polje] = vrednost
+    else:
+        f.pop(polje, None)
+
+
+def zabelezi(a):
+    """Red: `dan | snimci | naši id-jevi | šta se vidi | šta dalje`. Id-jevi važe za sve navedene snimke, a tekst se upisuje na prvi.
+    Crtica ispred id-ja skida pogrešnu vezu, a sama crtica umesto teksta briše tekst. `dan | *` beleži da je ceo dan pregledan. Za Commons je `dan` prazan, a snimak je naslov `File:…`; naslov sa zarezom ide sam u svoj red. Greška u bilo kom redu ne upisuje ništa."""
+    poznati = {s['id'] for s in svi_zapisi() + ucitaj_arhivu()}
+    with open(a.beleske, encoding='utf-8') as f:
+        redovi = [r for r in f.read().splitlines() if r.strip() and not r.startswith('#')]
+    with zakljucani_podaci():
+        skupovi = {p: ucitaj_skup(p) for p in POPISI}
+        fajlovi = {t: f for skup in skupovi.values() for t, f in skup['fajlovi'].items()}
+        for red in redovi:
+            dan, snimci, ids, vidi, dalje = (*(x.strip() for x in red.split('|')), '', '', '', '')[:5]
+            if snimci == '*':
+                skup = skupovi[ALBUM]
+                skup['pregledano'] = sorted({*skup.get('pregledano', ()), dan})
+                continue
+            ids = {x.strip() for x in ids.split(',') if x.strip()}
+            skinuti = {x[1:] for x in ids if x[0] == '-'}
+            novi = {x for x in ids if x[0] != '-'}
+            if nepoznati := (skinuti | novi) - poznati:
+                raise ValueError(f'nema zapisa: {nepoznati} u redu „{red}“')
+            navedeni = snimci_reda(dan, snimci, fajlovi)
+            for t in navedeni if ids else ():
+                upisi_polje(fajlovi[t], 'spomenici', sorted({*fajlovi[t].get('spomenici', ()), *novi} - skinuti))
+            for polje, tekst in (('vidi', vidi), ('dalje', dalje)):
+                if tekst:
+                    upisi_polje(fajlovi[navedeni[0]], polje, tekst.strip('-') and tekst)
+        for putanja, skup in skupovi.items():
+            sacuvaj_skup(putanja, skup)
+    print(sum('vidi' in f for f in fajlovi.values()), 'beleški,', sum('spomenici' in f for f in fajlovi.values()), 'snimaka vezanih za naš spomenik')
 
 
 def potvrdjene(zapisi):
@@ -310,12 +397,17 @@ if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     komande = p.add_subparsers(dest='komanda', required=True)
-    for radnja in (oznaci, mesto, plan, tacke):
+    for radnja in (oznaci, mesto, beleske, zabelezi, plan, tacke):
         k = komande.add_parser(radnja.__name__)
         k.set_defaults(radnja=radnja)
         if radnja is mesto:
             k.add_argument('mesto')
             k.add_argument('--vrsta', choices=sorted(VRSTE_SLIKA))
+        if radnja is beleske:
+            k.add_argument('rec', nargs='?')
+            k.add_argument('--otvoreno', action='store_true')
+        if radnja is zabelezi:
+            k.add_argument('beleske')
         if radnja is plan:
             k.add_argument('--izvor', choices=('commons', 'flickr', 'partizanstvo'), default='')
             k.add_argument('--broj', type=int, default=100)

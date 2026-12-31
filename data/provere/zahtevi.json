@@ -1,7 +1,7 @@
 {
   "upload.wikimedia.org": {
     "dan": "2026-12-31",
-    "broj": 16
+    "broj": 27
   },
   "zenodo.org": {
     "dan": "2026-12-31",
@@ -9,15 +9,15 @@
   },
   "commons.wikimedia.org": {
     "dan": "2026-12-31",
-    "broj": 59
+    "broj": 75
   },
   "thumb.wikimedia.org": {
     "dan": "2026-12-31",
-    "broj": 160
+    "broj": 392
   },
   "live.staticflickr.com": {
     "dan": "2026-12-31",
-    "broj": 161
+    "broj": 287
   },
   "www.xiwl.com": {
     "odbijeno": "2026-12-31 HTTP 403, umanjena slika preko img_auth.php/thumb; API je pre toga radio"
@@ -31,5 +31,11 @@
   "www.flickr.com": {
     "dan": "2026-12-31",
     "broj": 614
+  },
+  "wikipedia.org": {
+    "odbijeno": "2026-12-31 19:31 HTTP 429, sr.wikipedia.org API, deveti upit zaredom na 1,2 s"
+  },
+  "overpass-api.de": {
+    "odbijeno": "2026-12-31 HTTP 406, zbirni upit za spomenike oko deset mesta"
   }
 }
