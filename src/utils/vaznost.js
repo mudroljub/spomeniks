@@ -19,16 +19,16 @@ export const cuven = ({ocena}) => ocena >= pragCuvenih
 
 /** @typedef {Pick<Spomenik, 'ocena' | 'prednost' | 'bezLokacije'>} Ocenjen */
 /** Jedan broj za ceo redosled: po oceni, a na kraju oni kojima se zna samo naselje.
- * Prednost pri izjednačenju ima najviše 741, pa vredi manje od jednog boda ocene.
+ * Najmanja razlika u oceni je pola boda (1000), a prednost pri izjednačenju ima najviše 743, pa je ne nadjačava.
  * @param {Ocenjen} spomenik */
-export const prioritetPrikaza = spomenik => spomenik.ocena * 1000 + spomenik.prednost - (spomenik.bezLokacije ? 50000 : 0)
+export const prioritetPrikaza = spomenik => spomenik.ocena * 2000 + spomenik.prednost - (spomenik.bezLokacije ? 50000 : 0)
 /** Za sortiranje od najvažnijeg; među jednakima odlučuje id, da redosled bude stalan.
  * @param {Ocenjen & {id: string}} a
  * @param {Ocenjen & {id: string}} b */
 export const poOceni = (a, b) => prioritetPrikaza(b) - prioritetPrikaza(a) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 /** Približni su uvek ispod tačnih, da ih ne zaklone.
  * @param {Ocenjen & Pick<Spomenik, 'priblizno'>} spomenik */
-export const slojSpomenika = spomenik => spomenik.priblizno ? -10000 : Math.round(prioritetPrikaza(spomenik) * 0.4)
+export const slojSpomenika = spomenik => spomenik.priblizno ? -10000 : Math.round(prioritetPrikaza(spomenik) * 0.2)
 
 const pocetniZum = 0
 export const zumVaznih = 8 // ocena 5 i više

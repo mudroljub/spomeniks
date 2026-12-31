@@ -1967,6 +1967,10 @@
     },
     "priblizno": true,
     "mesto": "Podujevo",
+    "slika": "slike/arhiva/podujevo-spomenik-palim-borcima.webp",
+    "slikaOdnos": 0.98,
+    "slikaPotpis": "Zoran Veljović, Spomenici revolucije (1978)",
+    "slikaIzvor": "https://archive.org/download/spomenici-revolucije-1978/Spomenici%20Revolucije%201978.pdf#page=44",
     "naziv": "Spomenik palim borcima",
     "opis": {
       "sh": "Na spomeniku su bila imena 148 palih boraca lapskog kraja.",
@@ -2165,9 +2169,13 @@
     },
     "mesto": "Vučitrn",
     "polozaj": "U parku osnovne škole",
+    "slika": "slike/arhiva/vucitrn-spomenik-palima-u-drugom-svetskom-ratu.webp",
+    "slikaOdnos": 1.003,
+    "slikaPotpis": "Zoran Veljović, Spomenici revolucije (1978)",
+    "slikaIzvor": "https://archive.org/download/spomenici-revolucije-1978/Spomenici%20Revolucije%201978.pdf#page=44",
     "naziv": "Spomenik palima u Drugom svetskom ratu",
     "godina": "1960",
-    "autor": "L. Starčević",
+    "autor": "Labud Starčević",
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Kosovo"
@@ -2381,6 +2389,8 @@
     "mesto": "Kupres",
     "slika": "slike/arhiva/kupres.webp",
     "slikaOdnos": 1.342,
+    "slikaPotpis": "Zoran Veljović, Spomenici revolucije (1978)",
+    "slikaIzvor": "https://archive.org/download/spomenici-revolucije-1978/Spomenici%20Revolucije%201978.pdf#page=9",
     "naziv": "Partizansko spomen-groblje",
     "nazivEn": "Partisan Memorial Cemetery",
     "godina": "1974",
@@ -14902,6 +14912,10 @@
   {
     "id": "lusci-palanka-rodno-mjesto-sime-miljusa",
     "mesto": "Lušci Palanka",
+    "slika": "slike/arhiva/lusci-palanka-rodno-mjesto-sime-miljusa.webp",
+    "slikaOdnos": 1.026,
+    "slikaPotpis": "Grmeč, Korčanica, Jasenica (1983)",
+    "slikaIzvor": "https://www.spomenikdatabase.org/_files/ugd/e73a14_88b11640948b4df9982f9f24ddd12858.pdf#page=12",
     "naziv": "Spomen-kuća Sime Miljuša",
     "nazivEn": "Simo Miljuš Memorial House",
     "opis": {
@@ -35435,7 +35449,7 @@
     "godina": "1981",
     "autor": "Joko Knežević",
     "stanje": "uklonjen",
-    "vrsta": "spomenik",
+    "vrsta": "freska",
     "drzava": "Croatia"
   },
   {
@@ -36814,6 +36828,10 @@
   {
     "id": "glina-memorijal-zrtvama-genocida-u-pravoslavnoj",
     "mesto": "Glina",
+    "slika": "slike/arhiva/glina-memorijal-zrtvama-genocida-u-pravoslavnoj.webp",
+    "slikaOdnos": 1.439,
+    "slikaPotpis": "Momčilo Krković: Skulptura (2010)",
+    "slikaIzvor": "https://web.archive.org/web/20250505201114/http://krkovic.com/momcilo/momcilo_krkovic_monografija.pdf#page=148",
     "naziv": "Memorijal žrtvama genocida u pravoslavnoj crkvi",
     "nazivEn": "Memorial to the Victims Killed in the Orthodox Church",
     "opis": {
@@ -36997,5 +37015,29 @@
     "stanje": "uklonjen",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia"
+  },
+  {
+    "id": "skopje-freski-za-nob-vo-posta-1",
+    "koordinate": {
+      "lat": 41.998343,
+      "lng": 21.429879
+    },
+    "mesto": "Скопје",
+    "polozaj": "U okrugloj šalter-sali Pošte 1",
+    "slika": "slike/arhiva/skopje-freski-za-nob-vo-posta-1.webp",
+    "slikaOdnos": 1.325,
+    "slikaPotpis": "Makedonskoto monumentalno slikarstvo na temi od NOV i Revolucijata (1984)",
+    "slikaIzvor": "https://arhiva.zaum.mk/wp-content/uploads/2017/11/1984_01_01_Makedonskoto_monumentalno_slikarstvo_na_temi_od_NOV_i_Revolucijata.pdf#page=36",
+    "naziv": "Фрески за НОБ во Пошта 1",
+    "nazivEn": "Partisan Struggle Frescoes in Post Office 1",
+    "opis": {
+      "sh": "Pet fresaka o NOB, od početka otpora do pobede, uništeno je u požaru 2013.",
+      "en": "Five frescoes on the Partisan struggle, from the first resistance to victory, were destroyed by fire in 2013."
+    },
+    "godina": "1981",
+    "autor": "Borko Lazeski",
+    "stanje": "uklonjen",
+    "vrsta": "freska",
+    "drzava": "Macedonia"
   }
 ]

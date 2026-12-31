@@ -68,7 +68,7 @@ export interface Spomenik {
   slikaPotpis?: string
   /** strana sa koje je slika preuzeta (fajl na Wikimedia Commons, izuzetno fotografija na Google mapi); potpis slike vodi na nju */
   slikaIzvor?: string
-  /** i glavna slika uklonjenog spomenika je stara, pa uz `poredjenje` nema oznaku „Sad“; godina ili decenija snimka kao u `SlikaPoredjenja`, a `true` kad nije poznata */
+  /** glavna slika uklonjenog ili srušenog spomenika je stara, pa nosi oznaku „Nekad“, i bez `poredjenje`; godina ili decenija snimka kao u `SlikaPoredjenja`, a `true` kad nije poznata */
   slikaNekad?: true | string
   /** slike istog spomenika iz drugog vremena, za poređenje sa glavnom; i kad je spomenik ceo ili uklonjen */
   poredjenje?: SlikaPoredjenja[]
@@ -97,7 +97,11 @@ export interface SlikaPoredjenja {
   kada: 'nekad' | 'sad'
   /** godina ili decenija snimka, npr. "1981" ili "1980-ih"; izostavlja se kad nije poznata */
   godina?: string
+  /** šta slika prikazuje kad to nije samo raniji izgled; tekst uz godinu u potpisu je `slikaPrikazuje` u src/utils/jezik.js */
+  prikazuje?: 'model' | 'izrada' | 'podizanje' | 'otkrivanje' | 'prvobitno' | 'drugoMesto' | 'preRusenja'
   potpis: string
+  /** `potpis` je ime fotografa ili nosi licencu, pa se prikazuje; inače je knjiga ili sajt, koji potpis ne navodi */
+  fotograf?: true
   izvor?: string
 }
 

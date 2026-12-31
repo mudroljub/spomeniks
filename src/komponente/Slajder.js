@@ -1,5 +1,5 @@
 // @ts-check
-import {stilStrelica, strelice} from '../utils/ui.js'
+import {t} from '../utils/jezik.js'
 
 const style = document.createElement('style')
 
@@ -15,12 +15,30 @@ style.textContent = `
     width: 100%;
   }
 
-  ${stilStrelica}
-
   .strelica {
-    --visina-strelice: calc(var(--visina-slajdera) * 0.7);
+    -moz-user-select: none;
+    align-items: center;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    filter: drop-shadow(2px 2px 0 #000);
     height: var(--visina-slajdera);
+    padding: 0 8px;
+    position: absolute;
     top: 0;
+    user-select: none;
+    z-index: 1;
+  }
+
+  .strelica svg {
+    height: calc(var(--visina-slajdera) * 0.7);
+    width: calc(var(--visina-slajdera) * 0.32);
+  }
+
+  #strelica-desna {
+    right: 0;
   }
 
   div {
@@ -91,6 +109,14 @@ style.textContent = `
 
 `
 
+const praviStrelicu = (tacke, naziv) => {
+  const strelica = document.createElement('button')
+  strelica.className = 'strelica'
+  strelica.setAttribute('aria-label', naziv)
+  strelica.innerHTML = `<svg viewBox="0 0 24 48" preserveAspectRatio="none" aria-hidden="true"><polygon points="${tacke}" fill="currentColor"/></svg>`
+  return strelica
+}
+
 export default class Slajder extends HTMLElement {
   /** @type {ResizeObserver | undefined} */
   promenaVelicine
@@ -100,11 +126,14 @@ export default class Slajder extends HTMLElement {
     this.slike = slike
     this.style.display = slike.length ? 'flex' : 'none'
 
+    this.strelicaLeva = praviStrelicu('0,24 17,0 24,0 9,24 24,48 17,48', t('ranijeSlike'))
+    this.strelicaDesna = praviStrelicu('24,24 7,0 0,0 15,24 0,48 7,48', t('sledeceSlike'))
+    this.strelicaDesna.id = 'strelica-desna'
     this.traka = document.createElement('div')
 
-    this.attachShadow({ mode: 'open' }).innerHTML = strelice()
-    this.strelicaLeva = this.shadowRoot.querySelector('.leva')
-    this.strelicaDesna = this.shadowRoot.querySelector('.desna')
+    this.attachShadow({ mode: 'open' })
+    this.shadowRoot.appendChild(this.strelicaLeva)
+    this.shadowRoot.appendChild(this.strelicaDesna)
     this.shadowRoot.appendChild(this.traka)
     this.shadowRoot.appendChild(style)
 

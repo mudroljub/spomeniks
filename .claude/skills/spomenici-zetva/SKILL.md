@@ -52,7 +52,7 @@ Obrađenost izvora ispisuje `python -I alati/red.py izvori`, otvorena pitanja `p
 - **Jednom serveru u svakom trenutku pristupa samo jedan proces.** Agenti kojima je delegirana pretraga koriste samo WebSearch i lokalne fajlove; API-je i preuzimanja radi isključivo glavni agent. Tu zabranu napiši u nalogu svakom agentu, za sve sajtove, ne samo za Commons.
 - **Više od oko 500 zahteva** ka istom serveru traži pitanje korisniku.
 - **`robots.txt` nije prepreka** (korisnik, 2026-12-28): sajt se čita i kad ga `robots.txt` zatvara za automate, uz iste pauze i pravi User-Agent. Kad server sam odbije zahtev, važi prvo odbijanje: ne zaobilazi se drugim User-Agentom, proksijem ni drugim putem.
-- **spomenikdatabase.org** blokira posle oko 70 brzih zahteva, pa se čita samo pojedinačna stranica.
+- **spomenikdatabase.org** blokira posle oko 70 brzih zahteva, pa se čita samo pojedinačna stranica, kroz pregledač; PDF fajlovi njegove biblioteke preuzimaju se jedan po jedan, sa pauzom od bar 15 s.
 - **Overpass:**
   - `overpass-api.de` često vraća 502 ili 504;
   - rezerva je `overpass.kumi.systems`;

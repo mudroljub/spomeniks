@@ -1,6 +1,6 @@
 # Kako tražimo slobodne slike
 
-Od gotovih spiskova fotografija ka našim spomenicima, a ne spomenik po spomenik.
+Od gotovih spiskova fotografija ka našim spomenicima, a ne spomenik po spomenik. Prvo čuveni, pa važni, pa ostali spomenici; zamena neslobodne slike važnog spomenika ima prednost nad prvom slikom manje važnog (korisnik, 2026-12-30). Mapillary traži nalog i dodaje svoj logo, pa čeka odluku korisnika.
 
 ## Lestvica
 

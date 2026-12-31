@@ -290,47 +290,32 @@ test('na računaru je početna mapa centrirana iznad trake sa fotografijama, a n
   assert.deepEqual({centar, zum}, {centar: ['44.34', '17.27'], zum: 7})
 })
 
-test('slajder se otvara na današnjoj fotografiji, a stare se listaju prevlačenjem i strelicama', async () => {
+test('prozor se otvara na današnjoj fotografiji, i kad je glavna slika stara', async () => {
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
-  const uvecana = `${prozor}.querySelector('uvecana-slika').shadowRoot`
-  // strelica se vidi samo na strani na kojoj ima još slika
-  const prikazana = koren => `(() => {
-    const traka = ${koren}.querySelector('.traka'), i = traka.scrollLeft / traka.clientWidth
-    const [leva, desna] = ${koren}.querySelectorAll('.strelica')
-    return Number.isInteger(i) && leva.hidden === !i && desna.hidden === (i === traka.children.length - 1) ? traka.children[i].querySelector('img').getAttribute('src') : null
-  })()`
+  const prikazana = `${prozor}.querySelector('#uvecaj img').getAttribute('src')`
+  const izabrano = `${prozor}.querySelector('.poredjenje [aria-pressed="true"]')?.dataset.slika`
   const saPoredjenjem = ucitajBazu().filter(s => s.poredjenje)
   for (const kada of ['sad', 'nekad']) {
     const {id, slika, poredjenje} = saPoredjenjem.find(s => s.poredjenje[0].kada === kada)
-    const prva = kada === 'sad' ? poredjenje[0].slika : slika, druga = kada === 'sad' ? slika : poredjenje[0].slika
     await otvori('#' + id)
-    await sacekaj(`${prozor}.querySelector('.strelica.desna')`, 'strelica na slici')
-    assert.equal(await izvrsi(prikazana(prozor)), prva, id)
-    const oznake = await izvrsi(`[...${prozor}.querySelectorAll('.traka > *')].map(s => s.querySelector('.vreme').textContent)`)
-    assert.match(oznake[0], /^Sad/)
-    assert.match(oznake[1], /^Nekad/)
-    assert.ok(await izvrsi(`${prozor}.querySelector('.traka').clientWidth === ${prozor}.querySelector('.slika').clientWidth`), 'slika je preko cele širine')
-    await izvrsi(`${prozor}.querySelector('.strelica.desna').click()`)
-    await sacekaj(`${prikazana(prozor)} === '${druga}'`, 'druga slika preko strelice')
-    await izvrsi(`document.querySelector('detalji-spomenika').osvezi()`)
-    assert.equal(await izvrsi(prikazana(prozor)), druga, 'dopuna podataka ne vraća na prvu sliku')
-    await izvrsi(`${prozor}.querySelectorAll('.uvecaj')[1].click()`)
-    assert.equal(await izvrsi(prikazana(uvecana)), druga, 'uvećana je ista slika')
-    await izvrsi(`${uvecana}.querySelector('.strelica.leva').click()`)
-    await sacekaj(`${prikazana(uvecana)} === '${prva}'`, 'prva slika preko strelice')
-    await izvrsi(`${uvecana}.querySelector('.traka').scrollTo({left: ${uvecana}.querySelector('.traka').clientWidth, behavior: 'instant'})`)
-    await sacekaj(`${prikazana(uvecana)} === '${druga}'`, 'prevlačenje na drugu sliku')
-    assert.equal(await izvrsi(`${uvecana}.querySelector('dialog').open`), true)
-    await izvrsi(`${uvecana}.querySelector('.zatvori').click()`)
+    await sacekaj(izabrano, 'prekidač slika')
+    assert.equal(await izvrsi(prikazana), kada === 'sad' ? poredjenje.at(-1).slika : slika, id)
+    await izvrsi(`${prozor}.querySelector('[data-slika="0"]').click()`)
+    assert.equal(await izvrsi(prikazana), kada === 'sad' ? slika : poredjenje[0].slika, id)
   }
 })
 
-test('jedna fotografija nema strelice ni oznaku vremena', async () => {
-  const {id} = ucitajBazu().find(s => s.slika && !s.poredjenje)
-  await otvori('#' + id)
+test('uvećana fotografija zauzima svu visinu između dugmeta za zatvaranje i potpisa', async () => {
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
-  await sacekaj(`${prozor}.querySelector('.uvecaj')`, 'slika u prozoru')
-  assert.equal(await izvrsi(`${prozor}.querySelectorAll('.strelica, .vreme').length`), 0)
+  await otvori('#' + ucitajBazu().find(s => s.poredjenje).id)
+  await sacekaj(`${prozor}.querySelector('.poredjenje')`, 'prekidač slika')
+  await izvrsi(`${prozor}.querySelector('#uvecaj').click()`)
+  const mere = await izvrsi(`(() => {
+    const {shadowRoot} = ${prozor}.querySelector('uvecana-slika')
+    return {prekidac: shadowRoot.querySelector('.poredjenje').getBoundingClientRect().height, uRasporedu: [...shadowRoot.querySelector('dialog').children].filter(e => getComputedStyle(e).position !== 'absolute').map(e => e.localName)}
+  })()`)
+  assert.ok(mere.prekidac > 0)
+  assert.deepEqual(mere.uRasporedu, ['button', 'img', 'p'], 'prekidač „Nekad | Sad“ ne oduzima visinu slici')
 })
 
 test('opis položaja i napomena o lokaciji prikazuju se samo uz približnu lokaciju', async () => {
@@ -846,7 +831,7 @@ test('prozor celine vodi na njene spomenike, a prozor spomenika nazad na celinu'
   const clanovi = ucitajBazu().filter(s => s.celina === 'beograd-aleja-narodnih-heroja')
   await sacekaj(`${prozor}.querySelectorAll('.clanovi a').length === ${clanovi.length}`, 'spomenici celine')
   const poredak = await izvrsi(`[...${prozor}.querySelectorAll('.clanovi a')].map(a => ({levo: a.offsetLeft, id: a.dataset.spomenik})).sort((a, b) => a.levo - b.levo).map(({id}) => id)`)
-  const vaznost = ({ocena, prednost}) => ocena * 1000 + prednost
+  const vaznost = ({ocena, prednost}) => ocena * 2000 + prednost
   assert.deepEqual(poredak, clanovi.sort((a, b) => vaznost(b) - vaznost(a) || (a.id < b.id ? -1 : 1)).map(s => s.id), 'od najvažnijeg, s leva na desno')
   const skrol = `[${prozor}.querySelector('#panel').scrollTop, ${prozor}.querySelector('.clanovi div').scrollLeft].map(Math.round)`
   await izvrsi(`${prozor}.querySelector('.clanovi a:last-child').scrollIntoView({block: 'end', inline: 'end'})`)

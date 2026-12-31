@@ -65,6 +65,19 @@ Kad OCR ne daje pouzdan natpis, čitaj sken na najmanje 150 dpi. Fotografija nat
 
 Posle rada ažuriraj odgovarajući unos u [evidenciji izvora](../../../../docs/IZVORI.md#održavanje-evidencije): datum, tačno obrađen skup i vrstu posla, rezultat, preostali deo i uslov za ponavljanje. Razlikuj preuzet, delimično obrađen i završen prolaz; ako obim nije poznat, napiši to. Nemoj ponovo prepisivati ceo izvor radi nekoliko otvorenih identiteta.
 
+## Kad knjige nema na poznatoj adresi
+
+Mrtav ili zatvoren link nije kraj. Ovim redom, uz [pravila prema serverima](../SKILL.md#pravila-prema-serverima):
+
+1. **Sajt autora ili izdavača**, i pod novim domenom: traži ime autora i naslov na jeziku knjige. Stari link je često vodio na goli broj servera, a autor knjigu i dalje sam objavljuje.
+2. **Repozitorijum ustanove.** Strana rada u DSpace-u nudi `/bitstreams/<id>/download`, a sam fajl je na `/server/api/core/bitstreams/<id>/content`; prati preusmeravanje (`curl -L`) i proveri da je stigao PDF, a ne HTML.
+3. **Internet arhiva po folderu, ne samo po adresi:** `https://web.archive.org/cdx/search/cdx?url=<sajt>/<folder>/*&output=json&collapse=urlkey` pokazuje šta je zaista sačuvano, uz tip i odgovor. Zapis sa odgovorom 301 ili 404 nije kopija.
+4. **Drugi rad o istoj temi**, kad same knjige nema: članak u časopisu ili katalog o istom autoru.
+
+Academia, ResearchGate i dokumen.tips odbijaju automatsko preuzimanje. To se ne zaobilazi: potraži isti rad na mestima iznad, a PDF koji korisnik sam preuzme obradi odmah. Iz paketa koji takav sajt napravi otvara se samo PDF, nikad priloženi program. Bibliografski zapis, prikaz ili odlomak izdavača nije kopija knjige.
+
+Tekst starijeg makedonskog PDF-a ume da izađe latinicom sa znakovima umesto slova (`~` je č, `` ` `` ž, `{` š, `}` ć, `|` dž). Pre zaključka da knjiga ne pominje spomenike pogledaj uzorak teksta i traži i u tom obliku („spomen“, ne samo „спомен“).
+
 ## Studentski radovi
 
 - **Najviše vrede radovi o jednom kraju i terenski popisi.** Radovi o čuvenim spomenicima i poznatim autorima uglavnom ponavljaju ono što imamo. Obrađene radove i ishode daje `python -I alati/red.py izvori --trazi "<autor, naslov ili mesto>"`.

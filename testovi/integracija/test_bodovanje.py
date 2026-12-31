@@ -69,10 +69,15 @@ class BodovanjeTest(unittest.TestCase):
         self.proveri([({}, 5), ({'id': 'b'}, 4), ({'id': 'c'}, 3), ({'stanje': 'uklonjen'}, 0)], znaci=znaci)
         self.assertLessEqual(set(procitaj('izvori/urednicki-izbor.json').values()), {1, 2})
 
+    def test_stari_pregledi_nose_po_pola_boda_a_zajedno_najvise_jedan(self):
+        znaci = Znaci(pregledi=({'a', 'b', 'c'}, {'a', 'b'}, {'a'}))
+        self.proveri([({'id': 'd'}, 3), ({'id': 'c'}, 3.5), ({'id': 'b'}, 4), ({'id': 'a'}, 4)], znaci=znaci)
+        self.assertEqual(json.dumps(oceni({**BISTA, 'id': 'b'}, znaci=znaci)), json.dumps({'ocena': 4, 'prednost': 644}))
+
     def test_najvisa_ocena_i_prednost(self):
         s = {**BISTA, 'id': 'kozara', 'vrsta': 'spomenik', 'wiki': SR, 'autor': 'Autor', 'opis': {'sh': 'a', 'en': 'b'}, 'posveta': ['Q1']}
-        sve = oceni(s, 'https://www.spomenikdatabase.org/a', Znaci(frozenset({'kozara'}), frozenset({'Q1'}), jezici={SR: 3}, izbor={'kozara': 2}))
-        self.assertEqual(sve, {'ocena': 20, 'prednost': 741})
+        sve = oceni(s, 'https://www.spomenikdatabase.org/a', Znaci(frozenset({'kozara'}), frozenset({'Q1'}), jezici={SR: 3}, izbor={'kozara': 2}, pregledi=({'kozara'},) * 3))
+        self.assertEqual(sve, {'ocena': 21, 'prednost': 743})
 
     def test_redosled_pri_istoj_oceni(self):
         """Položaj je ispred opstanka, pa autor, vrednost mesta i opis."""
@@ -89,7 +94,7 @@ class BodovanjeTest(unittest.TestCase):
     def test_spiskovi_pokazuju_na_postojece_spomenike(self):
         svi = {s['id'] for f in ('spomenici-istaknuti', 'spomenici-ostali', 'van-mape/bez_lokacije', 'van-mape/arhiva') for s in procitaj(f + '.json')}
         self.assertEqual([len(AUTOKARTA_1986), len(MOMA_2018), len(KEMPENAERS)], [47, 17, 25])
-        for spisak in (AUTOKARTA_1986, MOMA_2018, KEMPENAERS, set(procitaj('izvori/dogadjaji-bez-clanka.json')), set(procitaj('izvori/urednicki-izbor.json'))):
+        for spisak in (AUTOKARTA_1986, MOMA_2018, KEMPENAERS, set(procitaj('izvori/dogadjaji-bez-clanka.json')), set(procitaj('izvori/urednicki-izbor.json')), set().union(*procitaj('izvori/stari-pregledi.json').values())):
             self.assertEqual(sorted(spisak - svi), [])
 
     def test_knjiga_ne_istiskuje_stranu_na_spomenik_database(self):

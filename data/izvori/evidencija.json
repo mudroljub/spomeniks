@@ -1220,7 +1220,7 @@
     "naziv": "Hronologija izlaganja skulpture u Srbiji",
     "status": "zatvoreno",
     "obradjeno": "Cela kategorija, imenik umetnika, oznaka „Spomenici NOB“, knjige, časopisi, katalozi vajara i svi novinski isečci",
-    "ostaje": "Bez PDF-a na sajtu: V-12, V-23 i V-41 u docs/ZETVA_HRONOLOGIJE.md. Neupisano: obnova na Voždovcu, Mitrićevo delo u Užicu; link za Mišu Popovića je pogrešan.",
+    "ostaje": "Bez celog PDF-a na sajtu: izložbe Mire Jurišić i Momčila Krkovića (1960), Janeza Boljke (1963) i Ksenije Kantoci (1966). Neupisano: obnova na Voždovcu, Mitrićevo delo u Užicu; link za Mišu Popovića je pogrešan.",
     "linkovi": [
       {
         "naziv": "Hronologija izlaganja skulpture u Srbiji",
@@ -1363,7 +1363,7 @@
     "naziv": "Commons, Kosovo i koren World War II memorials in Yugoslavia",
     "status": "delimično",
     "obradjeno": "Obrađeno 20.10.2026. 30.12.2026: pročitani spiskovi svih potkategorija do četvrtog nivoa (11.450 fajlova sa licencom i tačkom) i upareni sa zapisima bez slobodne slike.",
-    "ostaje": "Soko 522 (dilema). Za Šentvid pri Grobelnem i Strmcu u „fotografije-otvoreno“ su zapisani nepregledani fajlovi. Redosled i granice tura su u docs/ZAMENA_SLIKA.md.",
+    "ostaje": "Soko 522 (dilema). Za Šentvid pri Grobelnem i Strmcu u „fotografije-otvoreno“ su zapisani nepregledani fajlovi.",
     "dokazi": [
       "odluke.json#slobodne-slike-commons-kategorije-2026-12-30",
       "odluke.json#slobodne-slike-commons-kandidati-2026-12-30",
@@ -4434,9 +4434,16 @@
   },
   {
     "grupa": "Commons i fotografije",
+    "naziv": "Bolje slobodne slike čuvenih spomenika: provereni autori",
+    "status": "delimično",
+    "obradjeno": "31.12.2026: licence i dozvole proverene; deset zabeleženih slika upoređeno sa našim.",
+    "ostaje": "Uporediti sa našim slikama: Đorđe Tomić / Fotokratija, CC BY-SA 4.0 (Avala, Staro sajmište); Michael Kötter, CC BY-NC-SA 2.0 (Tjentište, flickr.com/photos/cmdrcord/15302374700); Commons „Logor Jasenovac.JPG“ (CC BY-SA 4.0) i „19.08.2010. Petrova Gora - panoramio.jpg“ (CC BY-SA 3.0). Press kit Spomenik Database (Podgarić, Petrova Gora, Ilirska Bistrica, Obadov Brijeg, Ostra) traži potpis „Donald Niebyl/Spomenik Database“, a obuhvat dozvole za mapu nije potvrđen."
+  },
+  {
+    "grupa": "Commons i fotografije",
     "naziv": "QLever, javna kopija Commons-a i OSM-a",
     "status": "delimično",
-    "obradjeno": "30.12.2026: tačke u oblasti, nazivi koji počinju imenom svakog mesta bez slobodne slike, i svi fajlovi 43 autora. Izdvojeni kandidati su u `data/provere/kandidati-slika.json`. Upit za OSM objekte sa slikom istog dana odbijen (429, potrošena kvota vremena po minutu).",
+    "obradjeno": "30.12.2026: tačke u oblasti, nazivi koji počinju imenom svakog mesta bez slobodne slike, i svi fajlovi 43 autora. Izdvojeni kandidati su svi pregledani. Upit za OSM objekte sa slikom istog dana odbijen (429, potrošena kvota vremena po minutu).",
     "ostaje": "Novi fajlovi, i nazivi koji ne počinju mestom. OSM objekti sa slikom pregledani su samo sa oznakom historic. Server ne zvati do korisnikovog naloga.",
     "prviKorak": "Upiti iz veštine spomenici-slike, `references/kopija-commonsa.md`",
     "linkovi": [
@@ -4834,7 +4841,7 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "S. Stamatović Vučković: Oblici arhitektonske komunikacije na objektima kulture u Crnoj Gori, doktorat, Beograd, 2013",
     "status": "zatvoreno",
-    "obradjeno": "Delovi o spomen-domovima i spomenicima.",
+    "obradjeno": "Delovi o spomen-domovima i spomenicima, i slike.",
     "ostaje": "Domovi kulture su van obuhvata.",
     "linkovi": [
       {
@@ -4843,7 +4850,8 @@
       }
     ],
     "dokazi": [
-      "odluke.json#studentski-radovi-crna-gora-2026-12-30"
+      "odluke.json#studentski-radovi-crna-gora-2026-12-30",
+      "odluke.json#stamatovic-vuckovic-doktorat-slike-2026-12-31"
     ]
   },
   {
@@ -5370,7 +5378,7 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Revolucionarno kiparstvo (Spektar, 1977)",
     "status": "zatvoreno",
-    "obradjeno": "Oba dela, tekst, biografije i sve slike. Neupisane slike su u data/knjige/revolucionarno-kiparstvo-1977/.",
+    "obradjeno": "Oba dela, tekst, biografije i sve slike. Neprikazane slike naših spomenika su u slike/neprikazane/, a ostala dela u data/knjige/revolucionarno-kiparstvo-1977/.",
     "linkovi": [
       {
         "naziv": "1. deo",
@@ -5416,6 +5424,21 @@
       "odluke.json#spomenik-database-facebook-1-2026-12-30",
       "odluke.json#katalozi-142-160-i-spomenik-database-4-2026-12-31",
       "odluke.json#spomenik-database-fotografije-2026-12-31"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Društvena istorija Banjaluke",
+    "status": "zatvoreno",
+    "obradjeno": "Obrađen članak o Spomeniku palim Krajišnicima sa galerijom; pretraga sajta za „spomenik“ (31.12.2026) nije dala drugi članak o nekom spomeniku NOB.",
+    "linkovi": [
+      {
+        "naziv": "Spomenik palim Krajišnicima",
+        "url": "https://drustvenaistorijabl.info/spomenik-palim-krajisnicima/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#banja-luka-drustvena-istorija-2026-12-31"
     ]
   },
   {
@@ -5467,7 +5490,7 @@
     "grupa": "Hronologija izlaganja skulpture: publikacije",
     "naziv": "Jugoslavija: spomenici revoluciji (fotomonografija, 1968)",
     "status": "zatvoreno",
-    "obradjeno": "Svih 242 table upoređeno sa bazom; po jedna stara slika za svaki spomenik. Neupisane su u data/knjige/jugoslavija-spomenici-revoluciji-1968/.",
+    "obradjeno": "Svih 242 table upoređeno sa bazom; po jedna stara slika za svaki spomenik. Neprikazane su u slike/neprikazane/.",
     "linkovi": [
       {
         "naziv": "PDF",
@@ -5547,6 +5570,134 @@
     "obradjeno": "Cela knjiga pregledana je po tekstu i po slikama spomenika.",
     "dokazi": [
       "odluke.json#mesta-stradanja-beograd-2026-12-31"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Makedonija",
+    "naziv": "Zaum (Skoplje): monografije i katalozi makedonskih umetnika",
+    "status": "nije obrađeno",
+    "prinos": "srednji: Makedonija",
+    "obradjeno": "",
+    "ostaje": "Katalozi Serafimovskog, Koneskog, Abdarmanova i Petra Nikolovskog. Monografije o Todorovskom i Lazeskom nemaju dostupnu kopiju.",
+    "linkovi": [
+      {
+        "naziv": "arhiva",
+        "url": "https://arhiva.zaum.mk/"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "oblast": "Hrvatska",
+    "naziv": "Hrvatska likovna umjetnost u narodnooslobodilačkom ratu (Hrvatski povijesni muzej, 1987)",
+    "status": "nije obrađeno",
+    "prinos": "verovatno nizak",
+    "obradjeno": "",
+    "ostaje": "3,5 MB; nije potvrđeno da ima spomenike.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://hismus.hr/media/documents/izdavastvo/ID-6-1987_Hrvatska_likovna_umjetnost_u_narodnooslobodila%C4%8Dkom_ratu.pdf"
+      }
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Irina Subotić: Nandor Glid (2012)",
+    "status": "zatvoreno",
+    "obradjeno": "Cela knjiga (251 strana): tekst, biografija, katalog dela i fotografije.",
+    "ostaje": "Ništa.",
+    "linkovi": [
+      {
+        "naziv": "knjiga",
+        "url": "https://www.academia.edu/12443984/SADR%C5%BDAJ_CONTENTS_Predgovor_Preface"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#subotic-nandor-glid-2012-knjiga-2026-12-31"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Mihail Tokarev: 100 godina moderne arhitekture, knjiga 3 (2006)",
+    "status": "zatvoreno",
+    "obradjeno": "Svi pomeni spomenika i strana sa Spomen-domom Šamarica.",
+    "ostaje": "Ništa. Tekst PDF-a je latinica sa znakovima umesto makedonskih slova.",
+    "linkovi": [
+      {
+        "naziv": "sajt autora",
+        "url": "https://mihailtokarev.mk/knigi"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#tokarev-100-godina-moderne-2026-12-31"
+    ]
+  },
+  {
+    "grupa": "Akademski portali i regionalni katalozi",
+    "naziv": "Boris Petkovski: Prilozi za životot i tvoreštvoto na vajarot Dimo Todorovski",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo rad (27 strana). Obrađuje uglavnom predratna dela; Dabnica 1972. se slaže sa našim zapisom.",
+    "ostaje": "Ništa novo o spomenicima NOB.",
+    "linkovi": [
+      {
+        "naziv": "repozitorijum UKIM",
+        "url": "https://repository.ukim.mk/handle/20.500.12188/12258"
+      }
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Spomenik Database: digitalna biblioteka",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 77 nabrojanih publikacija do 31.12.2026: 58 pročitano i iskorišćeno, 9 bez podataka o našim spomenicima.",
+    "ostaje": "Deset publikacija nema dostupnu kopiju, ni na sajtu autora, ni u repozitorijumima, ni u Internet arhivi: Jajce, grad II zasjedanja AVNOJ-a (Dragan Ajder); Borko Lazeski (Sonja Abadžieva Dimitrova); Dimo Todorovski (Bogdan Musović); Lojze Dolinar (Gorenjski muzej); Marko Mušič: izabrani projekti; Edvard Ravnikar: Architect and Teacher (Vodopivec, Žnidaršič); Razvoj slovenske kiparske misli (Matena Bassin); Arhitektura u Crnoj Gori 1965–1990 (Rifat Alihodžić); Pregled hrvatske arhitekture 1901–2000 (Emir Kahrović); Holidays after the Fall (Michael Zinganel, Elke Beyers).",
+    "linkovi": [
+      {
+        "naziv": "biblioteka",
+        "url": "https://www.spomenikdatabase.org/library"
+      },
+      {
+        "naziv": "Jajce, grad II zasjedanja AVNOJ-a (Dragan Ajder)",
+        "url": "https://www.spomenikdatabase.org/_files/ugd/e73a14_9622649ce0d84c4b9cc662b682545316.pdf"
+      },
+      {
+        "naziv": "Borko Lazeski (Sonja Abadžieva Dimitrova)",
+        "url": "https://www.opafondacija.org/zaum/wp-content/uploads/2017/10/1979_Borko-Lazeski_Sonja-Abadzieva.pdf"
+      },
+      {
+        "naziv": "Dimo Todorovski (Bogdan Musović)",
+        "url": "https://www.opafondacija.org/zaum/wp-content/uploads/2017/11/1980_01_01_Dimo_Todorovski.pdf"
+      },
+      {
+        "naziv": "Lojze Dolinar (Gorenjski muzej)",
+        "url": "https://issuu.com/05584/docs/katalog_dolinar_stran_po_stran_kor3"
+      },
+      {
+        "naziv": "Marko Mušič: izabrani projekti",
+        "url": "http://www.ateljemarkomusic.si/catalogue.html"
+      },
+      {
+        "naziv": "Edvard Ravnikar: Architect and Teacher (Vodopivec, Žnidaršič)",
+        "url": "https://www.academia.edu/6276982/Edvard_Ravnikar_Architect_and_Teacher"
+      },
+      {
+        "naziv": "Razvoj slovenske kiparske misli (Matena Bassin)",
+        "url": "http://www.aluo.uni-lj.si/wp-content/uploads/2017/10/katalog-compressed.pdf"
+      },
+      {
+        "naziv": "Arhitektura u Crnoj Gori 1965–1990 (Rifat Alihodžić)",
+        "url": "https://www.researchgate.net/publication/343417489_ARHITEKTURA_U_CRNOJ_GORI_1965-1990_KROZ_PRIZMU_BORBINE_NAGRADE_ZA_ARHITEKTURU"
+      },
+      {
+        "naziv": "Pregled hrvatske arhitekture 1901–2000 (Emir Kahrović)",
+        "url": "https://dokumen.tips/documents/ha20kronoloski-pregled.html?page=1"
+      },
+      {
+        "naziv": "Holidays after the Fall (Michael Zinganel, Elke Beyers)",
+        "url": "https://www.academia.edu/30766607/Holidays_after_the_Fall._Seaside_Architecture_and_Urbanism_in_Bulgaria_and_Croatia"
+      }
     ]
   }
 ]

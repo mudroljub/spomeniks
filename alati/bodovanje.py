@@ -1,4 +1,4 @@
-"""Ocena spomenika od 0 do 20: vrednost mesta (vrsta i značaj) i lakoća posete.
+"""Ocena spomenika od 0 do 21: vrednost mesta (vrsta i značaj) i lakoća posete.
 
 Pravila su u docs/BODOVANJE.md. Ocenu upisuju funkcije za čuvanje iz zapis.py, jer aplikacija autora, opis i članak dobija tek posle prvog crtanja mape.
 Posle promene merila, spiskova ili broja jezika pokreni `python -I alati/bodovanje.py`, koji ponovo računa sve ocene."""
@@ -35,6 +35,7 @@ POZNATI_U_SVETU = MOMA_2018 | KEMPENAERS
 VODIC_1986, POSVETE = 'data/knjige/jokic-1986.json', 'data/posvete.json'
 DOGADJAJI_BEZ_CLANKA, JEZICI_CLANAKA = 'data/izvori/dogadjaji-bez-clanka.json', 'data/izvori/jezici-clanaka.json'
 UREDNICKI_IZBOR = 'data/izvori/urednicki-izbor.json'  # ID -> 1 ili 2 boda koje dodeljuje urednik
+STARI_PREGLEDI = 'data/izvori/stari-pregledi.json'  # godina knjige -> ID-jevi spomenika koje prikazuje
 # članci na ovim jezicima često su prepisani jedan od drugog, pa ne govore da je spomenik poznat u svetu; „simple“ je opet engleski
 DOMACI_JEZICI = {'sh', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'simple'}
 
@@ -46,6 +47,7 @@ class Znaci(NamedTuple):
     dogadjaji: frozenset = frozenset()  # ID-jevi spomenika takvom događaju koji nema svoj članak
     jezici: dict = {}  # link članka -> broj stranih jezika
     izbor: dict = {}  # ID -> urednički bodovi
+    pregledi: tuple = ()  # po jedan skup ID-jeva za svaku knjigu
 
 
 def procitaj_json(putanja, prazno):
@@ -59,7 +61,7 @@ def ucitaj_znake():
     return Znaci(frozenset(u['cilj'] for u in vodic if u.get('cilj') and not u.get('ciljNepouzdan')),
                  frozenset(q for q, p in procitaj_json(POSVETE, {}).items() if p.get('ratniDogadjaj')),
                  frozenset(procitaj_json(DOGADJAJI_BEZ_CLANKA, {})), procitaj_json(JEZICI_CLANAKA, {}),
-                 procitaj_json(UREDNICKI_IZBOR, {}))
+                 procitaj_json(UREDNICKI_IZBOR, {}), tuple(map(frozenset, procitaj_json(STARI_PREGLEDI, {}).values())))
 
 
 def _na_sajtu(link, domen):
@@ -110,11 +112,16 @@ def posvecen_dogadjaju(s, znaci):
     return s.get('id') in znaci.dogadjaji or isinstance(posveta, list) and not znaci.ratni_dogadjaji.isdisjoint(posveta)
 
 
+def bodovi_pregleda(i, znaci):
+    """Knjige su birale među istim spomenicima, pa zajedno ne vrede više od jednog boda."""
+    return {0: 0, 1: 0.5}.get(sum(i in pregled for pregled in znaci.pregledi), 1)
+
+
 def znacaj(s, izvor, znaci):
     i, jezika = s.get('id'), strani_jezici(s, znaci.jezici)
     return (2 * strana_na_spomenik_database(s, izvor) + bool(clanci(s)) + (jezika >= 1) + (jezika >= 3)
             + 2 * (i in znaci.vodic) + 3 * (i in AUTOKARTA_1986) + 3 * (i in POZNATI_U_SVETU) + posvecen_dogadjaju(s, znaci)
-            + znaci.izbor.get(i, 0))
+            + znaci.izbor.get(i, 0) + bodovi_pregleda(i, znaci))
 
 
 def vrednost_mesta(s, izvor, znaci):
@@ -137,9 +144,9 @@ def lakoca_posete(s):
 def oceni(s, izvor='', znaci=Znaci()):
     """Pri istoj oceni redom odlučuju položaj, opstanak koji nije sporan, upisan autor, vrednost mesta i opis."""
     vrednost = vrednost_mesta(s, izvor, znaci)
-    # Vrednost (do 18) i opis zauzimaju najviše 37, a sve zajedno 741; vaznost.js računa na to da je manje od 1000.
+    # Vrednost (do 19) i opis zauzimaju najviše 39, a sve zajedno 743; vaznost.js računa na to da je manje od 1000, koliko tamo vredi pola boda.
     prednost = (256 * bodovi_polozaja(s) + 128 * (s.get('stanje') != 'nepoznato') + 64 * bool(s.get('autor'))
-                + 2 * vrednost + bool(s.get('opis')))
+                + int(2 * vrednost) + bool(s.get('opis')))
     return {'ocena': 0 if nema_sta_da_se_obidje(s) else max(0, vrednost + lakoca_posete(s) - (s.get('stanje') == 'rusevine')),
             'prednost': prednost}
 

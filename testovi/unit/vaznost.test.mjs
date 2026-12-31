@@ -4,7 +4,7 @@ import {cuven, najmanjiZum, poOceni, pragCuvenih, prioritetPrikaza, slojSpomenik
 
 const spomenik = (id, ocena, ostalo = {}) => ({id, ocena, prednost: 0, ...ostalo})
 const redosled = spomenici => [...spomenici].sort(poOceni).map(s => s.id)
-const najvecaOcena = 20, najvecaPrednost = 741
+const najvecaOcena = 21, najvecaPrednost = 743
 const ekrani = /** @type {const} */ (['telefon', 'racunar'])
 
 test('viša ocena ide prva i nikad se ne pojavljuje kasnije od niže', () => {
@@ -24,7 +24,7 @@ test('prag zuma zavisi od ocene, a lokalni spomenici na telefonu dolaze ranije n
 
 test('među jednako ocenjenima odlučuje prednost, pa ID, ali prednost ne nadjačava ocenu', () => {
   assert.deepEqual(redosled([spomenik('a', 7), spomenik('c', 7, {prednost: 5}), spomenik('b', 7)]), ['c', 'a', 'b'])
-  assert.deepEqual(redosled([spomenik('a', 7, {prednost: najvecaPrednost}), spomenik('b', 8)]), ['b', 'a'])
+  assert.deepEqual(redosled([spomenik('a', 7, {prednost: najvecaPrednost}), spomenik('b', 7.5)]), ['b', 'a'], 'ni pola boda')
 })
 
 test('čuven je spomenik od praga naviše, bez obzira na vrstu, a uklonjen (ocena 0) nije', () => {

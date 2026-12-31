@@ -87,7 +87,7 @@ class IntegritetTest(unittest.TestCase):
                 self.assertEqual(r.returncode, 0 if ispravno else 1, r.stdout + r.stderr)
                 self.assertEqual('glavna slika prikazuje staro stanje' in r.stdout, not ispravno, r.stdout)
 
-    def test_slika_nekad_samo_uz_uklonjen(self):
+    def test_slika_nekad_samo_uz_uklonjen_ili_rusevine(self):
         glavna, druga = 'slike/spomenici/test.webp', 'slike/poredjenje/test-1.webp'
         for stanje, godina, ispravno in (('ostecen', True, False), ('uklonjen', True, True), ('uklonjen', '2000-ih', True), ('uklonjen', 'davno', False)):
             with self.subTest(stanje=stanje, godina=godina):
@@ -95,6 +95,14 @@ class IntegritetTest(unittest.TestCase):
                                    'poredjenje': [{'slika': druga, 'odnos': 1.5, 'kada': 'nekad', 'potpis': 'Autor'}]}],
                                  slike_na_disku=(glavna, 'slike/male/test.webp', druga))
                 self.assertEqual(r.returncode, 0 if ispravno else 1, r.stdout + r.stderr)
+        r = self.proveri([{**spomenik('test'), 'stanje': 'rusevine', 'slika': glavna, 'slikaOdnos': 1.5, 'slikaPotpis': 'Autor', 'slikaNekad': True}],
+                         slike_na_disku=(glavna, 'slike/male/test.webp'))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_neprikazana_slika_bez_podataka(self):
+        r = self.proveri([spomenik('test')], slike_na_disku=('slike/neprikazane/test/1970ih-1.webp',))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('neprikazane slike', r.stdout)
 
     def test_wiki_van_vikipedije(self):
         r = self.proveri([{**spomenik('test'), 'wiki': 'https://example.com/spomenik'}])
@@ -176,6 +184,13 @@ class IntegritetTest(unittest.TestCase):
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
                 self.assertIn('bez naziva', r.stdout)
                 self.assertNotIn('Traceback', r.stderr)
+
+    def test_naziv_staje_u_dva_reda(self):
+        r = self.proveri([{**spomenik('test'), 'naziv': 'a' * 55}])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = self.proveri([{**spomenik('test'), 'naziv': 'a' * 56}])
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('naziv duzi od 55 znakova', r.stdout)
 
     def test_engleski_naziv(self):
         r = self.proveri([{**spomenik('test'), 'nazivEn': 'Monument'}])

@@ -4,6 +4,7 @@ from red import BELESKE, EVIDENCIJA_IZVORA, PO_MESTU, STATUSI
 from bodovanje import PRAG_CUVENIH, oceni, ucitaj_znake
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, ucitaj_arhivu, ucitaj_mapu, vidljivi_na_pocetku
 from znanje import ZNANJE, neispravno, ucitaj
+from neprikazane import neispravne
 sys.stdout.reconfigure(encoding='utf-8')
 cuveni, ostali = (ucitaj_mapu(f) for f in (ISTAKNUTI, OSTALI))
 d = cuveni + ostali
@@ -19,6 +20,7 @@ POZNATA = set(REDOSLED)
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('sikole-spomen-dom-i-spomen-muzej-na-stevanskim-liv', 'negotin-bista-save-dragojevica'),  # bista je u muzeju
     ('jursce-spomenik-na-pokopaliscu', 'jursce-grob-neznanega-partizana'),  # isto groblje
+    ('hostages-museum-park', 'begunje-vklenjeni-zapornik'),  # statua stoji u parku ispred ulaza
     ('ruca', 'ruca-bista-ivana-mladena'),  # bista stoji ispred spomenika
     ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-zdravka-celara'),
     ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-radivoja-rodica'),
@@ -268,6 +270,9 @@ CELINE_NA_ISTOM_MESTU = [
     ('koper-bista-danila-petrinje', 'koper-biste-ukmarja-kluna-in-renclja'),
     # dva spomenika na istom groblju, odluke.json#sporni-slucajevi-noskovacka-dubrava-sarajevo-johovac-2026-12-30
     ('noskovacka-dubrava-skupna-grobnica-i-spomenik-djec', 'noskovacka-dubrava-spomen-kosturnica-vojvodanskih-brigada'),
+    # freske Borka Lazeskog u muzejima, odluke.json#makedonsko-monumentalno-slikarstvo-1984-2026-12-31
+    ('kicevo-mus-western-macedonia', 'kicevo-freski-za-nob-vo-zapadna-makedonija'),
+    ('prilep-muzej-11-oktomvri', 'prilep-freska-11-oktomvri'),
     # zasebni spomenici u istoj zgradi, dvorištu ili parku, odluke.json#bliski-parovi-pregled-2026-12-28
     ('foca', 'foca-spomen-ploca-boravku-josipa-broza-tita-i-vrho', 'musem-of-old-herzegovina'),
     ('dragaljevac-donji-spomen-ploca-ustanku', 'dragaljevac-donji-spomenik-27-palih-boraca'),
@@ -603,6 +608,7 @@ BELESKA_U_POLOZAJU = re.compile(r'(?i)k\. ?č\.|parcela \d|\bKO [A-ZČĆŠŽĐ]|
 # Opis se čita u prozoru na telefonu; broji se vidljiv tekst, bez Q-oznake linka.
 NAJDUZI_OPIS = 188
 NAJDUZI_POLOZAJ = 95
+NAJDUZI_NAZIV = 55  # dva reda u prozoru na telefonu
 
 
 def predug_opis(p):
@@ -616,6 +622,8 @@ def prevod_u_redu(p):
 
 
 GODINA_SNIMKA = r'(19|20)\d\d(-ih)?'
+SLOBODNA_LICENCA = r'\bCC\b|CC0|Public domain|GFDL'
+SLIKA_PRIKAZUJE = {None, 'model', 'izrada', 'podizanje', 'otkrivanje', 'prvobitno', 'drugoMesto', 'preRusenja'}
 
 
 def poredjenje_u_redu(s):
@@ -623,11 +631,13 @@ def poredjenje_u_redu(s):
     p = s['poredjenje']
     return (bool(s.get('slika')) and isinstance(p, list) and bool(p) and all(isinstance(x, dict) for x in p)
             and len({x.get('kada') for x in p}) == 1
-            and all({'slika', 'odnos', 'kada', 'potpis'} <= set(x) <= {'slika', 'odnos', 'kada', 'godina', 'potpis', 'izvor'}
+            and all({'slika', 'odnos', 'kada', 'potpis'} <= set(x) <= {'slika', 'odnos', 'kada', 'godina', 'prikazuje', 'potpis', 'fotograf', 'izvor'}
                     and x['slika'] == f"slike/poredjenje/{s['id']}-{n}.webp" and os.path.exists(x['slika'])
                     and isinstance(x['odnos'], (int, float)) and x['odnos'] > 0 and x['kada'] in ('nekad', 'sad')
                     and all(isinstance(x[k], str) and x[k].strip() == x[k] != '' for k in ('potpis', 'izvor') if k in x)
-                    and re.fullmatch(GODINA_SNIMKA, x.get('godina', '1941'))
+                    and re.fullmatch(GODINA_SNIMKA, x.get('godina', '1941')) and x.get('prikazuje') in SLIKA_PRIKAZUJE
+                    # licenca traži da se autor vidi, a aplikacija bez oznake prikazuje samo godinu
+                    and x.get('fotograf', True) is True and ('fotograf' in x or not re.search(SLOBODNA_LICENCA, x['potpis']))
                     and re.match(r'https://', x.get('izvor', 'https://')) for n, x in enumerate(p, 1)))
 
 
@@ -656,7 +666,7 @@ for s in d:
     if s.get('slikaPotpis') and not s.get('slika'): greske['potpis bez slike'].append(i)
     if 'poredjenje' in s and not poredjenje_u_redu(s): greske['neispravne slike za poredjenje'].append(i)
     elif 'poredjenje' in s and s['poredjenje'][0]['kada'] == 'sad' and s.get('stanje') != 'uklonjen': greske['glavna slika prikazuje staro stanje'].append(i)
-    if 'slikaNekad' in s and not ((s['slikaNekad'] is True or re.fullmatch(GODINA_SNIMKA, str(s['slikaNekad']))) and s.get('stanje') == 'uklonjen' and s.get('poredjenje', [{}])[0].get('kada') == 'nekad'): greske['slikaNekad bez uklonjenog spomenika i starih slika'].append(i)
+    if 'slikaNekad' in s and not ((s['slikaNekad'] is True or re.fullmatch(GODINA_SNIMKA, str(s['slikaNekad']))) and s.get('stanje') in ('uklonjen', 'rusevine') and all(p.get('kada') == 'nekad' for p in s.get('poredjenje', []))): greske['slikaNekad van uklonjenog spomenika ili ruševine'].append(i)
     if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|(sr|sh|hr|bs|mk|sl)\.wikipedia\.org/wiki/[^/\s:]+:|www\.flickr\.com/photos/|www\.google\.com/maps/)\S+|https?://(?!([^/\s]+\.)?(wikimedia|wikipedia|flickr|google)\.)[^/\s]+/\S+', str(s['slikaIzvor']))):
         greske['los izvor slike'].append((i, s['slikaIzvor']))
     if bool(s.get('slika')) != bool(s.get('slikaOdnos')): greske['slika bez odnosa (pokreni slike_odnos.py)'].append(i)
@@ -772,12 +782,14 @@ for s in arhiva:
     if k is not None and not (isinstance(k.get('lat'), (int, float)) and isinstance(k.get('lng'), (int, float))): greske['arhiva: koordinate'].append(oznaka)
     if str(s.get('slika', '')).startswith('slike/') and not os.path.exists(s['slika']): greske['arhiva: nema slike'].append((oznaka, s['slika']))
 svi_ids = set(ids) | set(bez_ids) | set(arhiva_ids)
+greske['neprikazane slike'] = neispravne(svi_ids)
 for s in d + bez + arhiva:
     if 'brojBisti' in s and (s.get('vrsta') != 'biste' or type(s['brojBisti']) is not int or s['brojBisti'] < 2):
         greske['brojBisti mora biti najmanje 2 i pripadati vrsti biste'].append(s.get('id'))
 zapisi_po_id = {s['id']: s for s in d + bez + arhiva if 'id' in s}
 greske['opis duzi od %d znakova' % NAJDUZI_OPIS] += [i for i, s in zapisi_po_id.items() if predug_opis(s.get('opis'))]
 greske['polozaj nije na latinici'] += [i for i, s in zapisi_po_id.items() if cir.search(s.get('polozaj', ''))]
+greske['naziv duzi od %d znakova' % NAJDUZI_NAZIV] += [s['id'] for s in d + bez if len(str(s.get('naziv'))) > NAJDUZI_NAZIV]
 greske['polozaj duzi od %d znakova' % NAJDUZI_POLOZAJ] += [i for i, s in zapisi_po_id.items() if len(s.get('polozaj', '')) > NAJDUZI_POLOZAJ]
 for i, provere in json.load(open(PROVERE_SPOMENIKA, encoding='utf8')).items():
     if (i not in svi_ids or not isinstance(provere, dict) or not provere

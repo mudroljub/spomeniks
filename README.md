@@ -27,9 +27,6 @@ Folder Downloads nalazi sam. Ako je mejl sačuvan drugde, dodaj putanju foldera 
 PRED OBJAVLJIVANJE
 - pokrenuti `npm run izdanje` i proveriti rad bez interneta pre objave na GitHub Pages-u
 
-SLIKE
-- naći što više slobodnih slika, prvo za važnije spomenike ([plan](docs/ZAMENA_SLIKA.md))
-
 MOBILNA APLIKACIJA
 - objaviti android aplikaciju na Play-u ([plan i stanje](docs/ANDROID_APLIKACIJA.md)):
   1. sačekati da 12 prijavljenih testera ostane 14 dana, do oko 6. 1. 2027.

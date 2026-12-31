@@ -50,7 +50,7 @@ Kad sajt van tabele da upotrebljivu sliku našeg spomenika, dodaj ga ovde; nepro
 
 ## Commons
 
-**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Da li je trenutno otvoren za [plan slobodnih slika](../../../docs/ZAMENA_SLIKA.md) piše u njegovim pravilima; kad jeste, samo alatkom `alati/slobodne_slike.py`: za nađene fajlove i za čitanje spiskova kategorija bez slika; prvo odbijanje prekida rad. Do tada nazive, tačke, autore i licence daje [javna kopija Commons-a](references/kopija-commonsa.md), bez ijednog zahteva ka njemu, a ostalo traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
+**Commons je zatvoren za direktne zahteve** (korisnik, 2026-12-29): ni API, ni pretraga, ni preuzimanje, dok korisnik izričito ne dozvoli. Kad dozvoli, samo alatkom `alati/slobodne_slike.py`: za nađene fajlove i za čitanje spiskova kategorija bez slika; prvo odbijanje prekida rad. Do tada nazive, tačke, autore i licence daje [javna kopija Commons-a](references/kopija-commonsa.md), bez ijednog zahteva ka njemu, a ostalo traži Google pretragom kao posrednikom i u drugim izvorima; postupci ispod važe tek posle dozvole.
 
 ### Kategorije
 
@@ -111,12 +111,12 @@ Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-
 
 ## Stare knjige
 
-Slike iz knjiga i kataloga su rezerva: 400 px, a u potpisu knjiga i godina („Spomenici NOB na području Baranje (2022)“). Prepisi su u `data/knjige/`, a pregledana izdanja u evidenciji izvora. Pregledaj ih i po slikama, ne samo po tekstu.
+Slike iz knjiga i kataloga su rezerva: 400 px, a u potpisu knjiga i godina („Spomenici NOB na području Baranje (2022)“). Prepisi su u `data/knjige/`, a pregledana izdanja u evidenciji izvora. Pregledaj ih i po slikama, ne samo po tekstu. Fotografije iz knjiga izdatih u SFRJ su slobodne za korišćenje (korisnik, 2026-12-30); kod novijih knjiga prvo proveri čija je fotografija.
 
 - Kreni od zapisa bez slike: `data/izvori/izvori.json` za njih čuva link `…pdf#page=N`, pa se zna na kojim stranama knjige treba gledati. Knjiga ranije obrađena po tekstu može imati desetine neiskorišćenih fotografija.
 - Skenirana knjiga daje celu stranu kao jednu sliku. Strane sa fotografijama nađi na umanjenim prikazima (`pdftoppm -scale-to 260 -gray`): na njima je bar 4% površine mnogo tamnije od papira. Fotografiju zatim iseci sa strane u punoj veličini.
 - Potpis ispod slike često ima samo ime mesta. Kad mesto ima više spomenika, par potvrđuju natpis na slici ili opis na istoj strani; bez toga slika ostaje neupisana.
-- Slike iz PDF-a vadi sa `pdfimages -png` po strani; pozadine strana su iste veličine i odbacuju se. Pre upisa pregledaj sve u jednoj montaži, a natpise čitaj iz uvećanog isečka. Nečitljiv deo natpisa se ne dopunjuje.
+- Slike iz PDF-a vadi sa `pdfimages -png` po strani; pozadine strana su iste veličine i odbacuju se. Pre upisa pregledaj sve u jednoj montaži, a natpise čitaj iz uvećanog isečka. Nečitljiv deo natpisa se ne dopunjuje. Redni broj izvađene slike ne prati red potpisa na strani: pre upisa stavi sliku pored cele strane i potvrdi koji je potpis njen, a posle upisa je pogledaj i u aplikaciji.
 - Digitalni PDF sa numerisanim slikama („Figure 16b“) uparuj zbirno: `pdftohtml -xml` daje položaj svake slike, pa n-ta slika na strani odgovara n-tom potpisu (visina zna da bude negativna). Iseci je sa strane iscrtane `pdftoppm`-om, jer izvađeni fajlovi nemaju rotaciju; fotografe često navodi spisak na kraju. Pre upisa proveri da ista strana nije već dokaz za drugi zapis.
 - „Obrađen“ izvor proveri i po slikama: automatski prolaz upisuje samo jednoznačne parove, a ostale slike ostaju neiskorišćene.
 - Stara knjiga ne dokazuje da spomenik još stoji; [pravilo o opstanku](../spomenici-zetva/SKILL.md#postupci-koji-rade).

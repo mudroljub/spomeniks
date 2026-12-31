@@ -6,19 +6,20 @@ Aplikacija služi planiranju avantura i istraživanju kraja kroz spomenike. Putn
 
 ## Algoritam
 
-Ocena od 0 do 20 je zbir ovih bodova:
+Ocena od 0 do 21 je zbir ovih bodova:
 
 | Merilo | Bodovi | Izvor |
 | --- | ---: | --- |
 | Vrsta: spomen-park, spomenik, muzej, statua i spomen-groblje 2; biste, bista, spomen-kuća, spomen-obeležje, reljef, freska i spomen-česma 1; groblje i spomen-ploča 0 | 0–2 | `vrsta` |
 | Lakoća posete: tačna lokacija 1, približna (`priblizno`) −1, fotografija 1 | −1 do 2 | polja zapisa |
-| Ruševina: manje je privlačna od celog spomenika (korisnik, 2026-12-29) | −1 | `stanje` |
+| Ruševina: manje je privlačna od celog spomenika | −1 | `stanje` |
 | Strana o spomeniku na sajtu Spomenik Database; strana o autoru se ne računa | 2 | `wiki` ili `data/izvori/izvori.json` |
 | Članak na bilo kojoj Vikipediji | 1 | `wiki`, `wikiEn` |
 | Članak na stranim jezicima, dodatno | 1 za 1–2 jezika, 2 za 3 i više | [jezici-clanaka.json](../data/izvori/jezici-clanaka.json) |
 | U vodiču Gojka Jokića iz 1986. | 2 | [jokic-1986.json](../data/knjige/jokic-1986.json) |
 | Na Jokićevoj turističkoj autokarti iz 1986, dodatno | 3 | spisak u [bodovanje.py](../alati/bodovanje.py) |
 | Poznat u svetu: na izložbi u MoMA ili u Kempenaersovoj seriji | 3, i kad je na oba spiska | spiskovi u [bodovanje.py](../alati/bodovanje.py) |
+| Prikazan u starim pregledima spomenika: knjige iz 1968, 1977. i 1978. | po 0,5, zbirno najviše 1 | [stari-pregledi.json](../data/izvori/stari-pregledi.json) |
 | Posveta događaju koji ima svoje vreme i mesto | 1 | [posveta](#posveta) |
 | [Urednički izbor](#urednički-izbor) | 0–2 | [urednicki-izbor.json](../data/izvori/urednicki-izbor.json) |
 
@@ -31,6 +32,9 @@ Ocena nikad nije manja od 0. **Ukupna ocena je 0** kad je spomenik uklonjen, ili
 - **Vodič i autokarta** su pisani za turiste. Autokarta izdvaja najvažnija mesta, pa nosi više.
 - **Strani jezici** mere slavu, a ne sama engleska Vikipedija, koja nema članke o nekim od najpoznatijih spomenika. Članci na `sh`, `sr`, `hr` i `bs` često su prepisani jedan od drugog, pa se domaći jezici (i `sl`, `mk`, `sq`) ne broje. Broj osvežava [jezici_clanaka.py](../alati/jezici_clanaka.py); bez njega ocena radi, a članak donosi samo jedan bod.
 - **Svetski spiskovi** su zatvoreni: izložba [„Toward a Concrete Utopia: Architecture in Yugoslavia, 1948–1980“](https://www.moma.org/calendar/exhibitions/3931) (MoMA, Njujork, 2018) i serija fotografa Jana Kempenaersa [„Spomenik“](https://www.jankempenaers.info/works/1/) (2006–2009). Govore isto, da je spomenik poznat u svetu, pa se ne sabiraju.
+- **Stari pregledi** su tri knjige koje su birale spomenike iz cele Jugoslavije: „Jugoslavija: spomenici revoluciji“ (1968), „Revolucionarno kiparstvo“ (1977) i „Spomenici revolucije“ (1978). Svaka donosi pola boda, a sve tri zajedno najviše jedan, jer su birale među istim spomenicima. Računa se spomenik ili deo celine koji je u knjizi prikazan.
+  - Katalozi vajara i regionalne knjige se ne računaju: nabrajaju sva dela jednog autora ili kraja, pa ne govore koliko je spomenik važan.
+  - Spomenik podignut posle 1978. ne može da dobije ovaj bod, pa novijeg jednako važnog mogu da podignu Jokićev vodič iz 1986, svetski spiskovi i [urednički izbor](#urednički-izbor).
 - **Vrsta i lakoća posete** nose najviše po 2 boda. Lakoća posete meri koliko je dobar naš zapis, a ne koliko je spomenik važan, a pogrešno upisana vrsta donosi najviše jedan bod viška.
 - **Stanje**: slavna ruševina se i dalje obilazi, pa gubi samo jedan bod i ostaje iza jednako poznatog celog spomenika. Kod uklonjenog nema šta da se obiđe, pa mu slava ne vredi i ocena je 0. Šta je ruševina, a šta uklonjen spomenik, određuje [standard zapisa](../.claude/skills/spomenici-zetva/references/standard.md).
 - **Autor** odlučuje samo pri istoj oceni, jer se lakše sazna za poznatije spomenike i zavisi od popisa. Spisak poznatih autora ne postoji, jer bi bio proizvoljan.
@@ -39,19 +43,19 @@ Ocena nikad nije manja od 0. **Ukupna ocena je 0** kad je spomenik uklonjen, ili
 
 Spomenik postoji da bi se pamtilo ono što se desilo. Bod nosi samo posveta događaju iz Drugog svetskog rata koji ima svoje vreme i mesto: Prijepoljska bitka, masakr u Dragincu.
 
-Bod ne nose logori, zatvori i stratišta na kojima se ubijalo više puta (korisnik, 2026-12-29), uopštene posvete (ustanak, NOB, revolucija, pali borci, Holokaust), ljudi, jedinice ni zasedanja.
+Bod ne nose logori, zatvori i stratišta na kojima se ubijalo više puta, uopštene posvete (ustanak, NOB, revolucija, pali borci, Holokaust), ljudi, jedinice ni zasedanja.
 
 Takva posveta ima `ratniDogadjaj: true` u [posvete.json](../data/posvete.json); nova dobija oznaku kad se prvi put upiše. Kad događaj nema svoj članak, ID spomenika sa kratkim opisom događaja ide u [dogadjaji-bez-clanka.json](../data/izvori/dogadjaji-bez-clanka.json).
 
 ### Urednički izbor
 
-Korisnik može spomeniku da doda jedan ili dva boda kad ostala merila ne vide koliko je bitan (korisnik, 2026-12-29). U [urednicki-izbor.json](../data/izvori/urednicki-izbor.json) upisuju se samo njegove odluke, kao ID i broj bodova; agent ih ne dodeljuje sam. Uklonjenom spomeniku ocena i tada ostaje 0.
+Korisnik može spomeniku da doda jedan ili dva boda kad ostala merila ne vide koliko je bitan. U [urednicki-izbor.json](../data/izvori/urednicki-izbor.json) upisuju se samo njegove odluke, kao ID i broj bodova; agent ih ne dodeljuje sam. Uklonjenom spomeniku ocena i tada ostaje 0.
 
 ### Celine
 
 Spomenik sa poljem `celina` izdaleka predstavlja ikonica celine, sa brojem spomenika koje zamenjuje. Celina na mapi preuzima zum i redosled svog najbitnijeg dela; ocena u podacima ostaje njena. Delovi se ne sabiraju i njihov broj ne donosi bodove, jer bi mnogo bista i ploča preteklo remek-dela.
 
-U prozoru celine njeni delovi se uvek ređaju s leva na desno od najvažnijeg, istim redosledom kao na mapi (korisnik, 2026-12-29).
+U prozoru celine njeni delovi se uvek ređaju s leva na desno od najvažnijeg, istim redosledom kao na mapi.
 
 Spomenik celine dobija svoju ikonicu čim je na ekranu bar 40 piksela od nje, ako to dozvoljavaju njegova ocena i mesto na mapi, a najkasnije na zumu 15. Spomenici celine koju filter isključi prikazuju se kao i ostali. Kad se izabere deo celine koji dotle nije imao ikonicu, ona se pojavi pored celine, a zatečene ikonice ostaju na mestu.
 
@@ -70,7 +74,7 @@ Ocena određuje ko sme da se pojavi, a [raspored](#raspored-ikonica) koliko ih s
 | 13 | obične ploče | – |
 | 14 | – | 0–1 i obične ploče |
 
-Obične ploče su spomen-ploče sa ocenom do 2. Pragovi su isti za tačne i za približne lokacije. Na računaru lokalni spomenici dolaze kasnije, jer bi na velikom ekranu pragovi za telefon doneli stotine ikonica odjednom.
+Ocena između dva praga pripada nižem: 7,5 se vidi od zuma 8, kao i 7. Obične ploče su spomen-ploče sa ocenom do 2. Pragovi su isti za tačne i za približne lokacije. Na računaru lokalni spomenici dolaze kasnije, jer bi na velikom ekranu pragovi za telefon doneli stotine ikonica odjednom.
 
 ## Raspored ikonica
 
