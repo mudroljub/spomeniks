@@ -11,7 +11,29 @@ Pre prvog upisa pročitaj [pravila za fotografije](references/pravila-za-fotogra
 
 Pre traženja pročitaj [kako tražimo](references/kako-trazimo.md): redosled od besplatnog ka skupom, izvori po državi, sito pre svake sličice i dnevne granice.
 
-Commons i Flickr idu preko dve alatke, ne preko novih skripti. Obe pune isti `skup.json` u privremenom folderu, van projekta, i posle prekida nastavljaju istom komandom.
+**Prvo naši popisi, pa mreža.** Dva najvažnija izvora slika popisana su u projektu i nisu iscrpljena (korisnik, 2026-12-31):
+
+- [`slobodne-slike-commons.json`](../../../data/izvori/slobodne-slike-commons.json): Commons kategorije i pretrage, sa opisom, autorom, licencom i često tačkom;
+- [`slobodne-slike-knoki.json`](../../../data/izvori/slobodne-slike-knoki.json): ceo Knökijev album sa Flickr-a, bez tačaka, jer ih autor ne upisuje.
+
+Svaka slika nosi oznake `mesto` (kako ga piše naša baza; selo i opština ostaju oba) i `vrsta`. Pretraga po njima ne šalje nijedan zahtev:
+
+- `python -I alati/popisi_slika.py mesto <mesto ili id>`: svi neiskorišćeni snimci iz mesta. **Mesto je dovoljno:** naslov često nema ime spomenika, a mesto je skraćeno ili spojeno (bista Safeta Krupića bila je pod `BosKrupa_DomKulture`), pa pregledaj celu seriju iz tog mesta.
+- `python -I alati/popisi_slika.py plan [--izvor flickr|commons] [--broj 100]`: koju sličicu prvo pogledati. Serija istog naslova iz istog mesta je jedan prizor i traži jednu sličicu; redosled računa važnost spomenika, šansu da je na slici i ono što su prethodni prizori već verovatno rešili.
+- `python -I alati/popisi_slika.py tacke`: spomenici bez tačne lokacije i slike sa tačkom koje im odgovaraju.
+- `python -I alati/popisi_slika.py oznaci`: posle dopune popisa ili novih mesta u bazi. Mesto koje autor piše pogrešno ili na stranom jeziku dodaj u `DRUGA_IMENA`, kad ga potvrdi slika.
+
+**Pregled po planu, sa najmanje zahteva:**
+
+1. Uzmi prvih 25 prizora i njihove uzorke pogledaj odjednom (`slobodne_slike.py pregled`). Neslobodnu sliku uporedi sa našom lokalnom kopijom, bez novog zahteva.
+2. Iz jedne sličice reši sve što se vidi: sliku, zamenu, deo celine, natpis i lokaciju, i za susedne spomenike istog mesta.
+3. Još jednu sličicu iz iste serije uzmi samo kad je spomenik potvrđen a kadar slab, ili kad serija obilazi više predmeta (park, dom kulture).
+4. Ishod upiši odmah, i odbijene parove, pa plan pokreni ponovo: rešeno ispada, a redosled se menja.
+5. Stani kad 25 prizora donese manje od pet slika, i na prvo odbijanje.
+
+Oba su u obliku `skup.json`, pa koraci 3–7 rade direktno nad njima. Posle novih spomenika i ispravljenih tačaka ili naziva ponovo ih upari. Nove kategorije sa Commons-a skupljaj u isti popis: završene se preskaču.
+
+Commons i Flickr idu preko dve alatke, ne preko novih skripti. Za ostale pretrage obe pune isti `skup.json` u privremenom folderu, van projekta, i posle prekida nastavljaju istom komandom.
 
 1. **Šta je već obrađeno:** `python -I alati/red.py izvori --trazi Commons` (ili `Flickr`). Spomenike bez slike ispisuje `python -I alati/red.py slike`.
 2. **Skupi:** `python -I alati/slobodne_slike.py skupi <skup.json> "Busts in Serbia" --dubina 1` ili `--trazi "intitle:…"`; za Flickr `node alati/flickr.mjs <skup.json> trazi "spomenik NOB"`. Jedan zahtev ka Commons-u daje opis, autora, licencu i GPS za 50 slika, pa strane fajlova ne otvaraj pojedinačno.
@@ -39,7 +61,7 @@ Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](referenc
 | **DERLA** (gams.uni-graz.at) | spomenici žrtvama nacizma u Austriji, za Korušku; CC BY-NC 4.0 |
 | **Komoot** | parkovi i mesta uz planinarske staze, uz opis, godinu i autora dela; slike svih posetilaca sa imenom autora daje `https://api.komoot.de/v007/highlights/<id>/images/`; bez slobodne licence, 400 px |
 | **Spomeniki blog**, **spomenicinob.info**, blogovi na Blogspot-u, Wikiloc | bez slobodne licence, 400 px |
-| **Lokalni i stručni sajtovi** | lpbr-prnjavor.info (spomenici NOR po selima opštine Prnjavor), derventskilist.net, kozarski.com i gradprijedor.com (WordPress vesti sa komemoracija, za Derventu i Prijedor), subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH), soinfo.org (Sombor i okolna sela, CC BY-NC-SA 4.0), krug.rs (Kraljevo i okolina), zrenjaninheritage.com (Zrenjanin), cdm.me, vijesti.me i etv.me (Crna Gora: na Google slikama traži „SOBNOR položili cvijeće <mesto>“, a za biste naziv škole) |
+| **Lokalni i stručni sajtovi** | lpbr-prnjavor.info (spomenici NOR po selima opštine Prnjavor), derventskilist.net, kozarski.com i gradprijedor.com (WordPress vesti sa komemoracija, za Derventu i Prijedor), subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH), soinfo.org (Sombor i okolna sela, CC BY-NC-SA 4.0), krug.rs (Kraljevo i okolina), dusanstamenkovic.com (Ćuprija, i uklonjeni spomenici), zrenjaninheritage.com (Zrenjanin), cdm.me, vijesti.me i etv.me (Crna Gora: na Google slikama traži „SOBNOR položili cvijeće <mesto>“, a za biste naziv škole) |
 | **Stare knjige i katalozi** | spomenici kojih na mreži nema i izgled pre rušenja |
 
 Google pretraga slika sa filterom slobodnih licenci vraća samo kopije sa Commons-a i Flickr-a (PICRYL, SnappyGoat, Mapcarta) i slike bez veze sa spomenicima. Traži direktno na Flickr-u, a na Commons-u tek kad korisnik dozvoli (vidi ispod). Bez tog filtera, uz mesto i ime spomenika, dobro nalazi slike u lokalnim vestima i na sajtovima zavoda, a ne troši zahteve ka izvorima: slika se bira među sličicama, pa se otvara samo strana izabrane.
@@ -102,7 +124,7 @@ Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-
 
 - `trazi` čita Flickr-ovu pretragu sa filterom slobodnih licenci, bez naloga i ključa. Korisno: `antifašistički spomenik`, `spomenik palim borcima`, `partisan memorial <ostrvo ili oblast>`, `spomenik ww2 yugoslavia`.
 - `grupa 907256@N24` lista grupu posvećenu partizanskim spomenicima, bez obzira na licencu.
-- **Autor pre mesta.** Kad slika odgovara, pregledaj sve spomenike istog autora (`autor <ime iz adrese>`): ko snima jednu oblast, ima i one kojih drugde nema, često sa natpisom, vajarom i godinom. Upiti „<mesto> spomenik“ skoro uvek vraćaju nulu. Pregledani profili su u evidenciji izvora. Kad celina već ima sliku sa Flickr-a, a delovi nemaju, prvo otvori autorove slike istog mesta (`https://www.flickr.com/search/?text=<mesto>&user_id=<NSID>`): isti obilazak obično pokriva i biste i sporedne delove.
+- **Autor pre mesta.** Kad slika odgovara, pregledaj sve spomenike istog autora (`autor <ime iz adrese>`): ko snima jednu oblast, ima i one kojih drugde nema, često sa natpisom, vajarom i godinom. Upiti „<mesto> spomenik“ skoro uvek vraćaju nulu. Pregledani profili su u evidenciji izvora. Kad celina već ima sliku sa Flickr-a, a delovi nemaju, prvo otvori autorove slike istog mesta (`https://www.flickr.com/search/?text=<mesto>&user_id=<NSID>`): isti obilazak obično pokriva i biste i sporedne delove. Za Knökija to daje `popisi_slika.py mesto`, bez pretrage na Flickr-u.
 - Naslove i opise za sve licence, bez pregledača, daje strana `https://www.flickr.com/search/?text=<upit>&page=<n>`, a za jednog autora uz `&user_id=<NSID>`: u HTML-u je `modelExport` sa po 25 slika. Između strana pauza 2 s. Tačka i datum snimka su u HTML-u strane fotografije (`latitude`, `dateTaken`).
 - Za već poznate ID-jeve ne otvaraj strane: `https://www.flickr.com/services/oembed/?format=json&url=<strana fotografije>` jednim lakim zahtevom, bez ključa, daje naslov, autora, licencu i sliku širine 1024 px. Datum i tačku daje samo `foto`.
 - Naziv mesta u naslovu ume da bude pogrešan ili tuđ (`Mazera` je Mareza, `Perucice` su Pečurice, `Polaca` je naš Kijevo). Pre novog zapisa pretraži bazu po okolini i po natpisu, ne samo po imenu.

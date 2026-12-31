@@ -38,7 +38,7 @@ Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borci
 - **Narodske reči u nazivima i opisima** (korisnik, 2026-12-30): koristi obične reči razumljive putniku. Izbegavaj latinske izraze i stručne termine kad postoji jasan izraz iz svakodnevnog govora.
   - **Primer, kenotaf:** koristi „spomen-obeležje“, ijekavski „spomen-obilježje“, ili „spomenik“ kad odgovara delu. U Koritima je „Kenotaf Josipu Jovanoviću i drugovima“ postao „Spomen-obilježje Josipu Jovanoviću i drugovima“. Izraz „na mjestu pogibije“ koristi samo ako izvor potvrđuje da obilježje stoji na mjestu pogibije. U Koritima su obilježja uz stazu, a izvori borbu smještaju na Miljkovac.
 - **Skraćenice**: NOB se nikad ne menja („palim borcima NOB“, „poginulima u NOB“; odluka korisnika 2026-10-18); ostale muškog roda menjaju se sa crticom (NOR-u, SKOJ-a, AVNOJ-u); ženski rod se ne menja (KPJ, KPH, NOV, NOVJ: „članovima KPJ“, „borcima NOV“).
-- **Bista** (korisnik, 2026-12-28): samo ime u nominativu, bez „Bista“, „Doprsni kip“, „Биста на“ i „narodni heroj“, jer vrsta piše iznad naziva u prozoru, a pretraga (`src/utils/indeks.js`) bistu nalazi i po „Spomenik Petru Drapšinu“, pa se naziv ne menja zbog toga kako je lokalci zovu: „Ivo Lola Ribar“, „Dr Mladen Stojanović“, „Jože Kovačič“, „Васил Антевски – Дрен“. Isto važi kad je zapis vrste `bista`, a izvor ga zove „Spomenik X“.
+- **Bista** (korisnik, 2026-12-28): samo ime u nominativu, bez „Bista“, „Doprsni kip“, „Биста на“ i „narodni heroj“, jer vrsta piše iznad naziva u prozoru, a pretraga (`src/utils/indeks.js`) bistu nalazi i po „Spomenik Petru Drapšinu“, pa se naziv ne menja zbog toga kako je lokalci zovu: „Ivo Lola Ribar“, „Dr Mladen Stojanović“, „Jože Kovačič“, „Васил Антевски Дрен“. Isto važi kad je zapis vrste `bista`, a izvor ga zove „Spomenik X“.
   - Više osoba: „Pino Budicin i Matteo Benussi“, „Braća Vuković“. Opšti nazivi ostaju („Biste narodnih heroja“, „Споменик на НОБ“, „Bista nepoznate osobe“).
   - Položaj („u školi“, „u kasarni“) ide u `polozaj`, ne u naziv.
   - `nazivEn` se ne upisuje kad je isto ime; ostaje za makedonske nazive, više osoba i strane ličnosti („Marshal Georgy Zhukov“).
@@ -50,7 +50,7 @@ Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borci
   - raspon godina je „1941-1945“;
   - piši „Drugi svetski rat“, odnosno „Drugi svjetski rat“;
   - navodnici su „…“;
-  - nadimak ili partizansko ime ide iza crte sa razmacima („Karel Destovnik – Kajuh“);
+  - **ratno ime** pod kojim je borac bio poznat ulazi u naziv, i kad ga izvor izostavi (korisnik, 2026-12-31). Potvrđuje ga natpis, naslov ili prva rečenica članka; proveri i nadimak u nazivu fotografije. Skraćeno lično ime (Živorad – Žika) nije ratno ime. Stoji posle prezimena, bez crte i crtice, na svim jezicima („Žikica Jovanović Španac“, „Karel Destovnik Kajuh“, „Васил Антевски Дрен“); crtica ostaje samo u dvojnom prezimenu („Диме Поп-Атанасов“). Ista ličnost ima isto ime u svim zapisima;
   - kad izvor kaže samo vrstu, a natpis ili opis kome je posvećen, naziv nosi posvetu („Kameni beleg formiranju Prve zlatiborske čete“, ne „Kameni beleg“);
   - naziv je samo jedan, bez drugog u zagradi (korisnik, 2026-12-29): glavni je ime samog dela, a drugi ili opisni naziv ide u opis („Kameni buket“, u opisu „Glave četvoro narodnih heroja“);
   - naziv počinje velikim slovom i nema tačku na kraju;

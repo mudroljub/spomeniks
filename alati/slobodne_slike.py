@@ -24,7 +24,7 @@ OSOBINE = {'prop': 'imageinfo|coordinates', 'coprimary': 'all', 'colimit': '500'
            'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription|DateTimeOriginal'}
 ODLUKE = 'data/provere/odluke.json'
 POGLEDANE, ZAHTEVI = 'data/provere/pogledane-slike.json', 'data/provere/zahtevi.json'
-GRANICE = {'upload.wikimedia.org': 100}  # sličica dnevno (korisnik, 2026-12-30)
+GRANICE = {'upload.wikimedia.org': 100, 'thumb.wikimedia.org': 100}  # sličica dnevno (korisnik, 2026-12-30); umanjene slike Commons-a daje i thumb
 
 
 def zabelezi(adresa, odbijeno=None):

@@ -2,7 +2,7 @@
 import {bezbedanLink, escapeHtml} from './helpers.js'
 import {t} from './jezik.js'
 
-export const upravljajPanelom = (panel, zatvori, naziv, dugme, fokusiraj = true) => {
+export const upravljajPanelom = (panel, naEscape, naziv, dugme, fokusiraj = true) => {
   panel.tabIndex = -1
   panel.setAttribute('role', 'region')
   const aktivni = () => {
@@ -30,17 +30,26 @@ export const upravljajPanelom = (panel, zatvori, naziv, dugme, fokusiraj = true)
     if (e.key !== 'Escape' || e.defaultPrevented) return
     e.preventDefault()
     e.stopPropagation()
-    zatvori()
+    naEscape()
   })
 }
 
+/** Jedini izgled tekstualnog linka; izuzetak je potpis preko fotografije, gde je beo da bi se video. */
+export const stilLinka = `
+  a {
+    color: var(--boja);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+`
+
 export const stilZaglavlja = `
+  ${stilLinka}
   h2 {
     font-size: 20px;
   }
 
   .vise {
-    color: var(--boja);
     font-size: 15px;
     font-weight: normal;
     white-space: nowrap;

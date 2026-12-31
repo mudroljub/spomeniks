@@ -1195,7 +1195,7 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Spomenik Database",
     "status": "delimično",
-    "obradjeno": "Pojedinačne stranice; spisak svih strana spomenika (obe strane galerije) upoređen sa bazom 2026-12-29; od stranica gradova samo Skoplje. 30.12.2026. svih 891 markera dostavljenog Scribble Maps izvoza upoređeno je sa bazom. Upisano šest novih objekata na mapu i porušeni spomen-dom u Divoselu u arhivu. Dopunjeno deset postojećih zapisa. Zabojnica je otvoren slučaj.",
+    "obradjeno": "Pojedinačne stranice; spisak svih strana spomenika (obe strane galerije) upoređen sa bazom 2026-12-29; od stranica gradova samo Skoplje. 30.12.2026. svih 891 markera dostavljenog Scribble Maps izvoza upoređeno je sa bazom. Upisano šest novih objekata na mapu i porušeni spomen-dom u Divoselu u arhivu. Dopunjeno deset postojećih zapisa. Zabojnica je otvoren slučaj. 31.12.2026. strane Begunje, Bihać, Jasenica, Kruševo i Podgora pročitane su cele zbog delova celina; njihove slike delova su upisane. Zbog stanja su istog dana pročitane i strane Ilirska Bistrica, Jajce, Skoplje, Gornji Jelovac, Jajinci i Zenica.",
     "ostaje": "Odeljak „Others of Note“ za ostale gradove: pouzdan za tačke, slabiji za godine. Čitati pojedinačno kroz alati/pregledac.mjs; zahtevi bez pregledača dobijaju 403.",
     "linkovi": [
       {
@@ -1212,7 +1212,8 @@
       }
     ],
     "dokazi": [
-      "izvori.json#scribble-maps-spomenik-database-2026-12-30"
+      "izvori.json#scribble-maps-spomenik-database-2026-12-30",
+      "odluke.json#provera-stanja-celina-i-starih-slika-2026-12-31"
     ]
   },
   {
@@ -3966,10 +3967,29 @@
   },
   {
     "grupa": "Commons i fotografije",
+    "naziv": "Commons: popis iz kategorija i pretraga, sačuvan u projektu",
+    "status": "delimično",
+    "prioritet": 1,
+    "prinos": "visok: jedan od dva najvažnija izvora slika, nije iscrpljen (korisnik, 2026-12-31)",
+    "obradjeno": "Skupljeni opisi, autori, licence i tačke; obrađene kategorije i pretrage su u polju `gotovo` samog popisa.",
+    "ostaje": "Kandidati koje ispisuje uparivanje, i ponovno uparivanje posle novih spomenika i ispravljenih tačaka.",
+    "prviKorak": "`python -I alati/popisi_slika.py plan --izvor commons`, bez zahteva ka mreži; zatim pregled prvih 25 prizora.",
+    "linkovi": [
+      {
+        "naziv": "Commons: World War II memorials in Yugoslavia",
+        "url": "https://commons.wikimedia.org/wiki/Category:World_War_II_memorials_in_Yugoslavia"
+      }
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
     "naziv": "Flickr: Partisanski Spomenici/Partisan Memorials, album Knöki tries again",
-    "status": "zatvoreno",
-    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo. 29.12.2026: i članovi celina bez slike upoređeni upitom po mestu; četiri nove slike. Zatim su pregledane sve slike 19 parkova sa malo delova, radi delova koje nismo imali; upisano 13 novih ili vraćenih zapisa. 30.12.2026: ceo popis uparen i sa zapisima koji imaju neslobodnu sliku; mnoge slike sa Partisan Memorials Wiki su iste ove fotografije, pa sada imaju autora i licencu.",
-    "ostaje": "Ne ponavljati. Vratiti se samo zbog novih snimaka ili tačke za spomen-česmu u Praštalima.",
+    "status": "delimično",
+    "prioritet": 1,
+    "prinos": "visok: jedan od dva najvažnija izvora slika, nije iscrpljen (korisnik, 2026-12-31)",
+    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo. 29.12.2026: i članovi celina bez slike upoređeni upitom po mestu; četiri nove slike. Zatim su pregledane sve slike 19 parkova sa malo delova, radi delova koje nismo imali; upisano 13 novih ili vraćenih zapisa. 30.12.2026: ceo popis uparen i sa zapisima koji imaju neslobodnu sliku; mnoge slike sa Partisan Memorials Wiki su iste ove fotografije, pa sada imaju autora i licencu. 31.12.2026: serija kod Doma kulture u Bosanskoj Krupi (57 snimaka) dala je sliku biste Safeta Krupića; ranije je promakla jer naslovi imaju samo skraćeno ime mesta.",
+    "ostaje": "Snimci sa skraćenim imenom mesta u naslovu, delovi celina, novi spomenici i tačka za spomen-česmu u Praštalima. Album se ne indeksira ponovo. Mesta kojih nemamo, a imaju snimke: Kruževo (posle Nevesinja), Preslica (kod Doboja), Rabitlje kod Pljevalja, Morača, Jelenak kod Danilovgrada i Teharje.",
+    "prviKorak": "`python -I alati/popisi_slika.py plan --izvor flickr`, bez zahteva ka mreži; zatim pregled prvih 25 prizora.",
     "linkovi": [
       {
         "naziv": "Album Partisanski Spomenici/Partisan Memorials",
@@ -3993,7 +4013,8 @@
       "odluke.json#slobodne-slike-flickr-knoki-5-2026-12-30",
       "odluke.json#slobodne-slike-flickr-knoki-6-2026-12-30",
       "odluke.json#slobodne-slike-flickr-knoki-7-2026-12-30",
-      "odluke.json#slobodne-slike-flickr-knoki-8-2026-12-30"
+      "odluke.json#slobodne-slike-flickr-knoki-8-2026-12-30",
+      "odluke.json#bosanska-krupa-safet-krupic-slika-2026-12-31"
     ]
   },
   {
@@ -4106,8 +4127,8 @@
     "naziv": "Srpski oklop (paluba.info) i Flickr Bri_J: Vojni muzej na Kalemegdanu",
     "status": "delimično",
     "prinos": "dobar: svako vozilo i oruđe zasebno, uz tekstove o zaplenjenim tenkovima u NOB",
-    "obradjeno": "29.12.2026: 18 izložaka iz Drugog svetskog rata upisano kao delovi Vojnog muzeja. U zgradi: statua Tita i zastava Prve proleterske brigade.",
-    "ostaje": "Topovi bez pročitanog naziva na snimcima Bri_J od 29.8.2019 (npr. Pak 36 od 37 mm); za Pancer IV H i M13/40 nije nađeno kako su stigli u muzej. Mitraljez iz bitke na Neretvi: muzejska pločica se na snimku ne čita.",
+    "obradjeno": "29.12.2026: 18 izložaka iz Drugog svetskog rata upisano kao delovi Vojnog muzeja. U zgradi: statua Tita i zastava Prve proleterske brigade. 31.12.2026: tema „Vojni muzej nekada“ na forumu Maketarski kutak dala je snimak iz 1947; strana muzeja o spoljnoj zbirci nema spisak izložaka.",
+    "ostaje": "Topovi bez pročitanog naziva na snimcima Bri_J od 29.8.2019 (npr. Pak 36 od 37 mm); za Pancer IV H i M13/40 nije nađeno kako su stigli u muzej. Mitraljez iz bitke na Neretvi: muzejska pločica se na snimku ne čita. Popis cele spoljne zbirke je na Mapi kulture, ali sajt 31.12.2026. nije odgovarao.",
     "linkovi": [
       {
         "naziv": "Galerija vozila",
@@ -4120,6 +4141,14 @@
       {
         "naziv": "Flickr: Bri_J",
         "url": "https://www.flickr.com/photos/43603376@N05/"
+      },
+      {
+        "naziv": "Forum Maketarski kutak: Vojni muzej nekada",
+        "url": "https://maketarskikutak.com/index.php/topic,26416.0.html"
+      },
+      {
+        "naziv": "Mapa kulture: spoljna zbirka",
+        "url": "https://kultura.rs/objekat/2579461-105-mm-poljska-haubica-m1840"
       }
     ]
   },
@@ -5345,6 +5374,19 @@
     ]
   },
   {
+    "grupa": "Commons i fotografije",
+    "naziv": "Panacomp: Narodni muzej Užice",
+    "status": "zatvoreno",
+    "obradjeno": "31.12.2026: pregledane 32 slike u galeriji. Uzete su ploča o osnivanju Prve užičke čete i top na Kadinjači; ostale slike muzeja i Kadinjače nisu bolje od naših. Bista uz betonski zid nije imenovana, pa nije uzeta.",
+    "linkovi": [
+      {
+        "naziv": "Narodni muzej Užice",
+        "url": "https://www.panacomp.net/narodni-muzej-uzice/"
+      }
+    ],
+    "ostaje": "Slobodna slika topa: Flickr pretraga „Kadinjača“ ima 97 slobodnih slika (najviše themaxsons), ali je 31.12.2026. odbio preuzimanje sličica (403), pa nisu pregledane."
+  },
+  {
     "grupa": "Srbija",
     "naziv": "Prostorni plan opštine Inđija (popis ratnih memorijala)",
     "status": "zatvoreno",
@@ -5697,6 +5739,47 @@
       {
         "naziv": "Holidays after the Fall (Michael Zinganel, Elke Beyers)",
         "url": "https://www.academia.edu/30766607/Holidays_after_the_Fall._Seaside_Architecture_and_Urbanism_in_Bulgaria_and_Croatia"
+      }
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr kategorije „Народни хероји“ po azbuci",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 28 kategorija, 1.349 članaka, 31.12.2026; ponoviti samo za nove članke.",
+    "linkovi": [
+      {
+        "naziv": "Kategorija: Narodni heroji",
+        "url": "https://sr.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%98%D0%B0:%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B8_%D1%85%D0%B5%D1%80%D0%BE%D1%98%D0%B8"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#posvete-narodnih-heroja-2026-12-31"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "sr kategorije boraca po brigadama, za odnose u mreži znanja",
+    "status": "zatvoreno",
+    "obradjeno": "Pročitano 5 od 39 kategorija „Борци …“, i kategorije iz 400 članaka, 31.12.2026. Server je dva puta vratio 429, drugi put posle šest zahteva sa razmakom od 12 s: korisnik je odlučio da je ovo dovoljno, pa se ne nastavlja bez novog naloga. Nepročitane: Друге далматинске бригаде, Друге крајишке бригаде, Друге личке бригаде, Друге пролетерске бригаде, Друге словеначке бригаде, Осме банијске бригаде, Осме крајишке бригаде, Пете крајишке бригаде, Пете пролетерске бригаде, Петнаесте мајевичке бригаде, Пратећег батаљона Врховног штаба НОВЈ, Прве војвођанске бригаде, Прве далматинске бригаде, Прве крајишке бригаде, Прве личке бригаде, Прве македонско-косовске бригаде, Прве пролетерске бригаде, Прве словеначке бригаде, Прве шумадијске бригаде, Седме банијске бригаде, Седме крајишке бригаде, Треће далматинске бригаде, Треће крајишке бригаде, Треће личке бригаде, Треће македонске бригаде, Треће пролетерске бригаде, Треће српске бригаде, Тринаесте пролетерске бригаде, Четврте далматинске бригаде, Четврте крајишке бригаде, Четврте пролетерске бригаде, Четрнаесте средњобосанске бригаде, Шесте крајишке бригаде, Шесте пролетерске бригаде. Za Petu krajišku (Q2345970) i Četrnaestu srednjobosansku (Q20671714) prvo preuzeti stavku sa Wikidate.",
+    "linkovi": [
+      {
+        "naziv": "Kategorija: Borci Prve proleterske brigade",
+        "url": "https://sr.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%98%D0%B0:%D0%91%D0%BE%D1%80%D1%86%D0%B8_%D0%9F%D1%80%D0%B2%D0%B5_%D0%BF%D1%80%D0%BE%D0%BB%D0%B5%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B5_%D0%B1%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B5"
+      }
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Prva proleterska brigada, knjiga 4 (spisak boraca), narodni heroji brigade",
+    "status": "zatvoreno",
+    "obradjeno": "Strane 1115–1137: potpisi ispod portreta, 82 narodna heroja vezana za brigadu u mreži znanja, 31.12.2026.",
+    "ostaje": "Pet do šest potpisa na stranama 1115, 1124 i 1129 nije čitljivo. Tekstualni sloj PDF-a je neupotrebljiv, čita se samo sa slike.",
+    "napomena": "znaci.org ima monografije većine brigada, a mnoge na kraju imaju spisak boraca ili narodnih heroja brigade; ostale se ne prelaze redom, jer korisniku nisu bitne (31.12.2026).",
+    "linkovi": [
+      {
+        "naziv": "Spisak boraca Prve proleterske",
+        "url": "https://znaci.org/00001/97.htm"
       }
     ]
   }

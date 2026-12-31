@@ -8436,5 +8436,4421 @@
         "razlog": "Nije potvrđen čitljiv natpis; ne poistovećivati sa kosturnicom 40 boraca iz Hrženjaka."
       }
     }
+  },
+  "slozene-celine": {
+    "napomena": "Ishodi pregleda za alati/red.py celine; oblik je u alati/celine.py.",
+    "predmeti": {
+      "1st-avnoj-session-museum": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "1st-session-of-asnom-museum": {
+        "ishod": "jedno-delo",
+        "dokaz": "Mozaik je deo zgrade.",
+        "datum": "2026-12-31"
+      },
+      "adrani-spomenik-palim-borcima-i-zrtvama-fasisticko": {
+        "ishod": "susedi",
+        "susedi": [
+          "adrani-bista-dragana-marinkovica"
+        ],
+        "dokaz": "Posebna mesta, do 57 m.",
+        "datum": "2026-12-31"
+      },
+      "bac-skulptura": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "badzula": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "bajina-basta": {
+        "ishod": "susedi",
+        "susedi": [
+          "bajina-basta-spomenik-palim-borcima"
+        ],
+        "dokaz": "Obe statue su uklonjene.",
+        "datum": "2026-12-31"
+      },
+      "banja-luka-cemetery": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "banjica-concen-camp-museum": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik žrtvama Banjičkog logora",
+            "vrsta": "spomenik",
+            "id": "beograd-banjica-spomenik-zrtvama-logora"
+          }
+        ],
+        "dokaz": "Spomenik žrtvama logora stoji ispred muzeja logora.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "banovici-selo-grobno-mjesto-5-partizanskih-boraca": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "baza-20-secret-partisan-base": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "becanj-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Bista i grobnica su jedna mala celina, bez slike.",
+        "datum": "2026-12-31"
+      },
+      "begniste-spomenik-na-nob": {
+        "ishod": "susedi",
+        "susedi": [
+          "begniste-bista-na-deska-toseva"
+        ],
+        "dokaz": "Posebna mesta, do 0 m.",
+        "datum": "2026-12-31"
+      },
+      "begunje": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Talec",
+            "vrsta": "statua",
+            "id": "begunje-draga-talec"
+          }
+        ],
+        "dokaz": "Kalinova statua taoca stoji odvojeno od Ravnikarovih kamenih prizmi.",
+        "datum": "2026-12-31",
+        "izvori": [
+          "https://www.spomenikdatabase.org/begunje",
+          "https://kraji.eu/slovenija/begunje_grobisce_talcev_v_dragi/eng"
+        ],
+        "podeljeno": "2026-12-31"
+      },
+      "belegis": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Vera Miščević",
+            "vrsta": "bista",
+            "id": "belegis-bista-vere-miscevic"
+          }
+        ],
+        "dokaz": "Spomenik i bista ispred škole, 20 m.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "belgrade-cemetery": {
+        "ishod": "susedi",
+        "susedi": [
+          "beograd-spomenik-zrtvama-kladovskog-transporta"
+        ],
+        "dokaz": "Sefardsko groblje je zasebno groblje preko puta; spomenici na njemu nisu jedna celina.",
+        "datum": "2026-12-31"
+      },
+      "belgrade-s-new-cemetery": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "beli-manastir-spomen-kosturnica": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Erne Kiš",
+            "vrsta": "bista",
+            "id": "beli-manastir-bista-ernea-kisa"
+          },
+          {
+            "naziv": "Jovan Lazić",
+            "vrsta": "bista",
+            "id": "beli-manastir-bista-jovana-lazica"
+          },
+          {
+            "naziv": "Sara Bertić",
+            "vrsta": "bista",
+            "id": "beli-manastir-bista-sare-bertic"
+          }
+        ],
+        "dokaz": "Biste su uz kosturnicu na Partizanskom groblju.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "beloljin": {
+        "ishod": "jedno-delo",
+        "dokaz": "Obelisk i tri biste vide se odjednom.",
+        "datum": "2026-12-31"
+      },
+      "beograd-spomen-groblje-streljanih-1944": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "beograd-spomenik-ilegalnoj-stampariji-kpj": {
+        "ishod": "susedi",
+        "susedi": [
+          "beograd-vozdovac-borba"
+        ],
+        "dokaz": "Posebna mesta, do 91 m.",
+        "datum": "2026-12-31"
+      },
+      "beograd-vlahovic": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "beremend-jugoslovensko-vojnicko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bihac-partisan-cemetery": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Biste partizanskih boraca",
+            "vrsta": "biste",
+            "id": "bihac-biste-partizanskih-boraca"
+          }
+        ],
+        "dokaz": "Uz centralni spomenik je pet bista, u arhivi bez slike.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "bihac-skulptura-djevojka-sa-une": {
+        "ishod": "jedno-delo",
+        "dokaz": "Uz skulpturu je samo ploča.",
+        "datum": "2026-12-31"
+      },
+      "bileca-bista-radovana-papica": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Posebna mesta, do 104 m.",
+        "datum": "2026-12-31"
+      },
+      "bileca-statua-mose-pijade": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "bistrenci-spomen-park-na-nob": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bistrica-spomen-park-na-nob": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bistrica-spomenik-palim-borcima-i-zrtvama-fasistic": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Lepa Radić",
+            "vrsta": "bista",
+            "id": "bistrica-bista-lepe-radic"
+          }
+        ],
+        "dokaz": "Bista je 25 m od spomenika, na istom mestu uz put.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "blastica-spomenik-na-dimkata-angelov-i-borcite": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "blinjska-greda-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bobulja": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bohinjska-bistrica-muzej-tomaza-godca": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bojiste": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bojnik": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik žrtvama bugarskog terora",
+            "vrsta": "statua",
+            "id": "bojnik-spomenik-zrtvama-bugarskog-terora"
+          }
+        ],
+        "dokaz": "Skulptura Ota Loga iz 1984. zamenila je uklonjeni spomenik Stevana Sokolovića.",
+        "datum": "2026-12-31",
+        "izvori": [
+          "https://tobojnik.rs"
+        ],
+        "podeljeno": "2026-12-31"
+      },
+      "bolman-spomen-soba-bolmanske-bitke": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bor-ossuary-at-new": {
+        "ishod": "susedi",
+        "susedi": [
+          "bor-spomen-kosturnica-boraca-krajinskog-i-majdanpeckog-odreda"
+        ],
+        "dokaz": "Posebna mesta, do 87 m.",
+        "datum": "2026-12-31"
+      },
+      "bor-spomen-pojate-partizanski-bivak": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "boris-kidric-square": {
+        "ishod": "susedi",
+        "susedi": [
+          "maribor-spomenik-padlim-zeleznicarjem"
+        ],
+        "dokaz": "Posebna mesta, do 87 m.",
+        "datum": "2026-12-31"
+      },
+      "bosanska-krupa": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bosanska-krupa-spomenik-zrtvama-fasistickog-terora": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomen-reljef",
+            "vrsta": "reljef",
+            "id": "bosanska-krupa-spomen-reljef"
+          },
+          {
+            "naziv": "Safet Krupić",
+            "vrsta": "bista",
+            "id": "bosanska-krupa-safet-krupic"
+          }
+        ],
+        "dokaz": "Park uz Dom kulture.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "bosanska-raca": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bosanski-petrovac-fallen-fighters": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Radivoj Rodić",
+            "vrsta": "bista",
+            "id": "bosanski-petrovac-bista-radivoja-rodica"
+          },
+          {
+            "naziv": "Mahmut Ibrahimpašić Mašo",
+            "vrsta": "bista",
+            "id": "bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase"
+          },
+          {
+            "naziv": "Zdravko Čelar",
+            "vrsta": "bista",
+            "id": "bosanski-petrovac-bista-zdravka-celara"
+          }
+        ],
+        "dokaz": "Skulptura i biste stoje zajedno ispred zgrade opštine.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "bosanski-petrovac-partisan-cemetery": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "breg-pri-polzeli": {
+        "ishod": "susedi",
+        "susedi": [
+          "polzela-doprsni-kip-vere-slander"
+        ],
+        "dokaz": "Posebna mesta, do 84 m.",
+        "datum": "2026-12-31"
+      },
+      "brestovcina-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "breza": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bukovica-mala-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "butel-cemetery-graveyard-fallen-fighters": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Бисти на народни херои",
+            "vrsta": "biste",
+            "id": "skopje-butel-bisti-na-narodni-heroi"
+          }
+        ],
+        "dokaz": "Obelisk i aleja bista šest heroja; biste su u arhivi bez slike.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "buturovic-polje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "buzet": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Nada Dimić",
+            "vrsta": "bista",
+            "id": "buzet-bista-nade-dimic"
+          },
+          {
+            "naziv": "Vitomir Širola Pajo",
+            "vrsta": "bista",
+            "id": "buzet-bista-vitomira-sirole-paje"
+          },
+          {
+            "naziv": "Anton Raspor",
+            "vrsta": "bista",
+            "id": "buzet-bista-antona-raspora"
+          },
+          {
+            "naziv": "Avgust Vivoda Arsen",
+            "vrsta": "bista",
+            "id": "buzet-bista-avgusta-vivode-arsena"
+          },
+          {
+            "naziv": "Edo Nemarnik",
+            "vrsta": "bista",
+            "id": "buzet-bista-ede-nemarnika"
+          },
+          {
+            "naziv": "Josip Ivančić",
+            "vrsta": "bista",
+            "id": "buzet-bista-josipa-ivancica"
+          },
+          {
+            "naziv": "Šime Milanović",
+            "vrsta": "bista",
+            "id": "buzet-bista-sime-milanovica"
+          },
+          {
+            "naziv": "Vazmoslav Gržalja",
+            "vrsta": "bista",
+            "id": "buzet-bista-vazmoslava-grzalje"
+          },
+          {
+            "naziv": "Zorica Stipančić",
+            "vrsta": "bista",
+            "id": "buzet-bista-zorice-stipancic"
+          }
+        ],
+        "dokaz": "Svi stoje u spomen-parku.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "capljina-partisan-cemetery": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "cavic-hill": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "cavle-spomenik-nob": {
+        "ishod": "jedno-delo",
+        "dokaz": "Figura i stub su jedna kompozicija Vinka Matkovića.",
+        "datum": "2026-12-31"
+      },
+      "cazma-poziv-na-ustanak": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "cecava": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Živojin Preradović",
+            "vrsta": "bista",
+            "ceka": "slika"
+          },
+          {
+            "naziv": "Mira Jotanović",
+            "vrsta": "bista",
+            "ceka": "slika"
+          }
+        ],
+        "dokaz": "Opis: biste stoje pored spomenika ispred škole.",
+        "datum": "2026-12-31"
+      },
+      "cesca-vas-spominski-park-padlim-borcem": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "cestereg-spomenik-palim-borcima-i-zrtvama-fasistickog-terora": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Trivo Latinović",
+            "vrsta": "bista",
+            "id": "cestereg-bista-trive-latinovica"
+          }
+        ],
+        "dokaz": "Na slici biste vide se kose ploče spomenika.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "cetinje": {
+        "ishod": "susedi",
+        "susedi": [
+          "nat-l-museum-of-montenegro",
+          "cetinje-bista-jovana-tomasevica",
+          "cetinje-bista-marka-masanovica"
+        ],
+        "dokaz": "Posebna mesta, do 117 m.",
+        "datum": "2026-12-31"
+      },
+      "citluk-spomenik-palim-borcima": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Ljubiša Savić Maks, Ratko Pešić i Stojan Milojević",
+            "vrsta": "biste",
+            "ceka": "slika"
+          }
+        ],
+        "dokaz": "Opis: tri biste istog autora na zajedničkom postolju uz spomenik.",
+        "datum": "2026-12-31"
+      },
+      "crikvenica-titov-gaj": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "crkveni-bok-spomenik-palim-borcima-i-zrtvama": {
+        "ishod": "jedno-delo",
+        "dokaz": "Obelisk, ploče i figura Dušana Kačara stoje na istom postolju.",
+        "datum": "2026-12-31"
+      },
+      "crno-jezero-spomenik-crna-ruka-zrtvama-fasistickog": {
+        "ishod": "susedi",
+        "susedi": [
+          "crno-jezero-spomen-reljef-na-mjestu-strijeljanja-z"
+        ],
+        "dokaz": "Posebna mesta, do 77 m.",
+        "datum": "2026-12-31"
+      },
+      "curug-majka-i-dete": {
+        "ishod": "susedi",
+        "susedi": [
+          "curug-bista-radivoja-cirpanova"
+        ],
+        "dokaz": "Posebna mesta, do 91 m.",
+        "datum": "2026-12-31"
+      },
+      "daruvar": {
+        "ishod": "nejasno",
+        "dokaz": "Na slici je uz spomenik bista partizana sa titovkom; ime nije poznato.",
+        "datum": "2026-12-31"
+      },
+      "debeljaca-spomenik-nob": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Peter Nemet",
+            "vrsta": "bista",
+            "id": "debeljaca-bista-petera-nemeta"
+          }
+        ],
+        "dokaz": "Oba su u centralnom parku.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "delnice-spomenik-poginulim-borcima": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Ivan Lenac",
+            "vrsta": "bista",
+            "id": "delnice-bista-ivana-lenca"
+          },
+          {
+            "naziv": "Ivanka Trohar",
+            "vrsta": "bista",
+            "id": "delnice-bista-ivanke-trohar"
+          },
+          {
+            "naziv": "Milan Rustanbeg",
+            "vrsta": "bista",
+            "id": "delnice-bista-milana-rustanbega"
+          },
+          {
+            "naziv": "Nikola Rački Koljka",
+            "vrsta": "bista",
+            "id": "delnice-bista-nikole-rackog-koljke"
+          },
+          {
+            "naziv": "Slavko Klobučar",
+            "vrsta": "bista",
+            "id": "delnice-bista-slavka-klobucara"
+          },
+          {
+            "naziv": "Viktor Bubanj",
+            "vrsta": "bista",
+            "id": "delnice-bista-viktora-bubnja"
+          },
+          {
+            "naziv": "Zdenko Petranović",
+            "vrsta": "bista",
+            "id": "delnice-bista-zdenka-petranovica"
+          }
+        ],
+        "dokaz": "Park narodnih heroja, danas park kralja Tomislava.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "devca-spomenik-tatkova-zemunica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "divos-spomen-obelezje-rohalj-baze": {
+        "ishod": "jedno-delo",
+        "dokaz": "Jedno vredno delo; uz njega je samo groblje.",
+        "datum": "2026-12-31"
+      },
+      "djakovica-gjakova-partisan-necropolis-on": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "doboj": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Ismet Kapetanović",
+            "vrsta": "bista",
+            "id": "doboj-bista-ismeta-kapetanovica"
+          },
+          {
+            "naziv": "Josip Jovanović",
+            "vrsta": "bista",
+            "id": "doboj-bista-josipa-jovanovica"
+          },
+          {
+            "naziv": "Miloš Kupres",
+            "vrsta": "bista",
+            "id": "doboj-bista-milosa-kupresa"
+          },
+          {
+            "naziv": "Refik Bešlagić",
+            "vrsta": "bista",
+            "id": "doboj-bista-refika-beslagica"
+          },
+          {
+            "naziv": "Simo Lukić",
+            "vrsta": "bista",
+            "id": "doboj-bista-sime-lukica"
+          },
+          {
+            "naziv": "Todor Panić",
+            "vrsta": "bista",
+            "id": "doboj-bista-todora-panica"
+          },
+          {
+            "naziv": "Todor Vujasinović",
+            "vrsta": "bista",
+            "id": "doboj-bista-todora-vujasinovica"
+          }
+        ],
+        "dokaz": "Park narodnih heroja.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "doborovci-spomen-podrucje-na-brdu-monj": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "donja-kupcina-poginulim-borcima": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "donja-trnova-spomen-park-pesaljevica-gaj": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "donji-vrbljani-spomen-kompleks": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "dragocvet-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "dreznica-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Biste više ne stoje.",
+        "datum": "2026-12-31"
+      },
+      "dunave-spomen-grobnica-petorice-prvoboraca": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "gaj-spomen-kosturnica": {
+        "ishod": "susedi",
+        "susedi": [
+          "gaj-spomenik-misi-stojkovicu"
+        ],
+        "dokaz": "Posebna mesta, do 71 m.",
+        "datum": "2026-12-31"
+      },
+      "gornji-bucik-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "gornji-garevci-spomen-kompleks-partizanske-bolnice": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "gornji-stepos-spomenik-nob": {
+        "ishod": "susedi",
+        "susedi": [
+          "gornji-stepos-bista-radivoja-stojilovica"
+        ],
+        "dokaz": "Posebna mesta, do 66 m.",
+        "datum": "2026-12-31"
+      },
+      "gornji-vakuf": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "graberje-ivanicko-spomen-kosturnica-i-spomenik": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "gracanica": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Josip Broz Tito",
+            "vrsta": "bista",
+            "id": "gracanica-bista-josipa-broza-tita"
+          }
+        ],
+        "dokaz": "Centralni gradski park, 24 m.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "gracnica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Uz grob je samo dekoracija.",
+        "datum": "2026-12-31"
+      },
+      "gradac-nasicki": {
+        "ishod": "jedno-delo",
+        "dokaz": "Dva zida istog autora su jedna kompozicija.",
+        "datum": "2026-12-31"
+      },
+      "gradacac": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Hasan Kikić",
+            "vrsta": "bista",
+            "id": "gradacac-bista-hasana-kikica"
+          },
+          {
+            "naziv": "Josip Šiber",
+            "vrsta": "bista",
+            "id": "gradacac-bista-josipa-sibera"
+          },
+          {
+            "naziv": "Pero Bosić",
+            "vrsta": "bista",
+            "id": "gradacac-bista-pere-bosica"
+          }
+        ],
+        "dokaz": "Gradski park ispod tvrđave.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "gradec-mednarodni-spomenik-zrtvam-fasizma": {
+        "ishod": "jedno-delo",
+        "dokaz": "Stub i luk istog autora su jedna kompozicija.",
+        "datum": "2026-12-31"
+      },
+      "horvati-spomenik-poginulim-borcima": {
+        "ishod": "susedi",
+        "susedi": [
+          "zagreb-horvati-bista-stjepana-bencekovica"
+        ],
+        "dokaz": "Posebna mesta, do 28 m.",
+        "datum": "2026-12-31"
+      },
+      "hostages-museum-park": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Muzej je posebna ustanova pored parka sa grobištem.",
+        "datum": "2026-12-31"
+      },
+      "hrastnik-muzejska-zbirka-o-nob": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "husino-spomen-dom-husinske-bune": {
+        "ishod": "susedi",
+        "susedi": [
+          "husino-spomenik-husinskoj-buni"
+        ],
+        "dokaz": "Posebna mesta.",
+        "datum": "2026-12-31"
+      },
+      "idrija": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Aleš Bebler",
+            "vrsta": "bista",
+            "id": "idrija-bista-alesa-beblerja"
+          }
+        ],
+        "dokaz": "Mestni trg; položaj biste je južno od glavnog spomenika.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "ilinci-spomenik-palim-borcima-i-zrtvama-rata": {
+        "ishod": "susedi",
+        "susedi": [
+          "ilinci-bista-teodora-malesevica-dede"
+        ],
+        "dokaz": "Posebna mesta, do 41 m.",
+        "datum": "2026-12-31"
+      },
+      "ilirska-bistrica": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik tigrovcem in protifašistom",
+            "vrsta": "spomenik",
+            "id": "ilirska-bistrica-spomenik-tigrovcem"
+          }
+        ],
+        "dokaz": "Hrib svobode.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "ilirska-bistrica-spomenik-tretji-prekomorski-briga": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Biste već imaju svoju celinu, a mesto nema zajedničko ime.",
+        "datum": "2026-12-31"
+      },
+      "ilok-spomen-grobnica-boraca-crvene-armije": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "izola-spominski-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "U parku je jedna skulptura.",
+        "datum": "2026-12-31"
+      },
+      "jadovno": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "jajce": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Statua Moše Pijade",
+            "vrsta": "statua",
+            "id": "jajce-statua-mose-pijade"
+          },
+          {
+            "naziv": "Lokomotiva „Partizanka“",
+            "vrsta": "spomen-obelezje",
+            "id": "jajce-lokomotiva-partizanka"
+          },
+          {
+            "naziv": "Josip Broz Tito",
+            "vrsta": "bista",
+            "id": "jajce-bista-josipa-broza-tita"
+          }
+        ],
+        "dokaz": "Statua je ispred ulaza u muzej, bista u muzeju, a lokomotiva 29 m dalje.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "jakovlje-spomenik-palim-borcima-i-zrtvama": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik žrtvama fašizma „Kost i školjka“",
+            "vrsta": "spomenik",
+            "id": "jakovlje-skulptura-kost-i-skoljka"
+          }
+        ],
+        "dokaz": "Park u Ulici Adele Sixta, 20 m.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "jasenica": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomen-česma",
+            "vrsta": "spomen-cesma",
+            "id": "jasenica-spomen-cesma"
+          },
+          {
+            "naziv": "Biste narodnih heroja i boraca",
+            "vrsta": "biste",
+            "id": "jasenica-biste-narodnih-heroja"
+          }
+        ],
+        "dokaz": "Skulptura-česma i zgrada muzeja su dva dela; biste su uklonjene.",
+        "datum": "2026-12-31",
+        "izvori": [
+          "https://www.spomenikdatabase.org/jasenica"
+        ],
+        "podeljeno": "2026-12-31"
+      },
+      "jasikovo-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "javorovica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Stub i spomen-kapela sa imenima su jedno spomen-mesto.",
+        "datum": "2026-12-31"
+      },
+      "jelendol": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "jezero-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kakanj-spomenik-bratstvu-i-jedinstvu": {
+        "ishod": "susedi",
+        "susedi": [
+          "kakanj-spomenik-ivi-loli-ribaru"
+        ],
+        "dokaz": "Posebna mesta, do 31 m.",
+        "datum": "2026-12-31"
+      },
+      "kamnik": {
+        "ishod": "susedi",
+        "susedi": [
+          "kamnik-doprsni-kip-jakoba-molka-mohorja"
+        ],
+        "dokaz": "Posebna mesta, do 92 m.",
+        "datum": "2026-12-31"
+      },
+      "kastel-luksic-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kicevo-mus-western-macedonia": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Фрески за НОБ во Западна Македонија",
+            "vrsta": "freska",
+            "id": "kicevo-freski-za-nob-vo-zapadna-makedonija"
+          }
+        ],
+        "dokaz": "Freske su u muzeju.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "kikinda-victims-fascism": {
+        "ishod": "susedi",
+        "susedi": [
+          "kikinda-spomenik-internircima"
+        ],
+        "dokaz": "Posebna mesta, do 57 m.",
+        "datum": "2026-12-31"
+      },
+      "klajic-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Zid i bista vide se odjednom.",
+        "datum": "2026-12-31"
+      },
+      "klanjec-spomen-grobnica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Uz grob je jedna skulptura.",
+        "datum": "2026-12-31"
+      },
+      "knjazevac-bista-dobrivoja-radosavljevica": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Posebna mesta, do 89 m.",
+        "datum": "2026-12-31"
+      },
+      "kobilje-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Dve biste i ploča vide se odjednom.",
+        "datum": "2026-12-31"
+      },
+      "kocevje-seskov-dom": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kocevski-rog-partizanska-bolnisnica-pugled": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kolasin-spomenik-palim-borcima": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Janko Ćirović",
+            "vrsta": "bista",
+            "id": "kolasin-bista-janka-cirovica"
+          },
+          {
+            "naziv": "Milutin Lakićević",
+            "vrsta": "bista",
+            "id": "kolasin-bista-milutina-lakicevica"
+          },
+          {
+            "naziv": "Savo Drljević",
+            "vrsta": "bista",
+            "id": "kolasin-bista-sava-drljevica"
+          },
+          {
+            "naziv": "Spasoje Dragović",
+            "vrsta": "bista",
+            "id": "kolasin-bista-spasoja-dragovica"
+          },
+          {
+            "naziv": "Veljko Vlahović",
+            "vrsta": "bista",
+            "id": "kolasin-bista-veljka-vlahovica"
+          },
+          {
+            "naziv": "Vukman Kruščić",
+            "vrsta": "bista",
+            "id": "kolasin-bista-vukmana-kruscica"
+          }
+        ],
+        "dokaz": "Spomenik Database: spomenik stoji u centralnom parku, okružen bistama heroja.",
+        "datum": "2026-12-31",
+        "susedi": [
+          "kolasin"
+        ],
+        "podeljeno": "2026-12-31"
+      },
+      "komarna-vas": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "komletinci": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "konec": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Biste već imaju svoju celinu, a mesto nema zajedničko ime.",
+        "datum": "2026-12-31"
+      },
+      "konjic": {
+        "ishod": "jedno-delo",
+        "dokaz": "Mozaik je deo jedinog spomenika.",
+        "datum": "2026-12-31"
+      },
+      "konsko-memorijalen-muzej": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kostanjevica-na-krki-grobisce-borcev-talcev-in-zrt": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kostrena-zuknica-spomenik-palim-sportasima": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "kotor": {
+        "ishod": "susedi",
+        "susedi": [
+          "kotor-bista-masa-brguljana"
+        ],
+        "dokaz": "Posebna mesta, do 51 m.",
+        "datum": "2026-12-31"
+      },
+      "kovacica": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Posebna mesta, do 108 m.",
+        "datum": "2026-12-31"
+      },
+      "kozana-spomenik-nob-na-gmajni": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "kozbana-spominski-park-nob": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kozuhe-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kraljeva-sutjeska": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kraljevo-aleja-nosilaca-spomenice-1941": {
+        "ishod": "jedno-delo",
+        "dokaz": "Medaljon je deo ulaza u aleju.",
+        "datum": "2026-12-31"
+      },
+      "kriva-planaka": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Вера Јоциќ",
+            "vrsta": "bista",
+            "id": "kriva-palanka-spomenik-vera-jocik"
+          }
+        ],
+        "dokaz": "Oba stoje ispred zgrade opštine.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "krusevo-partizanski-grobovi": {
+        "ishod": "susedi",
+        "susedi": [
+          "krusevo-makedonium"
+        ],
+        "dokaz": "Posebna mesta.",
+        "datum": "2026-12-31"
+      },
+      "krusevo-zgrada-na-muzejot-na-nov": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Мурал во Музејот на НОВ",
+            "vrsta": "freska",
+            "id": "krusevo-mural-vo-muzejot-na-nov"
+          }
+        ],
+        "dokaz": "Veliki mural je u muzeju.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "kucevo-spomenik-palim-1941-1945": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "kucevo-spomenik-veljku-dugosevicu": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Slobodan Jović",
+            "vrsta": "bista",
+            "id": "kucevo-bista-slobodana-jovica"
+          },
+          {
+            "naziv": "Veljko Dugošević",
+            "vrsta": "bista",
+            "id": "kucevo-bista-veljka-dugosevica"
+          }
+        ],
+        "dokaz": "Ispred Centra za kulturu.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "kumane": {
+        "ishod": "susedi",
+        "susedi": [
+          "kumane-bista-ljubice-odadzic"
+        ],
+        "dokaz": "Posebna mesta, do 71 m.",
+        "datum": "2026-12-31"
+      },
+      "kumanovo-kuca-muzej-na-hristijan-todorovski-karpos": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "kumanovo-revolution": {
+        "ishod": "jedno-delo",
+        "dokaz": "Figura i tri reljefna zida su jedna kompozicija.",
+        "datum": "2026-12-31"
+      },
+      "lepoglava": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "leskovac-spomenik-kosti-stamenkovicu": {
+        "ishod": "celina",
+        "mesto": "Gradski park",
+        "delovi": [
+          {
+            "naziv": "Spomenik pionirima",
+            "vrsta": "statua",
+            "id": "leskovac-spomenik-pionirima"
+          },
+          {
+            "naziv": "Stojan Ljubić",
+            "vrsta": "bista",
+            "id": "leskovac-bista-stojana-ljubica"
+          }
+        ],
+        "dokaz": "Statua, bista i spomenik pionirima u Gradskom parku, do 30 m.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "lezimir": {
+        "ishod": "jedno-delo",
+        "dokaz": "Zid sa imenima i skulptura su jedan spomenik.",
+        "datum": "2026-12-31"
+      },
+      "lijeva-rijeka-bista-scepana-djukica": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Posebna mesta, do 90 m.",
+        "datum": "2026-12-31"
+      },
+      "lipljan-lipjani": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "lisovic-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "livno": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "ljubija-spomenik-rudarima-poginulim-u-nob-i-20-god": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Drago Lukić",
+            "vrsta": "bista",
+            "id": "ljubija-bista-drage-lukica"
+          },
+          {
+            "naziv": "Ivica Antunović",
+            "vrsta": "bista",
+            "id": "ljubija-bista-ivice-antunovica"
+          },
+          {
+            "naziv": "Tone Perić",
+            "vrsta": "bista",
+            "id": "ljubija-bista-toneta-perica"
+          }
+        ],
+        "dokaz": "Biste stoje uz spomenik.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "ljubljana": {
+        "ishod": "susedi",
+        "susedi": [
+          "ljubljana-spomenik-edvardu-kardelju"
+        ],
+        "dokaz": "Posebna mesta, do 79 m.",
+        "datum": "2026-12-31"
+      },
+      "ljubljana-sentvid": {
+        "ishod": "jedno-delo",
+        "dokaz": "Obelisk i Pobeda su jedan spomenik iz 1949.",
+        "datum": "2026-12-31"
+      },
+      "ljubljana-spodnja-siska": {
+        "ishod": "susedi",
+        "susedi": [
+          "ljubljana-spomenik-padlim-gojencem-uciteljskega-dom"
+        ],
+        "dokaz": "Posebna mesta, do 2 m.",
+        "datum": "2026-12-31"
+      },
+      "ljubljana-spomenik-demonstracijam-na-kongresnem-tr": {
+        "ishod": "susedi",
+        "susedi": [
+          "ljubljana-spomenik-francu-rozmanu-stanetu"
+        ],
+        "dokaz": "Posebna mesta, do 57 m.",
+        "datum": "2026-12-31"
+      },
+      "ljubljana-spomenik-padlim-v-nob-na-dolenjski-cesti": {
+        "ishod": "susedi",
+        "susedi": [
+          "ljubljana-doprsni-kip-oskarja-kovacica"
+        ],
+        "dokaz": "Posebna mesta, do 58 m.",
+        "datum": "2026-12-31"
+      },
+      "ljubljana-spomenik-uporu-proti-okupatorju": {
+        "ishod": "susedi",
+        "susedi": [
+          "ljubljana-spomenik-v-nob-padlim-zeleznicarjem-v-si"
+        ],
+        "dokaz": "Posebna mesta, do 62 m.",
+        "datum": "2026-12-31"
+      },
+      "locica-pri-vranskem": {
+        "ishod": "susedi",
+        "susedi": [
+          "vransko-bista-ivana-farcnika"
+        ],
+        "dokaz": "Posebna mesta, do 41 m.",
+        "datum": "2026-12-31"
+      },
+      "lok-spomenik-nob": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "lovnica-monastery": {
+        "ishod": "jedno-delo",
+        "dokaz": "Muzej više ne radi; ostalo je groblje sa jednim spomenikom.",
+        "datum": "2026-12-31"
+      },
+      "loznica": {
+        "ishod": "susedi",
+        "susedi": [
+          "loznica-bista-georgija-jaksica"
+        ],
+        "dokaz": "Posebna mesta, do 70 m.",
+        "datum": "2026-12-31"
+      },
+      "ludbreg-kosturnica-kalnickog-odreda": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "luzani-bosanski-spomen-park-zrtvama-ustaskog-terora": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "mackatica-spomen-kompleks": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Bora Stamenković Leka",
+            "vrsta": "bista",
+            "id": "mackatica-bista-bore-stamenkovica-leke"
+          }
+        ],
+        "dokaz": "Opis i izvor kompleksa navode obe biste.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "macvanska-mitrovica-spomen-groblje-zrtava-terora-u": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "makarska": {
+        "ishod": "susedi",
+        "susedi": [
+          "makarska-muzej-revolucije"
+        ],
+        "dokaz": "Posebna mesta, do 95 m.",
+        "datum": "2026-12-31"
+      },
+      "makarska-vila-irena-party-school-museum": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "mali-kupci-spomen-kompleks": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "mamula-island-prison": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "maribor-spomenik-milosu-zidansku": {
+        "ishod": "susedi",
+        "susedi": [
+          "maribor-bista-slave-klavore",
+          "maribor-relief-pohorski-partizani"
+        ],
+        "dokaz": "Posebna mesta, do 161 m.",
+        "datum": "2026-12-31"
+      },
+      "martinci-spomenik-nob": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Posebna mesta, do 73 m.",
+        "datum": "2026-12-31"
+      },
+      "masurica-spomen-park-u-masurici": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "mauthausen-jugoslovenski-spomenik": {
+        "ishod": "susedi",
+        "susedi": [
+          "mauthausen-slovenski-spomenik"
+        ],
+        "dokaz": "Dva samostalna spomenika u spomen-parku logora, 60 m jedan od drugog (OSM).",
+        "izvori": [
+          "https://partizanstvo.si/sl/podrobno/partizanskispomenik/6359/"
+        ],
+        "datum": "2026-12-31"
+      },
+      "mavrovo-dam": {
+        "ishod": "susedi",
+        "susedi": [
+          "mavrovi-anovi-bista-na-cede-filipovski-dame",
+          "mavrovi-anovi-bista-na-zlate-malakovski"
+        ],
+        "dokaz": "Posebna mesta, do 111 m.",
+        "datum": "2026-12-31"
+      },
+      "medjuvodje-uremovac-spomenik-kluzu-i-cajavecu": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Dragoje Miljatović – Švarc",
+            "vrsta": "bista",
+            "id": "medjuvodje-bista-dragoja-miljatovica-svarca"
+          },
+          {
+            "naziv": "Mile Mećava",
+            "vrsta": "bista",
+            "id": "medjuvodje-bista-mileta-mecave"
+          },
+          {
+            "naziv": "Miloš Šiljegović",
+            "vrsta": "bista",
+            "id": "medjuvodje-bista-milosa-siljegovica"
+          },
+          {
+            "naziv": "Mirko Pekić",
+            "vrsta": "bista",
+            "id": "medjuvodje-bista-mirka-pekica"
+          }
+        ],
+        "dokaz": "Biste i spomenik na Uremovcu.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "melenci-fallen-fighters": {
+        "ishod": "susedi",
+        "susedi": [
+          "melenci-bista-bore-mikina"
+        ],
+        "dokaz": "Posebna mesta, do 74 m.",
+        "datum": "2026-12-31"
+      },
+      "military-history-museum": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "milutovac-spomenik-palim-borcima": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Radomir Dodić",
+            "vrsta": "bista",
+            "id": "milutovac-bista-radomira-dodica"
+          }
+        ],
+        "dokaz": "Spomenik i bista ispred škole, 12 m, ista borova šuma na slikama.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "mokra-gora-spomenik-palim-za-slobodu": {
+        "ishod": "susedi",
+        "susedi": [
+          "mokra-gora-bista-save-kerkovica"
+        ],
+        "dokaz": "Posebna mesta, do 97 m.",
+        "datum": "2026-12-31"
+      },
+      "mokrin-spomenik-palim-1941-1945": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik Radi Trniću",
+            "vrsta": "statua",
+            "id": "mokrin-spomenik-radi-trnicu"
+          },
+          {
+            "naziv": "Spomen-ploča NOB",
+            "vrsta": "spomen-ploca",
+            "id": "mokrin-spomen-ploca-nob"
+          }
+        ],
+        "dokaz": "Spomenik, statua i ploča kod zadružnog doma, do 18 m.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "molat-memorijalna-cjelina-bivseg-logora": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "mostar-partisan-cemetery": {
+        "ishod": "jedno-delo",
+        "dokaz": "Biste su uklonjene; ostala je jedna kompozicija.",
+        "datum": "2026-12-31"
+      },
+      "mozirje-grobisce-neznanih-borcev": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "mrkonjic-grad-muzej-prvog-zasjedanja-zavnobih-a": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "musem-of-old-herzegovina": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik Fočanskoj omladinskoj četi",
+            "vrsta": "statua",
+            "id": "foca"
+          }
+        ],
+        "dokaz": "Spomenik stoji ispred muzeja.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "museum-of-july-4th": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Poziv na ustanak",
+            "vrsta": "statua",
+            "id": "beograd-poziv-na-ustanak"
+          }
+        ],
+        "dokaz": "Skulptura stoji ispred kuće muzeja i posvećena je istoj odluci o ustanku.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "museum-of-kozara": {
+        "ishod": "susedi",
+        "susedi": [
+          "prijedor-mladen-stojanovic"
+        ],
+        "dokaz": "Posebna mesta, do 65 m.",
+        "datum": "2026-12-31"
+      },
+      "museum-of-the-revolution": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "museum-to-1st-prolet-brigade": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Filip Kljajić Fića",
+            "vrsta": "bista",
+            "id": "rudo-bista-filipa-kljajica-fice"
+          },
+          {
+            "naziv": "Josip Broz Tito",
+            "vrsta": "bista",
+            "id": "rudo-bista-josipa-broza-tita"
+          }
+        ],
+        "dokaz": "Biste su u postavci muzeja (snimci iz 2025).",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "naseobina-lisnja-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "nat-l-museum-of-contemp-hist": {
+        "ishod": "susedi",
+        "susedi": [
+          "ljubljana-tivoli-spomenik-pionirjem"
+        ],
+        "dokaz": "Posebna mesta, do 51 m.",
+        "datum": "2026-12-31"
+      },
+      "national-liberation-museum": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "negotin-spomenik-palim-skojevcima": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Posebna mesta, do 77 m.",
+        "datum": "2026-12-31"
+      },
+      "nova-gorica-kip-partizana": {
+        "ishod": "susedi",
+        "susedi": [
+          "nova-gorica-spomenik-diverzantom",
+          "nova-gorica-spomenik-francetu-bevku",
+          "nova-gorica-bebler",
+          "nova-gorica-bista-borisa-kidrica",
+          "nova-gorica-bista-jozeta-vilfana",
+          "nova-gorica-bista-rada-simonitija"
+        ],
+        "dokaz": "Posebna mesta, do 184 m.",
+        "datum": "2026-12-31"
+      },
+      "nova-gorica-spomenik-sergeju-maseri": {
+        "ishod": "susedi",
+        "susedi": [
+          "nova-gorica-relief-antona-veluscka-matevza",
+          "pristava-srebrnic"
+        ],
+        "dokaz": "Posebna mesta, do 165 m.",
+        "datum": "2026-12-31"
+      },
+      "nova-vas": {
+        "ishod": "susedi",
+        "susedi": [
+          "nova-vas-ivan-campa"
+        ],
+        "dokaz": "Posebna mesta, do 66 m.",
+        "datum": "2026-12-31"
+      },
+      "nova-vas-brtonigla-spomen-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "novi-becej": {
+        "ishod": "susedi",
+        "susedi": [
+          "novi-becej-spomenik-palim-borcima-nob"
+        ],
+        "dokaz": "Posebna mesta, do 34 m.",
+        "datum": "2026-12-31"
+      },
+      "novi-becej-partizansko-spomen-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "novi-sad-muzej-vojvodine-dunavska-37": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "novi-sad-spomen-grobnica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "novi-travnik": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "obrenovac": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Bora Marković",
+            "vrsta": "bista",
+            "id": "obrenovac-bista-bore-markovica"
+          },
+          {
+            "naziv": "Mile Manić",
+            "vrsta": "bista",
+            "id": "obrenovac-bista-mila-manica"
+          },
+          {
+            "naziv": "Milorad Petrović",
+            "vrsta": "bista",
+            "id": "obrenovac-bista-milorada-petrovica"
+          },
+          {
+            "naziv": "Milosav Jovanović Pulajac",
+            "vrsta": "bista",
+            "id": "obrenovac-bista-milosava-jovanovica-pulajca"
+          },
+          {
+            "naziv": "Vlada Aksentijević",
+            "vrsta": "bista",
+            "id": "obrenovac-bista-vlade-aksentijevica"
+          }
+        ],
+        "dokaz": "Gradski park, do 48 m od kosturnice.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "opovo-spomenik-palim-1941-1945": {
+        "ishod": "susedi",
+        "susedi": [
+          "opovo-spomenik-radovanu-cosicu"
+        ],
+        "dokaz": "U istom parku je samo česma, a statua je 110 m dalje, kod škole.",
+        "datum": "2026-12-31"
+      },
+      "osecina-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "osmaci": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Susedni spomenici su na drugom mestu.",
+        "datum": "2026-12-31"
+      },
+      "otocac-muzej-gacke": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "pale-spomen-kosturnica-boraca-s-pala-i-okoline-sa": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Mihajlo Čvoro",
+            "vrsta": "bista",
+            "id": "pale-bista-mihajla-cvore"
+          },
+          {
+            "naziv": "Milan Simović",
+            "vrsta": "bista",
+            "id": "pale-bista-milana-simovica"
+          },
+          {
+            "naziv": "Mitar Minić",
+            "vrsta": "bista",
+            "id": "pale-bista-mitra-minica"
+          }
+        ],
+        "dokaz": "Centralni park, do 13 m od kosturnice.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "paracin": {
+        "ishod": "susedi",
+        "susedi": [
+          "paracin-skulptura"
+        ],
+        "dokaz": "Posebna mesta, do 49 m.",
+        "datum": "2026-12-31"
+      },
+      "partizansko-groblje-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "pazin-spomenik-smrt-fasizmu-sloboda-narodu": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Giuseppe Budicin Pino",
+            "vrsta": "bista",
+            "id": "pazin-bista-giuseppea-budicina-pina"
+          },
+          {
+            "naziv": "Joakim Rakovac",
+            "vrsta": "bista",
+            "id": "pazin-bista-joakima-rakovca"
+          },
+          {
+            "naziv": "Jože Šuran",
+            "vrsta": "bista",
+            "id": "pazin-bista-joze-surana"
+          },
+          {
+            "naziv": "Olga Ban",
+            "vrsta": "bista",
+            "id": "pazin-bista-olge-ban"
+          },
+          {
+            "naziv": "Otokar Keršovani",
+            "vrsta": "bista",
+            "id": "pazin-bista-otokara-kersovanija"
+          },
+          {
+            "naziv": "Savo Vukelić",
+            "vrsta": "bista",
+            "id": "pazin-bista-save-vukelica"
+          },
+          {
+            "naziv": "Vjekoslav Ivančić-Didi",
+            "vrsta": "bista",
+            "id": "pazin-bista-vjekoslava-ivancica-didija"
+          }
+        ],
+        "dokaz": "Park istarskih velikana.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "pecigrad": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "persmanov-muzej": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "petanjci-siftarjev-memorialni-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "petrovac-na-moru": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "petrovce-spomenik-zrtvam-nob": {
+        "ishod": "susedi",
+        "susedi": [
+          "petrovce-doprsni-kip-miroslava-sirce-bena"
+        ],
+        "dokaz": "Posebna mesta, do 54 m.",
+        "datum": "2026-12-31"
+      },
+      "petrovo": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "plahovici-kompleks-titova-pecina": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "plane-spomenik-palim-borcima-nor-a": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "ploce": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "podgora-muzej-prvog-mornarickog-odreda": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Milan Kurtić",
+            "vrsta": "bista",
+            "id": "podgora-bista-milana-kurtica"
+          },
+          {
+            "naziv": "Mozaik Prvog mornaričkog odreda",
+            "vrsta": "freska",
+            "id": "podgora-mozaik-prvog-mornarickog-odreda"
+          }
+        ],
+        "dokaz": "U zgradi nekadašnjeg muzeja ostali su mozaik i bista.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "podi-spomen-kompleks": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "podkraj": {
+        "ishod": "susedi",
+        "susedi": [
+          "hrastnik-lidija-sentjurc"
+        ],
+        "dokaz": "Posebna mesta, do 32 m.",
+        "datum": "2026-12-31"
+      },
+      "podoska-spomen-kompleks-komanda-baljske-cete": {
+        "ishod": "jedno-delo",
+        "dokaz": "Stubovi i reljefi su jedna kompozicija.",
+        "datum": "2026-12-31"
+      },
+      "podsentjur": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Biste već imaju svoju celinu, a mesto nema zajedničko ime.",
+        "datum": "2026-12-31"
+      },
+      "podsmreka-partizanska-javka-tv-2": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "pohorje-battalion-museum": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "pokrvenik-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Ploča i bista su jedna mala celina, bez slike.",
+        "datum": "2026-12-31"
+      },
+      "poljna-spomenik-palim-borcima-i-zrtvama-fasisticko": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Branka Brkić",
+            "vrsta": "bista",
+            "id": "poljna-bista-branka-brkica"
+          },
+          {
+            "naziv": "Dušan Stanojević",
+            "vrsta": "bista",
+            "id": "poljna-bista-dusana-stanojevica"
+          },
+          {
+            "naziv": "Petar Đorić",
+            "vrsta": "bista",
+            "id": "poljna-bista-petra-djorica"
+          },
+          {
+            "naziv": "Radiša Stanojević Mića",
+            "vrsta": "bista",
+            "id": "poljna-bista-radise-stanojevica"
+          }
+        ],
+        "dokaz": "Biste su uz stazu ka spomeniku.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "popina": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "presevo-spomen-kosturnica": {
+        "ishod": "susedi",
+        "susedi": [
+          "presevo-bista-abdule-krasnice",
+          "presevo-bista-dusana-ilica-tojage"
+        ],
+        "dokaz": "Posebna mesta, do 52 m.",
+        "datum": "2026-12-31"
+      },
+      "prhovo-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "prijedor-partisan-cemetery": {
+        "ishod": "jedno-delo",
+        "dokaz": "Zid i figura su jedan spomenik.",
+        "datum": "2026-12-31"
+      },
+      "prilep-muzej-11-oktomvri": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Фреска „11 Октомври“",
+            "vrsta": "freska",
+            "id": "prilep-freska-11-oktomvri"
+          }
+        ],
+        "dokaz": "Freska je u muzeju.",
+        "datum": "2026-12-31",
+        "susedi": [
+          "prilep-freska-narodnoosloboditelna-vojska"
+        ],
+        "podeljeno": "2026-12-31"
+      },
+      "prilep-spomenik-na-metodija-andonov-cento": {
+        "ishod": "susedi",
+        "susedi": [
+          "prilep-spomenik-na-metodija-satorov-sarlo",
+          "prilep-bista-na-mice-kozaroski-jandre",
+          "prilep-bista-na-trajko-boskoski-tarcan"
+        ],
+        "dokaz": "Posebna mesta, do 72 m.",
+        "datum": "2026-12-31"
+      },
+      "prnjavor-2": {
+        "ishod": "susedi",
+        "susedi": [
+          "prnjavor-bista-nebojse-jerkovica"
+        ],
+        "dokaz": "Posebna mesta, do 38 m.",
+        "datum": "2026-12-31"
+      },
+      "probistip": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "prohor-pcinjski-memorijalni-muzej-asnom": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "prvic-sepurine-spomenik-palim-borcima-i-zrtvama-fa": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Frane Kursar",
+            "vrsta": "bista",
+            "id": "prvic-sepurine-bista-frane-kursara"
+          },
+          {
+            "naziv": "Spomenik minerima",
+            "vrsta": "spomen-obelezje",
+            "id": "prvic-sepurine-spomenik-minerima"
+          }
+        ],
+        "dokaz": "Bista i obeležje minerima su do 12 m od spomenika.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "przdevo-przdevski-laki-spomenik-na-nob": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "puhovo-spomenik-palim-borcima-i-zrtvama-fasisticko": {
+        "ishod": "jedno-delo",
+        "dokaz": "Dva mala obeležja vide se odjednom.",
+        "datum": "2026-12-31"
+      },
+      "pula-biste-narodnih-heroja": {
+        "ishod": "celina",
+        "mesto": "Titov park",
+        "delovi": [
+          {
+            "naziv": "Borcima NOB i žrtvama fašizma",
+            "vrsta": "statua",
+            "id": "pula-istrian-uprising"
+          }
+        ],
+        "dokaz": "Spomenik i biste stoje u Titovom parku.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "pula-povijesni-i-pomorski-muzej-istre": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "raca-spomenik": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Bogosav Marković",
+            "vrsta": "bista",
+            "id": "raca-bista-bogosava-markovica"
+          },
+          {
+            "naziv": "Dragan Mauzer – Slobodan",
+            "vrsta": "bista",
+            "id": "raca-bista-dragana-mauzera"
+          },
+          {
+            "naziv": "Nikola Nastasović Rade",
+            "vrsta": "bista",
+            "id": "raca-bista-nikole-nastasovica-radeta"
+          }
+        ],
+        "dokaz": "Biste stoje kod spomenika u centru.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "radaslije-partizansko-groblje-sa-120-palih-boraca": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "radlje-ob-dravi": {
+        "ishod": "jedno-delo",
+        "dokaz": "Spomenik i kuća sa reljefima vide se odjednom.",
+        "datum": "2026-12-31"
+      },
+      "radovljica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "radovna": {
+        "ishod": "jedno-delo",
+        "dokaz": "Ruševina je mesto događaja, a ne posebno delo.",
+        "datum": "2026-12-31"
+      },
+      "rajac-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "rajhenburg-castle": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Susedni spomenici su na drugom mestu.",
+        "datum": "2026-12-31"
+      },
+      "rajkovac-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "rakov-potok": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "rakovac": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "razljevo-spomenik-ustanku": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "red-cross-camp-museum": {
+        "ishod": "susedi",
+        "susedi": [
+          "nis-spomenik-sovjetskim-vojnicima-stradalim-u-nisk"
+        ],
+        "dokaz": "Druga tema od logora.",
+        "datum": "2026-12-31"
+      },
+      "ribnica-hrovaca-grobisce-padlih-borcev-nov": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "rijeka-brod-muzej-galeb": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "rijeka-kozala-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "rijeka-trsat-palim-borcima-nor-a": {
+        "ishod": "susedi",
+        "susedi": [
+          "rijeka-viktor-bubanj"
+        ],
+        "dokaz": "Posebna mesta, do 84 m.",
+        "datum": "2026-12-31"
+      },
+      "risan": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Nikola Đurković",
+            "vrsta": "bista",
+            "id": "risan-bista-nikole-djurkovica-i-save-ilica"
+          }
+        ],
+        "dokaz": "Gradski park, ne spomen-park: na 10 Knökijevih snimaka (2025) i u galeriji mesta Park Risan na Google mapama od obeležja su samo spomenik i bista. Brojevi u opisu su prebrojana imena: 23 pod „Borci Risna“ i 57 pod „Žrtve fašizma“. https://www.flickr.com/photos/91998646@N00/54761390528/ https://www.flickr.com/photos/91998646@N00/54761390583/",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "ronchi-dei-legionari-grobnica-partizanov": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "rotimlja-spomenik-zrtvama-fasistickog-terora": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "rovinj": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Biste već imaju svoju celinu, a mesto nema zajedničko ime.",
+        "datum": "2026-12-31"
+      },
+      "ruca": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Ivan Mladen",
+            "vrsta": "bista",
+            "id": "ruca-bista-ivana-mladena"
+          }
+        ],
+        "dokaz": "Bista se vidi na slici spomenika.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "rudo": {
+        "ishod": "susedi",
+        "susedi": [
+          "museum-to-1st-prolet-brigade"
+        ],
+        "dokaz": "Spomenik je na trgu ispred muzeja; dve biste su u muzeju i pripadaju njemu, ne spomeniku (korisnik).",
+        "datum": "2026-12-31"
+      },
+      "rusevo-spomenik-s-grobnicom-boraca-xii-divizije-vi": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sabac": {
+        "ishod": "susedi",
+        "susedi": [
+          "sabac-bista-dragana-srnica",
+          "sabac-bista-vere-blagojevic"
+        ],
+        "dokaz": "Posebna mesta, do 109 m.",
+        "datum": "2026-12-31"
+      },
+      "sabac-cemetery": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sapci-spomenik-palim-borcima-i-civilnim-zrtvama": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "sarajevo-grbavica-statua-boska-buhe": {
+        "ishod": "susedi",
+        "susedi": [
+          "sarajevo-grbavica-mala-partizanka"
+        ],
+        "dokaz": "Skulpture su 2026. sklonjene iz parka, pa mesto danas nije celina.",
+        "datum": "2026-12-31"
+      },
+      "sarajevo-pofalici-spomenik-zeljeznicarima-koji-su": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Vaso Miskin Crni",
+            "vrsta": "bista",
+            "id": "sarajevo-pofalici-bista-vase-miskina-crnog-2"
+          },
+          {
+            "naziv": "Branko Milutinović Obren",
+            "vrsta": "bista",
+            "id": "sarajevo-pofalici-bista-branka-milutinovica-obrena"
+          },
+          {
+            "naziv": "Jusuf Džonlić",
+            "vrsta": "bista",
+            "id": "sarajevo-pofalici-bista-jusufa-dzonlica"
+          },
+          {
+            "naziv": "Mustafa Dovadžija",
+            "vrsta": "bista",
+            "id": "sarajevo-pofalici-bista-mustafe-dovadzije"
+          },
+          {
+            "naziv": "Spasoje Mičić",
+            "vrsta": "bista",
+            "id": "sarajevo-pofalici-bista-spasoja-micica"
+          }
+        ],
+        "dokaz": "Spomen-park u Kolodvorskoj ulici.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "sarengrad": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sarvar-spomen-groblje-interniraca": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sele-partizanka-z-ranjencem": {
+        "ishod": "susedi",
+        "susedi": [
+          "sele-spomenik-selskim-zrtvam"
+        ],
+        "dokaz": "Posebna mesta, do 39 m.",
+        "datum": "2026-12-31"
+      },
+      "selisci-spomenik-neznanim-borcem": {
+        "ishod": "susedi",
+        "susedi": [
+          "selisci-spomenik-vebericevi-materi"
+        ],
+        "dokaz": "Posebna mesta, do 92 m.",
+        "datum": "2026-12-31"
+      },
+      "sempeter-pri-gorici-grobisce-nob-na-pokopaliscu": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sentjanz-na-dolenjskem-spomenik-milanu-majcnu-in-j": {
+        "ishod": "susedi",
+        "susedi": [
+          "sentjanz-na-dolenjskem-relief-izgnanci"
+        ],
+        "dokaz": "Posebna mesta, do 100 m.",
+        "datum": "2026-12-31"
+      },
+      "sesvetski-kraljevec-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sevojno-spomenik-borcima-revolucije": {
+        "ishod": "susedi",
+        "susedi": [
+          "sevojno-bista-alekse-dejovica"
+        ],
+        "dokaz": "Posebna mesta, do 72 m.",
+        "datum": "2026-12-31"
+      },
+      "sibenik-spomen-groblje-kvanj": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Sjedeća žena",
+            "vrsta": "statua",
+            "slika": "sadašnja slika groblja"
+          },
+          {
+            "naziv": "Kripta sa reljefnim vratima",
+            "vrsta": "reljef",
+            "ceka": "slika"
+          }
+        ],
+        "dokaz": "Kripta sa reljefnim vratima i skulptura na platou su dva dela.",
+        "datum": "2026-12-31",
+        "izvori": [
+          "https://sh.wikipedia.org/wiki/Ante_Despot"
+        ]
+      },
+      "sibinj-spomen-grob-i-spomenik-terezi-magdic": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sisak-djecje-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sitnesi-mali-partizansko-groblje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "sjenica": {
+        "ishod": "susedi",
+        "susedi": [
+          "sjenica-bista-jezdimira-lovica"
+        ],
+        "dokaz": "Posebna mesta, do 18 m.",
+        "datum": "2026-12-31"
+      },
+      "skopje-memorijalen-muzej-na-pk-kpj": {
+        "ishod": "susedi",
+        "susedi": [
+          "skopje-bista-na-cvetan-dimov"
+        ],
+        "dokaz": "Posebna mesta.",
+        "datum": "2026-12-31"
+      },
+      "skopje-women-fighters": {
+        "ishod": "celina",
+        "mesto": "Парк „Жена борец“",
+        "delovi": [
+          {
+            "naziv": "Споменик на Президиумот на АСНОМ",
+            "vrsta": "statua",
+            "id": "skopje-spomenik-prezidiumot-asnom"
+          },
+          {
+            "naziv": "Споменик на Невена Георгиева – Дуња",
+            "vrsta": "spomenik",
+            "id": "skopje-spomenik-na-nevena-georgieva-dunja"
+          }
+        ],
+        "dokaz": "Sva tri spomenika su u parku nazvanom po partizankama.",
+        "datum": "2026-12-31",
+        "susedi": [
+          "skopje-zrtvite-na-fasizmot"
+        ],
+        "podeljeno": "2026-12-31"
+      },
+      "slobodna-vlast-spomenik-palim-borcima": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "slovenj-gradec-muzej": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "solin-voljak-prvom-solinskom-partizanskom-odredu": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "sopot-spomenik-nika": {
+        "ishod": "susedi",
+        "susedi": [
+          "sopot-bista-ljubivoja-gajica",
+          "sopot-bista-milosava-vlajica",
+          "sopot-bista-rade-jovanovica"
+        ],
+        "dokaz": "Posebna mesta, do 91 m.",
+        "datum": "2026-12-31"
+      },
+      "sostanj-spomenik-karlu-destovniku-kajuhu": {
+        "ishod": "susedi",
+        "susedi": [
+          "sostanj-doprsni-kip-jozeta-lampreta"
+        ],
+        "dokaz": "Posebna mesta, do 70 m.",
+        "datum": "2026-12-31"
+      },
+      "sovljak-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "split-spomen-park-lovinac": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "spodnje-skofije": {
+        "ishod": "susedi",
+        "susedi": [
+          "spodnje-skofije-doprsni-kip-oskarja-kovacica"
+        ],
+        "dokaz": "Posebna mesta, do 64 m.",
+        "datum": "2026-12-31"
+      },
+      "srebrenik": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Ivan Marković Irac",
+            "vrsta": "bista",
+            "id": "srebrenik-bista-ivana-markovica-irca"
+          },
+          {
+            "naziv": "Josip Broz Tito",
+            "vrsta": "bista",
+            "id": "srebrenik-bista-josipa-broza-tita"
+          }
+        ],
+        "dokaz": "Biste su uz spomen-kosturnicu.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "sremska-mitrovitca": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "srpenica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Uz figuru su samo topovi.",
+        "datum": "2026-12-31"
+      },
+      "srpska-crnja-spomen-park-u-ataru-naselja": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "stip-partisan-s-necropolis": {
+        "ishod": "susedi",
+        "susedi": [
+          "stip-rodna-kukja-na-vanco-prke"
+        ],
+        "dokaz": "Posebna mesta, do 82 m.",
+        "datum": "2026-12-31"
+      },
+      "stojakovo-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Tri biste su na jednom postolju.",
+        "datum": "2026-12-31"
+      },
+      "strpci-spomenik-palim-borcima-i-zrtvama-fasisticko": {
+        "ishod": "susedi",
+        "susedi": [
+          "strpci-reljef-nob"
+        ],
+        "dokaz": "Posebna mesta, do 68 m.",
+        "datum": "2026-12-31"
+      },
+      "strumica-fallen-fighters": {
+        "ishod": "susedi",
+        "susedi": [
+          "strumica-spomen-kukja-na-blagoj-jankov-muceto"
+        ],
+        "dokaz": "Posebna mesta, do 86 m.",
+        "datum": "2026-12-31"
+      },
+      "stuti": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "surduk-skulptura": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "surdulica": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Toma Ivanović Mačkatovac",
+            "vrsta": "bista",
+            "id": "surdulica-bista-tome-ivanovica-pere-mackatovca"
+          },
+          {
+            "naziv": "Vasilije Smajević",
+            "vrsta": "bista",
+            "id": "surdulica-bista-vasilija-smajevica"
+          },
+          {
+            "naziv": "Spomen-obeležje porodici Ristić",
+            "vrsta": "spomen-obelezje",
+            "id": "surdulica-spomen-obelezje-porodici-ristic"
+          }
+        ],
+        "dokaz": "Gradski park.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "svrljig": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Radoslav Golubović Gruja",
+            "vrsta": "bista",
+            "id": "svrljig-bista-2"
+          }
+        ],
+        "dokaz": "Gradski park, 4 m.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "tetovo-partizanski-grobista": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "tito-museum-on-brijuni": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "tito-s-birthplace-museum": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik Josipu Brozu Titu",
+            "vrsta": "statua",
+            "id": "kumrovec-spomenik-josipu-brozu-titu"
+          }
+        ],
+        "dokaz": "Statua stoji ispred rodne kuće u muzeju.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "tito-square-in-velenje": {
+        "ishod": "susedi",
+        "susedi": [
+          "velenje-spomenik-zrtvam-fasisticnega-nasilja",
+          "velenje-skulptura-zena-ob-morju",
+          "velenje-spomenik-skupnim-bojem"
+        ],
+        "dokaz": "Posebna mesta, do 227 m.",
+        "datum": "2026-12-31"
+      },
+      "tjentiste-spomenik-centralnoj-partizanskoj-bolnici": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Grob Nurije Pozderca",
+            "vrsta": "spomenik",
+            "id": "tjentiste-grob-nurije-pozderca"
+          }
+        ],
+        "dokaz": "Potpredsednik AVNOJ-a umro je u ovoj bolnici; oba obeležja su delo Miodraga Živkovića iz 1987.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "topola-skulpturalna-kompozicija-isklesana-u-belom": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Kameni buket je već celina od četiri glave; statua je zasebno delo na istom mestu.",
+        "datum": "2026-12-31"
+      },
+      "topusko-3rd-session-zavnoh": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Susedni spomenici su na drugom mestu.",
+        "datum": "2026-12-31"
+      },
+      "trbusani-spomenik-ubijenim-borcima": {
+        "ishod": "jedno-delo",
+        "dokaz": "Nema slike; opis i susedi ne pominju drugo delo.",
+        "datum": "2026-12-31"
+      },
+      "trebinje": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Vaso Miskin Crni",
+            "vrsta": "bista",
+            "id": "trebinje-bista-vase-miskina-crnog"
+          },
+          {
+            "naziv": "Asim Zubčević",
+            "vrsta": "bista",
+            "id": "trebinje-bista-asima-zubcevica"
+          },
+          {
+            "naziv": "Ilija Babić",
+            "vrsta": "bista",
+            "id": "trebinje-bista-ilije-babica"
+          },
+          {
+            "naziv": "Ljubo Miljanović",
+            "vrsta": "bista",
+            "id": "trebinje-bista-ljube-miljanovica"
+          },
+          {
+            "naziv": "Manojlo Benderać Majo",
+            "vrsta": "bista",
+            "id": "trebinje-bista-manojla-benderaca-maje"
+          },
+          {
+            "naziv": "Milan Zečar",
+            "vrsta": "bista",
+            "id": "trebinje-bista-milana-zecara"
+          },
+          {
+            "naziv": "Nikola Ljubibratić",
+            "vrsta": "bista",
+            "id": "trebinje-bista-nikole-ljubibratica"
+          },
+          {
+            "naziv": "Radovan Šakotić",
+            "vrsta": "bista",
+            "id": "trebinje-bista-radovana-sakotica"
+          },
+          {
+            "naziv": "Risto Vreća",
+            "vrsta": "bista",
+            "id": "trebinje-bista-riste-vrece"
+          }
+        ],
+        "dokaz": "Biste su u Gradskom parku, 17 m od spomenika.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "tri-cesmi-spomen-park": {
+        "ishod": "jedno-delo",
+        "dokaz": "Bista, česma i obeležje su na jednom platou.",
+        "datum": "2026-12-31"
+      },
+      "trieste-risiera-di-san-sabba": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "trnica": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Живко Брајковски",
+            "vrsta": "bista",
+            "id": "trnica-bista-na-zivko-brajkovski"
+          }
+        ],
+        "dokaz": "Bista je 19 m od spomenika.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "tuzla-spomen-park-pasage-mandzica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "ub": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Biste već imaju svoju celinu, a mesto nema zajedničko ime.",
+        "datum": "2026-12-31"
+      },
+      "utrg": {
+        "ishod": "susedi",
+        "susedi": [
+          "utrg-bista-svetozara-vukmanovica-tempa"
+        ],
+        "dokaz": "Posebna mesta, do 74 m.",
+        "datum": "2026-12-31"
+      },
+      "uzice-national-museum": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik Josipu Brozu Titu",
+            "vrsta": "statua",
+            "id": "uzice-spomenik-josipu-brozu-titu"
+          },
+          {
+            "naziv": "Poginulima u eksploziji partizanske fabrike oružja",
+            "vrsta": "spomenik",
+            "id": "uzice-spomenik-poginulima-u-fabrici-oruzja"
+          },
+          {
+            "naziv": "Spomenik poginulim radnicima fabrike oružja",
+            "vrsta": "spomenik",
+            "id": "uzice-spomenik-radnicima-fabrike-oruzja-mitric"
+          }
+        ],
+        "dokaz": "Dvorište, zadnja strana i tunel Narodnog muzeja.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "valjevo-spanac": {
+        "ishod": "susedi",
+        "susedi": [
+          "valjevo-bista-stjepana-filipovica"
+        ],
+        "dokaz": "Posebna mesta, do 25 m.",
+        "datum": "2026-12-31"
+      },
+      "valjevo-spomen-groblje-krusiku": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "valjevo-spomenik-misi-panticu": {
+        "ishod": "susedi",
+        "susedi": [],
+        "dokaz": "Posebna mesta, do 213 m.",
+        "datum": "2026-12-31"
+      },
+      "velanija-velanije": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "veliko-palanciste": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "vis-memorijalni-muzej-batarija": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "viskovo": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Vitomir Širola Pajo",
+            "vrsta": "bista",
+            "id": "viskovo-bista-vitomira-sirole-paje"
+          }
+        ],
+        "dokaz": "Bista je levo od središnjeg spomenika.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "visoko": {
+        "ishod": "jedno-delo",
+        "dokaz": "Tri biste su ukradene.",
+        "datum": "2026-12-31"
+      },
+      "vlasenica-spomen-soba-xix-bircanske-brigade": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "vocin-spomen-park-14-januar": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "vodjenica": {
+        "ishod": "jedno-delo",
+        "dokaz": "Uz spomenik je samo starije obeležje.",
+        "datum": "2026-12-31"
+      },
+      "vodotec": {
+        "ishod": "jedno-delo",
+        "dokaz": "Biste i ploče su ukradene; ostala je skulptura sa kosturnicom.",
+        "datum": "2026-12-31"
+      },
+      "vojsko": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "vojsko-partizanska-tiskarna-slovenija": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "vrabac-spomen-podrucje": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "vukovar-spomen-muzej-drugog-kongresa-kpj": {
+        "ishod": "susedi",
+        "susedi": [
+          "vukovar-spomenik-nosenje-ranjenika"
+        ],
+        "dokaz": "Statua je uklonjena.",
+        "datum": "2026-12-31"
+      },
+      "zaga": {
+        "ishod": "susedi",
+        "susedi": [
+          "zaga-kip-partizana"
+        ],
+        "dokaz": "Kip iz 1947. je zamenjen današnjim spomenikom (otkriven 1978), stajao je pred školom, a od 2013. je u parku iza njega; nisu zamišljeni kao celina. https://partizanstvo.si/sl/podrobno/partizanskispomenik/4201/",
+        "datum": "2026-12-31"
+      },
+      "zagreb-pantovcak-muzej-viii-konferencije-zagreback": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "zemun-bombas": {
+        "ishod": "susedi",
+        "susedi": [
+          "zemun-spomenik-talac"
+        ],
+        "dokaz": "Posebna mesta, do 58 m.",
+        "datum": "2026-12-31"
+      },
+      "zenica-statua-narodnog-heroja-hasana-brkica": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Đorđije Đorđe Premović",
+            "vrsta": "bista",
+            "id": "zenica-bista-djordjija-djordja-premovica"
+          },
+          {
+            "naziv": "Franjo Hen",
+            "vrsta": "bista",
+            "id": "zenica-bista-franje-hena"
+          },
+          {
+            "naziv": "Melentije Bošnjak",
+            "vrsta": "bista",
+            "id": "zenica-bista-melentija-bosnjaka"
+          },
+          {
+            "naziv": "Mirko Davidović",
+            "vrsta": "bista",
+            "id": "zenica-bista-mirka-davidovica"
+          },
+          {
+            "naziv": "Remzija Rebac",
+            "vrsta": "bista",
+            "id": "zenica-bista-remzije-rebac"
+          },
+          {
+            "naziv": "Todor Butina",
+            "vrsta": "bista",
+            "id": "zenica-bista-todora-butine"
+          },
+          {
+            "naziv": "Spomenik željezarima učesnicima NOB",
+            "vrsta": "spomen-obelezje",
+            "id": "zenica-spomenik-196-zeljezara-koji-su-ucestvovali"
+          }
+        ],
+        "dokaz": "Memorijalni park ispred direkcije Željezare.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31"
+      },
+      "zivinice": {
+        "ishod": "jedno-delo",
+        "dokaz": "Pregledani slika i opis.",
+        "datum": "2026-12-31"
+      },
+      "bijelo-polje-gradski-park": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik palim borcima",
+            "vrsta": "statua",
+            "id": "bijelo-polje"
+          },
+          {
+            "naziv": "Rifat Burdžović Tršo",
+            "vrsta": "bista",
+            "id": "bijelo-polje-bista-rifata-burdzovica-trse"
+          },
+          {
+            "naziv": "Tomaš Žižić",
+            "vrsta": "bista",
+            "id": "bijelo-polje-bista-tomasa-zizica"
+          }
+        ],
+        "dokaz": "Gradski park; ista borova šuma na sve tri slike.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31",
+        "mesto": "Gradski park"
+      },
+      "mojkovac-spomen-park": {
+        "ishod": "celina",
+        "delovi": [
+          {
+            "naziv": "Spomenik palim borcima u NOR-u",
+            "vrsta": "spomenik",
+            "id": "mojkovac-spomenik-palim-borcima-u-nor-u"
+          },
+          {
+            "naziv": "Ljubomir Bakoč",
+            "vrsta": "bista",
+            "id": "mojkovac-bista-ljubomira-bakoca"
+          }
+        ],
+        "dokaz": "Bista je 4 m od spomenika.",
+        "datum": "2026-12-31",
+        "podeljeno": "2026-12-31",
+        "mesto": "Spomen-park"
+      }
+    },
+    "pregledanaSlika": [
+      "abez-forest",
+      "ada",
+      "ada-spomenik-palim-borcima",
+      "adlesici-kip-kurirja",
+      "ajdovscina",
+      "ajdovscina-spomenik-delavcem-tekstilne-industrije",
+      "akaca-spomenik",
+      "aleksandrovac",
+      "aleksandrovo",
+      "aleksinacki-rudnik-spomenik-rudarima",
+      "alibunar",
+      "aradac",
+      "arandjelovac-spomenik-pokretu-otpora",
+      "arandjelovac-tomb-dusan-petrovic",
+      "arilje",
+      "artice-spomenik-nob",
+      "avala",
+      "avber",
+      "azanja",
+      "azanja-spomenik-prvoj-frontalnoj-borbi",
+      "babici-spomen-kosturnica",
+      "babina-greda-spomenik-nob",
+      "babusnica",
+      "bacina",
+      "bacina-spomenik-palim-borcima",
+      "backa-palanka-spomen-baza",
+      "backi-brestovac-spomen-park-aerodromu",
+      "backi-petrovac",
+      "backi-petrovac-2",
+      "backi-petrovac-spomenik-ljubomira-denkovica",
+      "backo-gradiste",
+      "bajinci",
+      "bajmok",
+      "bakar",
+      "baljevac",
+      "balosave",
+      "banatska-topola-spomenik-bratstva-i-jedinstva",
+      "banatsko-arandjelovo",
+      "banatsko-arandjelovo-skulptura-u-parku",
+      "banatsko-novo-selo-spomenik-palim-borcima-i-zrtvam",
+      "banatsko-visnjicevo-spomenik-palim-borcima",
+      "banja-luka-spomen-kosturnica",
+      "banja-luka-spomenik-topola-uzasa",
+      "banjsice-trusnje-spomenik-padlim-in-zrtvam",
+      "banova-jaruga-spomenik-palim-borcima-i-zrtvama-fas",
+      "barajevo",
+      "barban",
+      "barbaros",
+      "barcs-spomenik-palim-vojnicima",
+      "bare-pozarevac-spomenik-palim-borcima",
+      "barletta",
+      "baska",
+      "baska-voda",
+      "baska-voda-spomenik-pomorskom-desantu",
+      "bater",
+      "batkovic-spomenik-palim-borcima-i-zrtvama-fasistic",
+      "batovac-spomenik-palim-borcima",
+      "bavaniste",
+      "becej-1942-raid-victims",
+      "becej-cemetery",
+      "becej-freedom-victory",
+      "bedekovcina",
+      "begec-spomenik-palim-begecanima-1941-1945",
+      "begovo-razdolje-spomenik",
+      "bela-crkva-victory",
+      "belcista",
+      "belgrade-port",
+      "belisce",
+      "beoci",
+      "beocin",
+      "beograd-banovo-brdo",
+      "beograd-batajnica",
+      "beograd-kidric",
+      "beograd-partizan-sa-decom",
+      "beograd-sesta-gimnazija",
+      "beograd-skulptura-podignuta-1971",
+      "beograd-spomenik-mosi-pijade",
+      "beograd-spomenik-palim-radnicima",
+      "beograd-stara-cukarica-spomenik-palim-borcima-u-st",
+      "beograd-sumice-partizanski-kurir",
+      "beograd-terazije",
+      "beram",
+      "berane",
+      "bertoki",
+      "beter",
+      "bezena",
+      "bijeljina-spomenik-ul-filipa-visnjica",
+      "bijelo-brdo-spomen-kosturnica",
+      "bilice",
+      "bilice-spomenik-palim-borcima-i-zrtvama",
+      "biograd-na-moru",
+      "bistrica-v-rozu-spomenik-zrtvam-nacizma",
+      "bitola-deported-jews",
+      "bitola-maced-polish-cooperation",
+      "bitola-revolution",
+      "bitola-stara-carsija-2",
+      "bitola-stefan-naumov",
+      "bizeljsko",
+      "bjelosevac",
+      "blatec",
+      "blatna",
+      "blatnik-pri-crnomlju-spomenik-stirim-partizankam",
+      "blato-spomenik-palim-borcima-novj",
+      "bled-lesena-skulptura-kurircek",
+      "blejska-dobrava-spomenik-nob",
+      "bobiste-spomenik-palim-borcima",
+      "bobota-spomenik-borcima-i-zrtvama-fasizma",
+      "bocna-spomenik-zrtvam-prve-in-druge-svetovne-vojne",
+      "bogatic-spomenik-miki-mitrovicu-i-macvanskom-odredu",
+      "bogojevce-spomenik-u-bogojevcu",
+      "bogomolje",
+      "bohinjska-bistrica-spomenik-ljudske-vstaje-in-boja",
+      "bohula-spomenik-na-nob",
+      "bojanja-vas",
+      "bojnik-spomenik-nob",
+      "bolman",
+      "bonini-spomenik-padlim-v-nob-in-zrtvam-fasisticneg",
+      "bor-fallen-fighters",
+      "bor-palim-partizanima",
+      "bor-spomenik-miklosu-radnotiju",
+      "bor-spomenik-zrtvama-prinudnog-rada-u-borskom-rudn",
+      "borak",
+      "borovik",
+      "borovlje-spomenik-padlim-partizanom",
+      "bosanska-bojna-spomenik-palim-borcima",
+      "bosansko-grahovo",
+      "bostanj-spomenik-izgnancem",
+      "botos-skulptura",
+      "botun",
+      "bozdarevac-spomenik-palim-1941-1945",
+      "bozurnja-spomenik-palim-borcima",
+      "branik",
+      "braslovce-spomenik-na-pokopaliscu",
+      "bratmilovce-spomenik-u-bratmilovcu",
+      "bratunac",
+      "bravsko",
+      "brcevo-spomenik-na-padnatite-borci",
+      "brcko-hasan-aganovic-tac",
+      "brestanica",
+      "brezane-spomenik-nob",
+      "brezice",
+      "brezovica-brezovice",
+      "brgod",
+      "bribir-spomenik-palim-borcima",
+      "brijeg-spomenik-iii-sandzackoj-brigadi",
+      "brocanac",
+      "brod",
+      "brod-moravice",
+      "brod-na-kupi-spomenik-palim-borcima",
+      "brusje-spomenik-palim-borcima-nor-a",
+      "brzece",
+      "bubanj-spomenik-12-srpskih-cura",
+      "bubusinac-spomenik-palim-borcima-i-zrtvama-fasisti",
+      "bucumet-spomenik-palim-borcima",
+      "budasevo-spomenik-palim-borcima-i-zrtvama-fasistic",
+      "buje",
+      "bulinac",
+      "bunar-spomenik-palim-borcima-2",
+      "bunuski-cifluk-spomenik-u-bunuskom-cifluku",
+      "busovaca-spomen-kosturnica",
+      "cacak-spomenik-streljanim-borcima-i-pripadnicima-n",
+      "cadjavica",
+      "cakovec-cemetery",
+      "calma",
+      "capljina-fallen-fighters",
+      "cazma",
+      "celarevo",
+      "celje-lisce",
+      "celje-spomenik-karlu-destovniku-kajuhu",
+      "celje-spomenik-ustanovitvi-odbora-of",
+      "celovec-spomenik-deportiranim-slovencem",
+      "cemernica-spomenik-palim-borcima-i-zrtvama-ustasko",
+      "cemsenik-spomenik-padlim-v-nob",
+      "cenej",
+      "cepin-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "cerje",
+      "cerje-jesenjsko",
+      "cerkno-spomenik-47-padlim-gojencem-partijske-sole",
+      "ciginj",
+      "cirikovac-spomenik-nob",
+      "cista-velika",
+      "conoplja",
+      "cortanovci",
+      "crensovci",
+      "cres",
+      "creta-spomenik-bitki-stajerskega-bataljona",
+      "creta-spomenik-neznanemu-kurirju",
+      "crikvenica",
+      "crna-trava",
+      "crni-kal",
+      "crni-vrh-2",
+      "crnoljevo-spomenik-i-grob-abdulaha-sabanija",
+      "crnomelj",
+      "crnomelj-spomenik-nogometasem",
+      "crnomelj-spomenik-partizanskim-letaliscem",
+      "crvena-jabuka",
+      "curlini",
+      "curug",
+      "dabniste-spomenik-na-formiranjeto-na-devettata-mak",
+      "danilovgrad",
+      "darda-revolucionarna-omladina-baranje",
+      "darosava-spomenik-nob",
+      "davca-spomenik-na-pokopaliscu",
+      "davidovac",
+      "debar",
+      "debece-spomenik-kurirski-postaji-tv-3",
+      "debriste",
+      "dec",
+      "deceve-spomenik-zrtvama-fasistickog-terora",
+      "dedina",
+      "dekani",
+      "delcevo",
+      "delcevo-spomenik-na-padnatite-borci",
+      "deliblato",
+      "delnice",
+      "delnice-spomen-kosturnica",
+      "demir-hisar",
+      "demir-hisar-spomenik-na-nob",
+      "derventa-spomenik-nob",
+      "desinic-spomenik-palim-borcima-desinica-i-vinagore",
+      "djakovo",
+      "djakovo-mir-na-nebu",
+      "djelekovec-spomenik-palim-borcima",
+      "djurakovac-spomenik",
+      "djurdjevac",
+      "djurdjevac-groblje-spomenik-stradalim-borcima",
+      "djurdjevina-spomenik-komskom-partizanskom-odredu",
+      "djurdjevo-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "dobanovci-spomenik-palim-borcima-i-zrtvama-fasisti",
+      "dobje-spomenik-izgnanim-slovencem",
+      "dol-hvar-spomenik-palim-borcima",
+      "dol-pri-hrastniku",
+      "dolenja-vas-2",
+      "dolenja-vas-lesen-kip-kurircek",
+      "dolga-vas-spomenik-judovskim-zrtvam-fasizma",
+      "doli-piva-spomenik-u-dolima",
+      "dolno-melnicani-spomenik-na-nob",
+      "dolovi-kovacevica-spomenik-nob-u",
+      "dolz-grob-s-spomenikom-padlim",
+      "domzale",
+      "domzale-spomenik-stanki-varsek-liji",
+      "donja-cemernica",
+      "donja-dobrinja-spomenik-palim-borcima-u-prvom-i-dr",
+      "donja-kamenica-spomenik-ratnicima-borcima-i-zrtvam",
+      "donja-kupcina-spomenik-s-bistama-poginulih-boraca",
+      "donja-poljana-spomenik-martinu-pusteku",
+      "donja-trava-spomenik-palim-borcima",
+      "donja-trepca",
+      "donje-brijanje-spomenik-palim-borcima",
+      "donje-jelenje",
+      "donji-brceli-spomenik-palim-borcima",
+      "donji-dolac-spomenik-zrtvama-fasistickog-terora",
+      "donji-krcin-spomenik-nob-2",
+      "donji-lapac-fallen-fighters",
+      "donji-lapac-stojan-matic",
+      "donji-miholjac",
+      "donji-milanovac",
+      "donji-orlovci",
+      "donji-srdjevici-spomenik-na-mjestu-pogibije-danka",
+      "donji-vijacani",
+      "dorcol",
+      "dornberk",
+      "doropolje",
+      "draga",
+      "draga-bascanska",
+      "draginac",
+      "draginac-2",
+      "dragljane-spomenik-nob",
+      "dragoevo-spomenik-na-nob",
+      "dragovac-spomenik-nob",
+      "dramalj",
+      "drazevitici",
+      "drazevnik",
+      "drca-vrhnika",
+      "dreznica",
+      "drijetanj-spomenik-nob-bela-zemlja",
+      "drinic",
+      "drnis-spomen-kosturnica",
+      "drvenik-spomenik-palim-borcima-i-zrtvama-fasistickog",
+      "drvenik-veli",
+      "drvenik-veliki-spomenik-palim-borcima",
+      "dubica-urije-spomen-kosturnica",
+      "dubrava",
+      "dubrovnik",
+      "duga-resa",
+      "dugi-rat",
+      "dugi-rat-spomenik-nogometasima-orkana",
+      "dugo-selo",
+      "dugopolje",
+      "duino-aurisina-precenico-spomenik-padlim",
+      "duino-aurisina-prepotto-padlim-za-svobodo",
+      "dunaj-spomenik-jugoslovanskim-borcem",
+      "dvor",
+      "dvorjane",
+      "elemir",
+      "erdevik",
+      "farmaci-spomenik-strijeljanim-rodoljubima",
+      "fazana-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "ferizaj-urosevac",
+      "fojnica-spomen-kosturnica",
+      "fram-spominsko-znamenje-nob",
+      "fruska-gora",
+      "frutak",
+      "futog-spomenik-borcima-nob",
+      "gaberje-spomenik-gornjevipavski-in-trnovski-ceti",
+      "gabos-spomenik-nob",
+      "gabrje-pod-gorjanci-grob-s-spomenikom-padlim",
+      "gacko",
+      "garesnica",
+      "gevgelija",
+      "gjilan-gnjilane",
+      "glamoc-spomenik-nob-sa-statuom-majke-i-djeteta",
+      "gligino-brdo",
+      "glina",
+      "globocice-pri-kostanjevici",
+      "godinje",
+      "golobok-spomenik-poginulima-u-drugom-svetskom-ratu",
+      "golovec-hill-in-celje",
+      "golubac",
+      "golubovci",
+      "gorazde-spomenik-xvi-muslimanskoj-brigadi",
+      "goreljek",
+      "gorenja-trebusa",
+      "gorenje-gradisce-pri-sentjerneju-grob-s-spomenikom",
+      "gorican-spomenik-palim-borcima",
+      "gorizia-pevma-spomenik-padlim-borcem",
+      "gorizia-podgora-spomenik-padlim-v-nob",
+      "gorizia-spomenik-deportirancem",
+      "gorni-disan",
+      "gorni-podlog-spomenik-na-nob",
+      "gornja-bijela",
+      "gornja-orahovica-spomen-kosturnica-6-nepoznatih-pa",
+      "gornja-ploca-spomenik-na-brdu-klanac",
+      "gornja-podgora-spomenik",
+      "gornja-rijeka-spomenik-djeci-iz-podkozarja",
+      "gornja-selnica-spomenik-nob",
+      "gornje-caradje",
+      "gornje-laze-spomenik-padlim-i-belokranjske-cete",
+      "gornje-seoce",
+      "gornji-breg-spomenik-nob",
+      "gornji-dubic-spomenik-palim-borcima",
+      "gornji-grad",
+      "gornji-jelovac",
+      "gornji-katun-spomenik-palim-borcima",
+      "gornji-matejevac-spomenik-bombas",
+      "gornji-milanovac-spomenik-borbe",
+      "gornji-podgradci-spomenik-bitka-na-kozari",
+      "gornji-podgradci-spomenik-palim-borcima-i-zrtvama",
+      "gornji-podgradci-spomenik-ranjena-ptica-djeci-koza",
+      "gornji-ribnik-grob-ive-lole-ribara",
+      "gospic",
+      "gospodjinci-spomenik-423-puku",
+      "grabovac-banski",
+      "grabovac-banski-spomenik-palim-borcima-i-zrtvama",
+      "grabovac-spomenik-streljanim-mestanima-1941",
+      "gracac",
+      "gradac",
+      "gradac-spomenik-nob",
+      "graska-gora",
+      "grdelica-spomenik-palim-borcima",
+      "gredjani-spomenik-nob-2",
+      "grgurevci",
+      "grizane-spomenik-palim-borcima",
+      "grize",
+      "grkinja",
+      "grmec",
+      "grmusa",
+      "grohote-spomenik-palim-borcima",
+      "gropada-spomenik-padlim-v-nob",
+      "grubisno-polje",
+      "gruda-spomenik-nob",
+      "guca",
+      "hadzici-spomen-kosturnica-13-palih-boraca",
+      "han-pijesak",
+      "herceg-novi",
+      "hinjce-spomenik-vaski-strazi",
+      "hotedrsica-spomenik-padlim-v-nob",
+      "hreljin",
+      "hreljin-spomen-kosturnica",
+      "hrenovice-spomenik-nob",
+      "hrusica-spomenik-talcem-na-belem-polju",
+      "hrvace",
+      "hrzenica-spomenik-nob",
+      "icici-spomenik-jama-bezdan",
+      "idjos-spomenik-palim-borcima",
+      "ig",
+      "ilandza-spomenik-nob",
+      "ilidza",
+      "ilijas-alica-gaj-spomen-kosturnica",
+      "ilinci",
+      "imotski",
+      "indjija",
+      "indjija-spomen-obelezje-palim-borcima-i-zrtvama-fa",
+      "iron-gate-dam-at-djerdap",
+      "ivan-sedlo-spomenik-na-ivan-sedlu",
+      "ivanje",
+      "jablanac-spomenik-palim-borcima",
+      "jabukovac",
+      "jakovo",
+      "jamena-spomenik-zrtvama-rata",
+      "jamnik-spomenik-pozigu-vasi",
+      "jance",
+      "jasenak",
+      "jastreb",
+      "jastrebarsko-spomenik-djeci-logora",
+      "javornica-partizanska-bolnica-7",
+      "javorniski-rovt",
+      "jeginov-lug",
+      "jelasnica-spomen-kosturnica",
+      "jelasnica-spomenik-palim-borcima-2",
+      "jelov-panj",
+      "jelovice",
+      "jesenice",
+      "jesenice-nob",
+      "jezera-spomenik-palim-borcima-i-zrtvama-fasisticko",
+      "josan",
+      "juran",
+      "juricani-spomenik-palim-borcima-i-zrtvama-fasistickog-terora",
+      "kakanj",
+      "kal-nad-kanalom-spomenik-nob",
+      "kali",
+      "kalna",
+      "kalnik",
+      "kamenica-dardane",
+      "kamenica-drvar-spomenik-palim-borcima-i-zrtvama",
+      "kamenska",
+      "kamenski-vucjak",
+      "kanal-ob-soci",
+      "kaniza-spomenik-padlim-ob-severni-meji",
+      "kanjiza",
+      "karan-spomenik-nob",
+      "karbunica-spomenik-na-nob",
+      "karlovac-spomenik-ivici-gojaku",
+      "kasarske-livade-spomenik-poginulim-borcima-i-stano",
+      "kasaze",
+      "kasindo-spomen-kosturnica",
+      "kastel-gomilica-spomen-kosturnica",
+      "kastel-kambelovac",
+      "kastel-luksic-spomenik-palim-borcima",
+      "kastel-novi",
+      "kavadarci-naroden-heroj-kiro-atanasovski-nalbatot",
+      "kavadarci-ossuary-fallen-fighters",
+      "kavadarci-revolution",
+      "kavran-spomenik-palim-borcima",
+      "kicevo-ossuary",
+      "kidricevo",
+      "kijevo",
+      "kikinda-jovanu-popovicu",
+      "kikinda-nob-obelisk",
+      "kladovo-spomenik-nob",
+      "klanjec-spomenik-josipu-brozu-titu",
+      "klanjec-spomenik-nasoj-borbi",
+      "klek",
+      "klenoec",
+      "klina-spomenik",
+      "klis",
+      "knez-on-iz-island",
+      "knezak-spomenik-sedmi-banijski-diviziji",
+      "knezak-spomenik-trem-pomembnim-domacinom",
+      "knin",
+      "kobarid-spomenik-obesenima-partizanoma",
+      "kobarid-spomenik-rajku-bergincu",
+      "kocani",
+      "kocevje",
+      "kocevje-grobnica-padlih-v-nob-na-pokopaliscu",
+      "kolasin-spomenik-veljku-vlahovicu",
+      "komin",
+      "komiza-spomenik-zajednistva",
+      "konarevo-spomenik-deci-izbeglicama",
+      "konjic-spomenik-ustanku",
+      "koprivna-spomenik-palim-borcima",
+      "korenica",
+      "korenica-center",
+      "korita",
+      "koritnica-ob-baci-spomenik-nob",
+      "kosanica-spomen-kosturnica",
+      "kosel",
+      "kosmaj",
+      "kosovo-polje-fushe-kosove",
+      "kosute",
+      "kotlje-spomenik-prezihovemu-vorancu",
+      "kovacevac-spomenik-palim-borcima",
+      "kovk-spomenik-nob",
+      "kozica",
+      "kozje-grobnica-in-spomenik",
+      "kragujevac-fontana-narodnih-heroja",
+      "kragujevac-spomen-fontana-ranjenik",
+      "kragujevac-spomenik-prvoj-titovoj-stafeti",
+      "kragujevac-spomenik-streljanim-srbima-i-jevrejima",
+      "kragujevac-spomenik-talac-na-metinom-brdu",
+      "kragujevac-sumadija-s-fallen",
+      "kraljevica-spomen-grobnica",
+      "kraljevica-spomenik-palim-borcima",
+      "kraljevo",
+      "kraljevo-grdica",
+      "kraljevo-resistance-torment",
+      "kraljevo-spomenik-oslobodiocima-kraljeva",
+      "kraljevo-spomenik-prvom-partizanskom-tenku",
+      "kraljevo-spomenik-streljanim-radnicima-fabrike-vag",
+      "kranj-grobisce-padlih-borcev-talcev-in-zrtev",
+      "kranj-spomenik-bazoviskim-zrtvam",
+      "kranj-spomenik-padlim-delavcem-tovarne-tekstilindu",
+      "kranj-spomenik-tekstilni-stavki",
+      "kranj-spomenik-v-nob-padlim-sportnikom-in-telovadc",
+      "krapina-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "krapinske-toplice",
+      "krapje-spomen-kosturnica",
+      "krastavce-spomenik-palim-borcima",
+      "kred-kobarid",
+      "kremna-spomen-kompleks",
+      "krestelovac-spomenik-nob",
+      "kriz",
+      "krk-spomenik-nob",
+      "krka-spomenik-z-grobnico-padlim-na-krki",
+      "krmelj-spomenik-izgnancem-2-svetovne-vojne",
+      "krnica",
+      "krnjesevci",
+      "kromberk-spomenik-nob",
+      "kropa",
+      "krsko",
+      "krsko-spomenik-prvim-krskim-padlim-borcem",
+      "kruge",
+      "krupanj",
+      "kruscic",
+      "krusevo-at-meckin-kamen",
+      "kuce",
+      "kucura",
+      "kuklis-spomen-kosturnica",
+      "kukljin-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "kukunjevac",
+      "kula",
+      "kulen-vakuf",
+      "kumane-spomenik-kumanackom-odredu",
+      "kumodraz-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "kupinecki-kraljevec",
+      "kupljenovo-spomenik-nob",
+      "kupresko-polje",
+      "kursumlija-drinka-pavlovic",
+      "kursumlija-fallen-fighters-crypt",
+      "kutina-spomen-kosturnica-palim-borcima-nor-a",
+      "kvasica",
+      "labin",
+      "lacarak",
+      "lacarak-2",
+      "laktasi",
+      "lalic-spomenik-palim-borcima",
+      "landol-spomenik-palim-borcima",
+      "landovica",
+      "lapotince-spomenik-palim-borcima",
+      "lastovo-spomenik-palim-borcima-nor-a",
+      "lazac-spomenik-palim-borcima-i-zrtvama-fasistickog",
+      "ledinci",
+      "legen-spomenik-skojevcem",
+      "lehen-na-pohorju-mati-s-padlim-partizanom",
+      "leposavic",
+      "leprovica-spomenik-zrtvama-fasistickog-terora",
+      "lesce-spomenik-delavcem-veriga",
+      "lescevje-spomenik-ustanovitvi-okroznega-odbora-of",
+      "leskovac-dubocica",
+      "leskovac-spomenik",
+      "letenice-kamnjek-spomenik-trinajstim-borcem",
+      "leunovo-strelanje",
+      "licje-spomenik-palim-borcima",
+      "liessa-spomenik-padlim-za-svobodo",
+      "lig-spomenik-nob",
+      "liganj-spomenik-nob",
+      "lindar",
+      "lipa-pri-komnu",
+      "lipica",
+      "lipik-spomen-kosturnica",
+      "lipnica",
+      "lipnicki-sor-spomenik-nob",
+      "lipovec-lonjski",
+      "lisice-spomenik-palim-borcima",
+      "livadje-livagje",
+      "livno-skulptura-nosenje-ranjenika",
+      "ljig",
+      "ljubelj-nepozabljen-nezlomljiv",
+      "ljubljana-glince",
+      "ljubljana-gramozna-jama",
+      "ljubljana-grob-padlih-v-nob-v-stepanji-vasi",
+      "ljubljana-kip-edvarda-kocbeka",
+      "ljubljana-siska",
+      "ljubljana-spomenik-40-letnici-kpj",
+      "ljubljana-spomenik-borisu-kidricu",
+      "ljubljana-spomenik-ilegalcem",
+      "ljubljana-spomenik-ivanu-hribarju",
+      "ljubljana-spomenik-kulturnim-delavcem-padlim-nob",
+      "ljubljana-spomenik-padlim-v-nob-na-prulah",
+      "ljubljana-spomenik-padlim-v-nob-na-vodmatu",
+      "ljubljana-spomenik-padlim-v-nob-v-crnucah",
+      "ljubljana-spomenik-padlim-v-nob-v-podgorici",
+      "ljubljana-spomenik-v-nob-padlim-sokolom-na-taboru",
+      "ljubljana-spomenik-zenskim-demonstracijam-pogacarjev",
+      "ljubljana-spominsko-znamenje-niku-vurniku",
+      "ljubljana-stari-vic",
+      "ljubljana-tone-tomsic",
+      "ljubljana-zalog",
+      "ljubljana-zalog-spomenik-padlim-v-nob",
+      "ljubno-ob-savinji-spomenik-zrtvam-in-grobnica-borc",
+      "ljubosina-spomenik-ustanka-i-nor-a",
+      "ljubotinj",
+      "ljubovija-spomenik-nob",
+      "ljubuski-spomen-kosturnica",
+      "ljutomer",
+      "ljutomer-spomenik-borcem-in-talcem-na-pokopaliscu",
+      "ljutomer-spomenik-stirim-talcem",
+      "ljutomer-spomenik-v-prekomorski-brigadi",
+      "loce",
+      "logarsce-spomenik-nob",
+      "logatec",
+      "logatec-spomenik-borcem-in-talcem",
+      "loibltal-unvergessen-ungebrochen",
+      "loka",
+      "loka-pri-mengsu",
+      "loke-pri-mozirju",
+      "lokva-rogoznica-spomenik-palim-borcima",
+      "lokve",
+      "lokve-spomenik-zrtvam-in-pozigu-vasi",
+      "lome-gradnikova-brigada",
+      "lonja-spomenik-nob",
+      "lopas-spomenik-borcima-nob-a",
+      "lovca-spomenik-nob",
+      "lovcenac",
+      "lovrenc-na-pohorju-spomenik-nob",
+      "loz",
+      "lozani-spomenik-na-padnatite-borci",
+      "lozovac-spomenik-palim-radnicima-tvornice-aluminij",
+      "lozovac-tromilja-spomenik-palim-borcima-i-zrtvama",
+      "lubnice",
+      "luce-padlim-za-domovino",
+      "ludbreg-spomen-kosturnica",
+      "ludbreski-ivanec",
+      "luka-spomenik-nob",
+      "lukavac",
+      "luke-spomenik-partizanskim-borcima",
+      "lukicevo-spomenik-nob",
+      "lukovdol",
+      "lumbarda",
+      "lunjevac-spomenik-seljaku-partizanskom-saradniku",
+      "luscani-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "lusci-palanka-spomenik-improvizovanom-aerodromu-iz",
+      "mackovo-selo",
+      "majdanpek",
+      "majstori-spomen-grobnica-palih-boraca",
+      "majur-spomenik-palim-borcima-i-zrtvama-fasistickog",
+      "makedonska-kamenica-vera-jocik",
+      "makedonski-brod-spomenik",
+      "makedonski-brod-spomenik-na-padnatite-borci",
+      "makljen",
+      "mala-drenova-spomenik-palim-borcima",
+      "mala-krsna-spomenik-palim-borcima",
+      "malca-spomenik",
+      "mali-gradac",
+      "mali-losinj",
+      "mali-lug-spomenik-nob",
+      "mali-pozarevac",
+      "mali-vareski",
+      "mali-zvornik",
+      "malo-crnice-spomenik-palim-borcima",
+      "malosiste-spomenik-palim-borcima-i-zrtvama-fasisti",
+      "malotino",
+      "mandjelos-spomenik-borcima-nob-a",
+      "mareza",
+      "marezige",
+      "maribor-at-volkmer-s",
+      "maribor-lent",
+      "maribor-lent-2",
+      "maribor-maribor-liberation",
+      "maribor-spomenik-padlim-krajanom-tezna",
+      "maribor-spomenik-prezihovemu-vorancu",
+      "maribor-spomenik-talcem",
+      "maribor-spomenik-titu",
+      "marija-bistrica-spomenik-palim-borcima-i-rodoljubi",
+      "markovac-spomenik-palim-borcima-2",
+      "markovica",
+      "martinovici",
+      "mataguzi",
+      "matic-poljana",
+      "mavcice-spomenik-nob",
+      "mazuciste",
+      "medeno-polje",
+      "medjuvodje-spomenik-prvom-partizanskom-aerodromu",
+      "medulin",
+      "medvedjek",
+      "melenci-north-banat-partisan",
+      "meljak-spomenik-palim-borcima-i-zrtvama-fasisticko",
+      "menges-spomenik-in-grobisce-talcev-na-zaloki",
+      "menkova-koliba",
+      "mezakla-spomenik-cankarjevi-ceti-na-planini-obrani",
+      "mihovljan",
+      "mijajlovac-spomenik-palim-borcima",
+      "miklavz-na-dravskem-polju-spomenik-nob",
+      "miklavz-pri-ormozu-spomenik-zrtvam-za-svobodo",
+      "milanov-vrh-spomen-kosturnica",
+      "milici",
+      "milijes",
+      "milin-birt",
+      "milna",
+      "milusinac-spomenik-nob",
+      "miocic-spomen-grobnica",
+      "mirca-spomenik-nob",
+      "mirke",
+      "mirna",
+      "mirogoj-cemetery-tomb-people-s",
+      "mirosaljci-spomenik-palim-borcima",
+      "mirosevce",
+      "mislinja-nob",
+      "mitrasinci",
+      "mitrovica-mitrovice",
+      "mitrovo-polje",
+      "mladenovac-selo",
+      "mlaka-spomenik-u-mlaki",
+      "mlino",
+      "modrica-spomen-kosturnica-partizanskih-boraca",
+      "modrica-spomenik-palim-borcima",
+      "mojsinje",
+      "molat-spomenik-palim-borcima",
+      "monfalcone-spomenik-padlim-delavcem-ladjedelnice",
+      "monrupino-repen-spomenik-padlim-borcem-nob",
+      "morsko",
+      "moscenicka-draga",
+      "mostar-hidden-hand-fountain",
+      "mostar-spomenik-palim-borcima-nor-a",
+      "moste-pri-komendi-2",
+      "moste-spomenik-talcem",
+      "mozgovo-spomenik-nob",
+      "mratovo-spomenik-nob",
+      "mravinjac",
+      "mrsac-spomenik-palim-borcima-i-zrtvama-fasistickog",
+      "muggia-monumento-ai-caduti-della-guerra-di-liberazione",
+      "murino",
+      "murska-sobota",
+      "murska-sobota-spomenik-jozetu-kramarju-jusu",
+      "murska-sobota-spomenik-padlim-uciteljem",
+      "murska-sobota-spomenik-stefanu-kovacu",
+      "murter-spomenik-palim-borcima-i-zrtvama-fasisticko",
+      "muta",
+      "muzinac-spomenik-nob",
+      "nasice",
+      "nazarje",
+      "negorci",
+      "negotino-ossuary-fallen-fighters",
+      "negotino-spomenik-na-straso-pindzur",
+      "negrisori",
+      "nestin",
+      "nestin-spomenik-nob-u-centru",
+      "new-belgrade",
+      "niksic-aerodrom",
+      "niksic-fallen-fighters",
+      "niksic-house-revolution",
+      "niksic-spomenik-ljubu-cupicu",
+      "nis-marger",
+      "nis-spomen-grobnica",
+      "niska-banja",
+      "nomenj-spomenik-nob",
+      "nova-gajdobra",
+      "nova-gora-spomenik-padlim-in-ranjenim-cankarjeve-b",
+      "nova-gradiska",
+      "nova-oselica-spomenik-padlim-borcem",
+      "novi-banovci",
+      "novi-grad",
+      "novi-knezevac",
+      "novi-sad",
+      "novi-vinodolski",
+      "novo-celje-spomenik-pobitim-bolnikom",
+      "novo-mesto-spomenik-nob-v-veliki-bucni-vasi",
+      "novo-milosevo",
+      "novo-milosevo-spomenik-streljanim-rodoljubima",
+      "novo-orahovo-spomenik-nob",
+      "novo-topolje-spomenik-nob",
+      "novo-zvecevo-partizansko-groblje-na-ljutocu",
+      "novska",
+      "obadov-brijeg",
+      "oborovo",
+      "oborovo-bistransko-spomenik-josipu-prsi",
+      "obrez",
+      "ocigrije",
+      "odzaci-spomenik-palim-borcima",
+      "ogar-spomenik-palim-borcima-i-zrtvama-fasistickog",
+      "ogulin",
+      "ogulin-spomen-grobnica-strijeljanje-talaca",
+      "okonina",
+      "okroglice",
+      "okucani",
+      "olovo-spomenik-kameni-cvijet",
+      "omis-spomenik-franji-kluzu",
+      "omisalj",
+      "opatje-selo-monumento-ai-caduti-slavi-nella-guerra",
+      "opatje-selo-spomenik-padlim-garibaldincem-udarnega",
+      "opuzen",
+      "orah-spomenik",
+      "orahovac-rahovec",
+      "orahovica",
+      "orehovica",
+      "orehovlje",
+      "orlek-spomenik-padlim-nob-monumento-ai-caduti-dell",
+      "ormoz-spomenik-jozetu-kerencicu",
+      "oroslavje-spomenik-nosenje-ranjenika",
+      "osankarica",
+      "osijek-mother-with-child",
+      "osijek-spomenik-augustu-cesarcu",
+      "osijek-spomenik-palim-borcima-park-kulture",
+      "osijek-spomenik-titu-memorijalni-park",
+      "osilnica-spomenik-zrtvam-vojne",
+      "osjecani-donji-spomenik-sloboda",
+      "osoj-spomenik-na-padnatite-borci",
+      "ostra",
+      "ostra-spomenik-cacanskom-partizanskom-odredu",
+      "ostruznica-stari-zeleznik-spomenik-palim-borcima",
+      "otesevo",
+      "otocac",
+      "otric",
+      "ozalj",
+      "ozdoleni-spomenik-na-nob",
+      "padjeni-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "pakrac",
+      "palanjek-pokupski-spomenik-zrtvama-fasizma",
+      "palikura",
+      "palinovec-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "pancarevo-spomenik-za-nob",
+      "pancevo",
+      "pancevo-decak-i-lane",
+      "paracin-glass-factory",
+      "paracin-spomenik-branku-krsmanovicu",
+      "park-of-the-righteous",
+      "pasjaca-spomenik-palim-borcima",
+      "patrija-hill",
+      "paulin-dvor",
+      "pavino-polje",
+      "pecenjevce-spomenik-palima-u-drugom-svetskom-ratu",
+      "pecice",
+      "pecinci",
+      "pecine-spomenik-nob",
+      "pecurice",
+      "peje-pec",
+      "pelev-brijeg-spomenik-palim-borcima-i-zrtvama-fasi",
+      "pelince",
+      "perlez-spomenik-ustanku-otpor",
+      "perna-spomenik-palim-borcima-i-civilnim-zrtvama",
+      "pernica",
+      "perusic-spomen-kosturnica",
+      "petka-spomenik-nob",
+      "petrova-gora",
+      "petrovac-spomenik-palim-borcima",
+      "petrovsko-spomenik-palim-borcima",
+      "pijavice-spomenik-nob",
+      "pijavicino",
+      "pirot",
+      "pirovac-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "pisak",
+      "pivka-kostnica-borcev-nob",
+      "pivnice-spomenik-nob",
+      "planica",
+      "planina",
+      "platicevo-spomenik-palim-borcima",
+      "plavje-spomenik-nob-in-ustanovitvi-1-odbora-of-za",
+      "plavno",
+      "plavski-rovt",
+      "plesivica-pri-zalni",
+      "pleso",
+      "pletvar-naroden-heroj-borka-taleski-crniot-naroden",
+      "pljevlja-garibaldi-division",
+      "pljevlja-spomen-grobnica-bosku-buhi",
+      "pljevlja-spomen-kosturnica-senjaku",
+      "pljevlja-worker-s-strike",
+      "plovanija",
+      "pobori-spomenik-na-mjestu-zvanom-gomila",
+      "podaca-spomenik-zrtvama-drugog-svjetskog-rata",
+      "podbela-breginj",
+      "podblica",
+      "podborst-pri-komendi-spomenik-nob",
+      "podgaric",
+      "podgora",
+      "podgorac",
+      "podgorac-spomenik-zrtvama-fasizma",
+      "podgorci-spomenik-padlim-borcem-in-zrtvam",
+      "podgorica-fallen-fighters",
+      "podgorica-mausoleum-partisans",
+      "podgorica-spomenik-americkom-i-britanskom-pilotu",
+      "podgorica-spomenik-jovanu-tomasevicu",
+      "podgorica-spomenik-zrtvama-bombardovanja",
+      "podgorica-stara-varos-2",
+      "podgorica-tito",
+      "podgrab-kosturnica-sa-posmrtnim-ostacima-101-palog",
+      "podgrad",
+      "podhum",
+      "podkum-spomenik-zrtvam-prve-in-druge-svetovne-vojn",
+      "podljubelj",
+      "podpeca-spomenik-nob",
+      "podrvanj",
+      "podsreda",
+      "podturn",
+      "pojezna",
+      "polhov-gradec",
+      "poljana-last-euro-battles",
+      "poljce",
+      "polje-spomenik-zuhdiji-zalicu",
+      "popino-polje",
+      "popovici-kraljevo-spomenik-palim-borcima",
+      "porec-joakimu-rakovcu",
+      "porec-spomenik-nob",
+      "porezen-grobnica-nob",
+      "porodin-spomenik-na-kole-kaninski",
+      "porodin-spomenik-palim-borcima",
+      "portoroz",
+      "posedarje",
+      "postojna",
+      "postojna-spomenik-dogodkom-v-nob",
+      "potok-musulinski",
+      "povlja-on-brac-island",
+      "predjama",
+      "preljina-spomenik-ratnicima-i-prognanim-slovencima",
+      "prelog-spomenik-palim-borcima",
+      "preloge-spomenik-nob",
+      "prestranek",
+      "prevlaka-spomen-kosturnica",
+      "prevoje-pri-sentvidu",
+      "prezid",
+      "prezid-spomenik-palim-borcima",
+      "pridjel-donji-spomen-kosturnica",
+      "pridvorice",
+      "prijedor-masovna-grobnica-zrtava-fasistickog-teror",
+      "prilep-carsija-naroden-heroj-kire-gavriloski-jane",
+      "prilep-spomenik",
+      "prilep-spomenik-na-kuzman-josifovski-pitu",
+      "prilep-tri-bagremi-spomenik-na-zrtvite-od-dabnicki",
+      "prilepec",
+      "prizren",
+      "prkovci",
+      "prnek",
+      "prnjavor",
+      "prnovse",
+      "prokuplje",
+      "prugovo-spomenik-palim-borcima",
+      "prvacina",
+      "prvic-luka-spomenik-zrtvama-drugog-svjetskog-rata",
+      "ptuj-spomenik-jozetu-lacku",
+      "pucisca-spomenik-palim-borcima",
+      "pula-shipyard-workers",
+      "pula-spomenik-palim-borcima-na-groblju",
+      "pula-vladimir-gortan",
+      "punat-spomenik-nob",
+      "pupnat-spomenik",
+      "pusca-spomenik-nob",
+      "rab-spomenik-partizanima",
+      "rab-varos-spomenik-palim-borcima",
+      "raborci",
+      "racisce-spomen-kosturnica",
+      "radanovci",
+      "radise-spomenik-deportirancem",
+      "radjevo-spomen-park",
+      "radlje-ob-dravi-padlim-borcem-nov-in-zrtvam",
+      "radohova-vas",
+      "radovce-spomenik-palim-borcima",
+      "radozda",
+      "rakek",
+      "rakinac-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "rakovica-spomenik-zrtvama-fasistickog-terora",
+      "rankovce-spomenik-na-padnatite-borci",
+      "rasevica",
+      "rasica-pri-velikih-lascah-spomenik-padlim-v-nob",
+      "raska",
+      "raspor",
+      "rastani",
+      "ravna-dubrava-spomenik-nob",
+      "ravna-gora-spomen-kosturnica",
+      "ravna-gora-spomenik-palim-borcima",
+      "ravne-na-koroskem",
+      "ravne-na-koroskem-spomenik-prezihovemu-vorancu",
+      "ravne-na-koroskem-spomenik-zrtvam-fasizma",
+      "ravni-topolovac-spomen-park",
+      "razanac-spomenik-nob",
+      "razanj",
+      "razboj-ljevcanski-spomenik-zrtvama-fasistickog-ter",
+      "razkrizje-spomenik-zrtvam-nov",
+      "recice-spomenik-petru-lekovicu",
+      "rence-napis-tito-na-velikem-vrhu",
+      "rence-spomenik-skladiscu-ix-korpusa",
+      "resanovci",
+      "resen",
+      "rgotina-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "ribnica-bronasta-skulptura-ribniska-partizanska-dr",
+      "ribnica-lesena-plastika-kurircek",
+      "ribnica-preplah",
+      "ribnica-spomenik-vstaje-in-revolucije",
+      "ribniski-vrh",
+      "ribno-spomenik-borcem-in-talcem-nob",
+      "ricmanje-spomenik-padlim-za-svobodo",
+      "rijeka-13-executed-victims",
+      "rijeka-crnojevica",
+      "rijeka-kozala-spomenik-zidovskim-zrtvama",
+      "rijeka-krimeja-spomenik-palom-nogometasu",
+      "rijeka-liberation",
+      "rijeka-naselje-vulkan-spomenik-borcima-vezice-pali",
+      "rijeka-patriots-rijeka",
+      "rijeka-pehlin-spomenik-palim-borcima-i-zrtvama-fas",
+      "rijeka-ship-builders",
+      "rijeka-spomenik-palim-zeljeznicarima",
+      "ripanj-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "ritopek",
+      "rogatec",
+      "roma-jugoslovenska-spomen-kosturnica",
+      "ronchi-dei-legionari-spomenik-odporu",
+      "rovinj-spomenik-antonu-buckovicu",
+      "rovisce-2",
+      "rovt",
+      "rozaje",
+      "rozaje-top-hill",
+      "rozna-dolina-pri-novi-gorici-spomenik-nob",
+      "rtari-spomenik-palim-borcima",
+      "rubesi",
+      "rudnik",
+      "rudnik-mountain",
+      "rugvica-u-cast-posavskog-odreda",
+      "rujkovac-spomenik-palim-borcima",
+      "ruma",
+      "ruma-spomen-obelezje",
+      "ruski-krstur-spomenik-nob",
+      "sabac-kurir",
+      "sabotin-mountain",
+      "sagrado-zdravscine-spomenik-taboriscnikom",
+      "salakovac-spomenik-nob",
+      "sali-spomenik-palim-borcima",
+      "salvela",
+      "samac-kosturnica-palih-boraca-1990",
+      "samobor-spomenik-palim-borcima-novj",
+      "samotorica-spomenik-padlim-v-nob",
+      "san-dorligo-domio-spomenik-padlim-domacinom",
+      "sansepolcro-jugoslovenska-spomen-kosturnica",
+      "sarajevo-djuro-djakovic",
+      "sarajevo-marijin-dvor-spomenik-josipu-brozu-titu",
+      "sarajevo-vjecna-vatra",
+      "sarani-spomenik-palim-borcima",
+      "sasinci",
+      "savino-selo",
+      "savogna-peci-spomenik-padlim-in-zrtvam",
+      "savogna-spomenik-padlim-v-osvobodilni-vojni",
+      "secanj",
+      "sedobro-spomenik-ljubisu-miodragovicu",
+      "sefkerin",
+      "seget-donji",
+      "sela-na-krasu-spomenik-jurisnemu-bataljonu",
+      "selce",
+      "selce-spomenik-na-nob",
+      "selenca",
+      "selevac",
+      "seliste",
+      "selo-pri-vodicah-2",
+      "selova-grapa-spomenik-duri-dakovicu-hecimovicu",
+      "semovec",
+      "sencur-spomenik-talcem-nob",
+      "senj",
+      "senj-spomenik-tri-mornara",
+      "senozeti-grobisce-padlih-na-murovici-1943",
+      "sentanel-spomenik-nob",
+      "sentjanz",
+      "sentjernej",
+      "sentjur",
+      "sentrupert-nad-laskim",
+      "sentvid-pri-sticni-spomenik-kurirjem",
+      "seskovo",
+      "sesvete-spomenik-poginulim-borcima-sesveta",
+      "sevnica-spomenik-borcem-nob",
+      "sgonico-gabrovizza-monumento-ai-caduti-nella-lotta-contro-il-nazifascismo",
+      "sgonico-spomenik-padlim-za-osvoboditev",
+      "sibenik-spomenik-sudionicima-revolucionarnog-radni",
+      "sibenik-spomenik-zdravstvenim-radnicima-poginulim",
+      "sibenik-zablace",
+      "sicevo",
+      "sid",
+      "simic-s-farm",
+      "sinj",
+      "sinj-palim-borcima",
+      "sipovo",
+      "sirig",
+      "sisak-caprag",
+      "sisak-spomenik-palim-borcima",
+      "sisak-zrtvama-fasistickog-terora",
+      "siskovci-spomenik-strijeljanim-taocima",
+      "sjenica-spomen-kosturnica",
+      "skocjan-grob-s-spomenikom-padlim-borcem-in-zrtvam",
+      "skofja-loka-spomenik-jozetu-gregorcicu",
+      "skofja-vas-spomenik-padlim",
+      "skofljica-spomenik-nob",
+      "skopje-apostolski",
+      "skopje-blagoja-despotovski-sovelj",
+      "skopje-butel-spomenik-na-nikola-vapcarov",
+      "skopje-devet-strelani-skopjani",
+      "skopje-dusko-popovik",
+      "skopje-gazi-baba-spomenik-na-metodija-andonov-cento",
+      "skopje-karpos-spomenik-kuzman-josifovski",
+      "skopje-kisela-voda-skulptura-od-nob",
+      "skopje-liberators-skopje",
+      "skopje-metodija-andonov-cento",
+      "skopje-pajko-maalo-spomen-obelezje-na-prvata-konfe",
+      "skopje-partisan-munitions-factory",
+      "skopje-spomenik-4",
+      "skopje-spomenik-5",
+      "skopje-spomenik-kuzman-josifovski-pitu",
+      "skopje-spomenik-na-metodija-satorov-sarlo",
+      "skopje-spomenik-na-rade-jovcevski-korcagin",
+      "skopje-spomenik-na-studentskata-mladina",
+      "skopje-strength-glory-victory",
+      "skopje-tito",
+      "skrad-spomenik-palim-borcima-i-zrtvama-fasizma",
+      "slabinja",
+      "slatina-flower-revolution",
+      "slatina-nikola-miljanovic",
+      "slatina-spomenik",
+      "slatino",
+      "slavonski-brod",
+      "slivje-spomenik-nob",
+      "slobostina-spomenik-zrtvama-fasizma",
+      "slovenj-gradec",
+      "slovenska-bistrica",
+      "slovenski-javornik",
+      "smarca",
+      "smarje-pri-kopru-spomenik-padlim-v-nob",
+      "smartno-ob-paki-spomenik-nob",
+      "smoljana",
+      "smoljinac-spomenik-palim-borcima",
+      "solin",
+      "soline",
+      "solkan-spomenik-osvoboditvi-primorske",
+      "solta",
+      "solun-zejtinlik-partizansko-groblje",
+      "sombor-venac",
+      "sosice-spomen-kosturnica",
+      "sostanj-osrednji-spomenik-nob",
+      "sovodenj-spomenik-padlim",
+      "soze-partizanski-spomenik-brkinski-brigadi",
+      "sozina",
+      "spitalic-spominsko-znamenje-nob-v-zobavi",
+      "split-fallen-split-harbor",
+      "split-lighthouse",
+      "split-prisoners-internees",
+      "split-spomenik-palim-brodogradilisnim-radnicima",
+      "split-zidovima-splita-zrtvama-fasizma",
+      "spomenik-cede-filipovski-dame",
+      "spomenik-olgi-petrov",
+      "sracinec-spomenik-palim-borcima",
+      "srb",
+      "srb-croatian-people-s",
+      "srbinovo",
+      "srbobran",
+      "sremska-mitrovica-spomenik-nob",
+      "sremski-karlovci",
+      "sremski-mihaljevci-bronzana-figura-spomenik-palim",
+      "srima-spomenik-clanovima-kotarskog-komiteta-kph-bi",
+      "srnje-spomenik-palim-borcima",
+      "st-ulrich-s-hill",
+      "stalac-spomenik-palim-borcima-i-zrtvama-fasisticko",
+      "stanari",
+      "standrez-spomenik-padlim-v-nob",
+      "stara-pazova",
+      "starcevo-spomenik-palim-borcima-od-1941-1945",
+      "stari-banovci-slobodan-savkovic",
+      "stari-grad",
+      "stari-gradac-palim-borcima-i-civilnim-zrtvama-iz-m",
+      "stari-kostolac-spomenik-palim-borcima",
+      "stari-log-pri-kocevju-spomenik-talcem",
+      "stari-trg-pri-lozu",
+      "stari-zednik",
+      "staro-bacilo",
+      "starse-spomenik-talcem",
+      "stejanovci",
+      "stepanovicevo-spomenik-nob",
+      "steverjan-spomenik-padlim",
+      "stip-deportiranite-evrei",
+      "stitari-spomenik-nob",
+      "stolac-spomen-kosturnica-palih-boraca",
+      "stopice-grob-s-spomenikom-padlim-borcem-in-zrtvam",
+      "strbac",
+      "strijezevica-spomenik-nob-a",
+      "strosinci-poginulim-borcima-proboja-na-srijemskom",
+      "strucica",
+      "struga",
+      "strumica-ossuary-on-samaranica",
+      "stubline-spomenik-palim-borcima",
+      "subotica",
+      "subotica-aleksandrovo-spomenik-palim-borcima-i-zrt",
+      "subotica-courthouse",
+      "subotica-sloboda",
+      "suhorje-spomenik-edmundu-ramsbothamu",
+      "suhorje-spomenik-padlim-partizanom",
+      "sukosan-spomenik-palim-borcima-nob-i-zrtvama-fasiz",
+      "sunja-spomenik-nob",
+      "surcin-spomenik-palim-borcima",
+      "surduk-danube-partisan-unit",
+      "surduk-lighthouse-danube",
+      "sutjeska-spomenik-mileti-okiljevicu",
+      "suvaja-statua-narodnog-heroja-dusana-kosutica",
+      "sveti-grgur",
+      "sveti-ivan",
+      "sveti-jurij-ob-scavnici-spomenik-spanskim-borcem",
+      "sveti-lovrec",
+      "sveti-nikole-spomenik-na-padnatite-borci",
+      "sveti-ozbolt-spomenik-padlim-v-nob",
+      "sveti-vid-pri-cerknici-grobisce-neznanih-borcev-xv",
+      "svilajnac-spomenik-streljanim-borcima",
+      "svilos",
+      "svinista-spomenik-na-nob",
+      "svirce",
+      "tara-national-park",
+      "tasmarunista-spomenik",
+      "tavankut",
+      "temerin",
+      "temerin-staro-djurdjevo-spomenik-nob",
+      "tenja",
+      "teocak",
+      "tesica",
+      "the-norwegian-house",
+      "tinja",
+      "titel",
+      "titel-spomenik-palim-borcima-19411945",
+      "tivat-spomenik-spasicu-i-maseri",
+      "tjentiste-mjesto-ranjavanja-tita",
+      "tjentiste-spomenik-2-dalmatinskoj-brigadi",
+      "tolmin-spomenik-filmu-na-svoji-zemlji",
+      "tomici",
+      "tomina",
+      "topol-pri-medvodah-spomenik-borcem-in-umrlim-v-tab",
+      "topolcani-spomenik-na-nob",
+      "topolsica",
+      "topusko-3rd-session-zavnoh-2",
+      "tordinci",
+      "tosko-celo-spomenik-kurirjem-dolomitskega-odreda",
+      "travnik",
+      "trboje-spomenik-nob",
+      "trbovlje",
+      "trbovlje-spomenik-izgnancem",
+      "trebence",
+      "trebnje-spomenik-talcem",
+      "trebnje-steber-upora",
+      "trgovisce-spomenik-nob",
+      "trieste-basovizza-spomenik-padlim-v-nob",
+      "trieste-contovello-spomenik-padlim-za-svobodo",
+      "trieste-prosecco-monumento-ai-caduti-nella-lotta-di-liberazione",
+      "trieste-servola-spomenik-padlim-v-boju-za-osvoboditev",
+      "trieste-sottomonte-padli-ne-umrli",
+      "trieste-spomenik-na-grobu-bazoviskih-zrtev",
+      "trnjane-pozarevac-spomenik-palim-borcima",
+      "trnje-spomenik-zboru-aktivistov-of",
+      "trnopolje-spomenik-zrtvama-fasistickog-terora",
+      "trnovce-spomenik-palim-borcima",
+      "trnovo",
+      "trogir",
+      "trsa",
+      "trsce",
+      "trst-spomenik-borcem-jugoslovanske-armade",
+      "trstenik-spomenik-palim-1941-1945",
+      "trubjela",
+      "trzic-spomenik-delavcem-bpt",
+      "trzic-spomenik-nob",
+      "trzisce-spomenik-padlim-borcem-in-zrtvam-okupatorj",
+      "tucepi",
+      "tugare",
+      "tuhobic-mountain",
+      "tuholj-zajednicka-grobnica-zrtava-fasistickog-tero",
+      "tuk-vojni-matic-poljana",
+      "turbe",
+      "turija-spomenik-petru-drapsinu",
+      "turnisce-kip-stefana-kovaca-marka",
+      "tusilovic-spomenik-nob",
+      "tutin",
+      "tuzla-husino-miner-s",
+      "tuzla-spomenik-knjiga",
+      "tuzla-spomenik-suza",
+      "udbina",
+      "ugrinovci-spomenik-palim-borcima-i-zrtvama-fasisti",
+      "ulcinj-freedom",
+      "uljanik",
+      "urije-spomenik-prvom-partizanskom-aerodromu",
+      "usce-spomen-kosturnica",
+      "uzice-spomenik-lomaca",
+      "vabriga",
+      "valjevo-dudic",
+      "valjevo-stjepan-filipovic",
+      "vanga-island",
+      "varazdin",
+      "varazdin-cemetery",
+      "varazdinske-toplice-spomenik-nob",
+      "vares-spomen-kosturnica",
+      "varvarin-selo-spomenik",
+      "vela-luka",
+      "velenje-kip-alfonza-sarha-iztoka",
+      "velenje-pesje-spomenik-nob",
+      "velenje-spomenik-edvardu-kardelju",
+      "veles",
+      "veles-recanski-bavci-spomenik",
+      "veles-spomenik-na-koco-racin",
+      "veles-spomenik-na-koco-racin-2",
+      "veles-spomenik-na-panko-brasnar",
+      "velika-biljanica",
+      "velika-drenova",
+      "velika-ludina-spomenik-nob",
+      "velika-nedelja",
+      "velika-plana",
+      "velika-rujiska",
+      "velika-strana-spomenik-nob-a",
+      "veliki-borak-spomenik-palim-borcima",
+      "veliki-izvor-spomenik-nob",
+      "veliki-lipoglav-spomenik-padlim-na-pugledu",
+      "veliko-gradiste",
+      "veliko-krcevo-spomenik-nob",
+      "veliko-palanciste-spomenik-palim-borcima-nor-a",
+      "veliko-polje-spomenik-nob",
+      "velimlje",
+      "venje-spomenik-palim-borcima-i-prvoj-organizaciji",
+      "venuti",
+      "verd-spomenik-padlim-v-nob",
+      "verzej",
+      "vevce",
+      "victims-of-fascism-square",
+      "vidovec-spomenik-nob",
+      "vidrovan",
+      "vidrovan-formiranju-partizanske-jedinice",
+      "viktorovac-cemetery",
+      "vilovo",
+      "vinarce",
+      "vinoraca-spomenik-milanu-mijalkovicu",
+      "vipava-spomenik-padlim-borcem-nob",
+      "virovitica",
+      "virpazar",
+      "vis-island",
+      "visibaba-spomenik-borcima-nob-a",
+      "visoko-pri-kranju-spomenik-zrtvam-fasisticnega-nas",
+      "visole",
+      "vitomirica",
+      "vitomirica-spomen-obelisk",
+      "vizinada",
+      "vizmarje",
+      "vladicin-han",
+      "vlahovici",
+      "vlasenica",
+      "vlaski-do-spomenik-palim-borcima",
+      "vlasotince",
+      "vlasotince-spomenik-milentiju-popovicu",
+      "vocnjak-spomenik-nob",
+      "vodanj",
+      "vodice",
+      "vogar",
+      "vogosca",
+      "vogrsko",
+      "vojka-spomenik-borcima-nor-a",
+      "vojnic",
+      "vojnik-padlim-borcem-in-zrtvam-fasisticnega",
+      "vojvoda-stepa-skulptura",
+      "volcje-pri-sromljah-spomenik-kurirjem-tv-28",
+      "vracenovici",
+      "vranje",
+      "vranjske-njive",
+      "vrata",
+      "vrata-spomenik-nob",
+      "vrbanj-spomenik-palim-borcima",
+      "vrbas",
+      "vrbnica-spomenik-4-crnogorske-brigade",
+      "vrbnik-spomenik",
+      "vrbovac-spomenik-palim-borcima",
+      "vrbovsko-spomenik-nob-burger",
+      "vrbovsko-spomenik-palim-borcima",
+      "vrdnik",
+      "vrginmost-spomenik-narodnim-herojima-palim-borcima",
+      "vrh-slemen",
+      "vrh-spomenik-padlim-v-obeh-svetovnih-vojnah",
+      "vrhovlje-pri-kojskem-spomenik-petim-partizanom",
+      "vrmdza-spomenik-nob",
+      "vrpolje-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "vrsac-spomen-kosturnica",
+      "vrsi",
+      "vrtoce",
+      "vucak",
+      "vucje-poziv-na-ustanak",
+      "vuhred-spomenik-zrtvam-nob",
+      "vukovar-sapudl-spomen-kosturnica-zrtava-fasizma",
+      "zabalj-spomenik-sonji-marinkovic",
+      "zabja-vas",
+      "zabljak",
+      "zabok-spomenik-palim-borcima",
+      "zadar-spomen-kosturnica",
+      "zadvor",
+      "zagorak-spomenik-dalmatinske-brigade",
+      "zagrad",
+      "zagreb-casualties",
+      "zagreb-crnomerec",
+      "zagreb-crnomerec-plamen-revolucije",
+      "zagreb-december-victims",
+      "zagreb-executed-hostages",
+      "zagreb-holjevac",
+      "zagreb-koncar",
+      "zagreb-mirogoj-spomenik-zidovima-zrtvama-logora-ja",
+      "zagreb-mirogojska-majka-i-dijete",
+      "zagreb-nosenje-ranjenika",
+      "zagreb-pijade",
+      "zagreb-podsused",
+      "zagreb-ribnjak-ivan-goran-kovacic",
+      "zagreb-spansko-spomenik-palim-borcima",
+      "zagreb-spomenik-13-proleterskoj-brigadi",
+      "zagreb-spomenik-marijanu-badelu",
+      "zagreb-spomenik-zrtvama-holokausta-i-ustaskog-rezima",
+      "zagreb-veterinarski-nosenje-ranjenika",
+      "zagreb-vladimir-nazor",
+      "zajecar",
+      "zajecar-spomen-kosturnica-palim-borcima-nor-a",
+      "zakucac",
+      "zalec-spomenik-nob",
+      "zamet",
+      "zamostec",
+      "zaostrog",
+      "zaplanina-spomenik-39-ustreljenim-borcem",
+      "zaton-spomenik-borcima-narodne-revolucije-i-zrtvam",
+      "zaton-spomenik-zrtvama-strijeljanja-13-lipnja-1943",
+      "zavala",
+      "zavalje-spomenik-zrtvama-fasistickog-terora",
+      "zavidovici",
+      "zavoj",
+      "zbelava",
+      "zejinci-spomenik-borbi-kalnickog-partizanskog",
+      "zelinja-spomenik-palim-borcima",
+      "zemun-fallen-fighters",
+      "zenica",
+      "zepce-spomen-kosturnica",
+      "zerjav-2",
+      "zgornja-recica-spomenik-pri-sv-antonu",
+      "zgornje-jarse-spomenik-padlim-borcem-in-zrtvam-fas",
+      "zgornji-duplek",
+      "zlakusa-spomen-park-vesala",
+      "zlatar-spomenik",
+      "zlatibor",
+      "zmajevac-spomenik-palim-borcima",
+      "zmajevo",
+      "zrece-padlim-za-svobodo",
+      "zrenjanin",
+      "zrenjanin-gradnulica-guvno-spomenik-streljanim-rod",
+      "zrenjanin-spomenik-palim-crvenoarmejcima",
+      "zrenjanin-spomenik-streljanim-rodoljubima",
+      "zrenjanin-spomenik-zarku-zrenjaninu",
+      "zrinska-gora",
+      "zrnovnica",
+      "zrnovo",
+      "zupa-niksicka",
+      "zupanov-laz",
+      "zuzemberk",
+      "zvecanje-spomenik-nob",
+      "zvecka-spomenik-palim-borcima-i-zrtvama-fasisticko",
+      "zvezdan-spomenik-palim-borcima"
+    ]
   }
 }

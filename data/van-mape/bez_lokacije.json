@@ -158,7 +158,7 @@
     "naziv": "Mjesto smrti Muhameda Kazaza",
     "nazivEn": "Place of death of Muhamed Kazaz",
     "godina": "pre 1963",
-    "posveta": "na mjestu smrti Muhameda Kazaza",
+    "posveta": "Muhamed Kazaz",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -173,7 +173,7 @@
     "mesto": "Banja Luka",
     "naziv": "Spomenik Pavi Radanu",
     "nazivEn": "Monument to Pavo Radan",
-    "posveta": "Pavi Radanu",
+    "posveta": "Pavo Radan",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -441,7 +441,7 @@
     "nazivEn": "Founding of the local People's Liberation Committee",
     "opis": {
       "sh": "Posvećeno formiranju mesnog narodnooslobodilačkog odbora u oktobru 1941. godine.",
-      "en": "Dedicated to the formation of the local People's Liberation Committee in October 1941."
+      "en": "Dedicated to the formation of the local People’s Liberation Committee in October 1941."
     },
     "godina": "pre 1960",
     "vrsta": "spomen-ploca",
@@ -776,12 +776,15 @@
     "naziv": "Rođenje Mire Popare",
     "nazivEn": "Birthplace of Miro Popara",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Mire Popare.",
-      "en": "Marks the birthplace of People’s Hero Miro Popara."
+      "sh": "Posvećeno narodnom heroju [Miri Popari](Q25460266), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Miro Popara](Q25460266), at the place of his birth."
     },
     "godina": "1988",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q25460266"
+    ],
     "ocena": 0,
     "prednost": 385
   },
@@ -796,12 +799,15 @@
     "naziv": "Rođenje Mire Popare",
     "nazivEn": "Birthplace of Miro Popara",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Mire Popare.",
-      "en": "Marks the birthplace of People’s Hero Miro Popara."
+      "sh": "Posvećeno narodnom heroju [Miri Popari](Q25460266), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Miro Popara](Q25460266), at the place of his birth."
     },
     "godina": "pre 1971",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q25460266"
+    ],
     "ocena": 0,
     "prednost": 385
   },
@@ -865,7 +871,7 @@
     "naziv": "Sabitu Dautoviću",
     "nazivEn": "To Sabit Dautović",
     "godina": "1953",
-    "posveta": "Sabitu Dautoviću",
+    "posveta": "Sabit Dautović",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -993,7 +999,9 @@
     "naziv": "Narodnom heroju Avdi Ćuku",
     "nazivEn": "To NH Avdo Ćuk",
     "godina": "1949",
-    "posveta": "narodnom heroju Avdi Ćuku",
+    "posveta": [
+      "Q12748033"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -1074,12 +1082,15 @@
     "naziv": "Rođenje Dušana Košutića",
     "nazivEn": "Birthplace of Dušan Košutić",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Dušana Košutića.",
-      "en": "Marks the birthplace of People’s Hero Dušan Košutić."
+      "sh": "Posvećeno narodnom heroju [Dušanu Košutiću](Q20434812), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Dušan Košutić](Q20434812), at the place of his birth."
     },
     "godina": "1980-ih",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q20434812"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -1135,6 +1146,9 @@
     "godina": "1959",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q164756"
+    ],
     "ocena": 0,
     "prednost": 384
   },
@@ -1525,7 +1539,7 @@
     "nazivEn": "Workers' conference of 1920",
     "opis": {
       "sh": "Posvećeno radničkoj konferenciji održanoj 1920. godine.",
-      "en": "Dedicated to the workers' conference held in 1920."
+      "en": "Dedicated to the workers’ conference held in 1920."
     },
     "godina": "1959",
     "vrsta": "spomen-ploca",
@@ -1651,7 +1665,9 @@
     "naziv": "Narodnom heroju Mahmutu Bušatliji",
     "nazivEn": "To NH Mahmut Bušatlija",
     "godina": "1949",
-    "posveta": "narodnom heroju Mahmutu Bušatliji",
+    "posveta": [
+      "Q422566"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -1720,12 +1736,15 @@
     "naziv": "Rodno mjesto Adema Buća",
     "nazivEn": "Birthplace of Adem Buć",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Adema Buća.",
-      "en": "Marks the birthplace of People's Hero Adem Buć."
+      "sh": "Posvećeno narodnom heroju [Ademu Buću](Q12748098), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Adem Buć](Q12748098), at the place of his birth."
     },
     "godina": "1984",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q12748098"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -1739,7 +1758,7 @@
     "naziv": "Mjesto rođenja Miloša Pudara",
     "nazivEn": "Birthplace of Miloš Pudar",
     "godina": "1951",
-    "posveta": "na mjestu rođenja Miloša Pudara",
+    "posveta": "Miloš Pudar",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -1769,15 +1788,14 @@
     "mesto": "Gabelo Polje",
     "naziv": "Rođenje Jure Galića Velikog",
     "nazivEn": "Birthplace of Jure Galić Veliki",
-    "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Jure Galića Velikog.",
-      "en": "Marks the birthplace of People’s Hero Jure Galić Veliki."
-    },
     "godina": "1985",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q12747865"
+    ],
     "ocena": 0,
-    "prednost": 129
+    "prednost": 128
   },
   {
     "id": "trebizat-spomen-ploca-na-mjestu-rodjenja-ivana-sus",
@@ -1789,7 +1807,7 @@
     "naziv": "Mjesto rođenja Ivana Sušca Dumonje",
     "nazivEn": "Birthplace of Ivan Sušac Dumonja",
     "godina": "1983",
-    "posveta": "na mjestu rođenja Ivana Sušca Dumonje",
+    "posveta": "Ivan Sušac Dumonja",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -1805,7 +1823,7 @@
     "naziv": "Omeru Mrganu",
     "nazivEn": "To Omer Mrgan",
     "godina": "1980-1981",
-    "posveta": "Omeru Mrganu",
+    "posveta": "Omer Mrgan",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -1956,7 +1974,9 @@
     "nazivEn": "To Nurija Pozderac",
     "godina": "1984",
     "autor": "Amir Polić",
-    "posveta": "Nuriji Pozdercu",
+    "posveta": [
+      "Q12756368"
+    ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -1971,7 +1991,9 @@
     "mesto": "Jošavka",
     "naziv": "Narodnom heroju Đuri Pucaru Starom",
     "nazivEn": "To NH Đuro Pucar Stari",
-    "posveta": "narodnom heroju Đuri Pucaru Starom",
+    "posveta": [
+      "Q6590585"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -1988,7 +2010,7 @@
     "naziv": "Jovici Vukoviću",
     "nazivEn": "To Jovica Vuković",
     "godina": "1975",
-    "posveta": "Jovici Vukoviću",
+    "posveta": "Jovica Vuković",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -2002,11 +2024,13 @@
     },
     "mesto": "Sarajevo",
     "polozaj": "Unknown University of Sarajevo property",
-    "naziv": "Slobodanu Principu-Selji",
-    "nazivEn": "To Slobodan Princip-Seljo",
+    "naziv": "Slobodanu Principu Selji",
+    "nazivEn": "To Slobodan Princip Seljo",
     "godina": "1959",
     "autor": "Ranko Milanović",
-    "posveta": "Slobodanu Principu-Selji",
+    "posveta": [
+      "Q245714"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -2054,12 +2078,15 @@
     "naziv": "Rodno mjesto Jakova Dugandžića",
     "nazivEn": "Birthplace of Jakov Dugandžić",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Jakova Dugandžića.",
-      "en": "Marks the birthplace of People's Hero Jakov Dugandžić."
+      "sh": "Posvećeno narodnom heroju [Jakovu Dugandžiću](Q40399), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Jakov Dugandžić](Q40399), at the place of his birth."
     },
     "godina": "1978",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q40399"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -2073,7 +2100,7 @@
     "naziv": "Mjesto rođenja Ivana Krndelja",
     "nazivEn": "Birthplace of Ivan Krndelj",
     "godina": "1962-1978",
-    "posveta": "na mjestu rođenja Ivana Krndelja",
+    "posveta": "Ivan Krndelj",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -2481,7 +2508,7 @@
     "mesto": "Kamenica",
     "naziv": "Mjesto rođenja Miloša Bauka",
     "nazivEn": "Birthplace of Miloš Bauk",
-    "posveta": "na mjestu rođenja Miloša Bauka",
+    "posveta": "Miloš Bauk",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -2544,6 +2571,9 @@
     "godina": "1957",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q164756"
+    ],
     "ocena": 0,
     "prednost": 128
   },
@@ -2592,8 +2622,8 @@
     "naziv": "Spomenik Josipu Brozu Titu",
     "nazivEn": "Monument to Josip Broz Tito",
     "opis": {
-      "sh": "Gradnja spomenika u muzejskom parku prekinuta je 1991. i on nikad nije dovršen: zatečen je samo betonski blok, ne i skulptura.",
-      "en": "Work on the monument in the museum park stopped in 1991 and it was never finished: only a concrete block was recorded, not a sculpture."
+      "sh": "Posvećeno narodnom heroju [Josipu Brozu Titu](Q9161). Gradnja u muzejskom parku stala je 1991. i spomenik nije dovršen: zatečen je samo betonski blok, bez skulpture.",
+      "en": "Dedicated to People’s Hero [Josip Broz Tito](Q9161). Work in the museum park stopped in 1991 and the monument was never finished. Only a concrete block was recorded, no sculpture."
     },
     "posveta": [
       "Q9161"
@@ -2615,7 +2645,7 @@
     "nazivEn": "Anniversary of the first issue of Glas",
     "opis": {
       "sh": "Posvećeno 25. godišnjici štampanja prvog broja „Glasa“.",
-      "en": "Dedicated to the 25th anniversary of the printing of the first issue of 'Glas'."
+      "en": "Dedicated to the 25th anniversary of the printing of the first issue of 'Glas’."
     },
     "godina": "1968",
     "vrsta": "spomen-ploca",
@@ -2652,12 +2682,15 @@
     "naziv": "Nekadašnji grob Nikole Marakovića Nine",
     "nazivEn": "Former Grave of Nikola Maraković Nina",
     "opis": {
-      "sh": "Nekadašnji grob Nikole Marakovića Nine. Ostaci su pre 1991. preneti u Hrvatsku Kostajnicu; nije poznato da li staro grobno mesto ima obeležje.",
-      "en": "Nikola Maraković Nina’s former grave. His remains were moved to Hrvatska Kostajnica before 1991; it is not known whether a marker survives at the old grave."
+      "sh": "Posvećeno narodnom heroju [Nikoli Marakoviću Nini](Q10990863), ovdje nekad sahranjenom. Ostaci su prije 1991. prenijeti u Hrvatsku Kostajnicu; nije poznato ima li stari grob obilježje.",
+      "en": "Dedicated to People’s Hero [Nikola Maraković Nina](Q10990863), once buried here. His remains were moved to Hrvatska Kostajnica before 1991; it is not known if the old grave is marked."
     },
     "godina": "pre 1969",
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q10990863"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -2742,8 +2775,8 @@
     "naziv": "Boravak Ivana Gorana Kovačića",
     "nazivEn": "Ivan Goran Kovačić’s stay",
     "opis": {
-      "sh": "Obeležava mesto na kojem je [Ivan Goran Kovačić](Q835790) boravio pre smrti.",
-      "en": "Marks the site where [Ivan Goran Kovačić](Q835790) stayed before his death."
+      "sh": "Posvećeno boravku pjesnika [Ivana Gorana Kovačića](Q835790) na ovom mjestu prije smrti.",
+      "en": "Dedicated to the stay of the poet [Ivan Goran Kovačić](Q835790) at this spot before his death."
     },
     "posveta": [
       "Q835790"
@@ -2871,12 +2904,15 @@
     "naziv": "Spomenik Nikoli Marakoviću Nini i VII banijskoj brigadi",
     "nazivEn": "Monument to Nikola Maraković Nina and the VII Banija Brigade",
     "opis": {
-      "sh": "Posvećeno narodnom heroju Nikoli Marakoviću Nini i pripadnicima VII banijske brigade.",
-      "en": "Dedicated to People's Hero Nikola Maraković Nina and members of the VII Banija Brigade."
+      "sh": "Posvećeno narodnom heroju [Nikoli Marakoviću Nini](Q10990863) i pripadnicima VII banijske brigade.",
+      "en": "Dedicated to People’s Hero [Nikola Maraković Nina](Q10990863) and members of the VII Banija Brigade."
     },
     "godina": "pre 1958",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q10990863"
+    ],
     "ocena": 1,
     "prednost": 131
   },
@@ -3031,8 +3067,8 @@
     "naziv": "Spomenik pogibiji Ive Lole Ribara",
     "nazivEn": "Memorial to Ivo Lola Ribar",
     "opis": {
-      "sh": "Obeležava mesto smrti narodnog heroja [Ive Lole Ribara](Q1265884).",
-      "en": "Marks the place of death of People’s Hero [Ivo Lola Ribar](Q1265884)."
+      "sh": "Posvećeno narodnom heroju [Ivi Loli Ribaru](Q1265884). Spomenik obilježava mjesto njegove pogibije.",
+      "en": "Dedicated to People’s Hero [Ivo Lola Ribar](Q1265884). The monument marks the place where he was killed."
     },
     "godina": "1948",
     "posveta": [
@@ -3104,7 +3140,9 @@
     "naziv": "Hasan Kikić",
     "godina": "1952",
     "autor": "Ivan Sabolić",
-    "posveta": "Hasan Kikić",
+    "posveta": [
+      "Q548147"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -3120,7 +3158,9 @@
     "naziv": "Mjesto smrti narodnog heroja Pere Bosića",
     "nazivEn": "Place of death of NH Pero Bosić",
     "godina": "1950",
-    "posveta": "na mjestu smrti narodnog heroja Pere Bosića",
+    "posveta": [
+      "Q16086890"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -3136,7 +3176,7 @@
     "naziv": "Mjesto smrti Đoke Čuskića Žike",
     "nazivEn": "Place of death of Đoko Čuskić Žiko",
     "godina": "1955",
-    "posveta": "na mjestu smrti Đoke Čuskića Žike",
+    "posveta": "Đoki Čuskiću Žiki",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -3359,7 +3399,7 @@
     "naziv": "Spomenik Anđelku Lažetiću",
     "nazivEn": "Monument to commemorate Anđelko Lažetić",
     "godina": "1983",
-    "posveta": "Anđelku Lažetiću",
+    "posveta": "Anđelko Lažetić",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -3374,7 +3414,9 @@
     "mesto": "Han Pijesak",
     "naziv": "Mihajlo Bjelaković",
     "godina": "1959",
-    "posveta": "Mihajlo Bjelaković",
+    "posveta": [
+      "Q25460261"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -3424,7 +3466,9 @@
     "naziv": "Spomenik narodnom heroju Mihajlu Bjelakoviću i porodici",
     "nazivEn": "Monument to NH Mihajlo Bjelaković and family",
     "godina": "1964",
-    "posveta": "narodnom heroju Mihajlu Bjelakoviću i porodici",
+    "posveta": [
+      "Q25460261"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -3440,7 +3484,7 @@
     "naziv": "Mjesto rođenja Manojla Popića",
     "nazivEn": "Birthplace of Manojlo Popić",
     "godina": "1975",
-    "posveta": "na mjestu rođenja Manojla Popića",
+    "posveta": "Manojlo Popić",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -3457,8 +3501,8 @@
     "naziv": "Boravak Josipa Broza Tita",
     "nazivEn": "Stay of Josip Broz Tito",
     "opis": {
-      "sh": "Posvećeno boravku [Josipa Broza Tita](Q9161) u januaru 1942. u kući porodice Todorović. Prvobitna ploča iz 1962. zamenjena je 1982. godine.",
-      "en": "Commemorates the stay of [Josip Broz Tito](Q9161) in January 1942 at the Todorović family house. The original 1962 plaque was replaced in 1982."
+      "sh": "Posvećeno boravku narodnog heroja [Josipa Broza Tita](Q9161) u kući porodice Todorović u januaru 1942. Prvobitna ploča iz 1962. zamijenjena je 1982.",
+      "en": "Dedicated to the stay of People’s Hero [Josip Broz Tito](Q9161) at the Todorović family house in January 1942. The original 1962 plaque was replaced in 1982."
     },
     "godina": "1962",
     "posveta": [
@@ -3546,8 +3590,8 @@
     "naziv": "Oslobođenje Vinca",
     "nazivEn": "Liberation of Vinac",
     "opis": {
-      "sh": "Obeležava oslobođenje Vinca od strane [IV crnogorske brigade](Q12761191) 1942.",
-      "en": "Commemorates the liberation of Vinac by the [4th Montenegrin Brigade](Q12761191) in 1942."
+      "sh": "Posvećeno oslobođenju Vinca 1942, koje je izvela [IV crnogorska brigada](Q12761191).",
+      "en": "Dedicated to the liberation of Vinac in 1942 by the [4th Montenegrin Brigade](Q12761191)."
     },
     "posveta": [
       "Q12761191"
@@ -3568,13 +3612,16 @@
     "naziv": "Pogibija Bože Bilića Marjana",
     "nazivEn": "Death of Božo Bilić Marjan",
     "opis": {
-      "sh": "Obeležava mesto smrti narodnog heroja Bože Bilića Marjana.",
-      "en": "Marks the place of death of People's Hero Božo Bilić Marjan."
+      "sh": "Posvećeno narodnom heroju [Boži Biliću Marjanu](Q16088545), na mjestu njegove smrti.",
+      "en": "Dedicated to People’s Hero [Božo Bilić Marjan](Q16088545), at the place where he died."
     },
     "godina": "1951-1968",
     "stanje": "ostecen",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q16088545"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -3740,6 +3787,9 @@
     "godina": "1961",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q6590585"
+    ],
     "ocena": 0,
     "prednost": 128
   },
@@ -4383,7 +4433,7 @@
     "nazivEn": "People's Liberation Committee for Ljubinje",
     "opis": {
       "sh": "Posvećeno formiranju narodnooslobodilačkog odbora za ljubinjski kraj.",
-      "en": "Dedicated to the formation of the People's Liberation Committee for the Ljubinje region."
+      "en": "Dedicated to the formation of the People’s Liberation Committee for the Ljubinje region."
     },
     "godina": "pre 1963",
     "vrsta": "spomen-ploca",
@@ -4430,12 +4480,15 @@
     "naziv": "Rodno mjesto Jure Galića",
     "nazivEn": "Birthplace of Jure Galić",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Jure Galića.",
-      "en": "Marks the birthplace of People's Hero Jure Galić."
+      "sh": "Posvećeno narodnom heroju [Juri Galiću](Q12747865), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Jure Galić](Q12747865), at the place of his birth."
     },
     "godina": "1981",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q12747865"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -4449,12 +4502,15 @@
     "naziv": "Rođenje Enesa Ormana",
     "nazivEn": "Birthplace of Enes Orman",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Enesa Ormana.",
-      "en": "Marks the birthplace of People’s Hero Enes Orman."
+      "sh": "Posvećeno narodnom heroju [Enesu Ormanu](Q61129458), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Enes Orman](Q61129458), at the place of his birth."
     },
     "godina": "1981",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q61129458"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -4468,12 +4524,15 @@
     "naziv": "Rodno mjesto Marijana Primorca",
     "nazivEn": "Birthplace of Marijan Primorac",
     "opis": {
-      "sh": "Rodno mesto narodnog heroja Marijana Primorca. Kada je ploča otkrivena 1981, rodna kuća uređena je kao spomen-kuća; nije poznato da li se danas može obići.",
-      "en": "Birthplace of People’s Hero Marijan Primorac. When the plaque was unveiled in 1981, the house became a memorial house; it is not known if it can be visited today."
+      "sh": "Posvećeno narodnom heroju [Marijanu Primorcu](Q85995957), rođenom ovdje. Kad je ploča otkrivena 1981, rodna kuća uređena je kao spomen-kuća; ne zna se može li se danas obići.",
+      "en": "Dedicated to People’s Hero [Marijan Primorac](Q85995957), born here. When the plaque was unveiled in 1981, the house became a memorial house; it is unknown if it can be visited today."
     },
     "godina": "1981",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q85995957"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -4487,7 +4546,7 @@
     "naziv": "Mjesto rođenja Petra Hrstića",
     "nazivEn": "Birthplace of Petar Hrstić",
     "godina": "1981",
-    "posveta": "na mjestu rođenja Petra Hrstića",
+    "posveta": "Petar Hrstić",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -4575,10 +4634,12 @@
       "lng": 18.8748
     },
     "mesto": "Vukosavci",
-    "naziv": "Boravak narodnog heroja Krste Bjeletića - Krcuna",
-    "nazivEn": "Stay of NH Krsto Bjeletić - Krcun",
+    "naziv": "Boravak narodnog heroja Krste Bjeletića Krcuna",
+    "nazivEn": "Stay of NH Krsto Bjeletić Krcun",
     "godina": "1974",
-    "posveta": "boravku narodnog heroja Krste Bjeletića - Krcuna",
+    "posveta": [
+      "Q25460308"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -4692,6 +4753,9 @@
     "godina": "1951",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q1277476"
+    ],
     "ocena": 0,
     "prednost": 128
   },
@@ -4771,7 +4835,9 @@
     "naziv": "Spomenik Gojku Vukoviću",
     "nazivEn": "Monument to Gojko Vuković",
     "godina": "pre 1964",
-    "posveta": "Gojku Vukoviću",
+    "posveta": [
+      "Q12750382"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -4787,7 +4853,9 @@
     "naziv": "Mjesto rođenja Avde Hume",
     "nazivEn": "Birthplace of Avdo Humo",
     "godina": "1989",
-    "posveta": "na mjestu rođenja Avde Hume",
+    "posveta": [
+      "Q1262077"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -4835,7 +4903,7 @@
     "nazivEn": "Founding of the People's Liberation Committee",
     "opis": {
       "sh": "Posvećeno osnivanju narodnooslobodilačkog odbora u junu 1944. godine.",
-      "en": "Dedicated to the establishment of the People's Liberation Committee in June 1944."
+      "en": "Dedicated to the establishment of the People’s Liberation Committee in June 1944."
     },
     "godina": "1959",
     "vrsta": "spomen-ploca",
@@ -4853,7 +4921,9 @@
     "naziv": "Mjesto strijeljanja Mire Popare i Pavla Kovačevića",
     "nazivEn": "Place of execution of NH Miro Popara and Pavle Kovačević",
     "godina": "1949",
-    "posveta": "na mjestu strijeljanja narodnog heroja Mire Popare i Pavla Kovačevića",
+    "posveta": [
+      "Q25460266"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -4918,16 +4988,19 @@
       "lng": 18.1736
     },
     "mesto": "Lukavac",
-    "naziv": "Rođenje Đukice Grahovca",
-    "nazivEn": "Birthplace of Đukica Grahovac",
+    "naziv": "Rođenje Dukice Grahovca",
+    "nazivEn": "Birthplace of Dukica Grahovac",
     "opis": {
-      "sh": "Obeležava rodno mesto narodnog heroja Đukice Grahovca. Ploča je 2015. bila u lošem stanju.",
-      "en": "Marks the birthplace of People’s Hero Đukica Grahovac. The plaque was in poor condition in 2015."
+      "sh": "Posvećeno narodnom heroju [Dukici Grahovcu](Q22250366), na mjestu gdje je rođen. Ploča je 2015. bila u lošem stanju.",
+      "en": "Dedicated to People’s Hero [Dukica Grahovac](Q22250366), at the place of his birth. The plaque was in poor condition in 2015."
     },
     "godina": "1949",
     "stanje": "ostecen",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q22250366"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -4957,7 +5030,9 @@
     "naziv": "Spomenik narodnom heroju Savi Čoloviću",
     "nazivEn": "Monument to NH Savo Čolović",
     "godina": "pre 1965",
-    "posveta": "narodnom heroju Savi Čoloviću",
+    "posveta": [
+      "Q12758516"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -5136,8 +5211,8 @@
       "lng": 18.4098
     },
     "mesto": "Donja Dubica",
-    "naziv": "Rođenje Mileve Ristić - Mime",
-    "nazivEn": "Birthplace of Mileva Ristić - Mima",
+    "naziv": "Rođenje Mileve Ristić Mime",
+    "nazivEn": "Birthplace of Mileva Ristić Mima",
     "opis": {
       "sh": "Obeležava mesto rođenja Mileve Ristić - Mime.",
       "en": "Marks the birthplace of Mileva Ristić - Mima."
@@ -5157,7 +5232,7 @@
     "naziv": "Mjesto rođenja Živka Dragića",
     "nazivEn": "Birthplace of Živko Dragić",
     "godina": "1959",
-    "posveta": "na mjestu rođenja Živka Dragića",
+    "posveta": "Živko Dragić",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -5301,7 +5376,7 @@
     "nazivEn": "Local People's Liberation Committee",
     "opis": {
       "sh": "Posvećeno mjesnom narodnooslobodilačkom odboru.",
-      "en": "Dedicated to the local People's Liberation Committee."
+      "en": "Dedicated to the local People’s Liberation Committee."
     },
     "godina": "1963",
     "vrsta": "spomen-ploca",
@@ -5640,7 +5715,9 @@
     "naziv": "Ragib Džindo",
     "godina": "pre 1985",
     "autor": "Mustafa Neretlić",
-    "posveta": "Ragib Džindo",
+    "posveta": [
+      "Q13603992"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -5673,7 +5750,7 @@
     "mesto": "Donja Crkvina",
     "naziv": "Marku Dušanoviću",
     "nazivEn": "To Marko Dušanović",
-    "posveta": "Marku Dušanoviću",
+    "posveta": "Marko Dušanović",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -5690,13 +5767,16 @@
     "naziv": "Rođenje Pere Bosića",
     "nazivEn": "Birthplace of Pero Bosić",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Pere Bosića.",
-      "en": "Marks the birthplace of People’s Hero Pero Bosić."
+      "sh": "Posvećeno narodnom heroju [Peri Bosiću](Q16086890), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Pero Bosić](Q16086890), at the place of his birth."
     },
     "godina": "1956",
     "autor": "Marko Mašić",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q16086890"
+    ],
     "ocena": 0,
     "prednost": 449
   },
@@ -5806,7 +5886,7 @@
     "nazivEn": "Formation of the Liberation Committee and SKOJ committee",
     "opis": {
       "sh": "Posvećeno formiranju narodnooslobodilačkog odbora i komiteta SKOJ-a.",
-      "en": "Dedicated to the formation of the People's Liberation Committee and the SKOJ committee."
+      "en": "Dedicated to the formation of the People’s Liberation Committee and the SKOJ committee."
     },
     "godina": "1983",
     "vrsta": "spomen-ploca",
@@ -5995,12 +6075,15 @@
     "naziv": "Pogibija Pavla Goranina Ilije",
     "nazivEn": "Death of Pavle Goranin Ilija",
     "opis": {
-      "sh": "Obeležava mesto smrti narodnog heroja Pavla Goranina Ilije.",
-      "en": "Marks the place of death of People’s Hero Pavle Goranin Ilija."
+      "sh": "Posvećeno narodnom heroju [Pavlu Goraninu Iliji](Q12756938), na mjestu njegove smrti.",
+      "en": "Dedicated to People’s Hero [Pavle Goranin Ilija](Q12756938), at the place where he died."
     },
     "godina": "1954",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q12756938"
+    ],
     "ocena": 0,
     "prednost": 385
   },
@@ -6062,7 +6145,9 @@
     "mesto": "Kožlje",
     "naziv": "Narodnom heroju Mihajlu Bjelakoviću",
     "nazivEn": "To NH Mihajlo Bjelaković",
-    "posveta": "narodnom heroju Mihajlu Bjelakoviću",
+    "posveta": [
+      "Q25460261"
+    ],
     "stanje": "ostecen",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
@@ -6283,13 +6368,16 @@
     "naziv": "Spomenik Husi Hodžiću i palim borcima",
     "nazivEn": "Monument to Huso Hodžić and fallen fighters",
     "opis": {
-      "sh": "Posvećeno narodnom heroju Husi Hodžiću i ostalim palim borcima.",
-      "en": "Dedicated to People’s Hero Huso Hodžić and other fallen fighters."
+      "sh": "Posvećeno narodnom heroju [Husi Hodžiću](Q61125102) i ostalim palim borcima.",
+      "en": "Dedicated to People’s Hero [Huso Hodžić](Q61125102) and other fallen fighters."
     },
     "godina": "1959",
     "autor": "Nusret Redžić",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q61125102"
+    ],
     "ocena": 1,
     "prednost": 195
   },
@@ -6381,12 +6469,15 @@
     "naziv": "Rođenje Boriše Kovačevića",
     "nazivEn": "Birthplace of Boriša Kovačević",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja Boriše Kovačevića.",
-      "en": "Marks the birthplace of People’s Hero Boriša Kovačević."
+      "sh": "Posvećeno narodnom heroju [Boriši Kovačeviću](Q16082899), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Boriša Kovačević](Q16082899), at the place of his birth."
     },
     "godina": "pre 1965",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q16082899"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -6402,7 +6493,7 @@
     "nazivEn": "Founding of the People's Liberation Committee",
     "opis": {
       "sh": "Posvećeno formiranju narodnooslobodilačkog odbora u novembru 1941. godine.",
-      "en": "Dedicated to the formation of the People's Liberation Committee in November 1941."
+      "en": "Dedicated to the formation of the People’s Liberation Committee in November 1941."
     },
     "godina": "pre 1965",
     "vrsta": "spomen-ploca",
@@ -6440,7 +6531,9 @@
     "naziv": "Boravak Vrhovnog štaba i Josipa Broza Tita",
     "nazivEn": "Stay of Supreme Headquarters and Josip Broz Tito",
     "godina": "1978",
-    "posveta": "boravku Vrhovnog štaba i Josipa Broza Tita",
+    "posveta": [
+      "Q9161"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -6486,7 +6579,7 @@
     "mesto": "Trebinje",
     "naziv": "Kuća narodnog heroja Asima Zubčevića",
     "nazivEn": "House of NH Asim Zubčević",
-    "posveta": "narodnog heroja Asima Zubčevića",
+    "posveta": "Asim Zubčević",
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -6517,12 +6610,15 @@
     "naziv": "Kuća narodnih heroja Dragice i Rade Pravice",
     "nazivEn": "House of NH Dragica and Rade Pravica",
     "opis": {
-      "sh": "Spomen-kuća obnovljena je 1977, kada je otvorena muzejska postavka. Nije poznato da li postavka još postoji i može li se obići.",
-      "en": "The memorial house was restored in 1977, when a museum exhibition opened. It is not known whether the exhibition survives or can be visited."
+      "sh": "Kuća narodnih heroja [Dragice Pravice](Q12751131) i Rade Pravice. Obnovljena je 1977, kad je otvorena muzejska postavka; nije poznato postoji li ona još i može li se obići.",
+      "en": "The house of People’s Heroes [Dragica Pravica](Q12751131) and Rade Pravica. Restored in 1977, when a museum exhibition opened; that exhibition may no longer exist or be open."
     },
     "godina": "1977",
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q12751131"
+    ],
     "ocena": 1,
     "prednost": 131
   },
@@ -6539,6 +6635,9 @@
     "godina": "1977",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q12751131"
+    ],
     "ocena": 0,
     "prednost": 384
   },
@@ -6712,11 +6811,14 @@
     "naziv": "KPJ i Vladimiru Periću Valteru",
     "nazivEn": "To the KPJ and Vladimir Perić Valter",
     "opis": {
-      "sh": "Obeležava sedište komiteta KPJ i boravak narodnog heroja Vladimira Perića Valtera 1942-1943.",
-      "en": "Marks the KPJ committee headquarters and the stay of People's Hero Vladimir Perić Valter in 1942-1943."
+      "sh": "Posvećeno sjedištu komiteta KPJ i boravku narodnog heroja [Vladimira Perića Valtera](Q1275203) 1942–1943.",
+      "en": "Dedicated to the Communist Party committee headquarters and the stay of People’s Hero [Vladimir Perić Valter](Q1275203) in 1942–1943."
     },
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q1275203"
+    ],
     "ocena": 0,
     "prednost": 129
   },
@@ -7147,6 +7249,9 @@
     "naziv": "Memorijalni muzej Nikole Kovačevića",
     "vrsta": "muzej",
     "drzava": "Montenegro",
+    "posveta": [
+      "Q16380499"
+    ],
     "ocena": 4,
     "prednost": 136
   },
@@ -7235,7 +7340,7 @@
     "naziv": "Spomenik Dušanu Gojkoviću",
     "nazivEn": "Monument to commemorate Dušan Gojković",
     "godina": "1988",
-    "posveta": "Dušanu Gojkoviću",
+    "posveta": "Dušan Gojković",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -7287,7 +7392,7 @@
     "drzava": "Serbia",
     "opis": {
       "sh": "Na mestu gde su četnici ubili 23 pripadnika NOP-a. Podignut je 1950. godine.",
-      "en": "On the site where Chetniks killed 23 members of the People's Liberation Movement. It was erected in 1950."
+      "en": "On the site where Chetniks killed 23 members of the People’s Liberation Movement. It was erected in 1950."
     },
     "ocena": 1,
     "prednost": 131
@@ -7433,7 +7538,7 @@
     "mesto": "Radujevac",
     "naziv": "Spomenik Dragomiru Miloševiću",
     "godina": "1960",
-    "posveta": "Dragomiru Miloševiću",
+    "posveta": "Dragomir Milošević",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -7482,7 +7587,7 @@
     "nazivEn": "Collective grave of Yugoslav Partisans and Red Army soldiers",
     "opis": {
       "sh": "Zajednička grobnica i spomenik posvećeni su borcima Narodnooslobodilačke vojske Jugoslavije i Crvene armije.",
-      "en": "The collective grave and monument commemorate fighters of the People's Liberation Army of Yugoslavia and the Red Army."
+      "en": "The collective grave and monument commemorate fighters of the People’s Liberation Army of Yugoslavia and the Red Army."
     },
     "natpis": "Борцима Народноослободилачке војске Југославије и борцима Црвене армије, који су пали у заједничкој борби против фашистичког агресора.",
     "vrsta": "groblje",
@@ -7518,9 +7623,12 @@
     },
     "mesto": "Vujanovo",
     "polozaj": "Spomenik na grobu Stojana Ljubića, narodnog heroja, poginulog 15. decembra 1943. godine.",
-    "naziv": "Spomenik na grobu Stojana Ljubića",
+    "naziv": "Spomenik na grobu Stojana Ljubića Vujanovskog",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "posveta": [
+      "Q16087089"
+    ],
     "ocena": 1,
     "prednost": 386
   },
@@ -7561,7 +7669,7 @@
     "nazivEn": "Monument to Anica Popović and Julka Simović",
     "opis": {
       "sh": "Posvećeno Anici Popović i Julki Simović, koje su četnici ubili zbog učešća u NOP-u.",
-      "en": "Dedicated to Anica Popović and Julka Simović, killed by Chetniks for their involvement in the People's Liberation Movement."
+      "en": "Dedicated to Anica Popović and Julka Simović, killed by Chetniks for their involvement in the People’s Liberation Movement."
     },
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
@@ -7637,7 +7745,7 @@
     "mesto": "Zaselak Brekinje",
     "naziv": "Spomenik Dragiši Iliću",
     "godina": "1949",
-    "posveta": "Dragiši Iliću",
+    "posveta": "Dragiša Ilić",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -7841,7 +7949,7 @@
     "nazivEn": "To fallen Partisan fighters",
     "opis": {
       "sh": "Posvećeno palim borcima Narodnooslobodilačkog rata 1941-1945; česma je u ataru naselja.",
-      "en": "Dedicated to fallen fighters of the People's Liberation War of 1941-1945; the fountain stands in the settlement's surrounding countryside."
+      "en": "Dedicated to fallen fighters of the People’s Liberation War of 1941-1945; the fountain stands in the settlement’s surrounding countryside."
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
@@ -8356,7 +8464,7 @@
     },
     "mesto": "Kačanik",
     "naziv": "Spomenik Blagoju Milidragoviću",
-    "posveta": "Blagoju Milidragoviću",
+    "posveta": "Blagoje Milidragović",
     "vrsta": "spomen-obelezje",
     "drzava": "Kosovo",
     "ocena": 1,
@@ -8581,7 +8689,7 @@
     },
     "mesto": "Suva Reka",
     "naziv": "Bali Kuči",
-    "posveta": "Balija Kučija",
+    "posveta": "Bali Kuči",
     "vrsta": "bista",
     "drzava": "Kosovo",
     "ocena": 1,
@@ -8627,8 +8735,10 @@
     },
     "mesto": "Битола",
     "polozaj": "Zajednički kameno-betonski spomenik sa belom mermernom pločom",
-    "naziv": "Споменик на Вангел Тодоровски-Мајорот и Стево Патако",
-    "posveta": "На Вангел Тодоровски-Мајорот и Стево Ристески-Патако, загинати на ова место во 1942 и 1943 година.",
+    "naziv": "Споменик на Вангел Тодоровски Мајорот и Стево Патако",
+    "posveta": [
+      "Q12274587"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Macedonia",
     "ocena": 1,
@@ -10111,7 +10221,7 @@
     },
     "mesto": "Gramađe",
     "naziv": "Spomenik Bojanu Benkovskom",
-    "posveta": "Bojanu Benkovskom",
+    "posveta": "Bojan Benkovski",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -10246,7 +10356,7 @@
       "lng": 21.7532
     },
     "mesto": "Nova Topola",
-    "naziv": "Spomenik na grobu Dušana Maksimovića-Mirka",
+    "naziv": "Spomenik na grobu Dušana Maksimovića Mirka",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -10293,7 +10403,7 @@
     },
     "mesto": "Sijarina",
     "naziv": "Spomenik Dobrivoju Krivačeviću",
-    "posveta": "Dobrivoju Krivačeviću",
+    "posveta": "Dobrivoje Krivačević",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -10309,6 +10419,9 @@
     "naziv": "Spomenik na grobu Zejnela Ajdinija",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "posveta": [
+      "Q12751988"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -10819,11 +10932,17 @@
     },
     "mesto": "Baljevac",
     "naziv": "Kameni beleg na Jarandolskom brdu",
-    "posveta": "Svetko Kačar, politički komesar Četvrte krajiške brigade, poginuo ovde 29. marta 1944.",
+    "posveta": [
+      "Q61129532"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "opis": {
+      "sh": "Posvećeno narodnom heroju [Svetozaru Kačaru](Q61129532), političkom komesaru Četvrte krajiške brigade, koji je na ovom mestu poginuo 29. marta 1944.",
+      "en": "Dedicated to People’s Hero [Svetozar Kačar](Q61129532), political commissar of the Fourth Krajina Brigade, who was killed on this spot on 29 March 1944."
+    },
     "ocena": 1,
-    "prednost": 130
+    "prednost": 131
   },
   {
     "id": "baljevac-kameni-beleg",
@@ -11083,7 +11202,7 @@
     },
     "mesto": "Prolom",
     "naziv": "Spomen-obeležje posvećeno XVII srpskoj brigadi",
-    "posveta": "posvećeno XVII srpskoj brigadi",
+    "posveta": "XVII srpskoj brigadi",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -11096,7 +11215,7 @@
       "lng": 21.6779
     },
     "mesto": "Biljeg",
-    "naziv": "Spomenik na grobu Ilije Krstića-Žutog",
+    "naziv": "Spomenik na grobu Ilije Krstića Žutog",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -11222,7 +11341,7 @@
     },
     "mesto": "Novi Bračin",
     "naziv": "Spomenik Senjaku Dominiku",
-    "posveta": "Senjaku Dominiku",
+    "posveta": "Senjak Dominik",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -11422,7 +11541,7 @@
     },
     "mesto": "Oglađenovac",
     "naziv": "Spomenik Branislavu Živkoviću",
-    "posveta": "Branislavu Živkoviću",
+    "posveta": "Branislav Živković",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -11436,7 +11555,7 @@
     },
     "mesto": "Oglađenovac",
     "naziv": "Spomenik Zlatiboru Petroviću",
-    "posveta": "Zlatiboru Petroviću",
+    "posveta": "Zlatibor Petrović",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -11450,7 +11569,7 @@
     },
     "mesto": "Oglađenovac",
     "naziv": "Spomenik Živoradu Lukiću",
-    "posveta": "Živoradu Lukiću",
+    "posveta": "Živorad Lukić",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -11753,7 +11872,7 @@
     },
     "mesto": "Mionica",
     "naziv": "Spomenik Živanu Mariću",
-    "posveta": "Živanu Mariću",
+    "posveta": "Živan Marić",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -11770,7 +11889,7 @@
     "nazivEn": "Monument to Đura and Leposava Mihailović",
     "opis": {
       "sh": "Posvećeno Đuri i Leposavi Mihailović, koje su četnici ubili zbog pripadnosti NOP-u.",
-      "en": "Dedicated to Đura and Leposava Mihailović, killed by Chetniks for belonging to the People's Liberation Movement."
+      "en": "Dedicated to Đura and Leposava Mihailović, killed by Chetniks for belonging to the People’s Liberation Movement."
     },
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
@@ -12013,7 +12132,7 @@
     "nazivEn": "Monument to Yugoslav Partisans and Red Army soldiers",
     "opis": {
       "sh": "Posvećeno palim borcima Narodnooslobodilačkog rata i Crvene armije; spomenik je na skveru.",
-      "en": "Dedicated to fallen fighters of the People's Liberation War and Red Army soldiers; the monument stands on a small square."
+      "en": "Dedicated to fallen fighters of the People’s Liberation War and Red Army soldiers; the monument stands on a small square."
     },
     "godina": "1946",
     "natpis": "Палим борцима у народноослободилачком рату за одбрану Југославије и борцима Црвене армије који су учествовали у ослобођењу села Лугавчине",
@@ -12090,7 +12209,7 @@
       "lng": 20.8188
     },
     "mesto": "Seone",
-    "naziv": "Spomenik Stevi Stojiću-Boži",
+    "naziv": "Spomenik Stevi Stojiću Boži",
     "posveta": "Stevi Stojiću-Boži",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
@@ -12222,13 +12341,16 @@
     "naziv": "Jovanu Šerbanoviću",
     "nazivEn": "To Jovan Šerbanović",
     "opis": {
-      "sh": "Posvećeno narodnom heroju Jovanu Šerbanoviću, koji je 1944. poginuo 200 metara južno od česme.",
-      "en": "Dedicated to People’s Hero Jovan Šerbanović, who was killed in 1944 200 metres south of this fountain."
+      "sh": "Posvećeno narodnom heroju [Jovanu Šerbanoviću](Q12747774), koji je 1944. poginuo 200 metara južno od česme.",
+      "en": "Dedicated to People’s Hero [Jovan Šerbanović](Q12747774), who was killed in 1944 200 metres south of this fountain."
     },
     "godina": "1951",
     "natpis": "На 200 м према југу од ове спомен-чесме погинуо је 1944. године народни херој Јован Шербановић…",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
+    "posveta": [
+      "Q12747774"
+    ],
     "ocena": 1,
     "prednost": 131
   },
@@ -12240,7 +12362,9 @@
     },
     "mesto": "Rabrovo",
     "naziv": "Rodna kuća Vojislava Bogdanovića",
-    "posveta": "Vojislav Bogdanović",
+    "posveta": [
+      "Q16380575"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Serbia",
     "ocena": 1,
@@ -12450,7 +12574,7 @@
     "mesto": "Dubravica",
     "naziv": "Spomenik Branislavu Milojkoviću",
     "godina": "1973",
-    "posveta": "Branislavu Milojkoviću",
+    "posveta": "Branislav Milojković",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -12642,7 +12766,9 @@
     },
     "mesto": "Bjeluša",
     "naziv": "Rodna kuća Radiše Radosavljevića Soše",
-    "posveta": "Radiša Radosavljević Soša",
+    "posveta": [
+      "Q61129544"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Serbia",
     "ocena": 1,
@@ -12876,7 +13002,7 @@
     },
     "mesto": "Brezova",
     "naziv": "Miloradu Radojičiću",
-    "posveta": "Miloradu Radojičiću",
+    "posveta": "Milorad Radojičić",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
     "ocena": 1,
@@ -13074,7 +13200,7 @@
     "nazivEn": "Monument to fallen Partisan fighters",
     "opis": {
       "sh": "Posvećeno borcima palim u Narodnooslobodilačkoj borbi na području Narodnooslobodilačkog odbora Jasenovo.",
-      "en": "Dedicated to fighters who fell in the People's Liberation Struggle in the area of the Jasenovo People's Liberation Committee."
+      "en": "Dedicated to fighters who fell in the People’s Liberation Struggle in the area of the Jasenovo People’s Liberation Committee."
     },
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
@@ -13149,6 +13275,9 @@
     "naziv": "Spomenik na grobu Milorada Bondžulića",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "posveta": [
+      "Q4093295"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -13160,7 +13289,9 @@
     },
     "mesto": "Srednja Dobrinja",
     "naziv": "Rodna kuća Radosava Kovačevića",
-    "posveta": "Radosav Kovačević",
+    "posveta": [
+      "Q4225713"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Serbia",
     "ocena": 1,
@@ -13177,7 +13308,7 @@
     "nazivEn": "Monument at the collective grave of Yugoslav Partisan fighters",
     "opis": {
       "sh": "Spomenik označava zajedničku grobnicu sedmorice neidentifikovanih boraca NOVJ poginulih u borbama.",
-      "en": "The monument marks the collective grave of seven unidentified fighters of the People's Liberation Army of Yugoslavia killed in battle."
+      "en": "The monument marks the collective grave of seven unidentified fighters of the People’s Liberation Army of Yugoslavia killed in battle."
     },
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
@@ -13283,6 +13414,9 @@
     "naziv": "Spomenik na grobu Milosava Stikovića",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "posveta": [
+      "Q16087175"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -13297,7 +13431,7 @@
     "nazivEn": "Monument to fallen fighters of Montenegrin and Sandžak brigades",
     "opis": {
       "sh": "Posvećeno borcima i rukovodiocima crnogorskih i sandžačkih brigada NOVJ koji su ovde poginuli u borbi protiv nemačkih snaga.",
-      "en": "Dedicated to fighters and leaders of the Montenegrin and Sandžak brigades of the People's Liberation Army of Yugoslavia killed here fighting German forces."
+      "en": "Dedicated to fighters and leaders of the Montenegrin and Sandžak brigades of the People’s Liberation Army of Yugoslavia killed here fighting German forces."
     },
     "godina": "1961",
     "natpis": "Борцима и руководиоцима из црногорских и санджачких бригада НОВЈ палим овде у борби од Немаца, четника и муслиманске милиције…",
@@ -13314,7 +13448,7 @@
     },
     "mesto": "Koševine",
     "naziv": "Spomenik Milanu Drčeliću",
-    "posveta": "Milanu Drčeliću",
+    "posveta": "Milan Drčelić",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -13382,7 +13516,7 @@
     },
     "mesto": "Kragujevac",
     "naziv": "Spomenik Milivoju Milentijeviću",
-    "posveta": "Milivoju Milentijeviću",
+    "posveta": "Milivoje Milentijević",
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
@@ -13704,8 +13838,10 @@
       "lng": 21.4807
     },
     "mesto": "Busilovac",
-    "naziv": "Rodna kuća Momčila Popovića",
-    "posveta": "Momčilo Popović",
+    "naziv": "Rodna kuća Momčila Popovića Ozrena",
+    "posveta": [
+      "Q12755714"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Serbia",
     "ocena": 1,
@@ -13829,7 +13965,9 @@
     },
     "mesto": "Saranovo",
     "naziv": "Rodna kuća Petra Ivanovića",
-    "posveta": "Petar Ivanović",
+    "posveta": [
+      "Q25460304"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Serbia",
     "ocena": 1,
@@ -13881,8 +14019,10 @@
       "lng": 21.2292
     },
     "mesto": "Vinorača",
-    "naziv": "Rodna kuća Milana Mijalkovića",
-    "posveta": "Milan Mijalković",
+    "naziv": "Rodna kuća Milana Mijalkovića Čiče",
+    "posveta": [
+      "Q25459726"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Serbia",
     "ocena": 1,
@@ -14893,7 +15033,9 @@
     "mesto": "Ratkovac",
     "naziv": "Spomenik Peki Tepavčeviću",
     "godina": "1959",
-    "posveta": "Peki Tepavčeviću",
+    "posveta": [
+      "Q61130309"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Kosovo",
     "ocena": 1,
@@ -15026,6 +15168,9 @@
     "naziv": "Спомен-гробница на Кузман Јосифовски-Питу",
     "vrsta": "groblje",
     "drzava": "Macedonia",
+    "posveta": [
+      "Q3397220"
+    ],
     "ocena": 0,
     "prednost": 128
   },
@@ -15216,7 +15361,7 @@
     "drzava": "Serbia",
     "opis": {
       "sh": "Na mestu gde su bugarski okupatori decembra 1941. streljali dvojicu pripadnika NOP-a.",
-      "en": "On the site where the Bulgarian occupiers shot two members of the People's Liberation Movement in December 1941."
+      "en": "On the site where the Bulgarian occupiers shot two members of the People’s Liberation Movement in December 1941."
     },
     "ocena": 1,
     "prednost": 131
@@ -15618,7 +15763,7 @@
     "drzava": "Kosovo",
     "opis": {
       "sh": "Bugarska okupatorska vojska je 1. aprila 1944. kod Tople vode streljala petnaest pripadnika NOP-a.",
-      "en": "Bulgarian occupation forces shot fifteen members of the People's Liberation Movement at Topla Voda on 1 April 1944."
+      "en": "Bulgarian occupation forces shot fifteen members of the People’s Liberation Movement at Topla Voda on 1 April 1944."
     },
     "ocena": 1,
     "prednost": 131
@@ -16040,11 +16185,14 @@
     "naziv": "Spomen-kuća narodnog heroja Mire Popare",
     "nazivEn": "Memorial house of NH Miro Popara",
     "opis": {
-      "sh": "Spomen-kuća narodnog heroja Mire Popare, obnavljana između 1978. i 1980.",
-      "en": "The memorial house of People’s Hero Miro Popara, renovated between 1978 and 1980."
+      "sh": "Spomen-kuća narodnog heroja [Mire Popare](Q25460266), obnavljana između 1978. i 1980.",
+      "en": "The memorial house of People’s Hero [Miro Popara](Q25460266), renovated between 1978 and 1980."
     },
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q25460266"
+    ],
     "ocena": 1,
     "prednost": 131
   },
@@ -16503,7 +16651,7 @@
     "naziv": "Spomenik Dmitru Lukaču",
     "nazivEn": "Monument to Dmitar Lukač",
     "godina": "1981",
-    "posveta": "Dmitru Lukaču",
+    "posveta": "Dmitar Lukač",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -16605,7 +16753,7 @@
     "naziv": "Spomenik na mjestu smrti Zijaha Salihodžića",
     "nazivEn": "Monument to mark the place of death of Zijah Salihodžić",
     "godina": "1981",
-    "posveta": "na mjestu smrti Zijaha Salihodžića",
+    "posveta": "Zijah Salihodžić",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -16711,7 +16859,9 @@
     "naziv": "Spomenik narodnom heroju Danilu Soldatiću",
     "nazivEn": "Monument to NH Danilo Soldatić",
     "godina": "1981",
-    "posveta": "narodnom heroju Danilu Soldatiću",
+    "posveta": [
+      "Q12750658"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -17021,6 +17171,10 @@
     "godina": "pre 1981",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q10990863",
+      "Q16082899"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -17033,7 +17187,7 @@
     "mesto": "Mješaji",
     "naziv": "Grob Rade Ćosovića",
     "nazivEn": "Grave of Rade Ćosović",
-    "posveta": "Rade Ćosovića",
+    "posveta": "Radi Ćosoviću",
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -17049,7 +17203,9 @@
     "naziv": "Spomenik narodnom heroju Spasoju Dragoviću",
     "nazivEn": "Monument to commemorate NH Spasoje Dragović",
     "godina": "pre 1980",
-    "posveta": "narodnom heroju Spasoju Dragoviću",
+    "posveta": [
+      "Q12759111"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -17237,7 +17393,7 @@
     "naziv": "Grob Matiše Mlinarevića",
     "nazivEn": "Grave of Matiša Mlinarević",
     "godina": "1961",
-    "posveta": "Matiše Mlinarevića",
+    "posveta": "Matiši Mlinareviću",
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -17416,7 +17572,9 @@
     "naziv": "Hasanu Kikiću",
     "nazivEn": "To Hasan Kikić",
     "godina": "1985",
-    "posveta": "Hasanu Kikiću",
+    "posveta": [
+      "Q548147"
+    ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -17447,7 +17605,7 @@
     "naziv": "Grob nepoznatog borca I dalmatinske brigade",
     "nazivEn": "Grave of unknown fighter of the I Dalmatian Brigade",
     "godina": "pre 1978",
-    "posveta": "nepoznatog borca I dalmatinske brigade",
+    "posveta": "nepoznatom borcu I dalmatinske brigade",
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -17507,7 +17665,7 @@
     "naziv": "Spomenik Nikoli Luketiću",
     "nazivEn": "Monument to Nikola Luketić",
     "godina": "1954",
-    "posveta": "Nikoli Luketiću",
+    "posveta": "Nikola Luketić",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -17523,7 +17681,7 @@
     "naziv": "Jovanu Skrobiću",
     "nazivEn": "To Jovan Skrobić",
     "godina": "1958",
-    "posveta": "Jovanu Skrobiću",
+    "posveta": "Jovan Skrobić",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -17639,7 +17797,7 @@
     "naziv": "Spomenik Mirku Sikimiću",
     "nazivEn": "Monument to Mirko Sikimić",
     "godina": "1959",
-    "posveta": "Mirku Sikimiću",
+    "posveta": "Mirko Sikimić",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -17717,7 +17875,7 @@
     "naziv": "Mjesto strijeljanja Mitraševića i Stefanovića",
     "nazivEn": "Monument marking site of execution of Jovo Mitrašević and Ljubo Stefanović Majevac",
     "godina": "1985",
-    "posveta": "na mjestu strijeljanja Jove Mitraševića i Ljube Stefanovića Majevca",
+    "posveta": "Jovi Mitraševiću i Ljubi Stefanoviću Majevcu",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -17887,7 +18045,7 @@
     "mesto": "Svodna",
     "naziv": "Spomenik na mjestu smrti Laze Desnice",
     "nazivEn": "Monument to mark place of death of Lazo Desnica",
-    "posveta": "na mjestu smrti Laze Desnice",
+    "posveta": "Lazi Desnici",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -18257,7 +18415,7 @@
     "mesto": "Kokori",
     "naziv": "Grob Đurđa Savićevića",
     "nazivEn": "Grave of Đurađ Savićević",
-    "posveta": "Đurđa Savićevića",
+    "posveta": "Đurđu Savićeviću",
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -18512,7 +18670,7 @@
     "nazivEn": "Monument to Vlajko Arsenić",
     "godina": "1963",
     "autor": "Marko Mašić",
-    "posveta": "Vlajku Arseniću",
+    "posveta": "Vlajko Arsenić",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -18529,7 +18687,7 @@
     "nazivEn": "Monument to Dimitrije Filipović",
     "godina": "1963",
     "autor": "Marko Mašić",
-    "posveta": "Dimitriju Filipoviću",
+    "posveta": "Dimitrije Filipović",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -18595,7 +18753,9 @@
     "naziv": "Spomenik narodnom heroju Milančiću Miljeviću",
     "nazivEn": "Monument to NH Milančić Miljević",
     "godina": "1983-1985",
-    "posveta": "narodnom heroju Milančiću Miljeviću",
+    "posveta": [
+      "Q12796655"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -18936,7 +19096,9 @@
     "mesto": "Aranđelovo",
     "naziv": "Kuća narodnog heroja Vlade Šegrta",
     "nazivEn": "House of NH Vlado Šegrt",
-    "posveta": "narodnog heroja Vlade Šegrta",
+    "posveta": [
+      "Q1264066"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -18952,7 +19114,7 @@
     "naziv": "Grob Alije Ćerimagića",
     "nazivEn": "Grave of Alija Ćerimagić",
     "godina": "pre 1976",
-    "posveta": "Alije Ćerimagića",
+    "posveta": "Alija Ćerimagić",
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -18968,8 +19130,8 @@
     "naziv": "Rođenje Vase Miskina Crnog",
     "nazivEn": "Birthplace of Vaso Miskin Crni",
     "opis": {
-      "sh": "Obeležava mesto rođenja narodnog heroja [Vase Miskina Crnog](Q11218575).",
-      "en": "Marks the birthplace of People’s Hero [Vaso Miskin Crni](Q11218575)."
+      "sh": "Posvećeno narodnom heroju [Vasi Miskinu Crnom](Q11218575), na mjestu gdje je rođen.",
+      "en": "Dedicated to People’s Hero [Vaso Miskin Crni](Q11218575), at the place of his birth."
     },
     "godina": "pre 1971",
     "posveta": [
@@ -18989,7 +19151,9 @@
     "mesto": "Krajkovići",
     "naziv": "Kuća narodnog heroja Rista Vreće",
     "nazivEn": "House of NH Risto Vreća",
-    "posveta": "narodnog heroja Rista Vreće",
+    "posveta": [
+      "Q61130227"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -19004,7 +19168,9 @@
     "mesto": "Vrpolje Ljubomir",
     "naziv": "Kuća narodnog heroja Ljube Miljanovića",
     "nazivEn": "House of NH Ljubo Miljanović",
-    "posveta": "narodnog heroja Ljube Miljanovića",
+    "posveta": [
+      "Q61129816"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -19019,7 +19185,9 @@
     "mesto": "Vrpolje Ljubomir",
     "naziv": "Kuća narodnog heroja Nikole Ljubibratića",
     "nazivEn": "House of NH Nikola Ljubibratić",
-    "posveta": "narodnog heroja Nikole Ljubibratića",
+    "posveta": [
+      "Q25459625"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -19324,12 +19492,15 @@
     "naziv": "Spomenik narodnom heroju Danilu Soldatiću",
     "nazivEn": "Monument to commemorate NH Danilo Soldatić",
     "opis": {
-      "sh": "Starije obeležje Danilu Soldatiću, zasebno od njegove biste. Nije poznato da li još postoji.",
-      "en": "An earlier memorial to Danilo Soldatić, separate from his bust. It may no longer exist."
+      "sh": "Posvećeno narodnom heroju [Danilu Soldatiću](Q12750658). Ovo starije obilježje zasebno je od njegove biste; nije poznato da li još postoji.",
+      "en": "Dedicated to People’s Hero [Danilo Soldatić](Q12750658). This earlier memorial is separate from his bust. It may no longer exist."
     },
     "godina": "pre 1963",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q12750658"
+    ],
     "ocena": 1,
     "prednost": 131
   },
@@ -19721,7 +19892,9 @@
     "naziv": "Narodnom heroju Milošu Dujiću i palim borcima",
     "nazivEn": "To NH Miloš Dujić and fallen fighters",
     "godina": "1984",
-    "posveta": "narodnom heroju Milošu Dujiću i palim borcima",
+    "posveta": [
+      "Q16380613"
+    ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -19906,11 +20079,14 @@
     "naziv": "Spomen-kuća Josipa Broza Tita",
     "nazivEn": "Josip Broz Tito Memorial House",
     "opis": {
-      "sh": "Spomen-kuća vezana za boravak Josipa Broza Tita u Gozvi kod Jeleča.",
-      "en": "A memorial house associated with Josip Broz Tito’s stay at Gozva near Jeleč."
+      "sh": "Spomen-kuća vezana za boravak narodnog heroja [Josipa Broza Tita](Q9161) u Gozvi kod Jeleča.",
+      "en": "A memorial house associated with the stay of People’s Hero [Josip Broz Tito](Q9161) at Gozva near Jeleč."
     },
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q9161"
+    ],
     "ocena": 1,
     "prednost": 131
   },
@@ -20135,7 +20311,7 @@
     "naziv": "Stjepanu Kovačeviću",
     "nazivEn": "To Stjepan Kovačević",
     "godina": "pre 1960",
-    "posveta": "Stjepanu Kovačeviću",
+    "posveta": "Stjepan Kovačević",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -20270,7 +20446,9 @@
     "mesto": "Gunjevci",
     "naziv": "Spomenik Mili Mećavi",
     "nazivEn": "Monument to Mile Mećava",
-    "posveta": "Mili Mećavi",
+    "posveta": [
+      "Q12755351"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -20316,7 +20494,7 @@
     "nazivEn": "Monument to commemorate Milan Radman",
     "godina": "1951",
     "autor": "Đorđe Crnogaća",
-    "posveta": "Milanu Radmanu",
+    "posveta": "Milan Radman",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -20347,7 +20525,7 @@
     "naziv": "Mjesto smrti dr Rose Hadživuković",
     "nazivEn": "Place of death of Dr. Rosa Hadživuković",
     "godina": "pre 1978",
-    "posveta": "na mjestu smrti dr Rose Hadživuković",
+    "posveta": "dr Rosa Hadživuković",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -20363,7 +20541,7 @@
     "naziv": "Spomenik na mjestu rođenja Veselina i Brane Gavrića",
     "nazivEn": "Monument marking birthplace of Veselin and Brano Gavrić",
     "godina": "1982",
-    "posveta": "na mjestu rođenja Veselina i Brane Gavrića",
+    "posveta": "Veselinu i Brani Gavriću",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -20502,7 +20680,7 @@
     "mesto": "Dugo Polje",
     "naziv": "Spomenik Gavrilu Vukmanoviću",
     "nazivEn": "Monument to Gavrilo Vukmanović",
-    "posveta": "Gavrilu Vukmanoviću",
+    "posveta": "Gavrilo Vukmanović",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -20606,7 +20784,9 @@
     "naziv": "Grob narodnog heroja Mire Popare i Pavla Kovačevića",
     "nazivEn": "Grave of of NH Miro Popara and Pavle Kovačević",
     "godina": "pre 1964",
-    "posveta": "narodnog heroja Mire Popare i Pavla Kovačevića",
+    "posveta": [
+      "Q25460266"
+    ],
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
@@ -20867,7 +21047,7 @@
     "mesto": "Bovan",
     "naziv": "Spomenik Olgi Grbić",
     "nazivEn": "Monument to Olga Grbić",
-    "posveta": "Olgi Grbić",
+    "posveta": "Olga Grbić",
     "stanje": "ostecen",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
@@ -21016,7 +21196,9 @@
     "mesto": "Klobuk",
     "naziv": "Kuća narodnog heroja Manojla Benderaća Maje",
     "nazivEn": "House of NH Manojlo Benderać Majo",
-    "posveta": "narodnog heroja Manojla Benderaća Maje",
+    "posveta": [
+      "Q16086568"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -21031,7 +21213,9 @@
     "mesto": "Klobuk",
     "naziv": "Kuća narodnog heroja Ilije Babića",
     "nazivEn": "House of NH Ilija Babić",
-    "posveta": "narodnog heroja Ilije Babića",
+    "posveta": [
+      "Q31182184"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -21076,10 +21260,10 @@
       "lng": 18.2543
     },
     "mesto": "Mijakovići",
-    "naziv": "Muji Jusiću - Rahmanu",
-    "nazivEn": "To Mujo Jusić - Rahman",
+    "naziv": "Muji Jusiću Rahmanu",
+    "nazivEn": "To Mujo Jusić Rahman",
     "godina": "1979",
-    "posveta": "Muji Jusiću - Rahmanu",
+    "posveta": "Muji Jusiću Rahmanu",
     "stanje": "ostecen",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
@@ -21168,16 +21352,19 @@
       "lng": 19.0556
     },
     "mesto": "Liplje",
-    "naziv": "Spomenik prvom grobu Filipa Kljajića",
-    "nazivEn": "Filip Kljajić Original Grave Memorial",
+    "naziv": "Spomenik prvom grobu Filipa Kljajića Fiće",
+    "nazivEn": "Filip Kljajić Fića Original Grave Memorial",
     "opis": {
-      "sh": "Obeležava prvobitno mesto sahrane narodnog heroja Filipa Kljajića.",
-      "en": "Marks the original burial site of People’s Hero Filip Kljajić."
+      "sh": "Posvećeno narodnom heroju [Filipu Kljajiću](Q1563717). Spomenik obilježava mjesto na kome je prvobitno sahranjen.",
+      "en": "Dedicated to People’s Hero [Filip Kljajić](Q1563717). The monument marks his original burial site."
     },
     "godina": "1961",
     "stanje": "ostecen",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q1563717"
+    ],
     "ocena": 1,
     "prednost": 131
   },
@@ -21221,7 +21408,9 @@
     "naziv": "Spomenik narodnom heroju Veljku Lukiću Kurjaku",
     "nazivEn": "Monument to NH Veljko Lukić Kurjak",
     "godina": "1949",
-    "posveta": "narodnom heroju Veljku Lukiću Kurjaku",
+    "posveta": [
+      "Q16086401"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -21718,7 +21907,9 @@
     },
     "mesto": "Gornji Rakovac",
     "naziv": "Spomenik Radisavu Jugoviću",
-    "posveta": "Radisavu Jugoviću",
+    "posveta": [
+      "Q12758089"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -21746,7 +21937,7 @@
     "mesto": "Igoče",
     "naziv": "Spomenik VI istočne Bosanske brigade",
     "godina": "1952",
-    "posveta": "VI istočne Bosanske brigade",
+    "posveta": "VI istočnobosanskoj brigadi",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -21938,7 +22129,9 @@
     },
     "mesto": "Rađići",
     "naziv": "Spomenik Hasanu Kikiću",
-    "posveta": "Hasanu Kikiću",
+    "posveta": [
+      "Q548147"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -22007,9 +22200,12 @@
       "lng": 18.654
     },
     "mesto": "Vrbnica",
-    "naziv": "Mjesto pogibije Ivana-Gorana Kovačića",
+    "naziv": "Mjesto pogibije Ivana Gorana Kovačića",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q835790"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -22051,12 +22247,15 @@
     "naziv": "Pogibija Mihajla Čvore",
     "nazivEn": "Death of Mihajlo Čvoro",
     "opis": {
-      "sh": "Obeležava mesto smrti narodnog heroja Mihajla Čvore.",
-      "en": "Marks the place of death of People's Hero Mihajlo Čvoro."
+      "sh": "Posvećeno narodnom heroju [Mihajlu Čvori](Q12755636). Česma obilježava mjesto njegove pogibije.",
+      "en": "Dedicated to People’s Hero [Mihajlo Čvoro](Q12755636). The fountain marks the place where he was killed."
     },
     "godina": "1952",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
+    "posveta": [
+      "Q12755636"
+    ],
     "ocena": 1,
     "prednost": 131
   },
@@ -22450,7 +22649,7 @@
     "nazivEn": "First Proletarian Brigade offensive",
     "opis": {
       "sh": "Obeležava mesto početka ofanzive Prve proleterske brigade u maju 1944.",
-      "en": "Marks the place where the First Proletarian Brigade's offensive started in May 1944."
+      "en": "Marks the place where the First Proletarian Brigade’s offensive started in May 1944."
     },
     "godina": "1954",
     "vrsta": "spomen-cesma",
@@ -22575,7 +22774,9 @@
     "mesto": "Orahovac",
     "naziv": "Kuća narodnog heroja Radovana Šakotića",
     "nazivEn": "House of NH Radovan Šakotić",
-    "posveta": "narodnog heroja Radovana Šakotića",
+    "posveta": [
+      "Q12758113"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -23029,8 +23230,8 @@
     "naziv": "Spomenik pogibiji Mustafe Dovadžije i drugih",
     "nazivEn": "Memorial to Mustafa Dovadžija and others",
     "opis": {
-      "sh": "Na mestu pogibije Mustafe Dovadžije i drugih, obeležje iz 1958. zamenjeno je spomen-pločom 2008.",
-      "en": "Where Mustafa Dovadžija and others were killed, a 1958 memorial was replaced by a plaque in 2008."
+      "sh": "Posvećeno narodnom heroju [Mustafi Dovadžiji](Q16086979) i drugima koji su ovdje poginuli. Obilježje iz 1958. zamijenjeno je spomen-pločom 2008.",
+      "en": "Dedicated to People’s Hero [Mustafa Dovadžija](Q16086979) and others killed here. A memorial from 1958 was replaced by a plaque in 2008."
     },
     "godina": "1958",
     "vrsta": "spomen-ploca",
@@ -23042,6 +23243,9 @@
         "izvor": "https://www.xiwl.com/w/index.php/Visojevica_-_Spomenik_NOB",
         "opis": "Izvor izričito navodi procenjen položaj blizu vrha Jela na osnovu stare karte1984 i planinarske skice; sama ploča nije potvrđena na tački."
       }
+    ],
+    "posveta": [
+      "Q16086979"
     ],
     "ocena": 0,
     "prednost": 129
@@ -23101,8 +23305,8 @@
     "mesto": "Nova Kasaba",
     "naziv": "Hasan Brkić",
     "opis": {
-      "sh": "Posvećeno Hasanu Brkiću. Bista je možda stajala kod osnovne škole; nije poznato da li još postoji.",
-      "en": "Dedicated to Hasan Brkić. The bust may have stood by the primary school; it may no longer exist."
+      "sh": "Posvećeno narodnom heroju [Hasanu Brkiću](Q2615390). Bista je možda stajala kod osnovne škole; nije poznato da li još postoji.",
+      "en": "Dedicated to People’s Hero [Hasan Brkić](Q2615390). The bust may have stood by the primary school; it may no longer exist."
     },
     "godina": "1965-1984",
     "vrsta": "bista",
@@ -23114,6 +23318,9 @@
         "izvor": "Ranija približna tačka mape",
         "opis": "Približna tačka nije potvrđena lokacija konkretnog objekta."
       }
+    ],
+    "posveta": [
+      "Q2615390"
     ],
     "ocena": 1,
     "prednost": 131
@@ -23371,13 +23578,16 @@
     "mesto": "Trogir",
     "naziv": "Jozo Lozovina Mosor",
     "opis": {
-      "sh": "Posvećeno Jozi Lozovini Mosoru, vođi ustanka na trogirskom području. Sudbina biste nije poznata.",
-      "en": "Dedicated to Jozo Lozovina Mosor, leader of the uprising in the Trogir area. The fate of the bust is unknown."
+      "sh": "Posvećeno narodnom heroju [Jozi Lozovini Mosoru](Q12747806), vođi ustanka na trogirskom području. Sudbina biste nije poznata.",
+      "en": "Dedicated to People’s Hero [Jozo Lozovina Mosor](Q12747806), leader of the uprising in the Trogir area. The fate of the bust is unknown."
     },
     "godina": "1956",
     "autor": "Antun Augustinčić",
     "vrsta": "bista",
     "drzava": "Croatia",
+    "posveta": [
+      "Q12747806"
+    ],
     "ocena": 1,
     "prednost": 195
   },
@@ -23390,13 +23600,16 @@
     "mesto": "Trogir",
     "naziv": "Jozo Lozovina Mosor",
     "opis": {
-      "sh": "Posvećeno Jozi Lozovini Mosoru, vođi ustanka na trogirskom području. Sudbina biste nije poznata.",
-      "en": "Dedicated to Jozo Lozovina Mosor, leader of the uprising in the Trogir area. The fate of the bust is unknown."
+      "sh": "Posvećeno narodnom heroju [Jozi Lozovini Mosoru](Q12747806), vođi ustanka na trogirskom području. Sudbina biste nije poznata.",
+      "en": "Dedicated to People’s Hero [Jozo Lozovina Mosor](Q12747806), leader of the uprising in the Trogir area. The fate of the bust is unknown."
     },
     "godina": "1986",
     "autor": "Ivan Lončar Žan",
     "vrsta": "bista",
     "drzava": "Croatia",
+    "posveta": [
+      "Q12747806"
+    ],
     "ocena": 1,
     "prednost": 195
   },
@@ -23528,7 +23741,9 @@
     },
     "mesto": "Berane",
     "naziv": "Ivan Milutinović",
-    "posveta": "Ivan Milutinović",
+    "posveta": [
+      "Q1280534"
+    ],
     "vrsta": "bista",
     "drzava": "Montenegro",
     "ocena": 1,
@@ -23586,7 +23801,9 @@
     },
     "mesto": "Gradac",
     "naziv": "Radoje Kontić",
-    "posveta": "Radoje Kontić",
+    "posveta": [
+      "Q61130663"
+    ],
     "vrsta": "bista",
     "drzava": "Montenegro",
     "ocena": 1,
@@ -23600,7 +23817,9 @@
     },
     "mesto": "Čitluk",
     "naziv": "Velimir Jakić",
-    "posveta": "Velimir Jakić",
+    "posveta": [
+      "Q12749675"
+    ],
     "vrsta": "bista",
     "drzava": "Montenegro",
     "ocena": 1,
@@ -23614,7 +23833,9 @@
     },
     "mesto": "Čitluk",
     "naziv": "Vladimir Knežević",
-    "posveta": "Vladimir Knežević",
+    "posveta": [
+      "Q12749876"
+    ],
     "vrsta": "bista",
     "drzava": "Montenegro",
     "ocena": 1,
@@ -24036,7 +24257,7 @@
     "mesto": "Rijeka (Kostabela)",
     "naziv": "Spomenik žrtvama fašističkog terora",
     "nazivEn": "Monument to Victims of Fascist Terror",
-    "posveta": "Žrtve fašističkog terora poginule na tom mestu 1944.",
+    "posveta": "žrtvama fašističkog terora poginulim na tom mestu 1944.",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
     "ocena": 1,
@@ -24065,7 +24286,7 @@
     "mesto": "Selce (Jasenova uvala)",
     "naziv": "Spomenik sastanku o podizanju ustanka",
     "nazivEn": "Monument to the Meeting on Launching the Uprising",
-    "posveta": "Sastanak predstavnika KP iz šest sela, 6. jula 1941.",
+    "posveta": "sastanku predstavnika KP iz šest sela 6. jula 1941.",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
     "ocena": 1,
@@ -24110,7 +24331,9 @@
     },
     "mesto": "Crikvenica",
     "naziv": "Tomo Strižić",
-    "posveta": "Tomo Strižić",
+    "posveta": [
+      "Q12015724"
+    ],
     "vrsta": "bista",
     "drzava": "Croatia",
     "ocena": 1,
@@ -24174,7 +24397,7 @@
     "naziv": "Spomen-groblje",
     "nazivEn": "Memorial Cemetery",
     "godina": "1956",
-    "posveta": "Neznani borci NOB",
+    "posveta": "neznanim borcima NOB",
     "vrsta": "groblje",
     "drzava": "Croatia",
     "ocena": 0,
@@ -24285,7 +24508,7 @@
       "lng": 21.3771
     },
     "mesto": "Poneš",
-    "naziv": "Spomenik na grobu Ali Hajitija-Lionija",
+    "naziv": "Spomenik na grobu Ali Hajitija Lionija",
     "vrsta": "spomen-obelezje",
     "drzava": "Kosovo",
     "ocena": 1,
@@ -24396,7 +24619,9 @@
     "naziv": "Blagoje Parović",
     "godina": "1974",
     "autor": "Florijan Mićković",
-    "posveta": "Blagoje Parović",
+    "posveta": [
+      "Q8248571"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -24462,7 +24687,9 @@
     "mesto": "Pribeljci",
     "naziv": "Milan Ilić",
     "godina": "1957",
-    "posveta": "Milan Ilić",
+    "posveta": [
+      "Q4199299"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -24512,7 +24739,9 @@
     "mesto": "Dobrnja",
     "naziv": "Mika Bosnić",
     "godina": "1980",
-    "posveta": "Mika Bosnić",
+    "posveta": [
+      "Q1563680"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -24526,7 +24755,9 @@
     },
     "mesto": "Oštrelj",
     "naziv": "Vaso Kelečević",
-    "posveta": "Vaso Kelečević",
+    "posveta": [
+      "Q20310189"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -24586,9 +24817,9 @@
       "lng": 16.6237
     },
     "mesto": "Čitluk",
-    "naziv": "Vojislav Kecmanović „Đedo“",
+    "naziv": "Vojislav Kecmanović Đedo",
     "godina": "1967-1984",
-    "posveta": "Vojislav Kecmanović „Đedo“",
+    "posveta": "Vojislav Kecmanović Đedo",
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -24634,7 +24865,9 @@
     "mesto": "Jablanica",
     "naziv": "Milak Tešić",
     "godina": "1986",
-    "posveta": "Milak Tešić",
+    "posveta": [
+      "Q61130313"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "polozaj": "Na seoskom groblju",
@@ -24699,7 +24932,9 @@
     },
     "mesto": "Cazin",
     "naziv": "Nurija Pozderac",
-    "posveta": "Nurija Pozderac",
+    "posveta": [
+      "Q12756368"
+    ],
     "vrsta": "bista",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -24746,7 +24981,7 @@
       "lng": 20.7349
     },
     "mesto": "Umčari",
-    "naziv": "Milivoje Stojković",
+    "naziv": "Milivoje Stojković Mića",
     "godina": "1969",
     "autor": "Aleksandar Zarin",
     "posveta": [
@@ -24764,7 +24999,7 @@
       "lng": 20.6543
     },
     "mesto": "Mali Požarevac",
-    "naziv": "Ljubivoje Gajić",
+    "naziv": "Ljubivoje Gajić Đoka",
     "posveta": [
       "Q16083211"
     ],
@@ -24780,7 +25015,7 @@
       "lng": 22.2556
     },
     "mesto": "Knjaževac",
-    "naziv": "Stevan Đorđević-Novak",
+    "naziv": "Stevan Đorđević Novak",
     "godina": "1959",
     "posveta": [
       "Q12759666"
@@ -24848,7 +25083,9 @@
     "naziv": "Milun Minić",
     "godina": "1974",
     "autor": "Živorad Maksimović",
-    "posveta": "Milun Minić",
+    "posveta": [
+      "Q31185394"
+    ],
     "vrsta": "bista",
     "drzava": "Serbia",
     "ocena": 1,
@@ -24894,7 +25131,7 @@
     "naziv": "Stavrija Milanović",
     "godina": "1974",
     "autor": "Milan Četnik",
-    "posveta": "Stavrije Milanovića",
+    "posveta": "Stavrija Milanović",
     "vrsta": "bista",
     "drzava": "Serbia",
     "ocena": 1,
@@ -24907,10 +25144,10 @@
       "lng": 21.9276
     },
     "mesto": "Gojmanovac",
-    "naziv": "Dobrila Stambolić-Stana",
+    "naziv": "Dobrila Stambolić Stana",
     "godina": "1979",
     "autor": "S. Stanković",
-    "posveta": "Dobrila Stambolić-Stana",
+    "posveta": "Dobrila Stambolić Stana",
     "vrsta": "bista",
     "drzava": "Serbia",
     "ocena": 1,
@@ -24923,7 +25160,7 @@
       "lng": 19.8452
     },
     "mesto": "Bogatić",
-    "naziv": "Aleksandar Stanković",
+    "naziv": "Aleksandar Stanković Lala",
     "godina": "1958",
     "posveta": [
       "Q25459955"
@@ -24940,7 +25177,7 @@
       "lng": 19.4834
     },
     "mesto": "Zavlaka",
-    "naziv": "Živan Marković-Žića",
+    "naziv": "Živan Marković Žića",
     "godina": "1958",
     "posveta": [
       "Q16380639"
@@ -24957,10 +25194,10 @@
       "lng": 20.3964
     },
     "mesto": "Belanovica",
-    "naziv": "Steva Marković-Singer",
+    "naziv": "Steva Marković Singer",
     "godina": "1968",
     "autor": "Stevan Bodnarov",
-    "posveta": "Steve Markovića-Singera",
+    "posveta": "Steva Marković Singer",
     "vrsta": "bista",
     "drzava": "Serbia",
     "ocena": 1,
@@ -25037,7 +25274,7 @@
       "lng": 20.6062
     },
     "mesto": "Borač",
-    "naziv": "Dragoljub Božović",
+    "naziv": "Dragoljub Božović Žuća",
     "godina": "1958",
     "posveta": [
       "Q15839096"
@@ -25071,10 +25308,12 @@
       "lng": 20.8351
     },
     "mesto": "Saranovo",
-    "naziv": "Petar Ivanović",
+    "naziv": "Petar Ivanović Perica",
     "godina": "1962",
     "autor": "Stevan Bodnarov",
-    "posveta": "Petar Ivanović",
+    "posveta": [
+      "Q25460304"
+    ],
     "vrsta": "bista",
     "drzava": "Serbia",
     "ocena": 1,
@@ -25178,7 +25417,7 @@
     "mesto": "Vrelo",
     "naziv": "Husni Zajmi",
     "godina": "1964",
-    "posveta": "Husnije Zajmija",
+    "posveta": "Husni Zajmi",
     "vrsta": "bista",
     "drzava": "Kosovo",
     "ocena": 1,
@@ -25254,7 +25493,7 @@
       "lng": 21.7507
     },
     "mesto": "Obilić",
-    "naziv": "Svetozar Dragović",
+    "naziv": "Svetozar Dragović Toza",
     "godina": "1974",
     "autor": "Milovan Krstić",
     "posveta": [
@@ -25685,7 +25924,7 @@
     "nazivEn": "Memorial fountain",
     "opis": {
       "sh": "Posvećeno palim borcima NOR-a i žrtvama fašističkog terora.",
-      "en": "Dedicated to fallen fighters of the People's Liberation War and victims of fascist terror."
+      "en": "Dedicated to fallen fighters of the People’s Liberation War and victims of fascist terror."
     },
     "godina": "1973",
     "vrsta": "spomen-cesma",
@@ -25764,6 +26003,9 @@
     "naziv": "Mirko Jovanović",
     "vrsta": "bista",
     "drzava": "Serbia",
+    "posveta": [
+      "Q12796801"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -26178,8 +26420,8 @@
   {
     "id": "tetovo-bista-na-todor-cipovski-merdzan",
     "mesto": "Тетово",
-    "naziv": "Тодор Циповски - Мерџан",
-    "nazivEn": "Todor Cipovski-Merdžan",
+    "naziv": "Тодор Циповски Мерџан",
+    "nazivEn": "Todor Cipovski Merdžan",
     "godina": "1977",
     "autor": "Jovan Soldatović",
     "posveta": [
@@ -26542,7 +26784,9 @@
     "nazivEn": "To Vojo Grujić",
     "godina": "1990",
     "natpis": "У ОВОЈ КУЋИ РОЂЕН ЈЕ 1913 ГОДИНЕ РЕВОЛУЦИОНАР И КОМУНИСТА НАРОДНИ ХЕРОЈ ВОЈО ГРУЈИЋ\nПОГИНУО КАО ЗАМЈЕНИК КОМАНДАНТА ДРУГОГ БАТАЉОНА ПРВЕ ПРОЛЕТЕРСКЕ БРИГАДЕ 23.3.1943. КОД КАЛИНОВИКА\nОПШТИНСКИ ОДБОР СУБНОР-А ТИТОГРАД 1990 ГОД",
-    "posveta": "Vojo Grujić",
+    "posveta": [
+      "Q47506000"
+    ],
     "ocena": 0,
     "prednost": 128
   },
@@ -27128,6 +27372,9 @@
       "lat": 45.38729,
       "lng": 16.05224
     },
+    "posveta": [
+      "Q12747808"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -27587,7 +27834,7 @@
   {
     "id": "smolonje-mjestu-stradanja-relje-aronovic-jakse",
     "mesto": "Smolonje",
-    "naziv": "Spomenik na mjestu stradanja Relje Aronović - Jakše",
+    "naziv": "Spomenik na mjestu stradanja Relje Aronović Jakše",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
     "godina": "1979",
@@ -28710,6 +28957,9 @@
       "lat": 45.13257,
       "lng": 13.75827
     },
+    "posveta": [
+      "Q12747705"
+    ],
     "ocena": 0,
     "prednost": 192
   },
@@ -28739,6 +28989,9 @@
       "lat": 45.05163,
       "lng": 15.20684
     },
+    "posveta": [
+      "Q13566214"
+    ],
     "ocena": 0,
     "prednost": 192
   },
@@ -30524,6 +30777,9 @@
       "lat": 46.30747,
       "lng": 16.36365
     },
+    "posveta": [
+      "Q4088560"
+    ],
     "ocena": 2,
     "prednost": 452
   },
@@ -31169,6 +31425,9 @@
       "lat": 45.43998,
       "lng": 17.19299
     },
+    "posveta": [
+      "Q4224652"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -31245,6 +31504,9 @@
       "lat": 45.5193,
       "lng": 17.86063
     },
+    "posveta": [
+      "Q1557899"
+    ],
     "ocena": 1,
     "prednost": 450
   },
@@ -31259,6 +31521,9 @@
       "lat": 44.38018,
       "lng": 14.77557
     },
+    "posveta": [
+      "Q2338164"
+    ],
     "ocena": 0,
     "prednost": 128
   },
@@ -31442,6 +31707,9 @@
       "lat": 46.25362,
       "lng": 16.44657
     },
+    "posveta": [
+      "Q12642779"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -31689,6 +31957,9 @@
       "lat": 45.48657,
       "lng": 16.85077
     },
+    "posveta": [
+      "Q12752160"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -31703,6 +31974,9 @@
       "lat": 46.2365,
       "lng": 16.64575
     },
+    "posveta": [
+      "Q4777443"
+    ],
     "ocena": 1,
     "prednost": 130
   },
@@ -32209,7 +32483,9 @@
     "naziv": "Stevica Jovanović",
     "godina": "1954",
     "autor": "Aleksandar Zarin",
-    "posveta": "Stevica Jovanović",
+    "posveta": [
+      "Q12759671"
+    ],
     "vrsta": "bista",
     "drzava": "Serbia",
     "naselje": {
@@ -32468,7 +32744,9 @@
     "naziv": "Dragan Jeftić Škepo",
     "godina": "1976",
     "autor": "Nikola Janković",
-    "posveta": "Dragan Jeftić Škepo, narodni heroj",
+    "posveta": [
+      "Q12757768"
+    ],
     "vrsta": "bista",
     "drzava": "Serbia",
     "naselje": {
@@ -32524,6 +32802,9 @@
       "lat": 42.7059,
       "lng": 22.0586
     },
+    "posveta": [
+      "Q12805290"
+    ],
     "ocena": 1,
     "prednost": 194
   },
@@ -32545,7 +32826,7 @@
   {
     "id": "grocka-ljubivoje-gajic",
     "mesto": "Grocka",
-    "naziv": "Ljubivoje Gajić",
+    "naziv": "Ljubivoje Gajić Đoka",
     "godina": "1983",
     "autor": "Momčilo Krković",
     "posveta": [

@@ -102,6 +102,8 @@ Pročitaj odlučujući knjiški nalaz na originalnom skenu, sa štampanom strano
 
 Za kasniji dokaz koristi datiran obilazak, fotografiju konkretnog objekta sa potvrđenim mestom, izveštaj o obnovi ili komemoraciji ili konzervatorski/muzejski izvor. Kod rušenja ili uklanjanja iz Hrženjaka traži konkretan dokaz obnove ili preseljenja posle 2002.
 
+Za BiH prvo otvori tabelu opštine na spomenicinob.info: kolona „Still Exists“ kaže da li spomenik stoji, je premešten ili uklonjen, a „Date Mapped“ kada je obiđen. Jedna strana tako rešava sve spomenike opštine. Ostalo proveri [snimkom ulice](../../spomenici-lociranje-online/SKILL.md) sa datumom.
+
 Složi hronologiju: podizanje, zabeleženo oštećenje ili uklanjanje, kasnija obnova ili premeštanje, poslednji datirani dokaz. Kasnija fotografija potvrđuje postojanje tada, ne automatski danas. Najava radova ili preseljenja nije potvrda da su završeni; odsustvo iz popisa nije potvrda očuvanosti. Bez dokaza ostavi zaključak neizvestan.
 
 Razlikuj fizičko oštećenje od promene simbola ili opšte oznake oskvrnuća. Poznata kasnija obnova ima prednost nad starim oštećenjem. Zatečeno stanje ne zamenjuj starijim nalazom; istorijski podatak prenosi samo u izričito odobrenom obimu, uz zaseban izvor i vidljivu godinu. Ograničeni prenos ili pilot ne odobrava širu proveru.

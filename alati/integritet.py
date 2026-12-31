@@ -1,6 +1,7 @@
 import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
-from red import BELESKE, EVIDENCIJA_IZVORA, PO_MESTU, STATUSI
+from celine import ISHODI, reseni
+from red import BELESKE, EVIDENCIJA_IZVORA, ISHODI_CELINA, PO_MESTU, STATUSI
 from bodovanje import PRAG_CUVENIH, oceni, ucitaj_znake
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, ucitaj_arhivu, ucitaj_mapu, vidljivi_na_pocetku
 from znanje import ZNANJE, neispravno, ucitaj
@@ -488,7 +489,7 @@ CELINE_NA_ISTOM_MESTU = [
     ('gornja-gorevnica-spomenik-palim-borcima', 'gornja-gorevnica-spomen-cesma'),
     ('banatski-despotovac-spomen-park', 'banatski-despotovac-bista-dusana-cubica'),
     # Ustanove, mali parkovi i partizanska groblja, odluke.json#lociranje-ustanove-i-parkovi-2026-12-25.
-    ('museum-to-1st-prolet-brigade', 'rudo', 'rudo-bista-filipa-kljajica-fice'),
+    ('museum-to-1st-prolet-brigade', 'rudo', 'rudo-bista-filipa-kljajica-fice', 'rudo-bista-josipa-broza-tita'),
     ('trebinje', 'trebinje-bista-asima-zubcevica', 'trebinje-bista-ilije-babica', 'trebinje-bista-ljube-miljanovica', 'trebinje-bista-manojla-benderaca-maje', 'trebinje-bista-milana-zecara', 'trebinje-bista-nikole-ljubibratica', 'trebinje-bista-radovana-sakotica', 'trebinje-bista-riste-vrece', 'trebinje-bista-vase-miskina-crnog'),
     ('kriva-palanka-spomenik-vera-jocik', 'kriva-planaka'),
     ('srebrenik', 'srebrenik-bista-ivana-markovica-irca'),
@@ -590,7 +591,7 @@ CELINE_NA_ISTOM_MESTU = [
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 # spomenik ili bista koji stoje uz niz bista, a nisu deo te celine
-UZ_CELINU = {'rovinj': 'rovinj-biste-pina-budicina-i-mattea-benussija', 'pula-istrian-uprising': 'pula-biste-narodnih-heroja',
+UZ_CELINU = {'rovinj': 'rovinj-biste-pina-budicina-i-mattea-benussija',
              'gevgelija-bista-na-vaso-karajanov': 'gevgelija-biste-narodnih-heroja',
              'konec': 'zagorje-doprsni-kipi-herojev',
              'metlika-spomenik-nob': 'metlika-doprsni-kipi-narodnih-herojev',
@@ -613,6 +614,35 @@ NAJDUZI_NAZIV = 55  # dva reda u prozoru na telefonu
 
 def predug_opis(p):
     return isinstance(p, dict) and any(len(re.sub(r'\[([^\]]+)\]\(Q\d+\)', r'\1', str(t))) > NAJDUZI_OPIS for t in p.values())
+
+
+# Izloženo oružje, sačuvani objekti i murali nisu nikome posvećeni, pa opis kaže šta su; link i zvanje važe i za njih.
+NIJE_POSVECENO = {
+    'history-museum-of-bih-jedrilica-dfs-230',
+    'jablanica-ostaci-mosta-na-neretvi',
+    'jasenovac-reljefna-mapa-logora',
+    'beograd-vojni-muzej-zastava-prve-proleterske',
+    'beograd-staro-sajmiste-centralna-kula',
+    'kadinjaca-partizanski-top',
+    'beograd-dedinje-nosenje-ranjenika',
+    'podpeca-mural-marsal-tito',
+}
+POCETAK_OPISA = {'sh': ('Posvećeno ', 'narodn'), 'en': ('Dedicated to ', 'People’s Hero')}
+NAJVISE_LINKOVA = 4  # toliko posveta staje u opis; zajednički spomenik većem broju ljudi povezuje one koji stanu
+
+
+def losa_posveta_u_opisu(s, posvete):
+    """Opis zamenjuje red „Posvećeno“: počinje posvetom, narodnom heroju daje zvanje, svaku posvetu povezuje, i kaže još nešto."""
+    lose, q_posvete = [], s['posveta']
+    for jezik, (pocetak, zvanje) in POCETAK_OPISA.items():
+        opis = s['opis'][jezik]
+        tekst = re.sub(r'\[([^\]]+)\]\(Q\d+\)', r'\1', opis)
+        povezane = [q for q in q_posvete if f']({q})' in opis]
+        if s['vrsta'] not in ('spomen-kuca', 'muzej') and s['id'] not in NIJE_POSVECENO and not tekst.startswith(pocetak): lose.append(f'{jezik}: ne počinje sa „{pocetak.strip()}“')
+        if len(povezane) < (len(q_posvete) if len(q_posvete) <= NAJVISE_LINKOVA else 1): lose.append(f'{jezik}: posveta nije link')
+        if any(posvete[q].get('heroj') for q in q_posvete) and zvanje not in tekst: lose.append(f'{jezik}: nema zvanja narodnog heroja')
+    if re.fullmatch(r'Posvećeno (narodnom heroju )?\[[^\]]+\]\(Q\d+\)\.', s['opis']['sh']): lose.append('samo ponavlja posvetu: obriši opis')
+    return lose
 
 
 def prevod_u_redu(p):
@@ -645,6 +675,14 @@ ids = collections.Counter(s.get('id') for s in d)
 celina_od = {s.get('id'): s.get('celina') for s in d}
 for i, n in ids.items():
     if n > 1: greske['isti id'].append(i)
+def pogresan_padez(s, posveta):
+    """Red „Posvećeno: …“ nosi ime iz naziva biste („Laza Stojanović“), a ne genitiv („Laze Stojanovića“) ni „na mjestu smrti …“."""
+    if re.match(r'(na mjestu|na mestu|posvećeno|boraca|narodnog heroja)\b', posveta, re.I): return True
+    if s['vrsta'] != 'bista' or bool(cir.search(posveta)) != bool(cir.search(s['naziv'])): return False
+    ime, tekst = (re.findall(r'\w+', x.lower()) for x in (s['naziv'], posveta))
+    return len(ime) == len(tekst) and any(a != b and a[:max(2, len(a) - 2)] == b[:max(2, len(a) - 2)] for a, b in zip(ime, tekst))
+
+
 for s in d:
     i = s.get('id')
     if not i or not re.fullmatch(r'[a-z0-9-]+', i): greske['los id'].append(i)
@@ -686,6 +724,7 @@ for s in d:
     elif 'opis' in s:
         veze = [set(re.findall(r'\]\((Q\d+)\)', s['opis'][j])) for j in ('sh', 'en')]
         if veze[0] != veze[1] or not veze[0] <= set(s.get('posveta') or []): greske['opis: link van posvete ili razlicit po jeziku'].append((i, veze))
+        if s.get('posveta') and all(q in posvete for q in s['posveta']) and (lose := losa_posveta_u_opisu(s, posvete)): greske['opis ne kaze kome je posveceno'].append((i, lose))
     n = s['naziv'] if isinstance(s.get('naziv'), str) else ''
     if n and s.get('drzava') != 'Macedonia' and cir.search(n): greske['cirilica van Makedonije'].append((i, n))
     if n and s.get('drzava') == 'Macedonia' and not cir.search(n): greske['latinica u Makedoniji'].append((i, n))
@@ -693,6 +732,7 @@ for s in d:
         posveta = s['posveta']
         if isinstance(posveta, str):
             if not posveta.strip(): greske['prazna posveta'].append(i)
+            elif pogresan_padez(s, posveta): greske['posveta: ličnost nije u nominativu, ili je u genitivu'].append((i, posveta))
         elif isinstance(posveta, list):
             if not posveta or not all(isinstance(q, str) and q in posvete for q in posveta):
                 greske['posveta van posvete.json'].append((i, posveta))
@@ -789,6 +829,7 @@ for s in d + bez + arhiva:
 zapisi_po_id = {s['id']: s for s in d + bez + arhiva if 'id' in s}
 greske['opis duzi od %d znakova' % NAJDUZI_OPIS] += [i for i, s in zapisi_po_id.items() if predug_opis(s.get('opis'))]
 greske['polozaj nije na latinici'] += [i for i, s in zapisi_po_id.items() if cir.search(s.get('polozaj', ''))]
+greske['crta ispred ratnog imena u nazivu biste'] += [s['id'] for s in d + bez if s['vrsta'] == 'bista' and re.search(' [–—-] ', str(s.get('naziv')))]
 greske['naziv duzi od %d znakova' % NAJDUZI_NAZIV] += [s['id'] for s in d + bez if len(str(s.get('naziv'))) > NAJDUZI_NAZIV]
 greske['polozaj duzi od %d znakova' % NAJDUZI_POLOZAJ] += [i for i, s in zapisi_po_id.items() if len(s.get('polozaj', '')) > NAJDUZI_POLOZAJ]
 for i, provere in json.load(open(PROVERE_SPOMENIKA, encoding='utf8')).items():
@@ -859,6 +900,12 @@ for put in sorted(f for f in os.listdir('data/provere') if f.endswith('.json')):
         if fajl == put:
             for i in podaci.get(kljuc, {}).get('predmeti', {}):
                 if i not in svi_ids: greske['beleška za red.py bez predmeta'].append((kljuc, i))
+    if put == ISHODI_CELINA[0]:
+        ishodi = podaci.get(ISHODI_CELINA[1], {'predmeti': {}, 'pregledanaSlika': []})
+        for i in {*ishodi['predmeti'], *reseni(ishodi)}:
+            if i not in svi_ids: greske['ishod za celinu bez predmeta'].append(i)
+        for i, p in ishodi['predmeti'].items():
+            if p.get('ishod') not in ISHODI: greske['nepoznat ishod za celinu'].append((i, p.get('ishod')))
     if put in map(os.path.basename, PO_MESTU.values()):
         for x in podaci:
             for i in x.get('ids', ()):

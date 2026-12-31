@@ -8,9 +8,13 @@ Celina je mesto, a ne njegov najvažniji spomenik (korisnik, 2026-12-28): „Dol
 
 **I jedan spomenik može biti celina** (korisnik, 2026-12-31, za Kranj, Begunje, Pljevlja i Iriški venac): skulptura, grupa figura ili reljef koji se na terenu prepoznaju kao posebno delo dobijaju svoj zapis kad imaju svoju sliku.
 
+**Razlog za podelu je vredno ili umetničko delo** (korisnik, 2026-12-31): spomenik, skulptura, bista ili reljef pored glavnog spomenika. Grobovi, ploče i slični sporedni delovi sami nisu razlog, pa spomenik sa grobnicom i pločama ostaje jedan zapis. Kad se celina već deli, i ploča ili grob mogu postati njen deo.
+
+Biste ili drugo vredno delo uz spomenik palima čine celinu. Dva samostalna spomenika na istom trgu, bez zajedničkog imena, ostaju susedi.
+
 - Pre deljenja utvrdi koje je delo koje: broj figura, tema i raspored iz izvora moraju da se slože sa slikom. Kad se ne zna koja je OSM tačka čija, deo uzima tačku celine.
 - Glavna figura koju pokazuje slika celine ne dobija drugi zapis sa istom slikom.
-- Svaku staru i neprikazanu sliku celine zatim prebaci uz deo koji prikazuje. Slika „Nekad“ i slika „Sad“ jednog zapisa pokazuju isto delo.
+- Svaku staru i neprikazanu sliku celine zatim prebaci uz deo koji prikazuje. Slika „Nekad“ i slika „Sad“ jednog zapisa pokazuju isto delo. Izuzetak je spomenik koji je na istom mestu zamenjen novim: stari je slika „Nekad“ celine, sa oznakom `prvobitno`, a ne zaseban deo (korisnik, 2026-12-31, za Bojnik).
 
 Kad državna granica deli celinu, opis celine navodi u kojoj je državi koji deo i gde je najbliži granični prelaz (korisnik, 2026-12-29): putniku je to važnije od pojedinosti o celini. Uzor je `batina-memorijalni-kompleks`.
 

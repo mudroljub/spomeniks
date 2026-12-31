@@ -141,10 +141,10 @@ class IntegritetTest(unittest.TestCase):
     def test_duzina_opisa(self):
         posvete = {'Q9161': {'naziv': {'sh': 'Josip Broz Tito'}}}
         s = {**spomenik('test'), 'posveta': ['Q9161']}
-        granica = '[Tito](Q9161)' + 'a' * 184
-        r = self.proveri([{**s, 'opis': {'sh': granica, 'en': '[Tito](Q9161).'}}], posvete=posvete)
+        granica = 'Posvećeno [Tito](Q9161)' + 'a' * 174
+        r = self.proveri([{**s, 'opis': {'sh': granica, 'en': 'Dedicated to [Tito](Q9161).'}}], posvete=posvete)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        predug = {**s, 'opis': {'sh': '[Tito](Q9161).', 'en': granica + 'a'}}
+        predug = {**s, 'opis': {'sh': 'Posvećeno [Titu](Q9161), ovde.', 'en': 'Dedicated to [Tito](Q9161)' + 'a' * 172}}
         r = self.proveri([predug], posvete=posvete)
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('opis duzi od 188', r.stdout)
@@ -163,7 +163,7 @@ class IntegritetTest(unittest.TestCase):
 
     def test_link_u_opisu(self):
         posvete = {'Q9161': {'naziv': {'sh': 'Josip Broz Tito'}}}
-        dobar = {'sh': 'Spomenik [Titu](Q9161).', 'en': 'Monument to [Tito](Q9161).'}
+        dobar = {'sh': 'Posvećeno [Titu](Q9161), koji je ovde govorio.', 'en': 'Dedicated to [Tito](Q9161), who spoke here.'}
         r = self.proveri([{**spomenik('test'), 'posveta': ['Q9161'], 'opis': dobar}], posvete=posvete)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         for zapis in [{'opis': dobar}, {'posveta': ['Q9161'], 'opis': {'sh': dobar['sh'], 'en': 'Monument to Tito.'}}]:
@@ -171,6 +171,25 @@ class IntegritetTest(unittest.TestCase):
                 r = self.proveri([{**spomenik('test'), **zapis}], posvete=posvete)
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
                 self.assertIn('opis: link van posvete', r.stdout)
+
+    def test_opis_pocinje_posvetom_sa_zvanjem_i_linkom(self):
+        posvete = {'Q9161': {'naziv': {'sh': 'Josip Broz Tito'}, 'heroj': True}}
+        dobar = {'sh': 'Posvećeno narodnom heroju [Titu](Q9161), koji je ovde govorio.', 'en': 'Dedicated to People’s Hero [Tito](Q9161), who spoke here.'}
+        # ključ je deo poruke bez naših slova, jer ih konzola na Windowsu menja
+        slucajevi = {
+            'inje sa': {'sh': 'Ovde je govorio narodni heroj [Tito](Q9161).', 'en': 'People’s Hero [Tito](Q9161) spoke here.'},
+            'nema zvanja': {'sh': 'Posvećeno [Titu](Q9161), koji je ovde govorio.', 'en': 'Dedicated to [Tito](Q9161), who spoke here.'},
+            'posveta nije link': {'sh': 'Posvećeno narodnom heroju Titu, koji je ovde govorio.', 'en': 'Dedicated to People’s Hero Tito, who spoke here.'},
+            'samo ponavlja posvetu': {'sh': 'Posvećeno narodnom heroju [Titu](Q9161).', 'en': 'Dedicated to People’s Hero [Tito](Q9161).'},
+        }
+        r = self.proveri([{**spomenik('test'), 'posveta': ['Q9161'], 'opis': dobar}], posvete=posvete)
+        self.assertNotIn('opis ne kaze kome', r.stdout)
+        for poruka, opis in slucajevi.items():
+            with self.subTest(poruka=poruka):
+                r = self.proveri([{**spomenik('test'), 'posveta': ['Q9161'], 'opis': opis}], posvete=posvete)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn('opis ne kaze kome je posveceno', r.stdout)
+                self.assertIn(poruka, r.stdout)
 
     def test_opis_bez_tekstualne_posvete(self):
         r = self.proveri([{**spomenik('test'), 'posveta': 'Palim borcima.', 'opis': {'sh': 'Posvećeno palim borcima.', 'en': 'Dedicated to the fallen.'}}])

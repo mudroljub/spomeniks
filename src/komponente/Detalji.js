@@ -151,28 +151,18 @@ style.textContent = `
     margin-top: 2px;
   }
 
-  .podaci a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .podaci a[data-autor],
-  .podaci .vise-o-posveti {
-    color: var(--boja);
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
-
   .podaci .celina {
     align-items: center;
     background: #f3efe6;
     border: 1px solid #ddd6c8;
     border-radius: 10px;
+    color: inherit;
     display: flex;
     gap: 10px;
     line-height: 1.3;
     margin: 8px 0;
     padding: 6px 10px 6px 6px;
+    text-decoration: none;
   }
 
   .celina .slicica {
@@ -234,20 +224,12 @@ style.textContent = `
     transform: rotate(180deg);
   }
 
-  .vise-o-posveti {
-    white-space: nowrap;
-  }
-
   .opis.ceo {
     cursor: auto;
   }
 
   .opis.ceo svg {
     display: none;
-  }
-
-  a {
-    color: var(--boja);
   }
 
   #dopuna {
@@ -613,11 +595,14 @@ export default class Detalji extends HTMLElement {
     this.clanovi = new Map()
     /** @type {{id: string, skrol: {gore: number, levo: number}} | undefined} */
     this.napustenaCelina = undefined
+    /** Prozor celine iz kog je otvoren prikazani deo; Escape vraća na njega, zajedno sa dugmetom za rutu.
+     * @type {{marker: import('../klase/Marker').default, izRute?: boolean} | undefined} */
+    this.celinaZaPovratak = undefined
 
     this.attachShadow({mode: 'open'})
     this.uvecanaSlika = new UvecanaSlika()
     this.shadowRoot.append(style, this.panel, this.uvecanaSlika)
-    upravljajPanelom(this.panel, () => mapa.fire('izbor', {marker: null}),
+    upravljajPanelom(this.panel, () => this.vratiNaCelinu(),
       () => nazivSpomenika(this.marker?.spomen || {}), () => mapa.getContainer())
 
     mapa.on('izbor', ({marker, izRute, izvor}) => marker ? this.prikazi(marker, izRute, izvor !== 'jezik') : this.sakrij(izvor !== 'istorija'))
@@ -643,8 +628,25 @@ export default class Detalji extends HTMLElement {
       const spomenik = /** @type {HTMLElement} */ (e.target).closest('[data-spomenik]')
       if (!spomenik || !obicanKlik(e)) return
       e.preventDefault()
-      this.stavke.get(spomenik.dataset.spomenik).marker.otvoriProzor('link')
+      const prethodni = {marker: this.marker, izRute: this.izRute}
+      const {marker} = this.stavke.get(spomenik.dataset.spomenik)
+      this.predji({marker})
+      if (marker.spomen.celina === prethodni.marker.spomen.id) this.celinaZaPovratak = prethodni
     })
+  }
+
+  /** Escape sa dela vraća na celinu, a prozor ne zatvara: to rade × i dodir mape. */
+  vratiNaCelinu() {
+    const celina = this.celinaZaPovratak || this.stavke.get(this.marker?.spomen.celina)
+    if (celina) this.predji({marker: celina.marker, izRute: celina.izRute})
+  }
+
+  /** Novi sadržaj uklanja kliknuti link, pa bez fokusa na prozoru Escape ne bi stigao do njega.
+   * @param {{marker: import('../klase/Marker').default, izRute?: boolean}} izbor */
+  predji({marker, izRute}) {
+    mapa.fire('izbor', {marker, izRute, izvor: 'link'})
+    this.panel.setAttribute('aria-label', nazivSpomenika(marker.spomen))
+    this.panel.focus({preventScroll: true})
   }
 
   dajSkrol() {
@@ -663,6 +665,7 @@ export default class Detalji extends HTMLElement {
     if (prethodni && this.clanovi.has(prethodni.id)) this.napustenaCelina = {id: prethodni.id, skrol: this.dajSkrol()}
     // povratak sa spomenika na njegovu celinu nastavlja red spomenika tamo gde je stao
     const povratak = prethodni?.celina === marker.spomen.id && this.napustenaCelina?.id === marker.spomen.id
+    this.celinaZaPovratak = undefined
     this.marker = marker
     this.otvorenU = performance.now()
     this.izRute = izRute
@@ -923,27 +926,23 @@ export default class Detalji extends HTMLElement {
     return link ? `<a href="${escapeHtml(link)}" target="_blank">${tekst}</a>` : tekst
   }
 
-  /** Uz opis nema reda „Posvećeno“: opis kaže kome je spomenik posvećen, a članak je iza „Više“.
+  /** Uz opis nema reda „Posvećeno“: prva rečenica opisa kaže kome je spomenik posvećen, sa zvanjem i linkom.
    * @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta' | 'opis'>} spomen */
   praviPosvetu(spomen) {
     if (this.opisSpomenika(spomen)) return ''
     const posveta = prevod('spomenici', spomen.id)?.posveta || spomen.posveta || []
     if (typeof posveta === 'string') return posveta.trim() ? `${t('posveta')}: ${escapeHtml(posveta.trim())}` : ''
-    const linkovi = posveta.filter(q => this.posvete[q])
-      .map(q => this.linkPosvete(q, this.nazivPosvete(q))).join(', ')
-    return linkovi ? `${t('posveta')}: ${linkovi}` : ''
+    const poznate = posveta.filter(q => this.posvete[q])
+    const sviHeroji = poznate.length > 1 && poznate.every(q => this.posvete[q].heroj)
+    const linkovi = poznate.map(q => (this.posvete[q].heroj && !sviHeroji ? `${t('narodniHeroj')} ` : '') + this.linkPosvete(q, this.nazivPosvete(q))).join(', ')
+    return linkovi ? `${t('posveta')}: ${sviHeroji ? `${t('narodniHeroji')} ` : ''}${linkovi}` : ''
   }
 
-  /** Link u rečenici se lako previdi, pa članak o glavnoj posveti stoji kao „Više“ na kraju, a u tekstu se ne ponavlja.
-   * Jedina posveta je glavna i kad u tekstu nije povezana; među više njih glavnu određuje link u tekstu.
-   * @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta' | 'opis'>} spomen */
+  /** @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'opis'>} spomen */
   praviOpis(spomen) {
     const opis = this.opisSpomenika(spomen)
     if (!opis) return ''
-    const posveta = [spomen.posveta || []].flat()
-    const glavna = posveta.find(q => (posveta.length === 1 || opis.includes(`](${q})`)) && this.adresaPosvete(q))
-    const vise = glavna ? ` <a href="${escapeHtml(this.adresaPosvete(glavna))}" target="_blank" class="vise-o-posveti" title="${this.nazivPosvete(glavna)}">${t('vise')} ›</a>` : ''
-    const tekst = escapeHtml(opis).replace(/\[([^\]]+)\]\((Q\d+)\)/g, (_, deo, q) => q === glavna ? deo : this.linkPosvete(q, deo)) + vise
+    const tekst = escapeHtml(opis).replace(/\[([^\]]+)\]\((Q\d+)\)/g, (_, deo, q) => this.linkPosvete(q, deo))
     return `<span class="opis" tabindex="0" aria-expanded="false"><span class="tekst">${tekst}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>`
   }
 

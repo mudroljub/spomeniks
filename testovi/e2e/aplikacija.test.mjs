@@ -334,14 +334,6 @@ test('opis položaja i napomena o lokaciji prikazuju se samo uz približnu lokac
   assert.deepEqual(redovi, [null, '? Ispred osnovne škole (bez geolokacije)', '? Bez lokacije'])
 })
 
-test('uz opis nema reda „Posvećeno“, a jedina posveta je link „Više“ i kad u opisu nije povezana', async () => {
-  await otvori('#trzic')
-  const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
-  assert.match(await sacekaj(`${prozor}.querySelector('.vise-o-posveti')?.href`, 'link „Više“ u opisu'), /wikipedia\.org/)
-  assert.doesNotMatch(await izvrsi(`document.querySelector('detalji-spomenika').marker.spomen.opis.sh`), /\]\(Q/)
-  assert.equal(await izvrsi(`[...${prozor}.querySelectorAll('.podaci')].some(p => p.textContent.startsWith('Posvećeno:'))`), false)
-})
-
 test('posveta bez opisa prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', async () => {
   const id = 'sabac-bista-vere-blagojevic'
   await otvori('#' + id)
@@ -363,17 +355,39 @@ test('posveta bez opisa prikazuje tekst bez HTML-a i zadržava postojeće wiki l
   assert.equal(await sacekaj(`${red}?.querySelector('a')?.href`, 'wiki posveta posle opisa'), link)
 })
 
-test('glavna posveta iz opisa je link „Više“ na kraju, a ostale ostaju povezane u tekstu', async () => {
-  const id = 'brod-spomen-ploca-ii-dalmatinskoj-proleterskoj-bri'
-  await otvori('#' + id)
+test('sve posvete su u opisu linkovi na mestu gde se pominju', async () => {
+  const spomen = ucitajBazu().find(s => s.opis && Array.isArray(s.posveta) && s.posveta.length === 2 && s.posveta.every(q => s.opis.sh.includes(`](${q})`)))
+  await otvori('?jezik=sh#' + encodeURIComponent(spomen.id))
   const opis = "document.querySelector('detalji-spomenika').shadowRoot.querySelector('.opis')"
-  await sacekaj(`${opis}?.querySelector('.vise-o-posveti')`, 'link „Više“ u opisu')
-  const linkovi = await izvrsi(`[...${opis}.querySelectorAll('a')].map(a => [a.textContent, decodeURI(a.href)])`)
-  assert.deepEqual(linkovi, [
-    ['Druge dalmatinske brigade', 'https://sh.wikipedia.org/wiki/2._dalmatinska_proleterska_udarna_brigada'],
-    ['Više ›', 'https://sh.wikipedia.org/wiki/Bitka_na_Drini_(1943.)'],
-  ])
-  assert.match(await izvrsi(`${opis}.textContent`), /Više ›$/)
+  await sacekaj(`Boolean(${opis}?.querySelector('a'))`, 'link u opisu')
+  assert.deepEqual(await izvrsi(`[...${opis}.querySelectorAll('a')].map(a => a.textContent)`),
+    [...spomen.opis.sh.matchAll(/\[([^\]]+)\]\(Q\d+\)/g)].map(m => m[1]))
+  assert.equal(await izvrsi(`${opis}.textContent`), spomen.opis.sh.replace(/\[([^\]]+)\]\(Q\d+\)/g, '$1'))
+})
+
+test('spoljašnji linkovi izgledaju isto u podacima, naslovu i legendi', async () => {
+  const izgled = link => `(({color, textDecorationLine, textUnderlineOffset: razmak, fontSize}) =>
+    [color, textDecorationLine, (parseFloat(razmak) / parseFloat(fontSize)).toFixed(2)].join())(getComputedStyle(${link}))`
+  const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
+  const posvete = JSON.parse(readFileSync('data/posvete.json', 'utf8'))
+  const saPosvetom = ucitajBazu().find(s => !s.opis && Array.isArray(s.posveta) && s.posveta.length === 1 && posvete[s.posveta[0]].wiki)
+  await otvori('#' + encodeURIComponent(saPosvetom.id))
+  const posveta = `${prozor}.querySelector('.podaci a[target="_blank"]')`
+  await sacekaj(`Boolean(${posveta})`, 'link posvete')
+  const boja = await izvrsi(`(() => {
+    const uzorak = document.body.appendChild(document.createElement('i'))
+    uzorak.style.color = 'var(--boja)'
+    const {color} = getComputedStyle(uzorak)
+    uzorak.remove()
+    return color
+  })()`)
+  const ocekivan = `${boja},underline,0.15`
+  assert.equal(await izvrsi(izgled(posveta)), ocekivan, 'posveta')
+  assert.equal(await izvrsi(izgled("document.querySelector('dugme-legenda').shadowRoot.querySelector('.autori-mape a')")), ocekivan, 'autori mape')
+
+  await otvori('#kolasin-spomenik-veljku-vlahovicu')
+  await sacekaj(`Boolean(${prozor}.querySelector('h2 .vise'))`, 'link Više')
+  assert.equal(await izvrsi(izgled(`${prozor}.querySelector('h2 .vise')`)), ocekivan, 'Više')
 })
 
 test('posveta povezana u opisu nema poseban red, a opis se otvara dodirom', async () => {
@@ -387,6 +401,25 @@ test('posveta povezana u opisu nema poseban red, a opis se otvara dodirom', asyn
   const visine = await izvrsi(`(() => {const o = ${opis}; const pre = o.clientHeight; o.click(); return [pre, o.clientHeight, o.getAttribute('aria-expanded')]})()`)
   assert.ok(visine[1] > visine[0], `opis se ne siri: ${visine}`)
   assert.equal(visine[2], 'true')
+})
+
+test('narodni heroj ima zvanje ispred linka, a uz opis zvanje i link su u prvoj rečenici, bez posebnog reda', async () => {
+  const posvete = JSON.parse(readFileSync('data/posvete.json', 'utf8'))
+  const saHerojem = ucitajBazu().filter(s => Array.isArray(s.posveta) && s.posveta.length === 1 && posvete[s.posveta[0]].heroj)
+  const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
+  const red = `[...${prozor}.querySelectorAll('.podaci')].find(p => p.textContent.startsWith('Posvećeno:'))`
+
+  const bezOpisa = saHerojem.find(s => !s.opis)
+  const {naziv} = posvete[bezOpisa.posveta[0]]
+  await otvori('?jezik=sh#' + encodeURIComponent(bezOpisa.id))
+  assert.equal(await sacekaj(`${red}?.textContent`, 'red Posvećeno'), `Posvećeno: Narodni heroj ${naziv.sh}`)
+  assert.equal(await izvrsi(`${red}.querySelector('a').textContent`), naziv.sh)
+
+  await otvori('?jezik=sh#bosanski-petrovac-bista-zdravka-celara')
+  const opis = `${prozor}.querySelector('.opis')`
+  assert.match(await sacekaj(`${opis}?.textContent`, 'opis'), /^Posvećeno narodnom heroju Zdravku Čelaru/)
+  assert.equal(await izvrsi(`${opis}.querySelector('a').textContent`), 'Zdravku Čelaru')
+  assert.equal(await izvrsi(`Boolean(${red})`), false)
 })
 
 test('na engleskom naslov i opis stižu iz zasebnih fajlova i dopune već otvoren prozor', async () => {
@@ -897,6 +930,33 @@ test('prozor celine vodi na njene spomenike, a prozor spomenika nazad na celinu'
   await klikni(`${prozor}.querySelector('.celina')`)
   await sacekaj(`${ime} === 'Aleja narodnih heroja'`, 'povratak na celinu')
   assert.deepEqual(await izvrsi(skrol), ostavljen, 'red spomenika nastavlja tamo gde je stao')
+})
+
+test('Escape iz dela celine vraća na njen prozor, a nijedan prozor spomenika ne zatvara', async () => {
+  const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
+  const ime = `${prozor}.querySelector('.ime')?.textContent`
+  const skrol = `[${prozor}.querySelector('#panel').scrollTop, ${prozor}.querySelector('.clanovi div').scrollLeft].map(Math.round)`
+  const deo = `${prozor}.querySelector('.clanovi a[data-spomenik="beograd-bista-slavka-rodica"]')`
+  const otvorenaCelina = `!${prozor}.querySelector('#panel').hidden && ${ime} === 'Aleja narodnih heroja' && location.hash === '#beograd-aleja-narodnih-heroja'`
+  const escape = async () => {
+    for (const type of ['keyDown', 'keyUp']) await pregledac.send('Input.dispatchKeyEvent', {type, key: 'Escape', code: 'Escape'})
+  }
+  await otvori('#beograd-aleja-narodnih-heroja')
+  await sacekaj(`Boolean(${deo})`, 'spomenici celine')
+  await izvrsi(`${deo}.scrollIntoView({block: 'end', inline: 'end'})`)
+  const ostavljen = await izvrsi(skrol)
+  await klikni(deo)
+  await sacekaj(`${ime} === 'Slavko Rodić'`, 'spomenik iz celine')
+  await escape()
+  await sacekaj(otvorenaCelina, 'povratak na celinu')
+  assert.deepEqual(await izvrsi(skrol), ostavljen, 'red spomenika nastavlja tamo gde je stao')
+  await escape()
+  assert.equal(await izvrsi(otvorenaCelina), true, 'Escape ne zatvara prozor celine')
+
+  await otvori('#beograd-bista-slavka-rodica')
+  await sacekaj(`${ime} === 'Slavko Rodić'`, 'spomenik otvoren neposredno')
+  await escape()
+  await sacekaj(otvorenaCelina, 'i neposredno otvoren deo vodi na celinu')
 })
 
 const dodirni = async tacke => {
@@ -1987,7 +2047,9 @@ test('aplikacija se otvara na sačuvanoj turi, a link na spomenik ima prednost',
   await otvori()
   const planer = "document.querySelector('planer-rute').shadowRoot"
   await izvrsi(`${planer}.querySelector('#dugme').click()`)
-  await izvrsi(`[...${planer}.querySelectorAll('#spisak-tura li')].find(li => li.querySelector('.ime').textContent === 'Primorska u NOB').querySelector('button').click()`)
+  const tura = `[...${planer}.querySelectorAll('#spisak-tura li')].find(li => li.querySelector('.ime')?.textContent === 'Primorska u NOB')`
+  await sacekaj(`Boolean(${tura})`, 'tura u spisku')
+  await izvrsi(`${tura}.querySelector('button').click()`)
   await otvori()
   const stanje = () => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => {
     const stanice = document.querySelector('planer-rute').stanice()
@@ -3156,7 +3218,7 @@ test('stara fotografija se osvezi pod istim URL-om i nova ostaje dostupna bez mr
   }
 })
 
-test('paneli dobijaju fokus, Escape ih zatvara i vraca fokus na dugme', async () => {
+test('paneli dobijaju fokus, Escape ih zatvara i vraca fokus na dugme, a prozor spomenika ostaje otvoren', async () => {
   await otvori()
   await izvrsi(`import('./src/klase/mapa.js').then(({mapa})=>void mapa.fire('pozicija',{latlng:L.latLng(44,20)}))`)
   for (const selektor of ['dugme-legenda', 'planer-rute', 'lista-najblizih', 'panel-filteri', 'prijava-spomenika']) {
@@ -3175,7 +3237,7 @@ test('paneli dobijaju fokus, Escape ih zatvara i vraca fokus na dugme', async ()
   await sacekaj(`(()=>{const d=document.querySelector('detalji-spomenika');return d.shadowRoot.activeElement===d.panel && !!d.panel.getAttribute('aria-label')})()`, 'fokus detalja')
   await pregledac.send('Input.dispatchKeyEvent', {type:'keyDown', key:'Escape', code:'Escape'})
   await pregledac.send('Input.dispatchKeyEvent', {type:'keyUp', key:'Escape', code:'Escape'})
-  assert.equal(await izvrsi(`document.querySelector('detalji-spomenika').panel.hidden`), true)
+  assert.equal(await izvrsi(`document.querySelector('detalji-spomenika').panel.hidden`), false)
 })
 
 test('nepotpuno ucitavanje ne skracuje sacuvanu automatsku turu i daje tacnu poruku', async () => {

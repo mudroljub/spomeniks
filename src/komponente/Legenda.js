@@ -1,6 +1,6 @@
 // @ts-check
 import {mapa, autoriMape} from '../klase/mapa.js'
-import {stilPanela, upravljajPanelom} from '../utils/ui.js'
+import {stilLinka, stilPanela, upravljajPanelom} from '../utils/ui.js'
 import {t} from '../utils/jezik.js'
 import {izgledMarkera, znak, znakVrste, visinaObeliska} from '../utils/ikonice.js'
 import {vrsteFiltera} from '../utils/vaznost.js'
@@ -8,6 +8,7 @@ import {vrsteFiltera} from '../utils/vaznost.js'
 const style = document.createElement('style')
 style.textContent = `
   ${stilPanela}
+  ${stilLinka}
   :host {
     font: 16px system-ui, sans-serif;
   }
@@ -159,10 +160,6 @@ style.textContent = `
     line-height: 1.4;
     margin: 16px 0 0;
     padding-top: 10px;
-  }
-
-  .autori-mape a {
-    color: inherit;
   }
 
   button:focus-visible {

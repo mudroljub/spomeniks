@@ -2,6 +2,7 @@
 import {mapa} from '../klase/mapa.js'
 import {adresaMape, escapeHtml, imeAutora, malaSlika, nazivSpomenika, naziviStanja, obicanKlik, prikazMesta} from '../utils/helpers.js'
 import {jezik, nazivDrzave, t} from '../utils/jezik.js'
+import {stilLinka} from '../utils/ui.js'
 import {ucitajWikiPotpisSlike, ucitajWikiProfilAutora, wikiClanakAutora} from '../utils/wikiProfilAutora.js'
 
 const style = `
@@ -20,9 +21,7 @@ const style = `
     padding: 0 16px 8px;
   }
 
-  a {
-    color: var(--boja);
-  }
+  ${stilLinka}
 
   .povratak {
     align-items: center;
@@ -88,7 +87,6 @@ const style = `
   }
 
   .wiki-link {
-    text-underline-offset: 0.15em;
     white-space: nowrap;
   }
 

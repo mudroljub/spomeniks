@@ -4,6 +4,7 @@
     python -I alati/red.py slike                                                      # pokrivenost slobodnim slikama i spomenici bez slobodne slike
     python -I alati/red.py lokacije                                                   # približni i bez lokacije
     zajedničko: [--drzava Serbia] [--broj 30]
+    python -I alati/red.py celine    [--grupe | --spisak]   # spomenici viših vrsta koje treba pregledati za podelu na delove
     python -I alati/red.py autori    [--trazi Logo] [--broj 60]   # autori po broju dela, sa delima bez slike
     python -I alati/red.py slucajevi [--trazi Topola]    # otvorena pitanja koja treba rešiti, po mestu, ID-ju ili reči
     python -I alati/red.py upozorenja [--trazi Topola]   # trajna upozorenja: šta ne spajati, ne unositi i ne tražiti ponovo
@@ -15,12 +16,14 @@ Predmet sa poljem `uslov`, odnosno polje iz `polja`, izostavlja se dok se uslov 
 Pravila: .claude/skills/spomenici-zetva/references/ (autori-i-posvete.md, lociranje-i-stanje.md) i docs/IZVORI.md."""
 import argparse, collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
+import celine
 from bodovanje import cuven
-from pretraga import norm
+from pretraga import Zapisi, norm
 from zapis import IZVORI, slobodna_slika, ucitaj_bazu, ucitaj_bez_lokacije
 
 BELESKE = {'podaci': ('sredjivanje.json', 'dopuna-nereseno'), 'slike': ('fotografije.json', 'fotografije-otvoreno'),
            'lokacije': ('lociranje.json', 'lociranje-otvoreno')}
+ISHODI_CELINA = ('sredjivanje.json', 'slozene-celine')
 PO_MESTU = {'slucajevi': 'data/provere/slucajevi.json', 'upozorenja': 'data/provere/upozorenja.json'}
 EVIDENCIJA_IZVORA = 'data/izvori/evidencija.json'
 STATUSI = ('delimično', 'nije obrađeno', 'zatvoreno')
@@ -155,7 +158,7 @@ def evidencija(ids):
         fajl, podaci = os.path.basename(putanja), ucitaj(putanja)
         if fajl == 'provere-spomenika.json' or putanja.replace(os.sep, '/') in PO_MESTU.values(): continue  # nisu izveštaji sa ključem
         for kljuc, sadrzaj in podaci.items() if isinstance(podaci, dict) else ((o.get('odluka'), o) for o in podaci):
-            if (fajl, kljuc) in BELESKE.values(): continue
+            if (fajl, kljuc) in (*BELESKE.values(), ISHODI_CELINA): continue
             for i in ids & set(pomenuti(sadrzaj)): nadjeno[i].append(f'{fajl}#{kljuc}')
     return nadjeno
 
@@ -208,15 +211,50 @@ def ispisi_autore(trazi, broj):
             print('    ' + ' — '.join(filter(None, (s['id'], s.get('mesto'), s.get('polozaj'), s.get('stanje')))))
 
 
+def ispisi_celine(broj, drzava, kao_grupe, kao_spisak):
+    fajl, kljuc = ISHODI_CELINA
+    baza, ishodi = ucitaj_bazu(), ucitaj(f'data/provere/{fajl}')[kljuc]
+    po_id = {s['id']: s for s in baza}
+    if kao_spisak:
+        spisak = [x for x in celine.nadjene(baza, ishodi) if not drzava or po_id[x[0]]['drzava'] == drzava]
+        print(f'Ukupno {len(spisak)} nepodeljenih celina')
+        for i, p in spisak[:broj]:
+            print(f"\n{i}\n    {po_id[i]['naziv']} — {po_id[i].get('mesto', '?')}; {p.get('dokaz', '')}")
+            for d in p.get('delovi', ()): print('    - ' + ' | '.join(filter(None, (d['naziv'], d['vrsta'], d.get('id'), d.get('slika'), d.get('ceka')))))
+        return
+    if kao_grupe:
+        grupe = [g for g in celine.grupe(baza, ishodi) if not drzava or g[0]['drzava'] == drzava]
+        print(f'Ukupno {len(grupe)} grupa')
+        for g in grupe[:broj]:
+            print(f"\n{g[0].get('mesto', '?')}")
+            for s in g: print('    ' + ' | '.join(filter(None, (s['id'], s['naziv'], s['vrsta'], s.get('celina') and f"u celini {s['celina']}"))))
+        return
+    spisak = [s for s in celine.red(baza, ishodi) if not drzava or s['drzava'] == drzava]
+    print(f'Ukupno {len(spisak)}: ' + ', '.join(f'{v} {n}' for v, n in collections.Counter(s['vrsta'] for s in spisak).most_common()))
+    zapisi, provere = Zapisi(), evidencija({s['id'] for s in spisak[:broj]})
+    for s in spisak[:broj]:
+        susedi = [f"{x['naziv']} ({x['vrsta']}, {m} m)" for m, x in zapisi.blizu(*s['koordinate'].values(), celine.BLIZU) if x['id'] != s['id'] and x['skup'] == 'mapa']
+        van_mape = [f"{x['naziv']} ({x['vrsta']})" for x in zapisi.mesto(s.get('mesto'), s['drzava']) if x['skup'] != 'mapa' and x['vrsta'] in celine.VREDNA_DELA]
+        print(f"\n{s['id']}\n    {s['naziv']} — {s.get('mesto', '?')} ({s['vrsta']})")
+        for naziv, vrednost in (('opis', (s.get('opis') or {}).get('sh')), ('susedi', '; '.join(susedi)), ('van mape', '; '.join(van_mape)), ('članak', clanak(s)), ('provere', ', '.join(provere[s['id']]))):
+            if vrednost: print(f'    {naziv}: {vrednost}')
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('posao', choices=(*BELESKE, 'autori', *PO_MESTU, 'izvori'))
+    a.add_argument('posao', choices=(*BELESKE, 'celine', 'autori', *PO_MESTU, 'izvori'))
     a.add_argument('--polje', choices=POLJA, help='samo uz podaci')
     a.add_argument('--drzava', help='kao u bazi, npr. Serbia')
     a.add_argument('--broj', type=int, default=30, help='koliko predmeta ispisati (podrazumevano 30)')
     a.add_argument('--trazi', help='samo uz autori, slucajevi, upozorenja i izvori')
+    prikaz = a.add_mutually_exclusive_group()
+    prikaz.add_argument('--grupe', action='store_true', help='samo uz celine: spomenici na manje od 100 m koji nisu povezani')
+    prikaz.add_argument('--spisak', action='store_true', help='samo uz celine: nađene celine sa delovima, koje čekaju podelu')
     a = a.parse_args()
+    if a.posao == 'celine':
+        ispisi_celine(a.broj, a.drzava, a.grupe, a.spisak)
+        sys.exit()
     if a.posao == 'autori':
         ispisi_autore(a.trazi, a.broj)
         sys.exit()

@@ -164,6 +164,8 @@ const tekstovi = {
   mapaSpomenika: {sh: 'Mapa spomenika', en: 'Monuments map'},
   nemaDelaAutora: {sh: 'Za ovog autora nema evidentiranih spomenika.', en: 'There are no monuments recorded for this artist.'},
   posveta: {sh: 'Posvećeno', en: 'Dedicated to'},
+  narodniHeroj: {sh: 'Narodni heroj', en: 'People’s Hero'},
+  narodniHeroji: {sh: 'Narodni heroji', en: 'People’s Heroes'},
   deoCeline: {sh: 'Deo celine', en: 'Part of'},
   uCelini: {sh: 'U ovoj celini', en: 'In this complex'},
   natpis: {sh: 'Natpis', en: 'Inscription'},

@@ -6,7 +6,7 @@ Od gotovih spiskova fotografija ka našim spomenicima, a ne spomenik po spomenik
 
 Na sledeći stepenik prelazi se tek kad prethodni više ne daje ništa:
 
-1. **Naši podaci i sačuvani spiskovi.** Posle svake ispravljene tačke ili naziva stari spiskovi se ponovo uparuju; to ne košta ništa.
+1. **Naši podaci i sačuvani spiskovi**, pre svega [popisi Commons-a i Knökijevog albuma](../SKILL.md#postupak). Posle svake ispravljene tačke ili naziva stari spiskovi se ponovo uparuju; to ne košta ništa.
 2. **Javna kopija ili izvoz** umesto samog servisa.
 3. **Jedna strana ili PDF sa mnogo spomenika.**
 4. **Tačna adresa** za koju već znamo da ima sliku.
@@ -19,7 +19,7 @@ Na sledeći stepenik prelazi se tek kad prethodni više ne daje ništa:
 |---|---|
 | Srbija | kopija Commons-a; za jug i istok 3D modeli sa Zenoda |
 | Hrvatska | radovi sa slobodnom licencom, kopija Commons-a, fotografije na Panoramaxu koje OSM vezuje baš za spomenik (ulični snimci iz okoline ne vrede) |
-| BiH i Crna Gora | Flickr popis Knöki; na Commons-u ih je malo, pa se tamo ne troše zahtevi. Prve slike daju lokalni sajtovi |
+| BiH i Crna Gora | [popis Knökijevog albuma](../../../../data/izvori/slobodne-slike-knoki.json); na Commons-u ih je malo, pa se tamo ne troše zahtevi. Prve slike daju lokalni sajtovi |
 | Slovenija | samo nepregledane galerije Partizanstva, pa se izvor zatvara |
 | Makedonija | kopija Commons-a |
 
