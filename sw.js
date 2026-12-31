@@ -80,6 +80,7 @@ const fajlovi = [
 const naZahtev = [
   'data/natpisi.json',
   'data/prevodi-en.json',
+  'data/opisi-en.json',
   'data/prevodi-ru-ui.json',
   'data/prevodi-ru-nazivi.json',
   'data/prevodi-ru-nazivi-bez-lokacije.json',

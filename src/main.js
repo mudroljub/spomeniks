@@ -29,6 +29,10 @@ let zadrzanPogled = promenaJezika && !autorIzAdrese() ? prenetoStanje.pogled : u
 const najblizi = new Najblizi()
 document.querySelector('dugme-legenda').after(najblizi)
 
+// Ikonice nisu vidljive dok im ne stignu slike; ako u prikazu nema nijedne, čeka se kraj učitavanja.
+const ukloniUcitavanje = () => document.querySelector('#ucitavanje')?.remove()
+mapa.getPanes().markerPane.addEventListener('load', ukloniUcitavanje, {capture: true, once: true})
+
 let javiPrvoCrtanje
 const prvoCrtanje = new Promise(resi => javiPrvoCrtanje = resi)
 const uvezi = (putanja, pokusaj = 0) => import(pokusaj ? `${putanja}?pokusaj=${pokusaj}` : putanja)
@@ -39,7 +43,9 @@ const uvezi = (putanja, pokusaj = 0) => import(pokusaj ? `${putanja}?pokusaj=${p
 let izborPre = null
 const pamtiIzbor = e => izborPre = e
 mapa.on('izbor', pamtiIzbor)
-const detalji = prvoCrtanje.then(() => uvezi('./komponente/Detalji.js')).then(({default: Detalji}) => {
+// Ikonice se mogu dodirnuti čim se nacrtaju, pa se kod prozora traži odmah, a njegovi delovi uporedo sa njim.
+for (const deo of [import('./komponente/UvecanaSlika.js'), import('./utils/clanci.js')]) deo.catch(() => {})
+const detalji = Promise.all([uvezi('./komponente/Detalji.js'), prvoCrtanje]).then(([{default: Detalji}]) => {
   const prozor = document.body.appendChild(new Detalji())
   mapa.off('izbor', pamtiIzbor)
   if (izborPre?.marker) prozor.prikazi(izborPre.marker, izborPre.izRute, izborPre.izvor !== 'jezik')
@@ -241,7 +247,10 @@ ture.then(ucitane => {
   if (spremni) osveziRutu()
 })
 posvete.then(ucitane => { if (ucitane) detalji.then(prozor => prozor.postaviPosvete(ucitane)) })
-sviSpomenici.finally(() => pretraga?.omoguci()).catch(greska => {
+sviSpomenici.finally(() => {
+  ukloniUcitavanje()
+  pretraga?.omoguci()
+}).catch(greska => {
   console.error(greska)
   alert(t(spremni ? 'podaciDelimicni' : 'podaciNedostupni'))
 })

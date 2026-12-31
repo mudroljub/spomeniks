@@ -3,8 +3,10 @@
 Spomenici na mapi su u dva fajla koje aplikacija učitava redom: data/spomenici-istaknuti.json (tačno locirani spomenici
 vidljivi na početnom zumu 7, pa se crtaju odmah) i data/spomenici-ostali.json. Alati rade sa celim spiskom (ucitaj_bazu),
 a sacuvaj_bazu sam raspoređuje zapise. Fajlovi mape imaju samo ono što aplikacija treba za mapu, pretragu i filtere;
-ono što se vidi samo u prozoru spomenika je u data/detalji.json, a engleski nazivi u data/prevodi-en.json (ID -> vrednost).
+ono što se vidi samo u prozoru spomenika je u data/detalji.json, a engleski nazivi u data/prevodi-en.json i engleski opisi
+u data/opisi-en.json (ID -> vrednost), jer ih aplikacija preuzima samo na engleskom.
 Tekstovi natpisa su u data/natpisi.json, jer ih aplikacija preuzima tek kad korisnik otvori neki natpis; u detaljima je samo `natpis: true`.
+Fajlovi mape su zapisani po poljima ({"id": [...], "naziv": [...]}, null je polje kog zapis nema), jer su tako sažeti manji za petinu.
 ucitaj_bazu ih spaja u ceo zapis, a sacuvaj_bazu ih ponovo razdvaja, pa alati uvek rade sa celim zapisom.
 Izvori (data/izvori/izvori.json) i izvori stanja (data/izvori/izvori-stanja.json) su samo za alate: alat ih privremeno drži u zapisu
 (izvor, stanjeIzvor), a funkcije za čuvanje ih izdvajaju.
@@ -83,7 +85,7 @@ ISTAKNUTI, OSTALI, BEZ_LOKACIJE, IZVORI = 'data/spomenici-istaknuti.json', 'data
 ARHIVA = 'data/van-mape/arhiva.json'
 IZVORI_STANJA = 'data/izvori/izvori-stanja.json'
 STARO_STANJE_DO = 2015  # stanje iz ovako starog izvora mozda vise ne vazi, pa se uz njega prikazuje godina podatka
-PREVODI_EN, DETALJI, NATPISI = 'data/prevodi-en.json', 'data/detalji.json', 'data/natpisi.json'
+PREVODI_EN, OPISI_EN, DETALJI, NATPISI = 'data/prevodi-en.json', 'data/opisi-en.json', 'data/detalji.json', 'data/natpisi.json'
 PROVERE_SPOMENIKA = 'data/provere/provere-spomenika.json'
 PREVODI_RU_NAZIVI, PREVODI_RU_DETALJI, PREVODI_RU_NATPISI = 'data/prevodi-ru-nazivi.json', 'data/prevodi-ru-detalji.json', 'data/prevodi-ru-natpisi.json'
 POLJA_PROVERE = ('proveraLokacije', 'proveraOpstanka')
@@ -111,19 +113,33 @@ def _zameni(privremeni, putanja):
     os.replace(privremeni, putanja)
 
 
+def po_poljima(zapisi):
+    """Spisak zapisa kao {polje: [vrednost svakog zapisa]}; koordinate su dva polja, jer se slični brojevi bolje sažimaju zajedno."""
+    ravni = [{k: v for polje, vrednost in s.items() for k, v in (vrednost if polje == 'koordinate' else {polje: vrednost}).items()} for s in zapisi]
+    polja = dict.fromkeys(['id', *(k for s in ravni for k in s)])
+    return {k: [s.get(k) for s in ravni] for k in polja}
+
+
+def iz_polja(polja):
+    zapisi = [{k: v for k, v in zip(polja, vrednosti) if v is not None} for vrednosti in zip(*polja.values())]
+    for s in zapisi:
+        if 'lat' in s: s['koordinate'] = {'lat': s.pop('lat'), 'lng': s.pop('lng')}
+    return zapisi
+
+
 def upisi_json(putanja, podaci):
     """Zameni kompletan JSON atomarno, uz UTF-8, CRLF i uvlačenje 2.
 
-    Fajlovi koje aplikacija preuzima (spiskovi mape, detalji, engleski nazivi) pišu se jedan zapis po redu, bez razmaka:
-    manji su za četvrtinu, a izmena u gitu i dalje pogađa samo red jednog spomenika."""
-    preuzima_aplikacija = {os.path.abspath(p) for p in (ISTAKNUTI, OSTALI, PREVODI_EN, DETALJI, NATPISI)}
-    if isinstance(podaci, (list, dict)) and os.path.abspath(putanja) in preuzima_aplikacija:
-        kratko = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
-        if isinstance(podaci, list):
-            redovi, zagrade = [kratko(sazmi_sliku(s)) for s in podaci], '[]'
-        else:
-            redovi, zagrade = [f'{kratko(k)}:{kratko(v)}' for k, v in podaci.items()], '{}'
-        tekst = zagrade[0] + '\r\n' + ',\r\n'.join(redovi) + ('\r\n' if redovi else '') + zagrade[1] + '\r\n'
+    Fajlovi koje aplikacija preuzima pišu se bez razmaka: detalji, natpisi, engleski nazivi i opisi jedan zapis po redu, a spiskovi
+    mape po poljima, jedna vrednost po redu, da izmena u gitu pogodi samo promenjene vrednosti."""
+    kratko = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+    je = lambda *putanje: os.path.abspath(putanja) in map(os.path.abspath, putanje)
+    u_redove = lambda redovi, zagrade: zagrade[0] + '\r\n' + ',\r\n'.join(redovi) + ('\r\n' if redovi else '') + zagrade[1]
+    if je(ISTAKNUTI, OSTALI):
+        polja = po_poljima(map(sazmi_sliku, podaci))
+        tekst = u_redove([f'{kratko(k)}:{u_redove([kratko(v) for v in vrednosti], "[]")}' for k, vrednosti in polja.items()], '{}') + '\r\n'
+    elif je(PREVODI_EN, OPISI_EN, DETALJI, NATPISI):
+        tekst = u_redove([f'{kratko(k)}:{kratko(v)}' for k, v in podaci.items()], '{}') + '\r\n'
     else:
         tekst = json.dumps(podaci, ensure_ascii=False, indent=2).replace('\n', '\r\n') + '\r\n'
     fd, privremeni = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(putanja)), prefix='.zapis-', suffix='.tmp')
@@ -141,6 +157,11 @@ def _ucitaj(putanja, prazno=None):
         with open(putanja, encoding='utf-8') as f:
             return json.load(f)
     return [] if prazno is None else prazno
+
+
+def _ucitaj_spisak(putanja):
+    podaci = _ucitaj(putanja)
+    return iz_polja(podaci) if isinstance(podaci, dict) else podaci
 
 
 # Slika na standardnoj putanji se u fajlovima mape ne upisuje: postoji kad postoji slikaOdnos, koji uvek ide uz nju.
@@ -170,14 +191,15 @@ def sazmi_sliku(s):
 @zakljucani_podaci()
 def ucitaj_mapu(putanja):
     """Jedan od dva fajla mape, sa putanjama slika, detaljima i engleskim nazivima: ceo zapis."""
-    detalji, prevodi, natpisi = _ucitaj(DETALJI, {}), _ucitaj(PREVODI_EN, {}), _ucitaj(NATPISI, {})
+    detalji, prevodi, opisi_en, natpisi = (_ucitaj(p, {}) for p in (DETALJI, PREVODI_EN, OPISI_EN, NATPISI))
     def ceo(s):
         rasiri_sliku(s)
         s.update(detalji.get(s['id'], {}))
         if s.get('natpis') is True: s['natpis'] = natpisi[s['id']]
+        if 'opis' in s and s['id'] in opisi_en: s['opis'] = {**s['opis'], 'en': opisi_en[s['id']]}
         if s['id'] in prevodi: s['nazivEn'] = prevodi[s['id']]
         return poredaj(s)
-    return [ceo(s) for s in _ucitaj(putanja)]
+    return [ceo(s) for s in _ucitaj_spisak(putanja)]
 
 
 @zakljucani_podaci()
@@ -196,7 +218,7 @@ def ucitaj_arhivu():
 
 
 def _ids(*putanje):
-    return {s['id'] for putanja in putanje for s in _ucitaj(putanja)}
+    return {s['id'] for putanja in putanje for s in _ucitaj_spisak(putanja)}
 
 
 @zakljucani_podaci()
@@ -263,12 +285,15 @@ def sacuvaj_bazu(spomenici):
     for s in spomenici:
         if godina := godina_starog_stanja(s, izvori_stanja): s['stanjeGodina'] = godina
     _upisi_ocene(spomenici)
-    osnove, detalji, prevodi, natpisi = [], {}, {}, {}
+    osnove, detalji, prevodi, opisi_en, natpisi = [], {}, {}, {}, {}
     for s in map(poredaj, spomenici):
         detalj = {k: s[k] for k in POLJA_DETALJA if k in s}
         if 'natpis' in detalj:
             natpisi[s['id']] = detalj['natpis']
             detalj['natpis'] = True
+        if 'en' in detalj.get('opis', {}):
+            opisi_en[s['id']] = detalj['opis']['en']
+            detalj['opis'] = {jezik: tekst for jezik, tekst in detalj['opis'].items() if jezik != 'en'}
         if detalj: detalji[s['id']] = detalj
         if 'nazivEn' in s: prevodi[s['id']] = s['nazivEn']
         osnove.append({k: v for k, v in s.items() if k not in POLJA_DETALJA and k != 'nazivEn'})
@@ -277,6 +302,7 @@ def sacuvaj_bazu(spomenici):
     # Dok se detalji ne zamene, njihovim oznakama još trebaju stari tekstovi.
     if svi_natpisi != stari_natpisi or not os.path.exists(NATPISI):
         upisi_json(NATPISI, dict(sorted(svi_natpisi.items())))
+    upisi_json(OPISI_EN, dict(sorted(opisi_en.items())))
     upisi_json(DETALJI, dict(sorted(detalji.items())))
     if natpisi != svi_natpisi:
         upisi_json(NATPISI, dict(sorted(natpisi.items())))

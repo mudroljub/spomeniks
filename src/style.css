@@ -46,8 +46,23 @@ h1 {
 }
 
 #mapa {
+  background: #ddd;
   position: relative;
   z-index: 0;
+}
+
+/* Stoji u samoj stranici, da se vidi i pre nego što stigne kod aplikacije. */
+#ucitavanje {
+  animation: okret 0.8s linear infinite;
+  border: 4px solid #bbb;
+  border-radius: 50%;
+  border-top-color: var(--boja);
+  height: 32px;
+  inset: 0 0 calc(var(--visina-slajdera) + var(--dno)) 0;
+  margin: auto;
+  pointer-events: none;
+  position: absolute;
+  width: 32px;
 }
 
 body.prikaz-autora {
@@ -57,7 +72,7 @@ body.prikaz-autora {
   --sirina-spiska-autora: 0px;
 }
 
-.prikaz-autora > h1, .prikaz-autora #slajder-okvir {
+.prikaz-autora > h1, .prikaz-autora > #ucitavanje, .prikaz-autora #slajder-okvir {
   display: none;
 }
 

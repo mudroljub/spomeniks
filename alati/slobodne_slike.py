@@ -12,7 +12,7 @@ python -I alati/slobodne_slike.py upisi <skup.json> <posao.json>                
 
 Skup se dopunjuje i nastavlja posle prekida: završene kategorije i upiti se ne ponavljaju. „fajl“ je ključ iz skupa („File:…“ ili „Flickr:…“).
 """
-import argparse, collections, datetime, html, json, math, os, random, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, collections, datetime, html, json, os, random, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from uparivanje_slika import sanse
 from zapis import poredaj, sacuvaj_arhivu, sacuvaj_bazu, sacuvaj_bez_lokacije, slobodna_slika, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
@@ -24,11 +24,10 @@ OSOBINE = {'prop': 'imageinfo|coordinates', 'coprimary': 'all', 'colimit': '500'
            'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription|DateTimeOriginal'}
 ODLUKE = 'data/provere/odluke.json'
 POGLEDANE, ZAHTEVI = 'data/provere/pogledane-slike.json', 'data/provere/zahtevi.json'
-GRANICE = {'upload.wikimedia.org': 100, 'thumb.wikimedia.org': 100}  # sličica dnevno (korisnik, 2026-12-30); umanjene slike Commons-a daje i thumb
 
 
 def zabelezi(adresa, odbijeno=None):
-    """Broji zahteve po serveru za današnji dan i ne pušta preko granice, ni posle odbijanja; odbijanje briše samo korisnikov nalog."""
+    """Broji zahteve po serveru za današnji dan i ne pušta ih posle odbijanja; odbijanje briše samo korisnikov nalog."""
     server, danas = urllib.parse.urlsplit(adresa).hostname, datetime.date.today().isoformat()
     with zakljucani_podaci():
         svi = json.load(open(ZAHTEVI, encoding='utf-8')) if os.path.exists(ZAHTEVI) else {}
@@ -40,8 +39,6 @@ def zabelezi(adresa, odbijeno=None):
         else:
             if s.get('dan') != danas:
                 s.update(dan=danas, broj=0)
-            if s['broj'] >= GRANICE.get(server, math.inf):
-                sys.exit(f'{server}: dostignuta dnevna granica od {GRANICE[server]}; sačuvano do sada, nastavi sutra.')
             s['broj'] += 1
         upisi_json(ZAHTEVI, svi)
 
@@ -198,7 +195,7 @@ def pregled(a):
     os.makedirs(a.folder, exist_ok=True)
     slike, prethodna_pala = [], False
     for n, t in enumerate(imena):
-        t = t if t.startswith(('File:', 'Flickr:')) else 'File:' + t
+        t = t if t in skup else 'File:' + t
         f, cilj = skup[t], os.path.join(a.folder, f'{n:02d}.jpg')
         if not os.path.exists(cilj):
             try:

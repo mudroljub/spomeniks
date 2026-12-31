@@ -33,8 +33,12 @@ const sredinaIznadTrake = () => {
   return /** @type {[number, number]} */ ([lat, lng])
 }
 
+// Tjentište stoji malo ispod sredine: južnije bi donju trećinu telefona zauzeli more i Albanija.
+/** @type {[number, number]} */
+const centarNaTelefonu = [44.1, 18.686795]
+
 /** @type {{centar: [number, number], zum: number}} */
-export const pocetniPogled = {centar: telefon.matches ? [44.341667, 17.269444] : sredinaIznadTrake(), zum: zumPocetnogPogleda}
+export const pocetniPogled = {centar: telefon.matches ? centarNaTelefonu : sredinaIznadTrake(), zum: zumPocetnogPogleda}
 export const zumIzLinka = 11
 
 const konfigMape = {

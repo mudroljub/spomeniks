@@ -9,7 +9,20 @@ const ucitaj = async putanja => {
   return odgovor.json()
 }
 
-const ucitajSpomenike = putanja => ucitaj(putanja).then(spomenici => spomenici.map(s => {
+/** Fajlovi mape su zapisani po poljima, jer se tako bolje sažimaju; null je polje kog zapis nema.
+ * @param {Record<string, any[]>} polja @returns {any[]} */
+export const izPolja = ({lat, lng, ...polja}) => {
+  const parovi = Object.entries(polja)
+  return polja.id.map((_, i) => {
+    /** @type {Record<string, any>} */
+    const zapis = {}
+    for (const [polje, vrednosti] of parovi) if (vrednosti[i] !== null) zapis[polje] = vrednosti[i]
+    if (lat && lat[i] !== null) zapis.koordinate = {lat: lat[i], lng: lng[i]}
+    return zapis
+  })
+}
+
+const ucitajSpomenike = putanja => ucitaj(putanja).then(polja => izPolja(polja).map(s => {
   if (s.slika === true || (!s.slika && s.slikaOdnos)) s.slika = `slike/spomenici/${s.id}.webp`
   return s
 }))
@@ -76,9 +89,12 @@ export const podaciAplikacije = (jezik, {osveziPrikaz, promeniStanjePrevoda, osv
     }
 
     const domaci = ucitajDodatak('data/detalji.json', {})
+    const opisiEn = jezik === 'en' ? ucitajDodatak('data/opisi-en.json', {}, ucitajPaket) : {}
     // Ruski prevodi se upisuju pre prikaza detalja, da se domaći opis ne pokaže pa zameni.
     if (jezik === 'ru') await ucitajDodatak('data/prevodi-ru-detalji.json', {}, ucitajPaket).then(dodajPrevode)
-    detalji = await domaci
+    const ucitani = await domaci
+    for (const [id, opis] of Object.entries(await opisiEn)) if (ucitani[id]?.opis) ucitani[id].opis.en = opis
+    detalji = ucitani
     osveziDopune()
     if (jezik === 'ru') osveziNaziveTura()
     return Object.keys(detalji).length > 0

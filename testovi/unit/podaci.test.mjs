@@ -1,6 +1,12 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {podaciAplikacije} from '../../src/utils/podaci.js'
+import {izPolja, podaciAplikacije} from '../../src/utils/podaci.js'
+
+test('zapis po poljima daje spomenike bez polja kojih nemaju', () => {
+  assert.deepEqual(izPolja({id: ['a', 'b'], lat: [44.1, null], lng: [20, null], ocena: [0, 2], priblizno: [null, true]}),
+    [{id: 'a', ocena: 0, koordinate: {lat: 44.1, lng: 20}}, {id: 'b', ocena: 2, priblizno: true}])
+  assert.deepEqual(izPolja({id: []}), [])
+})
 
 const podesavanja = {osveziPrikaz() {}, promeniStanjePrevoda() {}, osveziNaziveTura() {}}
 
@@ -11,11 +17,12 @@ test('tok učitavanja daje prednost prvoj mapi i dopunjuje i spomenike koji stig
   const otvaranje = Promise.withResolvers()
   const ostali = Promise.withResolvers()
   const paketi = {
-    'spomenici-istaknuti.json': [{id: 'a', slikaOdnos: 1.5}],
+    'spomenici-istaknuti.json': {id: ['a'], slikaOdnos: [1.5]},
     'ture.json': [{id: 't'}],
     'posvete.json': {Q1: {naziv: 'Posveta'}},
     'prevodi-en.json': {a: 'First', b: 'Second'},
-    'detalji.json': {a: {autor: 'Autor'}, b: {godina: '1961'}},
+    'opisi-en.json': {a: 'Description', b: 'Orphan'},
+    'detalji.json': {a: {autor: 'Autor', opis: {sh: 'Opis'}}, b: {godina: '1961'}},
   }
   t.mock.method(globalThis, 'fetch', async putanja => {
     const ime = putanja.split('/').at(-1)
@@ -46,17 +53,31 @@ test('tok učitavanja daje prednost prvoj mapi i dopunjuje i spomenike koji stig
   assert.deepEqual(await tok.posvete, paketi['posvete.json'])
   assert.equal(prikazani[0].nazivEn, 'First')
   assert.equal(prikazani[0].autor, 'Autor')
+  assert.deepEqual(prikazani[0].opis, {sh: 'Opis', en: 'Description'})
   assert.ok(zahtevi.indexOf('prevodi-en.json') < zahtevi.indexOf('detalji.json'))
 
-  ostali.resolve([{id: 'b'}])
+  ostali.resolve({id: ['b']})
   await tok.sviSpomenici
   assert.deepEqual(prikazani[1], {id: 'b', nazivEn: 'Second', godina: '1961'})
+})
+
+test('engleski opisi se ne preuzimaju na drugim jezicima', async t => {
+  for (const jezik of ['sh', 'ru']) {
+    const zahtevi = []
+    t.mock.method(globalThis, 'fetch', async putanja => {
+      zahtevi.push(putanja)
+      return Response.json(putanja.includes('spomenici-') ? {id: []} : {})
+    })
+    await podaciAplikacije(jezik, podesavanja).pokreni({prikaziPrve() {}, prikaziOstale() {}, trazeDetalje: []}).dopunjeniDetalji
+    assert.ok(zahtevi.includes('data/detalji.json'))
+    assert.ok(!zahtevi.includes('data/opisi-en.json'), jezik)
+  }
 })
 
 test('posle neuspeha drugog paketa i dalje stižu detalji prvih spomenika', async t => {
   t.mock.method(globalThis, 'fetch', async putanja => {
     if (putanja.endsWith('spomenici-ostali.json')) return new Response(null, {status: 503})
-    if (putanja.endsWith('spomenici-istaknuti.json')) return Response.json([{id: 'a'}])
+    if (putanja.endsWith('spomenici-istaknuti.json')) return Response.json({id: ['a']})
     return Response.json(putanja.endsWith('detalji.json') ? {a: {autor: 'Autor'}} : [])
   })
   let spomenik

@@ -62,9 +62,11 @@ Odbijanje se ne zaobilazi: nema lažnog predstavljanja, posrednika za skrivanje 
 
 ## Budžet zahteva
 
-| Server | Granica |
+Dnevne granice nema (korisnik, 2026-12-31): traži se polako, kao čovek a ne kao bot, u browseru ili preko API-ja. Različiti servisi mogu uporedo, a ka istom ide jedan zahtev po jedan. Kadar se bira u browseru, na strani cele serije ili kategorije, a skida se samo ono što se upisuje ([postupak](../SKILL.md)).
+
+| Server | Tempo |
 |---|---|
-| Commons, sličice | do 100 dnevno, samo uz važeću korisnikovu dozvolu; kao čovek, ne kao bot (korisnik, 2026-12-30): jedna po jedna, u neravnomernom razmaku koji pravi alatka |
+| Commons, sličice | jedna po jedna, u neravnomernom razmaku koji pravi alatka |
 | Commons, podaci | jedan zahtev za 50 izabranih fajlova, samo ako kopija nema autora ili licencu |
 | QLever | jedan po jedan upit, pauza 2 s, odgovor se čuva |
 | Flickr | jedan proces, pauza 3 s, samo izabrane fotografije |

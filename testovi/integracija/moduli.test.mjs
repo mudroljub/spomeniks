@@ -10,7 +10,7 @@ const procitaj = putanja => readFileSync(join(koren, putanja), 'utf8')
 const staticki = /^import\s+(?:[^'"]*?\s+from\s+)?['"](\.[^'"]+)['"]/gm
 const odlozeni = /\b(?:import|uvezi)\(['"](\.[^'"]+\.js)['"]\)/g // bez tipova iz JSDoc-a
 
-// moduli do kojih main.js stize uvozima, putanje od korena; sa odlozenima i oni koji se uvoze tek posle prvog crtanja
+// moduli do kojih main.js stize uvozima, putanje od korena; sa odlozenima i oni koje main.js uvozi tek pri pokretanju ili posle prvog crtanja
 const moduli = (odlozeno = false, pocetni = 'src/main.js', nadjeni = new Set()) => {
   if (nadjeni.has(pocetni)) return nadjeni
   nadjeni.add(pocetni)

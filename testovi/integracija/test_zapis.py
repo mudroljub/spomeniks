@@ -13,7 +13,7 @@ import zapis
 from bodovanje import Znaci
 
 
-FAJLOVI_PODATAKA = ('ISTAKNUTI', 'OSTALI', 'BEZ_LOKACIJE', 'ARHIVA', 'IZVORI', 'IZVORI_STANJA', 'PROVERE_SPOMENIKA', 'PREVODI_EN', 'DETALJI', 'NATPISI',
+FAJLOVI_PODATAKA = ('ISTAKNUTI', 'OSTALI', 'BEZ_LOKACIJE', 'ARHIVA', 'IZVORI', 'IZVORI_STANJA', 'PROVERE_SPOMENIKA', 'PREVODI_EN', 'OPISI_EN', 'DETALJI', 'NATPISI',
                     'PREVODI_RU_NAZIVI', 'PREVODI_RU_DETALJI', 'PREVODI_RU_NATPISI')
 
 
@@ -113,16 +113,18 @@ class ZapisTest(unittest.TestCase):
                'opis': {'sh': 'Opis', 'en': 'Description'}, 'godina': '1961', 'autor': 'Autor', 'vrsta': 'spomenik', 'ocena': 3, 'prednost': 709, 'drzava': 'Serbia'}
         with self.izolovana_baza(), zapis.zakljucani_podaci():
             zapis.sacuvaj_bazu([dict(ceo)])
-            self.assertEqual(json.loads(Path(zapis.OSTALI).read_bytes()),
+            self.assertEqual(zapis._ucitaj_spisak(zapis.OSTALI),
                              [{'id': 'a', 'koordinate': {'lat': 44, 'lng': 20}, 'mesto': 'Grad', 'naziv': 'Spomenik', 'vrsta': 'spomenik', 'ocena': 3, 'prednost': 709, 'drzava': 'Serbia'}])
             self.assertEqual(json.loads(Path(zapis.DETALJI).read_bytes()),
-                             {'a': {'googleCid': '1', 'opis': {'sh': 'Opis', 'en': 'Description'}, 'godina': '1961', 'autor': 'Autor'}})
+                             {'a': {'googleCid': '1', 'opis': {'sh': 'Opis'}, 'godina': '1961', 'autor': 'Autor'}})
             self.assertEqual(json.loads(Path(zapis.PREVODI_EN).read_bytes()), {'a': 'Monument'})
+            self.assertEqual(json.loads(Path(zapis.OPISI_EN).read_bytes()), {'a': 'Description'})
             self.assertEqual(zapis.ucitaj_bazu(), [ceo])
             # polje uklonjeno iz zapisa nestaje i iz zasebnog fajla
             zapis.sacuvaj_bazu([{k: v for k, v in ceo.items() if k not in ('opis', 'nazivEn')}])
             self.assertNotIn('opis', json.loads(Path(zapis.DETALJI).read_bytes())['a'])
             self.assertEqual(json.loads(Path(zapis.PREVODI_EN).read_bytes()), {})
+            self.assertEqual(json.loads(Path(zapis.OPISI_EN).read_bytes()), {})
 
     def test_tekst_natpisa_je_van_detalja_a_ucitava_se_uz_zapis(self):
         ceo = {'id': 'a', 'natpis': 'PALIM BORCIMA\n1961', 'vrsta': 'spomenik', 'ocena': 2, 'prednost': 132}
@@ -180,12 +182,22 @@ class ZapisTest(unittest.TestCase):
             self.assertEqual(procitaj(zapis.PREVODI_RU_NATPISI), {'b': 'ПАВШИМ'})
             self.assertEqual(procitaj(zapis.PREVODI_RU_DETALJI), {'opisi': {'b': 'Текст'}, 'spomenici': {'a': {}, 'b': {'posveta': 'Бойцам'}}})
 
+    def test_fajl_mape_je_zapisan_po_poljima_i_vraca_iste_zapise(self):
+        zapisi = [{'id': 'a', 'koordinate': {'lat': 44.1, 'lng': 20}, 'vrsta': 'bista', 'ocena': 0}, {'id': 'b', 'vrsta': 'bista', 'priblizno': True}]
+        with self.izolovana_baza():
+            zapis.upisi_json(zapis.OSTALI, zapisi)
+            self.assertEqual(json.loads(Path(zapis.OSTALI).read_bytes()), {
+                'id': ['a', 'b'], 'lat': [44.1, None], 'lng': [20, None], 'vrsta': ['bista', 'bista'], 'ocena': [0, None], 'priblizno': [None, True]})
+            self.assertEqual(zapis._ucitaj_spisak(zapis.OSTALI), zapisi)
+            zapis.upisi_json(zapis.OSTALI, [])
+            self.assertEqual(zapis._ucitaj_spisak(zapis.OSTALI), [])
+
     def test_standardna_putanja_slike_se_ne_upisuje(self):
         spomenici = [{'id': 'a', 'vrsta': 'spomenik', 'slika': 'slike/spomenici/a.webp', 'slikaOdnos': 1.5},
                      {'id': 'b', 'vrsta': 'bista', 'slika': 'slike/drugo/b.webp', 'slikaOdnos': 1}]
         with self.izolovana_baza(), zapis.zakljucani_podaci():
             zapis.sacuvaj_bazu(spomenici)
-            sirovo = json.loads(Path(zapis.ISTAKNUTI).read_bytes()) + json.loads(Path(zapis.OSTALI).read_bytes())
+            sirovo = zapis._ucitaj_spisak(zapis.ISTAKNUTI) + zapis._ucitaj_spisak(zapis.OSTALI)
             self.assertEqual({s['id']: s.get('slika') for s in sirovo}, {'a': None, 'b': 'slike/drugo/b.webp'})
             self.assertEqual({s['id']: s['slika'] for s in zapis.ucitaj_bazu()}, {'a': 'slike/spomenici/a.webp', 'b': 'slike/drugo/b.webp'})
 
@@ -198,8 +210,8 @@ class ZapisTest(unittest.TestCase):
                      {'id': 'ispod-praga', 'vrsta': 'spomenik', 'wikiEn': clanak, 'izvor': 'https://www.spomenikdatabase.org/a', **mesto}]
         with self.izolovana_baza(), zapis.zakljucani_podaci():
             zapis.sacuvaj_bazu(spomenici)
-            self.assertEqual([s['id'] for s in json.loads(Path(zapis.ISTAKNUTI).read_bytes())], ['batina', 'park'])
-            self.assertEqual([s['id'] for s in json.loads(Path(zapis.OSTALI).read_bytes())], ['bista', 'podgora', 'daleki', 'ispod-praga'])
+            self.assertEqual([s['id'] for s in zapis._ucitaj_spisak(zapis.ISTAKNUTI)], ['batina', 'park'])
+            self.assertEqual([s['id'] for s in zapis._ucitaj_spisak(zapis.OSTALI)], ['bista', 'podgora', 'daleki', 'ispod-praga'])
             self.assertEqual({s['id']: s['ocena'] for s in zapis.ucitaj_bazu() if s['vrsta'] == 'spomenik'}, {'batina': 8, 'podgora': 8, 'ispod-praga': 7})
 
     def test_dopuna_i_brisanje_ne_gube_izvore_drugog_spiska(self):
@@ -241,7 +253,7 @@ class ZapisTest(unittest.TestCase):
                 sacuvaj([{'vrsta': 'spomenik', 'autor': 'Autor', **s} for s in zapisi])
                 self.assertEqual({s['id']: (s['ocena'], s['prednost']) for s in ucitaj()}, {'zastareo': (2, 196), 'sa-izvorom': (4, 200)})
                 if ucitaj is zapis.ucitaj_bazu:  # mapa crta pre detalja, pa joj ocena treba u osnovnom fajlu
-                    self.assertEqual([('autor' in s, s['ocena']) for s in json.loads(Path(zapis.OSTALI).read_bytes())], [(False, 2), (False, 4)])
+                    self.assertEqual([('autor' in s, s['ocena']) for s in zapis._ucitaj_spisak(zapis.OSTALI)], [(False, 2), (False, 4)])
                 sacuvaj([])
 
     def test_prelazak_na_mapu_cuva_id_izvor_i_stanje(self):

@@ -3971,7 +3971,7 @@
     "status": "delimično",
     "prioritet": 1,
     "prinos": "visok: jedan od dva najvažnija izvora slika, nije iscrpljen (korisnik, 2026-12-31)",
-    "obradjeno": "Skupljeni opisi, autori, licence i tačke; obrađene kategorije i pretrage su u polju `gotovo` samog popisa.",
+    "obradjeno": "Skupljeni opisi, autori, licence i tačke; obrađene kategorije i pretrage su u polju `gotovo` samog popisa. Prva 23 prizora po planu (31.12.2026): tri prve slike, od toga jedna za nov zapis, i četiri zamene. Druga tura (31.12.2026): dva nova spomenika i četiri zamene.",
     "ostaje": "Kandidati koje ispisuje uparivanje, i ponovno uparivanje posle novih spomenika i ispravljenih tačaka.",
     "prviKorak": "`python -I alati/popisi_slika.py plan --izvor commons`, bez zahteva ka mreži; zatim pregled prvih 25 prizora.",
     "linkovi": [
@@ -3979,6 +3979,10 @@
         "naziv": "Commons: World War II memorials in Yugoslavia",
         "url": "https://commons.wikimedia.org/wiki/Category:World_War_II_memorials_in_Yugoslavia"
       }
+    ],
+    "dokazi": [
+      "odluke.json#pregled-po-planu-commons-2026-12-31",
+      "odluke.json#pregled-po-planu-2-commons-2026-12-31"
     ]
   },
   {
@@ -3987,8 +3991,8 @@
     "status": "delimično",
     "prioritet": 1,
     "prinos": "visok: jedan od dva najvažnija izvora slika, nije iscrpljen (korisnik, 2026-12-31)",
-    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo. 29.12.2026: i članovi celina bez slike upoređeni upitom po mestu; četiri nove slike. Zatim su pregledane sve slike 19 parkova sa malo delova, radi delova koje nismo imali; upisano 13 novih ili vraćenih zapisa. 30.12.2026: ceo popis uparen i sa zapisima koji imaju neslobodnu sliku; mnoge slike sa Partisan Memorials Wiki su iste ove fotografije, pa sada imaju autora i licencu. 31.12.2026: serija kod Doma kulture u Bosanskoj Krupi (57 snimaka) dala je sliku biste Safeta Krupića; ranije je promakla jer naslovi imaju samo skraćeno ime mesta.",
-    "ostaje": "Snimci sa skraćenim imenom mesta u naslovu, delovi celina, novi spomenici i tačka za spomen-česmu u Praštalima. Album se ne indeksira ponovo. Mesta kojih nemamo, a imaju snimke: Kruževo (posle Nevesinja), Preslica (kod Doboja), Rabitlje kod Pljevalja, Morača, Jelenak kod Danilovgrada i Teharje.",
+    "obradjeno": "28.12.2026: indeksirano svih 10.125 stavki sa 102 strane i upareno sa zapisima bez slike i sa nazivima mesta kojih nema u bazi. Ukupno upisano: 14 prvih fotografija (tri za nove zapise), 15 zamena i jedan dopunjen potpis; pregledane i serije većih gradova: pet novih prvih slika; kadrovi iz vozila oko Bosanske Krupe su Gudavac i Ljusina, čije slike već imamo. 29.12.2026: i članovi celina bez slike upoređeni upitom po mestu; četiri nove slike. Zatim su pregledane sve slike 19 parkova sa malo delova, radi delova koje nismo imali; upisano 13 novih ili vraćenih zapisa. 30.12.2026: ceo popis uparen i sa zapisima koji imaju neslobodnu sliku; mnoge slike sa Partisan Memorials Wiki su iste ove fotografije, pa sada imaju autora i licencu. 31.12.2026: serija kod Doma kulture u Bosanskoj Krupi (57 snimaka) dala je sliku biste Safeta Krupića; ranije je promakla jer naslovi imaju samo skraćeno ime mesta. Prvih 25 prizora po planu (31.12.2026): jedna prva slika i 13 zamena. Druga tura (31.12.2026): dve prve slike i 13 zamena.",
+    "ostaje": "Snimci sa skraćenim imenom mesta u naslovu, delovi celina, novi spomenici i tačka za spomen-česmu u Praštalima. Album se ne indeksira ponovo. Mesta kojih nemamo, a imaju snimke: Kruževo (posle Nevesinja), Preslica (kod Doboja), Rabitlje kod Pljevalja, Morača, Jelenak kod Danilovgrada i Teharje. Spomenik „Bolk“ u Sloveniji (https://www.flickr.com/photos/91998646@N00/50301097516/, natpis „Ko plat zvona udaril je na naša srca…“) nije prepoznat: nije ni Boleč ni Bolč.",
     "prviKorak": "`python -I alati/popisi_slika.py plan --izvor flickr`, bez zahteva ka mreži; zatim pregled prvih 25 prizora.",
     "linkovi": [
       {
@@ -4014,7 +4018,9 @@
       "odluke.json#slobodne-slike-flickr-knoki-6-2026-12-30",
       "odluke.json#slobodne-slike-flickr-knoki-7-2026-12-30",
       "odluke.json#slobodne-slike-flickr-knoki-8-2026-12-30",
-      "odluke.json#bosanska-krupa-safet-krupic-slika-2026-12-31"
+      "odluke.json#bosanska-krupa-safet-krupic-slika-2026-12-31",
+      "odluke.json#pregled-po-planu-knoki-2026-12-31",
+      "odluke.json#pregled-po-planu-2-knoki-2026-12-31"
     ]
   },
   {

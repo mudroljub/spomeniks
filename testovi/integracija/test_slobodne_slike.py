@@ -173,14 +173,10 @@ class PovratakIzArhiveTest(unittest.TestCase):
              patch.object(slobodne_slike.subprocess, 'check_output', return_value=b'400 300'):
             slobodne_slike.upisi(SimpleNamespace(skup='skup.json', posao='posao.json'))
 
-    def test_dnevna_granica_i_odbijanje_zatvaraju_server(self):
+    def test_samo_odbijanje_zatvara_server(self):
         slika = 'https://upload.wikimedia.org/a.jpg'
-        with patch.dict(slobodne_slike.GRANICE, {'upload.wikimedia.org': 2}):
-            for _ in range(2):
-                slobodne_slike.zabelezi(slika)
-            with self.assertRaisesRegex(SystemExit, 'dnevna granica'):
-                slobodne_slike.zabelezi(slika)
-        slobodne_slike.zabelezi(slika)
+        for _ in range(150):
+            slobodne_slike.zabelezi(slika)
         slobodne_slike.zabelezi(slika, 'HTTP 429')
         with self.assertRaisesRegex(SystemExit, 'nalog'):
             slobodne_slike.zabelezi(slika)

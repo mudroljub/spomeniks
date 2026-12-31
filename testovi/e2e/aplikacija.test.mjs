@@ -61,6 +61,9 @@ const otvori = async (hash = '') => {
   await sacekaj("!!(document.querySelector('planer-rute') && document.querySelector('detalji-spomenika'))", 'odlozeni paneli')
 }
 
+const SPOMENICI_IZ_FAJLOVA = `import('./src/utils/podaci.js').then(({izPolja}) => Promise.all(
+  ['data/spomenici-istaknuti.json', 'data/spomenici-ostali.json'].map(f => fetch(f).then(r => r.json()).then(izPolja)))).then(d => d.flat())`
+
 // dodiruje samo redove čiji izbor treba promeniti, kao korisnik
 const izaberiVrste = (vlasnik, vrste) => izvrsi(`{
   const spisak = document.querySelector('${vlasnik}').izborVrsta.shadowRoot
@@ -287,7 +290,7 @@ test('na računaru je početna mapa centrirana iznad trake sa fotografijama, a n
   }
   await otvori()
   const {centar, zum} = await izvrsi(mere)
-  assert.deepEqual({centar, zum}, {centar: ['44.34', '17.27'], zum: 7})
+  assert.deepEqual({centar, zum}, {centar: ['44.10', '18.69'], zum: 7})
 })
 
 test('prozor se otvara na današnjoj fotografiji, i kad je glavna slika stara', async () => {
@@ -1815,7 +1818,7 @@ test('gradska tura Niša se približava uz sve stanice na vidljivom delu mape', 
   await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura li')].find(li => li.querySelector('.ime').textContent === 'Niš u NOB').querySelector('button').click()`)
   await sacekaj("import('./src/klase/mapa.js').then(({mapa}) => mapa.getZoom() > 11)", 'bliži prikaz gradske ture')
   await sleep(400)
-  const provera = await izvrsi(`Promise.all([import('./src/klase/mapa.js'), Promise.all(['data/spomenici-istaknuti.json', 'data/spomenici-ostali.json'].map(f => fetch(f).then(r => r.json()))).then(d => d.flat()), import('./src/utils/ruta.js')]).then(([{mapa}, spomenici, {dajRutu}]) => {
+  const provera = await izvrsi(`Promise.all([import('./src/klase/mapa.js'), ${SPOMENICI_IZ_FAJLOVA}, import('./src/utils/ruta.js')]).then(([{mapa}, spomenici, {dajRutu}]) => {
     const dno = ${ruta}.querySelector('#dugme').getBoundingClientRect().top - 20
     return spomenici.filter(s => dajRutu().includes(s.id)).map(s => {
       const p = mapa.latLngToContainerPoint(s.koordinate)
@@ -1831,7 +1834,7 @@ test('gotova tura nudi navigaciju samo do pojedinačnih stanica', async () => {
   const ruta = "document.querySelector('planer-rute').shadowRoot"
   await izvrsi(`${ruta}.querySelector('#dugme').click();${ruta}.querySelector('[data-kartica="ture"]').click()`)
   await izvrsi(`[...${ruta}.querySelectorAll('#spisak-tura li')].find(li => li.querySelector('.ime').textContent === 'Niš u NOB').querySelector('button').click()`)
-  const podaci = await izvrsi(`Promise.all([Promise.all(['data/spomenici-istaknuti.json', 'data/spomenici-ostali.json'].map(f => fetch(f).then(r => r.json()))).then(d => d.flat()), import('./src/utils/ruta.js')]).then(([spomenici, {dajRutu}]) => {
+  const podaci = await izvrsi(`Promise.all([${SPOMENICI_IZ_FAJLOVA}, import('./src/utils/ruta.js')]).then(([spomenici, {dajRutu}]) => {
     const ids = dajRutu()
     return ids.map(id => spomenici.find(s => s.id === id))
   })`)
@@ -2473,6 +2476,36 @@ test('izbor autora pretragom i tastaturom sužava rezultate, a poništavanje aut
   await izvrsi(`${root}.querySelector('#ponisti').click()`)
   assert.equal(await broj(), pocetniBroj)
   assert.equal(await izvrsi(`${filteri}.brojAktivnih()`), 0)
+})
+
+test('kod prozora stiže pre ikonica, pa dodir otvara spomenik i dok se spisak učitava', async () => {
+  const {result: {identifier}} = await pregledac.send('Page.addScriptToEvaluateOnNewDocument', {source: `
+    const ucitaj = window.fetch.bind(window)
+    const prvi = new Promise(resi => { window.pustiPrve = resi })
+    const ostali = new Promise(resi => { window.pustiOstale = resi })
+    window.fetch = async (putanja, ...opcije) => {
+      if (putanja === 'data/spomenici-istaknuti.json') await prvi
+      if (putanja === 'data/spomenici-ostali.json') await ostali
+      return ucitaj(putanja, ...opcije)
+    }
+  `})
+  try {
+    await pregledac.send('Page.navigate', {url: 'about:blank'})
+    await pregledac.send('Page.navigate', {url: server.adresa})
+    await sacekaj(`['komponente/Detalji', 'komponente/UvecanaSlika', 'utils/clanci'].every(modul =>
+      performance.getEntriesByType('resource').some(({name, responseEnd}) => responseEnd && name.endsWith('/src/' + modul + '.js')))`, 'kod prozora pre ikonica')
+    assert.equal(await izvrsi("document.querySelectorAll('.leaflet-marker-pane img').length"), 0)
+    assert.ok(await izvrsi("document.querySelector('#ucitavanje').checkVisibility()"), 'kružić dok nema ikonica')
+    await izvrsi('window.pustiPrve()')
+    await sacekaj("document.querySelector('.leaflet-marker-pane img')", 'ikonice')
+    await sacekaj("!document.querySelector('#ucitavanje')", 'kružić nestaje sa prvom ikonicom')
+    await klikni("document.querySelector('.leaflet-marker-pane img')")
+    await sacekaj("document.querySelector('detalji-spomenika')?.panel.hidden === false", 'otvoren prozor')
+    assert.equal(await izvrsi("document.querySelector('polje-pretraga input').disabled"), true, 'spisak se još učitava')
+  } finally {
+    await izvrsi('window.pustiOstale?.()')
+    await pregledac.send('Page.removeScriptToEvaluateOnNewDocument', {identifier})
+  }
 })
 
 test('izbor autora dodirom čuva upit i fokus dok se učitavaju detalji', async () => {

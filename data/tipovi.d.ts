@@ -21,7 +21,8 @@ export interface Koordinate {
 
 /** Ceo zapis spomenika na mapi, kakav vide alati i aplikacija. Fajlovi mape (data/spomenici-istaknuti.json i
  * data/spomenici-ostali.json) imaju samo polja za crtanje mape; polja za prozor, pretragu i filtere (googleCid, wiki, wikiEn,
- * slikaPotpis, slikaIzvor, opis, godina, autor, posveta) su u data/detalji.json, `nazivEn` u data/prevodi-en.json, a tekst natpisa u data/natpisi.json.
+ * slikaPotpis, slikaIzvor, opis, godina, autor, posveta) su u data/detalji.json, `nazivEn` u data/prevodi-en.json, engleski opis u data/opisi-en.json, a tekst natpisa u data/natpisi.json.
+ * Fajlovi mape su zapisani po poljima, da se bolje sažimaju: {id: [...], lat: [...], naziv: [...]}, a null je polje kog zapis nema.
  * alati/zapis.py ih spaja pri učitavanju i razdvaja pri čuvanju; aplikacija ih dopunjuje kad stignu, posle prvog crtanja. */
 export interface Spomenik {
   /** jedinstven ključ: mala ASCII slova, cifre i crtice, npr. "banja-luka-maslesa" */

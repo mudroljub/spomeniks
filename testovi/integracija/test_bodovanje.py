@@ -20,6 +20,10 @@ def procitaj(fajl):
     return json.loads((KOREN / 'data' / fajl).read_text(encoding='utf8'))
 
 
+def na_mapi():
+    return {i for f in ('istaknuti', 'ostali') for i in procitaj(f'spomenici-{f}.json')['id']}
+
+
 class BodovanjeTest(unittest.TestCase):
     def proveri(self, slucajevi, izvor='', znaci=Znaci()):
         for izmena, ocena in slucajevi:
@@ -96,7 +100,7 @@ class BodovanjeTest(unittest.TestCase):
         self.assertIn(f'export const pragCuvenih = {PRAG_CUVENIH}\n', (KOREN / 'src/utils/vaznost.js').read_text(encoding='utf8'))
 
     def test_spiskovi_pokazuju_na_postojece_spomenike(self):
-        svi = {s['id'] for f in ('spomenici-istaknuti', 'spomenici-ostali', 'van-mape/bez_lokacije', 'van-mape/arhiva') for s in procitaj(f + '.json')}
+        svi = na_mapi() | {s['id'] for f in ('bez_lokacije', 'arhiva') for s in procitaj(f'van-mape/{f}.json')}
         self.assertEqual([len(AUTOKARTA_1986), len(MOMA_2018), len(KEMPENAERS)], [47, 17, 25])
         for spisak in (AUTOKARTA_1986, MOMA_2018, KEMPENAERS, set(procitaj('izvori/dogadjaji-bez-clanka.json')), set(procitaj('izvori/urednicki-izbor.json')), set(procitaj('izvori/rusevine.json')), set().union(*procitaj('izvori/stari-pregledi.json').values())):
             self.assertEqual(sorted(spisak - svi), [])
@@ -104,7 +108,7 @@ class BodovanjeTest(unittest.TestCase):
     def test_knjiga_ne_istiskuje_stranu_na_spomenik_database(self):
         """Knjiga kao izvor umesto strane na sajtu oduzela bi spomeniku dva boda."""
         izvori = procitaj('izvori/izvori.json')
-        svi = {s['id'] for f in ('spomenici-istaknuti', 'spomenici-ostali') for s in procitaj(f + '.json')}
+        svi = na_mapi()
         clanci = procitaj('detalji.json')
         ciljevi = set()
         for knjiga in (KOREN / 'data' / 'knjige').glob('*.json'):

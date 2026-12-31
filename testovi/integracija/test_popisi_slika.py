@@ -63,7 +63,7 @@ class PretragaTest(unittest.TestCase):
         mesta = Mesta(zapisi)
         slike = {t: {**f, 'mesto': mesta.slike(t, f), 'vrsta': popisi_slika.vrste_slike(t, f)} for t, f in slike.items()}
         with patch.object(popisi_slika, 'POPISI', ('popis',)), patch.object(popisi_slika, 'ucitaj_skup', return_value={'fajlovi': slike}), \
-                patch.object(popisi_slika, 'svi_zapisi', return_value=zapisi), patch.object(popisi_slika, 'ucitaj_arhivu', return_value=[]), \
+                patch.object(popisi_slika, 'svi_zapisi', return_value=zapisi), patch.object(popisi_slika, 'zapisi_za_slike', return_value=zapisi), patch.object(popisi_slika, 'ucitaj_arhivu', return_value=[]), \
                 patch.object(popisi_slika, 'pogledane', return_value=vec or {}), patch.object(popisi_slika, 'NEPRIKAZANE', 'nema.json'), contextlib.redirect_stdout(io.StringIO()) as ispis:
             radnja(SimpleNamespace(**{'vrsta': None, 'slabi': False, 'izvor': '', 'broj': 100, **a}))
         return ispis.getvalue()
@@ -87,6 +87,14 @@ class PretragaTest(unittest.TestCase):
         ispis = self.pokreni(popisi_slika.plan, [zapis('Bosanska Krupa')], serija)
         self.assertEqual(ispis.count('flickr.com'), 1)
         self.assertIn('(×5)', ispis)
+        prva = next(iter(serija))
+        self.assertIn('flickr.com', self.pokreni(popisi_slika.plan, [zapis('Bosanska Krupa')], serija, vec={prva: {'*': 'mutno'}}))
+        self.assertNotIn('flickr.com', self.pokreni(popisi_slika.plan, [zapis('Bosanska Krupa')], serija, vec={prva: {'*': 'cela serija: ptica'}}))
+
+    def test_kip_i_kamen_u_naslovu_nisu_sela(self):
+        zapisi = [zapis('Kip'), zapis('Kamen')]
+        slike = {'File:Kip slobode.jpg': slika(), 'File:Kamen spavač.jpg': slika(broj=2)}
+        self.assertNotIn('File:', self.pokreni(popisi_slika.plan, zapisi, slike))
 
     def test_prvo_vazniji_spomenik_pa_slika_koja_donosi_novo(self):
         zapisi = [zapis('Trebinje', ocena=1), zapis('Knin', ocena=8), zapis('Rudo', ocena=9, slika='x.webp', slikaPotpis='Autor, CC0')]
@@ -94,6 +102,19 @@ class PretragaTest(unittest.TestCase):
         redovi = [r.split(' | ')[0] for r in self.pokreni(popisi_slika.plan, zapisi, slike).splitlines() if r[:1].isdigit() and '. ' in r[:4]]
         self.assertEqual(redovi[0], '1. Knin')
         self.assertNotIn('Rudo', ' '.join(redovi))
+
+    def test_spomenik_sa_svojom_serijom_ustupa_mesto_ostalima(self):
+        knin = [zapis('Knin', id='poznat', slika='x.webp', slikaIzvor=STRANA + '1/'), zapis('Knin', id='nepoznat')]
+        slike = {'File:Knin tvrđava spomenik.jpg': slika(), 'File:Knin groblje spomenik.jpg': slika(broj=2)}
+        svi = {(('Knin',), t): [(t, {**f, 'mesto': ['Knin'], 'vrsta': ['spomenik']})] for t, f in slike.items()}
+        bez, sa = (popisi_slika.sanse_prizora(knin, svi, nase)[('Knin',), 'File:Knin groblje spomenik.jpg'] for nase in ({}, {popisi_slika.strana_slike(STRANA + '1/'): {0}}))
+        self.assertGreater(sa[1], bez[1])
+
+    def test_tacka_prelazi_samo_sa_snimka_istog_autora_iz_istog_trenutka(self):
+        ima = slika(datum='2024-05-19 10:24:40', tacka=[44.0, 20.0])
+        fajlovi = {'ima': ima, 'odmah': slika(datum='2024-05-19 10:25:40'), 'kasnije': slika(datum='2024-05-19 10:44:40'),
+                   'drugi autor': slika(datum='2024-05-19 10:24:41', autor='Drugi'), 'bez vremena': slika(datum='2024-05-19'), 'ponoć': slika(datum='2024-05-19 00:00:00')}
+        self.assertEqual(popisi_slika.tacke_suseda(fajlovi), {'odmah': [44.0, 20.0]})
 
     def test_drugi_rat_i_neslobodna_licenca_ne_trose_zahtev(self):
         slike = {'File:Spomenik palim borcima 1912-1918 Trebinje.jpg': slika(), 'File:Spomenik palim borcima Trebinje.jpg': slika(broj=2, licenca='Flickr')}
