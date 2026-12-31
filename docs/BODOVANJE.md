@@ -12,7 +12,7 @@ Ocena od 0 do 21 je zbir ovih bodova:
 | --- | ---: | --- |
 | Vrsta: spomen-park, spomenik, muzej, statua i spomen-groblje 2; biste, bista, spomen-kuća, spomen-obeležje, reljef, freska i spomen-česma 1; groblje i spomen-ploča 0 | 0–2 | `vrsta` |
 | Lakoća posete: tačna lokacija 1, približna (`priblizno`) −1, fotografija 1 | −1 do 2 | polja zapisa |
-| Ruševina: manje je privlačna od celog spomenika | −1 | `stanje` |
+| [Ruševina](#ruševine): prema tome šta je ostalo da se vidi | −2 do 0 | [rusevine.json](../data/izvori/rusevine.json) |
 | Strana o spomeniku na sajtu Spomenik Database; strana o autoru se ne računa | 2 | `wiki` ili `data/izvori/izvori.json` |
 | Članak na bilo kojoj Vikipediji | 1 | `wiki`, `wikiEn` |
 | Članak na stranim jezicima, dodatno | 1 za 1–2 jezika, 2 za 3 i više | [jezici-clanaka.json](../data/izvori/jezici-clanaka.json) |
@@ -36,7 +36,7 @@ Ocena nikad nije manja od 0. **Ukupna ocena je 0** kad je spomenik uklonjen, ili
   - Katalozi vajara i regionalne knjige se ne računaju: nabrajaju sva dela jednog autora ili kraja, pa ne govore koliko je spomenik važan.
   - Spomenik podignut posle 1978. ne može da dobije ovaj bod, pa novijeg jednako važnog mogu da podignu Jokićev vodič iz 1986, svetski spiskovi i [urednički izbor](#urednički-izbor).
 - **Vrsta i lakoća posete** nose najviše po 2 boda. Lakoća posete meri koliko je dobar naš zapis, a ne koliko je spomenik važan, a pogrešno upisana vrsta donosi najviše jedan bod viška.
-- **Stanje**: slavna ruševina se i dalje obilazi, pa gubi samo jedan bod i ostaje iza jednako poznatog celog spomenika. Kod uklonjenog nema šta da se obiđe, pa mu slava ne vredi i ocena je 0. Šta je ruševina, a šta uklonjen spomenik, određuje [standard zapisa](../.claude/skills/spomenici-zetva/references/standard.md).
+- **Stanje**: neke ruševine vredi obići, a neke su samo hrpa kamenja, pa [gube od nula do dva boda](#ruševine). Kod uklonjenog nema šta da se obiđe, pa mu slava ne vredi i ocena je 0. Šta je ruševina, a šta uklonjen spomenik, određuje [standard zapisa](../.claude/skills/spomenici-zetva/references/standard.md).
 - **Autor** odlučuje samo pri istoj oceni, jer se lakše sazna za poznatije spomenike i zavisi od popisa. Spisak poznatih autora ne postoji, jer bi bio proizvoljan.
 
 ### Posveta
@@ -46,6 +46,18 @@ Spomenik postoji da bi se pamtilo ono što se desilo. Bod nosi samo posveta doga
 Bod ne nose logori, zatvori i stratišta na kojima se ubijalo više puta, uopštene posvete (ustanak, NOB, revolucija, pali borci, Holokaust), ljudi, jedinice ni zasedanja.
 
 Takva posveta ima `ratniDogadjaj: true` u [posvete.json](../data/posvete.json); nova dobija oznaku kad se prvi put upiše. Kad događaj nema svoj članak, ID spomenika sa kratkim opisom događaja ide u [dogadjaji-bez-clanka.json](../data/izvori/dogadjaji-bez-clanka.json).
+
+### Ruševine
+
+Nije svaka ruševina loša: neke su upečatljive baš takve, a kod nekih putnik nema šta da vidi. Boduje se samo ono što je danas na mestu, ne koliko je spomenik bio važan ni koliko je ljudi stradalo.
+
+| Bodovi | Šta je ostalo | Primer |
+| ---: | --- | --- |
+| 0 | ostaci su sami po sebi upečatljivi i vredi doći zbog njih | armiranobetonski skelet na Makljenu |
+| −1 | spomenik se još prepoznaje: zid, ploče sa imenima, stub, grobnica ili kuća | Lozovac, blok sa imenima |
+| −2 | hrpa kamenja ili ostaci koje putnik ne prepoznaje kao spomenik | Čapljina, razbijeni betonski blokovi |
+
+Bodovi su po ID-ju u [rusevine.json](../data/izvori/rusevine.json), a dodeljuju se posle pregleda današnje fotografije ili opisa sa terena. Ruševina koje tamo nema, jer ne znamo šta je ostalo, gubi jedan bod. Kad je ostalo samo golo postolje, spomenik nije ruševina nego `uklonjen`.
 
 ### Urednički izbor
 

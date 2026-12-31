@@ -37,8 +37,12 @@ class BodovanjeTest(unittest.TestCase):
         self.proveri([({'stanje': 'ostecen'}, 3), ({'stanje': 'nepoznato'}, 3), ({'stanje': 'uklonjen'}, 0),
                       ({'id': 'kozara', 'stanje': 'uklonjen'}, 0), ({'stanje': 'zatvoren'}, 0), ({'stanje': 'zatvoren', 'vrediSpolja': True}, 3)])
 
-    def test_rusevina_gubi_bod(self):
+    def test_rusevina_gubi_do_dva_boda_prema_ostacima(self):
         self.proveri([({'stanje': 'rusevine'}, 2), ({'stanje': 'rusevine', 'priblizno': True, 'slika': None, 'vrsta': 'spomen-ploca'}, 0)])
+        znaci = Znaci(rusevine={'a': 0, 'b': -1, 'c': -2})
+        self.proveri([({'id': i, 'stanje': 'rusevine'}, ocena) for i, ocena in (('a', 3), ('b', 2), ('c', 1), ('d', 2))]
+                     + [({'id': 'c'}, 3), ({'id': 'c', 'stanje': 'rusevine', 'vrsta': 'spomen-ploca', 'priblizno': True}, 0)], znaci=znaci)
+        self.assertLessEqual(set(procitaj('izvori/rusevine.json').values()), {0, -1, -2})
 
     def test_clanak_i_strani_jezici(self):
         self.proveri([({'wiki': SR}, 4), ({'wikiEn': EN}, 5), ({'wiki': SR, 'wikiEn': EN}, 5), ({'wiki': 'https://opstina.rs/?u=wikipedia.org'}, 3)])
@@ -94,7 +98,7 @@ class BodovanjeTest(unittest.TestCase):
     def test_spiskovi_pokazuju_na_postojece_spomenike(self):
         svi = {s['id'] for f in ('spomenici-istaknuti', 'spomenici-ostali', 'van-mape/bez_lokacije', 'van-mape/arhiva') for s in procitaj(f + '.json')}
         self.assertEqual([len(AUTOKARTA_1986), len(MOMA_2018), len(KEMPENAERS)], [47, 17, 25])
-        for spisak in (AUTOKARTA_1986, MOMA_2018, KEMPENAERS, set(procitaj('izvori/dogadjaji-bez-clanka.json')), set(procitaj('izvori/urednicki-izbor.json')), set().union(*procitaj('izvori/stari-pregledi.json').values())):
+        for spisak in (AUTOKARTA_1986, MOMA_2018, KEMPENAERS, set(procitaj('izvori/dogadjaji-bez-clanka.json')), set(procitaj('izvori/urednicki-izbor.json')), set(procitaj('izvori/rusevine.json')), set().union(*procitaj('izvori/stari-pregledi.json').values())):
             self.assertEqual(sorted(spisak - svi), [])
 
     def test_knjiga_ne_istiskuje_stranu_na_spomenik_database(self):

@@ -35,6 +35,7 @@ POZNATI_U_SVETU = MOMA_2018 | KEMPENAERS
 VODIC_1986, POSVETE = 'data/knjige/jokic-1986.json', 'data/posvete.json'
 DOGADJAJI_BEZ_CLANKA, JEZICI_CLANAKA = 'data/izvori/dogadjaji-bez-clanka.json', 'data/izvori/jezici-clanaka.json'
 UREDNICKI_IZBOR = 'data/izvori/urednicki-izbor.json'  # ID -> 1 ili 2 boda koje dodeljuje urednik
+RUSEVINE = 'data/izvori/rusevine.json'  # ID ruševine -> 0, -1 ili -2, prema tome šta je ostalo da se vidi
 STARI_PREGLEDI = 'data/izvori/stari-pregledi.json'  # godina knjige -> ID-jevi spomenika koje prikazuje
 # članci na ovim jezicima često su prepisani jedan od drugog, pa ne govore da je spomenik poznat u svetu; „simple“ je opet engleski
 DOMACI_JEZICI = {'sh', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'simple'}
@@ -48,6 +49,7 @@ class Znaci(NamedTuple):
     jezici: dict = {}  # link članka -> broj stranih jezika
     izbor: dict = {}  # ID -> urednički bodovi
     pregledi: tuple = ()  # po jedan skup ID-jeva za svaku knjigu
+    rusevine: dict = {}  # ID -> bodovi ruševine
 
 
 def procitaj_json(putanja, prazno):
@@ -61,7 +63,8 @@ def ucitaj_znake():
     return Znaci(frozenset(u['cilj'] for u in vodic if u.get('cilj') and not u.get('ciljNepouzdan')),
                  frozenset(q for q, p in procitaj_json(POSVETE, {}).items() if p.get('ratniDogadjaj')),
                  frozenset(procitaj_json(DOGADJAJI_BEZ_CLANKA, {})), procitaj_json(JEZICI_CLANAKA, {}),
-                 procitaj_json(UREDNICKI_IZBOR, {}), tuple(map(frozenset, procitaj_json(STARI_PREGLEDI, {}).values())))
+                 procitaj_json(UREDNICKI_IZBOR, {}), tuple(map(frozenset, procitaj_json(STARI_PREGLEDI, {}).values())),
+                 procitaj_json(RUSEVINE, {}))
 
 
 def _na_sajtu(link, domen):
@@ -141,13 +144,18 @@ def lakoca_posete(s):
     return tacno_locirano(s) + bool(s.get('slika')) - bool(s.get('priblizno'))
 
 
+def bodovi_rusevine(s, znaci):
+    """Ruševina za koju ne znamo šta je ostalo gubi jedan bod."""
+    return znaci.rusevine.get(s.get('id'), -1) if s.get('stanje') == 'rusevine' else 0
+
+
 def oceni(s, izvor='', znaci=Znaci()):
     """Pri istoj oceni redom odlučuju položaj, opstanak koji nije sporan, upisan autor, vrednost mesta i opis."""
     vrednost = vrednost_mesta(s, izvor, znaci)
     # Vrednost (do 19) i opis zauzimaju najviše 39, a sve zajedno 743; vaznost.js računa na to da je manje od 1000, koliko tamo vredi pola boda.
     prednost = (256 * bodovi_polozaja(s) + 128 * (s.get('stanje') != 'nepoznato') + 64 * bool(s.get('autor'))
                 + int(2 * vrednost) + bool(s.get('opis')))
-    return {'ocena': 0 if nema_sta_da_se_obidje(s) else max(0, vrednost + lakoca_posete(s) - (s.get('stanje') == 'rusevine')),
+    return {'ocena': 0 if nema_sta_da_se_obidje(s) else max(0, vrednost + lakoca_posete(s) + bodovi_rusevine(s, znaci)),
             'prednost': prednost}
 
 

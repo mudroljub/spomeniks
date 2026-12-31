@@ -256893,5 +256893,352 @@
       "https://www.antifasisticki-vjesnik.org/hr/spomenici/9/Spomenici_propadaju_zrtve_fasizma_se_zaboravljaju_a_Vlada_vas_novac_salje_u_Kanadu_/296/",
       "https://www.portalnovosti.com/prvo-dinamitom-pa-hdz-om/"
     ]
+  },
+  {
+    "odluka": "bodovi-rusevina-2026-12-31",
+    "datum": "2026-12-31",
+    "razlog": "Korisnik: ruševina ne gubi uvek jedan bod, nego od 0 do 2, prema tome da li vredi posetiti i šta ima da se vidi. Pravilo je u docs/BODOVANJE.md, bodovi u data/izvori/rusevine.json.",
+    "dokaz": "Današnje fotografije u aplikaciji, a gde ih nema opis stanja sa Partisan Memorials Wiki ili postojeći opis zapisa.",
+    "bezPodatkaOOstacima": [
+      "donji-lipnik-spomenik-palim-borcima-i-zrtvama-fasi",
+      "hutovo-spomenik-zrtvama-fasistickog-terora",
+      "previja-spomenik-palim-borcima-i-zrtvama-fasistick",
+      "racic-spomenik-palim-borcima",
+      "rovisce",
+      "drljanovac-spomen-kosturnica",
+      "sockovac-partizansko-groblje",
+      "grosnica-spomenik-nob",
+      "lisane-tinjske-spomenik-nob"
+    ],
+    "izmene": {
+      "brestovik-spomenik-zrtvama-fasizma": {
+        "pre": 1,
+        "posle": 0
+      },
+      "capljina-fallen-fighters": {
+        "pre": 3,
+        "posle": 2
+      },
+      "cavic-hill": {
+        "pre": 5,
+        "posle": 6
+      },
+      "derventa-spomenik-nob-2": {
+        "pre": 2,
+        "posle": 1
+      },
+      "glamoc-spomenik-nob-sa-statuom-majke-i-djeteta": {
+        "pre": 3.5,
+        "posle": 2.5
+      },
+      "gornji-svilaj-kadar-hill-spomenik-nob": {
+        "pre": 1,
+        "posle": 0
+      },
+      "gracac-spomenik-u-parku": {
+        "pre": 2,
+        "posle": 1
+      },
+      "kalnik": {
+        "pre": 3,
+        "posle": 4
+      },
+      "kamenmost-spomenik-juri-galicu": {
+        "pre": 2,
+        "posle": 1
+      },
+      "knezovljani-spomenik": {
+        "pre": 1,
+        "posle": 0
+      },
+      "knin": {
+        "pre": 10,
+        "posle": 11
+      },
+      "kosute": {
+        "pre": 8,
+        "posle": 9
+      },
+      "krsevica-spomenik-palim-borcima": {
+        "pre": 1,
+        "posle": 0
+      },
+      "krstatice-spomenik-nob": {
+        "pre": 1,
+        "posle": 0
+      },
+      "leskovac-spomenik-streljanima": {
+        "pre": 2,
+        "posle": 1
+      },
+      "lipljan-lipjani": {
+        "pre": 5.5,
+        "posle": 6.5
+      },
+      "majske-poljane-spomenik-nob": {
+        "pre": 2,
+        "posle": 1
+      },
+      "makljen": {
+        "pre": 16,
+        "posle": 17
+      },
+      "prizren-spomen-cesma": {
+        "pre": 1,
+        "posle": 0
+      },
+      "scitarjevo-spomenik-palim-borcima": {
+        "pre": 2,
+        "posle": 1
+      },
+      "slobostina-spomenik-zrtvama-fasizma": {
+        "pre": 4,
+        "posle": 3
+      },
+      "stekerovci-spomenik-nob-a": {
+        "pre": 1,
+        "posle": 0
+      },
+      "tumare-spomenik-predragu-markovicu-alimpiju": {
+        "pre": 2,
+        "posle": 1
+      },
+      "vranja-pec-spomenik-bojem-med-nob": {
+        "pre": 2,
+        "posle": 1
+      },
+      "zagreb-spomen-grobnica-stenjevec": {
+        "pre": 1,
+        "posle": 0
+      }
+    }
+  },
+  {
+    "odluka": "golo-postolje-uklonjen-2026-12-31",
+    "datum": "2026-12-31",
+    "razlog": "Korisnik potvrdio: kad je ostalo samo golo postolje, spomenik je uklonjen, a ne ruševina. Prvo su manje važni prebačeni u arhivu, ali je korisnik istog dana tražio da link otvara i uklonjene, pa su vraćeni na mapu sa tim stanjem.",
+    "ostajeNaMapi": [
+      "glamoc-spomenik-nob-sa-statuom-majke-i-djeteta"
+    ],
+    "pre": {
+      "stekerovci-spomenik-nob-a": {
+        "id": "stekerovci-spomenik-nob-a",
+        "koordinate": {
+          "lat": 44.2373863,
+          "lng": 16.7262611
+        },
+        "mesto": "Stekerovci",
+        "polozaj": "Centar sela, naspram škole, sjeverno od raskrsnice",
+        "naziv": "Spomenik NOB",
+        "nazivEn": "WWII Monument",
+        "opis": {
+          "sh": "Od spomenika sa velikom metalnom granatom, reljefom i bistama preostalo je samo kameno postolje. Metalni dijelovi i biste više nisu na mjestu.",
+          "en": "Only the stone base remains of the memorial with a large metal artillery shell, relief and busts. The metal elements and busts are no longer in place."
+        },
+        "stanje": "rusevine",
+        "vrsta": "spomen-obelezje",
+        "ocena": 0,
+        "prednost": 643,
+        "drzava": "Bosnia and Herzegovina"
+      },
+      "scitarjevo-spomenik-palim-borcima": {
+        "id": "scitarjevo-spomenik-palim-borcima",
+        "koordinate": {
+          "lat": 45.77325,
+          "lng": 16.117
+        },
+        "mesto": "Šćitarjevo",
+        "slika": "slike/spomenici/scitarjevo-spomenik-palim-borcima.webp",
+        "slikaOdnos": 1.633,
+        "slikaPotpis": "Hrženjak, 2002, str. 310",
+        "naziv": "Spomenik palim borcima",
+        "opis": {
+          "sh": "Spomenik palim borcima NOB srušen je devedesetih godina. Ostalo je samo postolje.",
+          "en": "The monument to fallen Partisan fighters was demolished in the 1990s. Only its pedestal remains."
+        },
+        "godina": "1958",
+        "autor": "Josip Ladović",
+        "stanje": "rusevine",
+        "stanjeGodina": 2002,
+        "vrsta": "spomen-obelezje",
+        "ocena": 1,
+        "prednost": 707,
+        "drzava": "Croatia"
+      },
+      "krstatice-spomenik-nob": {
+        "id": "krstatice-spomenik-nob",
+        "koordinate": {
+          "lat": 43.387405,
+          "lng": 17.126828
+        },
+        "mesto": "Krstatice",
+        "naziv": "Spomenik NOB",
+        "nazivEn": "WWII Monument",
+        "stanje": "rusevine",
+        "vrsta": "spomen-obelezje",
+        "ocena": 0,
+        "prednost": 642,
+        "drzava": "Croatia"
+      },
+      "vranja-pec-spomenik-bojem-med-nob": {
+        "id": "vranja-pec-spomenik-bojem-med-nob",
+        "koordinate": {
+          "lat": 46.215461,
+          "lng": 14.678445
+        },
+        "mesto": "Vranja Peč",
+        "slika": "slike/spomenici/vranja-pec-spomenik-bojem-med-nob.webp",
+        "slikaOdnos": 1.498,
+        "slikaPotpis": "Partizanstvo, CC BY 4.0",
+        "naziv": "Spomenik bojem med NOB",
+        "nazivEn": "Monument to WWII Battles",
+        "opis": {
+          "sh": "Ovde su se 1944. i 1945. vodile borbe. Mitraljez na steni uništen je 1991, a ostao je samo nosač.",
+          "en": "Fighting took place here in 1944 and 1945. The machine gun on the rock was destroyed in 1991; only its mount remains."
+        },
+        "godina": "1984",
+        "stanje": "rusevine",
+        "vrsta": "spomen-obelezje",
+        "ocena": 1,
+        "prednost": 643,
+        "drzava": "Slovenia"
+      },
+      "ulcinj-spomen-grobnica": {
+        "id": "ulcinj-spomen-grobnica",
+        "koordinate": {
+          "lat": 41.927472,
+          "lng": 19.235528
+        },
+        "mesto": "Ulcinj",
+        "naziv": "Spomen-grobnica",
+        "nazivEn": "Memorial Tomb",
+        "stanje": "rusevine",
+        "vrsta": "groblje",
+        "ocena": 0,
+        "prednost": 640,
+        "drzava": "Montenegro"
+      },
+      "majske-poljane-spomenik-nob": {
+        "id": "majske-poljane-spomenik-nob",
+        "koordinate": {
+          "lat": 45.343764,
+          "lng": 16.117687
+        },
+        "mesto": "Majske Poljane",
+        "slika": "slike/spomenici/majske-poljane-spomenik-nob.webp",
+        "slikaOdnos": 0.782,
+        "slikaPotpis": "Davor Konjikušić",
+        "slikaIzvor": "https://www.facebook.com/photo/?fbid=2741267739458594",
+        "poredjenje": [
+          {
+            "slika": "slike/poredjenje/majske-poljane-spomenik-nob-1.webp",
+            "odnos": 0.69,
+            "kada": "nekad",
+            "potpis": "Prosvjeta",
+            "izvor": "https://casopis.skd-prosvjeta.hr/da-se-ne-zaboravi-2/"
+          }
+        ],
+        "naziv": "Spomenik NOB",
+        "nazivEn": "WWII Monument",
+        "opis": {
+          "sh": "Posvećeno mještanima: 119 palih boraca i 121 žrtvi fašističkog terora. Po odluci lokalnih vlasti iz 1997. ploče su uklonjene, a gornji dio srušen.",
+          "en": "Dedicated to the villagers: 119 fallen fighters and 121 victims of fascist terror. Under a 1997 decision by the local authorities the plaques were removed and the upper part torn down."
+        },
+        "godina": "1955",
+        "stanje": "rusevine",
+        "vrsta": "spomen-obelezje",
+        "ocena": 1,
+        "prednost": 643,
+        "drzava": "Croatia"
+      },
+      "gracac-spomenik-u-parku": {
+        "id": "gracac-spomenik-u-parku",
+        "koordinate": {
+          "lat": 44.300304,
+          "lng": 15.854362
+        },
+        "mesto": "Gračac",
+        "polozaj": "Park u središtu mjesta",
+        "slika": "slike/spomenici/gracac-spomenik-u-parku.webp",
+        "slikaOdnos": 1.6,
+        "slikaPotpis": "Portal Novosti",
+        "slikaIzvor": "https://www.portalnovosti.com/prvo-dinamitom-pa-hdz-om/",
+        "poredjenje": [
+          {
+            "slika": "slike/poredjenje/gracac-spomenik-u-parku-1.webp",
+            "odnos": 0.708,
+            "kada": "nekad",
+            "potpis": "Portal Novosti",
+            "izvor": "https://www.portalnovosti.com/prvo-dinamitom-pa-hdz-om/"
+          }
+        ],
+        "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+        "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
+        "opis": {
+          "sh": "Sačuvano je kameno postolje, bez brončane figure borca. Posvećeno 816 palih boraca i 1836 žrtava.",
+          "en": "The stone base survives without its bronze figure of a fighter. Dedicated to 816 fallen fighters and 1,836 victims."
+        },
+        "autor": "Miroslav Vertačnik",
+        "stanje": "rusevine",
+        "vrsta": "spomen-obelezje",
+        "ocena": 1,
+        "prednost": 707,
+        "drzava": "Croatia"
+      },
+      "glamoc-spomenik-nob-sa-statuom-majke-i-djeteta": {
+        "id": "glamoc-spomenik-nob-sa-statuom-majke-i-djeteta",
+        "koordinate": {
+          "lat": 44.044709,
+          "lng": 16.849365
+        },
+        "mesto": "Glamoč",
+        "slika": "slike/spomenici/glamoc-spomenik-nob-sa-statuom-majke-i-djeteta.webp",
+        "slikaOdnos": 1.075,
+        "slikaPotpis": "Spomenik Database",
+        "poredjenje": [
+          {
+            "slika": "slike/poredjenje/glamoc-spomenik-nob-sa-statuom-majke-i-djeteta-1.webp",
+            "odnos": 0.853,
+            "kada": "nekad",
+            "godina": "1960-ih",
+            "potpis": "Jugoslavija: spomenici revoluciji (1968)",
+            "izvor": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1968/04/1.jugoslavija-spomenici-revoluciji-hronologijaizlaganja.pdf#page=72"
+          }
+        ],
+        "naziv": "Spomenik „Zbjeg“",
+        "nazivEn": "“Flight” Monument",
+        "opis": {
+          "sh": "Bronzana majka sa djecom uklonjena je poslije 1995. Ostali su prazno postolje i spomen-zid, prekriven prikazom glamočkog kola.",
+          "en": "The bronze mother with children was removed after 1995. The empty pedestal and the memorial wall remain, now covered by a depiction of the Glamoč kolo dance."
+        },
+        "godina": "1961",
+        "autor": "Marijan Kocković",
+        "stanje": "rusevine",
+        "vrsta": "statua",
+        "ocena": 2.5,
+        "prednost": 710,
+        "drzava": "Bosnia and Herzegovina"
+      }
+    },
+    "opisGlamoc": {
+      "pre": {
+        "sh": "Bronzana majka sa djecom uklonjena je poslije 1995. Ostali su prazno postolje i spomen-zid, prekriven prikazom glamočkog kola.",
+        "en": "The bronze mother with children was removed after 1995. The empty pedestal and the memorial wall remain, now covered by a depiction of the Glamoč kolo dance."
+      },
+      "posle": {
+        "sh": "Bronzana majka sa djecom uklonjena je poslije 1995. Ostali su prazno postolje i zid, na kome su reljefi boraca prekriveni novijim prikazom glamočkog kola.",
+        "en": "The bronze mother with children was removed after 1995. The empty pedestal and the wall remain, its reliefs of fighters covered by a newer depiction of the Glamoč kolo dance."
+      },
+      "dokaz": "https://www.spomenikdatabase.org/post/50-destroyed-vanished-memorial-statues-of-yugoslavia: reljefi na zidu su prekriveni i zamenjeni prikazom narodnog kola; isto se vidi na današnjoj slici."
+    },
+    "vracenoNaMapu": [
+      "stekerovci-spomenik-nob-a",
+      "scitarjevo-spomenik-palim-borcima",
+      "krstatice-spomenik-nob",
+      "vranja-pec-spomenik-bojem-med-nob",
+      "ulcinj-spomen-grobnica",
+      "majske-poljane-spomenik-nob",
+      "gracac-spomenik-u-parku"
+    ]
   }
 ]
