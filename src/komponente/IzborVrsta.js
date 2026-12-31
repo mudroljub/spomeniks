@@ -11,7 +11,7 @@ export default class IzborVrsta extends VisestrukiIzbor {
       naziv: t(zaMapu ? 'grupaVrste' : 'vrste'),
       prazno: t('nijednaVrsta'),
       sazetakSvih: zaMapu ? t('sveVrste') : undefined,
-      grupe: [{opcije: (zaMapu ? vrsteFiltera : vrstePoVaznosti).map(vrsta => ({
+      grupe: [{naziv: zaMapu ? t('sveVrste') : undefined, opcije: (zaMapu ? vrsteFiltera : vrstePoVaznosti).map(vrsta => ({
         kljuc: vrsta, naziv: t(vrsta), znak: znakVrste(vrsta, 0.6),
       }))}],
     })

@@ -9,14 +9,18 @@
   },
   "commons.wikimedia.org": {
     "dan": "2026-12-31",
-    "broj": 51
+    "broj": 52
   },
   "thumb.wikimedia.org": {
     "dan": "2026-12-31",
-    "broj": 101
+    "broj": 102
   },
   "live.staticflickr.com": {
     "dan": "2026-12-30",
-    "broj": 3
+    "broj": 3,
+    "odbijeno": "2026-12-31 HTTP 403, sličica preuzeta jednokratnom skriptom"
+  },
+  "www.xiwl.com": {
+    "odbijeno": "2026-12-31 HTTP 403, umanjena slika preko img_auth.php/thumb; API je pre toga radio"
   }
 }
