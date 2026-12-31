@@ -3,7 +3,7 @@
 
 export type Drzava = 'Slovenia' | 'Croatia' | 'Bosnia and Herzegovina' | 'Serbia' | 'Montenegro' | 'Macedonia' | 'Kosovo' | 'Italy' | 'Austria' | 'Hungary' | 'Greece'
 
-export type Vrsta = 'spomenik' | 'spomen-obelezje' | 'spomen-cesma' | 'spomen-park' | 'spomen-groblje' | 'muzej' | 'statua' | 'biste' | 'bista' | 'reljef' | 'spomen-kuca' | 'groblje' | 'spomen-ploca'
+export type Vrsta = 'spomenik' | 'spomen-obelezje' | 'spomen-cesma' | 'spomen-park' | 'spomen-groblje' | 'muzej' | 'statua' | 'biste' | 'bista' | 'reljef' | 'freska' | 'spomen-kuca' | 'groblje' | 'spomen-ploca'
 
 /** prazno: nema podatka da spomenik nije očuvan (može biti i nepoznato) */
 export type Stanje = 'rusevine' | 'uklonjen' | 'ostecen' | 'zatvoren' | 'nepoznato'
@@ -68,7 +68,9 @@ export interface Spomenik {
   slikaPotpis?: string
   /** strana sa koje je slika preuzeta (fajl na Wikimedia Commons, izuzetno fotografija na Google mapi); potpis slike vodi na nju */
   slikaIzvor?: string
-  /** slike istog spomenika iz drugog vremena, za poređenje sa glavnom; samo kad se stanje ili mesto promenilo */
+  /** i glavna slika uklonjenog spomenika je stara, pa uz `poredjenje` nema oznaku „Sad“; godina ili decenija snimka kao u `SlikaPoredjenja`, a `true` kad nije poznata */
+  slikaNekad?: true | string
+  /** slike istog spomenika iz drugog vremena, za poređenje sa glavnom; i kad je spomenik ceo ili uklonjen */
   poredjenje?: SlikaPoredjenja[]
   /** godina podizanja za prikaz, npr. "1961", "1958-1960" ili "pre 1960" */
   godina?: string

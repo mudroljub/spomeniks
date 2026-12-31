@@ -74,11 +74,11 @@ def zakljucani_podaci(cekaj=30):
     finally:
         _brava_niti.release()
 
-REDOSLED = ['id', 'koordinate', 'priblizno', 'googleCid', 'mesto', 'polozaj', 'celina', 'brojBisti', 'izvor', 'wiki', 'wikiEn', 'slika', 'slikaOdnos', 'slikaPotpis', 'slikaIzvor', 'poredjenje',
+REDOSLED = ['id', 'koordinate', 'priblizno', 'googleCid', 'mesto', 'polozaj', 'celina', 'brojBisti', 'izvor', 'wiki', 'wikiEn', 'slika', 'slikaOdnos', 'slikaPotpis', 'slikaIzvor', 'slikaNekad', 'poredjenje',
             'naziv', 'nazivEn', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanje', 'vrediSpolja', 'stanjeGodina',
             'vrsta', 'ocena', 'prednost', 'drzava']
 # polja za prozor spomenika, pretragu i filtere, koja ne trebaju za crtanje mape; u fajlovima mape ih nema, nego su u DETALJI
-POLJA_DETALJA = ('googleCid', 'polozaj', 'wiki', 'wikiEn', 'slikaPotpis', 'slikaIzvor', 'poredjenje', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanjeGodina')
+POLJA_DETALJA = ('googleCid', 'polozaj', 'wiki', 'wikiEn', 'slikaPotpis', 'slikaIzvor', 'slikaNekad', 'poredjenje', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanjeGodina')
 ISTAKNUTI, OSTALI, BEZ_LOKACIJE, IZVORI = 'data/spomenici-istaknuti.json', 'data/spomenici-ostali.json', 'data/van-mape/bez_lokacije.json', 'data/izvori/izvori.json'
 ARHIVA = 'data/van-mape/arhiva.json'
 IZVORI_STANJA = 'data/izvori/izvori-stanja.json'

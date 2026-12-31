@@ -11,7 +11,7 @@ ture = json.load(open('data/ture.json', encoding='utf8'))
 autori = json.load(open('data/autori.json', encoding='utf8'))
 posvete = json.load(open('data/posvete.json', encoding='utf8'))
 greske = collections.defaultdict(list)
-VRSTE = {'spomen-park', 'spomenik', 'statua', 'biste', 'bista', 'reljef', 'spomen-kuca', 'spomen-obelezje', 'spomen-cesma', 'spomen-ploca', 'groblje', 'spomen-groblje', 'muzej'}
+VRSTE = {'spomen-park', 'spomenik', 'statua', 'biste', 'bista', 'reljef', 'freska', 'spomen-kuca', 'spomen-obelezje', 'spomen-cesma', 'spomen-ploca', 'groblje', 'spomen-groblje', 'muzej'}
 STANJA = {'rusevine', 'uklonjen', 'ostecen', 'zatvoren', 'nepoznato'}
 DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro', 'Macedonia', 'Kosovo', 'Italy', 'Austria', 'Hungary', 'Greece'}
 POZNATA = set(REDOSLED)
@@ -615,6 +615,9 @@ def prevod_u_redu(p):
             and all(isinstance(v, str) and v.strip() and v == v.strip() for v in p.values()))
 
 
+GODINA_SNIMKA = r'(19|20)\d\d(-ih)?'
+
+
 def poredjenje_u_redu(s):
     """Slike za poređenje: uz glavnu sliku, sve iz istog vremena (nekad ili sad), lokalne, sa potpisom i odnosom."""
     p = s['poredjenje']
@@ -624,7 +627,7 @@ def poredjenje_u_redu(s):
                     and x['slika'] == f"slike/poredjenje/{s['id']}-{n}.webp" and os.path.exists(x['slika'])
                     and isinstance(x['odnos'], (int, float)) and x['odnos'] > 0 and x['kada'] in ('nekad', 'sad')
                     and all(isinstance(x[k], str) and x[k].strip() == x[k] != '' for k in ('potpis', 'izvor') if k in x)
-                    and re.fullmatch(r'(19|20)\d\d(-ih)?', x.get('godina', '1941'))
+                    and re.fullmatch(GODINA_SNIMKA, x.get('godina', '1941'))
                     and re.match(r'https://', x.get('izvor', 'https://')) for n, x in enumerate(p, 1)))
 
 
@@ -653,6 +656,7 @@ for s in d:
     if s.get('slikaPotpis') and not s.get('slika'): greske['potpis bez slike'].append(i)
     if 'poredjenje' in s and not poredjenje_u_redu(s): greske['neispravne slike za poredjenje'].append(i)
     elif 'poredjenje' in s and s['poredjenje'][0]['kada'] == 'sad' and s.get('stanje') != 'uklonjen': greske['glavna slika prikazuje staro stanje'].append(i)
+    if 'slikaNekad' in s and not ((s['slikaNekad'] is True or re.fullmatch(GODINA_SNIMKA, str(s['slikaNekad']))) and s.get('stanje') == 'uklonjen' and s.get('poredjenje', [{}])[0].get('kada') == 'nekad'): greske['slikaNekad bez uklonjenog spomenika i starih slika'].append(i)
     if 'slikaIzvor' in s and not (s.get('slikaPotpis') and re.fullmatch(r'https://(commons\.wikimedia\.org/wiki/File:|(sr|sh|hr|bs|mk|sl)\.wikipedia\.org/wiki/[^/\s:]+:|www\.flickr\.com/photos/|www\.google\.com/maps/)\S+|https?://(?!([^/\s]+\.)?(wikimedia|wikipedia|flickr|google)\.)[^/\s]+/\S+', str(s['slikaIzvor']))):
         greske['los izvor slike'].append((i, s['slikaIzvor']))
     if bool(s.get('slika')) != bool(s.get('slikaOdnos')): greske['slika bez odnosa (pokreni slike_odnos.py)'].append(i)

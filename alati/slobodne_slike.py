@@ -12,14 +12,14 @@ python -I alati/slobodne_slike.py upisi <skup.json> <posao.json>                
 
 Skup se dopunjuje i nastavlja posle prekida: završene kategorije i upiti se ne ponavljaju. „fajl“ je ključ iz skupa („File:…“ ili „Flickr:…“).
 """
-import argparse, collections, datetime, html, json, math, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, collections, datetime, html, json, math, os, random, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from uparivanje_slika import sanse
 from zapis import poredaj, sacuvaj_arhivu, sacuvaj_bazu, sacuvaj_bez_lokacije, slobodna_slika, ucitaj_arhivu, ucitaj_bazu, ucitaj_bez_lokacije, upisi_json, zakljucani_podaci
 
 ADRESA = 'https://commons.wikimedia.org/w/api.php'
 ZAGLAVLJE = {'User-Agent': 'monument-photo-lookup/1.0'}
-PAUZA, PAUZA_PRETRAGE, PAUZA_SLIKE = 6, 10, 3  # pretraga na 3 s vraća 429 posle osam upita
+PAUZA, PAUZA_PRETRAGE, PAUZA_SLIKE = 6, 10, (10, 25)  # slike se uzimaju kao kad ih čovek gleda, u neravnomernom razmaku; pretraga na 3 s vraća 429 posle osam upita
 OSOBINE = {'prop': 'imageinfo|coordinates', 'coprimary': 'all', 'colimit': '500', 'iiprop': 'url|user|extmetadata', 'iiurlwidth': '500',
            'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription|DateTimeOriginal'}
 ODLUKE = 'data/provere/odluke.json'
@@ -216,7 +216,7 @@ def pregled(a):
 
 
 def preuzmi(f, cilj):
-    time.sleep(PAUZA_SLIKE)
+    time.sleep(random.uniform(*PAUZA_SLIKE))
     with otvori(urllib.request.Request(f['umanjena'], headers=ZAGLAVLJE)) as odgovor, open(cilj, 'wb') as izlaz:
         izlaz.write(odgovor.read())
 

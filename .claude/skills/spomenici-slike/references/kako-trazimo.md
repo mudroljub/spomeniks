@@ -64,7 +64,7 @@ Odbijanje se ne zaobilazi: nema lažnog predstavljanja, posrednika za skrivanje 
 
 | Server | Granica |
 |---|---|
-| Commons, sličice | do 100 dnevno, samo uz važeću korisnikovu dozvolu; odbija i posle nekoliko sličica istog dana, pa radi jednu turu dnevno |
+| Commons, sličice | do 100 dnevno, samo uz važeću korisnikovu dozvolu; kao čovek, ne kao bot (korisnik, 2026-12-30): jedna po jedna, u neravnomernom razmaku koji pravi alatka |
 | Commons, podaci | jedan zahtev za 50 izabranih fajlova, samo ako kopija nema autora ili licencu |
 | QLever | jedan po jedan upit, pauza 2 s, odgovor se čuva |
 | Flickr | jedan proces, pauza 3 s, samo izabrane fotografije |

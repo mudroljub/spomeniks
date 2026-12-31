@@ -78,7 +78,7 @@ export const znak = ({slika, sirina, visina}, visinaZnaka, {priblizno = false, o
     : slikaZnaka({slika, sirina, visina}, razmera, margine)
 }
 
-const visineVrsta = {statua: 33, bista: 28, reljef: 19, 'spomen-kuca': 25, 'spomen-obelezje': 24, 'spomen-cesma': 24, 'spomen-groblje': 29, muzej: 26, groblje: 23, 'spomen-ploca': 17}
+const visineVrsta = {statua: 33, bista: 28, reljef: 19, freska: 19, 'spomen-kuca': 25, 'spomen-obelezje': 24, 'spomen-cesma': 24, 'spomen-groblje': 29, muzej: 26, groblje: 23, 'spomen-ploca': 17}
 export const visinaObeliska = 34
 
 /** @param {import('../../data/tipovi').Vrsta} vrsta */
@@ -86,7 +86,7 @@ export const znakVrste = (vrsta, razmera = 1) =>
   znak(izgledMarkera({vrsta}), Math.round((visineVrsta[vrsta === 'biste' ? 'bista' : vrsta] || visinaObeliska) * razmera),
     {broj: vrsta === 'biste' ? 2 : 0})
 
-const velicine = {spomenik: [14, 50], 'spomen-park': [34, 50], 'spomen-groblje': [29, 32], 'spomen-kuca': [34, 38], 'spomen-obelezje': [20, 28], 'spomen-cesma': [24, 30], muzej: [34, 38], groblje: [20, 28], 'spomen-ploca': [22, 16], reljef: [22, 16], bista: [22, 35], statua: [24, 48]}
+const velicine = {spomenik: [14, 50], 'spomen-park': [34, 50], 'spomen-groblje': [29, 32], 'spomen-kuca': [34, 38], 'spomen-obelezje': [20, 28], 'spomen-cesma': [24, 30], muzej: [34, 38], groblje: [20, 28], 'spomen-ploca': [22, 16], reljef: [22, 16], freska: [22, 16], bista: [22, 35], statua: [24, 48]}
 // obelisk u parku je uži od cele ikonice, pa bi broj uz njenu ivicu stajao predaleko
 const uvlacenjaBroja = {'spomen-park': 5}
 

@@ -1,6 +1,6 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
-import {stilZaglavlja, stilPanela, stilPoredjenja, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
+import {stilZaglavlja, stilPanela, stilSlajdera, slajder, poveziSlajder, upravljajPanelom} from '../utils/ui.js'
 import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, imeAutora, nazivSpomenika, prikazMesta, slikeSpomenika, bezbedanLink, obicanKlik, malaSlika} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
@@ -17,7 +17,7 @@ const style = document.createElement('style')
 style.textContent = `
   ${stilZaglavlja}
   ${stilPanela}
-  ${stilPoredjenja}
+  ${stilSlajdera}
   :host {
     font: 16px system-ui, sans-serif;
   }
@@ -262,8 +262,6 @@ style.textContent = `
   }
 
   .slika {
-    aspect-ratio: 4 / 3;
-    max-height: 75cqw;
     background: #ece9e1;
     border-radius: 8px 8px 0 0;
     margin: 12px 0 0;
@@ -272,13 +270,13 @@ style.textContent = `
     width: 100%;
   }
 
-  .slika .poredjenje {
-    left: 6px;
-    position: absolute;
-    top: 6px;
+  .slika .traka {
+    aspect-ratio: 4 / 3;
+    max-height: 75cqw;
+    width: 100%;
   }
 
-  #uvecaj {
+  .uvecaj {
     background: none;
     border: none;
     cursor: zoom-in;
@@ -288,7 +286,7 @@ style.textContent = `
     width: 100%;
   }
 
-  #uvecaj:focus-visible {
+  .uvecaj:focus-visible {
     outline-offset: -2px;
   }
 
@@ -784,39 +782,27 @@ export default class Detalji extends HTMLElement {
   praviSliku(spomen) {
     const slike = slikeSpomenika(spomen)
     if (!slike.length) return ''
-    const izabrana = this.indeksSlike(slike)
-    const {slika, potpis, izvor} = slike[izabrana]
-    const link = bezbedanLink(izvor)
-    // okvir prati najvišu sliku, da se prozor ne pomera pri prebacivanju
+    // okvir prati najvišu sliku, da se prozor ne pomera pri listanju
     const odnosi = slike.map(({odnos}) => Number(odnos)).filter(odnos => odnos > 0)
-    return `
-      <figure class="slika" ${odnosi.length ? `style="aspect-ratio: ${Math.min(...odnosi)}"` : ''}>
-        <button id="uvecaj" aria-label="${t('uvecajSliku')}"><img src="${escapeHtml(slika)}" alt="" onerror="${slike.length > 1 ? 'this.hidden = true' : "this.closest('figure').remove()"}"></button>
-        ${prekidacSlika(slike, izabrana)}
-        ${potpis ? `<figcaption>${t('foto')}: ${link ? `<a href="${escapeHtml(link)}" target="_blank">${escapeHtml(potpis)}</a>` : escapeHtml(potpis)}</figcaption>` : ''}
-      </figure>
-    `
-  }
-
-  /** Dok korisnik ne izabere sliku, prikazuje se najnovija, da putnik zna šta ga čeka.
-   * @param {ReturnType<typeof slikeSpomenika>} slike */
-  indeksSlike(slike) {
-    const izabrana = slike.findIndex(({slika}) => slika === this.prikazanaSlika)
-    return izabrana < 0 ? slike.length - 1 : izabrana
+    const sadrzaj = ({slika, potpis, izvor}, i) => {
+      const link = bezbedanLink(izvor)
+      return `
+        <button class="uvecaj" data-slika="${i}" aria-label="${t('uvecajSliku')}"><img src="${escapeHtml(slika)}" alt="" ${i ? 'loading="lazy"' : ''} onerror="${slike.length > 1 ? 'this.hidden = true' : "this.closest('figure').remove()"}"></button>
+        ${potpis ? `<figcaption>${t('foto')}: ${link ? `<a href="${escapeHtml(link)}" target="_blank">${escapeHtml(potpis)}</a>` : escapeHtml(potpis)}</figcaption>` : ''}`
+    }
+    return `<figure class="slika">${slajder(slike, sadrzaj, odnosi.length ? `aspect-ratio: ${Math.min(...odnosi)}` : '')}</figure>`
   }
 
   poveziSliku() {
     const spomen = this.marker.spomen
     const slike = slikeSpomenika(spomen)
-    this.panel.querySelector('#uvecaj')?.addEventListener('click', () => this.uvecanaSlika.prikazi({
-      slike, izabrana: this.indeksSlike(slike), naziv: nazivSpomenika(spomen),
-    }))
-    this.panel.querySelectorAll('[data-slika]').forEach(dugme => dugme.addEventListener('click', () => {
-      this.prikazanaSlika = slike[Number(dugme.dataset.slika)].slika
-      this.panel.querySelector('.slika').outerHTML = this.praviSliku(spomen)
-      this.poveziSliku()
-      this.panel.querySelector(`[data-slika="${dugme.dataset.slika}"]`).focus({preventScroll: true})
-    }))
+    const figura = this.panel.querySelector('.slika')
+    if (!figura) return
+    const pocetna = Math.max(0, slike.findIndex(({slika}) => slika === this.prikazanaSlika))
+    poveziSlajder(figura, pocetna, i => {this.prikazanaSlika = slike[i].slika})
+    figura.querySelectorAll('.uvecaj').forEach(dugme => dugme.addEventListener('click', () => this.uvecanaSlika.prikazi({
+      slike, izabrana: Number(dugme.dataset.slika), naziv: nazivSpomenika(spomen),
+    })))
   }
 
   praviAutore(spomen) {

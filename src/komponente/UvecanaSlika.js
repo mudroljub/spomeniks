@@ -1,6 +1,7 @@
 // @ts-check
+import {bezbedanLink, escapeHtml} from '../utils/helpers.js'
 import {t} from '../utils/jezik.js'
-import {prekidacSlika, stilPoredjenja} from '../utils/ui.js'
+import {poveziSlajder, slajder, stilSlajdera} from '../utils/ui.js'
 
 const stil = `
   dialog {
@@ -27,6 +28,29 @@ const stil = `
     background: none;
   }
 
+  .slajder {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+  }
+
+  .slajder .traka {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .slajder .traka > * {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slajder .vreme {
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+  }
+
   img {
     flex: 1;
     margin: auto;
@@ -41,7 +65,12 @@ const stil = `
     text-align: center;
   }
 
-  button {
+  p a {
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .zatvori {
     align-self: flex-end;
     background: none;
     border: none;
@@ -54,18 +83,12 @@ const stil = `
     width: 48px;
   }
 
-  button:focus-visible {
+  .zatvori:focus-visible {
     outline: 2px solid #fff;
     outline-offset: -4px;
   }
 
-  .izbor {
-    display: flex;
-    justify-content: center;
-    padding-bottom: 10px;
-  }
-
-  ${stilPoredjenja}
+  ${stilSlajdera}
 `
 
 // Slike su uglavnom oko 400 px, pa bi preko celog velikog ekrana bile mutne.
@@ -77,44 +100,33 @@ export default class UvecanaSlika extends HTMLElement {
     this.attachShadow({mode: 'open'}).innerHTML = `
       <style>${stil}</style>
       <dialog>
-        <button aria-label="${t('zatvori')}">×</button>
-        <img alt="">
-        <p></p>
-        <div class="izbor"></div>
+        <button class="zatvori" aria-label="${t('zatvori')}">×</button>
+        <div class="slajder"></div>
       </dialog>
     `
     this.prozor = /** @type {HTMLDialogElement} */ (this.shadowRoot.querySelector('dialog'))
-    this.slika = /** @type {HTMLImageElement} */ (this.shadowRoot.querySelector('img'))
-    this.potpis = this.shadowRoot.querySelector('p')
-    this.izbor = this.shadowRoot.querySelector('.izbor')
+    this.slajder = this.shadowRoot.querySelector('.slajder')
     this.prozor.addEventListener('click', e => {
-      const dugme = /** @type {HTMLElement} */ (e.target).closest('[data-slika]')
-      if (dugme instanceof HTMLElement) this.izaberi(Number(dugme.dataset.slika))
-      else if (!this.izbor.contains(/** @type {Node} */ (e.target))) this.prozor.close()
+      if (!(/** @type {HTMLElement} */ (e.target)).closest('a, .strelica')) this.prozor.close()
     })
-    this.slika.addEventListener('load', () => {
-      this.slika.style.maxWidth = `${this.slika.naturalWidth * najveceUvecanje}px`
-      this.slika.style.maxHeight = `${this.slika.naturalHeight * najveceUvecanje}px`
-    })
+    this.slajder.addEventListener('load', e => {
+      const slika = /** @type {HTMLImageElement} */ (e.target)
+      slika.style.maxWidth = `${slika.naturalWidth * najveceUvecanje}px`
+      slika.style.maxHeight = `${slika.naturalHeight * najveceUvecanje}px`
+    }, true)
   }
 
   /** @param {{slike: ReturnType<typeof import('../utils/helpers.js').slikeSpomenika>, izabrana: number, naziv: string}} podaci */
   prikazi({slike, izabrana, naziv}) {
-    this.slike = slike
-    this.slika.alt = naziv
     this.prozor.setAttribute('aria-label', naziv)
-    this.izbor.innerHTML = prekidacSlika(slike, izabrana)
-    this.izaberi(izabrana)
+    this.slajder.innerHTML = slajder(slike, ({slika, potpis, izvor}) => {
+      const link = bezbedanLink(izvor)
+      const tekst = escapeHtml(potpis)
+      const potpisHtml = link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener">${tekst}</a>` : tekst
+      return `<img src="${escapeHtml(slika)}" alt="${escapeHtml(naziv)}" loading="lazy">${potpis ? `<p>${escapeHtml(t('foto'))}: ${potpisHtml}</p>` : ''}`
+    })
     this.prozor.showModal()
-  }
-
-  /** @param {number} izabrana */
-  izaberi(izabrana) {
-    const {slika, potpis} = this.slike[izabrana]
-    this.slika.src = slika
-    this.potpis.textContent = potpis && `${t('foto')}: ${potpis}`
-    this.potpis.hidden = !potpis
-    this.izbor.querySelectorAll('[data-slika]').forEach((dugme, i) => dugme.setAttribute('aria-pressed', String(i === izabrana)))
+    poveziSlajder(this.slajder, izabrana)
   }
 }
 

@@ -5,7 +5,7 @@
  * @type {import('../../data/tipovi').Vrsta[]} */
 export const vrstePoVaznosti = [
   'spomen-park', 'muzej', 'spomenik', 'spomen-groblje', 'statua', 'biste', 'bista', 'spomen-kuca',
-  'spomen-obelezje', 'reljef', 'spomen-cesma', 'groblje', 'spomen-ploca',
+  'spomen-obelezje', 'reljef', 'freska', 'spomen-cesma', 'groblje', 'spomen-ploca',
 ]
 
 /** @param {Spomenik['vrsta']} vrsta */

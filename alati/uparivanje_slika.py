@@ -17,8 +17,8 @@ OPSTE = re.compile(r'(?:spom|monum|memor|obel|obil|znam|bist|bust|poprs|doprs|st
                    r'yugos|jugos|peopl|mest|mjest|sel[aou]?$|villag|center|centar|central|ulic|street|trg|squar|skol|school|build|wiki|exped|ekspe|vikieksp|sumad|vojvod|rasin|panoram|small|large|old|new|front|left|right|detail|detalj)')
 VRSTE = {k: re.compile(v) for k, v in {
     'bista': 'bist|bust|poprs|doprs', 'ploca': 'ploc|plos[ck]|plaq|tabl[aeiou]$', 'cesma': 'cesm|fount', 'grob': 'grob|grav[e]?s?$|cemet|kostur|ossuar|tomb|mauz|maus|nekrop|necrop', 'muzej': 'muze|museum',
-    'reljef': 'reljef|relief', 'park': 'park|kompleks|complex', 'kuca': 'kuc[aeiu]$|kukj|hous|dom[au]?$', 'statua': 'statu|skulp|sculp'}.items()}
-NASE_VRSTE = {'bista': 'bista', 'biste': 'bista', 'spomen-ploca': 'ploca', 'spomen-cesma': 'cesma', 'groblje': 'grob', 'spomen-groblje': 'grob', 'muzej': 'muzej', 'reljef': 'reljef', 'spomen-park': 'park', 'spomen-kuca': 'kuca', 'statua': 'statua'}
+    'reljef': 'reljef|relief', 'freska': 'fresk|fresc|mural', 'park': 'park|kompleks|complex', 'kuca': 'kuc[aeiu]$|kukj|hous|dom[au]?$', 'statua': 'statu|skulp|sculp'}.items()}
+NASE_VRSTE = {'bista': 'bista', 'biste': 'bista', 'spomen-ploca': 'ploca', 'spomen-cesma': 'cesma', 'groblje': 'grob', 'spomen-groblje': 'grob', 'muzej': 'muzej', 'reljef': 'reljef', 'freska': 'freska', 'spomen-park': 'park', 'spomen-kuca': 'kuca', 'statua': 'statua'}
 DRZAVE = {k: re.compile(v) for k, v in {
     'Serbia': 'serbi|srbij|vojvodin', 'Croatia': 'croat|hrvat', 'Bosnia and Herzegovina': 'bosn|herceg|herzeg', 'Slovenia': 'sloven', 'Macedonia': 'maced|maked', 'Montenegro': 'montenegr', 'Kosovo': 'kosov', 'Austria': 'austri', 'Italy': 'ital'}.items()}
 ZAMENE = (('dj', 'd'), ('gj', 'd'), ('kj', 'c'), ('sch', 's'), ('sh', 's'), ('ch', 'c'), ('zh', 'z'), ('ph', 'f'), ('y', 'j'), ('w', 'v'), ('x', 'ks'), ('q', 'k'))  # strana prepisivanja naših imena

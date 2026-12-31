@@ -87,6 +87,15 @@ class IntegritetTest(unittest.TestCase):
                 self.assertEqual(r.returncode, 0 if ispravno else 1, r.stdout + r.stderr)
                 self.assertEqual('glavna slika prikazuje staro stanje' in r.stdout, not ispravno, r.stdout)
 
+    def test_slika_nekad_samo_uz_uklonjen(self):
+        glavna, druga = 'slike/spomenici/test.webp', 'slike/poredjenje/test-1.webp'
+        for stanje, godina, ispravno in (('ostecen', True, False), ('uklonjen', True, True), ('uklonjen', '2000-ih', True), ('uklonjen', 'davno', False)):
+            with self.subTest(stanje=stanje, godina=godina):
+                r = self.proveri([{**spomenik('test'), 'stanje': stanje, 'slika': glavna, 'slikaOdnos': 1.5, 'slikaPotpis': 'Autor', 'slikaNekad': godina,
+                                   'poredjenje': [{'slika': druga, 'odnos': 1.5, 'kada': 'nekad', 'potpis': 'Autor'}]}],
+                                 slike_na_disku=(glavna, 'slike/male/test.webp', druga))
+                self.assertEqual(r.returncode, 0 if ispravno else 1, r.stdout + r.stderr)
+
     def test_wiki_van_vikipedije(self):
         r = self.proveri([{**spomenik('test'), 'wiki': 'https://example.com/spomenik'}])
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

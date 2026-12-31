@@ -101,7 +101,7 @@ def nema_sta_da_se_obidje(s):
 
 VREDNOST_VRSTE = {
     'spomen-park': 2, 'spomenik': 2, 'muzej': 2, 'statua': 2, 'spomen-groblje': 2, 'biste': 1, 'bista': 1, 'spomen-kuca': 1,
-    'spomen-obelezje': 1, 'reljef': 1, 'spomen-cesma': 1, 'groblje': 0, 'spomen-ploca': 0,
+    'spomen-obelezje': 1, 'reljef': 1, 'freska': 1, 'spomen-cesma': 1, 'groblje': 0, 'spomen-ploca': 0,
 }
 
 

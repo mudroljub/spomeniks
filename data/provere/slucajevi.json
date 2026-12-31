@@ -182,13 +182,11 @@
   {
     "mesta": [
       "Puhare",
-      "Bijeljina",
       "Novo Naselje"
     ],
-    "beleska": "Tri zapisa iz 1951. za borce I srpske proleterske brigade: grobnica i spomenik u Puharama i spomenik u Novom Naselju. Katalog grobnicu i Novo Naselje navodi odvojeno, a spomenik u Puharama ima samo Wiki. Mogući duplikati, bez dokaza. Na snimku ulice iz novembra 2025. oko škole u Hasama, gde je naša približna tačka, obeležja nema (30.12.2026).",
+    "beleska": "Da li su grobnica u Puharama i spomenik u Novom Naselju isto obeležje? Oba su iz 1951. i posvećena su 48 boraca I srpske proleterske brigade, ali ih katalog navodi odvojeno. Na snimku ulice iz novembra 2025. oko škole u Hasama, gde je naša približna tačka, obeležja nema (30.12.2026).",
     "ids": [
       "puhare-zajednicka-grobnica-48-boraca-i-srpske-prol",
-      "puhare-spomenik-palim-borcima-srpske-proleterske-b",
       "novo-naselje-spomenik-48-pripadnika-i-srpske-prole"
     ]
   },
@@ -480,7 +478,7 @@
       "Pivka",
       "Brdo pri Kranju"
     ],
-    "beleska": "Titov kip i još deset skulptura (partizani, bombaš, kurirček) preneti su 2021–22. sa Brda u Park vojaške zgodovine Pivka, a ministarstvo je 2023–24. najavilo povratak na Brdo. Utvrditi gde sada stoje, pa tek onda upisati; slike su na Partizanstvu 7580. U septembru 2024. „Kurirček“ i „Žanjica“ su bili na restauraciji; do 30.12.2026. nema vesti da je iko vraćen.",
+    "beleska": "Titov kip i još deset skulptura preneti su 2021–22. sa Brda u Park vojaške zgodovine Pivka; slike su na Partizanstvu 7580. „Žanjica“ je [2025. vraćena na Brdo](https://umetnostzaskupnost.si/umetnisko-delo/kip-v-parku-brdo-brdo-pri-kranju/), „Kurirček“ je [trebalo da se vrati aprila 2025, a još tri kipa da odu na restauraciju u leto 2025](https://www.mladina.si/235421/vracanje-kipov/). Utvrditi gde sada stoje Tito i „Bombaš“, pa tek onda upisati (30.12.2026).",
     "dokazi": [
       "https://partizanstvo.si/sl/podrobno/partizanskispomenik/7580/",
       "https://siol.net/novice/slovenija/ministrstvo-za-kulturo-se-zavzema-za-vrnitev-vseh-bronastih-kipov-v-park-brdo-643519"
@@ -537,7 +535,7 @@
       "Vis",
       "Komiža"
     ],
-    "beleska": "Stoje li još prizme u Kutu i Komiži iz 1964. i Titova statua u školi? Komiški HDZ (2011) navodi da su 1992. uklonjeni spomenik ispred Pošte i još pet obeležja; prizma na Trgu 18. travnja možda je među njima, ali se ne imenuje.",
+    "beleska": "Stoji li još prizma u viškom predelu Kut i Titova statua u školi, i da li je prizma iz Komiže uklonjena 1992? Na [spisku uklonjenog](https://komiske-novitode.blogspot.com/2011/02/ponovi-laz-sto-puta-i-laz-ce-postati.html) je „spomenik ispred Pošte“; to je verovatno ona, jer popis obeležja iz tog doba u središtu Komiže nema drugi spomenik, ali se ne imenuje (30.12.2026).",
     "ids": [
       "vis-kut-spomenik-ustanku",
       "komiza-spomenik-ustanku",
@@ -650,18 +648,6 @@
   },
   {
     "mesta": [
-      "Beška"
-    ],
-    "ids": [
-      "beska-spomenik-palim-1941-1945"
-    ],
-    "beleska": "Jesu li četiri ploče građana Beške palim borcima i žrtvama fašizma (1959) u jednoj zgradi isto što i naš spomenik palim 1941–1945, i gde je ta zgrada?",
-    "dokazi": [
-      "https://www.facebook.com/groups/partizanskispomenici/posts/4389018494761579/"
-    ]
-  },
-  {
-    "mesta": [
       "Prisoje",
       "Stara Dubrava"
     ],
@@ -693,16 +679,415 @@
   },
   {
     "mesta": [
-      "Duga Rijeka",
-      "Ludbreški Ivanac"
+      "Rogla",
+      "Jurgovo"
     ],
     "ids": [
-      "duga-rijeka",
-      "ludbreski-ivanac-spomenik-nob"
+      "rogla-jurgovo-grobisce-dvanajstih-borcev-nov"
     ],
-    "beleska": "Spomenik osnivanju brigade „Braća Radić“ stoji u šumi između dva sela. Zapis za Ludbreški Ivanac (1956, oko 850 m dalje, bez slike) možda je isti spomenik; potrebna je slika ili natpis.",
+    "beleska": "Gde je tačno grob dvanaestorice? Partizanstvo (2022) daje 46.44773,15.36308, a OSM (2009) 46.44659,15.35347, oko 750 m zapadnije. Zadržana je novija tačka, uz opis pristupa.",
     "dokazi": [
-      "https://www.facebook.com/photo/?fbid=116614933489992"
+      "https://partizanstvo.si/sl/podrobno/partizanskispomenik/7564/",
+      "https://www.openstreetmap.org/node/473152560"
+    ]
+  },
+  {
+    "mesta": [
+      "Resnik",
+      "Rogatec",
+      "Zibika",
+      "Radmirje",
+      "Stranice",
+      "Gornji Grad"
+    ],
+    "ids": [
+      "resnik-grob-osmih-borcev-xiv-udarne-divizije-nov",
+      "rogatec",
+      "zibika-grobisce-borcev-nob-na-pokopaliscu",
+      "radmirje-grobisce-nob",
+      "radmirje-spomenik-stajerski-brigadi-vdv",
+      "spodnje-stranice-2",
+      "spodnje-stranice-spomenik-60-zrtvam-nacizma",
+      "gornji-grad-grobisce-borcev-nob"
+    ],
+    "beleska": "Da li su ovo dela Dušana Sameca? Njegova biografija navodi samo mesto i godinu: Resnik I–III (1959), Rogatec (1964), Zibika (1962), Radmirje (1955), Stranice (1960), Gornji Grad kod Brinkoviča (1964). Upisati kad drugi izvor potvrdi koji je spomenik u pitanju.",
+    "dokazi": [
+      "https://dlib.si/details/URN:NBN:SI:DOC-JQNE1IQQ"
+    ]
+  },
+  {
+    "mesta": [
+      "Mali Požarevac",
+      "Grocka"
+    ],
+    "ids": [
+      "mali-pozarevac-bista-ljubivoja-gajica"
+    ],
+    "beleska": "Krkovićev katalog navodi spomen-bistu Ljubivoja Gajića iz 1983. u mestu „Гоцка“, kojeg nema ni u jednom spisku naselja. Da li je to Grocka, i da li je ista bista koju vodimo u Malom Požarevcu?",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1997/01/Momcilo-Krkovic-1997-hronologijaizlaganja.pdf#page=13"
+    ]
+  },
+  {
+    "mesta": [
+      "Stubline"
+    ],
+    "ids": [
+      "stubline-spomenik-palim-borcima"
+    ],
+    "beleska": "Katalog iz 1971. prikazuje spomenik palim borcima u Stublinama Matije Vukovića; naš je delo Ote Loga iz 1983. Da li je Vukovićev izveden pa zamenjen?",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1971/06/NOB-u-delima-likovnih-umetnika-Jugoslavije-1971-hronologijaizlaganja.pdf#page=116"
+    ]
+  },
+  {
+    "mesta": [
+      "Beograd"
+    ],
+    "ids": [
+      "beograd-spomen-groblje-streljanih-1944"
+    ],
+    "beleska": "Isti autor, godina i groblje, ali Krkovićev katalog spomenik posvećuje žrtvama bombardovanja 1944, a naš naziv streljanima 1944. Presuđuje natpis.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1997/01/Momcilo-Krkovic-1997-hronologijaizlaganja.pdf#page=13"
+    ]
+  },
+  {
+    "mesta": [
+      "Banski Jabukovac",
+      "Kraljevčani"
+    ],
+    "ids": [
+      "kraljevcani-spomenik-borcima-novj"
+    ],
+    "beleska": "Krković navodi spomenik Stevanu Došenu i žrtvama Dodoša i Kraljevčana u Banskom Jabukovcu (1976); mi imamo njegov spomenik u Kraljevčanima (1977). Isti ili dva?",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1997/01/Momcilo-Krkovic-1997-hronologijaizlaganja.pdf#page=13"
+    ]
+  },
+  {
+    "mesta": [
+      "Lužnica",
+      "Bijelo Polje"
+    ],
+    "ids": [],
+    "beleska": "Krkovićev katalog navodi spomenik porodici Šćepanović u Lužnici kod Bijelog Polja iz 1965. Nemamo ga; nije potvrđeno da je iz Drugog svetskog rata. Upisati kad drugi izvor kaže kome je posvećen.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1997/01/Momcilo-Krkovic-1997-hronologijaizlaganja.pdf#page=13"
+    ]
+  },
+  {
+    "mesta": [
+      "Deliblato"
+    ],
+    "ids": [
+      "deliblato",
+      "deliblato-spomenik-streljanim-jevrejima"
+    ],
+    "beleska": "Knjiga iz 1969. navodi javni spomenik Božidara Jovovića u Deliblatu, ali ne kaže koji. Kandidati su Spomenik revoluciji (1965) i Spomenik streljanim Jevrejima (1955).",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1969/04/Savremeni-likovni-umetnici-Vojvodine-katalog-GMS-1969-hronologijaizlaganja.pdf#page=243"
+    ]
+  },
+  {
+    "mesta": [
+      "Doroslovo",
+      "Bačko Petrovo Selo",
+      "Bačko Dobro Polje",
+      "Vrbas"
+    ],
+    "ids": [],
+    "beleska": "Knjiga iz 1969. navodi javne spomenike Eugena Kočiša u ovim mestima, bez naziva. U Doroslovu nemamo nijedan zapis; za ostala mesta traži se koji je njegov.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1969/04/Savremeni-likovni-umetnici-Vojvodine-katalog-GMS-1969-hronologijaizlaganja.pdf#page=245"
+    ]
+  },
+  {
+    "mesta": [
+      "Gnjilane"
+    ],
+    "ids": [
+      "gjilan-gnjilane"
+    ],
+    "beleska": "Spomenik „Nošenje ranjenika“ je premešten iz centra na manje vidljivo mesto; proveriti da li naša tačka pokazuje novo mesto.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=1535965318546744"
+    ]
+  },
+  {
+    "mesta": [
+      "Bajina Bašta"
+    ],
+    "ids": [
+      "bajina-basta",
+      "bajina-basta-spomenik-palim-borcima"
+    ],
+    "beleska": "Oba spomenika su uklonjena pri uređenju centra oko 2022; traži se da li su vraćena ili premeštena.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=561023446040941"
+    ]
+  },
+  {
+    "mesta": [
+      "Priština"
+    ],
+    "ids": [],
+    "beleska": "Skulptura u fontani na nekadašnjem Trgu maršala Tita vodi se kao spomenik Jeleni Ćetković samo po jednoj objavi; autor i godina nisu poznati.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=1378439247632686"
+    ]
+  },
+  {
+    "mesta": [
+      "Vidrovan"
+    ],
+    "ids": [],
+    "beleska": "Spomenik formiranju partizanske jedinice: natpis na slici nije čitljiv, a tačno mesto nije poznato.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=1013765574100057"
+    ]
+  },
+  {
+    "mesta": [
+      "Крушево"
+    ],
+    "ids": [
+      "krusevo-bista-na-mise-ivanovski"
+    ],
+    "beleska": "Zarinov katalog (1974) navodi biste „Niko Doaga“ i „Misa Eftimov“ u Kruševu iz 1963. Nije potvrđeno ko su, ni da li je druga naša bista „Мише Ивановски“.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1974/10/Aleksandar-Zarin-Zrenjanin-1974-hronologijaizlaganja.pdf#page=11"
+    ]
+  },
+  {
+    "mesta": [
+      "Jagodina",
+      "Ribare"
+    ],
+    "ids": [
+      "ribare-bista-ljubise-urosevica"
+    ],
+    "beleska": "Zarinov katalog navodi bistu Ljube Uroševića u Svetozarevu, 1961; naša je u Ribaru iste godine, a autor je Radivoj Subotički. Nije jasno da li su dve biste.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1974/10/Aleksandar-Zarin-Zrenjanin-1974-hronologijaizlaganja.pdf#page=11"
+    ]
+  },
+  {
+    "mesta": [
+      "Strmen"
+    ],
+    "ids": [
+      "strmen-spomenik-palim-borcima-i-zrtvama"
+    ],
+    "beleska": "Dukićev katalog (1962) navodi njegov spomenik NOB u Strmenu, sa maketom; kod nas je autor Belizar Bahorić. Pominje i spomenik na putu Čačak – Titovo Užice, bez mesta.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1962/09/Stevan-Dukic-Izlozba-vajarskih-radova-Zrenjanin-1962-hronologijaizlaganja.pdf#page=2"
+    ]
+  },
+  {
+    "mesta": [
+      "Baljevac"
+    ],
+    "ids": [
+      "baljevac"
+    ],
+    "beleska": "Glidov katalog (1967) navodi „Spomenik palim borcima rudarske čete“ u Jarandolu, 1951; kod nas je njegov spomenik palim rudarima u Baljevcu iz 1956. Možda isti.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2023/01/Nandor-Glid-Subotica-1967-hronologijaizlaganja.pdf#page=4"
+    ]
+  },
+  {
+    "mesta": [
+      "Smederevska Palanka"
+    ],
+    "beleska": "Bista Ivana Mukera ispred osnovne škole „Heroj Ivan Muker“ nije u bazi; slobodna slika: https://commons.wikimedia.org/wiki/File:Osnovna_%C5%A1kola_Heroj_Ivan_Muker,_Smederevska_Palanka_11.jpg. Nedostaje tačka škole.",
+    "ids": [
+      "smederevska-palanka-centar-bista-ivana-mukera"
+    ],
+    "dokazi": [
+      "odluke.json#slobodne-slike-commons-3-2026-12-31"
+    ]
+  },
+  {
+    "mesta": [
+      "Brezna"
+    ],
+    "beleska": "Autor slike na Commons-u navodi da je kamen podignut partizanskom komandantu Veselinu Peroviću Trušu, a kod nas je Spomenik palim borcima. Natpis nije pročitan.",
+    "ids": [
+      "brezna-spomenik-palim-borcima"
+    ],
+    "dokazi": [
+      "odluke.json#slobodne-slike-commons-3-2026-12-31"
+    ]
+  },
+  {
+    "mesta": [
+      "Subotica",
+      "Novi Žednik"
+    ],
+    "ids": [],
+    "beleska": "Halugin navodi bistu Bose Milićević u Subotici, 1978. Bista stoji u Novom Žedniku (opština Subotica), a po njoj se zove i Ekonomska škola u Subotici; nije jasno da li je to ista bista.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2023/01/Sava-Halugin-Subotica-1974-hronologijaizlaganja.pdf#page=2",
+      "https://www.danas.rs/bbc-news-serbian/ko-je-bila-lola-vol-jedina-zena-koja-ima-bistu-u-subotici/"
+    ]
+  },
+  {
+    "mesta": [
+      "Kosovska Mitrovica",
+      "Lika"
+    ],
+    "ids": [],
+    "beleska": "Vida Jocić (1975) navodi „1969. Lika i Kosovska Mitrovica, bista N. H. Momčila Popovića“; nije jasno da li su dve biste.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1975/07/Vida-Jocic-Dom-JNA_1975-1-hronologijaizlaganja.pdf#page=10"
+    ]
+  },
+  {
+    "mesta": [
+      "Klinci",
+      "Valjevo"
+    ],
+    "ids": [
+      "valjevo-dragojlo-dudic-park-vide-jocic"
+    ],
+    "beleska": "Katalog iz 1975. kaže da je figura Dragojla Dudića (1965) postavljena u selu Klinci; naša stoji u parku Vide Jocić u Valjevu. Možda je premeštena.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1975/07/Vida-Jocic-Dom-JNA_1975-1-hronologijaizlaganja.pdf#page=10"
+    ]
+  },
+  {
+    "mesta": [
+      "Stubline"
+    ],
+    "ids": [
+      "stubline-spomenik-palim-borcima"
+    ],
+    "beleska": "Matija Vuković (1979) navodi svoj spomenik u Stublinama; naš je Otona Loga iz 1983. Tema Vukovićevog nije navedena.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1979/01/Matija-Vukovic-DOB-1979-katalog-hronologijaizlaganja.pdf#page=8"
+    ]
+  },
+  {
+    "mesta": [
+      "Kikinda",
+      "Iđoš",
+      "Rusko Selo"
+    ],
+    "ids": [],
+    "beleska": "Miroslava Kojić navodi bistu (Kikinda, 1982) i reljef (Iđoš, 1983) Nikole Francuskog i bistu Gligorija Popova (Rusko Selo, 1982). Nije potvrđeno ko su ni da li je reč o NOB.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1989/01/Miroslava-Kojic-KNU-1989-katalog-hronologijaizlaganja.pdf#page=4"
+    ]
+  },
+  {
+    "mesta": [
+      "Berane",
+      "Гостивар"
+    ],
+    "ids": [
+      "gostivar-bista-na-elisie-popovski",
+      "berane-bista-ivana-milutinovica",
+      "berane-bista-branka-deletica"
+    ],
+    "beleska": "Slavoljub Vava Stanković (1980) navodi biste narodnih heroja u Gostivaru i Ivangradu, bez imena; možda je autor naših bista.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1980/10/Slavoljub-Vava-Stankovic-KCB-1980-1-hronologijaizlaganja.pdf#page=12"
+    ]
+  },
+  {
+    "mesta": [
+      "Subotica"
+    ],
+    "ids": [
+      "surduk-skulptura",
+      "subotica-zrtvama-zute-kuce"
+    ],
+    "beleska": "Popović i Žuma navode „Skulptura, Jugoslovenska ul., spomenik žrtvama fašizma“ Ane Bešlić, a katalog njen reljef „Sećanje na žrtve“ na „Žutoj kući“ (1967). Možda su isto delo.",
+    "dokazi": [
+      "https://afterart.files.wordpress.com/2017/05/spomenici-narodnooslobodilacke-borbe-i-revolucije-sr-srbije-1941-45_popovic-zuma.pdf#page=144",
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1988/12/Ana-Beslic-KCB_1988-hronologijaizlaganja.pdf#page=4"
+    ]
+  },
+  {
+    "mesta": [
+      "Senta"
+    ],
+    "ids": [
+      "senta-pogubljenim-prvoborcima"
+    ],
+    "beleska": "Nandor Glid navodi spomenik palim borcima u Senti, 1975; kod nas u Senti nema njegovog dela. Možda je autor nekog od postojećih zapisa.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2023/01/Nandor-Glid-Subotica-1990-hronologijaizlaganja.pdf#page=51"
+    ]
+  },
+  {
+    "mesta": [
+      "Rakovac"
+    ],
+    "ids": [
+      "rakovac"
+    ],
+    "beleska": "Soldatović navodi dva dela u Rakovcu: spomen-obeležje 1979 (imamo) i „Spomenik NOB-u“ 1983. Nije jasno koje je drugo.",
+    "dokazi": [
+      "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2023/10/Jovan-Soldatovic-GSLU-Nis-1991-hronologijaizlaganja.pdf#page=11"
+    ]
+  },
+  {
+    "mesta": [
+      "Zenica"
+    ],
+    "ids": [],
+    "beleska": "Niz reljefnih ploča ispred železničke stanice, uklonjen; autor, godina i posveta nepoznati, veza sa NOB nije potvrđena.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=1126922264172884"
+    ]
+  },
+  {
+    "mesta": [
+      "Split"
+    ],
+    "ids": [],
+    "beleska": "Stara razglednica: bela skulptura dva lika na kraju gata, okružena zastavama. Autor, godina i posveta nepoznati; možda je bila privremena.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=574192431390709"
+    ]
+  },
+  {
+    "mesta": [
+      "Božurnja"
+    ],
+    "ids": [
+      "bozurnja-spomenik-palim-borcima"
+    ],
+    "beleska": "Kod nas je sekretar SK KPJ Trifun Nikolić, a Spomenik Database piše Trifun Petrović. Proveriti prezime.",
+    "dokazi": [
+      "https://www.facebook.com/photo/?fbid=1568325081977434"
+    ]
+  },
+  {
+    "mesta": [
+      "Ilinci"
+    ],
+    "beleska": "Zapis bez lokacije „Zajednička grobnica i spomenik“ možda je ista grobnica kao „Grobnica boraca NOVJ“ na mapi; nije potvrđeno.",
+    "ids": [
+      "erdevik-zajednicka-grobnica-i-spomenik-na-podrucju",
+      "ilinci"
+    ],
+    "dokazi": [
+      "odluke.json#slobodne-slike-commons-4-2026-12-31"
+    ]
+  },
+  {
+    "mesta": [
+      "Baćina"
+    ],
+    "beleska": "Ploča iz 1958. o partizanskim akcijama na obali (zaplena broda „Merkur“ 29. 1. 1942) nije u bazi; možda je deo Spomenika NOB na obali, ali to nije potvrđeno. Slika: https://commons.wikimedia.org/wiki/File:Partizanski_spomenik,_Ba%C4%87ina_00251.jpg",
+    "ids": [
+      "bacina-spomenik-nob"
+    ],
+    "dokazi": [
+      "odluke.json#slobodne-slike-commons-5-2026-12-31"
     ]
   }
 ]

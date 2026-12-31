@@ -67,7 +67,7 @@ const fajlovi = [
   'slike/markeri/priblizno.svg',
   'slike/markeri/posecen.svg',
   'slike/markeri/lista.svg',
-  ...['spomenik', 'spomen-park', 'spomen-obelezje', 'spomen-cesma', 'spomen-groblje', 'groblje', 'muzej', 'spomen-kuca', 'spomen-ploca', 'reljef', 'bista', 'statua'].flatMap(tip =>
+  ...['spomenik', 'spomen-park', 'spomen-obelezje', 'spomen-cesma', 'spomen-groblje', 'groblje', 'muzej', 'spomen-kuca', 'spomen-ploca', 'reljef', 'freska', 'bista', 'statua'].flatMap(tip =>
     ['postoji', 'rusevina', 'uklonjen'].map(stanje => `slike/markeri/${tip}-${stanje}.svg`)),
   'slike/ui/lokator.svg',
   'slike/ikone/logo-192.png',
@@ -161,8 +161,8 @@ const sacuvaj = (e, ime, kljuc, odgovor) => {
   let kopija = odgovor.clone()
   if (ime === SLIKE) {
     const headers = new Headers(kopija.headers)
-    headers.set('X-Spomenici-Provereno', String(Date.now()))
-    headers.set('X-Spomenici-Izdanje', VERZIJA)
+    headers.set('X-Spomeniks-Provereno', String(Date.now()))
+    headers.set('X-Spomeniks-Izdanje', VERZIJA)
     kopija = new Response(kopija.body, {status: kopija.status, statusText: kopija.statusText, headers})
   }
   const upis = (redoviUpisa.get(ime) || Promise.resolve()).catch(() => {}).then(async () => {
@@ -189,8 +189,8 @@ const prvoKes = async (e, ime) => {
   const zahtev = e.request
   const kes = await caches.open(ime)
   const sacuvano = await kes.match(zahtev.url)
-  const sveza = sacuvano && sacuvano.headers.get('X-Spomenici-Izdanje') === VERZIJA
-    && Date.now() - Number(sacuvano.headers.get('X-Spomenici-Provereno')) < rokSlike
+  const sveza = sacuvano && sacuvano.headers.get('X-Spomeniks-Izdanje') === VERZIJA
+    && Date.now() - Number(sacuvano.headers.get('X-Spomeniks-Provereno')) < rokSlike
   if (sacuvano && (ime !== SLIKE || sveza)) return sacuvano
   // cors umesto no-cors, da bi odgovor mogao da se sacuva bez preteranog zauzimanja prostora
   const mreza = fetch(zahtev.url, {

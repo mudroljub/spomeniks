@@ -31,17 +31,24 @@ export const naziviIzOpisa = ({opis}) => Object.values(opis || {}).flatMap(tekst
 
 export const malaSlika = putanja => putanja.replace('slike/spomenici/', 'slike/male/')
 
-/** Glavna slika i slike za poređenje, od starije ka novijoj; bez poređenja slika nema oznaku.
- * @param {Pick<import('../../data/tipovi').Spomenik, 'slika' | 'slikaOdnos' | 'slikaPotpis' | 'slikaIzvor' | 'poredjenje'>} spomenik
+/** Decenija ide posle tačnih godina iz nje, a slika bez godine na kraj.
+ * @param {{godina?: string}} slika */
+const redPoGodini = ({godina}) => godina ? parseInt(godina) + (godina.endsWith('-ih') ? 9.5 : 0) : Infinity
+
+/** Najpre slika koja pokazuje šta putnika čeka, pa stare, od najstarije; bez poređenja slika nema oznaku.
+ * @param {Pick<import('../../data/tipovi').Spomenik, 'slika' | 'slikaOdnos' | 'slikaPotpis' | 'slikaIzvor' | 'slikaNekad' | 'poredjenje'>} spomenik
  * @returns {(Omit<import('../../data/tipovi').SlikaPoredjenja, 'kada'> & {kada?: 'nekad' | 'sad'})[]} */
-export const slikeSpomenika = ({slika, slikaOdnos: odnos, slikaPotpis: potpis = '', slikaIzvor: izvor, poredjenje = []}) => {
+export const slikeSpomenika = ({slika, slikaOdnos: odnos, slikaPotpis: potpis = '', slikaIzvor: izvor, slikaNekad, poredjenje = []}) => {
   if (!slika) return []
+  if (!izvor && potpis.split(', ').at(-1) === 'Partisan Memorials Wiki') izvor = 'https://www.xiwl.com/w/index.php/Main_Page'
   const glavna = {slika, odnos, potpis, izvor}
   if (!poredjenje.length) return [glavna]
   /** @type {'nekad' | 'sad'} */
-  const kada = poredjenje[0].kada === 'nekad' ? 'sad' : 'nekad'
-  const sve = [{...glavna, kada}, ...poredjenje]
-  return [...sve.filter(s => s.kada === 'nekad'), ...sve.filter(s => s.kada === 'sad')]
+  const kada = poredjenje[0].kada === 'nekad' && !slikaNekad ? 'sad' : 'nekad'
+  const godina = typeof slikaNekad === 'string' ? slikaNekad : undefined
+  const oznacena = {...glavna, kada, godina}
+  return poredjenje[0].kada === 'sad' ? [...poredjenje, oznacena]
+    : [oznacena, ...[...poredjenje].sort((a, b) => redPoGodini(a) - redPoGodini(b) || 0)]
 }
 
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'autor'>} spomenik */

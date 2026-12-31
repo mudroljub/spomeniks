@@ -1742,19 +1742,6 @@
     "drzava": "Croatia"
   },
   {
-    "id": "klina-spomenik",
-    "koordinate": {
-      "lat": 42.61875,
-      "lng": 20.576083
-    },
-    "mesto": "Klina",
-    "naziv": "Spomenik",
-    "autor": "Slobodan Maldini",
-    "stanje": "uklonjen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Kosovo"
-  },
-  {
     "id": "kraljev-vrh-spomenik-palim-borcima-i-zrtvama-fasis",
     "koordinate": {
       "lat": 45.980222,
@@ -2261,7 +2248,16 @@
     },
     "priblizno": true,
     "mesto": "Dobruša",
+    "polozaj": "Pored škole",
+    "slika": "slike/arhiva/dobrusa-spomenik-nob.webp",
+    "slikaOdnos": 0.844,
+    "slikaPotpis": "Spomenik Database",
+    "slikaIzvor": "https://www.facebook.com/photo/?fbid=1645147970961811",
     "naziv": "Spomenik NOB",
+    "opis": {
+      "sh": "Betonska kocka sa otvorima nosila je imena palih boraca, a iz nje se dizao obelisk visok deset metara. Otkriven je novembra 1985, a srušen u vreme rata na Kosovu.",
+      "en": "A perforated concrete cube bearing the names of fallen fighters, with a ten-metre obelisk rising from it. Unveiled in November 1985, demolished around the time of the Kosovo War."
+    },
     "godina": "1985",
     "autor": "Slobodan Maldini",
     "stanje": "uklonjen",
@@ -2399,6 +2395,10 @@
       "lng": 18.98505
     },
     "mesto": "Teočak-Krstac",
+    "slika": "slike/arhiva/teocak-krstac-partizansko-groblje.webp",
+    "slikaOdnos": 1.338,
+    "slikaPotpis": "Teočak u slikama",
+    "slikaIzvor": "https://www.facebook.com/photo/?fbid=637247188579292",
     "naziv": "Nekadašnje partizansko groblje",
     "nazivEn": "Former Partisan Cemetery",
     "opis": {
@@ -4481,6 +4481,7 @@
     "naziv": "Spomen-ploča narodnom heroju Vladimiru Valteru Periću",
     "nazivEn": "Plaque to commemorate NH Vladimir Valter Perić",
     "godina": "1946",
+    "natpis": "OVU SPOMEN PLOČU PODIŽE ZAHVALNO SARAJEVO PRILIKOM PRVE GODIŠNJICE OSLOBOĐENJA NARODNOM HEROJU VLADI PERIĆU/VALTERU I DRUGOVIMA KOJI JUNAČKI PADOŠE 6. IV. 1945 ZA OSLOBOĐENJE SARAJEVA",
     "posveta": "narodnom heroju Vladimiru Valteru Periću",
     "stanje": "uklonjen",
     "vrsta": "spomen-ploca",
@@ -19882,20 +19883,6 @@
     "stanje": "nepoznato",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina"
-  },
-  {
-    "id": "opovo-spomen-cesma-palim-borcima-i-zrtvama-fasizma",
-    "koordinate": {
-      "lat": 45.052737,
-      "lng": 20.423485
-    },
-    "mesto": "Opovo",
-    "polozaj": "U parku kod Doma kulture",
-    "naziv": "Palim borcima i žrtvama fašizma",
-    "godina": "1963",
-    "stanje": "nepoznato",
-    "vrsta": "spomen-cesma",
-    "drzava": "Serbia"
   },
   {
     "id": "igalo-spomen-cesma",
@@ -36136,7 +36123,16 @@
       "lng": 16.51813
     },
     "mesto": "Mravince",
+    "polozaj": "Nekadašnji Park boraca, preko puta nogometnog igrališta",
+    "slika": "slike/arhiva/mravince-palim-borcima-i-zrtvama-fasistickog.webp",
+    "slikaOdnos": 0.803,
+    "slikaPotpis": "Spomenik Database",
+    "slikaIzvor": "https://www.facebook.com/photo/?fbid=1496120705864539",
     "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "opis": {
+      "sh": "Brončani lik partizana uklonjen je iz parka devedesetih godina; ne zna se gdje je završio.",
+      "en": "The bronze Partisan figure was removed from the park in the 1990s; its fate is unknown."
+    },
     "godina": "1974",
     "autor": "Mirko Ostoja",
     "stanje": "uklonjen",
@@ -36635,9 +36631,371 @@
       "sh": "Kip naoružanog borca uklonjen je 2001, a na njegovo mjesto postavljen je spomenik Franji Tuđmanu.",
       "en": "The statue of an armed fighter was removed in 2001 and replaced by a monument to Franjo Tuđman."
     },
-    "godina": "1960 (?)",
+    "godina": "oko 1960",
     "stanje": "uklonjen",
     "vrsta": "statua",
     "drzava": "Croatia"
+  },
+  {
+    "id": "beska-spomenik-palim-1941-1945",
+    "koordinate": {
+      "lat": 45.129547,
+      "lng": 20.067749
+    },
+    "mesto": "Beška",
+    "polozaj": "Hol Doma kulture",
+    "naziv": "Palim borcima i žrtvama fašizma",
+    "nazivEn": "To Fallen Fighters and Victims of Fascism",
+    "opis": {
+      "sh": "Posvećeno meštanima Beške: u borbi je poginulo 68 boraca, a pod fašističkim terorom je stradao 151 stanovnik.",
+      "en": "Dedicated to the people of Beška: 68 fighters fell in battle and 151 residents perished under fascist terror."
+    },
+    "godina": "1959",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beska-palim-fudbalerima-hajduka",
+    "koordinate": {
+      "lat": 45.128907,
+      "lng": 20.068683
+    },
+    "mesto": "Beška",
+    "polozaj": "Stadion „Hajduka“, na zgradi kluba",
+    "naziv": "Palim fudbalerima „Hajduka“",
+    "nazivEn": "To the Fallen Footballers of Hajduk",
+    "opis": {
+      "sh": "Posvećeno palim fudbalerima, članovima ovog kluba.",
+      "en": "Dedicated to the fallen footballers of this club."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "krcedin-palim-borcima-i-zrtvama-fasizma",
+    "koordinate": {
+      "lat": 45.140321,
+      "lng": 20.132548
+    },
+    "mesto": "Krčedin",
+    "polozaj": "Mesna kancelarija, Cara Dušana 1",
+    "naziv": "Palim borcima i žrtvama fašizma",
+    "nazivEn": "To Fallen Fighters and Victims of Fascism",
+    "opis": {
+      "sh": "Na pločama su imena 101 poginulog borca i 90 žrtava fašizma iz sela.",
+      "en": "The plaques list 101 fallen fighters and 90 victims of fascism from the village."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "jarkovci-palim-borcima-i-zrtvama-fasizma",
+    "koordinate": {
+      "lat": 45.052661,
+      "lng": 20.026742
+    },
+    "mesto": "Jarkovci",
+    "polozaj": "Mesna zajednica, Ivana Milutinovića 106",
+    "naziv": "Palim borcima i žrtvama fašizma",
+    "nazivEn": "To Fallen Fighters and Victims of Fascism",
+    "opis": {
+      "sh": "Na ploči su imena 19 poginulih boraca i 11 žrtava fašizma iz sela.",
+      "en": "The plaque lists 19 fallen fighters and 11 victims of fascism from the village."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "cortanovci-ruzi-djurdjevic-crnoj",
+    "koordinate": {
+      "lat": 45.150984,
+      "lng": 20.015429
+    },
+    "mesto": "Čortanovci",
+    "polozaj": "Partizanska 44",
+    "naziv": "Ruži Đurđević Crnoj",
+    "nazivEn": "To Ruža Đurđević Crna",
+    "opis": {
+      "sh": "U ovoj kući je maja 1944. poginula Ruža Đurđević Crna, članica Okružnog komiteta SKOJ-a za Srem.",
+      "en": "Ruža Đurđević Crna, a member of the SKOJ District Committee for Srem, was killed in this house in May 1944."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "novi-karlovci-paljenje-opstinske-zgrade",
+    "koordinate": {
+      "lat": 45.078974,
+      "lng": 20.178176
+    },
+    "mesto": "Novi Karlovci",
+    "polozaj": "Zgrada Zadruge, ugao Glavne i Srednje",
+    "naziv": "Paljenje opštinske zgrade",
+    "nazivEn": "Burning of the Municipal Building",
+    "opis": {
+      "sh": "Partizani su na ovom mestu maja 1943. spalili zgradu okupatorske opštine.",
+      "en": "Partisans burned down the occupation-run municipal building on this spot in May 1943."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "novi-karlovci-prvi-broj-glasa-omladine",
+    "koordinate": {
+      "lat": 45.081848,
+      "lng": 20.176042
+    },
+    "mesto": "Novi Karlovci",
+    "polozaj": "Čelenska 9",
+    "naziv": "Prvi broj „Glasa omladine“",
+    "nazivEn": "First Issue of “Glas omladine”",
+    "opis": {
+      "sh": "U ovoj kući je maja 1942. štampan prvi broj lista „Glas omladine“.",
+      "en": "The first issue of the paper “Glas omladine” (Voice of Youth) was printed in this house in May 1942."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "novi-karlovci-partizanska-stamparija",
+    "koordinate": {
+      "lat": 45.080302,
+      "lng": 20.178092
+    },
+    "mesto": "Novi Karlovci",
+    "polozaj": "Glavna 9",
+    "naziv": "Partizanska štamparija",
+    "nazivEn": "Partisan Printing House",
+    "opis": {
+      "sh": "U ovoj kući je u toku rata radila partizanska štamparija.",
+      "en": "A Partisan printing house operated in this house during the war."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "ljukovo-palim-borcima-i-zrtvama-fasizma",
+    "mesto": "Ljukovo",
+    "polozaj": "Osnovna škola „Petar Kočić“, 1. novembra 73",
+    "naziv": "Palim borcima i žrtvama fašizma",
+    "nazivEn": "To Fallen Fighters and Victims of Fascism",
+    "opis": {
+      "sh": "Na ploči su imena 21 palog borca i 15 žrtava fašizma iz sela.",
+      "en": "The plaque lists 21 fallen fighters and 15 victims of fascism from the village."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "sveti-filip-i-jakov-vjeki-mikasu",
+    "mesto": "Sveti Filip i Jakov",
+    "polozaj": "Rodna kuća u centru mjesta",
+    "naziv": "Vjeki Mikasu",
+    "nazivEn": "To Vjeko Mikas",
+    "opis": {
+      "sh": "Prvi borac i organizator ustanka u mjestu, rođen 1906. u ovoj kući. Talijanski fašisti su ga mučili i strijeljali 13. ožujka 1943.",
+      "en": "The first fighter and organiser of the uprising in the town, born in this house in 1906. Italian Fascists tortured and shot him on 13 March 1943."
+    },
+    "godina": "1961",
+    "posveta": "Vjeko Mikas",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Croatia"
+  },
+  {
+    "id": "glina-memorijal-zrtvama-genocida-u-pravoslavnoj",
+    "mesto": "Glina",
+    "naziv": "Memorijal žrtvama genocida u pravoslavnoj crkvi",
+    "nazivEn": "Memorial to the Victims Killed in the Orthodox Church",
+    "opis": {
+      "sh": "Otkriven 31. jula 1995, a srušen desetak dana kasnije, u avgustu 1995.",
+      "en": "Unveiled on 31 July 1995 and demolished about ten days later, in August 1995."
+    },
+    "godina": "1995",
+    "autor": "Momčilo Krković",
+    "posveta": [
+      "Q1290410"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 45.3397,
+      "lng": 16.0917
+    }
+  },
+  {
+    "id": "kicevo-olga-miceska",
+    "koordinate": {
+      "lat": 41.5127,
+      "lng": 20.9663
+    },
+    "priblizno": true,
+    "mesto": "Кичево",
+    "polozaj": "Kitino Kale",
+    "slika": "slike/arhiva/kicevo-olga-miceska.webp",
+    "slikaOdnos": 0.753,
+    "slikaPotpis": "Spomenik Database",
+    "slikaIzvor": "https://www.facebook.com/photo/?fbid=1502172688592674",
+    "naziv": "Споменик на Олга Мицеска",
+    "nazivEn": "Monument to Olga Miceska",
+    "opis": {
+      "sh": "Statua partizanke poginule 1943. srušena je ubrzo posle podizanja, zvanično zbog nagosti. Ostalo je samo postolje.",
+      "en": "The statue of a Partisan woman killed in 1943 was demolished soon after it was erected, officially because of its nudity. Only the base remains."
+    },
+    "stanje": "uklonjen",
+    "vrsta": "statua",
+    "drzava": "Macedonia"
+  },
+  {
+    "id": "pristina-jeleni-cetkovic",
+    "koordinate": {
+      "lat": 42.662613,
+      "lng": 21.162946
+    },
+    "mesto": "Priština",
+    "polozaj": "Fontana na nekadašnjem Trgu maršala Tita, gde je danas skulptura Majke Tereze",
+    "slika": "slike/arhiva/pristina-jeleni-cetkovic.webp",
+    "slikaOdnos": 0.971,
+    "slikaPotpis": "Spomenik Database",
+    "slikaIzvor": "https://www.facebook.com/photo/?fbid=1378439247632686",
+    "naziv": "Spomenik Jeleni Ćetković",
+    "nazivEn": "Monument to Jelena Ćetković",
+    "posveta": [
+      "Q6663953"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "statua",
+    "drzava": "Kosovo"
+  },
+  {
+    "id": "beograd-spomen-obelezje-zatvora-na-obilicevom-vencu",
+    "mesto": "Beograd",
+    "polozaj": "Obilićev venac 4",
+    "naziv": "Zatvor na Obilićevom vencu",
+    "nazivEn": "Prison on Obilićev Venac",
+    "autor": "Milorad Tepavac",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-spomen-obelezje-zatvora-gestapoa",
+    "mesto": "Beograd",
+    "polozaj": "Trg Nikole Pašića 1",
+    "naziv": "Zatvor Gestapoa",
+    "nazivEn": "Gestapo Prison",
+    "autor": "Milorad Tepavac",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-spomen-obelezje-zatvora-u-djusinoj",
+    "mesto": "Beograd",
+    "polozaj": "Đušina 7",
+    "naziv": "Zatvor u Đušinoj",
+    "nazivEn": "Prison in Đušina Street",
+    "autor": "Milorad Tepavac",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-vojislavu-vuckovicu",
+    "mesto": "Beograd",
+    "polozaj": "Vojvode Dragomira 7",
+    "naziv": "Vojislavu Vučkoviću",
+    "nazivEn": "To Vojislav Vučković",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-pokrajinskom-komitetu-u-sumatovackoj",
+    "mesto": "Beograd",
+    "polozaj": "Šumatovačka 130",
+    "naziv": "Pokrajinski komitet KPJ u Šumatovačkoj",
+    "nazivEn": "Provincial Committee of the Communist Party in Šumatovačka Street",
+    "godina": "1948",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-pokrajinskom-komitetu-u-bulevaru-oslobodjenja",
+    "mesto": "Beograd",
+    "polozaj": "Bulevar oslobođenja 187",
+    "naziv": "Pokrajinski komitet KPJ u Bulevaru oslobođenja",
+    "nazivEn": "Provincial Committee of the Communist Party in Bulevar Oslobođenja",
+    "godina": "1948",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-pokrajinskom-komitetu-u-internacionalnih-brigada",
+    "mesto": "Beograd",
+    "polozaj": "Internacionalnih brigada 73",
+    "naziv": "Pokrajinski komitet KPJ u Internacionalnih brigada",
+    "nazivEn": "Provincial Committee of the Communist Party in Internacionalnih Brigada Street",
+    "godina": "1948",
+    "natpis": "U ovoj kući držane su sednice Pokrajinskog komiteta Komunističke partije Jugoslavije za Srbiju pre rata i u toku rata.",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-vukici-mitrovic",
+    "mesto": "Beograd",
+    "polozaj": "Vukice Mitrović 2",
+    "naziv": "Vukici Mitrović",
+    "nazivEn": "To Vukica Mitrović",
+    "posveta": [
+      "Q1564482"
+    ],
+    "stanje": "uklonjen",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-braci-lenard",
+    "mesto": "Beograd",
+    "polozaj": "Ruzveltova 35",
+    "naziv": "Braći Lenard",
+    "nazivEn": "To the Lenard Brothers",
+    "godina": "1950-ih",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-slavija-spomenik-crvenoarmejcima",
+    "mesto": "Beograd",
+    "polozaj": "Slavija",
+    "naziv": "Spomenik crvenoarmejcima na Slaviji",
+    "nazivEn": "Monument to Red Army Soldiers at Slavija",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "beograd-autokomanda-spomenik-crvenoarmejcima",
+    "mesto": "Beograd",
+    "polozaj": "Autokomanda",
+    "naziv": "Spomenik crvenoarmejcima na Autokomandi",
+    "nazivEn": "Monument to Red Army Soldiers at Autokomanda",
+    "stanje": "uklonjen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia"
   }
 ]

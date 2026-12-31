@@ -14356,19 +14356,6 @@
     "prednost": 128
   },
   {
-    "id": "beska-spomenik-palim-1941-1945",
-    "naselje": {
-      "lat": 45.13,
-      "lng": 20.0674
-    },
-    "mesto": "Beška",
-    "naziv": "Spomenik palim 1941-1945",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "novi-karlovci-spomen-dom",
     "naselje": {
       "lat": 45.0788,
@@ -14378,19 +14365,6 @@
     "naziv": "Spomen-dom",
     "godina": "1965",
     "vrsta": "spomen-kuca",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "novi-karlovci-spomenik-i-zajednicka-grobnica",
-    "naselje": {
-      "lat": 45.0788,
-      "lng": 20.1788
-    },
-    "mesto": "Novi Karlovci",
-    "naziv": "Spomenik i zajednička grobnica",
-    "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "ocena": 1,
     "prednost": 130
@@ -21985,21 +21959,6 @@
     "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
     "prednost": 128
-  },
-  {
-    "id": "puhare-spomenik-palim-borcima-srpske-proleterske-b",
-    "naselje": {
-      "lat": 44.7339,
-      "lng": 19.1693
-    },
-    "mesto": "Puhare",
-    "naziv": "Spomenik palim borcima srpske proleterske brigade",
-    "godina": "1951",
-    "posveta": "palim borcima srpske proleterske brigade",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
   },
   {
     "id": "radjici-spomenik-hasanu-kikicu",
@@ -29719,20 +29678,6 @@
     "prednost": 128
   },
   {
-    "id": "bijeli-potoci-kamensko-spomenik-bijeli-potoci",
-    "mesto": "Bijeli Potoci - Kamensko",
-    "naziv": "Spomenik Bijeli Potoci – Kamensko",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1981",
-    "naselje": {
-      "lat": 44.64292,
-      "lng": 15.84715
-    },
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "batinova-kosa-spomen-kosturnica-zrtvama",
     "mesto": "Batinova Kosa",
     "naziv": "Spomen-kosturnica žrtvama fašističkog terora",
@@ -32234,24 +32179,423 @@
     "prednost": 387
   },
   {
-    "id": "sveti-filip-i-jakov-vjeki-mikasu",
+    "id": "indjija-herojima-sovjetskog-saveza",
+    "mesto": "Inđija",
+    "polozaj": "Staro pravoslavno groblje, Novosadski put",
+    "naziv": "Spomenik herojima Sovjetskog Saveza",
+    "nazivEn": "Monument to the Heroes of the Soviet Union",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
     "naselje": {
-      "lat": 43.9613,
-      "lng": 15.4287
+      "lat": 45.0482,
+      "lng": 20.0809
     },
-    "mesto": "Sveti Filip i Jakov",
-    "polozaj": "Rodna kuća u centru mjesta",
-    "naziv": "Vjeki Mikasu",
-    "nazivEn": "To Vjeko Mikas",
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "indjija-trojici-omladinskih-rukovodilaca",
+    "mesto": "Inđija",
+    "polozaj": "Staro pravoslavno groblje, Novosadski put",
+    "naziv": "Spomenik trojici omladinskih rukovodilaca",
+    "nazivEn": "Monument to Three Youth Leaders",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.0482,
+      "lng": 20.0809
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "beograd-slavko-rodic",
+    "mesto": "Beograd",
+    "polozaj": "Geodetska škola",
+    "naziv": "Slavko Rodić",
+    "godina": "1974",
+    "autor": "Momčilo Krković",
+    "posveta": [
+      "Q1560939"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.8125,
+      "lng": 20.4612
+    },
+    "ocena": 1,
+    "prednost": 450
+  },
+  {
+    "id": "gornji-milanovac-dragomir-dragojlovic",
+    "mesto": "Gornji Milanovac",
+    "naziv": "Dragomir Dragojlović",
+    "godina": "1962",
+    "autor": "Momčilo Krković",
+    "posveta": "Dragomir Dragojlović",
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.0243,
+      "lng": 20.46
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "backa-topola-bataljonu-petefi",
+    "mesto": "Bačka Topola",
+    "naziv": "Bataljonu „Petefi“",
+    "nazivEn": "To the “Petőfi” Unit",
+    "autor": "Jožef Ač",
+    "posveta": "Mađarska partizanska jedinica „Šandor Petefi“",
+    "vrsta": "reljef",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.8122,
+      "lng": 19.6305
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "zrenjanin-stevica-jovanovic",
+    "mesto": "Zrenjanin",
+    "naziv": "Stevica Jovanović",
+    "godina": "1954",
+    "autor": "Aleksandar Zarin",
+    "posveta": "Stevica Jovanović",
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.3816,
+      "lng": 20.3686
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "zrenjanin-toza-markovic",
+    "mesto": "Zrenjanin",
+    "naziv": "Toza Marković",
+    "godina": "1958",
+    "autor": "Aleksandar Zarin",
+    "posveta": [
+      "Q12758672"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.3816,
+      "lng": 20.3686
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "uzice-milos-markovic",
+    "mesto": "Užice",
+    "naziv": "Miloš Marković",
     "opis": {
-      "sh": "Prvi borac i organizator ustanka u mjestu, rođen 1906. u ovoj kući. Talijanski fašisti su ga mučili i strijeljali 13. ožujka 1943.",
-      "en": "The first fighter and organiser of the uprising in the town, born in this house in 1906. Italian Fascists tortured and shot him on 13 March 1943."
+      "sh": "Posvećeno predratnom revolucionaru po kome je nazvana 2. užička partizanska četa, obrazovana 28. jula 1941. na Jelovoj gori.",
+      "en": "Dedicated to the pre-war revolutionary after whom the 2nd Užice Partisan Company, formed on Jelova Gora on 28 July 1941, was named."
     },
-    "godina": "1961",
-    "posveta": "Vjeko Mikas",
-    "vrsta": "spomen-ploca",
+    "godina": "1956",
+    "autor": "Aleksandar Zarin",
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 43.8586,
+      "lng": 19.8488
+    },
+    "ocena": 1,
+    "prednost": 195
+  },
+  {
+    "id": "beograd-vera-blagojevic",
+    "mesto": "Beograd",
+    "polozaj": "Studentski dom „Vera Blagojević“",
+    "naziv": "Vera Blagojević",
+    "godina": "1959",
+    "autor": "Vida Jocić",
+    "posveta": [
+      "Q13613463"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.8125,
+      "lng": 20.4612
+    },
+    "ocena": 1,
+    "prednost": 450
+  },
+  {
+    "id": "padej-palim-borcima",
+    "mesto": "Padej",
+    "naziv": "Spomenik palim borcima",
+    "nazivEn": "Monument to Fallen Fighters",
+    "godina": "1953",
+    "autor": "Gabor Almaši",
+    "vrsta": "spomenik",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.8267,
+      "lng": 20.1647
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "novi-zednik-bosa-milicevic",
+    "mesto": "Novi Žednik",
+    "naziv": "Bosa Milićević",
+    "autor": "Sava Halugin (?)",
+    "posveta": [
+      "Q422562"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.9389,
+      "lng": 19.6732
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "beograd-milutin-ivkovic-milutinac",
+    "mesto": "Beograd",
+    "naziv": "Milutin Ivković Milutinac",
+    "godina": "pre 1980",
+    "autor": "Slavoljub Stanković",
+    "posveta": [
+      "Q726274"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.8125,
+      "lng": 20.4612
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "blazevci-slovensko-hrvatskog-prijateljstva-i",
+    "mesto": "Blaževci",
+    "naziv": "Spomenik slovensko-hrvatskog prijateljstva i suradnje u NOR-u",
+    "nazivEn": "Monument to Slovene-Croatian Friendship and Cooperation in WWII",
+    "godina": "1969",
+    "autor": "Negovan Nemec",
+    "vrsta": "spomenik",
     "drzava": "Croatia",
-    "ocena": 0,
-    "prednost": 385
+    "naselje": {
+      "lat": 45.4844,
+      "lng": 15.0726
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "nadalj-popnovakovu-i-provciju",
+    "mesto": "Nadalj",
+    "naziv": "Spomenik Popnovakovu i Provčiju",
+    "nazivEn": "Monument to Popnovakov and Provči",
+    "godina": "1982",
+    "autor": "Jovan Soldatović",
+    "vrsta": "spomenik",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.5183,
+      "lng": 19.9333
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "bor-skoj-u",
+    "mesto": "Bor",
+    "naziv": "Spomenik SKOJ-u",
+    "nazivEn": "Monument to SKOJ",
+    "godina": "1971",
+    "autor": "Ratomir Stojadinović",
+    "vrsta": "spomenik",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.0749,
+      "lng": 22.0959
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "raska-ibarskom-odredu",
+    "mesto": "Raška",
+    "naziv": "Spomenik Ibarskom odredu",
+    "nazivEn": "Monument to the Ibar Detachment",
+    "godina": "1975",
+    "autor": "Ante Gržetić",
+    "vrsta": "spomenik",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 43.2866,
+      "lng": 20.6134
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "kikinda-petar-drapsin",
+    "mesto": "Kikinda",
+    "naziv": "Petar Drapšin",
+    "godina": "pre 1985",
+    "autor": "Slobodan Kojić",
+    "posveta": [
+      "Q35892"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.8297,
+      "lng": 20.4653
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "pozarevac-boris-kidric",
+    "mesto": "Požarevac",
+    "naziv": "Boris Kidrič",
+    "godina": "1963",
+    "autor": "Nikola Janković",
+    "posveta": [
+      "Q192041"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.6213,
+      "lng": 21.1878
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "sabac-boris-kidric",
+    "mesto": "Šabac",
+    "naziv": "Boris Kidrič",
+    "godina": "1963",
+    "autor": "Nikola Janković",
+    "posveta": [
+      "Q192041"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.754,
+      "lng": 19.693
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "zagubica-mosa-pijade",
+    "mesto": "Žagubica",
+    "naziv": "Moša Pijade",
+    "godina": "1967",
+    "autor": "Nikola Janković",
+    "posveta": [
+      "Q453472"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.1979,
+      "lng": 21.7902
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "beograd-dragan-jeftic-skepo",
+    "mesto": "Beograd",
+    "naziv": "Dragan Jeftić Škepo",
+    "godina": "1976",
+    "autor": "Nikola Janković",
+    "posveta": "Dragan Jeftić Škepo, narodni heroj",
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.8125,
+      "lng": 20.4612
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "beograd-dragojlo-dudic",
+    "mesto": "Beograd",
+    "naziv": "Dragojlo Dudić",
+    "godina": "1981",
+    "autor": "Nikola Janković",
+    "posveta": [
+      "Q1565909"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.8125,
+      "lng": 20.4612
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "kecekola-palim-partizanima",
+    "mesto": "Kačikol",
+    "naziv": "Spomenik palim partizanima",
+    "nazivEn": "Monument to Fallen Partisans",
+    "godina": "1969",
+    "autor": "Svetomir Arsić-Basara",
+    "vrsta": "spomenik",
+    "drzava": "Kosovo",
+    "naselje": {
+      "lat": 42.7411,
+      "lng": 21.3352
+    },
+    "ocena": 2,
+    "prednost": 196
+  },
+  {
+    "id": "vladicin-han-vasilije-smajevic",
+    "mesto": "Vladičin Han",
+    "naziv": "Vasilije Smajević",
+    "godina": "1970",
+    "autor": "Nandor Glid",
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 42.7059,
+      "lng": 22.0586
+    },
+    "ocena": 1,
+    "prednost": 194
+  },
+  {
+    "id": "bor-petar-radovic",
+    "mesto": "Bor",
+    "naziv": "Petar Radović",
+    "godina": "1955",
+    "autor": "Milica Ribnikar",
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.0749,
+      "lng": 22.0959
+    },
+    "ocena": 1,
+    "prednost": 194
   }
 ]

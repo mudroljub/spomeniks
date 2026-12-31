@@ -79,7 +79,8 @@ test('tura sadrži samo izabrane vrste, a bez izabrane vrste je prazna', () => {
   assert.equal(vrstePoVaznosti[vrstePoVaznosti.indexOf('bista') + 1], 'spomen-kuca')
   assert.equal(vrstePoVaznosti[vrstePoVaznosti.indexOf('spomen-kuca') + 1], 'spomen-obelezje')
   assert.equal(vrstePoVaznosti[vrstePoVaznosti.indexOf('spomen-obelezje') + 1], 'reljef')
-  assert.equal(vrstePoVaznosti[vrstePoVaznosti.indexOf('reljef') + 1], 'spomen-cesma')
+  assert.equal(vrstePoVaznosti[vrstePoVaznosti.indexOf('reljef') + 1], 'freska')
+  assert.equal(vrstePoVaznosti[vrstePoVaznosti.indexOf('freska') + 1], 'spomen-cesma')
   for (let i = 1; i < vrstePoVaznosti.length; i++) {
     const prethodni = spomenik('prethodni', vrstePoVaznosti[i - 1])
     const sledeci = spomenik('sledeci', vrstePoVaznosti[i])

@@ -10,7 +10,7 @@ Ocena od 0 do 20 je zbir ovih bodova:
 
 | Merilo | Bodovi | Izvor |
 | --- | ---: | --- |
-| Vrsta: spomen-park, spomenik, muzej, statua i spomen-groblje 2; biste, bista, spomen-kuća, spomen-obeležje, reljef i spomen-česma 1; groblje i spomen-ploča 0 | 0–2 | `vrsta` |
+| Vrsta: spomen-park, spomenik, muzej, statua i spomen-groblje 2; biste, bista, spomen-kuća, spomen-obeležje, reljef, freska i spomen-česma 1; groblje i spomen-ploča 0 | 0–2 | `vrsta` |
 | Lakoća posete: tačna lokacija 1, približna (`priblizno`) −1, fotografija 1 | −1 do 2 | polja zapisa |
 | Ruševina: manje je privlačna od celog spomenika (korisnik, 2026-12-29) | −1 | `stanje` |
 | Strana o spomeniku na sajtu Spomenik Database; strana o autoru se ne računa | 2 | `wiki` ili `data/izvori/izvori.json` |

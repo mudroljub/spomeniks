@@ -1218,9 +1218,9 @@
   {
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Hronologija izlaganja skulpture u Srbiji",
-    "status": "delimično",
-    "obradjeno": "Cela kategorija i imenik umetnika",
-    "ostaje": "Obnova na Voždovcu i Mitrićevo delo u Užicu. Veza Miše Popovića pogrešno vodi na Slavoljuba Stankovića.",
+    "status": "zatvoreno",
+    "obradjeno": "Cela kategorija, imenik umetnika, oznaka „Spomenici NOB“, knjige, časopisi, katalozi vajara i svi novinski isečci",
+    "ostaje": "Bez PDF-a na sajtu: V-12, V-23 i V-41 u docs/ZETVA_HRONOLOGIJE.md. Neupisano: obnova na Voždovcu, Mitrićevo delo u Užicu; link za Mišu Popovića je pogrešan.",
     "linkovi": [
       {
         "naziv": "Hronologija izlaganja skulpture u Srbiji",
@@ -1363,10 +1363,12 @@
     "naziv": "Commons, Kosovo i koren World War II memorials in Yugoslavia",
     "status": "delimično",
     "obradjeno": "Obrađeno 20.10.2026. 30.12.2026: pročitani spiskovi svih potkategorija do četvrtog nivoa (11.450 fajlova sa licencom i tačkom) i upareni sa zapisima bez slobodne slike.",
-    "ostaje": "Soko 522 (dilema). Za Šentvid pri Grobelnem i Strmcu u „fotografije-otvoreno“ su zapisani nepregledani fajlovi. Za bolje slike čuvenih nepregledani su: „Partisan hospital Zgornji Hrastnik.jpg“ (komarna-vas), „Струга spomenik.jpg“ (struga), „Македонка, споменик на Револуцијата (01).jpg“ i „…(06).jpg“ (kumanovo-revolution), „Emlékmű, Podgora - panoramio.jpg“ (podgora), „Muzej \"Staro selo\" 5 Z-5301.jpg“ (tito-s-birthplace-museum), „Vlasotince war monument.jpg“ (vlasotince), „Spomen park Vraca 11.jpg“ i „Vraca 095450.jpg“ (sarajevo-vraca-park), „Eternal flame, Sarajevo.jpg“ (sarajevo-vjecna-vatra). Commons je odbio zahtev (429); nastavlja se samo na korisnikov nalog.",
+    "ostaje": "Soko 522 (dilema). Za Šentvid pri Grobelnem i Strmcu u „fotografije-otvoreno“ su zapisani nepregledani fajlovi. Redosled i granice tura su u docs/ZAMENA_SLIKA.md.",
     "dokazi": [
       "odluke.json#slobodne-slike-commons-kategorije-2026-12-30",
-      "odluke.json#slobodne-slike-commons-kandidati-2026-12-30"
+      "odluke.json#slobodne-slike-commons-kandidati-2026-12-30",
+      "odluke.json#slobodne-slike-commons-i-partizanstvo-2026-12-30",
+      "odluke.json#cuveni-bolje-slike-2026-12-31"
     ]
   },
   {
@@ -3483,8 +3485,8 @@
     "grupa": "Commons i fotografije",
     "naziv": "Commons: pretraga po naslovu (intitle:spomenik/споменик, NOB, borcima, padlim, паднатите) i Panoramio",
     "status": "delimično",
-    "obradjeno": "28.12.2026: opisi oko 2.900 fajlova upoređeni sa spomenicima bez slike, a nepoznati pregledani.",
-    "ostaje": "intitle:partizansko groblje, intitle:partisan memorial, intitle:споменик погинулим, intitle:биста.",
+    "obradjeno": "28.12.2026: opisi oko 2.900 fajlova upoređeni sa spomenicima bez slike, a nepoznati pregledani. 31.12.2026: „partizansko groblje“, „partisan memorial“, „partisan monument“ i „monument … fallen fighters“ (377 fajlova); tri nove slike, ostalo već imamo ili je van naše oblasti.",
+    "ostaje": "intitle:споменик погинулим, intitle:биста, intitle:WWII intitle:monument (pretraga je bila preopterećena).",
     "linkovi": [
       {
         "naziv": "Commons: Busts in Serbia",
@@ -3500,7 +3502,7 @@
     "grupa": "Commons i fotografije",
     "naziv": "Flickr: grupa 907256@N24 i pretraga slobodnih licenci",
     "status": "zatvoreno",
-    "obradjeno": "28.12.2026: 666 fotografija grupe i oko 50 upita na srpskohrvatskom i engleskom; upisane potvrđene slike sa slobodnom licencom. Pregledana i 142 naslova sa profila Inappropriate Monuments (70) i Stefana Tonevskog (72), uz 11 pojedinačno proverenih snimaka iz profila i dodatnih pretraga. Zatim 67 širih upita i 195 upita „<mesto> spomenik“ za najvažnija mesta bez slike, sa svim licencama: nijedan nov par. Pregledani i profili sean and nina (20923094@N04, 527 slika), Stefan Tonevski po posvetama i vajarima, dfsmith (Vis), tomislavmedak, marko krojac (23162282@N05), 149875687@N06, paul-mcclure, mdunisk, 158331334@N05, 30536324@N04, 132127591@N03, 14836631@N04 i 87568038@N06; album ourlifeat10 je turistički i nema drugih spomenika bez slike; profil 70619264@N00 (Varvarin, 30 slika) ima samo bistu koju već koristimo. 29.12.2026: 31 upit po nazivu za najpoznatije spomenike radi lepših slika, prva strana slobodnih rezultata svakog upita; zamenjene tri slike (odluka lepse-slike-flickr-poznati-2026-12-29). 29.12.2026: ceo profil Spomenik Database (149875687@N06, 331 slika) uparen i sa slikama sa Imgura: zamenjena Vogošća, ostala mesta već imaju bolju ili slobodnu sliku. 30.12.2026: deset opštih upita samo sa licencama CC 4.0 dalo je 72 slike, uglavnom čuvenih spomenika koji već imaju slobodnu; pregledano i 59 ranijih kandidata, 13 upisano.",
+    "obradjeno": "28.12.2026: 666 fotografija grupe i oko 50 upita na srpskohrvatskom i engleskom; upisane potvrđene slike sa slobodnom licencom. Pregledana i 142 naslova sa profila Inappropriate Monuments (70) i Stefana Tonevskog (72), uz 11 pojedinačno proverenih snimaka iz profila i dodatnih pretraga. Zatim 67 širih upita i 195 upita „<mesto> spomenik“ za najvažnija mesta bez slike, sa svim licencama: nijedan nov par. Pregledani i profili sean and nina (20923094@N04, 527 slika), Stefan Tonevski po posvetama i vajarima, dfsmith (Vis), tomislavmedak, marko krojac (23162282@N05), 149875687@N06, paul-mcclure, mdunisk, 158331334@N05, 30536324@N04, 132127591@N03, 14836631@N04 i 87568038@N06; album ourlifeat10 je turistički i nema drugih spomenika bez slike; profil 70619264@N00 (Varvarin, 30 slika) ima samo bistu koju već koristimo. 29.12.2026: 31 upit po nazivu za najpoznatije spomenike radi lepših slika, prva strana slobodnih rezultata svakog upita; zamenjene tri slike (odluka lepse-slike-flickr-poznati-2026-12-29). 29.12.2026: ceo profil Spomenik Database (149875687@N06, 331 slika) uparen i sa slikama sa Imgura: zamenjena Vogošća, ostala mesta već imaju bolju ili slobodnu sliku. 30.12.2026: deset opštih upita samo sa licencama CC 4.0 dalo je 72 slike, uglavnom čuvenih spomenika koji već imaju slobodnu; pregledano i 59 ranijih kandidata, 13 upisano. 30.12.2026: proba od deset pretraga posrednikom ograničenim na Commons i Flickr, za važne spomenike u većim mestima (Mostar, Podgorica, Raška, Herceg Novi, Subotica, Skoplje, Bijelo Polje, Ogulin, Rijeka, Bor): nijedan pogodak.",
     "ostaje": "Ne ponavljati, ni upite po mestima. Vratiti se samo zbog novog autora sa serijom iz jedne oblasti ili utvrđenog mesta za skopski reljef Bore Mitriḱeskog iz 1977. i spomenik borcima Azota (odluka flickr-stefan-tonevski-2026-12-28).",
     "linkovi": [
       {
@@ -3544,7 +3546,7 @@
     "naziv": "Commons: nazivi fajlova po početku (Spomenik, Споменик, Spomen, Спомен, Bista, Биста, Partiza, NOB i slični)",
     "status": "zatvoreno",
     "obradjeno": "Oko 36.600 naziva upoređeno sa zapisima bez slike po imenu, mestu i vajaru; upisano 17 slika i tri nova spomenika. Po vajaru nema nijednog pogotka.",
-    "ostaje": "Engleski nazivi („Monument to“, „Partisan“); pretraga Commons-a po vajaru nije uspela jer je bila preopterećena.",
+    "ostaje": "Pretraga Commons-a po vajaru nije uspela jer je bila preopterećena.",
     "dokazi": [
       "odluke.json#slike-commons-naslovi-2026-12-28"
     ]
@@ -4384,7 +4386,7 @@
     "naziv": "Partizanstvo: slobodne slike za spomenike sa neslobodnom",
     "status": "zatvoreno",
     "obradjeno": "30.12.2026: sloj uparen po tački i nazivu sa zapisima u Sloveniji i Hrvatskoj bez slobodne slike; zamenjena 231 slika.",
-    "ostaje": "Ne ponavljati, osim za nove zapise. Slike sa žigom Kamre ili kraji.eu nisu njihove i ne uzimaju se.",
+    "ostaje": "Nastavljeno u unosu „Partizanstvo: galerije spomenika bez slobodne slike“. Slike sa žigom Kamre ili kraji.eu nisu njihove i ne uzimaju se.",
     "dokazi": [
       "odluke.json#slobodne-slike-partizanstvo-2026-12-30"
     ]
@@ -4392,9 +4394,9 @@
   {
     "grupa": "Commons i fotografije",
     "naziv": "Architectuul: pojedinačne licence fotografija spomenika i arhitekture",
-    "status": "delimično",
-    "obradjeno": "Pregledane pojedinačne licence u galerijama Ruduše kod Sinja i Doma revolucije u Nikšiću. Ruduša je dobila slobodnu fotografiju. Zatim upoređene galerije Podgarića, Jasenovca, Dotrščine, Petrove Gore i Kadinjače. Zamenjena slika probijenog monolita na Kadinjači.",
-    "ostaje": "Proveravati pojedinačne oznake i kredit na sledećim uparenim galerijama; neke slike imaju sva prava zadržana.",
+    "status": "zatvoreno",
+    "obradjeno": "Pregledane pojedinačne licence u galerijama Ruduše kod Sinja i Doma revolucije u Nikšiću. Ruduša je dobila slobodnu fotografiju. Zatim upoređene galerije Podgarića, Jasenovca, Dotrščine, Petrove Gore i Kadinjače. Zamenjena slika probijenog monolita na Kadinjači. 31.12.2026: pronađene su strane za još 14 spomenika, a pregledane su licence na svima; Beram je dobio slobodnu sliku. Na strani bolnice u Javornici sve slike su „All Rights Reserved“, a Korčanica, Barutana i Vogošća već imaju slobodnu.",
+    "ostaje": "Strana „Trstenik, Croatia“ je naš spomenik u Pijavičinu, koji već ima slobodnu sliku. Ne ponavljati, osim za nove strane.",
     "linkovi": [
       {
         "naziv": "Memorial Rudusa",
@@ -4786,8 +4788,8 @@
   },
   {
     "grupa": "Commons i fotografije",
-    "naziv": "Partizanstvo: galerije važnih spomenika u Sloveniji i Hrvatskoj",
-    "status": "delimično",
+    "naziv": "Partizanstvo: galerije spomenika bez slobodne slike",
+    "status": "zatvoreno",
     "linkovi": [
       {
         "naziv": "Slovenački zbirni sloj",
@@ -4798,8 +4800,8 @@
         "url": "https://partizanstvo.si/api/brief/croatianpartisanmemorial/"
       }
     ],
-    "obradjeno": "30.12.2026: uparene tačke i nazivi, pregledane galerije za deset spomenika. Zamenjene privremene slike u Puntu, Korčuli, Šentvidu, na Milanovom Vrhu, u Domžalama, Novom Mestu i na Golovcu. Galerije za Kozanu i Kalnik su prazne. Kadar iz galerije 243 u Drežnici je zaseban spomenik.",
-    "ostaje": "Po nazivu i blizini izdvojene su galerije slovenačkog sloja: Planica 7933, Podsreda 1895, Kvasica 3856, Šentjur 2863, Stari Trg pri Ložu 1328 i Topolšica 5858. Pre upisa proveriti svaku fotografiju i njenu licencu.",
+    "obradjeno": "30.12.2026: uparene tačke i nazivi, pregledane galerije za deset spomenika. Zamenjene privremene slike u Puntu, Korčuli, Šentvidu, na Milanovom Vrhu, u Domžalama, Novom Mestu i na Golovcu. Galerije za Kozanu i Kalnik su prazne. Kadar iz galerije 243 u Drežnici je zaseban spomenik. Zatim su pregledane i preostale galerije do 45 m od naših tačaka bez slobodne slike, u Sloveniji, Hrvatskoj, Italiji, Austriji, Mađarskoj i BiH; upisana 131 slika.",
+    "ostaje": "Ne ponavljati, osim za nove zapise. Bez upotrebljive slike su ostale galerije sa samim pločama ili porodičnim grobovima, snimcima ekrana, žigom Kamre i skenovima iz knjiga. Galerije udaljenije od 45 m nisu uparivane.",
     "dokazi": [
       "odluke.json#fotografija-punat-spomenik-nob-partizanstvo-2026-12-30",
       "odluke.json#fotografija-korcula-partizanstvo-2026-12-30",
@@ -4807,7 +4809,9 @@
       "odluke.json#fotografija-milanov-vrh-spomen-kosturnica-partizanstvo-2026-12-30",
       "odluke.json#fotografija-domzale-partizanstvo-2026-12-30",
       "odluke.json#fotografija-novo-mesto-partizanstvo-2026-12-30",
-      "odluke.json#fotografija-golovec-hill-in-celje-partizanstvo-2026-12-30"
+      "odluke.json#fotografija-golovec-hill-in-celje-partizanstvo-2026-12-30",
+      "odluke.json#slobodne-slike-partizanstvo-vazni-2026-12-30",
+      "odluke.json#slobodne-slike-partizanstvo-ostali-2026-12-30"
     ]
   },
   {
@@ -5330,6 +5334,219 @@
     ],
     "dokazi": [
       "odluka fb-spomenicinob-info-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Srbija",
+    "naziv": "Prostorni plan opštine Inđija (popis ratnih memorijala)",
+    "status": "zatvoreno",
+    "obradjeno": "Popis po naseljima upoređen sa katalogom Popović–Žuma i sa bazom. Nisu upisani: ploča na stanici u Beški, ploče u školama i kod crkve i česma u Starom Slankamenu, jer im posveta nije navedena, i obeležje na groblju u Jarkovcima, koje je možda isto što i obeležje u Inđiji.",
+    "linkovi": [
+      {
+        "naziv": "dokument",
+        "url": "https://www.indjija.rs/upload/2022/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0/ID%20PPO%20Indjija.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka otvorena-pitanja-indjija-puhare-ivanac-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Arhitektura urbanizam 10 (1961), broj o spomenicima",
+    "status": "zatvoreno",
+    "obradjeno": "Svi spomenici i slike upoređeni sa bazom.",
+    "linkovi": [
+      {
+        "naziv": "Arhitektura urbanizam 10 (1961), broj o spomenicima",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2022/12/Arhitektura-urbanizam-10-spomenici-1961-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka hronologija-oznaka-spomenici-nob-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Revolucionarno kiparstvo (Spektar, 1977)",
+    "status": "zatvoreno",
+    "obradjeno": "Oba dela, tekst, biografije i sve slike. Neupisane slike su u data/knjige/revolucionarno-kiparstvo-1977/.",
+    "linkovi": [
+      {
+        "naziv": "1. deo",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2021/12/revolucionarno-kiparstvo_spektar_1977_1.deo_-hronologijaizlaganja.pdf"
+      },
+      {
+        "naziv": "2. deo",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/2021/12/revolucionarno-kiparstvo_spektar_1977_2.deo_-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka hronologija-oznaka-spomenici-nob-2026-12-30",
+      "odluka revolucionarno-kiparstvo-slike-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Dušan Samec – arhitekt in oblikovalec (Arhitektov bilten, 2011)",
+    "status": "zatvoreno",
+    "obradjeno": "Spisak spomenika sa godinama upoređen sa bazom; nejasni parovi su u otvorenim pitanjima.",
+    "linkovi": [
+      {
+        "naziv": "Dušan Samec – arhitekt in oblikovalec (Arhitektov bilten, 2011)",
+        "url": "https://dlib.si/details/URN:NBN:SI:DOC-JQNE1IQQ"
+      }
+    ],
+    "dokazi": [
+      "odluka hronologija-oznaka-spomenici-nob-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Facebook stranica „Spomenik Database“",
+    "status": "zatvoreno",
+    "linkovi": [
+      {
+        "naziv": "Facebook",
+        "url": "https://www.facebook.com/SpomenikDatabase"
+      }
+    ],
+    "obradjeno": "Sve objave, od 15. novembra 2017. do kraja decembra 2026. Od fotografija su uzete samo one koje su nam trebale.",
+    "dokazi": [
+      "odluke.json#spomenik-database-facebook-1-2026-12-30",
+      "odluke.json#katalozi-142-160-i-spomenik-database-4-2026-12-31",
+      "odluke.json#spomenik-database-fotografije-2026-12-31"
+    ]
+  },
+  {
+    "grupa": "Hronologija izlaganja skulpture: publikacije",
+    "naziv": "Arhitektura urbanizam 85: Spomenički kompleks Kadinjača",
+    "status": "zatvoreno",
+    "obradjeno": "Pročitan ceo članak i pregledane slike.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1979/09/Arhitektura-urbanizam-85-Kadinjaca-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka revolucionarno-kiparstvo-slike-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Hronologija izlaganja skulpture: publikacije",
+    "naziv": "Arhitektura 4–6 (1947–1948): spomenik u Batini",
+    "status": "zatvoreno",
+    "obradjeno": "Pročitan ceo članak; snimci Toše Dabca nisu upisani.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1947/11/Arhitektura-4-6-1947-1948-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka revolucionarno-kiparstvo-slike-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Hronologija izlaganja skulpture: publikacije",
+    "naziv": "„Obuzet ustaničkom temom“, razgovor sa Sretenom Stojanovićem (1952)",
+    "status": "zatvoreno",
+    "obradjeno": "Pročitan novinski isečak; bez novih podataka za upis.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1951/08/01-Sreten-Stojanovic-Iriski-venac-1952-2-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka revolucionarno-kiparstvo-slike-2026-12-30"
+    ]
+  },
+  {
+    "grupa": "Hronologija izlaganja skulpture: publikacije",
+    "naziv": "Jugoslavija: spomenici revoluciji (fotomonografija, 1968)",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 242 table upoređeno sa bazom; po jedna stara slika za svaki spomenik. Neupisane su u data/knjige/jugoslavija-spomenici-revoluciji-1968/.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1968/04/1.jugoslavija-spomenici-revoluciji-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka jugoslavija-spomenici-revoluciji-1968"
+    ]
+  },
+  {
+    "grupa": "Hronologija izlaganja skulpture: publikacije",
+    "naziv": "Savremeni likovni umetnici Vojvodine (1969)",
+    "status": "zatvoreno",
+    "obradjeno": "Biografije vajara; mesta spomenika bez naziva su u otvorenim pitanjima.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1969/04/Savremeni-likovni-umetnici-Vojvodine-katalog-GMS-1969-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka savremeni-likovni-umetnici-vojvodine-1969"
+    ]
+  },
+  {
+    "grupa": "Hronologija izlaganja skulpture: publikacije",
+    "naziv": "Eugen Franković: Javnost spomenika (1966)",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo tekst i slike; upisana stara slika Buja.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1966/07/Frankovic_Javnost-spomenika-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka jugoslavija-spomenici-revoluciji-1968"
+    ]
+  },
+  {
+    "grupa": "Hronologija izlaganja skulpture: publikacije",
+    "naziv": "Bagdala (Kruševac, 1979): Bogdan Bogdanović",
+    "status": "zatvoreno",
+    "obradjeno": "Ceo tekst i sve slike.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1979/05/Bagdala-Krusevac-1979-1.-K.-Ambrozic-2.-B.-Bogdanovic-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka bagdala-1979-umetnost-1970"
+    ]
+  },
+  {
+    "grupa": "Hronologija izlaganja skulpture: publikacije",
+    "naziv": "Umetnost, br. 22 (1970)",
+    "status": "zatvoreno",
+    "obradjeno": "Pregledane sve slike i tekstovi o spomenicima.",
+    "linkovi": [
+      {
+        "naziv": "PDF",
+        "url": "https://skulptura-hronologijaizlaganja.rs/h-content/uploads/1970/04/Umetnost-22-1970-hronologijaizlaganja.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluka bagdala-1979-umetnost-1970"
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Mesta stradanja i antifašističke borbe u Beogradu 1941–44, priručnik (2013)",
+    "status": "zatvoreno",
+    "prioritet": 11,
+    "prinos": "nizak, većinu smo već imali",
+    "obradjeno": "Cela knjiga pregledana je po tekstu i po slikama spomenika.",
+    "dokazi": [
+      "odluke.json#mesta-stradanja-beograd-2026-12-31"
     ]
   }
 ]

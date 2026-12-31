@@ -67,47 +67,145 @@ export const stilBrojaOpcije = `
   }
 `
 
-export const stilPoredjenja = `
-  .poredjenje {
-    background: rgba(0, 0, 0, 0.55);
-    border-radius: 8px;
-    display: flex;
-    gap: 2px;
-    padding: 2px;
-  }
-
-  .poredjenje button {
+export const stilStrelica = `
+  .strelica {
+    align-items: center;
     background: none;
     border: none;
-    border-radius: 6px;
     color: #fff;
     cursor: pointer;
-    font: 13px system-ui, sans-serif;
-    height: auto;
-    min-height: 40px;
-    padding: 4px 12px;
-    width: auto;
+    display: flex;
+    filter: drop-shadow(2px 2px 0 #000);
+    padding: 0 8px;
+    position: absolute;
+    user-select: none;
+    z-index: 1;
   }
 
-  .poredjenje button[aria-pressed="true"] {
-    background: #fffdf8;
-    color: #222;
+  .strelica[hidden] {
+    display: none;
   }
 
-  .poredjenje button:focus-visible {
+  .strelica.desna {
+    right: 0;
+  }
+
+  .strelica:focus-visible {
     outline: 2px solid #fff;
-    outline-offset: -4px;
+    outline-offset: -2px;
+  }
+
+  .strelica svg {
+    height: var(--visina-strelice);
+    width: calc(var(--visina-strelice) * 0.46);
   }
 `
 
-/** Prekidač između slika istog spomenika iz različitog vremena; za jednu sliku je prazan.
- * @param {ReturnType<typeof import('./helpers.js').slikeSpomenika>} slike
- * @param {number} izabrana */
-export const prekidacSlika = (slike, izabrana) => slike.length < 2 ? '' : `
-  <div class="poredjenje" role="group" aria-label="${t('poredjenjeSlika')}">
-    ${slike.map(({kada}, i) => `<button data-slika="${i}" aria-pressed="${i === izabrana}">${t(kada)}</button>`).join('')}
-  </div>
+/** Strelice levo i desno, iste na traci fotografija i na slikama jednog spomenika. */
+export const strelice = () => [
+  ['leva', 'ranijeSlike', '0,24 17,0 24,0 9,24 24,48 17,48'],
+  ['desna', 'sledeceSlike', '24,24 7,0 0,0 15,24 0,48 7,48'],
+].map(([klasa, naziv, tacke]) => `
+  <button class="strelica ${klasa}" aria-label="${t(naziv)}">
+    <svg viewBox="0 0 24 48" preserveAspectRatio="none" aria-hidden="true"><polygon points="${tacke}" fill="currentColor"/></svg>
+  </button>`).join('')
+
+export const stilSlajdera = `
+  ${stilStrelica}
+  .traka {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .traka > * {
+    flex: 0 0 100%;
+    min-width: 0;
+    position: relative;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .traka {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .vreme {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 0 0 4px 0;
+    color: #fff;
+    font-size: 12px;
+    left: 0;
+    padding: 2px 7px;
+    position: absolute;
+    top: 0;
+  }
+
+  .traka ~ .strelica {
+    --visina-strelice: 44px;
+    height: 72px;
+    min-width: 44px;
+    top: calc(50% - 36px);
+  }
+
+  .traka ~ .desna {
+    justify-content: flex-end;
+  }
 `
+
+/** „Nekad 1971“, „Nekad 1970-te“ ili „Sad“; jedina slika nema oznaku.
+ * @param {ReturnType<typeof import('./helpers.js').slikeSpomenika>[number]} slika */
+export const vremeSlike = ({kada, godina}) => {
+  if (!kada) return ''
+  return [t(kada), godina?.endsWith('-ih') ? t('decenija', godina.slice(0, 4)) : godina].filter(Boolean).join(' ')
+}
+
+/** Slike istog spomenika jedna pored druge, sa strelicama; za jednu sliku nema strelica.
+ * @param {ReturnType<typeof import('./helpers.js').slikeSpomenika>} slike
+ * @param {(slika: ReturnType<typeof import('./helpers.js').slikeSpomenika>[number], i: number) => string} sadrzaj
+ * @param {string} [stilTrake] */
+export const slajder = (slike, sadrzaj, stilTrake = '') => `
+  <div class="traka" style="${stilTrake}" ${slike.length > 1 ? `role="group" aria-label="${t('poredjenjeSlika')}"` : ''}>
+    ${slike.map((slika, i) => {
+      const vreme = vremeSlike(slika)
+      return `<div>${sadrzaj(slika, i)}${vreme ? `<span class="vreme">${vreme}</span>` : ''}</div>`
+    }).join('')}
+  </div>
+  ${slike.length > 1 ? strelice() : ''}
+`
+
+/** @param {ParentNode} koren
+ * @param {number} pocetna
+ * @param {(i: number) => void} [naPromenu] samo kad korisnik pređe na drugu sliku */
+export const poveziSlajder = (koren, pocetna, naPromenu) => {
+  const traka = koren.querySelector('.traka')
+  if (!traka) return
+  const [leva, desna] = koren.querySelectorAll('.strelica')
+  let izabrana = pocetna
+  const oznaci = () => {
+    if (!leva) return
+    const fokusirana = [leva, desna].find(strelica => strelica.matches(':focus'))
+    leva.hidden = !izabrana
+    desna.hidden = izabrana === traka.children.length - 1
+    if (fokusirana?.hidden) (fokusirana === leva ? desna : leva).focus({preventScroll: true})
+  }
+  traka.scrollTo({left: pocetna * traka.clientWidth, behavior: 'instant'})
+  oznaci()
+  traka.addEventListener('scroll', () => {
+    const i = Math.round(traka.scrollLeft / traka.clientWidth)
+    if (!traka.clientWidth || i === izabrana) return
+    izabrana = i
+    oznaci()
+    naPromenu?.(i)
+  })
+  const pomeri = smer => traka.scrollTo({left: (izabrana + smer) * traka.clientWidth})
+  leva?.addEventListener('click', () => pomeri(-1))
+  desna?.addEventListener('click', () => pomeri(1))
+}
 
 export const stilPanela = `
   #panel {
