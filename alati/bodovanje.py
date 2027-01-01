@@ -1,12 +1,69 @@
-"""Ocena spomenika od 0 do 21: vrednost mesta (vrsta i značaj) i lakoća posete.
+"""Ocena spomenika: vrednost mesta (vrsta i značaj) i lakoća posete.
 
-Pravila su u docs/BODOVANJE.md. Ocenu upisuju funkcije za čuvanje iz zapis.py, jer aplikacija autora, opis i članak dobija tek posle prvog crtanja mape.
-Posle promene merila, spiskova ili broja jezika pokreni `python -I alati/bodovanje.py`, koji ponovo računa sve ocene."""
+Svi poeni su samo ovde, u VREDNOST_VRSTE, BODOVI i skalama ispod njih; zašto su baš ta merila piše u docs/BODOVANJE.md, gde je i tabela poena napravljena odavde. Ocenu upisuju funkcije za čuvanje iz zapis.py, jer aplikacija autora, opis i članak dobija tek posle prvog crtanja mape.
+Posle promene poena, merila, spiskova ili broja jezika pokreni `python -I alati/bodovanje.py`, koji ponovo računa sve ocene i upisuje tabelu."""
 import json, os, re, sys, unicodedata
+from collections import defaultdict
 from typing import NamedTuple
 from urllib.parse import urlparse
 
 PRAG_CUVENIH = 8  # od ove ocene spomenik se vidi od početnog zuma; isti broj je u src/utils/vaznost.js
+
+VREDNOST_VRSTE = {
+    'spomen-park': 2, 'spomenik': 2, 'muzej': 2, 'statua': 2, 'spomen-groblje': 2, 'biste': 1, 'bista': 1, 'spomen-kuca': 1,
+    'spomen-obelezje': 1, 'reljef': 1, 'freska': 1, 'spomen-cesma': 0, 'groblje': 0, 'spomen-ploca': 0,
+}
+
+BODOVI = {
+    'tacna_lokacija': 1,
+    'priblizna_lokacija': -1,
+    'fotografija': 1,
+    'nepristupacan': -2,
+    'spomenik_database': 2,
+    'vikipedija': 1,
+    'strani_jezici': (0, 1, 1, 2),  # engleska Vikipedija sama nema članke o nekim od najpoznatijih
+    'vodic_1986': 2,
+    'autokarta_1986': 3,  # izbor istog autora iz iste godine, pa se ne sabira sa vodičem
+    'poznat_u_svetu': 3,
+    'stari_pregledi': (0, 0.5, 1, 1),  # knjige su birale među istim spomenicima, pa nisu tri zasebna znaka
+    'posveta_dogadjaju': 1,
+}
+# Opisi za tabelu u dokumentu, da stanu u jedan red. Merilo sa više vrednosti u njoj dobija red za svaku.
+GRUPE_MERILA = {
+    'Lakoća posete': {
+        'tacna_lokacija': 'Tačna lokacija',
+        'priblizna_lokacija': 'Približna lokacija',
+        'fotografija': 'Fotografija',
+        'nepristupacan': 'Nepristupačno mesto (umesto ostalih bodova za posetu)',
+    },
+    'Poznatost': {
+        'poznat_u_svetu': 'Izložba u MoMA ili Kempenaersova serija (ne sabiraju se)',
+        'spomenik_database': 'Strana na sajtu Spomenik Database (jednom u celini)',
+        'vikipedija': 'Članak na Vikipediji (jednom u celini)',
+        'strani_jezici': 'Vikipedija na stranim jezicima, dodatno',
+    },
+    'Vodiči i knjige': {
+        'vodic_1986': 'Jokićev vodič iz 1986 (ne sabira se sa autokartom)',
+        'autokarta_1986': 'Jokićeva autokarta iz 1986 (samo najvažnija mesta)',
+        'stari_pregledi': 'U starim knjigama',
+    },
+    'Posveta': {
+        'posveta_dogadjaju': 'Ratni događaj',
+    },
+}
+RAZLOZI_GRUPA = {
+    'Vrsta': 'Mala razlika, jer vrsta može biti pogrešno upisana',
+    'Lakoća posete': 'Nosi malo, jer meri naš zapis, a ne značaj spomenika',
+    'Poznatost': 'Nosi najviše, jer putnici žele spomenike poznate u svetu',
+}
+# Ručno dodeljeni bodovi, po ID-ju
+UREDNICKI_BODOVI = (-1, 1, 2)
+BODOVI_RUSEVINE = {
+    0: 'upečatljivi ostaci, vredi doći',
+    -1: 'spomenik se još prepoznaje (zid, ploče, stub, grobnica)',
+    -2: 'hrpa kamenja, spomenik se ne prepoznaje',
+}
+NEPREGLEDANA_RUSEVINA = -2  # dok snimak ne pokaže da ostatke vredi obići
 
 # Turistička autokarta spomenika revolucije Jugoslavije (Gojko Jokić, 1986): mesta koja je izdvojila kao najvažnija.
 # Uparivanje je u data/provere/sredjivanje.json#istaknuti-karta-1986-2026-10-19.
@@ -24,18 +81,18 @@ vis-island vukovar zabljak
 MOMA_2018 = frozenset("""
 belgrade-cemetery history-museum-of-bih ilirska-bistrica jasenovac kampor-spomen-groblje-logor-kampor kolasin kozara krusevac
 krusevo-makedonium mitrovica-mitrovice mostar-partisan-cemetery petrova-gora popina prilep tjentiste vlasotince vukovar
-""".split())  # izložba „Toward a Concrete Utopia: Architecture in Yugoslavia, 1948–1980“
+""".split())  # izložba „Toward a Concrete Utopia: Architecture in Yugoslavia, 1948–1980“, https://www.moma.org/calendar/exhibitions/3931
 KEMPENAERS = frozenset("""
 brezovica-brezovice grmec ilirska-bistrica jasenovac kadinjaca kamenska knin kolasin korenica kosmaj kosute kozara
 krusevo-makedonium makljen mitrovica-mitrovice niksic-fallen-fighters nis ostra petrova-gora podgaric sanski-most sinj sisak
 tjentiste zenica
-""".split())  # fotografska serija „Spomenik“, 2006–2009
+""".split())  # fotografska serija „Spomenik“, 2006–2009, https://www.jankempenaers.info/works/1/
 POZNATI_U_SVETU = MOMA_2018 | KEMPENAERS
 
 VODIC_1986, POSVETE = 'data/knjige/jokic-1986.json', 'data/posvete.json'
 DOGADJAJI_BEZ_CLANKA, JEZICI_CLANAKA = 'data/izvori/dogadjaji-bez-clanka.json', 'data/izvori/jezici-clanaka.json'
-UREDNICKI_IZBOR = 'data/izvori/urednicki-izbor.json'  # ID -> 1 ili 2 boda koje dodeljuje urednik
-RUSEVINE = 'data/izvori/rusevine.json'  # ID ruševine -> 0, -1 ili -2, prema tome šta je ostalo da se vidi
+UREDNICKI_IZBOR = 'data/izvori/urednicki-izbor.json'  # ID -> jedan od UREDNICKI_BODOVI, koji dodeljuje urednik
+RUSEVINE = 'data/izvori/rusevine.json'  # ID ruševine -> ključ iz BODOVI_RUSEVINE
 STARI_PREGLEDI = 'data/izvori/stari-pregledi.json'  # godina knjige -> ID-jevi spomenika koje prikazuje
 # članci na ovim jezicima često su prepisani jedan od drugog, pa ne govore da je spomenik poznat u svetu; „simple“ je opet engleski
 DOMACI_JEZICI = {'sh', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'simple'}
@@ -50,6 +107,7 @@ class Znaci(NamedTuple):
     izbor: dict = {}  # ID -> urednički bodovi
     pregledi: tuple = ()  # po jedan skup ID-jeva za svaku knjigu
     rusevine: dict = {}  # ID -> bodovi ruševine
+    tudje_strane: frozenset = frozenset()  # (ID, strana ili članak) koji pripada važnijem zapisu iste celine
 
 
 def procitaj_json(putanja, prazno):
@@ -81,9 +139,9 @@ def jezik_clanka(link):
     return urlparse(link).hostname.split('.')[0]
 
 
-def strani_jezici(s, jezici):
+def strani_jezici(linkovi, jezici):
     """Broj stranih jezika na kojima postoji članak; dok se ne prebroje, računa se bar jezik samog linka."""
-    return max((jezici.get(link, int(jezik_clanka(link) not in DOMACI_JEZICI)) for link in clanci(s)), default=0)
+    return max((jezici.get(link, int(jezik_clanka(link) not in DOMACI_JEZICI)) for link in linkovi), default=0)
 
 
 def adrese_autora(s):
@@ -92,22 +150,16 @@ def adrese_autora(s):
     return {ime.strip().replace(' ', '-') for ime in imena.split('&')}
 
 
-def strana_na_spomenik_database(s, izvor):
+def strane_na_spomenik_database(s, izvor):
     """Uz članak na Vikipediji strana je samo u izvoru. Njihov PDF katalog, blog i strane o autorima pominju i sporedne spomenike,
     pa se ne računaju."""
     strane = (re.fullmatch(r'/([\w-]+)/?', urlparse(link).path) for link in (str(s.get('wiki', '')), str(izvor))
               if _na_sajtu(link, 'spomenikdatabase.org'))
-    return any(strana and strana[1] not in adrese_autora(s) for strana in strane)
+    return {strana[1] for strana in strane if strana} - adrese_autora(s)
 
 
 def nema_sta_da_se_obidje(s):
     return s.get('stanje') == 'uklonjen' or s.get('stanje') == 'zatvoren' and not s.get('vrediSpolja')
-
-
-VREDNOST_VRSTE = {
-    'spomen-park': 2, 'spomenik': 2, 'muzej': 2, 'statua': 2, 'spomen-groblje': 2, 'biste': 1, 'bista': 1, 'spomen-kuca': 1,
-    'spomen-obelezje': 1, 'reljef': 1, 'freska': 1, 'spomen-cesma': 1, 'groblje': 0, 'spomen-ploca': 0,
-}
 
 
 def posvecen_dogadjaju(s, znaci):
@@ -115,16 +167,18 @@ def posvecen_dogadjaju(s, znaci):
     return s.get('id') in znaci.dogadjaji or isinstance(posveta, list) and not znaci.ratni_dogadjaji.isdisjoint(posveta)
 
 
-def bodovi_pregleda(i, znaci):
-    """Knjige su birale među istim spomenicima, pa zajedno ne vrede više od jednog boda."""
-    return {0: 0, 1: 0.5}.get(sum(i in pregled for pregled in znaci.pregledi), 1)
+def bodovi_jokica(i, znaci):
+    return max(BODOVI['vodic_1986'] * (i in znaci.vodic), BODOVI['autokarta_1986'] * (i in AUTOKARTA_1986))
 
 
 def znacaj(s, izvor, znaci):
-    i, jezika = s.get('id'), strani_jezici(s, znaci.jezici)
-    return (2 * strana_na_spomenik_database(s, izvor) + bool(clanci(s)) + (jezika >= 1) + (jezika >= 3)
-            + 2 * (i in znaci.vodic) + 3 * (i in AUTOKARTA_1986) + 3 * (i in POZNATI_U_SVETU) + posvecen_dogadjaju(s, znaci)
-            + znaci.izbor.get(i, 0) + bodovi_pregleda(i, znaci))
+    i = s.get('id')
+    sopstvene = lambda strane: [strana for strana in strane if (i, strana) not in znaci.tudje_strane]
+    clanci_spomenika = sopstvene(clanci(s))
+    return (BODOVI['spomenik_database'] * bool(sopstvene(strane_na_spomenik_database(s, izvor))) + BODOVI['vikipedija'] * bool(clanci_spomenika)
+            + BODOVI['strani_jezici'][min(strani_jezici(clanci_spomenika, znaci.jezici), 3)] + bodovi_jokica(i, znaci) + BODOVI['poznat_u_svetu'] * (i in POZNATI_U_SVETU)
+            + BODOVI['posveta_dogadjaju'] * posvecen_dogadjaju(s, znaci) + znaci.izbor.get(i, 0)
+            + BODOVI['stari_pregledi'][sum(i in pregled for pregled in znaci.pregledi)])
 
 
 def vrednost_mesta(s, izvor, znaci):
@@ -136,27 +190,40 @@ def tacno_locirano(s):
 
 
 def bodovi_polozaja(s):
-    """Samo za redosled među jednako ocenjenima; u oceni tačno mesto nosi jedan bod."""
+    """Samo za redosled među jednako ocenjenima."""
     return 2 if tacno_locirano(s) else int(bool(s.get('polozaj')))
 
 
 def lakoca_posete(s):
-    return tacno_locirano(s) + bool(s.get('slika')) - bool(s.get('priblizno'))
+    if s.get('nepristupacan'): return BODOVI['nepristupacan']
+    return (BODOVI['tacna_lokacija'] * tacno_locirano(s) + BODOVI['priblizna_lokacija'] * bool(s.get('priblizno'))
+            + BODOVI['fotografija'] * bool(s.get('slika')))
 
 
 def bodovi_rusevine(s, znaci):
-    """Ruševina za koju ne znamo šta je ostalo gubi jedan bod."""
-    return znaci.rusevine.get(s.get('id'), -1) if s.get('stanje') == 'rusevine' else 0
+    return znaci.rusevine.get(s.get('id'), NEPREGLEDANA_RUSEVINA) if s.get('stanje') == 'rusevine' else 0
 
 
 def oceni(s, izvor='', znaci=Znaci()):
     """Pri istoj oceni redom odlučuju položaj, opstanak koji nije sporan, upisan autor, vrednost mesta i opis."""
     vrednost = vrednost_mesta(s, izvor, znaci)
-    # Vrednost (do 19) i opis zauzimaju najviše 39, a sve zajedno 743; vaznost.js računa na to da je manje od 1000, koliko tamo vredi pola boda.
+    # Vrednost (do 17) i opis zauzimaju najviše 35, a sve zajedno 739; vaznost.js računa na to da je manje od 1000, koliko tamo vredi pola boda.
     prednost = (256 * bodovi_polozaja(s) + 128 * (s.get('stanje') != 'nepoznato') + 64 * bool(s.get('autor'))
                 + int(2 * vrednost) + bool(s.get('opis')))
     return {'ocena': 0 if nema_sta_da_se_obidje(s) else max(0, vrednost + lakoca_posete(s) + bodovi_rusevine(s, znaci)),
             'prednost': prednost}
+
+
+def dodeli_strane(zapisi, izvori, znaci):
+    """Strana na sajtu Spomenik Database ili članak često opisuju celo mesto, pa ih u celini računa samo najvažniji zapis.
+    Zasebni spomenici sa iste strane je zadržavaju."""
+    grupe = defaultdict(list)
+    for s in zapisi:
+        izvor = izvori.get(s['id'], '')
+        if strane := {*strane_na_spomenik_database(s, izvor), *clanci(s)}:
+            vaznost = (*oceni(s, izvor, znaci).values(), s['id'])
+            for strana in strane: grupe[s.get('celina', s['id']), strana].append(vaznost)
+    return znaci._replace(tudje_strane=frozenset((i, strana) for (_, strana), grupa in grupe.items() for *_, i in grupa if i != max(grupa)[-1]))
 
 
 def cuven(s):
@@ -166,8 +233,10 @@ def cuven(s):
 
 def preracunaj():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored ovog fajla, a uvozi ga
+    import tabela_bodova
     from zapis import sacuvaj_bazu, sacuvaj_bez_lokacije, ucitaj_bazu, ucitaj_bez_lokacije, zakljucani_podaci
     with zakljucani_podaci():
+        tabela_bodova.upisi()
         sacuvaj_bazu(ucitaj_bazu())
         sacuvaj_bez_lokacije(ucitaj_bez_lokacije())
 

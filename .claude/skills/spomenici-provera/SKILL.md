@@ -22,9 +22,9 @@ Za činjeničnu proveru podataka prvi izbor su **zvanični registri i stručne e
 python -I alati/integritet.py
 ```
 
-Spomenici na mapi su u dva fajla: `data/spomenici-istaknuti.json` (tačno locirani, vidljivi na početnom zumu 7; aplikacija ih crta odmah) i `data/spomenici-ostali.json`. Čitaj i upisuj ih samo preko `ucitaj_bazu` i `sacuvaj_bazu` iz `alati/zapis.py` (u Node-u `ucitajBazu` iz `alati/baza.mjs`), koje same raspoređuju zapise; integritet prijavljuje zapis u pogrešnom fajlu.
+Spomenici na mapi su u dva fajla: `data/spomenici-istaknuti.json` (tačno locirani, vidljivi na početnom zumu; aplikacija ih crta odmah) i `data/spomenici-ostali.json`. Čitaj i upisuj ih samo preko `ucitaj_bazu` i `sacuvaj_bazu` iz `alati/zapis.py` (u Node-u `ucitajBazu` iz `alati/baza.mjs`), koje same raspoređuju zapise; integritet prijavljuje zapis u pogrešnom fajlu.
 
-Prolazi kad vrati izlazni status 0; stvarne greške i novi parovi na manje od 30 m vraćaju status 1. Uz skraćen ili filtriran ispis uvek proveri i izlazni status: filter po „manje od“ sakrije i red „novi parovi manje od 30 m“. Poznati parovi (park i spomenik u njemu, grobnica i ploča na Senjaku) ostaju u ispisu, ali ne obaraju proveru: izuzeci su navedeni po tačnim ID-jevima u `POZNATI_BLISKI_PAROVI`, ne samo po ukupnom broju. Ako provera prijavi grešku, utvrdi da li je nastala tvojom izmenom; nemoj je automatski proglasiti poznatim izuzetkom.
+Prolazi kad vrati izlazni status 0; stvarne greške i novi parovi na istom mestu vraćaju status 1. Uz skraćen ili filtriran ispis uvek proveri i izlazni status: filter po „manje od“ sakrije i red „novi parovi“. Poznati parovi (park i spomenik u njemu, grobnica i ploča na Senjaku) ostaju u ispisu, ali ne obaraju proveru: izuzeci su navedeni po tačnim ID-jevima u `POZNATI_BLISKI_PAROVI`, ne samo po ukupnom broju. Ako provera prijavi grešku, utvrdi da li je nastala tvojom izmenom; nemoj je automatski proglasiti poznatim izuzetkom.
 
 Nov ili izmenjen naziv, natpis, mesto, autor, posveta, tura ili opis čuvenog spomenika traži i ruski prevod, inače pada `testovi/integracija/ruski.test.mjs`; postupak je u [ruski.md](../spomenici-nazivi/references/ruski.md#dopuna).
 
@@ -34,7 +34,7 @@ Posle upisa `git diff --stat` treba da pokaže samo redove koje si menjao; hilja
 
 ### Obrada novih slika
 
-Pre uklanjanja metapodataka zabeleži izvor, autora, licencu i datum dokaza. Sliku pravilno orijentiši i iseci pre umanjivanja na 400 px i WebP; zatim iz korena repozitorijuma pokreni:
+Pre uklanjanja metapodataka zabeleži izvor, autora, licencu i datum dokaza. Sliku pravilno orijentiši i iseci pre [umanjivanja](../spomenici-zetva/references/standard.md#pravila-zapisa) i WebP-a; zatim iz korena repozitorijuma pokreni:
 
 ```powershell
 python -I alati/bez_metapodataka.py --upisi
@@ -121,7 +121,7 @@ Emulacija ne zamenjuje pravi telefon: za izmene izgleda reci korisniku da ih pro
 bash -c 'python -m http.server 8765 >/dev/null 2>&1 & s=$!; sleep 2; node alati/merenje.mjs; kill $s'
 ```
 
-Ciljevi (procesor usporen 6 puta, ekran 390 px):
+Ciljevi, uz ekran telefona i usporen procesor koje podešava `merenje.mjs`:
 
 | Merilo | Cilj |
 |---|---|

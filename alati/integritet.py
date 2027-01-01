@@ -2,7 +2,7 @@ import itertools, json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 from celine import ISHODI, reseni
 from red import BELESKE, EVIDENCIJA_IZVORA, ISHODI_CELINA, PO_MESTU, STATUSI
-from bodovanje import PRAG_CUVENIH, oceni, ucitaj_znake
+from bodovanje import PRAG_CUVENIH, dodeli_strane, oceni, ucitaj_znake
 from zapis import REDOSLED, ISTAKNUTI, OSTALI, IZVORI, IZVORI_STANJA, godina_starog_stanja, PROVERE_SPOMENIKA, POLJA_PROVERE, ucitaj_arhivu, ucitaj_mapu, vidljivi_na_pocetku
 from znanje import ZNANJE, neispravno, ucitaj
 from neprikazane import neispravne
@@ -23,12 +23,7 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('jursce-spomenik-na-pokopaliscu', 'jursce-grob-neznanega-partizana'),  # isto groblje
     ('hostages-museum-park', 'begunje-vklenjeni-zapornik'),  # statua stoji u parku ispred ulaza
     ('ruca', 'ruca-bista-ivana-mladena'),  # bista stoji ispred spomenika
-    ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-zdravka-celara'),
-    ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-radivoja-rodica'),
-    ('bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
-    ('bosanski-petrovac-bista-zdravka-celara', 'bosanski-petrovac-bista-radivoja-rodica'),
-    ('bosanski-petrovac-bista-zdravka-celara', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
-    ('bosanski-petrovac-bista-radivoja-rodica', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'),
+    ('korcula-napad-skojevaca-na-tvrdjavu', 'korcula-petru-tasovcu-i-matu-duhovicu'),  # dve ploče na istoj tvrđavi
     ('podovi-spomen-kosturnica', 'podovi-spomenik-palim-borcima'),
     ('kolut', 'kolut-bista-marka-oreskovica'),
     ('jurici-spomenik-nob', 'rusnjak-spomen-dom'),
@@ -230,6 +225,11 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # spomenik ispred doma zdravlja, odluke.json#lokacije-vaznijih-van-mape-2027-01-01
+    ('garesnica-palim-borcima-i-zrtvama-fasistickog', 'garesnica-spomen-dom-zdravlja-sa-freskama'),
+    # spomenik kod doma i ploče na domu; dva obeležja u istoj uvali, ista odluka
+    ('kras-palim-borcima-i-zrtvama-fasistickog-terora', 'kras-osnivanje-narodnooslobodilackog-odbora'),
+    ('punat-partizanskoj-vezi-s-dalmacijom', 'punat-uspostavljanju-partizanske-veze'),
     # statua iz 2013. i postolje starijeg spomenika, odluke.json#otvorena-pitanja-facebook-doboj-skoplje-2026-12-30
     ('skopje-karpos-spomenik-kuzman-josifovski', 'skopje-kozle-mestoto-na-zaginuvanje-na-kuzman'),
     # groblje u Viškovu (odluke.json#fb-partizanski-spomenici-nastavak-2026-12-30)
@@ -479,6 +479,8 @@ CELINE_NA_ISTOM_MESTU = [
     ['kostunici-ratku-mitrovicu', 'kostunici-odlazak-mestana-u-borbu-1941-godine'],
     # Karta uz spomenik i ploče na istoj zgradi, odluke.json#pregled-po-planu-8-knoki-2026-12-31.
     ['tavankut', 'tavankut-karta-partizanskih-baza'],
+    # šest različitih predmeta ispred zgrade opštine
+    ['bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-reljefi-iz-nob', 'bosanski-petrovac-spomen-obiljezje-narodnim-herojima', 'bosanski-petrovac-bista-zdravka-celara', 'bosanski-petrovac-bista-radivoja-rodica', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'],
     ['bosanski-petrovac-spomen-ploca-prvom-kongresu-sani', 'bosanski-petrovac-spomen-ploce-u-domu-kulture'],
     ['bijeljina-spomen-ploca-konferenciji-skoj-a-u-martu', 'bijeljina-spomen-ploca-sastanku-odrzanom-u-januaru'],
     # Spomenik i ploča na istom mestu, odluke.json#pregled-po-planu-14-commons-2026-12-31.
@@ -615,6 +617,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('krusevac-spomenik-palim-borcima', 'krusevac-bista-nade-markovic'),
     # Biste na istom travnjaku pored pošte, nekoliko metara od spomenika, odluke.json#dopuna-kolubarski-okrug-2026-12-31
     ('pecka-spomenik-zrtvama-fasistickog-terora', 'pecka-bista-dragutina-andrica', 'pecka-bista-koste-andrica'),
+    # Ljubić kod Prnjavora: ne zna se da li je drugo obeležje, otvoren slučaj u slucajevi.json
+    ('ljubic-spomenik-14-srednjobosanske-brigade', 'ljubic-prvoj-prnjavorskoj-partizanskoj-ceti'),
 ]
 POZNATI_BLISKI_PAROVI |= {frozenset(par) for celina in CELINE_NA_ISTOM_MESTU for par in itertools.combinations(celina, 2)}
 # spomenik ili bista koji stoje uz niz bista, a nisu deo te celine
@@ -640,7 +644,7 @@ NAJDUZI_NAZIV = 55  # dva reda u prozoru na telefonu
 
 
 def predug_opis(p):
-    return isinstance(p, dict) and any(len(re.sub(r'\[([^\]]+)\]\(Q\d+\)', r'\1', str(t))) > NAJDUZI_OPIS for t in p.values())
+    return isinstance(p, dict) and any(len(re.sub(r'\[([^\]]+)\]\([\w-]+\)', r'\1', str(t))) > NAJDUZI_OPIS for t in p.values())
 
 
 # Izloženo oružje, sačuvani objekti i murali nisu nikome posvećeni, pa opis kaže šta su; link i zvanje važe i za njih.
@@ -663,12 +667,12 @@ def losa_posveta_u_opisu(s, posvete):
     lose, q_posvete = [], s['posveta']
     for jezik, (pocetak, zvanje) in POCETAK_OPISA.items():
         opis = s['opis'][jezik]
-        tekst = re.sub(r'\[([^\]]+)\]\(Q\d+\)', r'\1', opis)
+        tekst = re.sub(r'\[([^\]]+)\]\([\w-]+\)', r'\1', opis)
         povezane = [q for q in q_posvete if f']({q})' in opis]
         if s['vrsta'] not in ('spomen-kuca', 'muzej') and s['id'] not in NIJE_POSVECENO and not tekst.startswith(pocetak): lose.append(f'{jezik}: ne počinje sa „{pocetak.strip()}“')
         if len(povezane) < (len(q_posvete) if len(q_posvete) <= NAJVISE_LINKOVA else 1): lose.append(f'{jezik}: posveta nije link')
         if any(posvete[q].get('heroj') for q in q_posvete) and zvanje not in tekst: lose.append(f'{jezik}: nema zvanja narodnog heroja')
-    if re.fullmatch(r'Posvećeno (narodnom heroju )?\[[^\]]+\]\(Q\d+\)\.', s['opis']['sh']): lose.append('samo ponavlja posvetu: obriši opis')
+    if re.fullmatch(r'Posvećeno (narodnom heroju )?\[[^\]]+\]\([\w-]+\)\.', s['opis']['sh']): lose.append('samo ponavlja posvetu: obriši opis')
     return lose
 
 
@@ -749,7 +753,7 @@ for s in d:
     if 'opis' in s and not (prevod_u_redu(s['opis']) and 'en' in s['opis']): greske['opis nije {sh, en}'].append((i, s['opis']))
     elif 'opis' in s and isinstance(s.get('posveta'), str): greske['opis i tekstualna posveta (spoji posvetu u opis)'].append(i)
     elif 'opis' in s:
-        veze = [set(re.findall(r'\]\((Q\d+)\)', s['opis'][j])) for j in ('sh', 'en')]
+        veze = [set(re.findall(r'\]\(([\w-]+)\)', s['opis'][j])) for j in ('sh', 'en')]
         if veze[0] != veze[1] or not veze[0] <= set(s.get('posveta') or []): greske['opis: link van posvete ili razlicit po jeziku'].append((i, veze))
         if s.get('posveta') and all(q in posvete for q in s['posveta']) and (lose := losa_posveta_u_opisu(s, posvete)): greske['opis ne kaze kome je posveceno'].append((i, lose))
     n = s['naziv'] if isinstance(s.get('naziv'), str) else ''
@@ -876,7 +880,10 @@ znaci = ucitaj_znake()
 greske['događaj bez članka: nema spomenika'] += sorted(znaci.dogadjaji - svi_ids)
 for s in d + bez:
     if 'vrediSpolja' in s and (s['vrediSpolja'] is not True or s.get('stanje') != 'zatvoren'): greske['vrediSpolja ide samo uz stanje zatvoren'].append(s.get('id'))
-    if not oceni(s, izvori.get(s.get('id'), ''), znaci).items() <= s.items(): greske['ocena se ne slaze sa bodovanjem (python -I alati/bodovanje.py)'].append(s.get('id'))
+    if s.get('nepristupacan', True) is not True: greske['nepristupacan može biti samo true'].append(s.get('id'))
+for spisak in ([s for s in zapisi if s.get('id')] for zapisi in (d, bez)):  # zapis bez ID-a prijavljuje zasebna provera
+    znaci_spiska = dodeli_strane(spisak, izvori, znaci)
+    greske['ocena se ne slaze sa bodovanjem (python -I alati/bodovanje.py)'] += [s['id'] for s in spisak if not oceni(s, izvori.get(s['id'], ''), znaci_spiska).items() <= s.items()]
 for s in d:
     if s.get('stanjeGodina') != godina_starog_stanja(s, izvori_stanja): greske['stanjeGodina se ne slaze sa izvorom stanja (sacuvaj_bazu)'].append(s['id'])
 for i, izvor_stanja in izvori_stanja.items():

@@ -228,6 +228,10 @@
     },
     "veze": [
       [
+        "komandant",
+        "Q2812182"
+      ],
+      [
         "borac",
         "Q2190675"
       ],
@@ -822,6 +826,40 @@
       ]
     ]
   },
+  "Q141346": {
+    "vrsta": "jedinica",
+    "opis": "NOVJ formirana je naredbom Vrhovnog komandanta NOV i POJ Josipa Broza Tita 1. juna 1943. godine u okolini Prnjavora od Pete krajiške brigade, Dvanaeste …",
+    "od": "1944",
+    "clanci": {
+      "sh": "11. krajiška divizija",
+      "sr": "11. крајишка дивизија НОВЈ",
+      "bs": "11. krajiška divizija Narodnooslobodilačke vojske Jugoslavije",
+      "sl": "11. (krajinska) divizija (NOVJ)",
+      "en": "11th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q328357"
+      ],
+      [
+        "učesnik",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q9161"
+      ],
+      [
+        "pominje",
+        "Q141349"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q141349": {
     "vrsta": "čovek",
     "opis": "bosanskohercegovački i jugoslovenski partizanski komandant, kasnije proglašen za narodnog heroja Jugoslavije",
@@ -849,7 +887,6 @@
     ]
   },
   "Q142122": {
-    "naziv": "3. krajiška proleterska udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "3. krajiška proleterska udarna brigada",
@@ -858,7 +895,6 @@
     }
   },
   "Q142127": {
-    "naziv": "6. krajiška udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "6. krajiška udarna brigada",
@@ -886,6 +922,26 @@
       [
         "pominje",
         "Q1858769"
+      ]
+    ]
+  },
+  "Q143271": {
+    "vrsta": "jedinica",
+    "opis": "divizija Narodnooslobodilačke vojske Jugoslavije formirana 21. jun 1944. kod sela Jošanice, u Pustoj reci naredbom Glavnog štaba NOV i PO Srbije kao Četvrta …",
+    "od": "1944-06-21",
+    "clanci": {
+      "sr": "25. српска дивизија НОВЈ",
+      "sl": "25. (srbska) divizija (NOVJ)",
+      "en": "25th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q4205867"
       ]
     ]
   },
@@ -1408,7 +1464,13 @@
     "clanci": {
       "sh": "Simo Šolaja",
       "sr": "Симо Шолаја"
-    }
+    },
+    "veze": [
+      [
+        "komandant",
+        "Q61133821"
+      ]
+    ]
   },
   "Q245714": {
     "vrsta": "čovek",
@@ -1435,6 +1497,21 @@
         "Q641691"
       ]
     ]
+  },
+  "Q251395": {
+    "vrsta": "jedinica",
+    "opis": "skraćeno ime za Crvenu armiju radnika i seljaka, oružanu snagu koju su stvorili boljševici tokom Ruskog građanskog rata 1918. Ova organizacija je postala …",
+    "od": "1918-02-23",
+    "do": "1946-02-25",
+    "clanci": {
+      "sh": "Crvena armija",
+      "sr": "Црвена армија",
+      "hr": "Crvena armija",
+      "bs": "Crvena armija",
+      "sl": "Rdeča armada",
+      "mk": "Црвена армија",
+      "en": "Red Army"
+    }
   },
   "Q256030": {
     "vrsta": "čovek",
@@ -1708,6 +1785,21 @@
       ]
     ]
   },
+  "Q311622": {
+    "vrsta": "jedinica",
+    "opis": "formirana 10. oktobra 1943. godine u okolini Tuzle od Drugog majevičkog partizanskog odreda kao Druga majevička narodnooslobodilačka udarna brigada",
+    "clanci": {
+      "sh": "17. majevička udarna brigada",
+      "sr": "Седамнаеста мајевичка ударна бригада",
+      "sl": "17. majeviška brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q16761149"
+      ]
+    ]
+  },
   "Q317399": {
     "vrsta": "čovek",
     "opis": "učesnik Španskog građanskog rata i Narodnooslobodilačke borbe, visoki funkcioner SFRJ i narodni heroj Jugoslavije",
@@ -1825,7 +1917,6 @@
     ]
   },
   "Q334193": {
-    "naziv": "2. krajiška udarna brigada",
     "vrsta": "jedinica",
     "od": "1942-08-02",
     "clanci": {
@@ -3647,7 +3738,6 @@
     ]
   },
   "Q853591": {
-    "naziv": "2. udarni korpus",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "2. udarni korpus",
@@ -3662,6 +3752,34 @@
       [
         "učesnik",
         "Q11050010"
+      ]
+    ]
+  },
+  "Q853695": {
+    "vrsta": "jedinica",
+    "opis": "NOVJ je formirana 9. novembra 1942. godine u Glamočkom polju, naredbom Vrhovnog štaba",
+    "clanci": {
+      "sh": "4. krajiška divizija",
+      "sr": "4. крајишка дивизија НОВЈ",
+      "sl": "4. (krajinska) divizija (NOVJ)",
+      "en": "4th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q931125"
+      ],
+      [
+        "učesnik",
+        "Q1563731"
+      ],
+      [
+        "pominje",
+        "Q141349"
+      ],
+      [
+        "pominje",
+        "Q155198"
       ]
     ]
   },
@@ -3868,6 +3986,60 @@
       "en": "Emin Duraku"
     }
   },
+  "Q863032": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe, društveno-politički radnik SFRJ i SR Crne Gore, kontra-admiral JNA u rezervi i junak socijalističkog rada",
+    "od": "1927-06-10",
+    "do": "2000-09-29",
+    "clanci": {
+      "sr": "Видоје Жарковић",
+      "hr": "Vidoje Žarković",
+      "sl": "Vidoje Žarković",
+      "en": "Vidoje Žarković"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q12761191"
+      ],
+      [
+        "član",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q2625533"
+      ],
+      [
+        "pominje",
+        "Q6591444"
+      ]
+    ]
+  },
+  "Q891822": {
+    "vrsta": "čovek",
+    "opis": "makedonski i bugarski komunista i antifašista",
+    "do": "1944-09-04",
+    "clanci": {
+      "sr": "Методије Шаторов",
+      "mk": "Методија Шаторов-Шарло",
+      "en": "Metodi Shatorov"
+    },
+    "veze": [
+      [
+        "član",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q470687"
+      ]
+    ]
+  },
   "Q931125": {
     "vrsta": "događaj",
     "opis": "poznata i kao Desant na Drvar, bila je njemačka vojna operacija preduzeta tokom maja i juna 1944. sa ciljem da se zarobi Josip Broz Tito i ukloni vođstvo …",
@@ -4019,15 +4191,33 @@
     ]
   },
   "Q979994": {
-    "naziv": "1. vojvođanska udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "1. vojvođanska udarna brigada",
       "sr": "Прва војвођанска пролетерска ударна бригада"
     }
   },
+  "Q980008": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 10. juna 1944. godine na području Jablanice u Pustoj reci",
+    "clanci": {
+      "sh": "24. srpska divizija",
+      "sr": "24. српска дивизија НОВЈ",
+      "sl": "24. (srbska) divizija (NOVJ)",
+      "en": "24th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q4235127"
+      ]
+    ]
+  },
   "Q980022": {
-    "naziv": "19. sjevernodalmatinska divizija",
     "vrsta": "jedinica",
     "od": "1943-10-08",
     "clanci": {
@@ -4075,6 +4265,56 @@
       ]
     ]
   },
+  "Q981375": {
+    "vrsta": "jedinica",
+    "opis": "formirana je naređenjem Vrhovnog štaba NOV i POJ od 16. novembra 1943. godine na predlog štaba Drugog udarnog korpusa",
+    "od": "1943-11-16",
+    "clanci": {
+      "sh": "29. hercegovačka divizija",
+      "sr": "29. херцеговачка дивизија НОВЈ",
+      "sl": "29. (hercegovska) divizija (NOVJ)",
+      "en": "29th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1264066"
+      ],
+      [
+        "pominje",
+        "Q1564131"
+      ],
+      [
+        "pominje",
+        "Q1564185"
+      ]
+    ]
+  },
+  "Q981511": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 7. septembra 1944. godine u selu Lisiče kod Velesa",
+    "od": "1944-09-07",
+    "clanci": {
+      "sh": "42. makedonska divizija",
+      "sr": "42. македонска дивизија НОВЈ",
+      "sl": "42. (makedonska) divizija (NOVJ)",
+      "mk": "Четириесет и втора дивизија на НОВЈ"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ]
+    ]
+  },
   "Q984291": {
     "naziv": "Sergej Kraigher",
     "vrsta": "čovek",
@@ -4115,6 +4355,33 @@
       [
         "član",
         "Q1268048"
+      ]
+    ]
+  },
+  "Q1007840": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 20. novembra 1943. u selu Buci kod Kruševca",
+    "clanci": {
+      "sh": "4. srpska brigada",
+      "sr": "4. српска бригада НОВЈ",
+      "sl": "4. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q16087089"
+      ],
+      [
+        "pominje",
+        "Q130271936"
       ]
     ]
   },
@@ -7906,7 +8173,6 @@
     ]
   },
   "Q1587823": {
-    "naziv": "Peta makedonska udarna brigada",
     "vrsta": "jedinica",
     "od": "1944-08-02",
     "do": "1944-12-25",
@@ -7917,7 +8183,6 @@
     }
   },
   "Q1587833": {
-    "naziv": "3. makedonska udarna brigada",
     "vrsta": "jedinica",
     "od": "1944-02-26",
     "do": "1945-05",
@@ -7937,6 +8202,41 @@
       "hr": "Logor Gornja Rijeka",
       "en": "Gornja Rijeka concentration camp"
     }
+  },
+  "Q1708357": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 22. avgusta 1944. godine u selu Pevkotonu na planini Kožuf",
+    "clanci": {
+      "sr": "Седма македонска ударна бригада",
+      "sl": "7. makedonska brigada (NOVJ)",
+      "mk": "Седма македонска ударна бригада"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q2340474"
+      ],
+      [
+        "pominje",
+        "Q2984534"
+      ],
+      [
+        "pominje",
+        "Q3397532"
+      ],
+      [
+        "pominje",
+        "Q3402609"
+      ],
+      [
+        "pominje",
+        "Q4503251"
+      ]
+    ]
   },
   "Q1748394": {
     "naziv": "Vlado Dapčević",
@@ -8424,7 +8724,6 @@
     ]
   },
   "Q2193775": {
-    "naziv": "2. proleterska (srpska) udarna brigada",
     "vrsta": "jedinica",
     "od": "1942-03-01",
     "clanci": {
@@ -8464,7 +8763,6 @@
     ]
   },
   "Q2224302": {
-    "naziv": "3. vojvođanska udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "3. vojvođanska udarna brigada",
@@ -8744,6 +9042,43 @@
       ]
     ]
   },
+  "Q2345970": {
+    "vrsta": "jedinica",
+    "opis": "formirana 22. septembra 1942. godine u selu Paležu, na Kozari",
+    "od": "1943",
+    "clanci": {
+      "sh": "5. krajiška (kozaračka) udarna brigada",
+      "sr": "Пета крајишка козарска ударна бригада",
+      "sl": "5. krajiška brigada (NOVJ)",
+      "en": "5th Krajina (Kozara) Assault Brigade"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q141349"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q1263753"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q9284247"
+      ]
+    ]
+  },
   "Q2347039": {
     "vrsta": "jedinica",
     "opis": "NOVJ formirana je 22. novembra 1942. godine naredbom Vrhovnog štaba NOV i POJ od Prve, Druge i Treće ličke brigade",
@@ -8819,7 +9154,6 @@
     ]
   },
   "Q2348391": {
-    "naziv": "12. slavonska divizija",
     "vrsta": "jedinica",
     "od": "1942-12-30",
     "clanci": {
@@ -9074,6 +9408,34 @@
       "en": "Otokar Keršovani"
     }
   },
+  "Q2558221": {
+    "vrsta": "događaj",
+    "clanci": {
+      "sh": "Borbe za Trebinje (1944.)",
+      "sr": "Борбе за Требиње 1944."
+    }
+  },
+  "Q2559312": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 1. januara 1945. godine od jedinica Glavnog štaba NOV i PO Vojvodine i Dvanaestog vojvođanskog korpusa, koji su sačinjavali: Šesnaesta, 36. i 51. …",
+    "clanci": {
+      "sh": "3. armija (Narodnooslobodilačka vojska Jugoslavije)",
+      "sr": "Трећа армија ЈА",
+      "sl": "3. armada (NOVJ)",
+      "mk": "Трета југословенска армија",
+      "en": "3rd Army (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1267290"
+      ]
+    ]
+  },
   "Q2614258": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -9284,7 +9646,6 @@
     ]
   },
   "Q2781964": {
-    "naziv": "8. kordunaška divizija",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "8. kordunaška divizija",
@@ -9360,6 +9721,38 @@
       [
         "pominje",
         "Q5448463"
+      ]
+    ]
+  },
+  "Q2812182": {
+    "vrsta": "jedinica",
+    "opis": "NOVJ je formirana 2. jula 1943. godine u istočnoj Bosni od Prve, Druge i Treće vojvođanske udarne brigade",
+    "clanci": {
+      "sh": "16. vojvođanska divizija",
+      "sr": "16. војвођанска дивизија НОВЈ",
+      "sl": "16. (vojvodinska) divizija (NOVJ)",
+      "en": "16th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q2338734"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q11050010"
       ]
     ]
   },
@@ -10619,6 +11012,24 @@
       ]
     ]
   },
+  "Q3445582": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 13. veljače 1943. godine u Imotskom naredbom Vrhovnog komandanta NOV i POJ Josipa Broza Tita",
+    "od": "1943-02-13",
+    "clanci": {
+      "sh": "9. dalmatinska divizija",
+      "sr": "9. далматинска дивизија НОВЈ",
+      "hr": "IX. dalmatinska divizija NOVJ-a",
+      "sl": "9. (dalmacijska) divizija (NOVJ)",
+      "en": "9th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q9161"
+      ]
+    ]
+  },
   "Q3446055": {
     "naziv": "Đuro Dulić",
     "vrsta": "čovek",
@@ -10666,7 +11077,6 @@
     ]
   },
   "Q3446362": {
-    "naziv": "3. dalmatinska udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "3. dalmatinska udarna brigada",
@@ -10840,6 +11250,24 @@
       ]
     ]
   },
+  "Q3447956": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 8. listopada 1943. godine",
+    "od": "1943-10-08",
+    "clanci": {
+      "sh": "26. dalmatinska divizija",
+      "sr": "26. далматинска дивизија НОВЈ",
+      "hr": "XXVI. dalmatinska divizija NOVJ-a",
+      "sl": "26. (južnodalmatinska) divizija (NOVJ)",
+      "en": "26th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q3447981": {
     "naziv": "4. hrvatski korpus",
     "vrsta": "jedinica",
@@ -10939,6 +11367,24 @@
       [
         "brat ili sestra",
         "Q3928892"
+      ]
+    ]
+  },
+  "Q3501165": {
+    "vrsta": "događaj",
+    "opis": "poslednja bitka Drugog svetskog rata u Evropi",
+    "od": "1945-04-19",
+    "do": "1945-05-25",
+    "clanci": {
+      "sh": "Bitka za Odžak",
+      "sr": "Битка за Оџак",
+      "hr": "Bitka za Odžak",
+      "en": "Battle of Odžak"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
       ]
     ]
   },
@@ -11106,6 +11552,21 @@
         "član",
         "Q641691"
       ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q3506292": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe",
+    "od": "1917",
+    "do": "1942-08",
+    "clanci": {
+      "sr": "Светислав Голубовић Митраљета"
+    },
+    "veze": [
       [
         "pominje",
         "Q155198"
@@ -11426,6 +11887,68 @@
       ]
     ]
   },
+  "Q3655613": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 17. septembra 1944. u selu Vojnici kod Velesa od oko 450 dobrovoljaca iz Skoplja i okoline",
+    "clanci": {
+      "sr": "Дванаеста македонска ударна бригада",
+      "sl": "12. makedonska brigada (NOVJ)",
+      "mk": "Дванаесетта македонска ударна бригада"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q981511"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q12293903"
+      ],
+      [
+        "pominje",
+        "Q12296808"
+      ]
+    ]
+  },
+  "Q3655618": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 17. septembra 1944. u selu Mitrašinci kod Berova od ljudstva iz kočansko-carevoselskog, štipsko-radoviškog i berovskog kraja",
+    "clanci": {
+      "sr": "Четрнаеста македонска ударна бригада",
+      "sl": "14. makedonska brigada (NOVJ)",
+      "mk": "Четиринаесетта македонска ударна бригада"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q981511"
+      ],
+      [
+        "pominje",
+        "Q1007943"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q6593255"
+      ]
+    ]
+  },
   "Q3655629": {
     "naziv": "Angel Mojsovski",
     "vrsta": "čovek",
@@ -11457,6 +11980,21 @@
     "veze": [
       [
         "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q3712146": {
+    "vrsta": "jedinica",
+    "opis": "divizija NOVJ sastavljena od bivših italijanskih vojnika, koji su prešli na stranu jugoslovenskih partizana poslije kapitulacije Italije",
+    "clanci": {
+      "sh": "Divizija Garibaldi",
+      "sr": "Дивизија Гарибалди",
+      "sl": "Divizija »Garibaldi« NOVJ"
+    },
+    "veze": [
+      [
+        "deo",
         "Q155198"
       ]
     ]
@@ -11542,6 +12080,76 @@
       ]
     ]
   },
+  "Q4028100": {
+    "vrsta": "jedinica",
+    "opis": "NOVJ formirana je od Prve proleterske brigade, Treće proleterske brigade i Treće krajiške brigade 1. novembra 1942. godine u Bosanskom Petrovcu",
+    "od": "1945-05-20",
+    "clanci": {
+      "sh": "1. proleterska divizija",
+      "sr": "1. пролетерска дивизија НОВЈ",
+      "hr": "Prva proleterska divizija NOVJ-a",
+      "sl": "1. proletarska divizija (NOVJ)",
+      "en": "1st Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q328357"
+      ],
+      [
+        "učesnik",
+        "Q1259096"
+      ],
+      [
+        "učesnik",
+        "Q1419973"
+      ],
+      [
+        "deo",
+        "Q4028014"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1277476"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q127872674"
+      ]
+    ]
+  },
+  "Q4028158": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 13. februara 1943. godine naredbom Vrhovnog štaba NOV i POJ",
+    "clanci": {
+      "sh": "10. krajiška divizija",
+      "sr": "10. крајишка дивизија НОВЈ",
+      "sl": "10. (krajinska) divizija (NOVJ)",
+      "en": "10th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q12958661"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1259096"
+      ]
+    ]
+  },
   "Q4030739": {
     "vrsta": "jedinica",
     "opis": "formirana je sredinom rujna 1942. godine u Mogoriću, kao Deveta brigada Hrvatske, od bataljuna „Velebit”, „Bićo Kesić”, „Mirko Štulić” i „Krbava”, sa oko 900 …",
@@ -11594,7 +12202,6 @@
     ]
   },
   "Q4030748": {
-    "naziv": "3. srpska udarna brigada",
     "vrsta": "jedinica",
     "od": "1942-02-10",
     "clanci": {
@@ -11603,7 +12210,6 @@
     }
   },
   "Q4030758": {
-    "naziv": "3. udarna divizija",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "3. udarna divizija",
@@ -11631,7 +12237,6 @@
     ]
   },
   "Q4031648": {
-    "naziv": "5. krajiška divizija",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "5. krajiška divizija",
@@ -12071,7 +12676,6 @@
     ]
   },
   "Q4128269": {
-    "naziv": "Đuro Vujović",
     "vrsta": "čovek",
     "opis": "učesnik Španskog građanskog rata i Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1901",
@@ -12598,6 +13202,22 @@
     "clanci": {
       "sr": "Радослав Ковачевић"
     }
+  },
+  "Q4235127": {
+    "vrsta": "događaj",
+    "opis": "obuhvata završne borbe NOVJ i Saveznika za oslobođenje Kosova i Metohije od nemačko-balističkih snaga, koje su trajale od 15. oktobra do 22. novembra 1944. …",
+    "od": "1944-11-22",
+    "clanci": {
+      "sh": "Kosovska operacija",
+      "sr": "Косовска операција 1944.",
+      "en": "Kosovo Operation (1944)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q4242665": {
     "vrsta": "čovek",
@@ -13222,6 +13842,33 @@
       "en": "Antun Blažić"
     }
   },
+  "Q4801196": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 22. maja 1944. godine",
+    "clanci": {
+      "sr": "22. српска дивизија НОВЈ",
+      "sl": "22. (srbska) divizija (NOVJ)",
+      "en": "22nd Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q3594454"
+      ],
+      [
+        "pominje",
+        "Q12805290"
+      ]
+    ]
+  },
   "Q4808722": {
     "vrsta": "događaj",
     "opis": "poznat i pod nazivom Kočevski zbor, bila je konferencija održana u Kočevju od 1. do 3. oktobra 1943. godine",
@@ -13493,6 +14140,35 @@
       "sl": "Bogdan Brecelj",
       "mk": "Богдан Брецељ"
     }
+  },
+  "Q6589660": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 1. marta 1945. godine od jedinica Osmog dalmatinskog korpusa, Jedanaestog hrvatskog korpusa i Sedmog slovenačkog korpusa",
+    "clanci": {
+      "sh": "4. armija (Narodnooslobodilačka vojska Jugoslavije)",
+      "sr": "Четврта армија ЈА",
+      "sl": "4. armada (NOVJ)",
+      "mk": "Четврта југословенска армија",
+      "en": "4th Army (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q35892"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q9284247"
+      ],
+      [
+        "pominje",
+        "Q12756940"
+      ]
+    ]
   },
   "Q6590089": {
     "naziv": "Janez Učakar",
@@ -13824,6 +14500,24 @@
       [
         "pominje",
         "Q2987146"
+      ]
+    ]
+  },
+  "Q7283720": {
+    "vrsta": "događaj",
+    "opis": "partizanska akcija, v kateri so osvoboditli 87 zavezniških vojnih ujetnikov, nastanjenih v mariborskem nacističnem taborišču Stalag XVIII-D",
+    "clanci": {
+      "sl": "Napad pri Ožbaltu",
+      "en": "Raid at Ožbalt"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q7597210"
       ]
     ]
   },
@@ -14583,6 +15277,57 @@
       "mk": "Златко Билјановски"
     }
   },
+  "Q11025987": {
+    "vrsta": "jedinica",
+    "opis": "formiran je 3. marta 1942. godine u Čelincu od Kozarske i Podgrmečke proleterske čete i Drvarskog proleterskog voda",
+    "clanci": {
+      "sh": "Proleterski bataljon Bosanske krajine",
+      "sr": "Пролетерски батаљон Босанске крајине"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q9161"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q854496"
+      ],
+      [
+        "pominje",
+        "Q16084284"
+      ]
+    ]
+  },
+  "Q11027363": {
+    "vrsta": "događaj",
+    "clanci": {
+      "sh": "Napad na Bugojno (1943.)",
+      "sr": "Напад НОВЈ на Бугојно августа 1943."
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q9161"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1277476"
+      ],
+      [
+        "pominje",
+        "Q1567617"
+      ]
+    ]
+  },
   "Q11038647": {
     "naziv": "Aleksa Backović",
     "vrsta": "čovek",
@@ -14608,6 +15353,43 @@
       "hr": "Slavko Komar"
     }
   },
+  "Q11044592": {
+    "vrsta": "događaj",
+    "opis": "predstavljaju seriju borbi za grad Livno između okupatorskih sila Osovine i jugoslovenskih partizana",
+    "od": "1942-10-23",
+    "clanci": {
+      "sh": "Borbe za Livno (1942.)",
+      "sr": "Борбе за Ливно 1942.",
+      "en": "Battle of Livno"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1259096"
+      ]
+    ]
+  },
+  "Q11044736": {
+    "vrsta": "događaj",
+    "clanci": {
+      "sh": "Borbe za Kruševac (1944.)",
+      "sr": "Ослобођење Крушевца октобра 1944."
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q251395"
+      ]
+    ]
+  },
   "Q11050010": {
     "naziv": "Durmitorska operacija",
     "vrsta": "događaj",
@@ -14620,7 +15402,6 @@
     }
   },
   "Q11050599": {
-    "naziv": "2. šumadijski partizanski odred",
     "vrsta": "jedinica",
     "od": "1941-07-07",
     "clanci": {
@@ -14692,6 +15473,37 @@
       "sr": "Велимир Радичевић",
       "sl": "Velimir Radičević"
     }
+  },
+  "Q11107009": {
+    "vrsta": "jedinica",
+    "opis": "partizanski odred aktivan tokom ustanka u Srbiji 1941. godine",
+    "od": "1941-07-20",
+    "clanci": {
+      "sh": "Kragujevački partizanski odred",
+      "sr": "Крагујевачки партизански одред"
+    }
+  },
+  "Q11108982": {
+    "vrsta": "jedinica",
+    "opis": "formiran 27. avgusta 1941. godine na planini Goču više Kraljeva",
+    "clanci": {
+      "sh": "Kraljevački partizanski odred",
+      "sr": "Краљевачки партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1272605"
+      ],
+      [
+        "pominje",
+        "Q12756940"
+      ]
+    ]
   },
   "Q11117229": {
     "vrsta": "jedinica",
@@ -14854,7 +15666,6 @@
     ]
   },
   "Q11158014": {
-    "naziv": "1. krajiška udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "1. krajiška udarna brigada",
@@ -14949,6 +15760,34 @@
       "sr": "Симо Милошевић"
     }
   },
+  "Q11182796": {
+    "vrsta": "jedinica",
+    "opis": "formiran je 11. maja 1943. godine, naredbom Vrhovnog komandanta NOV i POJ Josipa Broza Tita kao Drugi bosanski narodnooslobodilački korpus",
+    "clanci": {
+      "sh": "5. bosanski korpus",
+      "sr": "Пети босански корпус НОВЈ",
+      "sl": "5. korpus (NOVJ)",
+      "en": "5th Corps (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q9161"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1560939"
+      ],
+      [
+        "pominje",
+        "Q12805546"
+      ]
+    ]
+  },
   "Q11187685": {
     "vrsta": "čovek",
     "opis": "učesnik narodnooslobodilačke borbe Jugoslavije i Albanije i narodni heroj Jugoslavije",
@@ -14973,7 +15812,6 @@
     }
   },
   "Q11205477": {
-    "naziv": "3. bosanski korpus",
     "vrsta": "jedinica",
     "od": "1942",
     "clanci": {
@@ -14982,6 +15820,29 @@
       "sl": "3. korpus (NOVJ)",
       "en": "3rd Corps (Yugoslav Partisans)"
     }
+  },
+  "Q11216514": {
+    "vrsta": "jedinica",
+    "clanci": {
+      "sh": "Udarna brigada Franjo Ogulinac Seljo",
+      "sr": "Ударна бригада Фрањо Огулинац Сељо",
+      "hr": "Udarna brigada NOVJ-a Franjo Ogulinac Seljo",
+      "sl": "Brigada »Franjo Ogulinac-Seljo«"
+    },
+    "veze": [
+      [
+        "nazvan",
+        "Q12631202"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q391224"
+      ]
+    ]
   },
   "Q11218575": {
     "vrsta": "čovek",
@@ -15003,6 +15864,14 @@
         "Q641691"
       ]
     ]
+  },
+  "Q11218605": {
+    "vrsta": "jedinica",
+    "opis": "formiran je jula 1941. godine u šumi više Vranja na mestu zvanom „Pržar“",
+    "clanci": {
+      "sh": "Vranjski partizanski odred",
+      "sr": "Врањски партизански одред"
+    }
   },
   "Q11220381": {
     "naziv": "Malči Belič",
@@ -15077,7 +15946,6 @@
     ]
   },
   "Q11228472": {
-    "naziv": "Valjevski partizanski odred",
     "vrsta": "jedinica",
     "od": "1941-06-23",
     "clanci": {
@@ -15265,6 +16133,20 @@
       "sr": "Атанас Забазновски",
       "mk": "Атанас Забазноски"
     }
+  },
+  "Q12273339": {
+    "vrsta": "jedinica",
+    "opis": "formiran iznad sela Lavci, Bitolj, 22. aprila 1942. godine",
+    "clanci": {
+      "sr": "Битољски партизански одред Пелистер",
+      "mk": "Битолски партизански одред „Пелистер“"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q12273802": {
     "naziv": "Boro Menkov",
@@ -15520,13 +16402,22 @@
       "mk": "Михо Михајловски"
     }
   },
+  "Q12287195": {
+    "vrsta": "čovek",
+    "opis": "poznat i kao Mice Kozar bio je komunista, učesnik NOB-a, jedan od najuticajnijih članova radničkog pokreta u Makedoniji između dva svjetska rata",
+    "od": "1910-09-24",
+    "do": "1942-12-19",
+    "clanci": {
+      "sr": "Мице Козароски",
+      "mk": "Мице Козароски"
+    }
+  },
   "Q12287207": {
     "vrsta": "čovek",
     "od": "1916-08-16",
     "do": "1942-11-18"
   },
   "Q12287741": {
-    "naziv": "Prvi bataljon Mirče Acev",
     "vrsta": "jedinica",
     "od": "1943-08-18",
     "do": "1945-05",
@@ -15544,6 +16435,15 @@
         "Q155198"
       ]
     ]
+  },
+  "Q12287800": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan i potpukovnik NOVJ",
+    "od": "1921",
+    "do": "1972-12-28",
+    "clanci": {
+      "mk": "Наум Веслиевски"
+    }
   },
   "Q12287839": {
     "vrsta": "čovek",
@@ -15601,6 +16501,15 @@
       "mk": "Панче Пешев"
     }
   },
+  "Q12290184": {
+    "vrsta": "čovek",
+    "opis": "jugoslovenski komunista poreklom iz Crne Gore, učesnik NOB-a u Makedoniji",
+    "od": "1920-09-12",
+    "do": "1942-08-19",
+    "clanci": {
+      "mk": "Периша Савелиќ"
+    }
+  },
   "Q12290189": {
     "vrsta": "čovek",
     "opis": "krojački radnik, učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -15634,12 +16543,54 @@
       "mk": "Прилепски народноослободителен партизански одред „Ѓорче Петров“"
     }
   },
+  "Q12291799": {
+    "vrsta": "jedinica",
+    "opis": "jedinica NOVJ koja se borila na teoritoriji vardarske i egejske Makedonije, odnosno Jugoslavije i Grčke",
+    "clanci": {
+      "sh": "1. egejska udarna brigada",
+      "sr": "Прва егејска ударна бригада",
+      "sl": "Prva egejska brigada (NOVJ)",
+      "mk": "Прва егејска ударна бригада"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q12291851": {
     "vrsta": "jedinica",
     "opis": "formiran vo s. Pelince, Kumanovsko, na 1 dekemvri 1943 godina, a rasformiran vo s. Žegljane, Kumanovsko, na 26 fevruari 1944 godina",
     "clanci": {
       "mk": "Баталјон „Јордан Николов“"
     }
+  },
+  "Q12293903": {
+    "vrsta": "jedinica",
+    "opis": "prva partizanska jedinica NOVJ u Makedoniji",
+    "clanci": {
+      "sr": "Скопски партизански одред",
+      "mk": "Прв скопски партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q3407007"
+      ],
+      [
+        "pominje",
+        "Q3407761"
+      ],
+      [
+        "pominje",
+        "Q3407805"
+      ]
+    ]
   },
   "Q12293964": {
     "vrsta": "čovek",
@@ -16255,13 +17206,144 @@
       "hr": "Đuro Đapić Đuketa"
     }
   },
+  "Q12744434": {
+    "vrsta": "jedinica",
+    "opis": "formirana je u Ljigu 28. septembra 1944. u reorganizacijom jedinica postojeće Druge šumadijske brigade i Kosmajske brigade",
+    "clanci": {
+      "sr": "31. српска бригада НОВЈ",
+      "sl": "31. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q6593255"
+      ],
+      [
+        "pominje",
+        "Q12744440"
+      ],
+      [
+        "pominje",
+        "Q19368915"
+      ],
+      [
+        "pominje",
+        "Q130271936"
+      ]
+    ]
+  },
+  "Q12744440": {
+    "vrsta": "jedinica",
+    "opis": "NOVJ je bila jedna od vojvođanskih partizanskih jedinica formiranih u Bosni",
+    "od": "1944",
+    "clanci": {
+      "sh": "36. vojvođanska divizija",
+      "sr": "36. војвођанска дивизија НОВЈ",
+      "sl": "36. (vojvodinska) divizija (NOVJ)",
+      "en": "36th Division (Yugoslav Partisans)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q11050010"
+      ]
+    ]
+  },
+  "Q12744458": {
+    "vrsta": "jedinica",
+    "opis": "NOVJ formirana je 3. septembra 1944. godine u selu Trgovištu",
+    "clanci": {
+      "sr": "45. српска дивизија НОВЈ",
+      "sl": "45. (srbska) divizija (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q251395"
+      ]
+    ]
+  },
   "Q12744462": {
-    "naziv": "47. srpska divizija NOVJ",
     "vrsta": "jedinica",
     "clanci": {
       "sr": "47. српска дивизија НОВЈ",
       "sl": "47. (srbska) divizija (NOVJ)"
     }
+  },
+  "Q12744468": {
+    "vrsta": "jedinica",
+    "opis": "NOVJ je formirana 31. oktobra 1944. godine u Novom Sadu od Sedme, Osme i Dvanaeste vojvođanske brigade",
+    "clanci": {
+      "sh": "51. vojvođanska divizija",
+      "sr": "51. војвођанска дивизија НОВЈ",
+      "sl": "51. (vojvodinska) divizija (NOVJ)",
+      "mk": "Педесет и прва војводинска дивизија"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q2338734"
+      ]
+    ]
+  },
+  "Q12744469": {
+    "vrsta": "jedinica",
+    "opis": "formirana je krajem jula 1944. godine",
+    "clanci": {
+      "sr": "53. средњобосанска дивизија НОВЈ",
+      "sl": "53. (srednjebosanska) divizija (NOVJ)",
+      "mk": "Педесет и трета среднобосанска дивизија"
+    },
+    "veze": [
+      [
+        "deo",
+        "Q11182796"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12782644"
+      ],
+      [
+        "pominje",
+        "Q61133930"
+      ]
+    ]
   },
   "Q12747469": {
     "vrsta": "čovek",
@@ -16642,6 +17724,29 @@
       "hr": "Josip Preskar"
     }
   },
+  "Q12747817": {
+    "vrsta": "čovek",
+    "opis": "učesnik Španskog građanskog rata i Narodnooslobodilačke borbe",
+    "od": "1912",
+    "do": "1941-12-19",
+    "clanci": {
+      "sr": "Јосип Чубрић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q10859"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q2987146"
+      ]
+    ]
+  },
   "Q12747831": {
     "naziv": "Jošo Durbaba",
     "vrsta": "čovek",
@@ -16985,6 +18090,24 @@
       "sr": "Бајо Секулић"
     }
   },
+  "Q12748774": {
+    "vrsta": "događaj",
+    "opis": "neuspio pokušaj hrvatskih komunista i uz njih vezanih pripadnika antifašističkog pokreta otpora da oslobode, odnosno od predstojeće likvidacije izbave svoje …",
+    "clanci": {
+      "sh": "Bijeg iz koncentracijskog logora Kerestinec",
+      "sr": "Бег из логора Керестинец 1941."
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q761055"
+      ],
+      [
+        "pominje",
+        "Q1268048"
+      ]
+    ]
+  },
   "Q12748966": {
     "vrsta": "događaj",
     "opis": "vođena kod mesta Bolman u Hrvatskoj od 6. do 21. marta 1945. godine između jedinica Jugoslovenske armije, Crvene armije i Bugarske armije na jednoj strani i …",
@@ -17001,7 +18124,6 @@
     ]
   },
   "Q12748999": {
-    "naziv": "Bihaćka operacija",
     "vrsta": "događaj",
     "clanci": {
       "sh": "Bihaćka operacija",
@@ -17787,6 +18909,32 @@
       [
         "pominje",
         "Q6461523"
+      ]
+    ]
+  },
+  "Q12750714": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 18. maja 1944. u selu Ostrozub kod Vlasotinca od Babičkog partizanskog odreda i boraca Crnotravskog vojnog područja",
+    "clanci": {
+      "sr": "12. српска бригада НОВЈ",
+      "sl": "12. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q4235127"
+      ],
+      [
+        "pominje",
+        "Q4801196"
       ]
     ]
   },
@@ -18965,7 +20113,6 @@
     }
   },
   "Q12755539": {
-    "naziv": "Mirko Kovačević",
     "vrsta": "čovek",
     "opis": "crnogorski komunista, član CK KPJ, učesnik Španskog građanskog rata i Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1916-05-06",
@@ -19275,6 +20422,23 @@
       ]
     ]
   },
+  "Q12755973": {
+    "vrsta": "događaj",
+    "clanci": {
+      "sh": "Napad na Zenicu (1943.)",
+      "sr": "Напад НОВЈ на Зеницу октобра 1943."
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q9161"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q12756098": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -19555,7 +20719,6 @@
     ]
   },
   "Q12756808": {
-    "naziv": "Osma krajiška udarna brigada",
     "vrsta": "jedinica",
     "od": "1942-12-28",
     "clanci": {
@@ -19574,6 +20737,26 @@
       "sr": "Оскар Ковачич",
       "sl": "Oskar Kovačič"
     }
+  },
+  "Q12756814": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 10. 9 1943. godine u selu Sratok od Šibenskog NOP odreda i novih boraca iz Šibenika i okoline",
+    "clanci": {
+      "sh": "8. dalmatinska brigada",
+      "sr": "Осма далматинска бригада",
+      "hr": "Osma dalmatinska brigada NOVJ-a",
+      "sl": "8. dalmatinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q6461523"
+      ]
+    ]
   },
   "Q12756815": {
     "naziv": "8. banijska udarna brigada",
@@ -19665,6 +20848,10 @@
       "sl": "Pavle Jakšić"
     },
     "veze": [
+      [
+        "komandant",
+        "Q11107009"
+      ],
       [
         "komandant",
         "Q12641888"
@@ -19992,7 +21179,6 @@
     }
   },
   "Q12757975": {
-    "naziv": "Psunjski partizanski odred",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "Psunjski partizanski odred",
@@ -20313,6 +21499,58 @@
     "clanci": {
       "sr": "Светозар Марковић Тоза"
     }
+  },
+  "Q12758730": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 2. juna 1944. u selu Mehane kod Kuršumlije od Pasjačkog NOP odreda",
+    "clanci": {
+      "sr": "17. српска бригада НОВЈ",
+      "sl": "17. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q980008"
+      ],
+      [
+        "pominje",
+        "Q4235127"
+      ]
+    ]
+  },
+  "Q12758732": {
+    "vrsta": "jedinica",
+    "opis": "formirana je naredbom Glavnog štaba NOV i PO za Srbiju 4. februara 1944. u Jabukoviku kod Crne Trave od Lužničkog i Crnotravskog bataljona Drugog …",
+    "clanci": {
+      "sr": "7. српска бригада НОВЈ",
+      "sl": "7. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q981075"
+      ],
+      [
+        "pominje",
+        "Q16083846"
+      ],
+      [
+        "pominje",
+        "Q61123448"
+      ]
+    ]
   },
   "Q12758738": {
     "naziv": "7. crnogorska omladinska brigada",
@@ -20786,7 +22024,6 @@
     }
   },
   "Q12760332": {
-    "naziv": "Užički partizanski odred",
     "vrsta": "jedinica",
     "od": "1941-07-07",
     "clanci": {
@@ -21042,6 +22279,32 @@
       ]
     ]
   },
+  "Q12761195": {
+    "vrsta": "jedinica",
+    "opis": "formirana je naredbom Glavnog štaba NOV i PO za Srbiju 14. juna 1944. u selu Ribaru kod Đunisa od Niškog NOP odreda",
+    "clanci": {
+      "sr": "14. српска бригада НОВЈ",
+      "sl": "14. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q981075"
+      ],
+      [
+        "pominje",
+        "Q31183732"
+      ]
+    ]
+  },
   "Q12761203": {
     "vrsta": "događaj",
     "opis": "se desio 29. aprila 1944 kada su četnici poubijali veliki broj meštana sela Drugovac kod Smedereva, zbog podrške sela partizanima",
@@ -21079,6 +22342,58 @@
       ]
     ]
   },
+  "Q12761355": {
+    "vrsta": "jedinica",
+    "opis": "Šesta dalmatinska brigada formirana je 31. avgusta 1943. u dalmatinskoj Bukovici od Prve grupe severnodalmatinskih odreda",
+    "clanci": {
+      "sr": "Шеста далматинска бригада",
+      "hr": "Šesta dalmatinska udarna brigada NOVJ-a",
+      "sl": "6. dalmatinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q6461523"
+      ],
+      [
+        "pominje",
+        "Q19933202"
+      ]
+    ]
+  },
+  "Q12761360": {
+    "vrsta": "jedinica",
+    "opis": "NOVJ formiran je 12. avgusta 1941. godine na Pisku kod Šibenika",
+    "clanci": {
+      "sr": "Шибенски партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q641691"
+      ],
+      [
+        "pominje",
+        "Q1264428"
+      ],
+      [
+        "pominje",
+        "Q1273209"
+      ]
+    ]
+  },
   "Q12761404": {
     "naziv": "Špiro Mugoša",
     "vrsta": "čovek",
@@ -21088,6 +22403,38 @@
     "heroj": true,
     "clanci": {
       "sr": "Шпиро Мугоша"
+    }
+  },
+  "Q12782099": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 5. oktobra 1944. godine u selu Zupcima kod Trebinja",
+    "clanci": {
+      "sr": "Прва бокељска бригада",
+      "sl": "1. bokeljska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q853591"
+      ]
+    ]
+  },
+  "Q12782105": {
+    "vrsta": "jedinica",
+    "opis": "brigada v sestavi Narodnoosvobodilne vojske in partizanskih odredov Jugoslavije in ki je delovala med drugo svetovno vojno na področju Kraljevine Jugoslavije",
+    "clanci": {
+      "sl": "1. artilerijska brigada 7. korpusa (NOVJ)"
+    }
+  },
+  "Q12782114": {
+    "vrsta": "jedinica",
+    "opis": "brigada v sestavi Narodnoosvobodilne vojske in partizanskih odredov Jugoslavije in ki je delovala med drugo svetovno vojno na področju Kraljevine Jugoslavije",
+    "clanci": {
+      "sl": "1. caribrodska brigada (NOVJ)"
     }
   },
   "Q12782261": {
@@ -21104,6 +22451,28 @@
       ]
     ]
   },
+  "Q12782264": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 11. septembra 1944. godine u Manđelosu na obroncima Fruške gore od Jurišnog bataljona štaba Sremske operativne zone i Pratećeg bataljona …",
+    "clanci": {
+      "sr": "Једанаеста војвођанска ударна бригада",
+      "sl": "11. vojvodinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12744440"
+      ]
+    ]
+  },
   "Q12782437": {
     "vrsta": "jedinica",
     "opis": "brigada u sastavu Narodnooslobodilačke vojske i partizanskih odreda Jugoslavije i delovala je tokom Drugog svetskog rata na području okupirane Jugoslavije",
@@ -21112,6 +22481,54 @@
       "sr": "Тринаеста словеначка ударна бригада",
       "sl": "13. slovenska narodnoosvobodilna brigada »Mirko Bračič«"
     }
+  },
+  "Q12782438": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 13. juna 1944. u selu Vina, Vučje, kod Leskovca od jedinica Kukavičkog partizanskog odreda i mobilisanog ljudstva iz Porečja i s područja donjeg …",
+    "clanci": {
+      "sr": "13. српска бригада НОВЈ",
+      "sl": "13. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "deo",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q4235127"
+      ],
+      [
+        "pominje",
+        "Q4801196"
+      ]
+    ]
+  },
+  "Q12782482": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 11. novembra 1944. godine u Bačkom Petrovcu od pripadnika slovačke nacionalnosti iz Novosadskog i Bačkopalanačkog NOP odreda i drugih vojvođanskih …",
+    "clanci": {
+      "sr": "Четрнаеста војвођанска ударна бригада",
+      "sl": "14. vojvodinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12744468"
+      ],
+      [
+        "pominje",
+        "Q12748966"
+      ],
+      [
+        "pominje",
+        "Q110046889"
+      ]
+    ]
   },
   "Q12782524": {
     "vrsta": "jedinica",
@@ -21124,6 +22541,24 @@
       [
         "pominje",
         "Q12757235"
+      ]
+    ]
+  },
+  "Q12782526": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 2. juna 1944. godine u mestu Retkoceru od boraca Gornjojablaničkog NOP odreda",
+    "clanci": {
+      "sr": "15. српска бригада НОВЈ",
+      "sl": "15. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q980008"
       ]
     ]
   },
@@ -21162,12 +22597,25 @@
     }
   },
   "Q12782612": {
-    "naziv": "Sedamnaesta slavonska udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sr": "Седамнаеста славонска ударна бригада",
       "sl": "17. slavonska brigada (NOVJ)"
     }
+  },
+  "Q12782644": {
+    "vrsta": "jedinica",
+    "opis": "formirana je u drugoj polovini juna 1944. godine u okolini sela Kulaša, blizu izvora reke Ukrine, od Prnjavorskog NOP odreda i Poljskog bataljona 14. …",
+    "clanci": {
+      "sr": "Осамнаеста средњобосанска ударна бригада",
+      "sl": "18. srednjebosanska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q12782671": {
     "vrsta": "jedinica",
@@ -21202,12 +22650,34 @@
     ]
   },
   "Q12782739": {
-    "naziv": "Druga vojvođanska udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sr": "Друга војвођанска ударна бригада",
       "sl": "2. vojvodinska brigada (NOVJ)"
     }
+  },
+  "Q12782745": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 21. avgusta 1944. godine u selu Trgovištu kod Sokobanje",
+    "od": "1944-08-21",
+    "clanci": {
+      "sr": "20. српска бригада НОВЈ",
+      "sl": "20. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q981075"
+      ],
+      [
+        "pominje",
+        "Q12744458"
+      ]
+    ]
   },
   "Q12782945": {
     "vrsta": "jedinica",
@@ -21251,6 +22721,54 @@
       "sl": "5. sandžaška brigada (NOVJ)"
     }
   },
+  "Q12783299": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 15. novembra 1943. u selu Ratkovićima na Majevici",
+    "clanci": {
+      "sr": "Пета војвођанска ударна бригада",
+      "sl": "5. vojvodinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q11050010"
+      ],
+      [
+        "pominje",
+        "Q12748966"
+      ]
+    ]
+  },
+  "Q12783459": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 17. januara 1944. godine kod Sremske Rače od po jednog bataljona iz Prvog i Drugog sremskog NOP odreda",
+    "clanci": {
+      "sr": "Шеста војвођанска ударна бригада",
+      "sl": "6. vojvodinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ]
+    ]
+  },
   "Q12783619": {
     "vrsta": "jedinica",
     "opis": "poznata kao Prešernova brigada, je bila brigada NOV Slovenije",
@@ -21259,6 +22777,100 @@
       "sr": "Седма словеначка ударна бригада",
       "sl": "7. slovenska narodnoosvobodilna udarna brigada »France Prešeren«"
     }
+  },
+  "Q12783754": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 11. septembra 1944. godine u rejonu Jabuke na Fruškoj gori od Fruškogorskog NOP odreda, prebeglih domobrana i novih boraca",
+    "clanci": {
+      "sr": "Осма војвођанска ударна бригада",
+      "hr": "Osma vojvođanska udarna brigada NOVJ-a",
+      "sl": "8. vojvodinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q2338734"
+      ],
+      [
+        "učesnik",
+        "Q12748966"
+      ],
+      [
+        "deo",
+        "Q12744468"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12957200"
+      ]
+    ]
+  },
+  "Q12783757": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 6. marta 1944. godine u selu Trgovištu kod Vranja pod nazivom Šesta južnomoravska brigada",
+    "od": "1944-03-06",
+    "clanci": {
+      "sh": "8. srpska brigada",
+      "sr": "8. српска бригада НОВЈ",
+      "sl": "8. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ]
+    ]
+  },
+  "Q12783829": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 14. septembra 1943. godine u Kočveju od boraca Zapadnodolenjskog partizanskog odreda i novih boraca",
+    "od": "1943",
+    "clanci": {
+      "sh": "9. slovenska brigada",
+      "sr": "Девета словеначка бригада",
+      "sl": "9. slovenska narodnoosvobodilna brigada"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q12783831": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 11. marta 1944. u Jablanici od tri bataljona Zaječarskog odreda i Ozrenskog bataljona",
+    "od": "1944-03-11",
+    "clanci": {
+      "sr": "9. српска бригада НОВЈ",
+      "sl": "9. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q981075"
+      ],
+      [
+        "pominje",
+        "Q12761195"
+      ]
+    ]
   },
   "Q12784124": {
     "naziv": "Albert Gruden",
@@ -22402,6 +24014,15 @@
       "sl": "Nada Žagar"
     }
   },
+  "Q12797368": {
+    "vrsta": "čovek",
+    "opis": "partizansko ime Srna, udeleženka narodnoosvobodilne borbe in organizatorka osvobodilne fronte, * 11. september 1918, Ljubljana, † 4. maj 1945, Turjak",
+    "od": "1918-09-11",
+    "do": "1945-05-04",
+    "clanci": {
+      "sl": "Neda Geržinič"
+    }
+  },
   "Q12797492": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, general-major JNA i narodni heroj Jugoslavije",
@@ -23075,6 +24696,20 @@
       ]
     ]
   },
+  "Q12956469": {
+    "vrsta": "događaj",
+    "opis": "1941. godine vodili su srpski ustanici protiv okupatora",
+    "clanci": {
+      "sh": "Borbe za Gornji Milanovac (1941.)",
+      "sr": "Борбе за Горњи Милановац 1941."
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q12956491": {
     "vrsta": "čovek",
     "opis": "crnogorski i jugoslavenski partizan koji je 10. jula 1953. proglašen za narodnog heroja Jugoslavije",
@@ -23106,7 +24741,6 @@
     }
   },
   "Q12956921": {
-    "naziv": "12. slavonska proleterska udarna brigada",
     "vrsta": "jedinica",
     "od": "1942-10-11",
     "do": "1945-05",
@@ -23119,6 +24753,21 @@
       [
         "deo",
         "Q2348391"
+      ]
+    ]
+  },
+  "Q12957200": {
+    "vrsta": "jedinica",
+    "opis": "partizanski odred formiran 9. septembra 1941. godine na Fruškoj gori",
+    "od": "1941-07-31",
+    "clanci": {
+      "sh": "Fruškogorski partizanski odred",
+      "sr": "Фрушкогорски партизански одред"
+    },
+    "veze": [
+      [
+        "deo",
+        "Q155198"
       ]
     ]
   },
@@ -23149,6 +24798,25 @@
     "veze": [
       [
         "deo",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q12958661": {
+    "vrsta": "događaj",
+    "opis": "jedna od najsmelijih partizanskih diverzija u toku II svetskog rata",
+    "od": "1943-08",
+    "clanci": {
+      "sh": "Napad na aerodrom Rajlovac",
+      "sr": "Напад на аеродром у Рајловцу августа 1943."
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q9161"
+      ],
+      [
+        "pominje",
         "Q155198"
       ]
     ]
@@ -23226,7 +24894,6 @@
     ]
   },
   "Q12960730": {
-    "naziv": "4. krajiška udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "4. krajiška udarna brigada",
@@ -23624,6 +25291,35 @@
       "sl": "Nikola Vidović (general)"
     }
   },
+  "Q13567202": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 11. oktobra 1943. godine u selu Obražda, kod Bojnika od jedinica Prvog južnomoravskog partizanskog odreda",
+    "od": "1943-10-11",
+    "do": "1944-02-10",
+    "clanci": {
+      "sh": "1. južnomoravska udarna brigada",
+      "sr": "Прва јужноморавска ударна бригада",
+      "sl": "1. južnomoravska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q9161"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q4030748"
+      ],
+      [
+        "pominje",
+        "Q133294499"
+      ]
+    ]
+  },
   "Q13567241": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe, društveno-politički radnik SFRJ i SR Bosne i Hercegovine, književnik i narodni heroj Jugoslavije",
@@ -23645,6 +25341,26 @@
       ]
     ]
   },
+  "Q13567243": {
+    "vrsta": "jedinica",
+    "opis": "bataljon sastavljen od radnika iz Užica",
+    "od": "1941-09-27",
+    "do": "1941-11-19",
+    "clanci": {
+      "sh": "Radnički bataljon",
+      "sr": "Раднички батаљон"
+    },
+    "veze": [
+      [
+        "učesnik",
+        "Q12956415"
+      ],
+      [
+        "pominje",
+        "Q12760332"
+      ]
+    ]
+  },
   "Q13567245": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -23657,7 +25373,6 @@
     }
   },
   "Q13567278": {
-    "naziv": "7. krajiška udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sh": "7. krajiška udarna brigada",
@@ -23963,6 +25678,31 @@
       "sr": "Иван Зафред",
       "sl": "Ivan Zafred"
     }
+  },
+  "Q15022846": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 26. oktobra 1943. u selu Bučju kod Pakraca od Čehoslovačkog partizanskog bataljona i Prvog posavskog udarnog bataljona, delova Dvanaeste brigade i …",
+    "od": "1943-10-26",
+    "clanci": {
+      "sh": "1. čehoslovačka brigada Jan Žiška",
+      "sr": "Прва чехословачка бригада Јан Жишка",
+      "sl": "Češkoslovaška brigada »Jan Žiška«",
+      "en": "1st Czechoslovak Brigade Jan Žižka"
+    },
+    "veze": [
+      [
+        "deo",
+        "Q2348391"
+      ],
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q13566202"
+      ]
+    ]
   },
   "Q15087866": {
     "vrsta": "čovek",
@@ -24459,6 +26199,14 @@
       "sr": "Блажо Јоша Орландић"
     }
   },
+  "Q16081219": {
+    "vrsta": "čovek",
+    "opis": "komunista i učesnik Narodnooslobodilačke borbe iz Tuzi",
+    "od": "1917-04-18",
+    "clanci": {
+      "sr": "Mahmut Lekić"
+    }
+  },
   "Q16081344": {
     "vrsta": "čovek",
     "opis": "pravoslavni sveštenik, društveno-politički i kulturni radnik NR Srbije",
@@ -24486,7 +26234,13 @@
     "heroj": true,
     "clanci": {
       "sr": "Василије Ђуровић Жарки"
-    }
+    },
+    "veze": [
+      [
+        "komandant",
+        "Q12783831"
+      ]
+    ]
   },
   "Q16081818": {
     "vrsta": "čovek",
@@ -24565,6 +26319,28 @@
     "clanci": {
       "sr": "Ђуро Пећанац Ђурекан"
     }
+  },
+  "Q16082656": {
+    "vrsta": "događaj",
+    "opis": "borba između partizanske Dvanaeste slavonske brigade NOVJ i Ustaško-domobranskog slavonskog zdruga, koja se odvila 16. aprila 1943. godine, u završnim …",
+    "clanci": {
+      "sr": "Битка код Шушњара",
+      "hr": "Bitka kod Šušnjara"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12747812"
+      ],
+      [
+        "pominje",
+        "Q12956921"
+      ]
+    ]
   },
   "Q16082777": {
     "vrsta": "čovek",
@@ -24773,6 +26549,15 @@
     "heroj": true,
     "clanci": {
       "sr": "Григориј Охрименко"
+    }
+  },
+  "Q16084098": {
+    "vrsta": "čovek",
+    "opis": "srpski pravnik i učesnik Narodnooslobodilačkog rata",
+    "od": "1911",
+    "do": "1941",
+    "clanci": {
+      "sr": "Драгољуб Бата Булић"
     }
   },
   "Q16084111": {
@@ -25063,6 +26848,21 @@
       ]
     ]
   },
+  "Q16085629": {
+    "vrsta": "događaj",
+    "opis": "ili Riječka bitka naziv je za operacije Jugoslovenske armije vođene od 16. aprila do 6. maja 1945. godine za oslobođenje grada Rijeke i šire okoline u sastavu …",
+    "clanci": {
+      "sh": "Riječka operacija",
+      "sr": "Ријечка операција",
+      "hr": "Riječka operacija"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q35892"
+      ]
+    ]
+  },
   "Q16085675": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -25278,6 +27078,24 @@
       "bs": "Petar Borojević"
     }
   },
+  "Q16086457": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 31. decembra 1944. po naređenju Glavnog štaba Vojvodine u selu Kiščanju od boraca mađarske nacionalne manjine koji su od ranije bili u slavonskim …",
+    "clanci": {
+      "sr": "Петнаеста војвођанска ударна бригада",
+      "sl": "15. vojvodinska brigada »Šandor Petefi«"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12748966"
+      ]
+    ]
+  },
   "Q16086524": {
     "vrsta": "čovek",
     "opis": "jugoslavenska studentkinja medicine i istaknuta sudionica Narodno oslobodilačkog pokreta na teritoriju Vojvodine",
@@ -25425,7 +27243,6 @@
     }
   },
   "Q16087122": {
-    "naziv": "2. krajiški (kozarački) partizanski odred",
     "vrsta": "jedinica",
     "od": "1941-09",
     "clanci": {
@@ -25980,6 +27797,15 @@
       ]
     ]
   },
+  "Q16114085": {
+    "vrsta": "jedinica",
+    "opis": "osnovan je još početkom srpnja 1941. kod Sesveta, ali je ubrzo razbijen",
+    "clanci": {
+      "sh": "Zagrebački partizanski odred",
+      "sr": "Загребачки партизански одред",
+      "hr": "Zagrebački partizanski odred"
+    }
+  },
   "Q16116185": {
     "vrsta": "čovek",
     "opis": "sekretar Pokrajinskog sindikalnog veća i član Pokrajinskog komiteta za Hrvatsku i Slavoniju",
@@ -26057,7 +27883,6 @@
     ]
   },
   "Q16380563": {
-    "naziv": "Milorad Jovančević",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1919",
@@ -27106,6 +28931,46 @@
       "sl": "10. črnogorska brigada (NOVJ)"
     }
   },
+  "Q18674982": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 8. oktobra 1944. godine u Vojlovici kod Pančeva od Udarnog bataljona Banatske operativne zone, Pančevačkog, Vršačkog i Belocrkvanskog NOP odreda i …",
+    "clanci": {
+      "sr": "Дванаеста војвођанска ударна бригада",
+      "sl": "12. vojvodinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q2338734"
+      ],
+      [
+        "pominje",
+        "Q12744468"
+      ],
+      [
+        "pominje",
+        "Q12748966"
+      ]
+    ]
+  },
+  "Q18674983": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 14. oktobra 1944. godine u Petrovgradu od Petog banatskog NOP odreda i novih boraca sa teritorije severnog Banata",
+    "clanci": {
+      "sr": "Тринаеста војвођанска ударна бригада",
+      "sl": "13. vojvodinska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q18844202": {
     "vrsta": "čovek",
     "od": "1928",
@@ -27124,10 +28989,98 @@
       "sr": "Драгомир Дражевић"
     }
   },
+  "Q19057971": {
+    "vrsta": "jedinica",
+    "opis": "formirana je sredinom novembra 1944. u Đakovici",
+    "od": "1944-11",
+    "do": "1945-05",
+    "clanci": {
+      "sr": "Седма косовско-метохијска бригада",
+      "sl": "7. kosovsko-metohijska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q19204186": {
     "vrsta": "čovek",
     "od": "1915",
     "do": "1943"
+  },
+  "Q19266027": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 27. avgusta 1944. godine u Žumberku od ljudstva Žumberačkog NOP odreda",
+    "clanci": {
+      "sr": "Жумберачка бригада",
+      "sl": "Žumberaška brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q19348285": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 10. maja 1944. godine u Selnici, kod Marije Bistrice od Udarnog bataljona Zapadne grupe NOP odreda 10. zagrebačkog korpusa i 2. i 3. bataljona …",
+    "clanci": {
+      "sr": "Прва загорска ударна бригада",
+      "sl": "1. zagorska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q192200"
+      ]
+    ]
+  },
+  "Q19355539": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 24. oktobra 1943. godine od Birčanskog NOP odreda u sastavu 27. istočnobosanske divizije NOVJ",
+    "clanci": {
+      "sr": "Деветнаеста бирчанска бригада НОВЈ",
+      "sl": "19. birčanska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q19368915": {
+    "vrsta": "jedinica",
+    "opis": "formirana je u drugoj polovini septembra 1944. godine u selu Drugovcu od Kosmajskog partizanskog odreda i Drugog posavsko-tamnavskog bataljona koji se iz …",
+    "clanci": {
+      "sr": "22. српска бригада НОВЈ",
+      "sl": "22. srbska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ],
+      [
+        "pominje",
+        "Q11117229"
+      ]
+    ]
   },
   "Q19610626": {
     "vrsta": "čovek",
@@ -27176,6 +29129,67 @@
     "heroj": true,
     "clanci": {
       "sr": "Миладин Павличић"
+    }
+  },
+  "Q19931853": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 14. maja 1944. u selu Uzdolu",
+    "clanci": {
+      "sr": "Седамнаеста крајишка ударна бригада",
+      "sl": "17. krajiška brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q931125"
+      ],
+      [
+        "pominje",
+        "Q4028158"
+      ]
+    ]
+  },
+  "Q19931880": {
+    "vrsta": "jedinica",
+    "opis": "formirana je 2. marta 1944. godine u Pećigradu od Tržačkog, Cazinskog, Bihaćkog i Ostrožačkog partizanskog bataljona",
+    "clanci": {
+      "sr": "Друга муслиманска бригада НОВЈ",
+      "sl": "2. muslimanska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q3447981"
+      ]
+    ]
+  },
+  "Q19931897": {
+    "vrsta": "jedinica",
+    "opis": "vojna jedinica NOVJ formirana u maju 1944. u okolini Vlasenice",
+    "clanci": {
+      "sr": "Двадесета романијска бригада НОВЈ",
+      "sl": "20. romanijska brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q19931998": {
+    "vrsta": "jedinica",
+    "opis": "partizanska divizija, ki je delovala v sklopu Korpusa narodne obrambe Jugoslavije v Jugoslaviji med drugo svetovno vojno",
+    "clanci": {
+      "sl": "3. (bosanskohercegovska) divizija (KNOJ)"
     }
   },
   "Q19932010": {
@@ -27466,6 +29480,22 @@
       ]
     ]
   },
+  "Q20310177": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
+    "od": "1914",
+    "do": "1944",
+    "heroj": true,
+    "clanci": {
+      "sh": "Svetko Kačar Kačo"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q20310182": {
     "vrsta": "čovek",
     "opis": "narodni heroj Jugoslavije, komandant Dragačevskog bataljona",
@@ -27609,6 +29639,27 @@
       "sr": "Љубомир Ивковић Шуца"
     }
   },
+  "Q20435595": {
+    "vrsta": "jedinica",
+    "opis": "formiran je početkom avgusta 1943. godine na Trnovskom gozdu od preostalih boraca brigade „Simon Gregorčič“ i „Ivan Gradnik“, posle njihovog preformiranja u …",
+    "clanci": {
+      "sr": "Приморски партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12782610"
+      ],
+      [
+        "pominje",
+        "Q19932010"
+      ]
+    ]
+  },
   "Q20435627": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -27640,8 +29691,48 @@
       "sr": "Мирко Роквић Шоша"
     }
   },
+  "Q20436459": {
+    "vrsta": "jedinica",
+    "opis": "formiran je 11. novembra 1941. godine od bataljona kolašinskog, beranskog i andrijevičkog sreza",
+    "clanci": {
+      "sr": "Комски партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1566835"
+      ],
+      [
+        "pominje",
+        "Q2190675"
+      ],
+      [
+        "pominje",
+        "Q4087316"
+      ],
+      [
+        "pominje",
+        "Q12761191"
+      ],
+      [
+        "pominje",
+        "Q15294051"
+      ],
+      [
+        "pominje",
+        "Q16088819"
+      ],
+      [
+        "pominje",
+        "Q129634628"
+      ]
+    ]
+  },
   "Q20436594": {
-    "naziv": "Krajinski partizanski odred",
     "vrsta": "jedinica",
     "od": "1941-08-01",
     "do": "1943-06-15",
@@ -27859,6 +29950,16 @@
         "Q55168055"
       ]
     ]
+  },
+  "Q20671714": {
+    "vrsta": "jedinica",
+    "opis": "brigada 11. krajiške divizije NOVJ",
+    "od": "1943-10-17",
+    "clanci": {
+      "sh": "Četrnaesta srednjobosanska narodnooslobodilačka udarna brigada",
+      "sr": "14. средњобосанска ударна бригада",
+      "bs": "14. srednjobosanska udarna brigada"
+    }
   },
   "Q20966054": {
     "vrsta": "čovek",
@@ -28766,6 +30867,24 @@
       ]
     ]
   },
+  "Q25469374": {
+    "vrsta": "jedinica",
+    "opis": "formiran je krajem avgusta 1941. godine od ustaničkih grupa iz sela na području planine Ozrena, kod Doboja i planine Trebave",
+    "clanci": {
+      "sh": "Ozrenski partizanski odred (Bosna)",
+      "sr": "Озренски партизански одред (БиХ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1564071"
+      ]
+    ]
+  },
   "Q25552076": {
     "vrsta": "čovek",
     "clanci": {
@@ -29459,6 +31578,10 @@
     },
     "veze": [
       [
+        "komandant",
+        "Q3447956"
+      ],
+      [
         "borac",
         "Q2190675"
       ]
@@ -29516,6 +31639,30 @@
       [
         "član",
         "Q641691"
+      ]
+    ]
+  },
+  "Q56394019": {
+    "vrsta": "jedinica",
+    "opis": "partizanska vojna jedinica formirana krajem oktobra 1941. godine, spajanjem ustaničkih jedinica sa Podgrmeča, Bosanskog Petrovca, Drvara, Bosanskog Grahova i …",
+    "od": "1941-11",
+    "clanci": {
+      "sh": "1. krajiški partizanski odred",
+      "sr": "Први крајишки партизански одред",
+      "bs": "Prvi krajiški partizanski odred"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12805546"
+      ],
+      [
+        "pominje",
+        "Q12960516"
       ]
     ]
   },
@@ -29958,8 +32105,32 @@
       "sr": "Роса Хаџивуковић"
     }
   },
+  "Q61126282": {
+    "vrsta": "jedinica",
+    "opis": "formiran je 10. avgusta 1941. godine na planini Kukavici, na mestu zvanom Jasička dolina, od pridošlih grupa iz Leskovca, Jablanice, Puste Reke, Porečja …",
+    "clanci": {
+      "sr": "Кукавички партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q11010620"
+      ],
+      [
+        "pominje",
+        "Q11218605"
+      ],
+      [
+        "pominje",
+        "Q12749861"
+      ],
+      [
+        "pominje",
+        "Q61126725"
+      ]
+    ]
+  },
   "Q61126512": {
-    "naziv": "Toplički partizanski odred",
     "vrsta": "jedinica",
     "od": "1941-08-03",
     "clanci": {
@@ -29986,6 +32157,31 @@
     "clanci": {
       "sr": "Ратомир Јовић"
     }
+  },
+  "Q61126535": {
+    "vrsta": "jedinica",
+    "opis": "drugi po redu odred formiran u leskovačkom kraju 1941. godine za borbu protiv fašističkog okupatora i njegovih saradnika tokom Drugog svetskog rata",
+    "clanci": {
+      "sr": "Бабички партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q3594454"
+      ],
+      [
+        "pominje",
+        "Q16083846"
+      ],
+      [
+        "pominje",
+        "Q61123448"
+      ]
+    ]
   },
   "Q61126570": {
     "vrsta": "čovek",
@@ -30016,6 +32212,27 @@
     "clanci": {
       "sr": "Миладин Радојевић"
     }
+  },
+  "Q61126725": {
+    "vrsta": "jedinica",
+    "opis": "formiran je u selu Sponcu, u Gornjoj Jablanici, kod Medveđe, 21. oktobra 1941. godine od grupe boraca Kukavičkog NOP odreda i novopridošlih boraca iz Jablanice …",
+    "clanci": {
+      "sr": "Јабланички партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q251395"
+      ],
+      [
+        "pominje",
+        "Q61126512"
+      ]
+    ]
   },
   "Q61126747": {
     "naziv": "Milica Sarić-Vukmanović",
@@ -30107,6 +32324,19 @@
       "sr": "Милутин Лакићевић"
     }
   },
+  "Q61127675": {
+    "vrsta": "jedinica",
+    "opis": "osnovan je 15. septembra 1941. godine na Jezerskim pojatama od 30 boraca Ozrenskog NOP odreda, čije su baze bile na Svrljiškim planinama",
+    "clanci": {
+      "sr": "Сврљишко-нишавски партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q61127731": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -30143,6 +32373,27 @@
     "clanci": {
       "sr": "Војислав Лакчевић"
     }
+  },
+  "Q61129228": {
+    "vrsta": "jedinica",
+    "opis": "sastava tri čete, osnovan je 17. juna 1943. na obroncima južnog Kučaja, više sela Krivi Vir",
+    "clanci": {
+      "sr": "Тимочки партизански батаљон"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q16081689"
+      ],
+      [
+        "pominje",
+        "Q25464477"
+      ]
+    ]
   },
   "Q61129453": {
     "vrsta": "čovek",
@@ -31341,6 +33592,31 @@
       "sr": "Душан Вујовић (народни херој)"
     }
   },
+  "Q61132954": {
+    "vrsta": "jedinica",
+    "opis": "formiran je 15. septembra 1941. godine u Kučevu objedinjavanjem Zviškog, Mlavskog, Ujevačkog i Majdanpečkog partizanskog odreda, koji su od avgusta izvodili …",
+    "clanci": {
+      "sr": "Пожаревачки партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12749233"
+      ],
+      [
+        "pominje",
+        "Q12749715"
+      ],
+      [
+        "pominje",
+        "Q12761161"
+      ]
+    ]
+  },
   "Q61133200": {
     "vrsta": "čovek",
     "opis": "borac u narodnooslobodilačkom ratu u pirotskom kraju",
@@ -31420,8 +33696,23 @@
       ]
     ]
   },
+  "Q61133821": {
+    "vrsta": "jedinica",
+    "opis": "jedinica NOVJ od oktobra 1941. do januara 1943, kada je prerastao u 9. krajišku udarnu brigadu",
+    "od": "1941-10",
+    "do": "1943-01",
+    "clanci": {
+      "sh": "3. krajiški partizanski odred",
+      "sr": "Трећи крајишки партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q61133922": {
-    "naziv": "Deveta krajiška udarna brigada",
     "vrsta": "jedinica",
     "clanci": {
       "sr": "Девета крајишка ударна бригада"
@@ -31435,6 +33726,76 @@
     "clanci": {
       "sr": "Десета крајишка ударна бригада"
     }
+  },
+  "Q61133930": {
+    "vrsta": "jedinica",
+    "opis": "jedinica NOVJ aktivna od septembra 1943. do kraja rata",
+    "od": "1943-09-08",
+    "clanci": {
+      "sr": "Једанаеста крајишка ударна бригада",
+      "bs": "Jedanaesta krajiška udarna brigada"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q61134014": {
+    "vrsta": "jedinica",
+    "opis": "jedinica NOVJ aktivna od februara 1943. do kraja rata",
+    "od": "1943-02-12",
+    "clanci": {
+      "sr": "Дванаеста крајишка ударна бригада"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q328357"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ]
+    ]
+  },
+  "Q61134026": {
+    "vrsta": "jedinica",
+    "opis": "jedinica NOVJ aktivna od oktobra 1944. do kraja rata",
+    "od": "1944-10-12",
+    "clanci": {
+      "sr": "Двадесета крајишка козарска ударна бригада",
+      "sl": "20. krajiška brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q61134031": {
+    "vrsta": "jedinica",
+    "opis": "jedinica NOVJ aktivna od marta 1944. do kraja rata",
+    "clanci": {
+      "sr": "Петнаеста крајишка ударна бригада",
+      "sl": "15. krajiška brigada (NOVJ)"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q931125"
+      ]
+    ]
   },
   "Q61469828": {
     "vrsta": "čovek",
@@ -31468,6 +33829,20 @@
     "clanci": {
       "sr": "Момчило Ранковић"
     }
+  },
+  "Q65196340": {
+    "vrsta": "čovek",
+    "opis": "profesor u Učiteljskoj školi i Gimnaziji u Negotinu, pesnik, prevodilac, jedan od prvih boraca Krajinskog partizanskog odreda, član KPJ, revolucionar i učesnik …",
+    "od": "1915-01-21",
+    "clanci": {
+      "sr": "Саво Драгојевић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q20436594"
+      ]
+    ]
   },
   "Q65198804": {
     "vrsta": "čovek",
@@ -31550,6 +33925,19 @@
       ]
     ]
   },
+  "Q85991062": {
+    "vrsta": "jedinica",
+    "opis": "jedinica u sastavu NOVJ od novembra 1943. do juna 1944, kada su njegovi borci prešli u 13. i 14. hercegovačku brigadu NOVJ",
+    "clanci": {
+      "sr": "Јужнохерцеговачки партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q85992861": {
     "naziv": "Vicko Milat",
     "vrsta": "čovek",
@@ -31608,6 +33996,19 @@
       "sr": "Милосав Радуловић"
     }
   },
+  "Q85996505": {
+    "vrsta": "čovek",
+    "opis": "učitelj, pesnik, muzičar, jedan od organizatora Krajinskog partizanskog odreda, član KPJ, revolucionar i učesnik Narodnooslobodilačke borbe",
+    "clanci": {
+      "sr": "Миомир Радосављевић Пики"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q20436594"
+      ]
+    ]
+  },
   "Q85996979": {
     "naziv": "Niko Strugar",
     "vrsta": "čovek",
@@ -31653,6 +34054,19 @@
       ]
     ]
   },
+  "Q85998102": {
+    "vrsta": "čovek",
+    "opis": "profesor književnosti, publicista, pesnik, prevodilac, učesnik Narodnog oslobodilačke borbe i jedan od osnivača Krajinskog partizanskog odreda i politički …",
+    "clanci": {
+      "sr": "Предраг Костић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q20436594"
+      ]
+    ]
+  },
   "Q85998234": {
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
@@ -31674,6 +34088,36 @@
     "opis": "formiran je 22. jula 1941. godine u selu Dedina, odlukom OK KPJ za Kruševac 24. juna 1941. godine",
     "clanci": {
       "sr": "Расински партизански одред"
+    }
+  },
+  "Q85998433": {
+    "vrsta": "jedinica",
+    "opis": "jedinica u sastavu NOVJ od 5. oktobra 1941. do 28. decembra 1942. i od avgusta 1943. do 20. maja 1944. kada je ušao u sastav 20. istočnobosanske udarne brigade",
+    "od": "1941-10-05",
+    "clanci": {
+      "sr": "Романијски партизански одред"
+    },
+    "veze": [
+      [
+        "deo",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q1564131"
+      ],
+      [
+        "pominje",
+        "Q4102497"
+      ]
+    ]
+  },
+  "Q85999571": {
+    "vrsta": "čovek",
+    "opis": "učenica, pozadinski radnik, učesnik Narodnooslobodilačke borbe, član Sreskog Komiteta SKOJ−a",
+    "do": "1944-01-14",
+    "clanci": {
+      "sr": "Стојанка Радосављевић Наташа"
     }
   },
   "Q86000197": {
@@ -31793,6 +34237,45 @@
       "hr": "Duško Mrduljaš (sindikalist)"
     }
   },
+  "Q97215669": {
+    "vrsta": "jedinica",
+    "opis": "partizanska jedinica u sastavu Narodnooslobodilačke vojske i partizanskih odreda Jugoslavije tokom Drugog svetskog rata u Jugoslaviji",
+    "clanci": {
+      "sr": "Мосорски партизански одред",
+      "hr": "Mosorski partizanski odred"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q97215745": {
+    "vrsta": "čovek",
+    "opis": "partizan i politički komesar Šibensko-trogirskog partizanskog odreda",
+    "od": "1924",
+    "do": "1944",
+    "clanci": {
+      "hr": "Nenad Ravlić"
+    }
+  },
+  "Q97216192": {
+    "vrsta": "čovek",
+    "opis": "hrvatski pripadnik pokreta otpora u Drugome svjetskom ratu i komunist",
+    "od": "1922",
+    "do": "1942",
+    "clanci": {
+      "hr": "Ranko Orlić"
+    }
+  },
+  "Q97216329": {
+    "vrsta": "čovek",
+    "opis": "hrvatski pripadnik pokreta otpora u Drugome svjetskom ratu i komunist",
+    "clanci": {
+      "hr": "Silvestar Batina"
+    }
+  },
   "Q97217551": {
     "vrsta": "čovek",
     "opis": "hrvatski pripadnik pokreta otpora u Drugome svjetskom ratu",
@@ -31803,6 +34286,23 @@
       [
         "pominje",
         "Q12640709"
+      ]
+    ]
+  },
+  "Q97227000": {
+    "vrsta": "jedinica",
+    "opis": "hrvatska partizanska četa u sastavu NOP i DVJ formirana 27. ožujka 1942. u selu Kotelja od prvih partizana – ilegalaca primoštenskog, rogozničkog i trogirskog …",
+    "clanci": {
+      "hr": "Trogirsko-rogoznička četa"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q16083772"
       ]
     ]
   },
@@ -31826,6 +34326,16 @@
         "Q641691"
       ]
     ]
+  },
+  "Q104436521": {
+    "vrsta": "čovek",
+    "opis": "sudionica Narodnooslobodilačke borbe i poznata splitska komunistička aktivistkinja",
+    "od": "1913",
+    "do": "1942",
+    "clanci": {
+      "sh": "Zlata Šegvić",
+      "hr": "Zlata Šegvić"
+    }
   },
   "Q104713732": {
     "naziv": "Jože Mirtič",
@@ -32068,6 +34578,15 @@
       "mk": "Јове Михајловски"
     }
   },
+  "Q110135066": {
+    "vrsta": "čovek",
+    "opis": "makedonska radnica, organizatorka radničkog i omladinskog pokreta i borac Veleškog partizanskog odreda „Dimitar Vlahov“",
+    "od": "1924-01-20",
+    "do": "1943-01-06",
+    "clanci": {
+      "mk": "Марија Камишова - Нонча"
+    }
+  },
   "Q110135272": {
     "vrsta": "čovek",
     "opis": "Skube — makedonski komunistički deec i organizator na NOAVM",
@@ -32274,6 +34793,20 @@
       ]
     ]
   },
+  "Q124076203": {
+    "vrsta": "čovek",
+    "opis": "učesnica Narodno oslobodilačke borbe i sekretar SKOJ-a za Rasinski okrug",
+    "do": "1943",
+    "clanci": {
+      "sr": "Нада Поповић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q1273209"
+      ]
+    ]
+  },
   "Q124172206": {
     "naziv": "Operacija Schwarz",
     "vrsta": "događaj",
@@ -32349,6 +34882,16 @@
     "do": "1941-07-20",
     "clanci": {
       "sr": "Иво Новаковић"
+    }
+  },
+  "Q124303772": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe",
+    "od": "1895-08-19",
+    "do": "1942-05-17",
+    "clanci": {
+      "sh": "Steva Marković Singer",
+      "sr": "Стеван Марковић Сингер"
     }
   },
   "Q124365278": {
@@ -32586,6 +35129,85 @@
       ]
     ]
   },
+  "Q129313807": {
+    "vrsta": "jedinica",
+    "opis": "formirana je na Kalniku 4. septembra 1943. kao 2. brigada 2. operativne zone NOV i PO Hrvatske od Kalničkog udarnog bataljona Matija Gubec, Moslavačkog udarnog …",
+    "clanci": {
+      "sr": "Udarna brigada Braća Radić"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q12633385"
+      ]
+    ]
+  },
+  "Q129634628": {
+    "vrsta": "jedinica",
+    "opis": "ustanička vojna jedinica formirana u Crnoj Gori u početnom periodu NOB, i obnavljan je dva puta tokom rata",
+    "clanci": {
+      "sr": "Зетски партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q855731"
+      ],
+      [
+        "pominje",
+        "Q1419973"
+      ],
+      [
+        "pominje",
+        "Q12761191"
+      ]
+    ]
+  },
+  "Q130218219": {
+    "vrsta": "jedinica",
+    "opis": "jedinica NOVJ formirana u istočnoj Bosni u oktobru 1941. Odred je vodio teške borbe u istočnoj Bosni i uspeo da se održi tokom druge neprijateljske ofanzive",
+    "clanci": {
+      "sh": "Partizanski odred Zvijezda",
+      "sr": "Партизански одред Звијезда"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q560410"
+      ]
+    ]
+  },
+  "Q130271936": {
+    "vrsta": "događaj",
+    "opis": "poznat i kao Sremska operacija, je bila velika ofanziva Jugoslovenske armije izvedena 12. aprila 1945. godine, kojom je nakon gotovo šest meseci teški borbi …",
+    "od": "1945-04-12",
+    "clanci": {
+      "sh": "Proboj Sremskog fronta",
+      "sr": "Пробој Сремског фронта"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q609138"
+      ],
+      [
+        "pominje",
+        "Q1567617"
+      ],
+      [
+        "pominje",
+        "Q3299011"
+      ]
+    ]
+  },
   "Q130464154": {
     "vrsta": "događaj",
     "opis": "četvorodnevna bitka između partizana i četnika na obroncima planine Kopaonik, od 6. do 10. avgusta 1944. godine",
@@ -32626,6 +35248,53 @@
     "od": "1910-07-12",
     "do": "1942-11-28"
   },
+  "Q131733032": {
+    "vrsta": "jedinica",
+    "opis": "jedinica Narodnooslobodilačke vojske Jugoslavije tokom Drugog svjetskog rata",
+    "clanci": {
+      "bs": "Mostarski partizanski bataljon"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q132457686": {
+    "vrsta": "jedinica",
+    "opis": "partizanska jedinica u sastavu Narodnooslobodilačke vojske i partizanskih odreda Jugoslavije tokom Drugog svetskog rata u Jugoslaviji",
+    "clanci": {
+      "sr": "Партизански одред Зејнел Ајдини"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q12751988"
+      ]
+    ]
+  },
+  "Q132459433": {
+    "vrsta": "jedinica",
+    "opis": "je bio partizanska jedinica u sastavu Narodnooslobodilačke vojske i partizanskih odreda Jugoslavije tokom Drugog svetskog rata na Kosovu i Metohiji",
+    "clanci": {
+      "sr": "Партизански одред Емин Дураку"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ],
+      [
+        "pominje",
+        "Q862001"
+      ]
+    ]
+  },
   "Q132459457": {
     "vrsta": "jedinica",
     "opis": "partizanska jedinica u sastavu Narodnooslobodilačke vojske i partizanskih odreda Jugoslavije tokom Drugog svetskog rata na teritoriji Kosova i Metohije, Srbija",
@@ -32636,6 +35305,19 @@
     "veze": [
       [
         "deo",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q132473142": {
+    "vrsta": "jedinica",
+    "opis": "partizanska jedinica u sastavu Narodnooslobodilačke vojske i partizanskih odreda Jugoslavije tokom Drugog svetskog rata u Jugoslaviji",
+    "clanci": {
+      "sr": "Ибарски партизански одред"
+    },
+    "veze": [
+      [
+        "pominje",
         "Q155198"
       ]
     ]
@@ -32717,6 +35399,14 @@
       ]
     ]
   },
+  "Q135485818": {
+    "vrsta": "čovek",
+    "opis": "istaknuti banjalučki komunist i politički komesar Maslovarske čete Četvrtog krajiškog odreda u Drugom svjetskom ratu",
+    "clanci": {
+      "sh": "Idriz Maslo",
+      "sr": "Идриз Масло"
+    }
+  },
   "Q135594466": {
     "vrsta": "čovek",
     "opis": "sudija iz Valjeva i politički komesar partizanskog bataljona",
@@ -32779,6 +35469,21 @@
       ]
     ]
   },
+  "Q136705740": {
+    "vrsta": "čovek",
+    "opis": "učitelj i pripadnik NOVJ",
+    "od": "1911",
+    "do": "1944",
+    "clanci": {
+      "sr": "Стаја Марковић"
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
+  },
   "Q137041328": {
     "vrsta": "čovek",
     "opis": "učiteljica i diplomirani filozof",
@@ -32804,6 +35509,25 @@
     "clanci": {
       "mk": "Мара Димова"
     }
+  },
+  "Q140251891": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe i general-major JA",
+    "od": "1904-11-19",
+    "do": "1950",
+    "clanci": {
+      "sr": "Мирко Крџић"
+    },
+    "veze": [
+      [
+        "borac",
+        "Q155198"
+      ],
+      [
+        "učesnik",
+        "Q697842"
+      ]
+    ]
   },
   "Q140295107": {
     "vrsta": "čovek",
@@ -32874,6 +35598,58 @@
       "sr": "Милица Стојановић Абовић"
     }
   },
+  "jakov-kranjcevic": {
+    "vrsta": "čovek",
+    "opis": "španski borac, graditelj i upravnik Centralne partizanske bolnice",
+    "od": "1909-07-25",
+    "do": "1987-07-04",
+    "clanci": {
+      "sh": "Jakov Kranjčević"
+    }
+  },
+  "jose-vijacoski": {
+    "vrsta": "čovek",
+    "opis": "makedonski partizan",
+    "od": "1917-02-05",
+    "do": "1942-10-27",
+    "clanci": {
+      "mk": "Јоше Вијачоски"
+    }
+  },
+  "meho-patak": {
+    "vrsta": "čovek",
+    "opis": "komunista i učesnik Narodnooslobodilačke borbe iz Visokog",
+    "od": "1915",
+    "do": "1942",
+    "clanci": {
+      "sr": "Мехо Патак"
+    }
+  },
+  "mesud-mujkic": {
+    "vrsta": "čovek",
+    "opis": "sindikalni organizator, revolucionar i španski borac",
+    "od": "1903-05-01",
+    "do": "1938-09",
+    "clanci": {
+      "sh": "Mesud Mujkić"
+    }
+  },
+  "milutin-smiljkovic": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe",
+    "od": "1912",
+    "do": "1944-07",
+    "clanci": {
+      "sr": "Милутин Смиљковић"
+    }
+  },
+  "mito-igumanovic": {
+    "vrsta": "čovek",
+    "opis": "student filozofije i jedan od organizatora ustanka 1941. u crnogorskom srezu kod Užica",
+    "clanci": {
+      "sh": "Mito Igumanović"
+    }
+  },
   "mokrinski-partizanski-odred": {
     "vrsta": "jedinica",
     "opis": "partizanska jedinica u najsevernijem delu Banata, između Mokrina, Krstura i Padeja; avgusta 1941. spojena sa Kikindskim odredom",
@@ -32881,6 +35657,51 @@
     "do": "1941-08",
     "clanci": {
       "sr": "Мокрински партизански одред"
+    }
+  },
+  "nada-markovic-snajcina": {
+    "vrsta": "čovek",
+    "opis": "krojačka radnica i učesnica Narodnooslobodilačke borbe",
+    "od": "1923",
+    "do": "1944-05-02",
+    "clanci": {
+      "sr": "Нада Марковић Шнајцина"
+    }
+  },
+  "nikola-vlaski": {
+    "vrsta": "čovek",
+    "opis": "revolucionar, obućarski radnik i učesnik Narodnooslobodilačke borbe",
+    "od": "1900-01-11",
+    "do": "1942-04-14",
+    "clanci": {
+      "sr": "Никола Влашки"
+    }
+  },
+  "radovan-papic": {
+    "vrsta": "čovek",
+    "opis": "učesnik Narodnooslobodilačke borbe i društveno-politički radnik",
+    "od": "1910-07-30",
+    "do": "1983-01-29",
+    "clanci": {
+      "sr": "Радован Папић"
+    }
+  },
+  "savo-medan": {
+    "vrsta": "čovek",
+    "opis": "španski borac, učesnik Narodnooslobodilačke borbe i društveno-politički radnik",
+    "od": "1903-09-16",
+    "do": "1971-01-12",
+    "clanci": {
+      "sr": "Саво Медан"
+    }
+  },
+  "vera-pavlovic": {
+    "vrsta": "čovek",
+    "opis": "jugoslovenska studentkinja, članica SKOJ-a i učesnica Narodnooslobodilačke borbe",
+    "od": "1921-02-26",
+    "do": "1945-04-29",
+    "clanci": {
+      "sr": "Вера Павловић"
     }
   }
 }

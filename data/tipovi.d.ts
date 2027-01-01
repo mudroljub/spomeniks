@@ -50,7 +50,7 @@ export interface Spomenik {
    * oba obavezna. „[tekst](Q-id)“ je link stavke iz `posveta`; uz opis se red „Posvećeno“ ne prikazuje. */
   opis?: Prevod
   vrsta: Vrsta
-  /** važnost od 0 do 20, za redosled i zum na mapi (docs/BODOVANJE.md); od 8 je spomenik čuven. Računa se pri čuvanju po alati/bodovanje.py */
+  /** važnost, za redosled i zum na mapi (docs/BODOVANJE.md); računa se pri čuvanju po alati/bodovanje.py */
   ocena: number
   /** redosled među jednako ocenjenim, veći ide prvi; računa se zajedno sa ocenom */
   prednost: number
@@ -85,6 +85,8 @@ export interface Spomenik {
   stanje?: Stanje
   /** samo uz stanje `zatvoren`, upisuje se ručno: mesto vredi videti i kad se ne može ući (docs/BODOVANJE.md) */
   vrediSpolja?: boolean
+  /** do mesta se ne može doći slobodno, npr. vojni krug uz dozvolu; upisuje se ručno, samo `true` (docs/BODOVANJE.md) */
+  nepristupacan?: boolean
   /** godina izvora stanja kad je stariji, pa stanje možda više ne važi; računa je `sacuvaj_bazu` iz data/izvori/izvori-stanja.json */
   stanjeGodina?: number
 }

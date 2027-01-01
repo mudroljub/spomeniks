@@ -960,7 +960,7 @@ export default class Detalji extends HTMLElement {
   praviOpis(spomen) {
     const opis = this.opisSpomenika(spomen)
     if (!opis) return ''
-    const tekst = escapeHtml(opis).replace(/\[([^\]]+)\]\((Q\d+)\)/g, (_, deo, q) => this.linkPosvete(q, deo))
+    const tekst = escapeHtml(opis).replace(/\[([^\]]+)\]\(([\w-]+)\)/g, (_, deo, q) => this.linkPosvete(q, deo))
     return `<span class="opis"><span class="tekst">${tekst}</span><button aria-label="${t('ceoOpis')}" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span>`
   }
 

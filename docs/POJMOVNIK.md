@@ -24,7 +24,7 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | --- | --- |
 | **očuvan** | podrazumevana oznaka za zapis bez posebnog stanja |
 | **oštećen** | stoji, ali je zapušten, devastiran ili bez nekog dela |
-| **ruševina** | srušen spomenik čiji su ostaci na mestu. Gubi od nula do dva boda, prema tome [šta ima da se vidi](BODOVANJE.md#ruševine). |
+| **ruševina** | srušen spomenik čiji su ostaci na mestu. Gubi bodove prema tome [šta ima da se vidi](BODOVANJE.md#ruševine). |
 | **uklonjen** | na mestu je ostalo samo golo postolje ili ništa. Značajan zapis može ostati dostupan preko linka, pretrage ili filtera po stanju. |
 | **zatvoren** | muzej ili kuća u koju se ne može ući |
 | **nepoznato** | postoji razlog za sumnju da spomenik još stoji. Ovo je oznaka stanja. |
@@ -37,6 +37,7 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **natpis** | tekst koji piše na samom spomeniku |
 | **posveta** | osoba, jedinica ili događaj kome je spomenik posvećen. Kad postoji odgovarajući članak, veza može biti upisana preko Wikidata oznake, na primer `Q4087316`. |
 | **uopštena posveta** | ustanak, NOB, revolucija ili pali borci. Ne donosi bod, za razliku od posvete događaju koji ima [svoje vreme i mesto](BODOVANJE.md#posveta). |
+| **imenjak** | druga osoba ili jedinica istog imena. Osobu razlikuju godine, mesto, ratno ime ili uloga, a jedinicu kraj u kome je delovala, [pa se članak ne povezuje samo po imenu](../.claude/skills/spomenici-zetva/references/autori-i-posvete.md#ličnosti-bez-članka). |
 | **autor** | osoba koja je oblikovala spomenik. „(?)“ iza imena znači da nije potpuno siguran. Uz fotografiju se navodi **fotograf**. |
 | **Više** | link uz naslov vodi na članak o spomeniku, a link na kraju opisa vodi na članak o glavnoj posveti |
 
@@ -47,6 +48,8 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **glavna slika** | fotografija zapisa koja se koristi u traci i u prozoru. Za prozor prednost ima slika koja pokazuje sadašnje stanje. |
 | **Nekad / Sad** | dugmad za prelazak između dve fotografije istog spomenika. Prozor se otvara na „Sad“ kad postoji noviji kadar. Jedina stara slika uklonjenog ili srušenog spomenika može nositi samo oznaku „Nekad“. |
 | **arhivska fotografija** | stari snimak koji dokumentuje nastanak, otkrivanje ili raniji izgled spomenika |
+| **snimak** | fotografija kao dokaz, i kad je ne prikazujemo: pokazuje izgled, stanje, natpis, delove celine, a nekad i mesto |
+| **serija** (prizor) | snimci istog autora na istom mestu. Gledaju se zajedno, a za karticu se bira jedan kadar. |
 | **neprikazane slike** | dodatne slike koje čuvamo uz zapis sa potpisom i izvorom, van prozora aplikacije |
 | **potpis slike** | tekst ispod fotografije sa imenom fotografa ili izvorom i oznakom licence kad je poznata. Uz staru sliku stoje godina i, po potrebi, kratak opis kadra. Knjiga se ne navodi, a sajt Hronologija da: „1951 · Hronologija“. |
 | **izvor slike** | link uz potpis koji vodi na stranicu konkretne fotografije ili na galeriju ili članak u kojem je objavljena |
@@ -69,10 +72,10 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **Yu / Post-Yu** | period podizanja. Post-Yu je spomenik podignut od 1992; svi ostali, i oni bez poznate godine, vode se kao Yu. |
 | **moje posete** | putnikove oznake „Želim posetiti“ i „Posećeno“ |
 | **ocena** (bodovi) | važnost spomenika za putnika. Određuje od kog zuma sme da se pojavi na mapi. [Bodovanje](BODOVANJE.md) |
-| **čuven** | spomenik sa ocenom 8 ili više, predviđen za prikaz od početnog zuma |
+| **čuven** | spomenik sa visokom [ocenom](BODOVANJE.md), predviđen za prikaz od početnog zuma |
 | **važan** | u izveštaju o slikama posebna grupa po vrsti spomenika, posle čuvenih |
-| **urednički izbor** (urednički bod) | jedan ili dva boda koja dodeljuješ samo ti |
-| **tura** | u aplikaciji putovanje sa više stanica. Pri lociranju je to deset pregledanih predmeta, svaki sa zabeleženim ishodom. |
+| **urednički izbor** (urednički bod) | [bodovi](BODOVANJE.md#urednički-izbor) koje dodeljuješ ili oduzimaš samo ti |
+| **tura** | u aplikaciji putovanje sa više stanica. Pri lociranju je to [dogovoren broj](../AGENTS.md) pregledanih predmeta, svaki sa zabeleženim ishodom. |
 
 ## Rad na podacima
 
@@ -82,17 +85,22 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **prinos** | koliko je novog žetva stvarno donela |
 | **izvor** | sajt, knjiga ili registar iz kog potiče podatak o spomeniku. Konkretna fotografija može imati sopstveni izvor. [Pravila o izvorima](IZVORI.md) |
 | **Spomenik Database** (database) | sajt [spomenikdatabase.org](https://www.spomenikdatabase.org/) o najpoznatijim spomenicima. Strana o spomeniku donosi bodove. |
-| **Jokić** | turistički vodič i autokarta Gojka Jokića iz 1986. Oba donose bodove, jer su pisani za putnike. |
+| **Jokić** | turistički vodič i autokarta Gojka Jokića iz 1986. Oba donose bodove, jer su pisani za putnike, ali se ne sabiraju. |
 | **Commons** | Wikimedia Commons, zbirka slika sa stranicom za svaki fajl na kojoj se proveravaju autor i licenca |
+| **Knöki** | autor najvećeg albuma partizanskih spomenika na Flickr-u i, uz Commons, najvažniji izvor slobodnih slika. Na Partisan Memorials Wiki potpisan je kao Knoken. |
+| **popis slika** | [lokalni spisak](../.claude/skills/spomenici-slike/SKILL.md#postupak) slobodnih slika sa mestom, vrstom i autorom, u kome se traži bez interneta |
+| **beleška** | šta je viđeno na snimku i šta još treba proveriti, da se isti snimak ne gleda dvaput |
 | **Hronologija** | sajt [Hronologija izlaganja skulpture](https://skulptura-hronologijaizlaganja.rs/), izvor starih slika i knjiga |
 | **arhiva** | sačuvani zapisi izvan aplikacije. Zapis se vraća na mapu kad se nađe ono što mu je nedostajalo, na primer slika ploče. |
 | **kandidat** | pronađena fotografija ili podatak koji tek treba proveriti ili odabrati za upis |
 | **dokaz** | konkretna strana, fotografija, natpis ili drugi trag koji potvrđuje podatak |
-| **sporno** (otvoreno pitanje) | izvori se ne slažu ili nema potvrde, pa čeka nov dokaz. [Spisak](../data/provere/slucajevi.json) |
+| **otvoreni slučaj** (sporno, otvoreno pitanje) | izvori se ne slažu ili nema potvrde, pa čeka nov dokaz. Slučajevi se rešavaju po grupama bliskih mesta. [Spisak](../data/provere/slucajevi.json) |
+| **upozorenje** | trajna zabrana ili oprez, na primer da dva slična spomenika nisu isti. Ne čeka rešenje. [Spisak](../data/provere/upozorenja.json) |
+| **dvojnik** (duplikat) | isti spomenik upisan dvaput, često pod imenom susednog sela. Spaja se u jedan zapis. |
 | **mreža znanja** | [lokalna zbirka](../data/izvori/znanje.json) podataka o ljudima, jedinicama, događajima i organizacijama, povezana sa zapisima spomenika |
 | **plan** | privremeni dokument za veći posao. Briše se kad je posao gotov, a pravila i nerešeno prelaze na stalno mesto. |
 | **skil** (veština) | uputstvo po kome agent radi jednu vrstu posla, na primer nazive ili slike |
-| **pouka** | pravilo izvučeno iz ispravke, upisano u skil da se greška ne ponovi |
+| **pouka** | pravilo izvučeno iz ispravke ili uspešnog postupka, upisano na jedno mesto gde će se sledeći put pročitati |
 
 ## Kratki nalozi
 
@@ -106,12 +114,13 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **kropuj** ili **proširi** | isečem kadar bliže spomeniku ili vratim deo koji je isečen |
 | **obriši** | brišem trajno |
 | **odvoj** ili **razdvoj** delove | svaki deo dobija svoj zapis u celini |
+| **reši otvorene slučajeve** | prolazim ih po grupama, prvo kroz naše podatke, i svaki rešen odmah upisujem |
 | **pronađi delove** | pregledam slike i izvore celine i popišem [šta sve sadrži](../.claude/skills/spomenici-zetva/references/spomen-park.md) |
 | **prebaci u nekad** | slika prelazi pod tab „Nekad“ |
 | **u arhivu** | spomenik nestaje iz aplikacije, a podaci ostaju |
 | **imamo li** ili **proveri** + link | uporedim ga sa našim zapisima. Google link spomenika koji imamo upišem odmah. |
 | **dodaj bod** | upišem urednički bod za taj spomenik |
-| **izvuci pouke** | upišem pravila iz ispravki u skil |
+| **izvuci pouke** | ažuriram sve što treba: pravila u skilovima i `docs/`, izraze ovde, izvore u evidenciji, mrežu znanja i memoriju agenta |
 | **dalje** | prelazim na sledeću stavku |
 | **nastavi** ili **kreni** | radim dogovoreni posao |
 | **samostalno** | radim ceo plan bez pitanja, sporno upisujem, a izveštaj dajem na kraju |

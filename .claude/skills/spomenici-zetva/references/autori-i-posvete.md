@@ -6,7 +6,7 @@ Postupci dopune postojećih zapisa. Otvorena pitanja za mesto ili autora ispisuj
 
 Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--broj`). Računa se iz baze, pa dopunjen predmet sam ispada; uz svaki stoje članak, izvor i ključevi ranijih provera, koje treba pročitati pre pretrage. Red nije nalog da se ceo spisak odmah obradi.
 
-- **Ko ulazi:** čuveni predmeti (ocena 8 i više), memorijalni parkovi, spomen-groblja, muzeji i spomen-kuće, a spomenici, statue i reljefi samo sa poznatim autorom ili člankom. Biste su sledeća grupa; obeležja, obična groblja i ploče nisu u redu.
+- **Ko ulazi:** čuveni predmeti, memorijalni parkovi, spomen-groblja, muzeji i spomen-kuće, a spomenici, statue i reljefi samo sa poznatim autorom ili člankom. Biste su sledeća grupa; obeležja, obična groblja i ploče nisu u redu.
 - **Šta nije propust:** autor celog parka, `posveta` uz sadržajan opis, prazna `wiki`, `natpis` ili adresa.
 - **Neuspeh:** polje koje se ne može razrešiti bez novog dokaza upisati, sa razlogom, u `data/provere/sredjivanje.json#dopuna-nereseno`; alat ga tada izostavlja. Dokazi i stare vrednosti idu u `data/provere/`.
 
@@ -14,6 +14,8 @@ Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--b
 
 - **Različiti datumi se ne mešaju:** osnivanje ustanove, gradnja zgrade, izrada skulpture, otkrivanje, preseljenje, obnova, kao ni datum ploče ili prethodnika. Najpre razrešiti identitet objekta.
 - **Registracija ili objava iz godine Y** dokazuje samo postojanje do tada, pa se upisuje „pre Y+1“.
+- **Muzej i spomen-kuća** dobijaju godinu otvaranja postavke, ne gradnje kuće ni rešenja o zaštiti. Kad se traže godine na mreži, prvo idu oni (sajt muzeja, culture.si, hrcak.srce.hr, mdc.hr): opšta pretraga za seoske spomenike i kuće heroja ne daje skoro ništa.
+- **Opis kuće heroja** daje knjiga „Narodni heroji Jugoslavije“ ([A–M](https://znaci.org/00003/977.pdf), [N–Ž](https://znaci.org/00003/978.pdf)): uloga u ratu i kako je stradao, jer „posvećeno heroju“ prozor već ispisuje. U tekstu PDF-a nema slova č, ć, š, ž i đ, a stupci su izmešani, pa se biografija traži po rodnom mestu i datumu rođenja, a kraj čita posebno.
 - **Akademski izvor ima prednost** (odluka korisnika) nad Wikijem, društvenim mrežama i lokalnim objavama.
 
 ## Autori
@@ -37,7 +39,7 @@ Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--b
 
 - **Upit:** `python -I alati/znanje.py <ime ili Q-id>` ispisuje datume, opis, članke, odnose sa drugim stavkama i naše spomenike.
 - **Polja:** `vrsta` (`čovek`, `jedinica`, `događaj`, `organizacija`, `mesto`, `pojam`), `od` i `do` (rođenje i smrt, odnosno početak i kraj ili osnivanje i ukidanje), `heroj`, `opis`, `clanci` po jeziku i `veze`. `naziv` se upisuje samo kad stavka nije u `posvete.json`.
-- **Greška u izvoru** ispravlja se u `ISPRAVKE` u alatu, sa razlogom, da ostane i posle ponovnog preuzimanja.
+- **Greška u izvoru** ispravlja se u `ISPRAVKE` u alatu, sa razlogom, da ostane i posle ponovnog preuzimanja. Posle dopune pregledaj nove stavke: čovek bez podataka na Wikidati upisuje se kao `pojam`, a uvod makedonskog ili slovenačkog članka kao nepreveden opis.
 - **Datum je tačan onoliko koliko se izvori slažu:** `1941-08-04`, `1941-08` ili `1941`. Kad datuma nema, izvori se ne slažu ni o godini ili ga ne navode.
 - **Veza je `[odnos, oznaka]`**, a kad se zna vreme `[odnos, oznaka, od, do]`. Odnosi su zatvoren spisak `ODNOSI` u alatu (borac, komandant, član, učesnik, zatočen, deo, srodstvo…), koji određuje i koje vrste stavki povezuju. Veza se upisuje jednom, na strani onoga ko je borac, komandant ili deo, a alat je čita i sa druge strane.
 - **Odnos dolazi samo iz Wikidata svojstva ili kategorije srpske Vikipedije** („Борци Прве пролетерске бригаде“) ili spiska pripadnika u knjizi o jedinici, kad se ime jednoznačno poklapa, nikad iz pogađanja po tekstu. `pominje` znači da izvor jedne stavke pominje drugu, a odnos nije poznat: pre upisa u opis spomenika potvrdi ga u članku ili drugom izvoru.
@@ -52,9 +54,23 @@ Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--b
 
 - Kandidate traži preko OSM `subject:wikidata` i Wikidata P547. Uparivanje po OSM ID-ju ili blizini potvrdi nazivom, vrstom i posvetom: susedno obeležje može biti posvećeno drugoj osobi.
 - Svaki narodni heroj ima članak: bista, spomenik, ploča i kuća heroja imaju posvetu sa člankom, prvo sa srpske Vikipedije (korisnik, 2026-12-31). Svi heroji iz njenih kategorija „Народни хероји“ su u `znanje.json`, pa se prvo pita alat, a ne mreža. Zvanje narodnog heroja je najviša počast, pa ga putnik uvek vidi (korisnik, 2026-12-31): bez opisa ga ispisuje prozor, prema oznaci `heroj` koju alat iz mreže prenosi u `posvete.json`, a uz opis stoji u [prvoj rečenici](standard.md). Upisuje se uvek kad ga izvor navodi, i kad ga ploča ne pominje, i ispred imena heroja koji je u opisu samo pomenut. Bista često nosi nadimak ili skraćeno ime („Joca“, „Brana“), a članak puno; potvrđuju ih natpis, godine i mesto, a biografije su u knjizi „Narodni heroji Jugoslavije“ ([A–M](https://znaci.org/00003/977.pdf), [N–Ž](https://znaci.org/00003/978.pdf)). Imenjaka razdvajaju mesto, godine i ratno ime: Nikola Hećimović ubijen 1929. nije heroj Nikola Hećimović Bracija.
-- Za ostale ličnosti koriste se jezička stabla kategorija partizana; pripadnost kategoriji i slična osnova prezimena nisu dovoljan dokaz identiteta.
+- Ličnosti koje nisu heroji traže se zbirno, po [postupku za ličnosti](#ličnosti-bez-članka). Pomažu i jezička stabla kategorija partizana; pripadnost kategoriji i slična osnova prezimena nisu dovoljan dokaz identiteta.
 - Jedinice traži u kategorijama brigada, odreda, divizija i korpusa NOVJ, uz nazive i alijase. Veze P361/P749 same daju nepotpun spisak. Potvrdi vrstu jedinice, redni broj i puno ime: Gorenjski nije crnogorski, Kosovelova nije kosovska brigada, a ista brojka se javlja kod različitih jedinica. Bataljon ili četa dobija posvetu brigade/odreda samo kada je ona navedena u nazivu.
 - Osnivanje jedinice upućuje na tu jedinicu. Kod ustanka potvrdi konkretan događaj i članak; „Poziv na ustanak“ kao naziv skulpture sam ne potvrđuje posvetu određenom ustanku.
   - U ranijem prolazu korišćeni su članci „Ustanak u Srbiji 1941.“, „Ustanak u Crnoj Gori 1941.“, „Ustanak u NDH“ za Hrvatsku/BiH i makedonski članak o ustanku 1941; za slovenačku „vstaju“ i opšte jugoslovenske godišnjice „Ustanak u okupiranoj Jugoslaviji“. Potvrdi da se konkretan natpis odnosi na taj događaj pre ponavljanja veze.
   - Ploče odborima i aktivistima Osvobodilne fronte poveži sa OF kada to potvrđuje posveta; razlikuj OF, VOS i osnivanje KPH kao zasebne organizacije/događaje.
 - Bez odgovarajućeg članka prenesi konkretne podatke o posveti kao kratak tekst, prema potvrđenom izvoru. Tekst stoji iza „Posvećeno:“, pa je ličnost u nominativu, kao i kad ima link („Laza Stojanović“), a grupa, jedinica i događaj u dativu („borcima …“); nikad genitiv ni „na mjestu smrti …“. Kad se nominativ imena ne zna pouzdano (Savo ili Sava), ostaje dativ (korisnik, 2026-12-31). Ne dodaj samo opšte pojmove poput NOB-a, NOVJ, Drugog svetskog rata ili bratstva i jedinstva; članak o samom spomeniku nije njegova posveta.
+
+### Ličnosti bez članka
+
+Za više bista, ploča i grobova odjednom, umesto pretrage po jednom imenu:
+
+1. **Prvo mreža znanja.** Ime iz naziva, posvete, opisa i natpisa uporedi sa svim ličnostima u `znanje.json`, u svim padežima i u oba pisma. Kad jedan spomenik dobije posvetu, istu dobijaju i svi drugi zapisi te osobe, na mapi, u spisku bez lokacije i u arhivi. To upiši, pa na mreži traži samo ono što ostane (korisnik, 2026-12-31).
+2. **Zatim Wikidata, zbirno po imenima.** SPARQL upit sa spiskom imena u `VALUES`, latinicom (`sh`, `hr`, `sl`, `en`) i ćirilicom (`sr`, `mk`), preko `rdfs:label|skos:altLabel` i `P31 = Q5`, vraća samo tačna poklapanja. Datume, opise i linkove tih kandidata zatim daje `wbgetentities`. Upit po godini rođenja i SPARQL sa svim detaljima odjednom često isteknu.
+3. **Isto ime nije dokaz.** Potrebno je i poklapanje bar jednog: godine smrti ili rođenja (korisnik, 2026-12-31), mesta, ratnog imena ili uloge. Stavka bez ijednog podatka osim imena se ne povezuje. Kad se godina smrti razlikuje, a sve ostalo slaže, posveta se upisuje, a razlika ide u `dilema`; drugačije mesto i okolnosti pogibije znače imenjaka. Odbijeni idu u `odbijeno` iste odluke, sa razlogom, da se ne traže ponovo.
+4. **Opis i prevod prate posvetu.** Zapis sa opisom dobija link u prvoj rečenici na oba jezika, a čuvenom se obnavlja i [ruski opis](../../spomenici-nazivi/references/ruski.md#dopuna), jer ga promena domaćeg briše. Link se dodaje postojećem opisu, a ne zamenjuje ga: uporedi staru i novu verziju, da se ne izgubi ime, broj ili događaj koji je putnik već mogao da pročita.
+5. **Kontrola posle upisa:** uz svaki izmenjen ID uporedi naziv zapisa i naziv posvete. ID se prenosi ceo, nikad skraćen iz ispisa, jer je početak jednog ID-ja često ceo ID drugog spomenika u istom mestu.
+
+**Jedinice i bitke** se uparuju isto, po spiskovima iz kategorija Vikipedije: broj, kraj i vrsta jedinice moraju da se slože, a uz bitku i mesto i vreme. Jedinica bez broja se ne pogađa; četa i bataljon dobijaju posvetu brigade ili odreda samo kad je navedena. Automatski nađen članak pročitaj bar u uvodu: isto mesto može imati i četničku bitku. Isto ime nose i odredi iz različitih krajeva (Posavskih ima u Srbiji, Bosni i Hrvatskoj), pa kraj spomenika uporedi sa člankom; greške zbirno pokazuje spisak odreda čiji su spomenici u više država. Članak bez stavke na Wikidati povezuje se samo kad kaže više od opšte rečenice.
+
+Prazan ishod ne znači da članka nema: može biti pod drugim oblikom imena ili nadimkom, pa se važnija ličnost proverava i pojedinačno.

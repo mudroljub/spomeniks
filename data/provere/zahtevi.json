@@ -8,16 +8,16 @@
     "broj": 1
   },
   "commons.wikimedia.org": {
-    "dan": "2026-12-31",
-    "broj": 75
+    "dan": "2027-01-01",
+    "broj": 2
   },
   "thumb.wikimedia.org": {
-    "dan": "2026-12-31",
-    "broj": 392
+    "dan": "2027-01-01",
+    "broj": 6
   },
   "live.staticflickr.com": {
-    "dan": "2026-12-31",
-    "broj": 287
+    "dan": "2027-01-01",
+    "broj": 2
   },
   "www.xiwl.com": {
     "odbijeno": "2026-12-31 HTTP 403, umanjena slika preko img_auth.php/thumb; API je pre toga radio"
@@ -37,5 +37,17 @@
   },
   "overpass-api.de": {
     "odbijeno": "2026-12-31 HTTP 406, zbirni upit za spomenike oko deset mesta"
+  },
+  "nominatim.openstreetmap.org": {
+    "odbijeno": "2027-01-01, odgovor nije JSON, prvi upit za Novo Selo kod Glogovca"
+  },
+  "www.facebook.com": {
+    "odbijeno": "2027-01-01, bezbednosna provera naloga posle tri otvorene objave"
+  },
+  "assets.st-note.com": {
+    "odbijeno": "2027-01-01 HTTP 403, preuzimanje slika; stranice na note.com se otvaraju u browseru"
+  },
+  "www.wikiwand.com": {
+    "odbijeno": "2027-01-01 HTTP 403, provera da li je posetilac robot"
   }
 }

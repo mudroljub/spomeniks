@@ -43,6 +43,7 @@ test('tura bira dostupna mesta, uključujući ruševine i zatvorena mesta koja v
     spomenik('cuven-uklonjen', 'spomenik', {stanje: 'uklonjen', ocena: 0}), spomenik('bolnica', 'muzej', {stanje: 'zatvoren', vrediSpolja: true}),
     spomenik('cuven-zatvoren', 'muzej', {stanje: 'zatvoren', ocena: 0}),
     spomenik('nepotvrdjen-opstanak', 'spomenik', {stanje: 'nepoznato', ocena: 9}),
+    spomenik('vojni-krug', 'spomenik', {nepristupacan: true, ocena: 9}),
     spomenik('rusevina', 'spomenik', {stanje: 'rusevine'}), spomenik('ostecen', 'spomenik', {stanje: 'ostecen'}),
   ]
   assert.deepEqual(ids(izaberiStanice(rows, oblast, vrstePoVaznosti)), ['bolnica', 'ostecen', 'rusevina'])

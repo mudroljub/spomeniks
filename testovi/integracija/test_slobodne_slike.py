@@ -89,6 +89,10 @@ class SlobodneSlikeTest(unittest.TestCase):
         ii = {'extmetadata': {'Artist': {'value': 'Unknown author<span style="display: none;">Unknown author</span>'}}}
         self.assertEqual(slobodne_slike.cist(ii, 'Artist'), 'Nepoznat autor')
 
+    def test_vreme_iz_potpisa_nije_deo_imena_autora(self):
+        ii = {'extmetadata': {'Artist': {'value': 'Quahadi <b>Añtó</b> 10:41, 1 October 2010 (UTC)'}}}
+        self.assertEqual(slobodne_slike.cist(ii, 'Artist'), 'Quahadi Añtó')
+
     def test_prvo_odbijanje_prekida_rad_i_kad_server_dozvoljava_ponavljanje(self):
         odbijeno = urllib.error.HTTPError('https://primer.org', 429, 'Too Many Requests', {'Retry-After': '1'}, None)
         with patch.object(slobodne_slike.time, 'sleep'), patch.object(slobodne_slike, 'zabelezi') as belezi, \

@@ -36,9 +36,9 @@ const proveriOblast = oblast => {
   }
 }
 
-/** Stanici automatske ture potrebna je potvrđena lokacija i nešto što putnik može da vidi.
+/** Stanici automatske ture potrebna je potvrđena i pristupačna lokacija i nešto što putnik može da vidi.
  * @param {import('../../data/tipovi').Spomenik} spomenik */
-const vrediObici = ({priblizno, bezLokacije, stanje, vrediSpolja}) => !priblizno && !bezLokacije
+const vrediObici = ({priblizno, bezLokacije, nepristupacan, stanje, vrediSpolja}) => !priblizno && !bezLokacije && !nepristupacan
   && stanje !== 'uklonjen' && stanje !== 'nepoznato' && (stanje !== 'zatvoren' || vrediSpolja)
 
 /** Celina i njeni spomenici su jedna stanica, koju predstavlja najvažniji među njima.

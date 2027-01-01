@@ -10,7 +10,7 @@ Radi po verovatnoći uspeha, ne redom kroz radni spisak: najpre konkretni objekt
 
 ### Izbor ture i cena potvrde
 
-- **Najmanje 50% je prag, ne dokaz efikasnosti** (korisnik, 9.11.2026): radi u turama po deset i odvojeno beleži potvrđene lokacije, kandidate, razrešene identitete i sklonjene pogrešne oznake. U procenu napora uključi preliminarne pretrage, neuspele zahteve i vreme; poslednji prolaz nije merio sve te troškove, pa njegovih 5/10 ne dokazuje dobar odnos rezultata i vremena.
+- **Najmanje 50% je prag, ne dokaz efikasnosti** (korisnik, 9.11.2026): radi u [turama](../../../../AGENTS.md) i odvojeno beleži potvrđene lokacije, kandidate, razrešene identitete i sklonjene pogrešne oznake. U procenu napora uključi preliminarne pretrage, neuspele zahteve i vreme; poslednji prolaz nije merio sve te troškove, pa njegovih 5/10 ne dokazuje dobar odnos rezultata i vremena.
 - **Plan prethodi detaljnoj pretrazi:** za kandidata navedi važnost, konkretan izvor položaja, raniji ishod i razlog zašto sada ima bolju šansu. Prednost imaju postojeći registarski broj/EŠD, imenovana današnja ustanova i već potvrđena mala celina. Sama fotografija bez GPS-a ili naziv „centar sela“ slabiji su tragovi; ne popunjavaj njima desetku radi broja. Ne izmišljaj procente pouzdanosti.
 - **Ne popravljaj skor promenom imenitelja:** čuvaj prvobitni izbor i stvarno pregledane predmete. Ako menjaš izbor ili metod, zabeleži zašto i prethodno utrošen napor; neuspešni pokušaji ne nestaju iz izveštaja. Iscrpljene slučajeve ponovi samo uz novi dokaz ili jasno primenjivo novo pravilo.
 - **Menjaj izvor čim se pokaže prepreka:** kada nema GPS-a, ustanova nije ista ili je satelitski detalj zaklonjen, pređi na konkretnu adresu, registarski karton ili plan. Više opštih upita i veći broj preuzetih slika nisu napredak bez novog podatka o položaju. Za više predmeta iz istog registra koristi isti provereni postupak, uz pojedinačnu proveru identiteta.
@@ -66,6 +66,7 @@ Koordinate iz spiskova kulturnih dobara na srpskoj Vikipediji i Wikidati mogu da
 ## Traženje i spajanje duplikata
 
 - Poredi oba spiska preko zajedničkih čitača. Kombinuj normalizovan naziv, puno mesto i opštinu, posvetu, autora, fotografiju, blizinu i izvor; ne zahtevaj istu godinu, vrstu ili naziv. Širi poređenje i na različite nazive istog autora i iste posvete. Približne tačke u centru sela nisu dokaz istog objekta, a velika razlika tačaka može biti greška lokacije; istoimena sela proveri prema opštini izvora.
+- **Isti autor u krugu od 7 km** najbrže otkriva dvojnike: uporedi parove iz oba spiska u kojima je bar jedan zapis bez slike, bez tačke ili sa približnom tačkom, a godine se ne isključuju. Mesto se često razlikuje, jer knjiga navodi jedno selo, a Google susedno ili zaselak. Par je samo kandidat: isti vajar je radio za susedna sela i iste godine (Bač i Selenča), pa presuđuje katalog ili slika.
 - Prvo čitaj kataloge i Partisan Memorials Wiki. Isti izvor može imati istorijski i noviji red istog objekta, ili različitu godinu u zaglavlju i u tekstu. Wiki koji prepisuje katalog nije nezavisna potvrda; potraži izričitu vezu, isti natpis, broj žrtava, fotografiju ili adresu. Različite posvete, kuće, jame i delovi naselja mogu potvrditi zasebne objekte uprkos istom naslovu.
 - Razlikuj preseljenje istog predmeta, zamenu na istom mestu i dve istovremeno postojeće celine. Potvrđeno preseljenje nema dva aktuelna zapisa. Kada se objedine istorijske verzije iste ploče ili obeležja, u opisu zadrži godine i istoriju zamene; uklanjanje ranije ploče ili pojedinačne statue ne prenosi se kao stanje čitave sačuvane celine. Park i samostalno delo u njemu ne spajaj samo zbog zajedničkog mesta.
 - Pre upisa pripremi mapu uklonjeni ID → zadržani ID i očekivane stare vrednosti. Pod jednom bravom ponovo učitaj oba spiska i povezane metapodatke. Zadrži potvrđenu tačku i postojeći ID, prenesi nedostajuće podatke i sva potvrđena imena autora, izvor, izvor stanja i provere; nesaglasne podatke sačuvaj uz dokaz odluke. Ne vraćaj polja koja su uklonjena iz važećih tipova.
@@ -78,6 +79,12 @@ Pre lociranja, spajanja ili vraćanja zapisa pročitaj pitanja i upozorenja za t
 
 - `data/provere/slucajevi.json`: samo otvorena pitanja koja treba rešiti, sa dokazom koji nedostaje. Razrešeno se briše.
 - `data/provere/upozorenja.json`: ono što se ne rešava, a štiti od greške: šta nije isti objekat, šta ne unositi, ne spajati i ne tražiti ponovo.
+
+Više otvorenih pitanja rešavaj ovim redom:
+
+1. **Sva pitanja prvo kroz naše podatke:** oba spiska, arhiva, snimci iz popisa slika sa beleškama i strana kataloga iz koga zapis potiče. Stranu skenirane knjige pogledaj kao sliku: da li mesto ima jedan red ili dva obično odlučuje da li su zapisi isti spomenik. Tek preostala idu na mrežu, po grupama koje ispisuje alat.
+2. **Rešeno upiši odmah**, pre sledećeg pitanja, a napredak javljaj brojem rešenih.
+3. Kad ni naši podaci ni jedna ciljana pretraga ne daju odgovor, premesti u `upozorenja.json` ono što čuva od greške. Pitanje ostaje otvoreno samo ako se zna koji dokaz nedostaje i gde bi mogao da bude; to upiši u belešku.
 
 Stavku koja ima i pitanje i upozorenje podeli na dve. U oba fajla ide samo ono što se iz baze ne vidi. Arhivirani objekat vraćaj samo uz potvrdu da postoji.
 

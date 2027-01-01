@@ -68,9 +68,9 @@ Dnevne granice nema (korisnik, 2026-12-31): traži se polako, kao čovek a ne ka
 |---|---|
 | Commons, sličice | jedna po jedna, u neravnomernom razmaku koji pravi alatka |
 | Commons, podaci | jedan zahtev za 50 izabranih fajlova, samo ako kopija nema autora ili licencu |
-| QLever | jedan po jedan upit, pauza 2 s, odgovor se čuva |
-| Flickr | jedan proces, pauza 3 s, samo izabrane fotografije |
-| Zenodo, Panoramax, ostali sajtovi | pauza 3 s |
+| QLever | po [pravilima kopije](kopija-commonsa.md) |
+| Flickr | jedan proces, pauza koju pravi alatka, samo izabrane fotografije |
+| Zenodo, Panoramax, ostali sajtovi | pauza iz [pravila prema serverima](../../spomenici-zetva/SKILL.md#pravila-prema-serverima) |
 | Vikipedije i Vikipodaci | zatvoreni do korisnikovog naloga |
 
 - **Prvo odbijanje je kraj** za taj server, do korisnikovog naloga.

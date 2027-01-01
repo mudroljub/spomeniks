@@ -1197,7 +1197,7 @@
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
     "naziv": "Spomenik Database",
     "status": "delimično",
-    "obradjeno": "Pojedinačne stranice; spisak svih strana spomenika (obe strane galerije) upoređen sa bazom 2026-12-29; od stranica gradova samo Skoplje. 30.12.2026. svih 891 markera dostavljenog Scribble Maps izvoza upoređeno je sa bazom. Upisano šest novih objekata na mapu i porušeni spomen-dom u Divoselu u arhivu. Dopunjeno deset postojećih zapisa. Zabojnica je otvoren slučaj. 31.12.2026. strane Begunje, Bihać, Jasenica, Kruševo i Podgora pročitane su cele zbog delova celina; njihove slike delova su upisane. Zbog stanja su istog dana pročitane i strane Ilirska Bistrica, Jajce, Skoplje, Gornji Jelovac, Jajinci i Zenica.",
+    "obradjeno": "Pojedinačne stranice; spisak svih strana spomenika (obe strane galerije) upoređen sa bazom 2026-12-29; od stranica gradova samo Skoplje. 30.12.2026. svih 891 markera dostavljenog Scribble Maps izvoza upoređeno je sa bazom. Upisano šest novih objekata na mapu i porušeni spomen-dom u Divoselu u arhivu. Dopunjeno deset postojećih zapisa. Zabojnica je otvoren slučaj. 31.12.2026. strane Begunje, Bihać, Jasenica, Kruševo i Podgora pročitane su cele zbog delova celina; njihove slike delova su upisane. Zbog stanja su istog dana pročitane i strane Ilirska Bistrica, Jajce, Skoplje, Gornji Jelovac, Jajinci i Zenica. 1.1.2027. iz strane Sinj potvrđen je kip u parku Đardin.",
     "ostaje": "Odeljak „Others of Note“ za ostale gradove: pouzdan za tačke, slabiji za godine. Čitati pojedinačno kroz alati/pregledac.mjs; zahtevi bez pregledača dobijaju 403.",
     "linkovi": [
       {
@@ -1216,7 +1216,8 @@
     "dokazi": [
       "izvori.json#scribble-maps-spomenik-database-2026-12-30",
       "odluke.json#provera-stanja-celina-i-starih-slika-2026-12-31"
-    ]
+    ],
+    "napomena": "Strane „vraca“, „topola“ i „vis“ ne postoje."
   },
   {
     "grupa": "Vikipedija, Wikidata i tematski sajtovi",
@@ -1572,7 +1573,7 @@
     "naziv": "F — Trajkovski, Преглед на спомениците и спомен-обележјата во СР Македонија, 1986",
     "status": "zatvoreno",
     "prinos": "nizak za tačke",
-    "obradjeno": "Spomenici, grobovi, česme, muzeji i spomen-kuće; imenik palih boraca nema spomenike. Pregledane i sve fotografije (listovi 92–120).",
+    "obradjeno": "Spomenici, grobovi, česme, muzeji i spomen-kuće; imenik palih boraca nema spomenike. Pregledane i sve fotografije (listovi 92–120). Posvete i opisi spomenika (listovi 16–22) upoređeni sa našim zapisima bez opisa.",
     "ostaje": "Popis je uglavnom zaključen 1975, pa opstanak nije potvrđen.",
     "linkovi": [
       {
@@ -1583,7 +1584,8 @@
     "dokazi": [
       "odluke.json#trajkovski-1986-cesme-muzeji-2026-12-24",
       "odluke.json#trajkovski-1986-grobovi-list-56-2026-12-24",
-      "odluke.json#slike-trajkovski-1986-dopuna-2026-12-28"
+      "odluke.json#slike-trajkovski-1986-dopuna-2026-12-28",
+      "odluke.json#opisi-vaznijih-2027-01-01"
     ]
   },
   {
@@ -2670,6 +2672,17 @@
     "naziv": "Dela poznatih autora na Wikidati",
     "status": "zatvoreno",
     "obradjeno": "Pregledano; nema novih NOB dela."
+  },
+  {
+    "grupa": "Prolazi dopune",
+    "naziv": "Ličnosti sa spomenika: Wikidata i Vikipedija",
+    "status": "zatvoreno",
+    "obradjeno": "Tačna imena iz naziva, posveta i opisa sa mape, spiska bez lokacije i iz arhive upoređena su sa mrežom znanja i oznakama ljudi na Wikidati (sh, sr, hr, sl, mk, en). Zatim su povezane jedinice i bitke, i još ličnosti (453 zapisa).",
+    "ostaje": "Ne ponavljati za ista imena. Smisla ima za nove zapise i za članke pod drugačijim oblikom imena; izgledni, a nepotvrđeni su u polju `odbijeno` te odluke.",
+    "dokazi": [
+      "odluke.json#licnosti-wiki-2026-12-31",
+      "odluke.json#jedinice-bitke-licnosti-wiki-2027-01-01"
+    ]
   },
   {
     "grupa": "Gradovi sa okolinom",
@@ -3924,7 +3937,7 @@
     "status": "delimično",
     "prioritet": 2,
     "prinos": "dobar za biste: fotografije, položaj i dokaz da bista još stoji",
-    "obradjeno": "28.12.2026: svi članci sa korenom „бист“ i kategorija „Споменици“ (656 članaka), upoređeni sa spomenicima bez slike; pregledane galerije 20 članaka. 29.12.2026: svi članci sa rečju „споменик“ (2.256) ukršteni sa spomenicima u Srbiji bez slike; pregledano 23 članka, tri nove slike.",
+    "obradjeno": "28.12.2026: svi članci sa korenom „бист“ i kategorija „Споменици“ (656 članaka), upoređeni sa spomenicima bez slike; pregledane galerije 20 članaka. 29.12.2026: svi članci sa rečju „споменик“ (2.256) ukršteni sa spomenicima u Srbiji bez slike; pregledano 23 članka, tri nove slike. 1.1.2027: članci o ljubićkim četama; članak o Milićevcima i Prislonici ima i dobar snimak obeležja na Prokopu iz 2018.",
     "ostaje": "Bolja slika za zaječarsku bistu Dobrivoja Radosavljevića, bistu Alekse Dejovića u Sevojnu i bistu Miloja Zakića u „Trajalu“.",
     "prviKorak": "`/wp-json/wp/v2/posts?search=споменик&per_page=100`, pa ukrstiti sa zapisima bez slike.",
     "napomena": "Galerije nisu u API-ju: čitaju se iz strane članka.",
@@ -5405,6 +5418,48 @@
     "ostaje": "Slobodna slika topa: Flickr pretraga „Kadinjača“ ima 97 slobodnih slika (najviše themaxsons), ali je 31.12.2026. odbio preuzimanje sličica (403), pa nisu pregledane."
   },
   {
+    "grupa": "Commons i fotografije",
+    "naziv": "Foto-arhiv Vitomirice i memorijalnog marša 1986.",
+    "status": "zatvoreno",
+    "obradjeno": "Svih 1.137 slika pregledano na tablama; od spomenika samo Vitomirica i Landovica.",
+    "linkovi": [
+      {
+        "naziv": "vitomirica.wordpress.com",
+        "url": "https://vitomirica.wordpress.com/"
+      }
+    ],
+    "dokazi": [
+      "data/provere/odluke.json#vitomirica-foto-arhiv-i-pec-2027-01-01"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Takeši Nagaoka: spomenici na Kosovu (putopis 2024)",
+    "status": "zatvoreno",
+    "obradjeno": "Svih šest mesta upoređeno; nov je samo spomenik u Peći.",
+    "linkovi": [
+      {
+        "naziv": "note.com",
+        "url": "https://note.com/nagaokat/n/necaa82b42231"
+      }
+    ],
+    "dokazi": [
+      "data/provere/odluke.json#vitomirica-foto-arhiv-i-pec-2027-01-01"
+    ]
+  },
+  {
+    "grupa": "Commons i fotografije",
+    "naziv": "Viki-ekspedicija WoALUG 2025 (Commons, Arianit)",
+    "status": "zatvoreno",
+    "obradjeno": "2027-01-01: pregledana cela kategorija u browseru, 1.242 fajla. Uglavnom Albanija; sa Kosova Peć, Dečani i Velika Kruša. Od NOB-a samo spomenik Ukšinu Miftariju i Tefiku Čangi u Peći, koji je upisan. Spomenik i ploča „Dëshmorët e Kombit“ i bista Mentora Tolaja u Dečanima i ploča u Velikoj Kruši posvećeni su ratu 1998–1999.",
+    "linkovi": [
+      {
+        "naziv": "Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:WoALUG_Wikiexpeditions_2025"
+      }
+    ]
+  },
+  {
     "grupa": "Srbija",
     "naziv": "Prostorni plan opštine Inđija (popis ratnih memorijala)",
     "status": "zatvoreno",
@@ -5825,6 +5880,84 @@
     "dokazi": [
       "odluke.json#lisovic-spomenik-palim-partizanima-2026-12-31",
       "odluke.json#ralja-streljani-logorasi-2026-12-31"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Momčilo Krković, monografija (2010), Internet arhiva",
+    "status": "delimično",
+    "prinos": "razrešena dva sporna identiteta",
+    "obradjeno": "Pročitane samo strane za otvorene slučajeve: 13 (Spomen-groblje streljanih 1944) i 145 (Kraljevčani).",
+    "ostaje": "Potpise svih fotografija uporediti sa našim Krkovićevim spomenicima, prvo bez slike i bez lokacije.",
+    "linkovi": [
+      {
+        "naziv": "PDF monografije",
+        "url": "https://web.archive.org/web/20250505201114/http://krkovic.com/momcilo/momcilo_krkovic_monografija.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#otvoreni-slucajevi-prva-tura-2027-01-01"
+    ]
+  },
+  {
+    "grupa": "Registri i OSM",
+    "oblast": "Kosovo",
+    "naziv": "Google mape i snimci ulica, Kosovo",
+    "status": "zatvoreno",
+    "prinos": "nizak: jedna slika i jedan nov spomenik, ali dobar za stanje",
+    "obradjeno": "1.1.2027: pretrage „spomenik“, „спомен-обележје“, „përmendore“, „lapidar“ i „war memorial“ po oblastima; snimak ulice za spomenike bez slike sa tačnom tačkom.",
+    "ostaje": "Školske biste i ploče bez tačnog mesta nemaju Google mesta; ne ponavljati bez novog izvora.",
+    "dokazi": [
+      "odluke.json#kosovo-bez-slike-2027-01-01"
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "oblast": "Kosovo",
+    "naziv": "Hadri, Kosovo: spomenici revolucije (1978)",
+    "status": "zatvoreno",
+    "obradjeno": "1.1.2027: pregledane sve strane i fotografije; upisana spomen-česma u Crnoljevu.",
+    "linkovi": [
+      {
+        "naziv": "Vodič",
+        "url": "https://www.spomenikdatabase.org/_files/ugd/e73a14_d0145db89bd84251b17bf99c27cf03cb.pdf"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#kosovo-bez-slike-2027-01-01"
+    ]
+  },
+  {
+    "grupa": "Obrada knjiga",
+    "naziv": "Identitet, časopis Udruženja Crnogoraca Srbije „Krstaš“",
+    "status": "zatvoreno",
+    "obradjeno": "Broj 8/2022: slika i autor spomenika u Vitomirici.",
+    "ostaje": "Ostali brojevi nisu pregledani; imaju priloge o umetnicima sa Kosova.",
+    "linkovi": [
+      {
+        "naziv": "Identitet 8/2022",
+        "url": "https://montenegrina.net/wp-content/uploads/2022/12/Identitet-br.-8.pdf"
+      }
+    ],
+    "dokazi": [
+      "data/provere/odluke.json#vitomirica-autor-miketic-2027-01-01"
+    ]
+  },
+  {
+    "grupa": "Vikipedija, Wikidata i tematski sajtovi",
+    "naziv": "Udruga antifašista otoka Krka, spomenici",
+    "status": "delimično",
+    "prinos": "osam spomenika sa mestom, slikom i natpisom, i slika i natpis Kornića",
+    "obradjeno": "Strane za spomenike sa našeg spiska bez lokacije i Kornić.",
+    "ostaje": "Oko 50 strana sa slikama: spomen-ploče, biste i groblja na Krku kojih nemamo (Šilo, Jurandvor, Čižići, Rasopasno, Gostinjac, Dunat); grob boraca 11. dalmatinske brigade na groblju u Korniću (1977), bez slike; proveriti da li spomenik u Malinskoj odgovara našem iz 1962.",
+    "linkovi": [
+      {
+        "naziv": "Spomenici",
+        "url": "https://uaba-otoka-krka.hr/spomenici/"
+      }
+    ],
+    "dokazi": [
+      "odluke.json#lokacije-vaznijih-van-mape-2027-01-01"
     ]
   }
 ]

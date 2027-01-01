@@ -70,6 +70,7 @@ def zahtev(parametri, pauza):
 
 def cist(ii, polje):
     tekst = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', str(ii.get('extmetadata', {}).get(polje, {}).get('value', ''))))).strip()
+    tekst = re.sub(r'\s*\d\d:\d\d, \d{1,2} \w+ \d{4} \(UTC\)', '', tekst)  # vreme iz potpisa ~~~~ koji neki autori ostave u polju
     return re.sub(r'\bUnknown author( Unknown author)?\b', 'Nepoznat autor', tekst)  # šablon Commons-a ga ispisuje dvaput
 
 

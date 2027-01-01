@@ -11,7 +11,7 @@ export const vrstePoVaznosti = [
 /** @param {Spomenik['vrsta']} vrsta */
 export const vrstaFiltera = vrsta => vrsta === 'biste' ? 'bista' : vrsta
 export const vrsteFiltera = vrstePoVaznosti.filter(vrsta => vrstaFiltera(vrsta) === vrsta)
-/** Ocenu računa alati/bodovanje.py; pravila i zumovi su u docs/BODOVANJE.md. Isti prag je u bodovanje.py. */
+/** Ocenu računa alati/bodovanje.py, a razlozi za pragove su u docs/BODOVANJE.md. Isti prag je u bodovanje.py. */
 export const pragCuvenih = 8
 /** Čuven je spomenik sa visokom ocenom, bez obzira na vrstu; u legendi i filterima vodi se samo po vrsti.
  * @param {Pick<Spomenik, 'ocena'>} spomenik */
@@ -19,7 +19,7 @@ export const cuven = ({ocena}) => ocena >= pragCuvenih
 
 /** @typedef {Pick<Spomenik, 'ocena' | 'prednost' | 'bezLokacije'>} Ocenjen */
 /** Jedan broj za ceo redosled: po oceni, a na kraju oni kojima se zna samo naselje.
- * Najmanja razlika u oceni je pola boda (1000), a prednost pri izjednačenju ima najviše 743, pa je ne nadjačava.
+ * Najmanja razlika u oceni je pola boda (1000), a prednost pri izjednačenju ima najviše 739, pa je ne nadjačava.
  * @param {Ocenjen} spomenik */
 export const prioritetPrikaza = spomenik => spomenik.ocena * 2000 + spomenik.prednost - (spomenik.bezLokacije ? 50000 : 0)
 /** Za sortiranje od najvažnijeg; među jednakima odlučuje id, da redosled bude stalan.

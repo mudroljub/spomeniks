@@ -65,11 +65,11 @@ Redosled je od slobodnih ka slikama bez licence; [šta sme bez licence](referenc
 | **Partizanstvo** | najviše slika posle Commons-a, za Sloveniju i Hrvatsku, CC BY 4.0; [galerija preko API-ja](../spomenici-zetva/references/pretrage-i-fotografije.md#partizanstvo-zbirni-sloj-pa-pojedinačni-opis) |
 | **Flickr** | malo slika, ali spomenika kojih drugde nema, posebno sa ostrva i iz manjih mesta |
 | **Partisan Memorials Wiki** | BiH; za biste kreni od strane grada, koja imenuje svaku bistu i vodi na objave sa slikom; slike autora Knoken često su i na Flickr-u, pod imenom Knöki, sa licencom; uz [proveru porekla slike](../spomenici-zetva/references/pretrage-i-fotografije.md#partisan-memorials-wiki-preuzimanje-i-uparivanje) |
-| **Topohvar** (topohvar.at) | svi spomenici i ploče ostrva Hvar, uz tačku, natpis, godinu i autora; strane daje `wp-json/wp/v2/pages?search=Spomenik&per_page=100`; bez licence, 400 px |
-| **Srpski spomenici** (srpskispomenici.rs) | kuće narodnih heroja, baze i štamparije u Srbiji, sa fotografijom zvaničnog registra; spisak daje `sitemap.xml`; neke tačke su približne; bez licence, 400 px |
+| **Topohvar** (topohvar.at) | svi spomenici i ploče ostrva Hvar, uz tačku, natpis, godinu i autora; strane daje `wp-json/wp/v2/pages?search=Spomenik&per_page=100`; bez licence, mala rezolucija |
+| **Srpski spomenici** (srpskispomenici.rs) | kuće narodnih heroja, baze i štamparije u Srbiji, sa fotografijom zvaničnog registra; spisak daje `sitemap.xml`; neke tačke su približne; bez licence, mala rezolucija |
 | **DERLA** (gams.uni-graz.at) | spomenici žrtvama nacizma u Austriji, za Korušku; CC BY-NC 4.0 |
-| **Komoot** | parkovi i mesta uz planinarske staze, uz opis, godinu i autora dela; slike svih posetilaca sa imenom autora daje `https://api.komoot.de/v007/highlights/<id>/images/`; bez slobodne licence, 400 px |
-| **Spomeniki blog**, **spomenicinob.info**, blogovi na Blogspot-u, Wikiloc | bez slobodne licence, 400 px |
+| **Komoot** | parkovi i mesta uz planinarske staze, uz opis, godinu i autora dela; slike svih posetilaca sa imenom autora daje `https://api.komoot.de/v007/highlights/<id>/images/`; bez slobodne licence, mala rezolucija |
+| **Spomeniki blog**, **spomenicinob.info**, blogovi na Blogspot-u, Wikiloc | bez slobodne licence, mala rezolucija |
 | **Lokalni i stručni sajtovi** | lpbr-prnjavor.info (spomenici NOR po selima opštine Prnjavor), derventskilist.net, kozarski.com i gradprijedor.com (WordPress vesti sa komemoracija, za Derventu i Prijedor), subnor.org.rs (vesti sa komemoracija, za biste u Srbiji), PV Informer (skoro sve biste u Pljevljima), Pirotski kraj, UABA Liburnije, Antifašistički vjesnik, CroatianHistory.net, nasledje.gov.rs, Registar kulturnih dobara RH, Muzej Kozare, bljesak.info (rubrika „Putujte s nama“, galerije po gradovima BiH), soinfo.org (Sombor i okolna sela, CC BY-NC-SA 4.0), krug.rs (Kraljevo i okolina), dusanstamenkovic.com (Ćuprija, i uklonjeni spomenici), zrenjaninheritage.com (Zrenjanin), cdm.me, vijesti.me i etv.me (Crna Gora: na Google slikama traži „SOBNOR položili cvijeće <mesto>“, a za biste naziv škole) |
 | **Stare knjige i katalozi** | spomenici kojih na mreži nema i izgled pre rušenja |
 
@@ -124,7 +124,7 @@ Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-
 
 ### Naslovi po početku
 
-`skupi … --naslov "Spomenik palim"` lista sve fajlove čiji naziv tako počinje. Ne zavisi od pretrage, a nalazi slike van kategorija. Početak razlikuje pismo i jezik: `Spomenik`, `Споменик`, `Spomen`, `Спомен`, `Bista`, `Биста`, `Partizansk`. Ceo „Spomenik“ ima oko 5.700 fajlova (115 zahteva), pa prvo uži počeci.
+`skupi … --naslov "Spomenik palim"` lista sve fajlove čiji naziv tako počinje. Ne zavisi od pretrage, a nalazi slike van kategorija. Početak razlikuje pismo i jezik: `Spomenik`, `Споменик`, `Spomen`, `Спомен`, `Bista`, `Биста`, `Partizansk`. Ceo „Spomenik“ ima hiljade fajlova, pa prvo uži počeci.
 
 - Parovi po imenu mesta često su spomenici iz drugih ratova: pre upisa pročitaj natpis u punoj veličini.
 - Vajar se u nazivu fajla skoro nikad ne navodi, pa traženje po vajaru ovde ne daje rezultate.
@@ -142,7 +142,7 @@ Umanjenu sliku uzmi samo u standardnoj širini (`…/thumb/<x>/<xy>/<ime>/960px-
 
 ## Stare knjige
 
-Slike iz knjiga i kataloga su rezerva: 400 px, a u potpisu knjiga i godina („Spomenici NOB na području Baranje (2022)“). Prepisi su u `data/knjige/`, a pregledana izdanja u evidenciji izvora. Pregledaj ih i po slikama, ne samo po tekstu. Fotografije iz knjiga izdatih u SFRJ su slobodne za korišćenje (korisnik, 2026-12-30); kod novijih knjiga prvo proveri čija je fotografija.
+Slike iz knjiga i kataloga su rezerva: mala rezolucija, a u potpisu knjiga i godina („Spomenici NOB na području Baranje (2022)“). Prepisi su u `data/knjige/`, a pregledana izdanja u evidenciji izvora. Pregledaj ih i po slikama, ne samo po tekstu. Fotografije iz knjiga izdatih u SFRJ su slobodne za korišćenje (korisnik, 2026-12-30); kod novijih knjiga prvo proveri čija je fotografija.
 
 - Kreni od zapisa bez slike: `data/izvori/izvori.json` za njih čuva link `…pdf#page=N`, pa se zna na kojim stranama knjige treba gledati. Knjiga ranije obrađena po tekstu može imati desetine neiskorišćenih fotografija.
 - Skenirana knjiga daje celu stranu kao jednu sliku. Strane sa fotografijama nađi na umanjenim prikazima (`pdftoppm -scale-to 260 -gray`): na njima je bar 4% površine mnogo tamnije od papira. Fotografiju zatim iseci sa strane u punoj veličini.
@@ -173,7 +173,7 @@ Za `muzej`, `spomen-kuca` i `reljef` slika se retko vodi pod imenom spomenika:
 ## Pauze i greške
 
 - **Uvek put sa manje zahteva i manjom potrošnjom** (korisnik, 2026-12-29). Za jednu celinu: strana kategorije i potkategorija otvorena jednom u browseru za izbor, jedan zbirni upit za autora i licencu izabranih slika, pa preuzimanje samo slika koje se upisuju, umanjenih na 960 px, nikad originala. Natpis se prvo čita na strani fajla u browseru. Što je već preuzeto ili popisano, koristi se ponovo. Pre rada prebroj zahteve i, kad dva puta daju isti ishod, uzmi lakši.
-- Alatke same prave pauze: Commons 6 s između zahteva i 10 s između pretraga, 10–25 s između slika i 3 s između Flickr strana. Ne pokreći dve alatke ka istom serveru istovremeno.
+- Alatke same prave pauze (konstante `PAUZA…` u `slobodne_slike.py` i `flickr.mjs`). Ne pokreći dve alatke ka istom serveru istovremeno.
 - **Prvo odbijanje je kraj**, i za Vikipediju, Vikipodatke i Flickr, ne samo za Commons: [pravila prema serverima](../spomenici-zetva/SKILL.md#pravila-prema-serverima) važe i ovde. Alatke tada staju same, a urađeno je sačuvano; istu komandu ponovi samo na korisnikov nalog.
 - Jednokratna skripta poštuje iste pauze kao alatke, a zahtevi se broje zajedno: pretraga, kategorije i slike opterećuju isti server. Broje se i zahtevi drugih agenata sa istog računara. Pre serije proveri koliko zahteva šalješ i suzi spisak, umesto da redom probaš nazive.
 - „Too busy“ na pretrazi izgleda kao nula pogodaka: proveri polje `error`, pa pređi na `--naslov` ili kategorije.

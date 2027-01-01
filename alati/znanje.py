@@ -71,6 +71,21 @@ ISPRAVKE = {
     'Q3541457': {'do': '1943-04-12'},  # Stjepan Abrlić: dan pogibije sa spomenika u Lisoviću, Wikidata ima samo godinu
     'Q135594466': {'do': '1944-07-04', 'opis': 'sudija iz Valjeva i politički komesar partizanskog bataljona'},  # Andra Savčić: ploča na spomeniku daje dan smrti, a Wikidata samo godinu
     'Q134367603': {'od': '1921-04-14', 'do': None},  # Blaže Džunov: datum rođenja upisan kao datum smrti
+    # Wikidata ne kaže da je čovek; godine su sa naših spomenika i iz članaka
+    'Q97215745': {'vrsta': 'čovek', 'od': '1924', 'do': '1944'},
+    'Q85999571': {'vrsta': 'čovek', 'do': '1944-01-14'},
+    'Q97216329': {'vrsta': 'čovek'},
+    'Q135485818': {'vrsta': 'čovek'},
+    'Q104436521': {'vrsta': 'čovek', 'od': '1913', 'do': '1942'},
+    'Q124076203': {'vrsta': 'čovek', 'do': '1943'},
+    'Q97216192': {'vrsta': 'čovek', 'od': '1922', 'do': '1942'},
+    'Q85998102': {'vrsta': 'čovek'},
+    # uvod članka je na makedonskom ili ne kaže ko je osoba
+    'Q110135066': {'opis': 'makedonska radnica, organizatorka radničkog i omladinskog pokreta i borac Veleškog partizanskog odreda „Dimitar Vlahov“'},
+    'Q12287800': {'opis': 'makedonski partizan i potpukovnik NOVJ'},
+    'Q12290184': {'opis': 'jugoslovenski komunista poreklom iz Crne Gore, učesnik NOB-a u Makedoniji'},
+    'Q16081219': {'opis': 'komunista i učesnik Narodnooslobodilačke borbe iz Tuzi'},
+    'Q20310177': {'opis': 'učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije'},
 }
 PAUZA_VIKIPEDIJE = 10  # na 3,5 s srpska Vikipedija posle dvadesetak zahteva vraća 429
 UA = {'User-Agent': 'spomeniks/1.0 (https://mudroljub.github.io/spomeniks)'}
@@ -331,7 +346,9 @@ def upisi(stavke, uvodi):
         po_clanku = {(j, n): q for q, z in mreza.items() for j, n in z.get('clanci', {}).items()}
         po_clanku.update({(j, n): q for q, s in stavke.items() for j, n in s['s'].items()})
         veze = sve_veze(mreza) + [v for q, s in stavke.items() for v in veze_iz_izvora(q, s, uvodi.get(q), po_clanku)]
-        for q, s in stavke.items(): mreza[q] = sazmi(q, s, uvodi.get(q), posvete.get(q))
+        for q, s in stavke.items():
+            mreza[q] = sazmi(q, s, uvodi.get(q), posvete.get(q))
+            if mreza[q]['vrsta'] == 'pojam': print(f'{q} je upisan kao pojam: ako je čovek, jedinica ili događaj, dodaj mu vrstu u ISPRAVKE.')
         for q, z in mreza.items():
             if q in posvete: z.pop('naziv', None)
         if oznaci_heroje(posvete, mreza): upisi_json(POSVETE, posvete)

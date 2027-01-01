@@ -17,7 +17,7 @@ Tip polja je u data/tipovi.d.ts; novo polje se dodaje i u REDOSLED, inače ga in
 import errno, hashlib, json, os, re, tempfile, threading, time
 from contextlib import contextmanager
 from pathlib import Path
-from bodovanje import cuven, oceni, ucitaj_znake
+from bodovanje import cuven, dodeli_strane, oceni, ucitaj_znake
 
 _repo = os.path.normcase(os.path.realpath(os.path.join(os.path.dirname(__file__), '..')))
 BRAVA_PODATAKA = os.path.join(tempfile.gettempdir(), 'spomenici-' + hashlib.sha256(_repo.encode()).hexdigest()[:20] + '.lock')
@@ -77,7 +77,7 @@ def zakljucani_podaci(cekaj=30):
         _brava_niti.release()
 
 REDOSLED = ['id', 'koordinate', 'priblizno', 'googleCid', 'mesto', 'polozaj', 'celina', 'brojBisti', 'izvor', 'wiki', 'wikiEn', 'slika', 'slikaOdnos', 'slikaPotpis', 'slikaIzvor', 'slikaNekad', 'poredjenje',
-            'naziv', 'nazivEn', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanje', 'vrediSpolja', 'stanjeGodina',
+            'naziv', 'nazivEn', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanje', 'vrediSpolja', 'nepristupacan', 'stanjeGodina',
             'vrsta', 'ocena', 'prednost', 'drzava']
 # polja za prozor spomenika, pretragu i filtere, koja ne trebaju za crtanje mape; u fajlovima mape ih nema, nego su u DETALJI
 POLJA_DETALJA = ('googleCid', 'polozaj', 'wiki', 'wikiEn', 'slikaPotpis', 'slikaIzvor', 'slikaNekad', 'poredjenje', 'opis', 'godina', 'autor', 'natpis', 'posveta', 'stanjeGodina')
@@ -249,7 +249,8 @@ def _izdvoj_izvore(zapisi, ostali_ids):
 
 
 def _upisi_ocene(zapisi):
-    izvori, znaci = _ucitaj(IZVORI, {}), ucitaj_znake()
+    izvori = _ucitaj(IZVORI, {})
+    znaci = dodeli_strane(zapisi, izvori, ucitaj_znake())
     for s in zapisi:
         s.update(oceni(s, izvori.get(s['id'], ''), znaci))
 

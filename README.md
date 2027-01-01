@@ -29,6 +29,6 @@ PRED OBJAVLJIVANJE
 
 MOBILNA APLIKACIJA
 - objaviti android aplikaciju na Play-u ([plan i stanje](docs/ANDROID_APLIKACIJA.md)):
-  1. sačekati da 12 prijavljenih testera ostane 14 dana, do oko 6. 1. 2027.
+  1. sačekati kraj zatvorenog testiranja (broj testera i datum su u stanju)
   2. uključiti rad bez interneta (korak „Pred objavljivanje“) i u opis na Play-u dodati „Works offline once loaded“
   3. Dashboard → Apply for production, upitnik o testiranju, pregled

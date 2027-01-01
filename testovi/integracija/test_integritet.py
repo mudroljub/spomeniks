@@ -67,9 +67,10 @@ class IntegritetTest(unittest.TestCase):
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
                 self.assertIn('celina: nema je na mapi', r.stdout)
 
-    def test_ocena_i_oznaka_vredi_spolja(self):
+    def test_ocena_i_oznake_pristupa(self):
         for izmena, poruka in (({'ocena': 15}, 'ocena se ne slaze'), ({'vrediSpolja': True}, 'vrediSpolja ide samo'),
-                               ({'stanje': 'zatvoren', 'vrediSpolja': False}, 'vrediSpolja ide samo')):
+                               ({'stanje': 'zatvoren', 'vrediSpolja': False}, 'vrediSpolja ide samo'),
+                               ({'nepristupacan': False}, 'nepristupacan može biti samo true')):
             with self.subTest(izmena=izmena):
                 r = self.proveri([{**spomenik('test'), **izmena}])
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)

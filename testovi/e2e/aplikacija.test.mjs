@@ -393,8 +393,8 @@ test('sve posvete su u opisu linkovi na mestu gde se pominju', async () => {
   const opis = "document.querySelector('detalji-spomenika').shadowRoot.querySelector('.opis')"
   await sacekaj(`Boolean(${opis}?.querySelector('a'))`, 'link u opisu')
   assert.deepEqual(await izvrsi(`[...${opis}.querySelectorAll('a')].map(a => a.textContent)`),
-    [...spomen.opis.sh.matchAll(/\[([^\]]+)\]\(Q\d+\)/g)].map(m => m[1]))
-  assert.equal(await izvrsi(`${opis}.textContent`), spomen.opis.sh.replace(/\[([^\]]+)\]\(Q\d+\)/g, '$1'))
+    [...spomen.opis.sh.matchAll(/\[([^\]]+)\]\([\w-]+\)/g)].map(m => m[1]))
+  assert.equal(await izvrsi(`${opis}.textContent`), spomen.opis.sh.replace(/\[([^\]]+)\]\([\w-]+\)/g, '$1'))
 })
 
 test('spoljašnji linkovi izgledaju isto u podacima, naslovu i legendi', async () => {

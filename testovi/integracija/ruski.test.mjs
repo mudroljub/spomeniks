@@ -41,7 +41,7 @@ test('svaki čuveni spomenik ima ruski opis', () => {
 
 test('ruski opisi vode na iste posvete kao domaći', () => {
   const {opisi} = procitaj('data/prevodi-ru-detalji.json')
-  const veze = opis => opis.match(/\(Q\d+\)/g)?.sort().join() ?? ''
+  const veze = opis => opis.match(/\]\([\w-]+\)/g)?.sort().join() ?? ''
   const prevedeni = ucitajBazu().filter(s => s.opis?.sh && opisi[s.id])
   assert.deepEqual(prevedeni.filter(s => veze(opisi[s.id]) !== veze(s.opis.sh)).map(s => s.id), [])
 })

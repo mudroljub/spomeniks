@@ -896,35 +896,47 @@
   },
   {
     "id": "jasenica-spomen-ploca-formiranju-iv-krajiske-diviz",
+    "mesto": "Jasenica",
+    "naziv": "Formiranje IV krajiške divizije",
+    "nazivEn": "Formation of IV Krajina Division",
+    "opis": {
+      "sh": "Posvećeno formiranju [IV krajiške divizije](Q853695).",
+      "en": "Dedicated to the formation of the [4th Krajina Division](Q853695)."
+    },
+    "godina": "1948",
+    "posveta": [
+      "Q853695"
+    ],
+    "vrsta": "spomen-ploca",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.8038,
       "lng": 16.2581
     },
-    "mesto": "Jasenica",
-    "naziv": "Formiranje IV krajiške divizije",
-    "nazivEn": "Formation of IV Krajina Division",
-    "godina": "1948",
-    "posveta": "formiranju IV krajiške divizije",
-    "vrsta": "spomen-ploca",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
-    "prednost": 128
+    "prednost": 129
   },
   {
     "id": "benakovac-spomen-ploca-formiranju-i-krajiskog-odre",
+    "mesto": "Benakovac",
+    "naziv": "Formiranje I krajiškog odreda",
+    "nazivEn": "Formation of the I Krajina Detachment",
+    "opis": {
+      "sh": "Posvećeno formiranju [I krajiškog odreda](Q56394019).",
+      "en": "Dedicated to the formation of the [1st Krajina Detachment](Q56394019)."
+    },
+    "godina": "1948",
+    "posveta": [
+      "Q56394019"
+    ],
+    "vrsta": "spomen-ploca",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.7978,
       "lng": 16.304
     },
-    "mesto": "Benakovac",
-    "naziv": "Formiranje I krajiškog odreda",
-    "nazivEn": "Formation of the I Krajina Detachment",
-    "godina": "1948",
-    "posveta": "formiranju I krajiškog odreda",
-    "vrsta": "spomen-ploca",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
-    "prednost": 128
+    "prednost": 129
   },
   {
     "id": "gorinja-spomen-ploca-na-mjestu-komiteta-kpj",
@@ -1041,8 +1053,8 @@
     "godina": "1966",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 386
+    "ocena": 0,
+    "prednost": 384
   },
   {
     "id": "bosanska-otoka-spomenik-palim-borcima",
@@ -1612,18 +1624,24 @@
   },
   {
     "id": "bugojno-spomen-ploca-borbi-u-augustu-1943-godine",
+    "mesto": "Bugojno",
+    "naziv": "Borba u augustu 1943. godine",
+    "nazivEn": "Battle in August 1943",
+    "opis": {
+      "sh": "Posvećeno [borbi za Bugojno](Q11027363) u avgustu 1943. godine.",
+      "en": "Dedicated to the [battle for Bugojno](Q11027363) in August 1943."
+    },
+    "posveta": [
+      "Q11027363"
+    ],
+    "vrsta": "spomen-ploca",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.0558,
       "lng": 17.4509
     },
-    "mesto": "Bugojno",
-    "naziv": "Borba u augustu 1943. godine",
-    "nazivEn": "Battle in August 1943",
-    "posveta": "borbi u augustu 1943. godine",
-    "vrsta": "spomen-ploca",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 0,
-    "prednost": 128
+    "ocena": 1,
+    "prednost": 131
   },
   {
     "id": "bugojno-bista-slavka-rodica",
@@ -1696,20 +1714,23 @@
   },
   {
     "id": "cajnice-spomen-ploca-na-mjestu-formiranja-ii-prole",
-    "naselje": {
-      "lat": 43.5566,
-      "lng": 19.0722
-    },
     "mesto": "Čajniče",
     "naziv": "Formiranje II proleterske brigade",
     "nazivEn": "Formation of the II Proletarian Brigade",
     "opis": {
-      "sh": "Obeležava mesto formiranja II proleterske brigade.",
-      "en": "Marks the place of formation of the II Proletarian Brigade."
+      "sh": "Posvećeno formiranju [II proleterske brigade](Q2193775) na ovom mestu.",
+      "en": "Dedicated to the formation of the [2nd Proletarian Brigade](Q2193775) at this place."
     },
     "godina": "1949",
+    "posveta": [
+      "Q2193775"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.5566,
+      "lng": 19.0722
+    },
     "ocena": 0,
     "prednost": 129
   },
@@ -1966,8 +1987,8 @@
     ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 194
+    "ocena": 0,
+    "prednost": 192
   },
   {
     "id": "josavka-spomen-ploca-narodnom-heroju-djuri-pucaru",
@@ -2229,21 +2250,25 @@
   },
   {
     "id": "osinjski-klenovac-spomen-ploca-borbi-xiv-i-xviii-s",
-    "naselje": {
-      "lat": 44.9373,
-      "lng": 17.8651
-    },
     "mesto": "Osinjski Klenovac",
     "polozaj": "Nailed to an oak tree",
     "naziv": "Borba XIV i XVIII srednjobosanske brigade",
     "nazivEn": "Battle of the XIV and XVIII Central Bosnian Brigades",
     "opis": {
-      "sh": "Posvećeno borbi XIV i XVIII srednjobosanske brigade sa četnicima u septembru 1944. godine.",
-      "en": "Dedicated to the battle of the XIV and XVIII Central Bosnian Brigades with Chetniks in September 1944."
+      "sh": "Posvećeno borbi [XIV](Q20671714) i [XVIII srednjobosanske brigade](Q12782644) sa četnicima u septembru 1944. godine.",
+      "en": "Dedicated to the battle of the [XIV](Q20671714) and [XVIII Central Bosnian Brigades](Q12782644) with Chetniks in September 1944."
     },
     "godina": "pre 1960",
+    "posveta": [
+      "Q20671714",
+      "Q12782644"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.9373,
+      "lng": 17.8651
+    },
     "ocena": 0,
     "prednost": 385
   },
@@ -2358,21 +2383,24 @@
   },
   {
     "id": "drvar-spomen-ploca-sastanku-tita-s-predstavnicima",
-    "naselje": {
-      "lat": 44.3741,
-      "lng": 16.3846
-    },
     "mesto": "Drvar",
     "naziv": "Titov sastanak s II proleterskom brigadom",
     "nazivEn": "Tito's meeting with the II Proletarian Brigade",
     "opis": {
-      "sh": "Posvećeno sastanku Tita s predstavnicima II proleterske brigade 17. oktobra 1942. godine.",
-      "en": "Dedicated to the meeting of Tito with representatives of the II Proletarian Brigade on 17 October 1942."
+      "sh": "Posvećeno sastanku Tita s predstavnicima [II proleterske brigade](Q2193775) 17. oktobra 1942. godine.",
+      "en": "Dedicated to the meeting of Tito with representatives of the [II Proletarian Brigade](Q2193775) on 17 October 1942."
     },
     "godina": "1956",
+    "posveta": [
+      "Q2193775"
+    ],
     "stanje": "ostecen",
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.3741,
+      "lng": 16.3846
+    },
     "ocena": 0,
     "prednost": 129
   },
@@ -2700,19 +2728,22 @@
   },
   {
     "id": "suha-put-ii-dalmatinske-brigade",
-    "naselje": {
-      "lat": 43.318,
-      "lng": 18.656
-    },
     "mesto": "Suha",
     "naziv": "Put II dalmatinske brigade",
     "nazivEn": "Route of the II Dalmatian Brigade",
     "opis": {
-      "sh": "Trasa Druge dalmatinske brigade kod Suhe. Nije poznato da li je obeležena spomenikom ili pločom.",
-      "en": "The route of the Second Dalmatian Brigade at Suha. It is not known whether any monument or plaque marks it."
+      "sh": "Posvećeno [Drugoj dalmatinskoj brigadi](Q117668), čija je trasa vodila kod Suhe. Nije poznato da li je obeležena spomenikom ili pločom.",
+      "en": "Dedicated to the [Second Dalmatian Brigade](Q117668), whose route passed Suha. It is not known whether any monument or plaque marks it."
     },
+    "posveta": [
+      "Q117668"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.318,
+      "lng": 18.656
+    },
     "ocena": 1,
     "prednost": 131
   },
@@ -2921,8 +2952,8 @@
     "posveta": "palim borcima Visočko-fojničkog partizanskog odreda",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "pogorelica-spomen-ploca-partijskom-kursu-odrzanom",
@@ -3786,19 +3817,25 @@
   },
   {
     "id": "sanica-spomen-ploca-bazi-v-korpusa-i-saveznicke-mi",
+    "mesto": "Sanica",
+    "naziv": "Baza V korpusa i savezničke misije",
+    "nazivEn": "Base of V Corps and Allied mission",
+    "opis": {
+      "sh": "Posvećeno bazi [V korpusa](Q11182796) i savezničke misije.",
+      "en": "Dedicated to the base of the [5th Corps](Q11182796) and the Allied mission."
+    },
+    "godina": "1961",
+    "posveta": [
+      "Q11182796"
+    ],
+    "vrsta": "spomen-ploca",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.6166,
       "lng": 16.6486
     },
-    "mesto": "Sanica",
-    "naziv": "Baza V korpusa i savezničke misije",
-    "nazivEn": "Base of V Corps and Allied mission",
-    "godina": "1961",
-    "posveta": "bazi V korpusa i savezničke misije",
-    "vrsta": "spomen-ploca",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
-    "prednost": 128
+    "prednost": 129
   },
   {
     "id": "sanica-spomen-ploca-oblasnom-komitetu-kpj-i-skoj-u",
@@ -3892,17 +3929,19 @@
   },
   {
     "id": "koricani-spomenik-xi-krajiskoj-diviziji",
-    "naselje": {
-      "lat": 44.3514,
-      "lng": 17.5349
-    },
     "mesto": "Korićani",
     "naziv": "Spomenik XI krajiškoj diviziji",
     "nazivEn": "Monument to the XI Krajinan Division",
     "godina": "1951",
-    "posveta": "XI krajiškoj diviziji",
+    "posveta": [
+      "Q141346"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.3514,
+      "lng": 17.5349
+    },
     "ocena": 1,
     "prednost": 130
   },
@@ -3923,19 +3962,25 @@
   },
   {
     "id": "zivinice-spomen-ploca-formiranju-iii-bataljona-xii",
+    "mesto": "Živinice",
+    "naziv": "Formiranje III bataljona XII krajiške brigade",
+    "nazivEn": "Formation of III battalion of the XII Krajina Brigade",
+    "opis": {
+      "sh": "Posvećeno formiranju III bataljona [XII krajiške brigade](Q61134014).",
+      "en": "Dedicated to the formation of the 3rd Battalion of the [12th Krajina Brigade](Q61134014)."
+    },
+    "godina": "1983",
+    "posveta": [
+      "Q61134014"
+    ],
+    "vrsta": "spomen-ploca",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.5406,
       "lng": 17.3711
     },
-    "mesto": "Živinice",
-    "naziv": "Formiranje III bataljona XII krajiške brigade",
-    "nazivEn": "Formation of III battalion of the XII Krajina Brigade",
-    "godina": "1983",
-    "posveta": "formiranju III bataljona XII krajiške brigade",
-    "vrsta": "spomen-ploca",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
-    "prednost": 128
+    "prednost": 129
   },
   {
     "id": "repovci-spomen-ploca-boravku-vrhovnog-staba-i-tita",
@@ -4154,20 +4199,26 @@
   },
   {
     "id": "kotor-varos-spomen-ploca-boravku-komande-xi-krajis",
-    "naselje": {
-      "lat": 44.6203,
-      "lng": 17.3701
-    },
     "mesto": "Kotor Varoš",
     "polozaj": "House of Adem Dizdar (former)",
     "naziv": "Boravak komande XI krajiške divizije",
     "nazivEn": "Stay of Command of the XI Krajina Division",
+    "opis": {
+      "sh": "Posvećeno boravku komande [XI krajiške divizije](Q141346).",
+      "en": "Dedicated to the stay of the command of the [11th Krajina Division](Q141346)."
+    },
     "godina": "1952",
-    "posveta": "boravku komande XI krajiške divizije",
+    "posveta": [
+      "Q141346"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.6203,
+      "lng": 17.3701
+    },
     "ocena": 0,
-    "prednost": 384
+    "prednost": 385
   },
   {
     "id": "kotor-varos-spomenik-palim-borcima",
@@ -4246,22 +4297,25 @@
   },
   {
     "id": "kupres-spomen-cesma-60-palih-boraca-iv-proleterske",
-    "naselje": {
-      "lat": 43.9928,
-      "lng": 17.2775
-    },
     "mesto": "Kupres",
     "naziv": "Palim borcima IV proleterske brigade",
     "nazivEn": "To Fallen Fighters of the IV Proletarian Brigade",
     "opis": {
-      "sh": "Posvećeno šezdesetorici palih boraca IV proleterske brigade.",
-      "en": "Dedicated to 60 fallen fighters of the IV Proletarian Brigade."
+      "sh": "Posvećeno šezdesetorici palih boraca [IV proleterske brigade](Q12761191).",
+      "en": "Dedicated to 60 fallen fighters of the [IV Proletarian Brigade](Q12761191)."
     },
     "godina": "1951",
+    "posveta": [
+      "Q12761191"
+    ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "naselje": {
+      "lat": 43.9928,
+      "lng": 17.2775
+    },
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "boskovici-spomen-ploca-prvoborcu-dusanu-mrdji",
@@ -4320,21 +4374,24 @@
   },
   {
     "id": "livno-spomen-ploca-prvom-oslobodjenju-livna-u-augu",
-    "naselje": {
-      "lat": 43.8259,
-      "lng": 17.0042
-    },
     "mesto": "Livno",
     "naziv": "Prvo oslobođenje Livna",
     "nazivEn": "First Liberation of Livno",
     "opis": {
-      "sh": "Posvećeno prvom oslobođenju Livna u avgustu 1942. godine.",
-      "en": "Dedicated to the first liberation of Livno in August 1942."
+      "sh": "Posvećeno [prvom oslobođenju Livna](Q11044592) u avgustu 1942. godine.",
+      "en": "Dedicated to the [first liberation of Livno](Q11044592) in August 1942."
     },
+    "posveta": [
+      "Q11044592"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 0,
-    "prednost": 129
+    "naselje": {
+      "lat": 43.8259,
+      "lng": 17.0042
+    },
+    "ocena": 1,
+    "prednost": 131
   },
   {
     "id": "livno-zajednicka-grobnica-palih-boraca",
@@ -4625,20 +4682,23 @@
   },
   {
     "id": "vukosavci-spomen-ploca-komandi-majevickog-odreda-o",
-    "naselje": {
-      "lat": 44.6377,
-      "lng": 18.8748
-    },
     "mesto": "Vukosavci",
     "polozaj": "House of Nedo Popović",
     "naziv": "Komanda Majevičkog odreda",
     "nazivEn": "Majevica Detachment command",
     "opis": {
-      "sh": "Posvećeno Komandi Majevičkog odreda od oktobra 1941. do februara 1942. godine.",
-      "en": "Dedicated to the Command of the Majevica Detachment from October 1941 to February 1942."
+      "sh": "Posvećeno Komandi [Majevičkog odreda](Q16761149) od oktobra 1941. do februara 1942. godine.",
+      "en": "Dedicated to the Command of the [Majevica Detachment](Q16761149) from October 1941 to February 1942."
     },
+    "posveta": [
+      "Q16761149"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.6377,
+      "lng": 18.8748
+    },
     "ocena": 0,
     "prednost": 385
   },
@@ -4686,23 +4746,29 @@
     "stanje": "ostecen",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 194
+    "ocena": 0,
+    "prednost": 192
   },
   {
     "id": "brezici-spomenik-palim-borcima-ozrenskog-partizans",
+    "mesto": "Brezici",
+    "naziv": "Spomenik palim borcima Ozrenskog partizanskog odreda",
+    "nazivEn": "Monument to fallen fighters of the Ozren Partisan Detachment",
+    "opis": {
+      "sh": "Posvećeno palim borcima [Ozrenskog partizanskog odreda](Q25469374).",
+      "en": "Dedicated to the fallen fighters of the [Ozren Partisan Detachment](Q25469374)."
+    },
+    "posveta": [
+      "Q25469374"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.5982,
       "lng": 18.243
     },
-    "mesto": "Brezici",
-    "naziv": "Spomenik palim borcima Ozrenskog partizanskog odreda",
-    "nazivEn": "Monument to fallen fighters of the Ozren Partisan Detachment",
-    "posveta": "palim borcima Ozrenskog partizanskog odreda",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
-    "prednost": 130
+    "prednost": 131
   },
   {
     "id": "maglaj-spomen-ploca-ustanku",
@@ -4856,19 +4922,25 @@
   },
   {
     "id": "orahovljani-spomen-ploca-formiranju-vii-krajiske-b",
+    "mesto": "Orahovljani",
+    "naziv": "Formiranje VII krajiške brigade",
+    "nazivEn": "Formation of the VII Krajina Brigade",
+    "opis": {
+      "sh": "Posvećeno formiranju [VII krajiške brigade](Q13567278).",
+      "en": "Dedicated to the formation of the [7th Krajina Brigade](Q13567278)."
+    },
+    "godina": "pre 1983",
+    "posveta": [
+      "Q13567278"
+    ],
+    "vrsta": "spomen-ploca",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.4785,
       "lng": 16.9234
     },
-    "mesto": "Orahovljani",
-    "naziv": "Formiranje VII krajiške brigade",
-    "nazivEn": "Formation of the VII Krajina Brigade",
-    "godina": "pre 1983",
-    "posveta": "formiranju VII krajiške brigade",
-    "vrsta": "spomen-ploca",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
-    "prednost": 128
+    "prednost": 129
   },
   {
     "id": "gradac-spomen-ploca-osnivanju-narodnooslobodilacko",
@@ -5044,8 +5116,8 @@
     "godina": "1961",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "gornja-trusina-spomen-ploca-partizanskom-napadu-u",
@@ -5131,20 +5203,23 @@
   },
   {
     "id": "svodna-spomen-ploca-na-mjestu-formiranja-prvog-bat",
-    "naselje": {
-      "lat": 45.037,
-      "lng": 16.5367
-    },
     "mesto": "Svodna",
     "naziv": "Formiranje I bataljona II krajiškog odreda",
     "nazivEn": "Formation of the I Battalion, II Krajina Detachment",
     "opis": {
-      "sh": "Obeležava mesto formiranja Prvog bataljona II krajiškog partizanskog odreda.",
-      "en": "Marks the formation site of the 1st Battalion of the II Krajina Partisan Detachment."
+      "sh": "Posvećeno formiranju Prvog bataljona [II krajiškog partizanskog odreda](Q16087122) na ovom mestu.",
+      "en": "Dedicated to the formation of the 1st Battalion of the [II Krajina Partisan Detachment](Q16087122) at this site."
     },
     "godina": "pre 1957",
+    "posveta": [
+      "Q16087122"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 45.037,
+      "lng": 16.5367
+    },
     "ocena": 0,
     "prednost": 129
   },
@@ -5249,8 +5324,8 @@
     "godina": "1972",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "hadrovci-partizansko-groblje",
@@ -5482,22 +5557,6 @@
     "prednost": 129
   },
   {
-    "id": "ravno-brdo-spomenik-formiranju-prvog-prnjavorskog",
-    "naselje": {
-      "lat": 44.7812,
-      "lng": 17.6451
-    },
-    "mesto": "Ravno Brdo",
-    "naziv": "Formiranje prvog prnjavorskog partizanskog odreda",
-    "nazivEn": "Monument to the formation of the first Prnjavor Partisan Detachment",
-    "godina": "2015",
-    "posveta": "formiranju prvog prnjavorskog partizanskog odreda",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "prozor-spomen-ploca-boravku-vrhovnog-staba",
     "naselje": {
       "lat": 43.8217,
@@ -5619,20 +5678,26 @@
   },
   {
     "id": "ribnik-spomen-ploca-sjedistu-petog-korpusa-novj",
-    "naselje": {
-      "lat": 44.4132,
-      "lng": 16.8149
-    },
     "mesto": "Ribnik",
     "polozaj": "House of NH Pero Kasapović",
     "naziv": "Sjedište Petog korpusa NOVJ",
     "nazivEn": "Headquarters of the NOVJ 5th Corps",
+    "opis": {
+      "sh": "Posvećeno sjedištu [Petog korpusa NOVJ](Q11182796).",
+      "en": "Dedicated to the headquarters of the [5th Corps](Q11182796)."
+    },
     "godina": "1973",
-    "posveta": "sjedištu Petog korpusa NOVJ",
+    "posveta": [
+      "Q11182796"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.4132,
+      "lng": 16.8149
+    },
     "ocena": 0,
-    "prednost": 384
+    "prednost": 385
   },
   {
     "id": "busije-spomen-ploca-stampanju-oslobodjenja-od-dece",
@@ -5905,20 +5970,23 @@
   },
   {
     "id": "kozila-spomen-ploca-na-mjestu-formiranja-treceg-kr",
-    "naselje": {
-      "lat": 44.2225,
-      "lng": 17.0702
-    },
     "mesto": "Kozila",
     "naziv": "Formiranje Trećeg krajiškog odreda i bolnice",
     "nazivEn": "Founding of the Third Krajina Detachment and hospital",
     "opis": {
-      "sh": "Obeležava formiranje Trećeg krajiškog partizanskog odreda i partizansku bolnicu. Ploča iz 1961. zamenila je stariju ploču koja je postojala pre 1959.",
-      "en": "Marks the formation of the 3rd Krajina Partisan Detachment and a Partisan hospital. The 1961 plaque replaced an earlier plaque that existed before 1959."
+      "sh": "Posvećeno formiranju [Trećeg krajiškog partizanskog odreda](Q61133821) i partizanskoj bolnici. Ploča iz 1961. zamenila je stariju, postavljenu pre 1959.",
+      "en": "Dedicated to the formation of the [3rd Krajina Partisan Detachment](Q61133821) and a Partisan hospital. The 1961 plaque replaced an earlier one that existed before 1959."
     },
     "godina": "pre 1959",
+    "posveta": [
+      "Q61133821"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.2225,
+      "lng": 17.0702
+    },
     "ocena": 0,
     "prednost": 129
   },
@@ -6130,8 +6198,8 @@
     "stanje": "ostecen",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "donji-srebrenik-spomen-ploca-palim-borcima-donjeg",
@@ -6520,16 +6588,18 @@
   },
   {
     "id": "crni-vrh-spomenik-iii-krajiskoj-brigadi",
+    "mesto": "Crni Vrh",
+    "naziv": "Spomenik III krajiškoj brigadi",
+    "nazivEn": "Monument to the III Krajinan Brigade",
+    "posveta": [
+      "Q142122"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.3132,
       "lng": 17.6254
     },
-    "mesto": "Crni Vrh",
-    "naziv": "Spomenik III krajiškoj brigadi",
-    "nazivEn": "Monument to the III Krajinan Brigade",
-    "posveta": "III krajiškoj brigadi",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
     "prednost": 130
   },
@@ -7000,20 +7070,26 @@
   },
   {
     "id": "vlasenica-spomen-ploca-komandi-iii-korpusa",
-    "naselje": {
-      "lat": 44.1821,
-      "lng": 18.9412
-    },
     "mesto": "Vlasenica",
     "polozaj": "House of Hasan Jošić (former)",
     "naziv": "Komanda III korpusa",
     "nazivEn": "Command of the III Corps",
+    "opis": {
+      "sh": "Posvećeno Komandi [III korpusa](Q11205477).",
+      "en": "Dedicated to the command of the [3rd Corps](Q11205477)."
+    },
     "godina": "pre 1961",
-    "posveta": "Komandi III korpusa",
+    "posveta": [
+      "Q11205477"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.1821,
+      "lng": 18.9412
+    },
     "ocena": 0,
-    "prednost": 384
+    "prednost": 385
   },
   {
     "id": "vlasenica-spomen-ploca",
@@ -7045,20 +7121,23 @@
   },
   {
     "id": "stojanovici-spomen-ploca-na-mjestu-formiranja-odre",
-    "naselje": {
-      "lat": 44.4834,
-      "lng": 17.7925
-    },
     "mesto": "Stojanovići",
     "naziv": "Prethodnici VI istočnobosanske brigade",
     "nazivEn": "Formation of the VI Eastern Bosnian Brigade's predecessor",
     "opis": {
-      "sh": "Obeležava mesto formiranja odreda koji je kasnije postao VI istočnobosanska brigada.",
-      "en": "Marks the place of the formation of the detachment that eventually became the VI Eastern Bosnian Brigade."
+      "sh": "Posvećeno formiranju odreda koji je kasnije postao [VI istočnobosanska brigada](Q16761390).",
+      "en": "Dedicated to the formation of the detachment that later became the [6th Eastern Bosnian Brigade](Q16761390)."
     },
     "godina": "pre 1963",
+    "posveta": [
+      "Q16761390"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.4834,
+      "lng": 17.7925
+    },
     "ocena": 0,
     "prednost": 129
   },
@@ -7141,8 +7220,8 @@
     "godina": "pre 1960",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "nis-spomenik-palim-1941-1945-u-krugu-lozionice",
@@ -7193,8 +7272,8 @@
     "naziv": "Palim borcima",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 3,
-    "prednost": 134
+    "ocena": 2,
+    "prednost": 132
   },
   {
     "id": "vukovar-spomen-kosturnica-boraca-bugarske-armije",
@@ -7525,8 +7604,8 @@
     "natpis": "Палим борцима у народноослободилачком рату…",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "radujevac-spomenik-dragomiru-milosevicu",
@@ -7563,8 +7642,8 @@
     "posveta": [
       "Q65196169"
     ],
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "recka-spomenik-palim-drugovima-u-narodnooslobodila",
@@ -7588,20 +7667,23 @@
   },
   {
     "id": "srbovo-zajednicka-grobnica-i-spomenik-borcima-naro",
-    "naselje": {
-      "lat": 44.231,
-      "lng": 22.605
-    },
     "mesto": "Srbovo",
     "naziv": "Zajednička grobnica boraca NOVJ i Crvene armije",
     "nazivEn": "Collective grave of Yugoslav Partisans and Red Army soldiers",
     "opis": {
-      "sh": "Zajednička grobnica i spomenik posvećeni su borcima Narodnooslobodilačke vojske Jugoslavije i Crvene armije.",
-      "en": "The collective grave and monument commemorate fighters of the People’s Liberation Army of Yugoslavia and the Red Army."
+      "sh": "Posvećeno borcima Narodnooslobodilačke vojske Jugoslavije i [Crvene armije](Q251395), čija je ovde zajednička grobnica.",
+      "en": "Dedicated to fighters of the People’s Liberation Army of Yugoslavia and the [Red Army](Q251395), whose collective grave is here."
     },
     "natpis": "Борцима Народноослободилачке војске Југославије и борцима Црвене армије, који су пали у заједничкој борби против фашистичког агресора.",
+    "posveta": [
+      "Q251395"
+    ],
     "vrsta": "groblje",
     "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.231,
+      "lng": 22.605
+    },
     "ocena": 0,
     "prednost": 129
   },
@@ -7648,16 +7730,19 @@
   },
   {
     "id": "obrazda-kameni-beleg",
+    "mesto": "Obražda",
+    "naziv": "Kameni beleg borbi Jablaničkog odreda",
+    "nazivEn": "Memorial Stone to the Jablanica Detachment’s Battle",
+    "natpis": "На овом месту Јабланички партизански одред у једнодневној борби уништио је један одред недићевских издајника новембра 1942. године, спречио успостављање њихових гарнизона по селима Пусте реке. У тој борби погинуо је јуначком смрћу друг Топлица...",
+    "posveta": [
+      "Q61126725"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
     "naselje": {
       "lat": 42.9866,
       "lng": 21.5695
     },
-    "mesto": "Obražda",
-    "naziv": "Kameni beleg borbi Jablaničkog odreda",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "natpis": "На овом месту Јабланички партизански одред у једнодневној борби уништио је један одред недићевских издајника новембра 1942. године, спречио успостављање њихових гарнизона по селима Пусте реке. У тој борби погинуо је јуначком смрћу друг Топлица...",
-    "nazivEn": "Memorial Stone to the Jablanica Detachment’s Battle",
     "ocena": 1,
     "prednost": 130
   },
@@ -7805,8 +7890,8 @@
     "autor": "P. Vertovšek",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 195
+    "ocena": 0,
+    "prednost": 193
   },
   {
     "id": "koritnjak-spomen-cesma-s-reljefom",
@@ -7824,8 +7909,8 @@
       "sh": "U borbama 1944–1945. poginulo je 6 boraca.",
       "en": "Six fighters were killed in the fighting of 1944–1945."
     },
-    "ocena": 1,
-    "prednost": 195
+    "ocena": 0,
+    "prednost": 193
   },
   {
     "id": "radosinje-spomen-cesma",
@@ -7846,8 +7931,8 @@
     "posveta": [
       "Q12758860"
     ],
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "kursumlsa-kameni-beleg",
@@ -7916,8 +8001,8 @@
       "sh": "Posvećeno uspomeni na 12 palih meštana.",
       "en": "Dedicated to 12 fallen villagers."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "koceljevo-kameni-beleg",
@@ -8002,8 +8087,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 387
+    "ocena": 0,
+    "prednost": 385
   },
   {
     "id": "usije-spomen-cesma-palim-borcima-1944-1945",
@@ -8019,8 +8104,8 @@
       "sh": "Na česmi su imena 8 poginulih boraca.",
       "en": "The fountain names 8 fallen fighters."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "brzohode-kameni-beleg",
@@ -8049,8 +8134,8 @@
     "naziv": "Palim u oslobodilačkim ratovima 1912-18 i 1941-45",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "oreovica-spomen-cesma-palim-u-oslobodilackim-ratov",
@@ -8068,8 +8153,8 @@
     "godina": "1959",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "oreovica-kameni-beleg",
@@ -8177,8 +8262,8 @@
       "sh": "Posvećeno borcu NOVJ Svetozaru Blagojeviću, poginulom na Sremskom frontu aprila 1945.",
       "en": "Dedicated to the Partisan fighter Svetozar Blagojević, killed on the Syrmian Front in April 1945."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "zaselak-obrenovici-spomen-cesma",
@@ -8195,8 +8280,8 @@
       "sh": "Na česmi su imena 15 palih ratnika iz Prvog svetskog rata i 4 borca NOR-a.",
       "en": "The fountain names 15 soldiers who fell in the First World War and 4 fighters of the Second World War."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "recica-kameni-beleg",
@@ -8347,24 +8432,27 @@
       "sh": "Posvećeno uspomeni na 18 poginulih boraca i žrtava okupatorskog terora.",
       "en": "Dedicated to 18 fallen fighters and victims of occupation terror."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "gaje-vi-spomen-skola-posvecena-uspomeni-na-i-sumad",
-    "naselje": {
-      "lat": 44.2306,
-      "lng": 20.5474
-    },
     "mesto": "Gornja Trešnjevica",
     "naziv": "Spomen-škola I šumadijskog partizanskog odreda",
     "nazivEn": "I Šumadija Partisan Detachment Memorial School",
     "opis": {
-      "sh": "Škola je posvećena uspomeni na I šumadijski partizanski odred.",
-      "en": "The school is dedicated to the memory of the I Šumadija Partisan Detachment."
+      "sh": "Posvećeno [I šumadijskom partizanskom odredu](Q11157772), čiju uspomenu škola čuva.",
+      "en": "Dedicated to the [I Šumadija Partisan Detachment](Q11157772), whose memory the school preserves."
     },
+    "posveta": [
+      "Q11157772"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.2306,
+      "lng": 20.5474
+    },
     "ocena": 1,
     "prednost": 131
   },
@@ -8393,8 +8481,8 @@
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
     "natpis": "За време народне револуције на овом извору освежавали су се борци I шумадијског одреда, I и II шумадијске бригаде.",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "susare-spomenik-palim-1941-1945",
@@ -8424,8 +8512,8 @@
       "sh": "Partizani su se ovde februara 1943. borili s fašistima; poginuo je komandant odreda Milivoj Toškov.",
       "en": "Partisans fought the fascists here in February 1943; the detachment commander Milivoj Toškov was killed."
     },
-    "ocena": 1,
-    "prednost": 387
+    "ocena": 0,
+    "prednost": 385
   },
   {
     "id": "velike-livade-spomen-suma-zasadjena-u-ataru-naselj",
@@ -8464,23 +8552,6 @@
     "prednost": 131
   },
   {
-    "id": "ramnjane-spomen-obelezje",
-    "naselje": {
-      "lat": 42.3214,
-      "lng": 21.3583
-    },
-    "mesto": "Ramnjane",
-    "naziv": "Spomen-obeležje",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Kosovo",
-    "opis": {
-      "sh": "U noći 26/27. septembra 1942. ovde je obrazovan odred „Zejnel Ajdini“, prvi partizanski odred uglavnom od Albanaca; komandant je bio Fadilj Hodža.",
-      "en": "On the night of 26–27 September 1942 the “Zejnel Ajdini” detachment, the first made up mostly of Albanians, was formed here under Fadil Hoxha."
-    },
-    "ocena": 1,
-    "prednost": 131
-  },
-  {
     "id": "belaje-spomen-cesma",
     "naselje": {
       "lat": 42.5838,
@@ -8492,21 +8563,8 @@
     "natpis": "Спалише и изгореше црни сквадристи, само због тога што роб не хте бити. Село је спаљено од италијанских фашиста 22. V 1943.",
     "vrsta": "spomen-cesma",
     "drzava": "Kosovo",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "belaje-spomen-cesma-2",
-    "naselje": {
-      "lat": 42.5838,
-      "lng": 20.2363
-    },
-    "mesto": "Belaje",
-    "naziv": "Spomen-česma",
-    "vrsta": "spomen-cesma",
-    "drzava": "Kosovo",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "dragas-spomen-cesma",
@@ -8520,8 +8578,8 @@
     "vrsta": "spomen-cesma",
     "drzava": "Kosovo",
     "natpis": "… Прва Косметовска бригада НОВЈ… разбила је последње упориште фашистичког окупатора и тиме коначно ослободила наш срез…",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "istok-spomen-cesma-u-cast-konacnog-oslobodjenja-od",
@@ -8539,8 +8597,8 @@
     "godina": "1955",
     "vrsta": "spomen-cesma",
     "drzava": "Kosovo",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "kacanik-spomenik-blagoju-milidragovicu",
@@ -8574,8 +8632,8 @@
       "sh": "Posvećena 14 boraca poginulih 1944.",
       "en": "Dedicated to 14 fighters killed in 1944."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "kosovska-mitrovica-bista-predraga-mihe-ovica",
@@ -8651,20 +8709,6 @@
     "prednost": 131
   },
   {
-    "id": "livace-spomenik-palim-1941-1945",
-    "naselje": {
-      "lat": 42.5037,
-      "lng": 21.0436
-    },
-    "mesto": "Livaće",
-    "naziv": "Spomenik palim 1941-1945",
-    "godina": "1971",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Kosovo",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "pec-spomen-kuca-2",
     "naselje": {
       "lat": 42.6594,
@@ -8703,37 +8747,43 @@
   },
   {
     "id": "pec-spomen-grobnica-porodice-popovic-u-kojoj-je-sa",
-    "naselje": {
-      "lat": 42.6594,
-      "lng": 20.2886
-    },
     "mesto": "Peć",
     "naziv": "Spomen-grobnica porodice Popović",
     "nazivEn": "Popović family memorial tomb",
     "opis": {
-      "sh": "U porodičnoj grobnici sahranjen je i Miladin Popović.",
-      "en": "Miladin Popović is also buried in the family tomb."
+      "sh": "Posvećeno porodici Popović. U grobnici je sahranjen i narodni heroj [Miladin Popović](Q10992018).",
+      "en": "Dedicated to the Popović family. People’s Hero [Miladin Popović](Q10992018) is also buried in the tomb."
     },
+    "posveta": [
+      "Q10992018"
+    ],
     "vrsta": "groblje",
     "drzava": "Kosovo",
+    "naselje": {
+      "lat": 42.6594,
+      "lng": 20.2886
+    },
     "ocena": 0,
     "prednost": 129
   },
   {
     "id": "pec-spomen-grobnica-porodice-vukmirovic-u-kojoj-je",
-    "naselje": {
-      "lat": 42.6594,
-      "lng": 20.2886
-    },
     "mesto": "Peć",
     "naziv": "Spomen-grobnica porodice Vukmirović",
     "nazivEn": "Vukmirović family memorial tomb",
     "opis": {
-      "sh": "U porodičnoj grobnici sahranjen je i Boro Vukmirović.",
-      "en": "Boro Vukmirović is also buried in the family tomb."
+      "sh": "Posvećeno porodici Vukmirović. U grobnici je sahranjen i narodni heroj [Boro Vukmirović](Q1562871).",
+      "en": "Dedicated to the Vukmirović family. People’s Hero [Boro Vukmirović](Q1562871) is also buried in the tomb."
     },
+    "posveta": [
+      "Q1562871"
+    ],
     "vrsta": "groblje",
     "drzava": "Kosovo",
+    "naselje": {
+      "lat": 42.6594,
+      "lng": 20.2886
+    },
     "ocena": 0,
     "prednost": 129
   },
@@ -8840,18 +8890,18 @@
   },
   {
     "id": "urosevac-spomen-obelezje",
-    "naselje": {
-      "lat": 42.3682,
-      "lng": 21.1533
-    },
-    "mesto": "Uroševac",
+    "mesto": "Štrpce",
     "naziv": "Spomen-obeležje",
-    "godina": "1950",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Kosovo",
     "opis": {
       "sh": "Bugarska vojska je 28. jula 1944. ovde, kao odmazdu za gubitke od partizana, streljala 46 meštana Štrpca i okoline, među njima 12 dece.",
       "en": "On 28 July 1944 Bulgarian troops shot 46 people from Štrpce and nearby here in reprisal for losses to the Partisans, 12 of them children."
+    },
+    "godina": "1950",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Kosovo",
+    "naselje": {
+      "lat": 42.24012,
+      "lng": 21.02533
     },
     "ocena": 1,
     "prednost": 131
@@ -8872,23 +8922,6 @@
     "drzava": "Macedonia",
     "ocena": 1,
     "prednost": 386
-  },
-  {
-    "id": "erdevik-zajednicka-grobnica-i-spomenik-na-podrucju",
-    "naselje": {
-      "lat": 45.1136,
-      "lng": 19.1262
-    },
-    "mesto": "Ilinci",
-    "naziv": "Zajednička grobnica i spomenik",
-    "vrsta": "groblje",
-    "drzava": "Serbia",
-    "opis": {
-      "sh": "Grobnica 22 borca NOVJ koji su poginuli 1944. u borbama na ovom području.",
-      "en": "Grave of 22 fighters of the People’s Liberation Army who were killed in fighting in this area in 1944."
-    },
-    "ocena": 0,
-    "prednost": 129
   },
   {
     "id": "pistaline-spomenik-zrtvama-fasistickog-terora",
@@ -9147,8 +9180,8 @@
     "naziv": "Spomen-česma",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "bobovo-spomen-obelezje",
@@ -9231,8 +9264,8 @@
     "naziv": "Spomen-česma",
     "vrsta": "spomen-cesma",
     "drzava": "Kosovo",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "gredjani-spomenik-nob",
@@ -9316,8 +9349,8 @@
     "godina": "1982",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "kobilje-spomenik-nob",
@@ -9391,8 +9424,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "rakov-dol-spomenik-nob",
@@ -9420,8 +9453,8 @@
     "posveta": "Meštanima Senokosa za pomoć borcima Caribrodskog partizanskog odreda „Momčil vojvoda“.",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "skobalj-spomenik-palim-borcima-2",
@@ -9452,8 +9485,8 @@
     "godina": "1964",
     "vrsta": "spomen-cesma",
     "drzava": "Macedonia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "vrbjani-spomenik",
@@ -9542,8 +9575,8 @@
     "godina": "1951",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "grocka-kameni-beleg-u-sumi-petronjak",
@@ -9862,8 +9895,8 @@
     "naziv": "Palim meštanima u NOR-u",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "jablanica-kameni-beleg",
@@ -9896,8 +9929,8 @@
       "sh": "U ratu je stradalo 16 boraca i žrtava fašizma.",
       "en": "Sixteen fighters and victims of fascism died in the war."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "mirovo-spomenik-palim-u-oslobodilackim-ratovima-19",
@@ -9951,8 +9984,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "knjazevac-spomen-obelezje",
@@ -10174,8 +10207,8 @@
       "sh": "Na česmi su imena 10 poginulih boraca i 5 vojnika bivše jugoslovenske vojske umrlih u zarobljeništvu.",
       "en": "The fountain names 10 fallen fighters and 5 soldiers of the former Yugoslav army who died in captivity."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "osljane-spomen-beleg-na-zbornom-mestu-knjazevacko",
@@ -10276,8 +10309,8 @@
     "godina": "1952",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "muzinac-spomenik",
@@ -10332,17 +10365,20 @@
   },
   {
     "id": "barje-kameni-beleg",
+    "mesto": "Barje",
+    "naziv": "Kameni beleg",
+    "opis": {
+      "sh": "Posvećeno komandantima bataljona, narodnom heroju [Blagoju Kostiću](Q31181251) i Nikoli Turčinoviću, poginulim ovde 10. decembra 1943. u odbrani slobodne teritorije.",
+      "en": "Dedicated to battalion commanders, People’s Hero [Blagoje Kostić](Q31181251) and Nikola Turčinović, killed here on 10 December 1943, defending the liberated territory."
+    },
+    "posveta": [
+      "Q31181251"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
     "naselje": {
       "lat": 42.8328,
       "lng": 21.7858
-    },
-    "mesto": "Barje",
-    "naziv": "Kameni beleg",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "opis": {
-      "sh": "U borbi za odbranu slobodne teritorije 10. decembra 1943. ovde su poginuli komandanti bataljona Blagoje Kostić i Nikola Turčinović.",
-      "en": "Battalion commanders Blagoje Kostić and Nikola Turčinović were killed here on 10 December 1943, defending the liberated territory."
     },
     "ocena": 1,
     "prednost": 131
@@ -10411,8 +10447,8 @@
       "sh": "Nosi imena 19 poginulih partizana i boraca iz Lapotinca.",
       "en": "It bears the names of 19 fallen Partisans and fighters from Lapotince."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "recica-spomenik-palim-u-oslobodilackim-ratovima-19",
@@ -10497,8 +10533,8 @@
     "natpis": "У славу шесторице погинулих бораца НОР-а",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "priboj-spomenik-palim-1941-1945",
@@ -10549,8 +10585,8 @@
     "natpis": "Палим борцима за ослобођење 1941-1945. године",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "vlasotince-spomen-kuca-u-kojoj-je-1912",
@@ -10600,8 +10636,8 @@
     "godina": "1951",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "grgurovce-piramida-na-djelinom-dolu",
@@ -10650,8 +10686,8 @@
     "natpis": "Слава палим борцима НОР-а",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "medevce-spomen-cesma-posvecena-uspomeni-na-vukosav",
@@ -10668,8 +10704,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "sijarina-spomenik-dobrivoju-krivacevicu",
@@ -10758,8 +10794,8 @@
       "sh": "U ratu je poginulo 5 meštana.",
       "en": "Five villagers were killed in the war."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "krusevica-spomenik-borcima-i-zrtvama-fasizma-sela",
@@ -10810,8 +10846,8 @@
       "sh": "Posvećeno 15 poginulih boraca i žrtava fašizma.",
       "en": "Dedicated to 15 fallen fighters and victims of fascism."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "ratina-spomenik",
@@ -10883,8 +10919,8 @@
       "sh": "U NOR-u je poginulo 49 meštana. Posvećeno i ratnicima 1912-1918. i žrtvama fašističkog terora.",
       "en": "In the People’s Liberation War, 49 villagers were killed. Also dedicated to soldiers of 1912-1918 and victims of fascist terror."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "gornji-stupanj-spomenik",
@@ -10920,19 +10956,22 @@
   },
   {
     "id": "dobroljupci-spomenik-palim-borcima-prve-proletersk",
-    "naselje": {
-      "lat": 43.4102,
-      "lng": 21.0946
-    },
     "mesto": "Dobroljupci",
     "naziv": "Spomenik palim borcima Prve proleterske divizije",
     "nazivEn": "Monument to fallen fighters of the First Proletarian Division",
     "opis": {
-      "sh": "Posvećeno borcima Prve proleterske divizije palim u borbi s četnicima 1944. Uz spomenik je zajednička grobnica 6 boraca.",
-      "en": "Dedicated to fighters of the 1st Proletarian Division killed fighting the Chetniks in 1944. Beside it is the common grave of six fighters."
+      "sh": "Posvećeno borcima [Prve proleterske divizije](Q4028100) palim u borbi s četnicima 1944. Uz spomenik je zajednička grobnica 6 boraca.",
+      "en": "Dedicated to fighters of the [1st Proletarian Division](Q4028100) killed fighting the Chetniks in 1944. Beside it is the common grave of six fighters."
     },
+    "posveta": [
+      "Q4028100"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "naselje": {
+      "lat": 43.4102,
+      "lng": 21.0946
+    },
     "ocena": 1,
     "prednost": 131
   },
@@ -11004,8 +11043,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "brus-spomenik-bratislavi-petrovic-i-miletu-mitrovi",
@@ -11035,8 +11074,8 @@
     "godina": "1954",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "bersici-kameni-beleg",
@@ -11270,8 +11309,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "stitare-spomenik-palim-1941-1945",
@@ -11424,8 +11463,8 @@
     "naziv": "Palim 1941-1945",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "cairi-spomen-cesma-posvecena-palim-1941-1945",
@@ -11438,8 +11477,8 @@
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
     "polozaj": "U parku osnovne škole",
-    "ocena": 1,
-    "prednost": 386
+    "ocena": 0,
+    "prednost": 384
   },
   {
     "id": "preljina-spomenik-viktoru-grncaru-i-svim-slovencim",
@@ -11530,8 +11569,8 @@
       "sh": "U borbama 1944–1945. poginula su 4 borca.",
       "en": "Four fighters were killed in the fighting of 1944–1945."
     },
-    "ocena": 1,
-    "prednost": 387
+    "ocena": 0,
+    "prednost": 385
   },
   {
     "id": "vrelo-spomenik-palim-1941-1945",
@@ -11586,17 +11625,20 @@
   },
   {
     "id": "prolom-spomen-obelezje-posveceno-xvii-srpskoj-brig",
+    "mesto": "Prolom",
+    "naziv": "Spomen-obeležje posvećeno XVII srpskoj brigadi",
+    "opis": {
+      "sh": "Posvećeno [17. srpskoj brigadi](Q12758730), koja je ovde obrazovana 3. jula 1944. i istakla se u borbama u Toplici i Niškoj operaciji.",
+      "en": "Dedicated to the [17th Serbian Brigade](Q12758730), formed here on 3 July 1944, which distinguished itself in Toplica and in the Niš Operation."
+    },
+    "posveta": [
+      "Q12758730"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
     "naselje": {
       "lat": 43.0442,
       "lng": 21.4009
-    },
-    "mesto": "Prolom",
-    "naziv": "Spomen-obeležje posvećeno XVII srpskoj brigadi",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "opis": {
-      "sh": "Posvećeno 17. srpskoj brigadi, koja je ovde obrazovana 3. jula 1944. i istakla se u borbama u Toplici i Niškoj operaciji.",
-      "en": "Dedicated to the 17th Serbian Brigade, formed here on 3 July 1944, which distinguished itself in Toplica and in the Niš Operation."
     },
     "ocena": 1,
     "prednost": 131
@@ -11649,8 +11691,8 @@
       "sh": "Natpis na česmi govori o borbama Malojastrebačke čete na ovom području 1941–1942.",
       "en": "The inscription recalls the battles of the Mali Jastrebac Company in this area in 1941–1942."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "vraniste-zajednicka-grobnica-i-spomenik-s-natpisom",
@@ -11811,8 +11853,8 @@
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
     "polozaj": "Na Zelenom vrhu",
-    "ocena": 1,
-    "prednost": 386
+    "ocena": 0,
+    "prednost": 384
   },
   {
     "id": "tijovac-spomenik",
@@ -11880,8 +11922,8 @@
       "sh": "Posvećeno uspomeni na 7 boraca poginulih 1941. i 1944. godine.",
       "en": "Dedicated to seven fighters killed in 1941 and 1944."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "goric-kameni-beleg-otkriven-septembra-1975",
@@ -11934,8 +11976,8 @@
       "sh": "Na česmi su 32 imena boraca poginulih 1944–1945. i žrtava fašističkog terora.",
       "en": "The fountain bears 32 names of fighters killed in 1944–1945 and victims of the fascist terror."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "jovanja-kameni-beleg-na-jednom-od-sedam-partizansk",
@@ -12035,8 +12077,8 @@
     "godina": "1966",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "stubo-spomen-cesma",
@@ -12052,8 +12094,8 @@
       "sh": "Posvećeno uspomeni na 34 poginula borca i žrtve fašizma.",
       "en": "Dedicated to 34 fallen fighters and victims of fascism."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "jalovik-kameni-beleg",
@@ -12142,19 +12184,22 @@
   },
   {
     "id": "ljig-spomen-obelezje",
+    "mesto": "Ljig",
+    "naziv": "Spomenik 31. srpskoj brigadi",
+    "nazivEn": "Monument to the 31st Serbian Brigade",
+    "opis": {
+      "sh": "Posvećeno [31. srpskoj brigadi](Q12744434), obrazovanoj na ovom mestu 5. oktobra 1944. Istog meseca istakla se u Beogradskoj operaciji.",
+      "en": "Dedicated to the [31st Serbian Brigade](Q12744434), formed on this spot on 5 October 1944. It distinguished itself in the Belgrade Offensive that same month."
+    },
+    "godina": "1979",
+    "posveta": [
+      "Q12744434"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
     "naselje": {
       "lat": 44.2253,
       "lng": 20.2399
-    },
-    "mesto": "Ljig",
-    "naziv": "Spomenik 31. srpskoj brigadi",
-    "godina": "1979",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "nazivEn": "Monument to the 31st Serbian Brigade",
-    "opis": {
-      "sh": "Na mestu gde je 5. oktobra 1944. obrazovana brigada, koja se istog meseca istakla u Beogradskoj operaciji.",
-      "en": "On the spot where the brigade was formed on 5 October 1944. It distinguished itself in the Belgrade Offensive that same month."
     },
     "ocena": 1,
     "prednost": 131
@@ -12426,16 +12471,19 @@
   },
   {
     "id": "osecina-spomenik-prvom-palom-i-nepoznatom-partizan",
+    "mesto": "Osečina",
+    "polozaj": "Pored puta Valjevo-Loznica",
+    "naziv": "Prvom palom i nepoznatom partizanu Valjevskog odreda",
+    "natpis": "Првом палом и непознатом партизану Ваљевског одреда, који паде августа 1941. године у борби против непријатеља",
+    "posveta": [
+      "Q11228472"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
     "naselje": {
       "lat": 44.3728,
       "lng": 19.6007
     },
-    "mesto": "Osečina",
-    "naziv": "Prvom palom i nepoznatom partizanu Valjevskog odreda",
-    "natpis": "Првом палом и непознатом партизану Ваљевског одреда, који паде августа 1941. године у борби против непријатеља",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "polozaj": "Pored puta Valjevo-Loznica",
     "ocena": 1,
     "prednost": 386
   },
@@ -12648,8 +12696,8 @@
     "autor": "Radmila Budisavljević-Vujošević",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 195
+    "ocena": 0,
+    "prednost": 193
   },
   {
     "id": "drugovac-kameni-beleg",
@@ -12666,21 +12714,24 @@
   },
   {
     "id": "lugavcina-spomenik-na-skveru-palim-borcima-u-narod",
-    "naselje": {
-      "lat": 44.5251,
-      "lng": 21.0735
-    },
     "mesto": "Lugavčina",
     "naziv": "Spomenik borcima NOVJ i Crvene armije",
     "nazivEn": "Monument to Yugoslav Partisans and Red Army soldiers",
     "opis": {
-      "sh": "Posvećeno palim borcima Narodnooslobodilačkog rata i Crvene armije; spomenik je na skveru.",
-      "en": "Dedicated to fallen fighters of the People’s Liberation War and Red Army soldiers; the monument stands on a small square."
+      "sh": "Posvećeno palim borcima Narodnooslobodilačkog rata i [Crvene armije](Q251395); spomenik je na skveru.",
+      "en": "Dedicated to fallen fighters of the People’s Liberation War and [Red Army](Q251395) soldiers; the monument stands on a small square."
     },
     "godina": "1946",
     "natpis": "Палим борцима у народноослободилачком рату за одбрану Југославије и борцима Црвене армије који су учествовали у ослобођењу села Лугавчине",
+    "posveta": [
+      "Q251395"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.5251,
+      "lng": 21.0735
+    },
     "ocena": 1,
     "prednost": 131
   },
@@ -12732,8 +12783,8 @@
     "natpis": "Палим борцима и жртвама фашистичког терора",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "seone-spomen-obelezje-na-madzarskoj-ravni",
@@ -12860,8 +12911,8 @@
     "godina": "1967",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "srednjevo-spomen-cesma-palim-borcima-u-toku-prvog",
@@ -12879,22 +12930,25 @@
     "godina": "1958",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "carevac-kameni-beleg",
+    "mesto": "Carevac",
+    "naziv": "Kameni beleg",
+    "opis": {
+      "sh": "Posvećeno narodnom heroju dr [Bošku Vrebalovu](Q12749233) i Voji Bogdanoviću, koje su četnici juna 1943. na ovom mestu do smrti mučili.",
+      "en": "Dedicated to People’s Hero Dr [Boško Vrebalov](Q12749233) and Voja Bogdanović, tortured to death by the Chetniks at this spot in June 1943."
+    },
+    "posveta": [
+      "Q12749233"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
     "naselje": {
       "lat": 44.6787,
       "lng": 21.4945
-    },
-    "mesto": "Carevac",
-    "naziv": "Kameni beleg",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "opis": {
-      "sh": "Četnici su juna 1943. na ovom mestu do smrti mučili dr Boška Vrebalova i Voju Bogdanovića.",
-      "en": "In June 1943 the Chetniks tortured Dr Boško Vrebalov and Voja Bogdanović to death at this spot."
     },
     "ocena": 1,
     "prednost": 131
@@ -12919,8 +12973,8 @@
     "posveta": [
       "Q12747774"
     ],
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "rabrovo-spomen-kuca-u-kojoj-je-1903",
@@ -12957,8 +13011,8 @@
       "sh": "Odavde je 1941. prva grupa boraca krenula u borbu.",
       "en": "The first group of fighters set out to fight from here in 1941."
     },
-    "ocena": 1,
-    "prednost": 387
+    "ocena": 0,
+    "prednost": 385
   },
   {
     "id": "malo-crnice-spomen-cesma",
@@ -12975,8 +13029,8 @@
       "sh": "Na česmi su imena 23 poginula radnika mlina „Mlava“, među kojima su partizani i aktivisti NOP-a.",
       "en": "The fountain names 23 fallen workers of the Mlava mill, among them Partisans and activists of the liberation movement."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "malo-crnice-spomen-cesma-2",
@@ -12993,8 +13047,8 @@
       "sh": "Posvećeno palim borcima NOR-a.",
       "en": "Dedicated to the fallen fighters of the People’s Liberation War."
     },
-    "ocena": 1,
-    "prednost": 387
+    "ocena": 0,
+    "prednost": 385
   },
   {
     "id": "kravlji-do-spomen-cesma",
@@ -13011,8 +13065,8 @@
       "sh": "Posvećeno uspomeni na 36 poginulih boraca i žrtava fašizma.",
       "en": "Dedicated to 36 fallen fighters and victims of fascism."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "toponica-spomenik-palim-1941-1945",
@@ -13494,8 +13548,8 @@
       "sh": "Posvećeno uspomeni na 18 poginulih boraca i 3 žrtve fašizma.",
       "en": "Dedicated to 18 fallen fighters and 3 victims of fascism."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "kruscica-spomenik-palim-u-oslobodilackim-ratovima",
@@ -13525,8 +13579,8 @@
     "naziv": "Palim 1941-1945",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "radobudja-spomen-cesma",
@@ -13542,8 +13596,8 @@
       "sh": "Na česmi su imena 37 Radobuđana, palih boraca i žrtava fašizma.",
       "en": "The fountain names 37 people of Radobuđa, fallen fighters and victims of fascism."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "obajgora-spomenik-palim-borcima-nor-a-i-zrtvama-fa",
@@ -13616,8 +13670,8 @@
       "sh": "U ratu je poginulo 27 boraca i 6 žrtava fašizma.",
       "en": "The war claimed the lives of 27 fighters and 6 victims of fascism."
     },
-    "ocena": 1,
-    "prednost": 387
+    "ocena": 0,
+    "prednost": 385
   },
   {
     "id": "raca-spomen-cesma",
@@ -13636,8 +13690,8 @@
       "sh": "Posvećeno uspomeni na 10 rodoljuba koje su četnici ubili 1. maja 1944.",
       "en": "Dedicated to 10 patriots killed by Chetniks on 1 May 1944."
     },
-    "ocena": 1,
-    "prednost": 387
+    "ocena": 0,
+    "prednost": 385
   },
   {
     "id": "raca-spomen-stena-s-natpisom-na-ovom-mestu-l-maja",
@@ -13669,8 +13723,8 @@
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
     "natpis": "Изгинулим борцима и жртвама фашистичког терора у општини брезовачкој, који положише своје животе у току народноослободилачког рата за бољи живот наших народа",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "brezova-spomen-cesma-na-crvenoj-gori",
@@ -13688,8 +13742,8 @@
       "sh": "Na ovom mestu je septembra 1941. ranjenim partizanima pružena prva sanitetska pomoć.",
       "en": "Wounded Partisans received their first medical aid at this spot in September 1941."
     },
-    "ocena": 1,
-    "prednost": 195
+    "ocena": 0,
+    "prednost": 193
   },
   {
     "id": "brezova-spomen-cesma-miloradu-radojicicu",
@@ -13705,8 +13759,8 @@
       "sh": "Partizan Moravičke čete, poginuo oktobra 1941. na Sjenici.",
       "en": "A Partisan of the Moravica Company, killed at Sjenica in October 1941."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "kusici-spomenik-na-vencu",
@@ -13742,8 +13796,8 @@
       "sh": "U ratu je poginulo 7 boraca iz sela.",
       "en": "Seven fighters from the village were killed in the war."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "opaljenik-zajednicka-grobnica",
@@ -13883,8 +13937,8 @@
       "sh": "Upisana su imena 14 palih boraca i 7 žrtava terora iz Mušića, Subjela i Ševrljuge.",
       "en": "It names 14 fallen fighters and 7 victims of terror from Mušići, Subjel and Ševrljuge."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "subjel-spomenik-na-previji",
@@ -13990,8 +14044,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "jezevica-kameni-beleg-na-mandinoj-steni",
@@ -14119,8 +14173,8 @@
       "sh": "Posvećena ratnicima palim u Prvom svetskom ratu i borcima NOR-a.",
       "en": "Dedicated to soldiers who fell in the First World War and to fighters of the Second."
     },
-    "ocena": 1,
-    "prednost": 387
+    "ocena": 0,
+    "prednost": 385
   },
   {
     "id": "brodarevo-spomen-cesma-s-natpisom-u-odbrani-brodar",
@@ -14133,8 +14187,8 @@
     "natpis": "У одбрани Бродарева од немачких фашиста овде је 14. Х 1943. године погинуло 8 другова из Милешевског партизанског одреда.",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "donji-stranjani-piramida",
@@ -14593,8 +14647,8 @@
       "sh": "Na česmi su 33 imena poginulih boraca i žrtava fašizma.",
       "en": "The fountain bears 33 names of fallen fighters and victims of fascism."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "gruza-spomen-cesma-s-natpisom",
@@ -14610,8 +14664,8 @@
       "sh": "Obeležava borbu partizana protiv fašista na ovom području 22. oktobra 1941.",
       "en": "It commemorates the Partisans’ fight against the fascists in this area on 22 October 1941."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "guncati-kameni-beleg-posvecen-miljku-tosicu",
@@ -14935,8 +14989,8 @@
     "godina": "1955",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "milosevo-spomen-beleg",
@@ -15319,8 +15373,8 @@
       "sh": "Obeležava mesto gde su se nalazile partizanske baze.",
       "en": "It marks the place where Partisan bases were located."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "banatsko-karadjordjevo-spomen-cesma-u-ataru-naselj",
@@ -15336,8 +15390,8 @@
       "sh": "Na ovom mestu 1941. osnovan je Karađorđevački partizanski odred.",
       "en": "The Karađorđevo Partisan Detachment was formed here in 1941."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "aradac-spomenik-palim-1941-1945",
@@ -15368,8 +15422,8 @@
       "sh": "Severnobanatski partizanski odred je 1943. na ovom mestu prešao Tisu.",
       "en": "In 1943 the North Banat Partisan Detachment crossed the Tisa at this spot."
     },
-    "ocena": 1,
-    "prednost": 451
+    "ocena": 0,
+    "prednost": 449
   },
   {
     "id": "perlez-zajednicka-grobnica",
@@ -15483,24 +15537,6 @@
     },
     "ocena": 1,
     "prednost": 195
-  },
-  {
-    "id": "sumarak-piramida",
-    "naselje": {
-      "lat": 44.8213,
-      "lng": 21.1406
-    },
-    "mesto": "Šumarak",
-    "naziv": "Piramida",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "polozaj": "Na mestu pogibije partizana",
-    "opis": {
-      "sh": "U borbi su februara 1943. ovde poginula 2 partizana Južnobanatskog odreda.",
-      "en": "Two Partisans of the South Banat Detachment were killed in combat here in February 1943."
-    },
-    "ocena": 1,
-    "prednost": 387
   },
   {
     "id": "kula-piramida",
@@ -15617,19 +15653,22 @@
   },
   {
     "id": "karavukovo-spomenik-na-grobu-nepoznatog-komandira",
-    "naselje": {
-      "lat": 45.4977,
-      "lng": 19.196
-    },
     "mesto": "Karavukovo",
     "naziv": "Spomenik nepoznatom komandiru XI vojvođanske brigade",
     "nazivEn": "Unknown Platoon Commander of the XI Vojvodina Brigade Memorial",
     "opis": {
-      "sh": "Spomenik je na grobu nepoznatog komandira voda XI vojvođanske brigade, poginulog u borbi 1944. godine.",
-      "en": "The monument stands on the grave of an unknown platoon commander of the XI Vojvodina Brigade, killed in action in 1944."
+      "sh": "Posvećeno nepoznatom komandiru voda [XI vojvođanske brigade](Q12782264), poginulom u borbi 1944. godine, na čijem je grobu spomenik.",
+      "en": "Dedicated to an unknown platoon commander of the [XI Vojvodina Brigade](Q12782264), killed in action in 1944, whose grave it marks."
     },
+    "posveta": [
+      "Q12782264"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.4977,
+      "lng": 19.196
+    },
     "ocena": 1,
     "prednost": 131
   },
@@ -15701,19 +15740,22 @@
   },
   {
     "id": "ruma-spomen-dom-posvecen-uspomeni-na-iii-vojvodjan",
-    "naselje": {
-      "lat": 45.0078,
-      "lng": 19.8188
-    },
     "mesto": "Ruma",
     "naziv": "Spomen-dom III vojvođanske brigade",
     "nazivEn": "3rd Vojvodina Brigade Memorial Hall",
     "opis": {
-      "sh": "Posvećeno III vojvođanskoj brigadi, obrazovanoj 2. juna 1943. na Fruškoj gori. Istakla se u borbama na Drini i Stolicama.",
-      "en": "Dedicated to the 3rd Vojvodina Brigade, formed on 2 June 1943 on Fruška Gora. It distinguished itself in the fighting on the Drina and at Stolice."
+      "sh": "Posvećeno [III vojvođanskoj brigadi](Q2224302), obrazovanoj 2. juna 1943. na Fruškoj gori. Istakla se u borbama na Drini i Stolicama.",
+      "en": "Dedicated to the [3rd Vojvodina Brigade](Q2224302), formed on 2 June 1943 on Fruška Gora. It distinguished itself in the fighting on the Drina and at Stolice."
     },
+    "posveta": [
+      "Q2224302"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Serbia",
+    "naselje": {
+      "lat": 45.0078,
+      "lng": 19.8188
+    },
     "ocena": 1,
     "prednost": 131
   },
@@ -15727,8 +15769,8 @@
     "naziv": "Palim meštanima 1941-1945",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "mali-radinci-spomenik-palim-1941-1945",
@@ -16000,8 +16042,8 @@
       "sh": "Posvećeno borcima NOVJ: 7 ih je poginulo u borbama krajem 1944. godine.",
       "en": "Dedicated to Partisan fighters: 7 of them were killed in the fighting at the end of 1944."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "rudine-spomen-kamen-obelezava-mesto-borbi-1944",
@@ -16246,8 +16288,8 @@
     "naziv": "Спомен-чешма на паднатите борци",
     "vrsta": "spomen-cesma",
     "drzava": "Macedonia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "radolista-spomenik-na-zrtvite",
@@ -16423,8 +16465,8 @@
       "sh": "U znak sećanja na Milorada Jovanovića, učesnika NOP-a koga su fašisti ubili u logoru.",
       "en": "In memory of Milorad Jovanović, a resistance member killed by the fascists in a camp."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "leskovica-spomenik-palim-1912-18-i-1941-45",
@@ -16505,8 +16547,8 @@
       "sh": "Posvećeno uspomeni na 42 poginula borca i žrtve fašizma.",
       "en": "Dedicated to 42 fallen fighters and victims of fascism."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "veliko-laole-spomenik-borcima-palim-u-narodnooslob",
@@ -16524,26 +16566,6 @@
     "godina": "1954",
     "natpis": "Борцима палим у народноослободилачкој борби 1941-1945.",
     "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
-  },
-  {
-    "id": "vezicevo-spomen-cesma-palim-u-narodnooslobodilacko",
-    "naselje": {
-      "lat": 44.238,
-      "lng": 21.4296
-    },
-    "mesto": "Vezičevo",
-    "naziv": "Palima u NOR-u",
-    "nazivEn": "To the fallen in the liberation war",
-    "opis": {
-      "sh": "U sećanje na devetnaest boraca iz sela palih u Narodnooslobodilačkom ratu 1941–1945.",
-      "en": "In memory of nineteen villagers killed in the Partisan liberation war of 1941–1945."
-    },
-    "godina": "1953",
-    "natpis": "Палим у народноослободилачком рату 1941-1945.",
-    "vrsta": "spomen-cesma",
     "drzava": "Serbia",
     "ocena": 1,
     "prednost": 131
@@ -16592,8 +16614,8 @@
     "natpis": "Палим борцима у току НОБ против окупатора и домаћих издајника 1941-1945. године.",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "pankovo-kameni-beleg",
@@ -16638,8 +16660,8 @@
     "godina": "1953",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "staro-spomenik-braci-tomasevic-marku",
@@ -16705,8 +16727,8 @@
     "vrsta": "spomen-cesma",
     "drzava": "Kosovo",
     "natpis": "На овом месту 15. фебруара 1943. године партизански одред „Емин Дураку“ извршио је напад на пошту непријатеља и нанео му губитке.",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "korbulic-spomenik",
@@ -16740,8 +16762,8 @@
       "sh": "Obeležava partizansku akciju iz septembra 1941, kada je onesposobljen most na Ibru kod Pridvorice.",
       "en": "Marks a Partisan action of September 1941 that disabled the bridge over the Ibar near Pridvorica."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "staro-gracko-spomenik-palim-borcima",
@@ -16780,8 +16802,8 @@
       "sh": "Za pobedu revolucije poginulo je 8 boraca, a od fašističkog terora stradalo je 18 ljudi.",
       "en": "8 fighters died for the victory of the revolution and 18 people fell victim to fascist terror."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "grbole-spomenik-palim-1941-1945",
@@ -16991,21 +17013,6 @@
     "naziv": "Spomenik palim borcima",
     "nazivEn": "Monument to fallen fighters",
     "godina": "1958",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "patkovaca-spomenik-ustanku",
-    "naselje": {
-      "lat": 44.7255,
-      "lng": 19.2277
-    },
-    "mesto": "Patkovača",
-    "naziv": "Spomenik ustanku",
-    "nazivEn": "Monument to the Uprising",
-    "godina": "1951",
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
@@ -17639,8 +17646,8 @@
     "stanje": "ostecen",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "krnjeusa-spomenik-na-mjestu-logorovanja-krnjeuske",
@@ -17724,8 +17731,8 @@
     "godina": "1983",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "banjevici-spomenik-zrtvama-fasistickog-terora",
@@ -17878,8 +17885,8 @@
     "godina": "1956",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "gabela-spomen-kosturnica-zrtava-fasistickog-terora",
@@ -18048,23 +18055,26 @@
     "godina": "pre 1972",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 386
+    "ocena": 0,
+    "prednost": 384
   },
   {
     "id": "osinja-spomen-cesma-v-kozarackoj-brigadi",
-    "naselje": {
-      "lat": 44.8565,
-      "lng": 17.8651
-    },
     "mesto": "Osinja",
     "naziv": "V kozaračkoj brigadi",
     "nazivEn": "To the V Kozara Brigade",
     "godina": "pre 1960",
+    "posveta": [
+      "Q2345970"
+    ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "naselje": {
+      "lat": 44.8565,
+      "lng": 17.8651
+    },
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "osinja-zajednicka-grobnica-palih-boraca",
@@ -18097,8 +18107,8 @@
     "godina": "1957",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "rudanka-partizansko-groblje-sa-14-palih-boraca",
@@ -18202,17 +18212,19 @@
   },
   {
     "id": "miljevina-spomenik-i-proleterskoj-brigadi",
-    "naselje": {
-      "lat": 43.511,
-      "lng": 18.6422
-    },
     "mesto": "Miljevina",
     "naziv": "Spomenik I proleterskoj brigadi",
     "nazivEn": "Monument to the I Proletarian Brigade",
     "godina": "pre 1960",
-    "posveta": "I proleterskoj brigadi",
+    "posveta": [
+      "Q2190675"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.511,
+      "lng": 18.6422
+    },
     "ocena": 1,
     "prednost": 130
   },
@@ -18634,8 +18646,8 @@
     ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "glavaticevo-zajednicka-grobnica-29-boraca-iz-parti",
@@ -18654,19 +18666,25 @@
   },
   {
     "id": "glavaticevo-grob-nepoznatog-borca-i-dalmatinske-br",
+    "mesto": "Glavatičevo",
+    "naziv": "Grob nepoznatog borca I dalmatinske brigade",
+    "nazivEn": "Grave of unknown fighter of the I Dalmatian Brigade",
+    "opis": {
+      "sh": "Posvećeno nepoznatom borcu [I dalmatinske brigade](Q2190821).",
+      "en": "Dedicated to an unknown fighter of the [1st Dalmatian Brigade](Q2190821)."
+    },
+    "godina": "pre 1978",
+    "posveta": [
+      "Q2190821"
+    ],
+    "vrsta": "groblje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 43.5041,
       "lng": 18.1041
     },
-    "mesto": "Glavatičevo",
-    "naziv": "Grob nepoznatog borca I dalmatinske brigade",
-    "nazivEn": "Grave of unknown fighter of the I Dalmatian Brigade",
-    "godina": "pre 1978",
-    "posveta": "nepoznatom borcu I dalmatinske brigade",
-    "vrsta": "groblje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 0,
-    "prednost": 128
+    "prednost": 129
   },
   {
     "id": "bradina-zajednicka-grobnica-5-palih-boraca",
@@ -18741,8 +18759,8 @@
     "posveta": "Jovan Skrobić",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "bakinci-zvono-kojim-je-oznacen-pocetak-ustanka",
@@ -18906,21 +18924,24 @@
   },
   {
     "id": "labucka-spomen-cesma-prvom-citanju-zakletve-prvog",
-    "naselje": {
-      "lat": 44.6126,
-      "lng": 18.8616
-    },
     "mesto": "Labucka",
     "naziv": "Zakletva Prvog majevičkog odreda",
     "nazivEn": "Oath of the First Majevica Detachment",
     "opis": {
-      "sh": "Posvećeno prvom čitanju zakletve Prvog majevičkog partizanskog odreda u oktobru 1941.",
-      "en": "Dedicated to the first oath-reading of the 1st Majevica Partisan Detachment in October 1941."
+      "sh": "Posvećeno prvom čitanju zakletve [Prvog majevičkog partizanskog odreda](Q16761149) u oktobru 1941.",
+      "en": "Dedicated to the first oath-reading of the [1st Majevica Partisan Detachment](Q16761149) in October 1941."
     },
+    "posveta": [
+      "Q16761149"
+    ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "naselje": {
+      "lat": 44.6126,
+      "lng": 18.8616
+    },
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "pirkovci-spomenik-na-mjestu-strijeljanja-jove-mitr",
@@ -19044,8 +19065,8 @@
     "godina": "1961",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "kifino-selo-partizansko-groblje",
@@ -19277,19 +19298,25 @@
   },
   {
     "id": "blagaj-rijeka-spomenik-palim-borcima-vii-srpske-br",
+    "mesto": "Blagaj Rijeka",
+    "naziv": "Spomenik palim borcima VII srpske brigade",
+    "nazivEn": "Monument to fallen fighters of the VII Serbian Brigade",
+    "opis": {
+      "sh": "Posvećeno palim borcima [VII srpske brigade](Q12758732).",
+      "en": "Dedicated to the fallen fighters of the [7th Serbian Brigade](Q12758732)."
+    },
+    "godina": "pre 1964",
+    "posveta": [
+      "Q12758732"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 45.0406,
       "lng": 16.4687
     },
-    "mesto": "Blagaj Rijeka",
-    "naziv": "Spomenik palim borcima VII srpske brigade",
-    "nazivEn": "Monument to fallen fighters of the VII Serbian Brigade",
-    "godina": "pre 1964",
-    "posveta": "palim borcima VII srpske brigade",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
-    "prednost": 130
+    "prednost": 131
   },
   {
     "id": "donja-dubica-groblje-sa-35-palih-boraca-i-785-zrta",
@@ -19370,8 +19397,8 @@
     "godina": "1972",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "ljeskare-masovna-grobnica-zrtava-fasistickog-teror",
@@ -19420,18 +19447,24 @@
   },
   {
     "id": "okolica-spomenik-formiranju-xiv-srednjobosanske-no",
+    "mesto": "Okolica",
+    "naziv": "Spomenik formiranju XIV srednjobosanske NOU brigade",
+    "nazivEn": "Monument to formation of XIV Central Bosnian NOU Brigade",
+    "opis": {
+      "sh": "Posvećeno formiranju [XIV srednjobosanske NOU brigade](Q20671714).",
+      "en": "Dedicated to the formation of the [14th Central Bosnian Brigade](Q20671714)."
+    },
+    "posveta": [
+      "Q20671714"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.8536,
       "lng": 17.654
     },
-    "mesto": "Okolica",
-    "naziv": "Spomenik formiranju XIV srednjobosanske NOU brigade",
-    "nazivEn": "Monument to formation of XIV Central Bosnian NOU Brigade",
-    "posveta": "formiranju XIV srednjobosanske NOU brigade",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
-    "prednost": 130
+    "prednost": 131
   },
   {
     "id": "donji-strpci-spomenik-palim-borcima-i-zrtvama-fasi",
@@ -19509,19 +19542,25 @@
   },
   {
     "id": "kulasi-spomenik-palim-borcima-53-divizije",
+    "mesto": "Kulaši",
+    "naziv": "Spomenik palim borcima 53. divizije",
+    "nazivEn": "Monument to fallen fighters of the 53rd Division",
+    "opis": {
+      "sh": "Posvećeno palim borcima [53. divizije](Q12744469).",
+      "en": "Dedicated to the fallen fighters of the [53rd Division](Q12744469)."
+    },
+    "godina": "1953",
+    "posveta": [
+      "Q12744469"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.7687,
       "lng": 17.7424
     },
-    "mesto": "Kulaši",
-    "naziv": "Spomenik palim borcima 53. divizije",
-    "nazivEn": "Monument to fallen fighters of the 53rd Division",
-    "godina": "1953",
-    "posveta": "palim borcima 53. divizije",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
-    "prednost": 130
+    "prednost": 131
   },
   {
     "id": "donji-vijacani-partizansko-groblje",
@@ -19633,8 +19672,8 @@
     "godina": "1968-1978",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "guzdelji-spomenik-zrtvama-fasistickog-terora",
@@ -19663,8 +19702,8 @@
     "godina": "1966",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "srednja-slatina-spomenik-zrtvama-fasistickog-teror",
@@ -19693,8 +19732,8 @@
     "autor": "Dušan Mišić & Mijo Ivanović",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 194
+    "ocena": 0,
+    "prednost": 192
   },
   {
     "id": "batkusa-kenotaf-zrtvama-fasistickog-terora",
@@ -20096,8 +20135,8 @@
     "godina": "1951",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "suica-spomenik-formiranju-x-hercegovacke-brigade",
@@ -20143,8 +20182,8 @@
     "nazivEn": "To fallen fighters",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "arandjelovo-kuca-narodnog-heroja-vlade-segrta",
@@ -20330,8 +20369,8 @@
     "autor": "Vinko Leki",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 194
+    "ocena": 0,
+    "prednost": 192
   },
   {
     "id": "dubostica-kosturnica-palih-boraca",
@@ -20360,8 +20399,8 @@
     "godina": "pre 1969",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "stabandza-zajednicka-grobnica-zrtava-fasistickog-t",
@@ -20470,8 +20509,8 @@
     "godina": "pre 1963",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "gornja-gracanica-partizansko-groblje",
@@ -20504,8 +20543,8 @@
     "godina": "1957",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "drinjaca-spomenik-gradjanima-strijeljanim-u-nor-u",
@@ -20792,8 +20831,8 @@
     "godina": "1978",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "gorice-spomenik-nob",
@@ -20956,8 +20995,8 @@
     ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "lipovac-spomenik-27-partizanskih-boraca-poginulih",
@@ -21151,16 +21190,19 @@
   },
   {
     "id": "samobor-spomenik-i-i-ii-proleterskoj-brigadi",
+    "mesto": "Samobor",
+    "naziv": "Spomenik I i II proleterskoj brigadi",
+    "nazivEn": "Monument to the I & II Proletarian Brigades",
+    "posveta": [
+      "Q2190675",
+      "Q2193775"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 43.1209,
       "lng": 18.5968
     },
-    "mesto": "Samobor",
-    "naziv": "Spomenik I i II proleterskoj brigadi",
-    "nazivEn": "Monument to the I & II Proletarian Brigades",
-    "posveta": "I i II proleterskoj brigadi",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
     "prednost": 130
   },
@@ -21180,8 +21222,8 @@
     "godina": "pre 1963",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "vitkovici-spomenik-nob",
@@ -21373,8 +21415,8 @@
     "posveta": "Stjepan Kovačević",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "osredak-spomenik-palim-borcima",
@@ -21407,8 +21449,8 @@
     "godina": "pre 1986",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "liplje-spomen-cesma",
@@ -21422,24 +21464,27 @@
     "godina": "1987",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "liplje-spomenik-na-mjestu-smrti-12-vojnika-xii-sla",
-    "naselje": {
-      "lat": 44.6372,
-      "lng": 17.5399
-    },
     "mesto": "Liplje",
     "naziv": "Spomenik palima iz XII slavonske brigade",
     "nazivEn": "XII Slavonian Brigade Fallen Soldiers Monument",
     "opis": {
-      "sh": "Obeležava mesto smrti 12 vojnika XII slavonske brigade.",
-      "en": "Marks the death site of 12 soldiers of the XII Slavonian Brigade."
+      "sh": "Posvećeno dvanaestorici vojnika [XII slavonske brigade](Q12956921) koji su poginuli na ovom mestu.",
+      "en": "Dedicated to 12 soldiers of the [XII Slavonian Brigade](Q12956921) who died at this site."
     },
+    "posveta": [
+      "Q12956921"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.6372,
+      "lng": 17.5399
+    },
     "ocena": 1,
     "prednost": 131
   },
@@ -21589,8 +21634,8 @@
       "lat": 44.6377,
       "lng": 18.8748
     },
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "priboj-spomenik-na-mjestu-rodjenja-veselina-i-bran",
@@ -21715,8 +21760,8 @@
     "godina": "pre 1961",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "derventa-spomenik-palim-borcima-nob",
@@ -21866,8 +21911,8 @@
     "godina": "1986",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "novi-grad-spomenik-strijeljanim-partijskim-radnici",
@@ -21913,8 +21958,8 @@
     "godina": "1954",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "rastovaca-spomen-grobnica-stjepana-cuture",
@@ -21943,8 +21988,8 @@
     "godina": "1959",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "ljubija-grob-zrtava-fasistickog-terora-iz-ljeskara",
@@ -22082,8 +22127,8 @@
     "posveta": "Vesu Rackoviću",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "drobnici-spomenik-palim-borcima-i-zrtvama-fasistic",
@@ -22315,8 +22360,8 @@
     "posveta": "Redži Goliću i Avdi Ibrišimoviću",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 194
+    "ocena": 0,
+    "prednost": 192
   },
   {
     "id": "mijakovici-spomen-cesma-muji-jusicu-rahmanu",
@@ -22332,8 +22377,8 @@
     "stanje": "ostecen",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "ponikve-spomenik-palim-borcima",
@@ -22701,33 +22746,42 @@
   },
   {
     "id": "klek-spomenik-palim-borcima-xxvi-divizije-i-dalmat",
+    "mesto": "Klek",
+    "naziv": "Palim borcima XXVI divizije I dalmatinske brigade",
+    "nazivEn": "Monument to fallen fighters of the XXVI Division of the I Dalmatian Brigade",
+    "opis": {
+      "sh": "Posvećeno palim borcima [XXVI divizije](Q3447956) i [I dalmatinske brigade](Q2190821).",
+      "en": "Dedicated to the fallen fighters of the [26th Division](Q3447956) and the [1st Dalmatian Brigade](Q2190821)."
+    },
+    "godina": "1954",
+    "posveta": [
+      "Q3447956",
+      "Q2190821"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 42.9319,
       "lng": 17.8404
     },
-    "mesto": "Klek",
-    "naziv": "Palim borcima XXVI divizije I dalmatinske brigade",
-    "nazivEn": "Monument to fallen fighters of the XXVI Division of the I Dalmatian Brigade",
-    "godina": "1954",
-    "posveta": "palim borcima XXVI divizije I dalmatinske brigade",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
-    "prednost": 130
+    "prednost": 131
   },
   {
     "id": "makljen-spomenik-i-dalmatinskoj-brigadi",
-    "naselje": {
-      "lat": 43.845,
-      "lng": 17.5938
-    },
     "mesto": "Makljen",
     "naziv": "Spomenik I dalmatinskoj brigadi",
     "nazivEn": "Monument to the I Dalmatian Brigade",
     "godina": "1963",
-    "posveta": "I dalmatinskoj brigadi",
+    "posveta": [
+      "Q2190821"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.845,
+      "lng": 17.5938
+    },
     "ocena": 1,
     "prednost": 130
   },
@@ -22743,8 +22797,8 @@
     "godina": "pre 1982",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "vrazalice-spomen-cesma-ustanku",
@@ -22758,8 +22812,8 @@
     "godina": "1954",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "brvnik-spomen-cesma",
@@ -22773,22 +22827,24 @@
     "godina": "1973",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "sanski-most-spomenik-vi-krajiskoj-brigadi",
-    "naselje": {
-      "lat": 44.7652,
-      "lng": 16.6657
-    },
     "mesto": "Sanski Most",
     "naziv": "Spomenik VI krajiškoj brigadi",
     "nazivEn": "Monument to the VI Krajinan Brigade",
     "godina": "1952",
-    "posveta": "VI krajiškoj brigadi",
+    "posveta": [
+      "Q142127"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.7652,
+      "lng": 16.6657
+    },
     "ocena": 1,
     "prednost": 130
   },
@@ -22842,8 +22898,8 @@
     "godina": "1957",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "bulozi-spomenik-palim-borcima-i-zrtvama-fasisticko",
@@ -22914,8 +22970,8 @@
     "godina": "1972",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "dikalji-spomenik-olgi-dedijer",
@@ -22998,16 +23054,18 @@
   },
   {
     "id": "igoce-spomenik-vi-istocne-bosanske-brigade",
+    "mesto": "Igoče",
+    "naziv": "Spomenik VI istočne Bosanske brigade",
+    "godina": "1952",
+    "posveta": [
+      "Q16761390"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 43.3649,
       "lng": 18.762
     },
-    "mesto": "Igoče",
-    "naziv": "Spomenik VI istočne Bosanske brigade",
-    "godina": "1952",
-    "posveta": "VI istočnobosanskoj brigadi",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
     "prednost": 130
   },
@@ -23063,8 +23121,8 @@
     "godina": "1972",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "kozara-spomen-cesma-mrakovica",
@@ -23077,8 +23135,8 @@
     "godina": "1972",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "kozara-spomenik-nob",
@@ -23119,8 +23177,8 @@
     "godina": "1972",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "ladjevine-spomen-groblje",
@@ -23216,8 +23274,8 @@
     "godina": "1961",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "srednja-gora-spomenik-nob",
@@ -23324,8 +23382,8 @@
     "posveta": [
       "Q12755636"
     ],
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "drenovac-spomen-kosturnica-zrtava-fasistickog-tero",
@@ -23357,19 +23415,26 @@
   },
   {
     "id": "lipa-spomenik-napadu-vi-i-viii-krajiske-brigade",
+    "mesto": "Lipa",
+    "naziv": "Spomenik napadu VI i VIII krajiške brigade",
+    "nazivEn": "Monument to assault by VI and VIII Krajina Brigades",
+    "opis": {
+      "sh": "Posvećeno napadu [VI](Q142127) i [VIII krajiške brigade](Q12756808).",
+      "en": "Dedicated to an attack by the [6th](Q142127) and [8th Krajina Brigades](Q12756808)."
+    },
+    "godina": "1951",
+    "posveta": [
+      "Q142127",
+      "Q12756808"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.691,
       "lng": 16.0846
     },
-    "mesto": "Lipa",
-    "naziv": "Spomenik napadu VI i VIII krajiške brigade",
-    "nazivEn": "Monument to assault by VI and VIII Krajina Brigades",
-    "godina": "1951",
-    "posveta": "napadu VI i VIII krajiške brigade",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "ocena": 1,
-    "prednost": 130
+    "prednost": 131
   },
   {
     "id": "mosunj-spomenik-palim-borcima-nob",
@@ -23500,8 +23565,8 @@
     "godina": "1951",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "bukvik-spomenik-nob",
@@ -23568,35 +23633,41 @@
   },
   {
     "id": "ocrkavlje-spomenik-i-proleterskoj-brigadi",
-    "naselje": {
-      "lat": 43.5142,
-      "lng": 18.6223
-    },
     "mesto": "Ocrkavlje",
     "naziv": "Spomenik I proleterskoj brigadi",
     "nazivEn": "Monument to the I Proleterian Brigade",
     "opis": {
-      "sh": "Obeležje Prvoj proleterskoj brigadi, podignuto pre 1958.",
-      "en": "A memorial to the First Proletarian Brigade, erected before 1958."
+      "sh": "Posvećeno [Prvoj proleterskoj brigadi](Q2190675), podignuto pre 1958.",
+      "en": "Dedicated to the [First Proletarian Brigade](Q2190675), erected before 1958."
     },
     "godina": "pre 1958",
+    "posveta": [
+      "Q2190675"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.5142,
+      "lng": 18.6223
+    },
     "ocena": 1,
     "prednost": 131
   },
   {
     "id": "ocrkavlje-zajednicka-grobnica-boraca-i-proleterske",
-    "naselje": {
-      "lat": 43.5142,
-      "lng": 18.6223
-    },
     "mesto": "Ocrkavlje",
     "naziv": "Zajednička grobnica boraca I proleterske brigade",
     "nazivEn": "Collective grave of fighters of the I Proletarian Brigade",
     "godina": "pre 1975",
+    "posveta": [
+      "Q2190675"
+    ],
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.5142,
+      "lng": 18.6223
+    },
     "ocena": 0,
     "prednost": 128
   },
@@ -23646,8 +23717,8 @@
     "godina": "1962",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "manojlovici-spomenik-palim-borcima-i-zrtvama-fasis",
@@ -23708,22 +23779,25 @@
   },
   {
     "id": "mliniste-spomen-cesma-na-mjestu-pocetka-ofanzive-p",
-    "naselje": {
-      "lat": 44.2625,
-      "lng": 16.8472
-    },
     "mesto": "Mlinište",
     "naziv": "Ofanziva Prve proleterske brigade",
     "nazivEn": "First Proletarian Brigade offensive",
     "opis": {
-      "sh": "Obeležava mesto početka ofanzive Prve proleterske brigade u maju 1944.",
-      "en": "Marks the place where the First Proletarian Brigade’s offensive started in May 1944."
+      "sh": "Posvećeno [Prvoj proleterskoj brigadi](Q2190675), koja je ovde počela ofanzivu u maju 1944.",
+      "en": "Dedicated to the [First Proletarian Brigade](Q2190675), whose offensive started here in May 1944."
     },
     "godina": "1954",
+    "posveta": [
+      "Q2190675"
+    ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 131
+    "naselje": {
+      "lat": 44.2625,
+      "lng": 16.8472
+    },
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "strbina-spomenik-nob",
@@ -23862,8 +23936,8 @@
     "godina": "1961",
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "jabucar-spomen-obelisk-295-palih-boraca-i-1868-zrt",
@@ -24018,8 +24092,8 @@
         "opis": "Koordinate označavaju groblje/naselje Brđani, bez potvrde da je tu spomen-česma."
       }
     ],
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "donji-zalukovik-spomen-cesma-nob",
@@ -24041,25 +24115,28 @@
         "opis": "Mogući objekat kod nekadašnje škole nije potvrđen kao česma; današnja zgrada je hostel/kongresni centar."
       }
     ],
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "gubasnica-spomen-cesma-na-mjestu-formiranja-prozor",
-    "naselje": {
-      "lat": 43.8217,
-      "lng": 17.6089
-    },
     "mesto": "Gubašnica",
     "naziv": "Ćeliji KPJ i XVII krajiškoj brigadi",
     "nazivEn": "To the KPJ Cell and XVII Krajina Brigade",
     "opis": {
-      "sh": "Obeležava mesto formiranja prozorske ćelije KPJ i XVII krajiške brigade.",
-      "en": "Marks the formation site of the Prozor KPJ cell and the XVII Krajina Brigade."
+      "sh": "Posvećeno formiranju prozorske ćelije KPJ i [XVII krajiške brigade](Q19931853).",
+      "en": "Dedicated to the formation of the Prozor KPJ cell and the [XVII Krajina Brigade](Q19931853)."
     },
     "godina": "1954",
+    "posveta": [
+      "Q19931853"
+    ],
     "vrsta": "spomen-cesma",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.8217,
+      "lng": 17.6089
+    },
     "kandidati": [
       {
         "lat": 43.80186,
@@ -24068,8 +24145,8 @@
         "opis": "Tačka je centar zaseoka pronađenog po nazivu restorana Gaj, a ne potvrđena lokacija Gubašnice ili spomen-česme."
       }
     ],
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "kosutica-zajednicka-grobnica-zrtava-fasistickog-te",
@@ -24262,21 +24339,24 @@
   },
   {
     "id": "ruzici-zajednicka-grobnica-23-borca-iii-dalmatinsk",
-    "naselje": {
-      "lat": 43.346,
-      "lng": 17.3993
-    },
     "mesto": "Ružići",
     "polozaj": "Istorijski: ispred Doma u Donjoj Maloj, južno od glavnog puta.",
     "naziv": "Zajednička grobnica 23 borca III dalmatinske brigade",
     "nazivEn": "Collective grave of 23 fighters of III Dalmatian Brigade",
     "opis": {
-      "sh": "Grobnica 23 borca III dalmatinske brigade, nekada kod Doma u Donjoj Maloj. Nije poznato da li još postoji.",
-      "en": "A grave of 23 fighters of the 3rd Dalmatian Brigade, formerly by the community hall in Donja Mala. It may no longer exist."
+      "sh": "Posvećeno borcima [III dalmatinske brigade](Q3446362), kojih je u grobnici kod nekadašnjeg Doma u Donjoj Maloj bilo 23. Nije poznato da li još postoji.",
+      "en": "Dedicated to 23 fighters of the [3rd Dalmatian Brigade](Q3446362) in a grave formerly by the community hall in Donja Mala. It may no longer exist."
     },
     "godina": "1951",
+    "posveta": [
+      "Q3446362"
+    ],
     "vrsta": "groblje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 43.346,
+      "lng": 17.3993
+    },
     "kandidati": [
       {
         "lat": 43.339917,
@@ -24320,17 +24400,23 @@
   },
   {
     "id": "stopan-spomenik-37-palih-boraca-v-kozarske-brigade",
+    "mesto": "Stopan",
+    "naziv": "Spomenik 37 palih boraca V kozarske brigade",
+    "nazivEn": "Monument to 37 fallen fighters of the V Kozara Brigade",
+    "opis": {
+      "sh": "Posvećeno borcima [V kozarske brigade](Q2345970), kojih je palo 37.",
+      "en": "Dedicated to 37 fallen fighters of the [5th Kozara Brigade](Q2345970)."
+    },
+    "posveta": [
+      "Q2345970"
+    ],
+    "stanje": "ostecen",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Bosnia and Herzegovina",
     "naselje": {
       "lat": 44.4842,
       "lng": 17.5647
     },
-    "mesto": "Stopan",
-    "naziv": "Spomenik 37 palih boraca V kozarske brigade",
-    "nazivEn": "Monument to 37 fallen fighters of the V Kozara Brigade",
-    "posveta": "37 palih boraca V kozarske brigade",
-    "stanje": "ostecen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Bosnia and Herzegovina",
     "kandidati": [
       {
         "lat": 44.485379,
@@ -24340,7 +24426,7 @@
       }
     ],
     "ocena": 1,
-    "prednost": 130
+    "prednost": 131
   },
   {
     "id": "drugovici-spomen-kosturnica-palih-boraca",
@@ -24522,20 +24608,23 @@
   },
   {
     "id": "gornji-brajinci-spomenik-nob",
-    "naselje": {
-      "lat": 44.3184,
-      "lng": 18.8701
-    },
     "mesto": "Gornji Brajinci",
     "naziv": "Bolnica III korpusa NOVJ",
     "nazivEn": "NOVJ 3rd Corps Hospital",
     "opis": {
-      "sh": "Obeležava mesto bolnice III korpusa NOVJ. Spomen-ploča na samostalnom kamenom nosaču.",
-      "en": "Marks the site of a hospital of the 3rd Corps of the NOVJ, the Partisan army. The plaque sits on a freestanding stone support."
+      "sh": "Posvećeno bolnici [III korpusa NOVJ](Q11205477), koja je bila na ovom mestu. Spomen-ploča je na samostalnom kamenom nosaču.",
+      "en": "Dedicated to a hospital of the [3rd Corps of the NOVJ](Q11205477), the Partisan army, at this site. The plaque sits on a freestanding stone support."
     },
     "godina": "1971",
+    "posveta": [
+      "Q11205477"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.3184,
+      "lng": 18.8701
+    },
     "kandidati": [
       {
         "lat": 44.333806,
@@ -24858,8 +24947,8 @@
     "posveta": "Stana P. Vuković",
     "vrsta": "spomen-cesma",
     "drzava": "Montenegro",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "gradac-bista-radoja-kontica",
@@ -24920,8 +25009,8 @@
     "nazivEn": "Memorial Fountain",
     "vrsta": "spomen-cesma",
     "drzava": "Montenegro",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "mohovo-spomen-cesma",
@@ -24934,8 +25023,8 @@
     "nazivEn": "Memorial Fountain",
     "vrsta": "spomen-cesma",
     "drzava": "Croatia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "belo-blato-spomenik-borcima-nor-a",
@@ -24953,15 +25042,18 @@
   },
   {
     "id": "centa-spomenik-poginulim-avijaticarima-crvene-armije",
+    "mesto": "Čenta",
+    "naziv": "Spomenik poginulim avijatičarima Crvene armije",
+    "nazivEn": "Monument to Fallen Red Army Airmen",
+    "posveta": [
+      "Q251395"
+    ],
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia",
     "naselje": {
       "lat": 45.1074,
       "lng": 20.3853
     },
-    "mesto": "Čenta",
-    "naziv": "Spomenik poginulim avijatičarima Crvene armije",
-    "nazivEn": "Monument to Fallen Red Army Airmen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
     "ocena": 1,
     "prednost": 130
   },
@@ -24981,8 +25073,8 @@
     "godina": "1960",
     "vrsta": "spomen-cesma",
     "drzava": "Kosovo",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "rijeka-mlaka-bista-mose-albaharija",
@@ -25177,8 +25269,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "labunista-spomen-cesma-na-padnatite-borci",
@@ -25195,8 +25287,8 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Macedonia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "stari-gornicet-spomen-cesma-bratstvo-i-edinstvo",
@@ -25213,38 +25305,44 @@
     },
     "vrsta": "spomen-cesma",
     "drzava": "Macedonia",
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "kajmakcalan-spomen-cesma-na-7-brigada",
+    "mesto": "Кајмакчалан",
+    "naziv": "Спомен-чешма на Седмата македонска ударна бригада",
+    "nazivEn": "7th Macedonian Shock Brigade Memorial Fountain",
+    "posveta": [
+      "Q1708357"
+    ],
+    "vrsta": "spomen-cesma",
+    "drzava": "Macedonia",
     "naselje": {
       "lat": 40.9306,
       "lng": 21.7862
     },
-    "mesto": "Кајмакчалан",
-    "naziv": "Спомен-чешма на Седмата македонска ударна бригада",
-    "nazivEn": "7th Macedonian Shock Brigade Memorial Fountain",
-    "vrsta": "spomen-cesma",
-    "drzava": "Macedonia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "sudik-spomen-grobnica",
-    "naselje": {
-      "lat": 41.8651,
-      "lng": 22.1253
-    },
     "mesto": "Судиќ",
     "naziv": "Спомен-гробница на борците од 14. македонска бригада",
     "nazivEn": "Memorial Tomb of 14th Macedonian Brigade Fighters",
     "opis": {
-      "sh": "Posvećeno dvanaestorici boraca poginulih u završnim borbama za oslobođenje Makedonije.",
-      "en": "Dedicated to twelve fighters killed in the final battles for the liberation of Macedonia."
+      "sh": "Posvećeno dvanaestorici boraca [14. makedonske brigade](Q3655618) poginulih u završnim borbama za oslobođenje Makedonije.",
+      "en": "Dedicated to twelve fighters of the [14th Macedonian Brigade](Q3655618) killed in the final battles for the liberation of Macedonia."
     },
+    "posveta": [
+      "Q3655618"
+    ],
     "vrsta": "groblje",
     "drzava": "Macedonia",
+    "naselje": {
+      "lat": 41.8651,
+      "lng": 22.1253
+    },
     "ocena": 0,
     "prednost": 129
   },
@@ -25304,8 +25402,8 @@
     "godina": "1985",
     "vrsta": "spomen-cesma",
     "drzava": "Serbia",
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "podkilavac-spomenik-konferenciji-rukovodilaca-nor",
@@ -25534,8 +25632,8 @@
       "sh": "Nosi imena 3 borca poginula u borbama 1944. i 1945. godine.",
       "en": "It bears the names of 3 fighters killed in the fighting of 1944 and 1945."
     },
-    "ocena": 1,
-    "prednost": 131
+    "ocena": 0,
+    "prednost": 129
   },
   {
     "id": "senokos-spomenik-palim-1941-1945",
@@ -25564,24 +25662,6 @@
     "drzava": "Kosovo",
     "ocena": 1,
     "prednost": 130
-  },
-  {
-    "id": "zegra-spomenik-palim-1941-1945",
-    "naselje": {
-      "lat": 42.361,
-      "lng": 21.4906
-    },
-    "mesto": "Žegra",
-    "naziv": "Spomenik palim 1941-1945",
-    "godina": "1959",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Kosovo",
-    "opis": {
-      "sh": "U borbi za slobodu poginulo je 150 meštana Žegre i obližnjih naselja.",
-      "en": "150 people from Žegra and nearby villages died in the struggle for freedom."
-    },
-    "ocena": 1,
-    "prednost": 131
   },
   {
     "id": "pones-spomenik-na-grobu-ali-hajitija-lionija",
@@ -26315,19 +26395,22 @@
   },
   {
     "id": "belanovica-bista-steve-markovica-singera",
+    "mesto": "Belanovica",
+    "naziv": "Steva Marković Singer",
+    "opis": {
+      "sh": "Posvećeno [Stevi Markoviću Singeru](Q124303772), političkom komesaru Kolubarskog bataljona, poginulom 1942. kod Foče.",
+      "en": "Dedicated to [Steva Marković Singer](Q124303772), political commissar of the Kolubara Battalion, killed near Foča in 1942."
+    },
+    "godina": "1968",
+    "autor": "Stevan Bodnarov",
+    "posveta": [
+      "Q124303772"
+    ],
+    "vrsta": "bista",
+    "drzava": "Serbia",
     "naselje": {
       "lat": 44.2478,
       "lng": 20.3964
-    },
-    "mesto": "Belanovica",
-    "naziv": "Steva Marković Singer",
-    "godina": "1968",
-    "autor": "Stevan Bodnarov",
-    "vrsta": "bista",
-    "drzava": "Serbia",
-    "opis": {
-      "sh": "Politički komesar Kolubarskog bataljona. Poginuo je 1942. kod Foče.",
-      "en": "Political commissar of the Kolubara Battalion. He was killed near Foča in 1942."
     },
     "ocena": 1,
     "prednost": 195
@@ -26737,22 +26820,6 @@
     "nazivEn": "Monument to Fighters and Victims of Fascist Terror",
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "paklenica-novska-spomenik-palim-borcima-i-zrtvama",
-    "naselje": {
-      "lat": 45.3199,
-      "lng": 17.0244
-    },
-    "mesto": "Paklenica (Novska)",
-    "naziv": "Spomenik palim borcima i žrtvama fašizma",
-    "nazivEn": "Monument to Fallen Fighters and Victims of Fascism",
-    "stanje": "ostecen",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1956",
     "ocena": 1,
     "prednost": 130
   },
@@ -27232,8 +27299,8 @@
       "lat": 43.48361,
       "lng": 19.31861
     },
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "ponosevac-spomenik-palim-1941-1945",
@@ -28037,21 +28104,6 @@
     "prednost": 128
   },
   {
-    "id": "pljeva-zajednicka-grobnica-palih-boraca",
-    "mesto": "Pljeva",
-    "naziv": "Zajednička grobnica palih boraca",
-    "nazivEn": "Collective grave of fallen fighters",
-    "godina": "1954",
-    "vrsta": "groblje",
-    "drzava": "Bosnia and Herzegovina",
-    "naselje": {
-      "lat": 44.2425,
-      "lng": 17.1313
-    },
-    "ocena": 0,
-    "prednost": 128
-  },
-  {
     "id": "zlot-spomen-ploca-petru-jokanovicu",
     "naselje": {
       "lat": 44.0093,
@@ -28169,8 +28221,8 @@
     "drzava": "Bosnia and Herzegovina",
     "godina": "1957",
     "polozaj": "Zaselak Čelići",
-    "ocena": 1,
-    "prednost": 386
+    "ocena": 0,
+    "prednost": 384
   },
   {
     "id": "vis-kut-spomenik-ustanku",
@@ -28295,8 +28347,8 @@
       "lat": 45.074,
       "lng": 17.90475
     },
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "zbandaj-palim-borcima-i-zrtvama-fasistickog-terora",
@@ -28388,6 +28440,9 @@
     "id": "vrba-formiranju-iii-dalmatinske-udarne-brigade",
     "mesto": "Vrba",
     "naziv": "Spomenik formiranju III. Dalmatinske udarne brigade",
+    "posveta": [
+      "Q3446362"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
     "naselje": {
@@ -28663,35 +28718,6 @@
     "prednost": 130
   },
   {
-    "id": "trilj-j-b-titu",
-    "mesto": "Trilj",
-    "naziv": "Spomenik J. B. Titu",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Miroslav Vuco",
-    "godina": "1976",
-    "naselje": {
-      "lat": 43.61954,
-      "lng": 16.72361
-    },
-    "ocena": 2,
-    "prednost": 196
-  },
-  {
-    "id": "tribulje-klanice-palim-borcima",
-    "mesto": "Tribulje - Klanice",
-    "naziv": "Spomenik palim borcima",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1985",
-    "naselje": {
-      "lat": 45.13641,
-      "lng": 14.58707
-    },
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "tribanj-zrtvama-fasistickog-terora",
     "mesto": "Tribanj",
     "naziv": "Spomenik žrtvama fašističkog terora",
@@ -28935,21 +28961,6 @@
     "prednost": 130
   },
   {
-    "id": "stari-mikanovci-palim-borcima-i-zrtvama",
-    "mesto": "Stari Mikanovci",
-    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Stipe Sikirica",
-    "godina": "1958",
-    "naselje": {
-      "lat": 45.28522,
-      "lng": 18.55528
-    },
-    "ocena": 2,
-    "prednost": 196
-  },
-  {
     "id": "stari-mikanovci-stjepanu-cvrkovicu",
     "mesto": "Stari Mikanovci",
     "naziv": "Spomenik Stjepanu Cvrkoviću",
@@ -29043,20 +29054,6 @@
     "naselje": {
       "lat": 45.39669,
       "lng": 18.23943
-    },
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "skrpcici-pinezic-palim-borcima",
-    "mesto": "Skrpčići - Pinezić",
-    "naziv": "Spomenik palim borcima",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1952",
-    "naselje": {
-      "lat": 45.04894,
-      "lng": 14.49244
     },
     "ocena": 1,
     "prednost": 130
@@ -29662,20 +29659,6 @@
     "prednost": 196
   },
   {
-    "id": "linardici-palim-borcima",
-    "mesto": "Linardići",
-    "naziv": "Spomenik palim borcima",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1964",
-    "naselje": {
-      "lat": 45.07384,
-      "lng": 14.46468
-    },
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "lijeva-luka-palim-borcima-i-zrtvama-fasistickog",
     "mesto": "Lijeva Luka",
     "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
@@ -29799,20 +29782,6 @@
     "naselje": {
       "lat": 44.71071,
       "lng": 15.62116
-    },
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "kras-palim-borcima-i-zrtvama-fasistickog-terora",
-    "mesto": "Kras",
-    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1960",
-    "naselje": {
-      "lat": 45.1067,
-      "lng": 14.6002
     },
     "ocena": 1,
     "prednost": 130
@@ -30530,21 +30499,6 @@
     "prednost": 128
   },
   {
-    "id": "donje-selo-solta-palim-borcima-i-zrtvama-fasizma",
-    "mesto": "Donje Selo (Šolta)",
-    "naziv": "Spomenik palim borcima i žrtvama fašizma",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Filip Dobrošević",
-    "godina": "1954",
-    "naselje": {
-      "lat": 43.39958,
-      "lng": 16.26068
-    },
-    "ocena": 2,
-    "prednost": 196
-  },
-  {
     "id": "donje-komarevo-djeci-zrtvama-fasizma",
     "mesto": "Donje Komarevo",
     "naziv": "Spomenik djeci žrtvama fašizma",
@@ -30599,21 +30553,6 @@
     },
     "ocena": 1,
     "prednost": 130
-  },
-  {
-    "id": "dobrinj-zrtvama-nacistickog-terora",
-    "mesto": "Dobrinj",
-    "naziv": "Spomenik žrtvama nacističkog terora",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Vinko Matković",
-    "godina": "1957",
-    "naselje": {
-      "lat": 45.13062,
-      "lng": 14.60309
-    },
-    "ocena": 2,
-    "prednost": 196
   },
   {
     "id": "desno-zeljezno-palim-borcima",
@@ -31191,21 +31130,6 @@
     "prednost": 128
   },
   {
-    "id": "prodol-palim-borcima-i-zrtvama-fasistickog-terora",
-    "mesto": "Prodol",
-    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
-    "nazivEn": "Monument to Fallen Fighters and Victims of Fascist Terror",
-    "godina": "1957",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "naselje": {
-      "lat": 44.99741,
-      "lng": 13.9748
-    },
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
     "id": "orlic-palim-borcima-i-zrtvama-fasistickog-terora",
     "mesto": "Orlić",
     "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
@@ -31557,8 +31481,8 @@
       "lat": 45.38871,
       "lng": 17.19017
     },
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "brezine-palim-borcima-i-zrtvama-fasistickog-terora",
@@ -31603,8 +31527,8 @@
       "lat": 45.28434,
       "lng": 18.09899
     },
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "sisak-mosi-pijade",
@@ -31874,21 +31798,6 @@
     "prednost": 384
   },
   {
-    "id": "velika-gorica-palim-borcima",
-    "mesto": "Velika Gorica",
-    "naziv": "Spomenik palim borcima",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Emil Bohutinsky",
-    "godina": "1951",
-    "naselje": {
-      "lat": 45.71541,
-      "lng": 16.06843
-    },
-    "ocena": 2,
-    "prednost": 196
-  },
-  {
     "id": "veli-iz-spomen-kosturnica-zrtava-fasistickog",
     "mesto": "Veli Iž",
     "polozaj": "Groblje",
@@ -31972,9 +31881,12 @@
     "mesto": "Trogir",
     "polozaj": "Groblje",
     "naziv": "Kosturnica boraca bataljona VII Kosovske brigade",
+    "godina": "1981",
+    "posveta": [
+      "Q19057971"
+    ],
     "vrsta": "groblje",
     "drzava": "Croatia",
-    "godina": "1981",
     "naselje": {
       "lat": 43.52334,
       "lng": 16.25833
@@ -32038,20 +31950,6 @@
     "prednost": 130
   },
   {
-    "id": "ston-prvoborcu-baldu-mekisicu",
-    "mesto": "Ston",
-    "naziv": "Spomenik prvoborcu Baldu Mekišiću",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Ante Jović",
-    "naselje": {
-      "lat": 42.83793,
-      "lng": 17.69617
-    },
-    "ocena": 2,
-    "prednost": 196
-  },
-  {
     "id": "srimska-lokva-spomen-kosturnica-palih-boraca",
     "mesto": "Srimska Lokva",
     "naziv": "Spomen-kosturnica palih boraca",
@@ -32068,9 +31966,12 @@
     "id": "srijemske-laze-spomen-kosturnica-palim-borcima",
     "mesto": "Srijemske Laze",
     "naziv": "Kosturnica izviđačke čete V. krajiške divizije",
+    "godina": "1968",
+    "posveta": [
+      "Q4031648"
+    ],
     "vrsta": "groblje",
     "drzava": "Croatia",
-    "godina": "1968",
     "naselje": {
       "lat": 45.23,
       "lng": 18.93102
@@ -32137,21 +32038,6 @@
     "prednost": 448
   },
   {
-    "id": "slavonski-brod-palim-zeljeznicarima",
-    "mesto": "Slavonski Brod",
-    "polozaj": "Željeznička stanica",
-    "naziv": "Spomenik palim željezničarima",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1950",
-    "naselje": {
-      "lat": 45.16346,
-      "lng": 18.00878
-    },
-    "ocena": 1,
-    "prednost": 386
-  },
-  {
     "id": "slavonski-brod-mjestu-ustaskog-zatvora-metalac",
     "mesto": "Slavonski Brod",
     "polozaj": "Trg žrtava fašističkog terora",
@@ -32197,21 +32083,6 @@
     "prednost": 386
   },
   {
-    "id": "sisak-palim-clanovima-nk-segesta",
-    "mesto": "Sisak",
-    "polozaj": "Stadion",
-    "naziv": "Spomenik palim članovima NK „Segesta“",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1966",
-    "naselje": {
-      "lat": 45.47965,
-      "lng": 16.37726
-    },
-    "ocena": 1,
-    "prednost": 386
-  },
-  {
     "id": "sisak-groblje-savskih-zrtava",
     "mesto": "Sisak",
     "polozaj": "Groblje",
@@ -32242,21 +32113,6 @@
     },
     "ocena": 2,
     "prednost": 452
-  },
-  {
-    "id": "sisak-aleja-narodnih-heroja",
-    "mesto": "Sisak",
-    "naziv": "Aleja narodnih heroja",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Želimir Janeš",
-    "godina": "1961",
-    "naselje": {
-      "lat": 45.47121,
-      "lng": 16.37012
-    },
-    "ocena": 2,
-    "prednost": 196
   },
   {
     "id": "seget-gornji-palim-borcima-i-zrtvama-fasistickog",
@@ -32335,6 +32191,9 @@
     "id": "recica-spomen-grobnica-palim-borcima-10-krajiske",
     "mesto": "Rečica",
     "naziv": "Grobnica boraca 10. krajiške divizije i sela Rečica",
+    "posveta": [
+      "Q4028158"
+    ],
     "vrsta": "groblje",
     "drzava": "Croatia",
     "naselje": {
@@ -32373,21 +32232,6 @@
     "prednost": 130
   },
   {
-    "id": "punat-partizanskoj-vezi-s-dalmacijom",
-    "mesto": "Punat",
-    "polozaj": "Uvala Konobe",
-    "naziv": "Spomenik partizanskoj vezi s Dalmacijom",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Croatia",
-    "godina": "1952",
-    "naselje": {
-      "lat": 44.98888,
-      "lng": 14.62587
-    },
-    "ocena": 1,
-    "prednost": 386
-  },
-  {
     "id": "pula-palim-borcima",
     "mesto": "Pula",
     "polozaj": "Veli Vrh",
@@ -32417,22 +32261,6 @@
     },
     "ocena": 1,
     "prednost": 386
-  },
-  {
-    "id": "pula-mornaru-borcu",
-    "mesto": "Pula",
-    "polozaj": "Park Marije Valerije",
-    "naziv": "Spomenik mornaru borcu",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Pavao Perić",
-    "godina": "1953",
-    "naselje": {
-      "lat": 44.87368,
-      "lng": 13.84904
-    },
-    "ocena": 2,
-    "prednost": 452
   },
   {
     "id": "pula-spomen-grobnica-neznanih-boraca",
@@ -32478,21 +32306,6 @@
     },
     "ocena": 1,
     "prednost": 386
-  },
-  {
-    "id": "pokupsko-palim-borcima",
-    "mesto": "Pokupsko",
-    "naziv": "Spomenik palim borcima",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Ante Jakić",
-    "godina": "1965",
-    "naselje": {
-      "lat": 45.48583,
-      "lng": 15.99165
-    },
-    "ocena": 2,
-    "prednost": 196
   },
   {
     "id": "podstrana-strijeljanim-borcima",
@@ -32569,22 +32382,6 @@
     ],
     "ocena": 1,
     "prednost": 130
-  },
-  {
-    "id": "otocac-palim-borcima-i-zrtvama-fasizma",
-    "mesto": "Otočac",
-    "polozaj": "Park",
-    "naziv": "Spomenik palim borcima i žrtvama fašizma",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Petar Kos",
-    "godina": "1955",
-    "naselje": {
-      "lat": 44.86882,
-      "lng": 15.23588
-    },
-    "ocena": 2,
-    "prednost": 452
   },
   {
     "id": "osijek-radnicima-secerane-zrtvama-fasistickog",
@@ -32911,21 +32708,6 @@
     "prednost": 386
   },
   {
-    "id": "korcula-palim-borcima",
-    "mesto": "Korčula",
-    "naziv": "Palim borcima",
-    "vrsta": "spomen-ploca",
-    "drzava": "Croatia",
-    "autor": "Ivan Mirković",
-    "godina": "1947",
-    "naselje": {
-      "lat": 42.96092,
-      "lng": 17.13575
-    },
-    "ocena": 0,
-    "prednost": 192
-  },
-  {
     "id": "knin-bosko-zunic-bozo-bilic-marjan-gojko-bjedov",
     "mesto": "Knin",
     "polozaj": "Park heroja",
@@ -32970,21 +32752,6 @@
     },
     "ocena": 1,
     "prednost": 130
-  },
-  {
-    "id": "ilok-zenama-zrtvama-fasistickog-terora",
-    "mesto": "Ilok",
-    "naziv": "Spomenik ženama žrtvama fašističkog terora",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Milan Hinić",
-    "godina": "1974",
-    "naselje": {
-      "lat": 45.22381,
-      "lng": 19.36855
-    },
-    "ocena": 2,
-    "prednost": 196
   },
   {
     "id": "gunja-spomen-kosturnica-zrtava-fasistickog-terora",
@@ -33047,29 +32814,18 @@
     "id": "gornja-selnica-mjestu-formiranja-i-zagorske",
     "mesto": "Gornja Selnica",
     "naziv": "Spomenik na mjestu formiranja I. zagorske brigade",
+    "godina": "1951",
+    "posveta": [
+      "Q19348285"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
-    "godina": "1951",
     "naselje": {
       "lat": 46.15069,
       "lng": 16.13742
     },
     "ocena": 1,
     "prednost": 130
-  },
-  {
-    "id": "gornja-cemernica-palim-borcima-i-zrtvama",
-    "mesto": "Gornja Čemernica",
-    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Vitomir Brujić",
-    "naselje": {
-      "lat": 45.35106,
-      "lng": 15.90273
-    },
-    "ocena": 2,
-    "prednost": 196
   },
   {
     "id": "gojlo-narodnom-heroju-ivici-bujicu",
@@ -33114,35 +32870,6 @@
     "naselje": {
       "lat": 45.58157,
       "lng": 16.96016
-    },
-    "ocena": 1,
-    "prednost": 130
-  },
-  {
-    "id": "garesnica-palim-borcima-i-zrtvama-fasistickog",
-    "mesto": "Garešnica",
-    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
-    "vrsta": "spomenik",
-    "drzava": "Croatia",
-    "autor": "Grga Antunac",
-    "godina": "1948",
-    "naselje": {
-      "lat": 45.57703,
-      "lng": 16.94143
-    },
-    "ocena": 2,
-    "prednost": 196
-  },
-  {
-    "id": "garesnica-spomen-dom-zdravlja-sa-freskama",
-    "mesto": "Garešnica",
-    "naziv": "Spomen-dom zdravlja sa freskama",
-    "vrsta": "spomen-kuca",
-    "drzava": "Croatia",
-    "godina": "1948",
-    "naselje": {
-      "lat": 45.57714,
-      "lng": 16.94171
     },
     "ocena": 1,
     "prednost": 130
@@ -33287,8 +33014,8 @@
       "lat": 45.29074,
       "lng": 15.63691
     },
-    "ocena": 1,
-    "prednost": 130
+    "ocena": 0,
+    "prednost": 128
   },
   {
     "id": "bucje-spomen-skola-xii-proleterske-udarne-brigade",
@@ -33366,9 +33093,12 @@
     "id": "bapska-palim-borcima-4-proleterske-crnogorske",
     "mesto": "Bapska",
     "naziv": "Palim borcima 4. proleterske crnogorske brigade",
+    "godina": "1976",
+    "posveta": [
+      "Q12761191"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
-    "godina": "1976",
     "naselje": {
       "lat": 45.19565,
       "lng": 19.26275
@@ -33422,16 +33152,19 @@
     "id": "prvic-luka-borcima-2-cete-ii-bataljona-vi",
     "mesto": "Prvić Luka",
     "naziv": "Borcima II. bataljona VI. dalmatinske brigade",
+    "opis": {
+      "sh": "Posvećeno borcima 2. čete II bataljona [VI dalmatinske brigade](Q12761355).",
+      "en": "Dedicated to the fighters of the 2nd Company, 2nd Battalion of the [6th Dalmatian Brigade](Q12761355)."
+    },
+    "godina": "1962",
+    "posveta": [
+      "Q12761355"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Croatia",
-    "godina": "1962",
     "naselje": {
       "lat": 43.72383,
       "lng": 15.80041
-    },
-    "opis": {
-      "sh": "Posvećeno borcima 2. čete.",
-      "en": "Dedicated to the fighters of the 2nd Company."
     },
     "ocena": 1,
     "prednost": 131
@@ -33468,21 +33201,24 @@
   },
   {
     "id": "osojnica-ruj-borcima-ozrenskog-partizanskog-odreda",
-    "naselje": {
-      "lat": 44.64181,
-      "lng": 18.11897
-    },
     "mesto": "Osojnica (Ruj)",
     "polozaj": "Brdo Ruj, između Osojnice i Paklenice",
     "naziv": "Spomen-obilježje borcima Ozrenskog partizanskog odreda",
     "nazivEn": "Memorial to the Fighters of the Ozren Partisan Detachment",
     "opis": {
-      "sh": "Posvećeno palim borcima Ozrenskog odreda, koji su Ruj branili početkom decembra 1941.",
-      "en": "Dedicated to the fallen of the Ozren Detachment, which defended Ruj hill in early December 1941."
+      "sh": "Posvećeno palim borcima [Ozrenskog odreda](Q25469374), koji su Ruj branili početkom decembra 1941.",
+      "en": "Dedicated to the fallen of the [Ozren Detachment](Q25469374), which defended Ruj hill in early December 1941."
     },
     "godina": "1951",
+    "posveta": [
+      "Q25469374"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Bosnia and Herzegovina",
+    "naselje": {
+      "lat": 44.64181,
+      "lng": 18.11897
+    },
     "ocena": 1,
     "prednost": 387
   },
@@ -33756,7 +33492,7 @@
     "naziv": "Spomenik SKOJ-u",
     "nazivEn": "Monument to SKOJ",
     "godina": "1971",
-    "autor": "Ratomir Stojadinović",
+    "autor": "Ratimir Stojadinović",
     "vrsta": "spomenik",
     "drzava": "Serbia",
     "naselje": {
@@ -33773,6 +33509,9 @@
     "nazivEn": "Monument to the Ibar Detachment",
     "godina": "1975",
     "autor": "Ante Gržetić",
+    "posveta": [
+      "Q132473142"
+    ],
     "vrsta": "spomenik",
     "drzava": "Serbia",
     "naselje": {
@@ -34635,6 +34374,9 @@
     "naziv": "Zakletva Prve čete Posavskog odreda",
     "nazivEn": "Oath of the First Company of the Posavina Detachment",
     "natpis": "26. јула 1941. године овде је положила заклетву прва чета Посавског народноослободилачког партизанског одреда . . .",
+    "posveta": [
+      "Q11161272"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Serbia",
     "naselje": {
@@ -34800,9 +34542,12 @@
     "naziv": "Kameni beleg borbi 23. divizije 1944.",
     "nazivEn": "Stone Marker of the 23rd Division’s Battles of 1944",
     "opis": {
-      "sh": "Jedinice 23. udarne divizije su na ovom mestu 8. februara 1944. vodile borbe s Nemcima.",
-      "en": "Units of the 23rd Strike Division fought the Germans here on 8 February 1944."
+      "sh": "Posvećeno jedinicama [23. udarne divizije](Q981075), koje su ovde 8. februara 1944. vodile borbe s Nemcima.",
+      "en": "Dedicated to units of the [23rd Strike Division](Q981075), which fought the Germans here on 8 February 1944."
     },
+    "posveta": [
+      "Q981075"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -34918,27 +34663,6 @@
     "naselje": {
       "lat": 44.32527,
       "lng": 22.08702
-    },
-    "ocena": 1,
-    "prednost": 131
-  },
-  {
-    "id": "negotin-rodna-kuca-stanka-paunovica",
-    "mesto": "Negotin",
-    "naziv": "Rodna kuća Stanka Paunovića",
-    "nazivEn": "Birthplace of Stanko Paunović",
-    "opis": {
-      "sh": "Posvećeno narodnom heroju [Stanku Paunoviću](Q703200), rođenom u ovoj kući 1907.",
-      "en": "Dedicated to People’s Hero [Stanko Paunović](Q703200), born in this house in 1907."
-    },
-    "posveta": [
-      "Q703200"
-    ],
-    "vrsta": "spomen-kuca",
-    "drzava": "Serbia",
-    "naselje": {
-      "lat": 44.22712,
-      "lng": 22.53089
     },
     "ocena": 1,
     "prednost": 131
@@ -35209,6 +34933,9 @@
     "nazivEn": "Memorial Hall to the 1st South Morava Brigade",
     "godina": "1973",
     "natpis": "У Ображди 11. октобра 1943. године 580 партизана из Пусте реке, Топлице, Јабланице, Добрича и Поречја, образовали су Прву јужноморавску бригаду. Ратујући за ослобођење отаџбине... борећи се за слободу, правду, братство људи и народа, погибе 208 бораца.",
+    "posveta": [
+      "Q13567202"
+    ],
     "vrsta": "spomen-kuca",
     "drzava": "Serbia",
     "naselje": {
@@ -35225,6 +34952,9 @@
     "naziv": "Kameni beleg logoru Jablaničkog odreda",
     "nazivEn": "Memorial Stone to the Jablanica Detachment’s Camp",
     "natpis": "На овом месту био је логор Јабланичког партизанског одреда 1941. Борци овог одреда су 9. новембра 1941. године пошли са овог места на ослобођење Лебана, Медвеђе и Леца, чиме је читава Јабланица и Пуста Река била ослобођена.",
+    "posveta": [
+      "Q61126725"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -35339,9 +35069,12 @@
     "naziv": "Spomen-obeležje logoru Vranjskog odreda",
     "nazivEn": "Memorial at the Vranje Detachment’s Camp",
     "opis": {
-      "sh": "Bugarska vojska opkolila je logor odreda 21. decembra 1941. Posle višečasovne borbe deo boraca se probio i prešao u Kukavički odred.",
-      "en": "The Bulgarian army surrounded the camp on 21 December 1941. After hours of fighting part of the detachment broke out and joined the Kukavica Detachment."
+      "sh": "Posvećeno logoru [Vranjskog odreda](Q11218605), koji je bugarska vojska opkolila 21. decembra 1941. Deo boraca se probio i prešao u Kukavički odred.",
+      "en": "Dedicated to the camp of the [Vranje Detachment](Q11218605), surrounded by the Bulgarian army on 21 December 1941. Part of the detachment broke out and joined the Kukavica Detachment."
     },
+    "posveta": [
+      "Q11218605"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -35357,9 +35090,12 @@
     "naziv": "Kameni beleg borbi VI južnomoravske brigade",
     "nazivEn": "Memorial Stone to the 6th South Morava Brigade",
     "opis": {
-      "sh": "Jedinice brigade borile su se ovde protiv bugarske vojske u leto 1944. godine.",
-      "en": "Units of the brigade fought the Bulgarian army here in the summer of 1944."
+      "sh": "Posvećeno jedinicama [VI južnomoravske brigade](Q12783757), koje su se ovde u leto 1944. borile protiv bugarske vojske.",
+      "en": "Dedicated to units of the [6th South Morava Brigade](Q12783757), which fought the Bulgarian army here in the summer of 1944."
     },
+    "posveta": [
+      "Q12783757"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -35395,6 +35131,9 @@
     "naziv": "Piramida borbama Jablaničkog odreda",
     "nazivEn": "Pyramid to the Battles of the Jablanica Detachment",
     "natpis": "На овим брежуљцима од новембра 1941. године па све до ослобођења вођене су непрекидне борбе против окупатора и домаћих издајника који су сваког дана покушавали из Лебана да продру на ослобођену територију. Сваки покушај непријатеља да ово оствари био је сломљен на овом месту. Партизани Јабланичког одреда уз помоћ партизанских десетина нису дозволили непријатељу да продре према слободној територији Пусте Реке и Радана.",
+    "posveta": [
+      "Q61126725"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -35549,9 +35288,12 @@
     "naziv": "Grobnica nepoznatih boraca XV srpske brigade",
     "nazivEn": "Grave of Unknown Fighters of the 15th Serbian Brigade",
     "opis": {
-      "sh": "Sahranjena su 4 borca poginula u borbi s bugarskom vojskom aprila 1944.",
-      "en": "4 fighters killed in combat with the Bulgarian army in April 1944 are buried here."
+      "sh": "Posvećeno četvorici boraca [XV srpske brigade](Q12782526) poginulih u borbi s bugarskom vojskom aprila 1944.",
+      "en": "Dedicated to 4 fighters of the [15th Serbian Brigade](Q12782526) killed in combat with the Bulgarian army in April 1944."
     },
+    "posveta": [
+      "Q12782526"
+    ],
     "vrsta": "groblje",
     "drzava": "Serbia",
     "naselje": {
@@ -35667,10 +35409,13 @@
     "naziv": "Kameni beleg formiranju 3. čete Kraljevačkog odreda",
     "nazivEn": "Marker to the Forming of the Kraljevo Detachment’s 3rd Company",
     "opis": {
-      "sh": "Na Marića brdu je 1941. formirana i položila zakletvu 3. četa Kraljevačkog partizanskog odreda.",
-      "en": "The 3rd Company of the Kraljevo Partisan Detachment was formed and took its oath on Marića Hill in 1941."
+      "sh": "Posvećeno 3. četi [Kraljevačkog partizanskog odreda](Q11108982), koja je 1941. na Marića brdu formirana i položila zakletvu.",
+      "en": "Dedicated to the 3rd Company of the [Kraljevo Partisan Detachment](Q11108982), formed and sworn in on Marića Hill in 1941."
     },
     "godina": "1958",
+    "posveta": [
+      "Q11108982"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -36009,6 +35754,9 @@
     "naziv": "Spomen-obeležje Trećoj sandžačkoj brigadi",
     "nazivEn": "Memorial to the Third Sandžak Brigade",
     "natpis": "Трећој санџачкој бригади поводом 10-годишњице њеног оснивања у спомен на 14. октобар када је Трећа санџачка бригада заједно са Седмом црногорском и Петом санџачком бригадом ослободила град Сјеницу.",
+    "posveta": [
+      "Q12760203"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -36081,15 +35829,15 @@
     },
     "godina": "1974",
     "autor": "Nj. Vojnović",
-    "stanje": "nepoznato",
     "vrsta": "bista",
     "drzava": "Serbia",
     "naselje": {
       "lat": 43.95222,
       "lng": 20.43528
     },
+    "polozaj": "Ispred zgrade",
     "ocena": 1,
-    "prednost": 67
+    "prednost": 451
   },
   {
     "id": "prislonica-formiranju-5-ljubicke-cete",
@@ -36103,8 +35851,13 @@
       "lat": 43.95222,
       "lng": 20.43528
     },
+    "polozaj": "U šumi Vasovića zabran",
+    "opis": {
+      "sh": "Ovde je septembra 1941. osnovana Peta ljubićka četa, pod komandom Rajka Tanaskovića i komesara Miloša Jovaševića.",
+      "en": "The 5th Ljubić Company was formed here in September 1941 under commander Rajko Tanasković and commissar Miloš Jovašević."
+    },
     "ocena": 1,
-    "prednost": 194
+    "prednost": 451
   },
   {
     "id": "trnava-kameni-beleg-pocetka-ustanka-na-jelici",
@@ -36292,8 +36045,8 @@
       "lat": 43.21807,
       "lng": 22.3693
     },
-    "ocena": 1,
-    "prednost": 386
+    "ocena": 0,
+    "prednost": 384
   },
   {
     "id": "blace-trajko-jovanovic-josif",
@@ -36527,8 +36280,8 @@
       "lat": 43.391167,
       "lng": 21.444371
     },
-    "ocena": 1,
-    "prednost": 386
+    "ocena": 0,
+    "prednost": 384
   },
   {
     "id": "razanj-grobnica-partizana-palih-u-borbi-za-razanj",
@@ -36934,6 +36687,9 @@
     "naziv": "Formiranje 2. šumadijskog odreda",
     "nazivEn": "Formation of the 2nd Šumadija Detachment",
     "natpis": "Марковачка алија зборно место Орашке партизанске чете. На позив ЦК КПЈ овде су се 7. VII 1941. године састале Паланачка, Орашка и Рачанска партизанска чета и формиран је II шумадијски одред. Одржан је први политички час, написан први летак. . .",
+    "posveta": [
+      "Q11050599"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -37024,6 +36780,10 @@
     "naziv": "Borcima 9. brigade 23. udarne divizije",
     "nazivEn": "To Fighters of the 9th Brigade, 23rd Strike Division",
     "natpis": "На овом месту у септембру 1944. г. дали су своје животе за слободу наших народа 13 бораца 9. бригаде 23. ударне дивизије Народноослободилачке војске Југославије...",
+    "posveta": [
+      "Q12783831",
+      "Q981075"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Serbia",
     "naselje": {
@@ -37213,10 +36973,13 @@
     "naziv": "Spomen-obeležje Kosmajskoj brigadi",
     "nazivEn": "Memorial to the Kosmaj Brigade",
     "opis": {
-      "sh": "Kosmajska brigada obrazovana je ovde 12. septembra 1944. Istakla se u borbama za Beograd i na Sremskom frontu.",
-      "en": "The Kosmaj Brigade was formed here on 12 September 1944. It distinguished itself in the battles for Belgrade and on the Syrmian Front."
+      "sh": "Posvećeno [Kosmajskoj brigadi](Q19368915), obrazovanoj ovde 12. septembra 1944. Istakla se u borbama za Beograd i na Sremskom frontu.",
+      "en": "Dedicated to the [Kosmaj Brigade](Q19368915), formed here on 12 September 1944. It distinguished itself in the battles for Belgrade and on the Syrmian Front."
     },
     "autor": "S. Jovanović",
+    "posveta": [
+      "Q19368915"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -37576,6 +37339,9 @@
     "naziv": "Polazak 1. proleterske brigade u Srbiju",
     "nazivEn": "1st Proletarian Brigade Sets Out for Serbia",
     "natpis": "Кад су јединице Народноослободилачке војске Југославије у свом победоносном походу напредовале према Београду, 23 августа 1944. године батаљони прве пролетерске бригаде разбивши окупаторске јединице, кренули су са ове раскрснице у Србију, у велике завршне борбе, за коначно ослобођење наше земље.",
+    "posveta": [
+      "Q2190675"
+    ],
     "vrsta": "spomen-ploca",
     "drzava": "Serbia",
     "naselje": {
@@ -37584,28 +37350,6 @@
     },
     "ocena": 0,
     "prednost": 384
-  },
-  {
-    "id": "pribojska-golesa-petoj-sandzackoj-udarnoj-brigadi",
-    "mesto": "Pribojska Goleša",
-    "polozaj": "Na Goleškom brdu",
-    "naziv": "Petoj sandžačkoj udarnoj brigadi",
-    "nazivEn": "To the 5th Sandžak Shock Brigade",
-    "opis": {
-      "sh": "Brigada se istakla u borbi na Kučevu kod Višegrada januara 1945.",
-      "en": "The brigade distinguished itself in the battle at Kučevo near Višegrad in January 1945."
-    },
-    "godina": "1969",
-    "autor": "S. Vujošević",
-    "natpis": "Петој санџачкој народноослободилачкој ударној бригади, формираној 31. VIII 1944. године",
-    "vrsta": "spomen-obelezje",
-    "drzava": "Serbia",
-    "naselje": {
-      "lat": 43.50068,
-      "lng": 19.51477
-    },
-    "ocena": 1,
-    "prednost": 451
   },
   {
     "id": "velika-zupa-staro-braci-tomasevic",
@@ -37747,8 +37491,8 @@
       "lat": 43.72654,
       "lng": 19.69979
     },
-    "ocena": 1,
-    "prednost": 386
+    "ocena": 0,
+    "prednost": 384
   },
   {
     "id": "sirogojno-palim-1941-1945",
@@ -38051,9 +37795,12 @@
     "naziv": "Spomen-obeležje borbe Timočkog bataljona",
     "nazivEn": "Marker of the Timok Battalion’s Battle",
     "opis": {
-      "sh": "Timočki bataljon ovde je razbio odred SDS. U borbi je poginuo Hranislav Dinić, partijski rukovodilac bataljona.",
-      "en": "The Timok Battalion routed an SDS (collaborationist guard) detachment here. The battalion’s Party leader Hranislav Dinić was killed."
+      "sh": "Posvećeno [Timočkom bataljonu](Q61129228), koji je ovde razbio odred SDS. U borbi je poginuo Hranislav Dinić, partijski rukovodilac bataljona.",
+      "en": "Dedicated to the [Timok Battalion](Q61129228), which routed an SDS (collaborationist guard) detachment here. The battalion’s Party leader Hranislav Dinić was killed."
     },
+    "posveta": [
+      "Q61129228"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -38291,6 +38038,9 @@
     "naziv": "Spomenik Novosadskom partizanskom odredu",
     "nazivEn": "Monument to the Novi Sad Partisan Detachment",
     "autor": "P. Radovanović",
+    "posveta": [
+      "Q110046889"
+    ],
     "vrsta": "spomenik",
     "drzava": "Serbia",
     "naselje": {
@@ -38361,9 +38111,12 @@
     "naziv": "Grobovi boraca XIV vojvođanske brigade",
     "nazivEn": "Graves of 14th Vojvodina Brigade Fighters",
     "opis": {
-      "sh": "Sahranjeno je 37 boraca brigade poginulih 1945. na položajima kod Bolmana, u Podravini i Sloveniji.",
-      "en": "Here lie 37 fighters of the brigade killed in 1945 in the positions near Bolman, in Podravina and in Slovenia."
+      "sh": "Posvećeno borcima [XIV vojvođanske brigade](Q12782482). Sahranjeno ih je 37, poginulih 1945. na položajima kod Bolmana, u Podravini i Sloveniji.",
+      "en": "Dedicated to fighters of the [14th Vojvodina Brigade](Q12782482). Here lie 37 killed in 1945 in the positions near Bolman, in Podravina and in Slovenia."
     },
+    "posveta": [
+      "Q12782482"
+    ],
     "vrsta": "groblje",
     "drzava": "Serbia",
     "naselje": {
@@ -38696,7 +38449,7 @@
   {
     "id": "mramorak-piramida-poginulim-partizanima",
     "mesto": "Mramorak",
-    "polozaj": "Na mestu njihove pogibije",
+    "polozaj": "Između Mramorka i Šumarka, na mestu pogibije",
     "naziv": "Piramida poginulim partizanima",
     "nazivEn": "Pyramid to Fallen Partisans",
     "opis": {
@@ -38993,10 +38746,13 @@
     "naziv": "Most „51. divizije“",
     "nazivEn": "Bridge of the 51st Division",
     "opis": {
-      "sh": "U čast pobeda 51. divizije u borbi za forsiranje Dunava od 11. do 23. novembra 1944. godine.",
-      "en": "In honour of the 51st Division's victories in the fight to force the Danube, 11-23 November 1944."
+      "sh": "Posvećeno pobedama [51. divizije](Q12744468) u borbi za forsiranje Dunava od 11. do 23. novembra 1944. godine.",
+      "en": "Dedicated to the [51st Division](Q12744468)’s victories in the fight to force the Danube, 11–23 November 1944."
     },
     "godina": "1974",
+    "posveta": [
+      "Q12744468"
+    ],
     "vrsta": "spomen-obelezje",
     "drzava": "Serbia",
     "naselje": {
@@ -39258,27 +39014,6 @@
     "prednost": 259
   },
   {
-    "id": "jazince-borcima-sarplaninskog-odreda-u-njedrima",
-    "mesto": "Jažince",
-    "polozaj": "Na mestu zvanom Čuka, Brezovica",
-    "naziv": "Borcima Šarplaninskog odreda „U njedrima Šare“",
-    "nazivEn": "To the Šar Mountain Partisans, “In the Bosom of Šar”",
-    "opis": {
-      "sh": "Odred je formiran 3. novembra 1942; posle teških gubitaka obnavljan je u martu i novembru 1943. i krajem avgusta 1944.",
-      "en": "The detachment was formed on 3 November 1942; after heavy losses it was rebuilt in March and November 1943 and in late August 1944."
-    },
-    "godina": "1964",
-    "natpis": "Борцима Шарпланинског партизанског одреда 1941-1945",
-    "vrsta": "statua",
-    "drzava": "Kosovo",
-    "naselje": {
-      "lat": 42.21581,
-      "lng": 20.98735
-    },
-    "ocena": 2,
-    "prednost": 389
-  },
-  {
     "id": "strpce-spomen-kamen-palim-mestanima-sirinicke-zupe",
     "mesto": "Štrpce",
     "polozaj": "Na mestu zvanom Potkojica",
@@ -39356,5 +39091,153 @@
     },
     "ocena": 1,
     "prednost": 387
+  },
+  {
+    "id": "kot-na-pohorju-spomenik-nob",
+    "naselje": {
+      "lat": 46.4287964,
+      "lng": 15.4563172
+    },
+    "mesto": "Kot na Pohorju",
+    "naziv": "Spomenik NOB",
+    "nazivEn": "WWII Monument",
+    "opis": {
+      "sh": "Posvećeno borbama Zidanškove, Bračičeve i Tomšičeve brigade. Granitni stub visok je pet metara.",
+      "en": "Dedicated to the battles of the Zidanšek, Bračič and Tomšič Brigades. The granite pillar is five metres tall."
+    },
+    "godina": "1965",
+    "autor": "Franjo Čižek",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Slovenia",
+    "ocena": 1,
+    "prednost": 195
+  },
+  {
+    "id": "gradisce-nad-framom-padlim-borcem-vdv",
+    "naselje": {
+      "lat": 46.454,
+      "lng": 15.6
+    },
+    "mesto": "Gradišče nad Framom",
+    "naziv": "Spomenik padlim borcem VDV",
+    "nazivEn": "Monument to Fallen VDV Fighters",
+    "opis": {
+      "sh": "Posvećeno borcima Vojske državne varnosti (VDV) palim 1944.",
+      "en": "Dedicated to fighters of the State Security Army (VDV) killed in 1944."
+    },
+    "vrsta": "spomen-obelezje",
+    "drzava": "Slovenia",
+    "ocena": 1,
+    "prednost": 131
+  },
+  {
+    "id": "strmca-dusan-pozenel-djuro",
+    "naselje": {
+      "lat": 46.1540496,
+      "lng": 15.2334724
+    },
+    "mesto": "Strmca",
+    "polozaj": "Na mestu pogibije",
+    "naziv": "Dušan Poženel Djuro",
+    "nazivEn": "Dušan Poženel Djuro",
+    "opis": {
+      "sh": "Posvećeno sekretaru okrajnog odbora Osvobodilne fronte Rečica–Laško, koji je ovde pao.",
+      "en": "Dedicated to the secretary of the Rečica–Laško district committee of the Liberation Front, who fell here."
+    },
+    "vrsta": "spomen-obelezje",
+    "drzava": "Slovenia",
+    "ocena": 1,
+    "prednost": 387
+  },
+  {
+    "id": "skopje-krnjevo-na-kuzman-josifovski-pitu",
+    "naselje": {
+      "lat": 41.99,
+      "lng": 21.4
+    },
+    "mesto": "Скопје (Крњево)",
+    "polozaj": "Na kapiji",
+    "naziv": "На Кузман Јосифовски Питу",
+    "nazivEn": "To Kuzman Josifovski Pitu",
+    "posveta": [
+      "Q3397220"
+    ],
+    "vrsta": "spomen-ploca",
+    "drzava": "Macedonia",
+    "ocena": 0,
+    "prednost": 384
+  },
+  {
+    "id": "novo-selo-spomenik-palim-1941-1945",
+    "mesto": "Novo Selo",
+    "polozaj": "Opština Glogovac, u centru naselja",
+    "naziv": "Spomenik palim 1941-1945",
+    "godina": "1977",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Kosovo",
+    "naselje": {
+      "lat": 42.6253,
+      "lng": 20.8957
+    },
+    "ocena": 1,
+    "prednost": 386
+  },
+  {
+    "id": "crnoljevo-spomenik-i-grob-abdulaha-sabanija",
+    "mesto": "Crnoljevo",
+    "polozaj": "Crnoljevska klisura, na putu Prizren–Priština",
+    "naziv": "Spomenik i grob Abdulaha Šabanija",
+    "opis": {
+      "sh": "Posvećeno Abdulahu Šabaniju, radniku iz Kosovske Mitrovice i borcu odreda [„Zejnel Ajdini“](Q132457686), koji je 3. januara 1943. poginuo u napadu na italijansku kolonu.",
+      "en": "Dedicated to Abdulah Šabani, a worker from Kosovska Mitrovica and fighter of the [Zejnel Ajdini Detachment](Q132457686), killed on 3 January 1943 in an attack on an Italian column."
+    },
+    "vrsta": "spomenik",
+    "drzava": "Kosovo",
+    "naselje": {
+      "lat": 42.45686,
+      "lng": 20.97749
+    },
+    "ocena": 2.5,
+    "prednost": 390
+  },
+  {
+    "id": "brnaze-strijeljanima-na-kukuzovcu",
+    "mesto": "Brnaze",
+    "naselje": {
+      "lat": 43.6821,
+      "lng": 16.65058
+    },
+    "polozaj": "Kukuzovac, uz državnu cestu D1",
+    "naziv": "Spomenik strijeljanima na Kukuzovcu",
+    "nazivEn": "Monument to Those Shot at Kukuzovac",
+    "opis": {
+      "sh": "Posvećeno 67 civila iz Košuta, Brnaza, Turjaka i Glavica, koje je 24. septembra 1943. ubila SS-divizija „Prinz Eugen“. Premješten je zbog gradnje ceste.",
+      "en": "Dedicated to 67 civilians from Košute, Brnaze, Turjaci and Glavice, killed by the SS “Prinz Eugen” Division on 24 September 1943. It was moved because of road works."
+    },
+    "godina": "2013",
+    "autor": "Jelena Mastelić",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Croatia",
+    "ocena": 1,
+    "prednost": 451
+  },
+  {
+    "id": "za-okusatora-bista-djure-strugara",
+    "mesto": "Beograd",
+    "polozaj": "Aula OŠ „Đuro Strugar“, Braće Grima 6 (1981)",
+    "naziv": "Đuro Strugar",
+    "natpis": "Ђуро Стругар, активиста револуционарног покрета, члан МК КПЈ Београда, организатор акција и диверзија у окупираном Београду. Ухапшен децембра 1941. године и заточен у Главњачи. Подвргнут стравичним мукама, умро је у затвору.",
+    "posveta": [
+      "Q1563157"
+    ],
+    "stanje": "nepoznato",
+    "vrsta": "bista",
+    "drzava": "Serbia",
+    "naselje": {
+      "lat": 44.81781,
+      "lng": 20.4569
+    },
+    "ocena": 1,
+    "prednost": 258
   }
 ]
