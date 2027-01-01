@@ -24,6 +24,13 @@ export const nazivSpomenika = ({id, naziv, nazivEn}) => prevod('nazivi', id) || 
 /** @param {string} ime domaće ime, koje ostaje ključ u adresi i filterima */
 export const imeAutora = ime => prevod('autori', ime) || ime
 
+/** @param {string} q @param {import('../../data/tipovi').Posveta} posveta */
+export const nazivPosvete = (q, {naziv}) => prevod('posvete', q) || (jezik === 'en' && naziv.en) || naziv.sh
+
+/** Članak o posveti; ko ne čita domaći jezik dobija engleski kad postoji.
+ * @param {import('../../data/tipovi').Posveta} posveta */
+export const linkPosvete = ({wiki, wikiEn}) => jezik !== 'sh' && wikiEn || wiki
+
 /** Zvanični ili umetnički nazivi iz opisa, navedeni pod navodnicima; ostatak opisa bi zatrpao pretragu.
  * @param {import('../../data/tipovi').Spomenik} spomenik */
 export const naziviIzOpisa = ({opis}) => Object.values(opis || {}).flatMap(tekst =>
@@ -49,17 +56,28 @@ export const slikeSpomenika = ({slika, slikaOdnos: odnos, slikaPotpis: potpis = 
 /** @param {Pick<import('../../data/tipovi').Spomenik, 'autor'>} spomenik */
 export const autoriSpomenika = ({autor}) => autor ? autor.split(' & ') : []
 
-export const autorIzAdrese = () => new URLSearchParams(location.search).get('autor')?.trim() || ''
+/** Autor ili onaj kome su spomenici posvećeni, sa svojom stranicom. Ključ je domaće ime autora, odnosno oznaka iz data/posvete.json.
+ * @typedef {{vrsta: 'autor' | 'posveta', kljuc: string}} Entitet */
+
+/** @type {Entitet['vrsta'][]} */
+const vrsteEntiteta = ['autor', 'posveta']
+
+/** @returns {Entitet | undefined} */
+export const entitetIzAdrese = () => {
+  const parametri = new URLSearchParams(location.search)
+  return vrsteEntiteta.map(vrsta => ({vrsta, kljuc: parametri.get(vrsta)?.trim() || ''})).find(({kljuc}) => kljuc)
+}
 
 export const adresaMape = (id = '') => {
   const adresa = new URL(location.href)
-  adresa.searchParams.delete('autor')
+  vrsteEntiteta.forEach(vrsta => adresa.searchParams.delete(vrsta))
   adresa.hash = encodeURIComponent(id)
   return adresa.href
 }
 
-export const adresaAutora = ime => {
-  const parametri = new URLSearchParams({autor: ime})
+/** @param {Entitet} entitet */
+export const adresaEntiteta = ({vrsta, kljuc}) => {
+  const parametri = new URLSearchParams({[vrsta]: kljuc})
   const jezikIzAdrese = new URLSearchParams(location.search).get('jezik')
   if (jezikIzAdrese) parametri.set('jezik', jezikIzAdrese)
   return `?${parametri}`

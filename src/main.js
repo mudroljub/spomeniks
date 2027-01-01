@@ -14,8 +14,8 @@ import {dajNaziv, dajRutu, dajTuruId, promeneRute, turaIzLinka, upisiTuruUAdresu
 import {poOceni} from './utils/vaznost.js'
 import {pratiIzdanje} from './utils/azuriranje.js'
 import {devMode} from './utils/podesavanja.js'
-import {pokreniPrikazAutora} from './klase/prikazAutora.js'
-import {adresaMape, autoriSpomenika, autorIzAdrese} from './utils/helpers.js'
+import {pokreniPrikazEntiteta} from './klase/prikazEntiteta.js'
+import {adresaMape, autoriSpomenika, entitetIzAdrese, imeAutora, linkPosvete, nazivPosvete} from './utils/helpers.js'
 import {podaciAplikacije, ucitajAutore} from './utils/podaci.js'
 
 document.documentElement.lang = jezik
@@ -24,7 +24,7 @@ document.documentElement.lang = jezik
 const {promenaJezika, ...prenetoStanje} = history.state ?? {}
 if (promenaJezika) history.replaceState(prenetoStanje, '')
 /** @type {{centar: any, zum: number} | undefined} */
-let zadrzanPogled = promenaJezika && !autorIzAdrese() ? prenetoStanje.pogled : undefined
+let zadrzanPogled = promenaJezika && !entitetIzAdrese() ? prenetoStanje.pogled : undefined
 
 const najblizi = new Najblizi()
 document.querySelector('dugme-legenda').after(najblizi)
@@ -72,10 +72,10 @@ const pokaziSacuvanuTuru = planer => {
   if (!mapaPomerena && dajNaziv() && ucitano && (potpuniPodaci || ucitano === dajRutu().length)) planer.pokaziTuru(false)
 }
 // posle promene jezika aktivna tura je već tu, pa njen link ne pomera mapu
-let trazenaTura = autorIzAdrese() || (promenaJezika && turaIzLinka() === dajTuruId()) ? '' : turaIzLinka()
+let trazenaTura = entitetIzAdrese() || (promenaJezika && turaIzLinka() === dajTuruId()) ? '' : turaIzLinka()
 const osveziRutu = () => ruta.then(planer => {
   planer.postavi(sveStavke, definicijeTura, potpuniPodaci)
-  if (autorIzAdrese()) return
+  if (entitetIzAdrese()) return
   if (!trazenaTura) return pokaziSacuvanuTuru(planer)
   if (!potpuniPodaci || !definicijeTura.length) return
   planer.otvoriTuru(trazenaTura)
@@ -83,7 +83,7 @@ const osveziRutu = () => ruta.then(planer => {
   upisiTuruUAdresu()
 })
 const osveziTuruUAdresi = () => {
-  if (!autorIzAdrese() && (!location.hash || turaIzLinka())) upisiTuruUAdresu()
+  if (!entitetIzAdrese() && (!location.hash || turaIzLinka())) upisiTuruUAdresu()
 }
 promeneRute.addEventListener('promena', osveziTuruUAdresi)
 const slajder = new Slajder([])
@@ -135,7 +135,7 @@ const otvoriIzLinka = stavke => {
 }
 
 const osveziSlajder = () => {
-  if (autorIzAdrese()) return
+  if (entitetIzAdrese()) return
   const granice = mapa.getBounds()
   const stavke = filtriraneStavke
     .filter(({marker, dajSliku}) => dajSliku && granice.contains(marker.dajPoziciju()))
@@ -214,11 +214,11 @@ const otvorenSpomenik = new Promise(resi => {
   }
   mapa.on('izbor', priIzboru)
 })
-let javiAutora
-const trazenAutor = new Promise(resi => javiAutora = resi)
+let javiEntitet
+const trazenEntitet = new Promise(resi => javiEntitet = resi)
 let otvorenNaPrvojMapi = false
 const {sviSpomenici, ture, posvete, dopunjeniDetalji} = podaci.pokreni({
-  trazeDetalje: [otvorenSpomenik, trazenAutor],
+  trazeDetalje: [otvorenSpomenik, trazenEntitet],
   prikaziPrve: spomenici => {
     sveStavke = spomenici.map(praviStavku)
     preuzmiVaznost(sveStavke.map(({marker}) => marker))
@@ -227,8 +227,8 @@ const {sviSpomenici, ture, posvete, dopunjeniDetalji} = podaci.pokreni({
     pretraga = document.body.appendChild(new Pretraga(sveStavke, render, ucitajBezLokacije))
     otvorenNaPrvojMapi = otvoriIzLinka(sveStavke)
     requestAnimationFrame(javiPrvoCrtanje)
-    // Spisku dela autora trebaju svi podaci, pa ne čeka podlogu.
-    if (!autorIzAdrese()) return sacekajPodlogu()
+    // Stranici autora ili posvete trebaju svi podaci, pa ne čeka podlogu.
+    if (!entitetIzAdrese()) return sacekajPodlogu()
   },
   prikaziOstale: spomenici => {
     const nove = spomenici.map(praviStavku)
@@ -246,7 +246,13 @@ ture.then(ucitane => {
   definicijeTura = ucitane
   if (spremni) osveziRutu()
 })
-posvete.then(ucitane => { if (ucitane) detalji.then(prozor => prozor.postaviPosvete(ucitane)) })
+/** @type {Record<string, import('../data/tipovi').Posveta>} */
+let ucitanePosvete = {}
+posvete.then(ucitane => {
+  if (!ucitane) return
+  ucitanePosvete = ucitane
+  detalji.then(prozor => prozor.postaviPosvete(ucitane))
+})
 sviSpomenici.finally(() => {
   ukloniUcitavanje()
   pretraga?.omoguci()
@@ -257,8 +263,8 @@ sviSpomenici.finally(() => {
 
 addEventListener('hashchange', ({oldURL, newURL}) => {
   zadrzanPogled = undefined
-  // prelaz između mape i autora vodi prikazAutora
-  if (autorIzAdrese() || new URL(oldURL).search !== new URL(newURL).search) return
+  // prelaz između mape i stranice autora ili posvete vodi prikazEntiteta
+  if (entitetIzAdrese() || new URL(oldURL).search !== new URL(newURL).search) return
   trazenaTura = turaIzLinka()
   if (trazenaTura || !location.hash) {
     mapa.fire('izbor', {marker: null, izvor: 'istorija'})
@@ -267,29 +273,46 @@ addEventListener('hashchange', ({oldURL, newURL}) => {
   } else otvoriIzLinka(sveStavke) || (potpuniPodaci && otvoriBezLokacije())
 })
 
-// Autora određuju detalji, pa bez njih ili bez dela spomenika spisak dela ne bi bio potpun.
-const dajDelaAutora = async ime => {
-  javiAutora()
-  const potpuno = (uslov, sta) => { if (!uslov) throw new Error(`stranica autora: nedostaju ${sta}`) }
+/** Autor i posveta su u detaljima, pa bez njih ili bez dela spomenika spisak ne bi bio potpun.
+ * @param {(spomenik: import('../data/tipovi').Spomenik) => boolean} pripada */
+const dajSpomenike = async pripada => {
+  javiEntitet()
+  const potpuno = (uslov, sta) => { if (!uslov) throw new Error(`stranica entiteta: nedostaju ${sta}`) }
   const [bezLokacije] = await Promise.all([
     podaci.preuzmiBezLokacije(),
     sviSpomenici.catch(() => potpuno(false, 'spomenici')),
     dopunjeniDetalji.then(ucitani => potpuno(ucitani, 'detalji')),
   ])
   podaci.dopuni(bezLokacije)
-  const pripadaAutoru = ({spomenik}) => autoriSpomenika(spomenik).includes(ime)
-  const delaBezLokacije = bezLokacije.map(spomenik => ({spomenik})).filter(pripadaAutoru)
-  if (delaBezLokacije.length) await podaci.ucitajPrevodeBezLokacije()
-  return [...sveStavke.filter(pripadaAutoru), ...delaBezLokacije]
+  const stavkaPripada = ({spomenik}) => pripada(spomenik)
+  const pripadajuBezLokacije = bezLokacije.map(spomenik => ({spomenik})).filter(stavkaPripada)
+  if (pripadajuBezLokacije.length) await podaci.ucitajPrevodeBezLokacije()
+  return [...sveStavke.filter(stavkaPripada), ...pripadajuBezLokacije]
 }
 
 // stare adrese dela na stranici autora
-if (autorIzAdrese() && idIzLinka() && !turaIzLinka()) history.replaceState(null, '', adresaMape(idIzLinka()))
+if (entitetIzAdrese() && idIzLinka() && !turaIzLinka()) history.replaceState(null, '', adresaMape(idIzLinka()))
 
-pokreniPrikazAutora({
-  uveziStranicu: () => uvezi('./komponente/StranicaAutora.js'),
-  dajDela: dajDelaAutora,
-  dajLink: ime => ucitajAutore().then(autori => autori[ime]),
+pokreniPrikazEntiteta({
+  uveziStranicu: () => uvezi('./komponente/StranicaEntiteta.js'),
+  izvori: {
+    autor: {
+      dajNaslov: imeAutora,
+      dajSpomenike: ime => dajSpomenike(spomenik => autoriSpomenika(spomenik).includes(ime)),
+      dajLink: ime => ucitajAutore().then(autori => autori[ime]),
+    },
+    posveta: {
+      dajNaslov: q => ucitanePosvete[q] ? nazivPosvete(q, ucitanePosvete[q]) : '',
+      dajSpomenike: async q => {
+        const [spomenici] = await Promise.all([
+          dajSpomenike(({posveta}) => Array.isArray(posveta) && posveta.includes(q)),
+          posvete,
+        ])
+        return spomenici
+      },
+      dajLink: q => posvete.then(ucitane => ucitane?.[q] && linkPosvete(ucitane[q])),
+    },
+  },
   markerIzAdrese: () => {
     const id = turaIzLinka() ? '' : idIzLinka()
     return id && [...sveStavke, ...stavkeBezLokacije].find(({spomenik}) => spomenik.id === id)?.marker || undefined

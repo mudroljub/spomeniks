@@ -162,7 +162,7 @@ const tekstovi = {
   grupaAutor: {sh: 'Autor', en: 'Artist'},
   autori: {sh: 'Autori', en: 'Artists'},
   mapaSpomenika: {sh: 'Mapa spomenika', en: 'Monuments map'},
-  nemaDelaAutora: {sh: 'Za ovog autora nema evidentiranih spomenika.', en: 'There are no monuments recorded for this artist.'},
+  nemaEvidentiranih: {sh: 'Nema evidentiranih spomenika.', en: 'No monuments recorded.'},
   posveta: {sh: 'Posvećeno', en: 'Dedicated to'},
   narodniHeroj: {sh: 'Narodni heroj', en: 'People’s Hero'},
   narodniHeroji: {sh: 'Narodni heroji', en: 'People’s Heroes'},

@@ -143,7 +143,7 @@ class IntegritetTest(unittest.TestCase):
         posvete = {'Q9161': {'naziv': {'sh': 'Josip Broz Tito'}}}
         s = {**spomenik('test'), 'posveta': ['Q9161']}
         granica = 'Posvećeno [Tito](Q9161)' + 'a' * 174
-        r = self.proveri([{**s, 'opis': {'sh': granica, 'en': 'Dedicated to [Tito](Q9161).'}}], posvete=posvete)
+        r = self.proveri([{**s, 'opis': {'sh': granica, 'en': 'Dedicated to [Tito](Q9161), who spoke here.'}}], posvete=posvete)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         predug = {**s, 'opis': {'sh': 'Posvećeno [Titu](Q9161), ovde.', 'en': 'Dedicated to [Tito](Q9161)' + 'a' * 172}}
         r = self.proveri([predug], posvete=posvete)
@@ -173,29 +173,21 @@ class IntegritetTest(unittest.TestCase):
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
                 self.assertIn('opis: link van posvete', r.stdout)
 
-    def test_opis_pocinje_posvetom_sa_zvanjem_i_linkom(self):
-        posvete = {'Q9161': {'naziv': {'sh': 'Josip Broz Tito'}, 'heroj': True}}
-        dobar = {'sh': 'Posvećeno narodnom heroju [Titu](Q9161), koji je ovde govorio.', 'en': 'Dedicated to People’s Hero [Tito](Q9161), who spoke here.'}
-        # ključ je deo poruke bez naših slova, jer ih konzola na Windowsu menja
-        slucajevi = {
-            'inje sa': {'sh': 'Ovde je govorio narodni heroj [Tito](Q9161).', 'en': 'People’s Hero [Tito](Q9161) spoke here.'},
-            'nema zvanja': {'sh': 'Posvećeno [Titu](Q9161), koji je ovde govorio.', 'en': 'Dedicated to [Tito](Q9161), who spoke here.'},
-            'posveta nije link': {'sh': 'Posvećeno narodnom heroju Titu, koji je ovde govorio.', 'en': 'Dedicated to People’s Hero Tito, who spoke here.'},
-            'samo ponavlja posvetu': {'sh': 'Posvećeno narodnom heroju [Titu](Q9161).', 'en': 'Dedicated to People’s Hero [Tito](Q9161).'},
-        }
-        r = self.proveri([{**spomenik('test'), 'posveta': ['Q9161'], 'opis': dobar}], posvete=posvete)
-        self.assertNotIn('opis ne kaze kome', r.stdout)
-        for poruka, opis in slucajevi.items():
-            with self.subTest(poruka=poruka):
-                r = self.proveri([{**spomenik('test'), 'posveta': ['Q9161'], 'opis': opis}], posvete=posvete)
-                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-                self.assertIn('opis ne kaze kome je posveceno', r.stdout)
-                self.assertIn(poruka, r.stdout)
-
-    def test_opis_bez_tekstualne_posvete(self):
-        r = self.proveri([{**spomenik('test'), 'posveta': 'Palim borcima.', 'opis': {'sh': 'Posvećeno palim borcima.', 'en': 'Dedicated to the fallen.'}}])
-        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn('opis i tekstualna posveta', r.stdout)
+    def test_opis_ne_ponavlja_red_posveceno(self):
+        posvete = {'Q1': {'naziv': {'sh': 'Ana'}, 'heroj': True}, 'Q2': {'naziv': {'sh': 'Ivo'}, 'heroj': True}}
+        dobar = {'sh': 'Posvećeno narodnom heroju [Ani](Q1), koja je ovde govorila.', 'en': 'Dedicated to People’s Hero [Ana](Q1), who spoke here.'}
+        ponavljaju = [
+            {'sh': 'Posvećeno narodnom heroju [Ani](Q1). Bista je iz 1951.', 'en': 'The bust dates from 1951. Made of [her](Q1) mould.'},
+            {'sh': 'Bista [Ane](Q1) je iz 1951.', 'en': 'Dedicated to People’s Hero [Ana](Q1). The bust dates from 1951.'},
+            {'sh': 'Posvećeno narodnim herojima [Ani](Q1) i [Ivi](Q2).', 'en': 'Dedicated to People’s Heroes [Ana](Q1) and [Ivo](Q2).'},
+        ]
+        r = self.proveri([{**spomenik('test'), 'posveta': ['Q1'], 'opis': dobar}], posvete=posvete)
+        self.assertNotIn('ponavlja red', r.stdout)
+        for opis in ponavljaju:
+            with self.subTest(opis=opis):
+                r = self.proveri([{**spomenik('test'), 'posveta': ['Q1', 'Q2'], 'opis': opis}], posvete=posvete)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn('opis ponavlja red „Posvećeno“', r.stdout)
 
     def test_naziv_je_domaci_tekst(self):
         for naziv in [{'sh': 'Spomenik'}, '', None]:

@@ -222,6 +222,7 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('samos-bista-velimira-krpeca', 'samos-bista-budimira-zivanova'),
     ('samos-bista-velimira-krpeca', 'samos-bista-vojina-papica'),
     ('samos-bista-budimira-zivanova', 'samos-bista-vojina-papica'),
+    ('sentvid-pri-zavodnju-karlu-destovniku-kajuhu', 'sentvid-pri-zavodnju-kajuhov-spominski-objekt'),  # kamen na mestu pogibije i spomen-zgrada
     ('lipolist', 'lipolist-bosko-marinkovic'),  # spomenik i bista u istom parku, posebna mesta na Google mapama
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
@@ -651,10 +652,9 @@ def predug_opis(p):
     return isinstance(p, dict) and any(len(re.sub(r'\[([^\]]+)\]\([\w-]+\)', r'\1', str(t))) > NAJDUZI_OPIS for t in p.values())
 
 
-# Izloženo oružje, sačuvani objekti i murali nisu nikome posvećeni, pa opis kaže šta su; link i zvanje važe i za njih.
-NIJE_POSVECENO = {
+# Izloženo oružje, sačuvani objekti i murali nisu nikome posvećeni, pa nemaju posvetu, a opis ipak vodi na osobu ili događaj.
+VEZA_BEZ_POSVETE = {
     'sarajevo-jedrilica-dfs-230',
-    'jablanica-ostaci-mosta-na-neretvi',
     'jasenovac-reljefna-mapa-logora',
     'beograd-vojni-muzej-zastava-prve-proleterske',
     'beograd-staro-sajmiste-centralna-kula',
@@ -662,22 +662,14 @@ NIJE_POSVECENO = {
     'beograd-dedinje-nosenje-ranjenika',
     'podpeca-mural-marsal-tito',
 }
-POCETAK_OPISA = {'sh': ('Posvećeno ', 'narodn'), 'en': ('Dedicated to ', 'People’s Hero')}
-NAJVISE_LINKOVA = 4  # toliko posveta staje u opis; zajednički spomenik većem broju ljudi povezuje one koji stanu
+LINK_POSVETE = r'\[[^\]]+\]\([\w-]+\)'
+SAMO_POSVETA = re.compile(r'(Posvećen[oai]? (narodn\w+ heroj\w+ )?|Dedicated to (the )?(People’s Hero(es)? )?)'
+                          rf'{LINK_POSVETE}((, | i | and ){LINK_POSVETE})*\.')
 
 
-def losa_posveta_u_opisu(s, posvete):
-    """Opis zamenjuje red „Posvećeno“: počinje posvetom, narodnom heroju daje zvanje, svaku posvetu povezuje, i kaže još nešto."""
-    lose, q_posvete = [], s['posveta']
-    for jezik, (pocetak, zvanje) in POCETAK_OPISA.items():
-        opis = s['opis'][jezik]
-        tekst = re.sub(r'\[([^\]]+)\]\([\w-]+\)', r'\1', opis)
-        povezane = [q for q in q_posvete if f']({q})' in opis]
-        if s['vrsta'] not in ('spomen-kuca', 'muzej') and s['id'] not in NIJE_POSVECENO and not tekst.startswith(pocetak): lose.append(f'{jezik}: ne počinje sa „{pocetak.strip()}“')
-        if len(povezane) < (len(q_posvete) if len(q_posvete) <= NAJVISE_LINKOVA else 1): lose.append(f'{jezik}: posveta nije link')
-        if any(posvete[q].get('heroj') for q in q_posvete) and zvanje not in tekst: lose.append(f'{jezik}: nema zvanja narodnog heroja')
-    if re.fullmatch(r'Posvećeno (narodnom heroju )?\[[^\]]+\]\([\w-]+\)\.', s['opis']['sh']): lose.append('samo ponavlja posvetu: obriši opis')
-    return lose
+def ponavlja_posvetu(s):
+    """Prva rečenica opisa kaže samo ono što već piše u redu „Posvećeno“, bez dužnosti, mesta ili datuma."""
+    return bool(s.get('posveta')) and any(SAMO_POSVETA.match(s['opis'][jezik]) for jezik in ('sh', 'en'))
 
 
 def prevod_u_redu(p):
@@ -756,11 +748,10 @@ for s in d:
     if 'nazivEn' in s and (not isinstance(s['nazivEn'], str) or not s['nazivEn'] or s['nazivEn'] == s.get('naziv')):
         greske['los engleski naziv'].append((i, s['nazivEn']))
     if 'opis' in s and not (prevod_u_redu(s['opis']) and 'en' in s['opis']): greske['opis nije {sh, en}'].append((i, s['opis']))
-    elif 'opis' in s and isinstance(s.get('posveta'), str): greske['opis i tekstualna posveta (spoji posvetu u opis)'].append(i)
     elif 'opis' in s:
         veze = [set(re.findall(r'\]\(([\w-]+)\)', s['opis'][j])) for j in ('sh', 'en')]
-        if veze[0] != veze[1] or not veze[0] <= set(s.get('posveta') or []): greske['opis: link van posvete ili razlicit po jeziku'].append((i, veze))
-        if s.get('posveta') and all(q in posvete for q in s['posveta']) and (lose := losa_posveta_u_opisu(s, posvete)): greske['opis ne kaze kome je posveceno'].append((i, lose))
+        if veze[0] != veze[1] or (i not in VEZA_BEZ_POSVETE and not veze[0] <= set(s.get('posveta') or [])): greske['opis: link van posvete ili razlicit po jeziku'].append((i, veze))
+        if ponavlja_posvetu(s): greske['opis ponavlja red „Posvećeno“ (obriši prvu rečenicu)'].append(i)
     n = s['naziv'] if isinstance(s.get('naziv'), str) else ''
     if n and s.get('drzava') != 'Macedonia' and cir.search(n): greske['cirilica van Makedonije'].append((i, n))
     if n and s.get('drzava') == 'Macedonia' and not cir.search(n): greske['latinica u Makedoniji'].append((i, n))

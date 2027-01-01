@@ -1,14 +1,17 @@
 // @ts-check
 import {bezbedanLink} from './helpers.js'
+import {jezik as jezikAplikacije} from './jezik.js'
 
-/** @param {string | undefined} link */
-export const wikiClanakAutora = link => {
+/** Srpska Vikipedija sama prebacuje ćirilicu u latinicu; ruskom čitaocu ostaje ćirilica.
+ * @param {string | undefined} link */
+export const wikiClanak = link => {
   const izvor = bezbedanLink(link)
   if (!izvor) return
   const url = new URL(izvor)
   const jezik = url.hostname.match(/^([a-z][a-z0-9-]*)\.wikipedia\.org$/u)?.[1]
   const naslov = url.pathname.match(/^\/(?:wiki|sr-el|sr-ec)\/(.+)$/u)?.[1]
-  if (jezik && naslov) return {url, jezik, naslov}
+  if (!jezik || !naslov) return
+  return jezik === 'sr' && jezikAplikacije !== 'ru' ? {url, naslov, jezik: 'sr-Latn', varijanta: 'sr-el'} : {url, naslov, jezik}
 }
 
 const wikiStrana = async (domen, parametri, otkazivanje) => {
@@ -22,18 +25,19 @@ const wikiStrana = async (domen, parametri, otkazivanje) => {
     if (!odgovor.ok) return
     return (await odgovor.json()).query?.pages?.[0]
   } catch {
-    // Dela autora su dostupna i kad je Wikipedia privremeno nedostupna.
+    // Spisak spomenika je dostupan i kad je Wikipedia privremeno nedostupna.
   }
 }
 
-/** @param {NonNullable<ReturnType<typeof wikiClanakAutora>>} clanak
+/** @param {NonNullable<ReturnType<typeof wikiClanak>>} clanak
  * @param {AbortSignal} signal */
-export const ucitajWikiProfilAutora = async ({url, naslov}, signal) => {
+export const ucitajWikiProfil = async ({url, naslov, varijanta}, signal) => {
   let naslovClanka
   try { naslovClanka = decodeURIComponent(naslov) } catch { return }
   const strana = await wikiStrana(url.hostname, {titles: naslovClanka, redirects: '1',
     prop: 'extracts|pageprops|pageimages', exintro: '1', explaintext: '1', ppprop: 'disambiguation',
-    piprop: 'name|thumbnail', pithumbsize: '240', pilicense: 'free'}, signal)
+    piprop: 'name|thumbnail', pithumbsize: '240', pilicense: 'free',
+    ...varijanta && {variant: varijanta}}, signal)
   if (!strana || strana.missing || Object.hasOwn(strana.pageprops ?? {}, 'disambiguation')) return
   const uvod = strana.extract?.trim().split('\n', 1)[0].trim()
   const {source, width, height} = strana.thumbnail ?? {}

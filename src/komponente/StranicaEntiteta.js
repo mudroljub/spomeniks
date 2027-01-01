@@ -1,9 +1,9 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
-import {adresaMape, escapeHtml, imeAutora, malaSlika, nazivSpomenika, naziviStanja, obicanKlik, prikazMesta} from '../utils/helpers.js'
+import {adresaMape, escapeHtml, malaSlika, nazivSpomenika, naziviStanja, obicanKlik, prikazMesta} from '../utils/helpers.js'
 import {jezik, nazivDrzave, t} from '../utils/jezik.js'
 import {stilLinka} from '../utils/ui.js'
-import {ucitajWikiPotpisSlike, ucitajWikiProfilAutora, wikiClanakAutora} from '../utils/wikiProfilAutora.js'
+import {ucitajWikiPotpisSlike, ucitajWikiProfil, wikiClanak} from '../utils/wikiProfil.js'
 
 const style = `
   :host {
@@ -59,7 +59,7 @@ const style = `
     --sirina-slike: clamp(72px, 24cqw, 108px);
     --odnos-visine: 1.25;
     --visina-slike: calc(var(--sirina-slike) * var(--odnos-visine));
-    animation: prosiri-sliku-autora 200ms ease-out;
+    animation: prosiri-sliku 200ms ease-out;
     float: left;
     height: var(--visina-slike);
     margin: 0 12px 4px 0;
@@ -68,7 +68,7 @@ const style = `
     width: var(--sirina-slike);
   }
 
-  @keyframes prosiri-sliku-autora {
+  @keyframes prosiri-sliku {
     from { height: 0; margin-bottom: 0; }
   }
 
@@ -104,7 +104,7 @@ const style = `
     padding: 0 16px var(--dno);
   }
 
-  #dela {
+  #spomenici {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -114,7 +114,7 @@ const style = `
     border-top: 1px solid #e5ddd0;
   }
 
-  .delo {
+  .spomenik {
     align-items: center;
     background: none;
     border: 0;
@@ -131,11 +131,11 @@ const style = `
     width: 100%;
   }
 
-  a.delo:hover strong {
+  a.spomenik:hover strong {
     text-decoration: underline;
   }
 
-  a.delo:focus-visible {
+  a.spomenik:focus-visible {
     outline: 2px solid var(--boja);
     outline-offset: -2px;
   }
@@ -151,7 +151,7 @@ const style = `
     display: block;
   }
 
-  .delo img {
+  .spomenik img {
     border-radius: 4px;
     grid-column: 1;
     grid-row: 1;
@@ -161,10 +161,10 @@ const style = `
   }
 `
 
-/** @typedef {{spomenik: import('../../data/tipovi').Spomenik | import('../../data/tipovi').SpomenikBezLokacije, marker?: import('../klase/Marker').default}} Delo */
+/** @typedef {{spomenik: import('../../data/tipovi').Spomenik | import('../../data/tipovi').SpomenikBezLokacije, marker?: import('../klase/Marker').default}} Stavka */
 
-/** @param {Delo} delo */
-const prikaziDelo = ({spomenik, marker}) => {
+/** @param {Stavka} stavka */
+const prikaziStavku = ({spomenik, marker}) => {
   const mesto = prikazMesta(spomenik)
   const naziv = nazivSpomenika(spomenik) || mesto
   const lokacija = [naziv === mesto ? '' : mesto, nazivDrzave(spomenik.drzava)].filter(Boolean).join(', ')
@@ -173,20 +173,20 @@ const prikaziDelo = ({spomenik, marker}) => {
   const opis = `${slika ? `<img src="${escapeHtml(slika)}" alt="" loading="lazy" decoding="async">` : ''}
     <span class="opis"><strong>${escapeHtml(naziv)}</strong><span class="mesto">${escapeHtml(podaci)}</span></span>`
   return `<li data-id="${escapeHtml(spomenik.id)}">${marker
-    ? `<a class="delo" href="${escapeHtml(adresaMape(spomenik.id))}">${opis}</a>`
-    : `<div class="delo">${opis}</div>`}</li>`
+    ? `<a class="spomenik" href="${escapeHtml(adresaMape(spomenik.id))}">${opis}</a>`
+    : `<div class="spomenik">${opis}</div>`}</li>`
 }
 
-export default class StranicaAutora extends HTMLElement {
-  constructor(ime) {
+export default class StranicaEntiteta extends HTMLElement {
+  /** @param {string} naslov */
+  constructor(naslov) {
     super()
-    this.ime = ime
     this.zahtevProfila = new AbortController()
     this.attachShadow({mode: 'open'}).innerHTML = `
       <style>${style}</style>
       <header>
         <a class="povratak" href="${escapeHtml(adresaMape())}"><span aria-hidden="true">←&nbsp;</span>${t('mapaSpomenika')}</a>
-        <h1 tabindex="-1">${escapeHtml(imeAutora(ime))}</h1>
+        <h1 tabindex="-1">${escapeHtml(naslov)}</h1>
       </header>
       <div class="sadrzaj">
         <div class="biografija" hidden>
@@ -196,25 +196,25 @@ export default class StranicaAutora extends HTMLElement {
           <p class="uvod" hidden><span></span> <a class="wiki-link" target="_blank" rel="noopener" hidden>wiki</a></p>
         </div>
         <p class="poruka" role="status" hidden></p>
-        <ul id="dela"></ul>
+        <ul id="spomenici"></ul>
       </div>
     `
     this.sadrzaj = /** @type {HTMLElement} */ (this.shadowRoot.querySelector('.sadrzaj'))
-    this.spisak = this.shadowRoot.querySelector('#dela')
+    this.spisak = this.shadowRoot.querySelector('#spomenici')
     this.poruka = /** @type {HTMLParagraphElement} */ (this.shadowRoot.querySelector('.poruka'))
-    /** @type {Delo[]} */
-    this.dela = []
+    /** @type {Stavka[]} */
+    this.stavke = []
     this.shadowRoot.querySelector('.povratak').addEventListener('click', (/** @type {MouseEvent} */ e) => {
       if (!obicanKlik(e)) return
       e.preventDefault()
-      mapa.fire('zatvoriAutora')
+      mapa.fire('zatvoriEntitet')
     })
     this.spisak.addEventListener('click', (/** @type {MouseEvent} */ e) => {
-      const link = /** @type {HTMLElement} */ (e.target).closest('a.delo')
+      const link = /** @type {HTMLElement} */ (e.target).closest('a.spomenik')
       if (!link || !obicanKlik(e)) return
       e.preventDefault()
       const {id} = /** @type {HTMLElement} */ (link.closest('li')).dataset
-      this.dela.find(({spomenik}) => spomenik.id === id).marker.otvoriProzor()
+      this.stavke.find(({spomenik}) => spomenik.id === id).marker.otvoriProzor()
     })
   }
 
@@ -236,14 +236,14 @@ export default class StranicaAutora extends HTMLElement {
 
   /** @param {string | undefined} link */
   async ucitajProfil(link) {
-    const clanak = wikiClanakAutora(link)
+    const clanak = wikiClanak(link)
     if (!clanak) return
     const veza = /** @type {HTMLAnchorElement} */ (this.shadowRoot.querySelector('.wiki-link'))
     veza.href = clanak.url.href
     veza.hidden = false
 
     const signal = this.zahtevProfila.signal
-    const profil = await ucitajWikiProfilAutora(clanak, signal)
+    const profil = await ucitajWikiProfil(clanak, signal)
     if (!profil || signal.aborted) return
     const biografija = /** @type {HTMLDivElement} */ (this.shadowRoot.querySelector('.biografija'))
     if (profil.uvod) {
@@ -281,14 +281,15 @@ export default class StranicaAutora extends HTMLElement {
     fotografija.src = profil.slika.url
   }
 
-  /** @param {Delo[]} dela */
-  postaviDela(dela) {
-    this.dela = dela
-    this.shadowRoot.querySelector('h1').textContent = imeAutora(this.ime)
-    this.poruka.textContent = dela.length ? '' : t('nemaDelaAutora')
-    this.poruka.hidden = Boolean(dela.length)
-    this.spisak.innerHTML = [...dela].sort((a, b) => Number(Boolean(b.marker)) - Number(Boolean(a.marker))
-      || nazivSpomenika(a.spomenik).localeCompare(nazivSpomenika(b.spomenik), jezik)).map(prikaziDelo).join('')
+  /** Naslov stiže i ovde, jer prevod ili naziv posvete mogu da zakasne za otvaranjem.
+   * @param {string} naslov @param {Stavka[]} stavke */
+  postaviSpomenike(naslov, stavke) {
+    this.stavke = stavke
+    this.shadowRoot.querySelector('h1').textContent = naslov
+    this.poruka.textContent = stavke.length ? '' : t('nemaEvidentiranih')
+    this.poruka.hidden = Boolean(stavke.length)
+    this.spisak.innerHTML = [...stavke].sort((a, b) => Number(Boolean(b.marker)) - Number(Boolean(a.marker))
+      || nazivSpomenika(a.spomenik).localeCompare(nazivSpomenika(b.spomenik), jezik)).map(prikaziStavku).join('')
   }
 
   prikaziGresku() {
@@ -297,4 +298,4 @@ export default class StranicaAutora extends HTMLElement {
   }
 }
 
-customElements.define('stranica-autora', StranicaAutora)
+customElements.define('stranica-entiteta', StranicaEntiteta)

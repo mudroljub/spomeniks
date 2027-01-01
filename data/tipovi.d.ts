@@ -47,7 +47,7 @@ export interface Spomenik {
   /** engleski naziv, samo kad se razlikuje od domaćeg; aplikacija ga preuzima samo na engleskom */
   nazivEn?: string
   /** jedna ili dve rečenice o tome šta se tu desilo ili čemu je posvećen; sh latinicom (i za Sloveniju i Makedoniju) i en,
-   * oba obavezna. „[tekst](Q-id)“ je link stavke iz `posveta`; uz opis se red „Posvećeno“ ne prikazuje. */
+   * oba obavezna. „[tekst](Q-id)“ je link na stranicu posvete. */
   opis?: Prevod
   vrsta: Vrsta
   /** važnost, za redosled i zum na mapi (docs/BODOVANJE.md); računa se pri čuvanju po alati/bodovanje.py */
@@ -106,6 +106,17 @@ export interface SlikaPoredjenja {
   /** `potpis` je ime fotografa ili nosi licencu, pa se prikazuje; inače je knjiga ili sajt, koji potpis ne navodi */
   fotograf?: true
   izvor?: string
+}
+
+/** data/posvete.json: osoba, jedinica, događaj ili mesto kome su spomenici posvećeni, po Wikidata oznaci. */
+export interface Posveta {
+  naziv: Prevod
+  wiki?: string
+  wikiEn?: string
+  /** narodni heroj; prenosi se iz mreže znanja (`znanje.py`) */
+  heroj?: true
+  /** događaj iz Drugog svetskog rata sa svojim vremenom i mestom (docs/BODOVANJE.md) */
+  ratniDogadjaj?: true
 }
 
 /** Geografski obuhvat: drzave, gradski pravougaonik, koridor putovanja ili oblast. */

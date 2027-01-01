@@ -65,36 +65,36 @@ h1 {
   width: 32px;
 }
 
-body.prikaz-autora {
+body.prikaz-entiteta {
   --visina-slajdera: 0px;
   --ispod-pretrage: var(--vrh);
-  --visina-spiska-autora: 46dvh;
-  --sirina-spiska-autora: 0px;
+  --visina-spiska: 46dvh;
+  --sirina-spiska: 0px;
 }
 
-.prikaz-autora > h1, .prikaz-autora > #ucitavanje, .prikaz-autora #slajder-okvir {
+.prikaz-entiteta > h1, .prikaz-entiteta > #ucitavanje, .prikaz-entiteta #slajder-okvir {
   display: none;
 }
 
-/* Ispod stranice autora mapa čeka netaknuta; visibility čuva i skrol i mere otvorenog prozora. */
-.prikaz-autora :is(polje-pretraga, panel-filteri, detalji-spomenika, planer-rute, lista-najblizih, .linija-rute, .broj-stanice) {
+/* Ispod stranice entiteta mapa čeka netaknuta; visibility čuva i skrol i mere otvorenog prozora. */
+.prikaz-entiteta :is(polje-pretraga, panel-filteri, detalji-spomenika, planer-rute, lista-najblizih, .linija-rute, .broj-stanice) {
   visibility: hidden;
 }
 
-.prikaz-autora #mapa {
+.prikaz-entiteta #mapa {
   height: auto;
-  inset: 0 var(--sirina-spiska-autora) var(--visina-spiska-autora) 0;
+  inset: 0 var(--sirina-spiska) var(--visina-spiska) 0;
   position: absolute;
 }
 
-.prikaz-autora #dugmad-dole {
-  bottom: calc(var(--visina-spiska-autora) + 8px);
-  right: calc(var(--sirina-spiska-autora) + 8px);
+.prikaz-entiteta #dugmad-dole {
+  bottom: calc(var(--visina-spiska) + 8px);
+  right: calc(var(--sirina-spiska) + 8px);
 }
 
-stranica-autora {
+stranica-entiteta {
   bottom: 0;
-  height: var(--visina-spiska-autora);
+  height: var(--visina-spiska);
   left: 0;
   position: fixed;
   right: 0;
@@ -102,16 +102,16 @@ stranica-autora {
 }
 
 @media (min-width: 900px) {
-  body.prikaz-autora {
-    --sirina-spiska-autora: 380px;
-    --visina-spiska-autora: 0px;
+  body.prikaz-entiteta {
+    --sirina-spiska: 380px;
+    --visina-spiska: 0px;
   }
 
-  stranica-autora {
+  stranica-entiteta {
     height: auto;
     left: auto;
     top: 0;
-    width: var(--sirina-spiska-autora);
+    width: var(--sirina-spiska);
   }
 }
 

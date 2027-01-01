@@ -17,7 +17,7 @@ export const autoriMape = [
 ]
 
 const najmanjiZumMape = 6
-const najmanjiZumAutora = 4 // dela istog autora mogu biti i van Jugoslavije
+const najmanjiZumEntiteta = 4 // spomenici istog autora ili posvete mogu biti i van Jugoslavije
 
 export const telefon = matchMedia('(max-width: 599px)')
 
@@ -145,13 +145,13 @@ const sloj = L.layerGroup().addTo(mapa)
 let vidljivost = new Vidljivost([])
 let izabran = null
 let otvorenIzLinka = null
-/** Delo otvoreno sa stranice autora vidi se i kad ga filteri ili pretraga isključuju. */
-let otvorenSaStraniceAutora = false
+/** Spomenik otvoren sa stranice autora ili posvete vidi se i kad ga filteri ili pretraga isključuju. */
+let otvorenSaStranice = false
 let stanice = new Set(dajRutu())
 
-/** Izbor pretrage i filtera; dok je otvorena stranica autora, čeka ispod njegovih dela. */
+/** Izbor pretrage i filtera; dok je otvorena stranica autora ili posvete, čeka ispod njenih spomenika. */
 let izPretrage = vidljivost
-let delaAutora = null
+let spomeniciEntiteta = null
 
 const ukloni = marker => marker.slojevi.forEach(s => sloj.removeLayer(s))
 
@@ -175,7 +175,7 @@ const osvezi = () => {
   const okolina = doIvicaDelova(zaCrtanje, zum)
   const uOkolini = marker => okolina.contains(marker.dajPoziciju())
   const vanIzbora = dajVanIzbora()
-  const vidiSeVanIzbora = vanIzbora && !delaAutora && (dajNaziv() || otvorenSaStraniceAutora) && uOkolini(vanIzbora)
+  const vidiSeVanIzbora = vanIzbora && !spomeniciEntiteta && (dajNaziv() || otvorenSaStranice) && uOkolini(vanIzbora)
   if (vanIzbora && !vidiSeVanIzbora) ukloni(vanIzbora)
 
   const {vidljivi: izabrani, uvecano} = vidljivost.izaberi({
@@ -207,8 +207,8 @@ promeneRute.addEventListener('promena', () => {
 mapa.on('izbor', ({marker, izvor}) => {
   const vanIzbora = dajVanIzbora()
   if (vanIzbora) ukloni(vanIzbora)
-  otvorenSaStraniceAutora = Boolean(delaAutora)
-  otvorenIzLinka = izvor === 'link' || otvorenSaStraniceAutora ? marker : null
+  otvorenSaStranice = Boolean(spomeniciEntiteta)
+  otvorenIzLinka = izvor === 'link' || otvorenSaStranice ? marker : null
   izabran = marker
   osvezi()
 })
@@ -228,14 +228,14 @@ const zameniMarkere = nova => {
  */
 export const postaviMarkere = (markeri, trazi, meriloGustine) => {
   izPretrage = new Vidljivost(markeri, trazi, meriloGustine)
-  if (!delaAutora) zameniMarkere(izPretrage)
+  if (!spomeniciEntiteta) zameniMarkere(izPretrage)
 }
 
-/** @param {import('./Marker').default[] | null} dela `null` vraća izbor pretrage i filtera */
-export const postaviDelaAutora = dela => {
-  delaAutora = dela
-  mapa.setMinZoom(dela ? najmanjiZumAutora : najmanjiZumMape)
-  zameniMarkere(dela ? new Vidljivost(dela, true) : izPretrage)
+/** @param {import('./Marker').default[] | null} markeri `null` vraća izbor pretrage i filtera */
+export const postaviSpomenikeEntiteta = markeri => {
+  spomeniciEntiteta = markeri
+  mapa.setMinZoom(markeri ? najmanjiZumEntiteta : najmanjiZumMape)
+  zameniMarkere(markeri ? new Vidljivost(markeri, true) : izPretrage)
 }
 
 if (['localhost', '127.0.0.1'].includes(location.hostname)) {

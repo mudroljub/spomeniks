@@ -162,17 +162,18 @@ Dobar, sažet i informativan opis je umeće (korisnik, 2026-12-29). Merilo: šta
 
 - **Redosled:** kome je posvećeno, zašto i kada (datum događaja, ne podizanja), pa šta je bilo sa spomenikom. Važnije ide prvo; svaka reč mora nešto da doda.
 - **Opis i posveta** (korisnik, 2026-12-31): posveta se svuda čita isto, a ime je uvek link.
-  - **Bez opisa** prozor sam ispisuje „Posvećeno: Narodni heroj [ime]“. **Sa opisom** tog reda nema, pa ga zamenjuje prva rečenica: „Posvećeno narodnom heroju [Zdravku Čelaru](Q16084284).“ (en „Dedicated to People’s Hero …“), a iza nje ide samo ono što je novo.
-  - Zvanje stoji ispred linka i važi i za žene i za Tita. Svaka stavka iz `posveta` povezana je u tekstu kao `[tekst](Q-id)`, u oba jezika, glavna u prvoj rečenici; tekstualna posveta uz opis ne ostaje.
+  - Kad je posveta poznata, prozor uvek sam ispisuje „Posvećeno: Narodni heroj [ime]“ (korisnik, 2027-01-01). Opis zato tu rečenicu ne ponavlja, nego počinje onim što je novo: „Poginuo je 3. februara 1943. kao komandant odreda.“ Rečenica „Posvećeno …“ sa imenom ostaje samo kad kaže i dužnost, mesto ili datum. Proverava `ponavlja_posvetu` u `integritet.py`.
+  - Ko je iz `posveta` pomenut u opisu, povezan je kao `[tekst](Q-id)`, u oba jezika, sa zvanjem ispred linka, i za žene i za Tita. Ime i link vode na stranicu te osobe, jedinice ili događaja, sa svim njihovim spomenicima. Tekstualna posveta može da stoji uz opis.
+  - Izloženo oružje, sačuvani objekti i murali nisu nikome posvećeni, pa nemaju `posveta`; njihov opis ipak sme da vodi na osobu ili događaj (`VEZA_BEZ_POSVETE`).
   - Iza „Posvećeno“ dolazi kome, a ne broj; kad je broj bitan, piše se „Spomenik u sećanje na više od 1.500 poginulih …“.
   - Spomen-kuće i muzeji kažu šta je mesto („Rodna kuća narodnog heroja [ime]“).
-  - Kad članka nema, a naziv već kaže kome („Spomenik palim borcima“), rečenica se ne ponavlja, a kad ne znamo kome je posvećeno, ne izmišlja se. Početak, link i zvanje proverava `integritet.py`.
+  - Kad članka nema, a naziv već kaže kome („Spomenik palim borcima“), rečenica se ne ponavlja, a kad ne znamo kome je posvećeno, ne izmišlja se.
 - **Događaj uvek ima datum** (korisnik, 2026-12-30), i kad već stoji u natpisu: datum razlikuje istoriju od bajke. Bez tačnog dana ide mesec ili godina, a kad izvor ne daje ni to, datum se ne izmišlja. Datum prvo potraži u natpisu celine ili članku o njoj.
 - **Bez ponavljanja** naziva, natpisa, autora i godine, koji se već prikazuju, i bez kataloškog jezika („katalog navodi“, „tačan položaj nije potvrđen“). Ne piše se ni šta na natpisu nedostaje (korisnik, 2026-12-28).
 - **Figura se ne opisuje**, ni to da su na postolju imena palih. Broj palih, događaj i sudbina ljudi se pišu.
 - **Apstraktno delo:** sme da se kaže šta predstavlja, jer se to ne vidi samo od sebe. I druga rečenica o izgledu ostaje kad daje kontekst.
 - **Bez podatka nema popune:** ako izvor ne kaže više, bolje je bez opisa nego sa rečenicom reda radi.
-- **Slovenački i makedonski naziv ima prevod u opisu** (korisnik, 2026-12-29): `opis.sh` kaže isto na srpskom, npr. „Padlim kurirjem“ → „Posvećeno palim kuririma.“ Zato takav spomenik ima opis i kad izvor ne daje ništa više, a kad naziv promeniš, uskladi i opis. Ne važi za lična imena, „Spomenik NOB“ i „Споменик на НОБ“.
+- **Slovenački i makedonski naziv ima prevod u opisu** (korisnik, 2026-12-29): `opis.sh` kaže isto na srpskom, npr. „Padlim kurirjem“ → „Posvećeno palim kuririma.“ Zato takav spomenik ima opis i kad izvor ne daje ništa više, a kad naziv promeniš, uskladi i opis. Ne važi za lična imena, „Spomenik NOB“ i „Споменик на НОБ“. Ne važi ni kad isto već kaže red „Posvećeno“.
 - **Oružje i vozila** (korisnik, 2026-12-29): samo čije je i kako je stiglo do partizana, bez tehničkih podataka i broja proizvedenih. Kad se za sam primerak ne zna, kaže se za taj tip, a pretpostavka ide u `dilema`.
 - **Delo u zatvorenom prostoru** sa ograničenim pristupom: opis kaže gde je i ko može da ga vidi.
 - **Večno, ne tekuće** (korisnik, 2026-12-29): izložbe, najave otvaranja, radovi i događaji ne idu u opis; zatvaranje ide kratko, uz `stanje`.

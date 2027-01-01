@@ -365,15 +365,15 @@ test('opis položaja i napomena o lokaciji prikazuju se samo uz približnu lokac
   assert.deepEqual(redovi, [null, '? Ispred osnovne škole (bez geolokacije)', '? Bez lokacije'])
 })
 
-test('posveta bez opisa prikazuje tekst bez HTML-a i zadržava postojeće wiki linkove', async () => {
+test('posveta vodi na svoju stranicu, a posveta bez članka je običan tekst bez HTML-a', async () => {
   const posvete = JSON.parse(readFileSync('data/posvete.json', 'utf8'))
-  const {id} = ucitajBazu().find(s => s.vrsta === 'bista' && !s.opis && Array.isArray(s.posveta) && s.posveta.length === 1 && posvete[s.posveta[0]].wiki)
+  const {id, posveta: [q]} = ucitajBazu().find(s => s.vrsta === 'bista' && !s.opis && Array.isArray(s.posveta) && s.posveta.length === 1 && posvete[s.posveta[0]])
   await otvori('#' + id)
   const detalji = "document.querySelector('detalji-spomenika')"
   const prozor = `${detalji}.shadowRoot`
   const red = `[...${prozor}.querySelectorAll('.podaci')].find(p => p.textContent.startsWith('Posvećeno:'))`
-  const link = await sacekaj(`${red}?.querySelector('a')?.href`, 'wiki posveta')
-  assert.match(link, /wikipedia\.org/)
+  const link = await sacekaj(`${red}?.querySelector('a')?.href`, 'link posvete')
+  assert.equal(link, `${server.adresa}?posveta=${q}`)
   const opis = 'Za 52 omladinca strijeljana 23. jula 1944. <b>bez oznaka</b> & drugove.'
   // čita se u istom koraku, jer kasnija dopuna detalja vraća izvornu posvetu
   const izmenjena = await izvrsi(`(() => {
@@ -384,7 +384,7 @@ test('posveta bez opisa prikazuje tekst bez HTML-a i zadržava postojeće wiki l
   })()`)
   assert.deepEqual(izmenjena, {tekst: `Posvećeno: ${opis}`, elemenata: 0})
   await otvori('#' + id)
-  assert.equal(await sacekaj(`${red}?.querySelector('a')?.href`, 'wiki posveta posle opisa'), link)
+  assert.equal(await sacekaj(`${red}?.querySelector('a')?.href`, 'link posvete posle teksta'), link)
 })
 
 test('sve posvete su u opisu linkovi na mestu gde se pominju', async () => {
@@ -397,14 +397,14 @@ test('sve posvete su u opisu linkovi na mestu gde se pominju', async () => {
   assert.equal(await izvrsi(`${opis}.textContent`), spomen.opis.sh.replace(/\[([^\]]+)\]\([\w-]+\)/g, '$1'))
 })
 
-test('spoljašnji linkovi izgledaju isto u podacima, naslovu i legendi', async () => {
+test('linkovi izgledaju isto u podacima, naslovu i legendi', async () => {
   const izgled = link => `(({color, textDecorationLine, textUnderlineOffset: razmak, fontSize}) =>
     [color, textDecorationLine, (parseFloat(razmak) / parseFloat(fontSize)).toFixed(2)].join())(getComputedStyle(${link}))`
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
   const posvete = JSON.parse(readFileSync('data/posvete.json', 'utf8'))
   const saPosvetom = ucitajBazu().find(s => !s.opis && Array.isArray(s.posveta) && s.posveta.length === 1 && posvete[s.posveta[0]].wiki)
   await otvori('#' + encodeURIComponent(saPosvetom.id))
-  const posveta = `${prozor}.querySelector('.podaci a[target="_blank"]')`
+  const posveta = `${prozor}.querySelector('.podaci a[data-entitet=posveta]')`
   await sacekaj(`Boolean(${posveta})`, 'link posvete')
   const boja = await izvrsi(`(() => {
     const uzorak = document.body.appendChild(document.createElement('i'))
@@ -422,14 +422,14 @@ test('spoljašnji linkovi izgledaju isto u podacima, naslovu i legendi', async (
   assert.equal(await izvrsi(izgled(`${prozor}.querySelector('h2 .vise')`)), ocekivan, 'Više')
 })
 
-test('posveta povezana u opisu nema poseban red, a opis otvara samo strelica, da tekst može da se kopira', async () => {
+test('opis otvara samo strelica, da tekst može da se kopira, a uz njega ostaje i red Posvećeno', async () => {
   await otvori('#kragujevac-sumarice-park')
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
   const opis = `${prozor}.querySelector('.opis')`
   const link = await sacekaj(`${opis}?.querySelector('a')?.href`, 'link posvete u opisu')
-  assert.match(link, /wikipedia\.org/)
+  assert.equal(new URL(link).searchParams.get('posveta'), ucitajBazu().find(s => s.id === 'kragujevac-sumarice-park').posveta[0])
   assert.doesNotMatch(await izvrsi(`${opis}.textContent`), /[[\]]|Q\d/)
-  assert.equal(await izvrsi(`[...${prozor}.querySelectorAll('.podaci')].some(p => p.textContent.startsWith('Posvećeno:'))`), false)
+  assert.equal(await izvrsi(`[...${prozor}.querySelectorAll('.podaci')].some(p => p.textContent.startsWith('Posvećeno:'))`), true)
   const posleKlika = meta => izvrsi(`(() => {const o = ${opis}; o.querySelector('${meta}').click(); return [o.clientHeight, o.querySelector('button').getAttribute('aria-expanded')]})()`)
   const [skupljen, stanje] = await posleKlika('.tekst')
   assert.equal(stanje, 'false', 'klik na tekst ne otvara opis')
@@ -440,23 +440,20 @@ test('posveta povezana u opisu nema poseban red, a opis otvara samo strelica, da
   assert.deepEqual(await posleKlika('button'), [skupljen, 'false'])
 })
 
-test('narodni heroj ima zvanje ispred linka, a uz opis zvanje i link su u prvoj rečenici, bez posebnog reda', async () => {
+test('narodni heroj ima zvanje ispred linka, i kad spomenik ima opis', async () => {
   const posvete = JSON.parse(readFileSync('data/posvete.json', 'utf8'))
   const saHerojem = ucitajBazu().filter(s => Array.isArray(s.posveta) && s.posveta.length === 1 && posvete[s.posveta[0]].heroj)
   const prozor = "document.querySelector('detalji-spomenika').shadowRoot"
   const red = `[...${prozor}.querySelectorAll('.podaci')].find(p => p.textContent.startsWith('Posvećeno:'))`
 
-  const bezOpisa = saHerojem.find(s => !s.opis)
-  const {naziv} = posvete[bezOpisa.posveta[0]]
-  await otvori('?jezik=sh#' + encodeURIComponent(bezOpisa.id))
-  assert.equal(await sacekaj(`${red}?.textContent`, 'red Posvećeno'), `Posvećeno: Narodni heroj ${naziv.sh}`)
-  assert.equal(await izvrsi(`${red}.querySelector('a').textContent`), naziv.sh)
-
-  await otvori('?jezik=sh#bosanski-petrovac-bista-zdravka-celara')
-  const opis = `${prozor}.querySelector('.opis')`
-  assert.match(await sacekaj(`${opis}?.textContent`, 'opis'), /^Posvećeno narodnom heroju Zdravku Čelaru/)
-  assert.equal(await izvrsi(`${opis}.querySelector('a').textContent`), 'Zdravku Čelaru')
-  assert.equal(await izvrsi(`Boolean(${red})`), false)
+  for (const imaOpis of [false, true]) {
+    const {id, posveta: [q]} = saHerojem.find(s => Boolean(s.opis) === imaOpis)
+    const {naziv} = posvete[q]
+    await otvori('?jezik=sh#' + encodeURIComponent(id))
+    assert.equal(await sacekaj(`${red}?.textContent`, 'red Posvećeno'), `Posvećeno: Narodni heroj ${naziv.sh}`)
+    assert.equal(await izvrsi(`${red}.querySelector('a').textContent`), naziv.sh)
+    assert.equal(await izvrsi(`Boolean(${prozor}.querySelector('.opis'))`), imaOpis)
+  }
 })
 
 test('na engleskom naslov i opis stižu iz zasebnih fajlova i dopune već otvoren prozor', async () => {
@@ -2298,12 +2295,12 @@ test('promena jezika zadržava aktivnu turu i stranicu autora', async () => {
     await izvrsi("localStorage.removeItem('spomenici-ruta')")
     await pregledac.send('Page.navigate', {url: 'about:blank'})
     await pregledac.send('Page.navigate', {url: server.adresa + '?autor=Bogdan+Bogdanovi%C4%87'})
-    const autor = "document.querySelector('stranica-autora')"
-    await sacekaj(`${autor}?.shadowRoot.querySelectorAll('#dela li').length > 5 && ${autor}.shadowRoot.querySelector('h1').textContent === 'Богдан Богданович'`, 'stranica autora na ruskom')
+    const autor = "document.querySelector('stranica-entiteta')"
+    await sacekaj(`${autor}?.shadowRoot.querySelectorAll('#spomenici li').length > 5 && ${autor}.shadowRoot.querySelector('h1').textContent === 'Богдан Богданович'`, 'stranica autora na ruskom')
     await izvrsi(`${autor}.skrol = 300`)
     const skrol = await izvrsi(`${autor}.skrol`)
     await izaberiJezik('sh')
-    await sacekaj(`document.documentElement.lang === 'sh' && ${autor}?.shadowRoot.querySelector('h1').textContent === 'Bogdan Bogdanović' && ${autor}.shadowRoot.querySelectorAll('#dela li').length > 5`, 'stranica autora na domaćem')
+    await sacekaj(`document.documentElement.lang === 'sh' && ${autor}?.shadowRoot.querySelector('h1').textContent === 'Bogdan Bogdanović' && ${autor}.shadowRoot.querySelectorAll('#spomenici li').length > 5`, 'stranica autora na domaćem')
     assert.ok(skrol > 0 && Math.abs(await izvrsi(`${autor}.skrol`) - skrol) < 60)
   } finally {
     await izvrsi("localStorage.removeItem('spomenici-jezik'); localStorage.removeItem('spomenici-ruta')")
@@ -2344,14 +2341,14 @@ test('ruski fajlovi stižu samo uz ruski, a nazivi bez lokacije i natpisi tek ka
   })
 })
 
-test('ruska kartica ima opis samo kad je preveden, a posveta iz domaćeg opisa ostaje', async () => {
+test('ruska kartica ima opis samo kad je preveden, a posvetu uvek', async () => {
   const baza = ucitajBazu()
   const {opisi} = JSON.parse(readFileSync(new URL('../../data/prevodi-ru-detalji.json', import.meta.url), 'utf8'))
   const nadji = uslov => baza.find(s => !s.priblizno && uslov(s)).id
   const kartica = "document.querySelector('detalji-spomenika').shadowRoot"
   await naJeziku('ru', async () => {
     for (const [id, ocekivano] of [
-      ['kosmaj', {opis: true, posveta: false}],
+      ['kosmaj', {opis: true, posveta: true}],
       [nadji(s => Array.isArray(s.posveta) && s.posveta.length === 1 && s.opis?.sh.includes(`](${s.posveta[0]})`) && !opisi[s.id]), {opis: false, posveta: true}],
     ]) {
       await otvori('#' + id)
@@ -2935,7 +2932,7 @@ test('fotografija sa sajta se čuva za rad bez signala', async () => {
 
 test('profil autora učitava uvod sa Wikipedije tek kad se otvori stranica', async () => {
   const {send, slusaj} = pregledac
-  const profil = "document.querySelector('stranica-autora')?.shadowRoot"
+  const profil = "document.querySelector('stranica-entiteta')?.shadowRoot"
   const zahtevi = []
   let presretni = true
   const uvod = 'Probni uvod o autoru, kao <tekst>.'
@@ -2953,7 +2950,7 @@ test('profil autora učitava uvod sa Wikipedije tek kad se otvori stranica', asy
   await send('Fetch.enable', {patterns: [{urlPattern: 'https://hr.wikipedia.org/w/api.php*'}]})
   try {
     await otvori('#mimice')
-    const link = "document.querySelector('detalji-spomenika')?.shadowRoot.querySelector('[data-autor]')"
+    const link = "document.querySelector('detalji-spomenika')?.shadowRoot.querySelector('[data-entitet=autor]')"
     await sacekaj(`${link}?.textContent.trim() === 'Joko Knežević'`, 'link do autora mozaika')
     assert.deepEqual(zahtevi, [])
     await klikni(link)
@@ -2973,7 +2970,7 @@ test('profil autora učitava uvod sa Wikipedije tek kad se otvori stranica', asy
 
 test('profil autora postepeno rezerviše prostor za Wiki sliku uz uvod', {timeout: 18000}, async () => {
   const {send, slusaj} = pregledac
-  const profil = "document.querySelector('stranica-autora')?.shadowRoot"
+  const profil = "document.querySelector('stranica-entiteta')?.shadowRoot"
   const slika = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Probni_portret.svg'
   const izvor = 'https://commons.wikimedia.org/wiki/File:Probni_portret.svg'
   const zahtevi = []
@@ -3035,9 +3032,9 @@ test('profil autora postepeno rezerviše prostor za Wiki sliku uz uvod', {timeou
     const raspored = () => izvrsi(`(() => {
       const okvir = ${profil}.querySelector('.wiki-slika').getBoundingClientRect()
       const tekst = ${profil}.querySelector('.uvod span').getBoundingClientRect()
-      return [okvir.width, okvir.height, tekst.x, tekst.y, ${profil}.querySelector('#dela').getBoundingClientRect().top]
+      return [okvir.width, okvir.height, tekst.x, tekst.y, ${profil}.querySelector('#spomenici').getBoundingClientRect().top]
     })()`)
-    await sacekaj(`${profil}?.querySelector('.wiki-slika').checkVisibility() && ${profil}.querySelector('#dela li')`, 'rezervisan prostor uz uvod')
+    await sacekaj(`${profil}?.querySelector('.wiki-slika').checkVisibility() && ${profil}.querySelector('#spomenici li')`, 'rezervisan prostor uz uvod')
     const pre = await raspored()
     assert.ok(pre[0] > 0 && Math.abs(pre[1] - pre[0] * 1.5) < 0.1)
     assert.equal(await izvrsi(`${profil}.querySelector('.wiki-slika img').hidden`), true)
@@ -3072,10 +3069,10 @@ test('stranica autora prikazuje sva dela i bez spoljne veze', async () => {
   await send('Fetch.enable', {patterns: [{urlPattern: '*data/autori.json'}]})
   try {
     await send('Page.navigate', {url: server.adresa + '?autor=Stevan+Bodnarov'})
-    const root = "document.querySelector('stranica-autora').shadowRoot"
-    await sacekaj(`${root}.querySelectorAll('#dela li').length`, 'katalog bez spoljne veze')
+    const root = "document.querySelector('stranica-entiteta').shadowRoot"
+    await sacekaj(`${root}.querySelectorAll('#spomenici li').length`, 'katalog bez spoljne veze')
     assert.deepEqual(await izvrsi(`(() => {
-      const redovi = [...${root}.querySelectorAll('#dela .delo')]
+      const redovi = [...${root}.querySelectorAll('#spomenici .spomenik')]
       const leveIvice = new Set(redovi.map(red => red.querySelector('.opis').getBoundingClientRect().left))
       return [redovi.some(red => red.querySelector('img')), redovi.some(red => !red.querySelector('img')), leveIvice.size]
     })()`), [true, true, 1])
@@ -3106,10 +3103,10 @@ test('stranica autora prikazuje sva dela izvan konteksta ture', async () => {
   try {
     await pregledac.send('Emulation.setDeviceMetricsOverride', {width: 320, height: 720, deviceScaleFactor: 2, mobile: true})
     await pregledac.send('Page.navigate', {url: linkovi[0].href + '#tura=proba-autora'})
-    const root = "document.querySelector('stranica-autora').shadowRoot"
-    await sacekaj(`${root}.querySelectorAll('#dela li').length`, 'katalog autora')
+    const root = "document.querySelector('stranica-entiteta').shadowRoot"
+    await sacekaj(`${root}.querySelectorAll('#spomenici li').length`, 'katalog autora')
     assert.equal(await izvrsi(`${root}.querySelector('h1').textContent`), autor)
-    const radovi = await izvrsi(`[...${root}.querySelectorAll('#dela li')].map(li => [li.dataset.id, Boolean(li.querySelector('a'))])`)
+    const radovi = await izvrsi(`[...${root}.querySelectorAll('#spomenici li')].map(li => [li.dataset.id, Boolean(li.querySelector('a'))])`)
     assert.deepEqual(radovi.filter(([, naMapi]) => naMapi).map(([id]) => id).sort(), locirani.sort())
     assert.deepEqual(radovi.filter(([, naMapi]) => !naMapi).map(([id]) => id).sort(), bezLokacije.sort())
     assert.match(await izvrsi(`${root}.querySelector('[data-id="${bezLokacije[0]}"]').textContent`), /Bez lokacije/)
@@ -3135,15 +3132,15 @@ test('stranica autora prikazuje sva dela izvan konteksta ture', async () => {
 test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća istu mapu', async () => {
   const pocetno = 'mostar-partizansko-groblje'
   const detalji = "document.querySelector('detalji-spomenika')"
-  const stranica = "document.querySelector('stranica-autora')"
-  const spisak = `${stranica}?.shadowRoot.querySelector('#dela')`
+  const stranica = "document.querySelector('stranica-entiteta')"
+  const spisak = `${stranica}?.shadowRoot.querySelector('#spomenici')`
   const nazad = () => izvrsi('history.back()')
   const prikaz = () => izvrsi(`import('./src/klase/mapa.js').then(({mapa}) => ({
     zum: mapa.getZoom(), lat: mapa.getCenter().lat, lng: mapa.getCenter().lng,
     otvoren: ${detalji}.panel.hidden ? null : ${detalji}.marker.spomen.id,
     upit: document.querySelector('polje-pretraga').polje.value,
     nadjeno: document.querySelector('polje-pretraga').filtrirano.length,
-    adresa: location.href, naslov: document.title, autor: document.body.classList.contains('prikaz-autora')}))`)
+    adresa: location.href, naslov: document.title, autor: document.body.classList.contains('prikaz-entiteta')}))`)
   const istiPrikaz = (sad, pre, opis) => {
     const {lat, lng, ...ostalo} = sad
     const {lat: lat0, lng: lng0, ...ostaloPre} = pre
@@ -3152,7 +3149,7 @@ test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća 
   }
 
   await otvori('#' + pocetno)
-  const linkAutora = `${detalji}.shadowRoot.querySelector('[data-autor]')`
+  const linkAutora = `${detalji}.shadowRoot.querySelector('[data-entitet=autor]')`
   await sacekaj(`!!${linkAutora}`, 'link autora')
   assert.equal(await izvrsi(`getComputedStyle(${linkAutora}).textDecorationLine`), 'underline')
   await izvrsi(`(() => {
@@ -3165,7 +3162,7 @@ test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća 
   const naMapi = await prikaz()
   assert.equal(naMapi.otvoren, pocetno)
 
-  await klikni(`${detalji}.shadowRoot.querySelector('[data-autor]')`)
+  await klikni(`${detalji}.shadowRoot.querySelector('[data-entitet=autor]')`)
   await sacekaj(`${spisak}.querySelectorAll('li').length > 5`, 'dela autora')
   assert.match(await izvrsi('document.title'), /^Bogdan Bogdanović/)
   assert.equal(await izvrsi(`${detalji}.panel.checkVisibility({visibilityProperty: true})`), false)
@@ -3173,7 +3170,7 @@ test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća 
   assert.ok(skrol > 0)
 
   // delo van trenutne pretrage mora da ima svoj marker na mapi
-  const delo = await izvrsi(`[...${spisak}.querySelectorAll('a.delo')].map(a => a.closest('li').dataset.id).find(id => id === 'jasenovac' || !id.includes('mostar'))`)
+  const delo = await izvrsi(`[...${spisak}.querySelectorAll('a.spomenik')].map(a => a.closest('li').dataset.id).find(id => id === 'jasenovac' || !id.includes('mostar'))`)
   await klikni(`${spisak}.querySelector('[data-id="${delo}"] a')`)
   await sacekaj(`!${detalji}.panel.hidden && ${detalji}.marker?.spomen.id === '${delo}'`, 'otvoreno delo')
   assert.deepEqual(await izvrsi('[location.search, location.hash]'), ['', '#' + delo])
@@ -3184,14 +3181,14 @@ test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća 
   assert.equal(await izvrsi(`${stranica}.skrol`), skrol)
 
   await nazad()
-  await sacekaj("!document.querySelector('stranica-autora')", 'ponovo mapa')
+  await sacekaj("!document.querySelector('stranica-entiteta')", 'ponovo mapa')
   await sleep(500)
   istiPrikaz(await prikaz(), naMapi, 'nazad')
 
-  await klikni(`${detalji}.shadowRoot.querySelector('[data-autor]')`)
+  await klikni(`${detalji}.shadowRoot.querySelector('[data-entitet=autor]')`)
   await sacekaj(`${spisak}?.querySelectorAll('li').length > 5`, 'treći put autor')
-  await klikni("document.querySelector('stranica-autora').shadowRoot.querySelector('.povratak')")
-  await sacekaj("!document.querySelector('stranica-autora')", 'povratak linkom')
+  await klikni("document.querySelector('stranica-entiteta').shadowRoot.querySelector('.povratak')")
+  await sacekaj("!document.querySelector('stranica-entiteta')", 'povratak linkom')
   await sleep(500)
   istiPrikaz(await prikaz(), naMapi, 'link Mapa spomenika')
   assert.equal(await izvrsi('window.bezUcitavanja'), true, 'stranica se nije ponovo učitala')
@@ -3200,10 +3197,10 @@ test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća 
 test('sa direktno otvorene stranice autora mapa se prikazuje bez ponovnog učitavanja', async () => {
   await pregledac.send('Page.navigate', {url: 'about:blank'})
   await pregledac.send('Page.navigate', {url: server.adresa + '?autor=Bogdan+Bogdanovi%C4%87'})
-  await sacekaj("document.querySelector('stranica-autora').shadowRoot.querySelectorAll('#dela li').length", 'dela autora')
+  await sacekaj("document.querySelector('stranica-entiteta').shadowRoot.querySelectorAll('#spomenici li').length", 'dela autora')
   await izvrsi('window.bezUcitavanja = true')
-  await izvrsi("document.querySelector('stranica-autora').shadowRoot.querySelector('.povratak').click()")
-  await sacekaj("!document.querySelector('stranica-autora') && document.querySelector('polje-pretraga').checkVisibility({visibilityProperty: true})", 'mapa')
+  await izvrsi("document.querySelector('stranica-entiteta').shadowRoot.querySelector('.povratak').click()")
+  await sacekaj("!document.querySelector('stranica-entiteta') && document.querySelector('polje-pretraga').checkVisibility({visibilityProperty: true})", 'mapa')
   assert.deepEqual(await izvrsi("import('./src/klase/mapa.js').then(({mapa}) => [mapa.getZoom(), mapa.getMinZoom(), location.search, window.bezUcitavanja])"), [7, 6, '', true])
   await sacekaj("document.querySelectorAll('.leaflet-marker-pane img').length > 5", 'spomenici na mapi')
 })
@@ -3214,6 +3211,57 @@ test('stara adresa dela na stranici autora vodi na standardne detalje spomenika'
   await pregledac.send('Page.navigate', {url: `${server.adresa}?${upit}#${id}`})
   await sacekaj(`document.querySelector('detalji-spomenika')?.marker?.spomen.id === '${id}'`, 'otvoren spomenik iz stare adrese autora')
   assert.equal(await izvrsi('location.href'), `${server.adresa}?jezik=en#${id}`)
+})
+
+test('stranica posvete ima latinični uvod i sve spomenike, a nazad vraća isti spomenik', async () => {
+  const {send, slusaj} = pregledac
+  const posvete = JSON.parse(readFileSync('data/posvete.json', 'utf8'))
+  const bezLokacije = JSON.parse(readFileSync('data/van-mape/bez_lokacije.json', 'utf8'))
+  const posvecen = q => s => Array.isArray(s.posveta) && s.posveta.includes(q)
+  const baza = ucitajBazu()
+  const q = Object.keys(posvete).find(q => posvete[q].wiki?.includes('sr.wikipedia.org') && baza.filter(posvecen(q)).length > 2 && bezLokacije.some(posvecen(q)))
+  const ocekivani = [...baza, ...bezLokacije].filter(posvecen(q)).map(s => s.id).sort()
+  const {id} = baza.find(posvecen(q))
+  const detalji = "document.querySelector('detalji-spomenika')"
+  const stranica = "document.querySelector('stranica-entiteta')"
+  const spisak = `[...${stranica}.shadowRoot.querySelectorAll('#spomenici li')].map(li => li.dataset.id).sort()`
+  const varijante = []
+  let presretni = true
+  slusaj(({method, params}) => {
+    if (!presretni || method !== 'Fetch.requestPaused') return
+    varijante.push(new URL(params.request.url).searchParams.get('variant'))
+    send('Fetch.fulfillRequest', {
+      requestId: params.requestId, responseCode: 200,
+      responseHeaders: [{name: 'Content-Type', value: 'application/json'}, {name: 'Access-Control-Allow-Origin', value: '*'}],
+      body: Buffer.from(JSON.stringify({query: {pages: [{extract: 'Probni uvod.'}]}})).toString('base64'),
+    }).catch(() => {})
+  })
+  await send('Fetch.enable', {patterns: [{urlPattern: 'https://sr.wikipedia.org/w/api.php*'}]})
+  try {
+    await otvori('?jezik=sh#' + encodeURIComponent(id))
+    const link = `${detalji}.shadowRoot.querySelector('[data-entitet=posveta]')`
+    await sacekaj(`Boolean(${link})`, 'link posvete')
+    await klikni(link)
+    await sacekaj(`${spisak}.length`, 'spisak posvete')
+    assert.deepEqual(await izvrsi(spisak), ocekivani)
+    assert.equal(await izvrsi(`${stranica}.shadowRoot.querySelector('h1').textContent`), posvete[q].naziv.sh)
+    assert.equal(await sacekaj(`${stranica}.shadowRoot.querySelector('.uvod span').textContent`, 'uvod'), 'Probni uvod.')
+    assert.deepEqual([varijante, await izvrsi(`${stranica}.shadowRoot.querySelector('.uvod span').lang`)], [['sr-el'], 'sr-Latn'])
+    await izvrsi('history.back()')
+    await sacekaj(`!${stranica} && !${detalji}.panel.hidden && ${detalji}.marker.spomen.id === ${JSON.stringify(id)}`, 'isti spomenik posle povratka')
+
+    await send('Page.navigate', {url: 'about:blank'})
+    await send('Page.navigate', {url: `${server.adresa}?jezik=sh&posveta=${q}`})
+    await sacekaj(`${spisak}.length`, 'direktno otvorena posveta')
+    assert.deepEqual(await izvrsi(spisak), ocekivani)
+    assert.deepEqual(await izvrsi(`[${stranica}.shadowRoot.querySelector('h1').textContent, document.title.split(' · ')[0]]`), [posvete[q].naziv.sh, posvete[q].naziv.sh])
+
+    await send('Page.navigate', {url: `${server.adresa}?jezik=sh&posveta=Q0`})
+    assert.equal(await sacekaj(`${stranica}.shadowRoot.querySelector('.poruka').checkVisibility() && ${stranica}.shadowRoot.querySelector('.poruka').textContent`, 'nepoznata posveta'), 'Nema evidentiranih spomenika.')
+  } finally {
+    presretni = false
+    await send('Fetch.disable')
+  }
 })
 
 test('zadrzane plocice podloge ne blokiraju pretragu i ture', async () => {
@@ -3365,16 +3413,17 @@ test('dodirne mete imaju najmanje 44 px i engleski prevod kontrola', async () =>
   }finally{await izvrsi(`localStorage.setItem('spomenici-jezik','sh')`)}
 })
 
-test('ime autora vodi na lokalnu stranicu, a neproveren link posvete prikazuje se kao tekst', async () => {
+test('autor i poznata posveta vode na lokalnu stranicu, a nepoznata posveta se ne prikazuje', async () => {
   await otvori('#mostar-partizansko-groblje')
   const rezultat = await izvrsi(`(()=>{
     const d=document.querySelector('detalji-spomenika')
     const red = document.createElement('div')
     red.innerHTML = d.praviAutore({autor:'Autor <a>'})
-    d.posvete.QPROBA = {naziv:{sh:'Posveta'},wiki:'data:text/html,test'}
-    return [red.querySelector('a').getAttribute('href'), red.querySelector('a').textContent, d.praviPosvetu({posveta:['QPROBA']})]
+    d.posvete.QPROBA = {naziv:{sh:'Posveta <b>'},wiki:'data:text/html,test'}
+    red.innerHTML += d.praviPosvetu({posveta:['QPROBA', 'QNEPOZNATA']})
+    return [...red.querySelectorAll('a')].map(a => [a.getAttribute('href'), a.textContent, a.target])
   })()`)
-  assert.deepEqual(rezultat, ['?autor=Autor+%3Ca%3E', 'Autor <a>', 'Posvećeno: Posveta'])
+  assert.deepEqual(rezultat, [['?autor=Autor+%3Ca%3E', 'Autor <a>', ''], ['?posveta=QPROBA', 'Posveta <b>', '']])
 })
 
 test('U blizini naznacava da prikazuje samo filtrirane rezultate', async () => {

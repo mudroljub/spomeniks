@@ -1,7 +1,7 @@
 // @ts-check
 import {mapa} from '../klase/mapa.js'
 import {stilZaglavlja, stilPanela, stilPoredjenja, potpisSlike, prekidacSlika, upravljajPanelom} from '../utils/ui.js'
-import {adresaAutora, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, imeAutora, nazivSpomenika, prikazMesta, slikeSpomenika, bezbedanLink, obicanKlik, malaSlika} from '../utils/helpers.js'
+import {adresaEntiteta, mestoUrl, escapeHtml, naziviStanja, upozoriNaStanje, autoriSpomenika, imeAutora, nazivPosvete, nazivSpomenika, prikazMesta, slikeSpomenika, obicanKlik, malaSlika} from '../utils/helpers.js'
 import {dajOznaku, postaviOznaku, promene} from '../utils/oznake.js'
 import {uRuti, dodajURutu, ukloniIzRute, promeneRute, upisiTuruUAdresu} from '../utils/ruta.js'
 import {jezik, t, nazivDrzave} from '../utils/jezik.js'
@@ -609,6 +609,7 @@ export default class Detalji extends HTMLElement {
     this.panel.hidden = true
 
     this.otvorenU = 0
+    /** @type {Record<string, import('../../data/tipovi').Posveta>} */
     this.posvete = {}
     /** @type {Map<string, any>} */
     this.stavke = new Map()
@@ -634,10 +635,11 @@ export default class Detalji extends HTMLElement {
       if (/** @type {HTMLElement} */ (e.target).closest('.opis button')) this.otvoriOpis(!this.opisOtvoren())
     })
     this.panel.addEventListener('click', e => {
-      const autor = /** @type {HTMLElement} */ (e.target).closest('[data-autor]')
-      if (!autor || !obicanKlik(e)) return
+      const link = /** @type {HTMLElement} */ (e.target).closest('[data-entitet]')
+      if (!link || !obicanKlik(e)) return
       e.preventDefault()
-      mapa.fire('otvoriAutora', {ime: autor.dataset.autor})
+      const {entitet: vrsta, kljuc} = link.dataset
+      mapa.fire('otvoriEntitet', {entitet: {vrsta, kljuc}})
     })
     this.panel.addEventListener('click', e => {
       const spomenik = /** @type {HTMLElement} */ (e.target).closest('[data-spomenik]')
@@ -840,11 +842,15 @@ export default class Detalji extends HTMLElement {
     }))
   }
 
+  /** @param {import('../utils/helpers').Entitet} entitet @param {string} tekst */
+  linkEntiteta({vrsta, kljuc}, tekst) {
+    return `<a href="${escapeHtml(adresaEntiteta({vrsta, kljuc}))}" data-entitet="${vrsta}" data-kljuc="${escapeHtml(kljuc)}">${tekst}</a>`
+  }
+
   praviAutore(spomen) {
     const autori = autoriSpomenika(spomen)
     if (!autori.length) return ''
-    const imena = autori.map(ime =>
-      `<a href="${escapeHtml(adresaAutora(ime))}" data-autor="${escapeHtml(ime)}">${escapeHtml(imeAutora(ime))}</a>`).join(' & ')
+    const imena = autori.map(ime => this.linkEntiteta({vrsta: 'autor', kljuc: ime}, escapeHtml(imeAutora(ime)))).join(' & ')
     return `${osoba}${t(autori.length > 1 ? 'autori' : 'grupaAutor')}: ${imena}`
   }
 
@@ -929,30 +935,17 @@ export default class Detalji extends HTMLElement {
     this.otvoriOpis(opisOtvoren)
   }
 
-  adresaPosvete(q) {
-    const p = this.posvete[q]
-    return p && bezbedanLink(jezik !== 'sh' && p.wikiEn || p.wiki)
-  }
-
-  nazivPosvete(q) {
-    const {naziv} = this.posvete[q]
-    return escapeHtml(prevod('posvete', q) || jezik === 'en' && naziv.en || naziv.sh)
-  }
-
   linkPosvete(q, tekst) {
-    const link = this.adresaPosvete(q)
-    return link ? `<a href="${escapeHtml(link)}" target="_blank">${tekst}</a>` : tekst
+    return this.posvete[q] ? this.linkEntiteta({vrsta: 'posveta', kljuc: q}, tekst) : tekst
   }
 
-  /** Uz opis nema reda „Posvećeno“: prva rečenica opisa kaže kome je spomenik posvećen, sa zvanjem i linkom.
-   * @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta' | 'opis'>} spomen */
+  /** @param {Pick<import('../../data/tipovi').Spomenik, 'id' | 'posveta'>} spomen */
   praviPosvetu(spomen) {
-    if (this.opisSpomenika(spomen)) return ''
     const posveta = prevod('spomenici', spomen.id)?.posveta || spomen.posveta || []
     if (typeof posveta === 'string') return posveta.trim() ? `${t('posveta')}: ${escapeHtml(posveta.trim())}` : ''
     const poznate = posveta.filter(q => this.posvete[q])
     const sviHeroji = poznate.length > 1 && poznate.every(q => this.posvete[q].heroj)
-    const linkovi = poznate.map(q => (this.posvete[q].heroj && !sviHeroji ? `${t('narodniHeroj')} ` : '') + this.linkPosvete(q, this.nazivPosvete(q))).join(', ')
+    const linkovi = poznate.map(q => (this.posvete[q].heroj && !sviHeroji ? `${t('narodniHeroj')} ` : '') + this.linkPosvete(q, escapeHtml(nazivPosvete(q, this.posvete[q])))).join(', ')
     return linkovi ? `${t('posveta')}: ${sviHeroji ? `${t('narodniHeroji')} ` : ''}${linkovi}` : ''
   }
 

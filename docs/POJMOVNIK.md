@@ -40,7 +40,7 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **uopštena posveta** | ustanak, NOB, revolucija ili pali borci. Ne donosi bod, za razliku od posvete događaju koji ima [svoje vreme i mesto](BODOVANJE.md#posveta). |
 | **imenjak** | druga osoba ili jedinica istog imena. Osobu razlikuju godine, mesto, ratno ime ili uloga, a jedinicu kraj u kome je delovala, [pa se članak ne povezuje samo po imenu](../.claude/skills/spomenici-zetva/references/autori-i-posvete.md#ličnosti-bez-članka). |
 | **autor** | osoba koja je oblikovala spomenik. „(?)“ iza imena znači da nije potpuno siguran. Uz fotografiju se navodi **fotograf**. |
-| **Više** | link uz naslov vodi na članak o spomeniku, a link na kraju opisa vodi na članak o glavnoj posveti |
+| **Više** | link uz naslov koji vodi na članak o spomeniku |
 
 ## Fotografije
 
@@ -66,6 +66,7 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | Izraz | Značenje |
 | --- | --- |
 | **prozor** (info prozor, kartica) | detalji koji se otvore kada se izabere spomenik |
+| **stranica autora, stranica posvete** | spisak svih spomenika jednog autora, odnosno svih posvećenih istoj osobi, jedinici ili događaju, sa uvodom i slobodnom slikom sa Vikipedije i istim spomenicima na mapi. Otvara je ime u prozoru. |
 | **traka** (slajder) | niz malih slika spomenika na dnu ekrana |
 | **ikonica** (marker) | znak spomenika na mapi. Kad nema mesta za sve, manje važne čekaju veći zum, a na najvećem se vide sve, [razmaknute](BODOVANJE.md#raspored-ikonica). |
 | **legenda** | objašnjenje ikonica, vrsta i oznaka na mapi |

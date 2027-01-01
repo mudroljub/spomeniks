@@ -102,7 +102,7 @@ class Jezik extends HTMLElement {
       if (!izabran) return
       zatvori()
       if (izabran === jezik) return
-      const {skrol} = /** @type {any} */ (document.querySelector('stranica-autora')) ?? {}
+      const {skrol} = /** @type {any} */ (document.querySelector('stranica-entiteta')) ?? {}
       promeniJezik(izabran, {promenaJezika: true, pogled: {centar: mapa.getCenter(), zum: mapa.getZoom()}, skrol})
     })
     document.addEventListener('pointerdown', e => {
