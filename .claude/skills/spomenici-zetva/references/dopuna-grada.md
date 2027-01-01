@@ -1,6 +1,6 @@
 # Dopuna spomenika jednog grada
 
-Postupak za nalog „dopuni spomenike u gradu X“: slike, lokacije, godine, autori, natpisi, stanje, duplikati i novi zapisi u jednom prolazu. Pravila izvora, slika i spajanja su u [glavnom skilu](../SKILL.md) i [lociranju](lociranje-i-stanje.md); ovde je samo redosled i ono što se u gradu lako previdi.
+Postupak za nalog „dopuni spomenike u gradu X“: slike, lokacije, godine, autori, natpisi, stanje, duplikati i novi zapisi u jednom prolazu. Opšta pravila su u [glavnom skilu](../SKILL.md), [lociranju](lociranje.md) i [duplikatima i stanju](duplikati-i-stanje.md); ovde je samo redosled i ono što se u gradu lako previdi.
 
 ## 1. Popis pre istraživanja
 
@@ -30,8 +30,7 @@ Memorijal bez imena u OSM-u je kandidat; postaje potvrda tek kad se slaže sa op
 
 - Tačno: ispred poznate škole ili kućnog broja, mali trg ili park, raskrsnica iz opisa.
 - `priblizno`: grobnica u groblju čiji položaj nije poznat (sredina groblja), broj koji nije u OSM-u, krug fabrike.
-- Spomenik u kasarni ostaje na mapi: postoji i neko može da dođe do njega; ograničen pristup nije razlog za arhivu (korisnik, 2026-12-26).
-- Zatvoren muzej ide na mapu sa `zatvoren` samo ako će se ponovo otvoriti ili na mestu ima šta da se vidi (ploča, bista, mozaik, čuvena kuća); trajno zatvoren bez toga ide u arhivu, jer ga putnik ne može obići (korisnik, 2026-12-26). Ako zgrada možda više ne stoji, zapis ostaje bez lokacije, sa kućnom tačkom u evidenciji odluka.
+- Spomenik u kasarni, zatvoren muzej i zgrada koja možda više ne stoji imaju [svoje pravilo](duplikati-i-stanje.md#gde-zapis-ide).
 
 ## 5. Slike
 
@@ -41,7 +40,7 @@ Prvo slobodne: kategorija grada na Commons-u, zatim oznake `wikimedia_commons` i
 
 - Sve izmene drži u jednoj skripti: izmene na mapi, prelazak na mapu, novi, spojeni, uklonjeni u arhivu.
 - Probni prolaz ništa ne upisuje: proverava da ID-jevi postoje, da novi ne postoje, da se zbir sva tri spiska slaže, i čuva snimak zapisa. Pravi upis staje ako se zapis razlikuje od snimka.
-- Redosled čuvanja je arhiva, mapa, bez lokacije, da izvori prebačenih zapisa ne budu obrisani.
+- Redosled čuvanja je arhiva, mapa, bez lokacije, jer [odredište ide pre polazišta](../SKILL.md#upis).
 - U probi za svaki pomeren ili nov zapis ispiši susede do 600 m iz sva tri spiska i razreši ih pre upisa.
 
 ## 7. Provera

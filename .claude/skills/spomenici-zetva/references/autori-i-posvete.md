@@ -1,6 +1,6 @@
 # Dopuna: autori, godine, opisi i posvete
 
-Postupci dopune postojećih zapisa. Otvorena pitanja za mesto ili autora ispisuje `python -I alati/red.py slucajevi --trazi <mesto ili reč>`, izuzetke isto sa `upozorenja`, a ranije prolaze `python -I alati/red.py izvori --trazi "prolazi dopune"`. Format zapisa i osnovna pravila posveta ostaju u glavnom skilu i standardu.
+Postupci dopune postojećih zapisa. Otvorena pitanja za mesto ili autora ispisuje `python -I alati/red.py slucajevi --trazi <mesto ili reč>`, izuzetke isto sa `upozorenja`, a ranije prolaze `python -I alati/red.py izvori --trazi "prolazi dopune"`. Format polja je u [standardu](standard.md#posveta-autor-i-godina).
 
 ## Red za dopunu
 
@@ -20,18 +20,14 @@ Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--b
 
 ## Autori
 
-- **Prioritet su puna imena i prezimena** (korisnik, 2026-10-19): prvo razrešavati već upisane inicijale i nepotpune potpise. Potvrditi osobu, zanimanje i period rada; isti inicijal i prezime nisu dovoljni ako postoji više kandidata. Sačuvati prethodni oblik i dokaz u `data/provere/`, a preostale slučajeve proveravati po važnosti spomenika.
-
-- **Odluke o identitetu autora** (korisnik): „S. Cvetković“ je Stojan Cvetković, vajar iz Belanovca (2026-10-20). Takav inicijal se upisuje punim imenom bez dodatne potvrde.
-
-- Članak o autoru traži na sh, hr, sr (ćirilicom), sl, mk i en Wikipediji, zbirno po 50 naslova (`titles=`, pa `pageprops` za Q-id). Prihvati ga samo ako je na Wikidati P31 = Q5 i P106 umetnik, vajar ili arhitekta. Ranija skripta za ovo (`autori_wiki.py`) nije sačuvana, pa se postupak piše iznova.
-
+- **Prioritet su puna imena i prezimena** (korisnik, 2026-10-19): inicijal („M. Ribnikar“) ili samo prezime je nepotpun podatak. Prvo razrešavati već upisane inicijale, preko istog autora u bazi, članka ili registra. Potvrditi osobu, zanimanje i period rada; isti inicijal i prezime nisu dovoljni ako postoji više kandidata. Sačuvati prethodni oblik i dokaz u `data/provere/`, a preostale slučajeve proveravati po važnosti spomenika.
+- **Odluka o identitetu autora** (korisnik, 2026-10-20): „S. Cvetković“ je Stojan Cvetković, vajar iz Belanovca, i upisuje se punim imenom bez dodatne potvrde.
+- Članak o autoru traži na sh, hr, sr (ćirilicom), sl, mk i en Wikipediji, zbirno po 50 naslova (`titles=`, pa `pageprops` za Q-id). Prihvati ga samo ako je na Wikidati P31 = Q5 i P106 umetnik, vajar ili arhitekta.
 - **Sajt zaostavštine ili katalog izložbe vajara** daje spisak dela na javnim mestima sa godinama. Jednim prolazom uporedi ceo spisak sa svim našim zapisima tog autora i svim zapisima u tim mestima (mapa, spisak bez lokacije i arhiva): spomenik bez autora u istom mestu često je baš to delo, što potvrđuje natpis ili oblik na fotografiji. Katalog je dokaz za autora i godinu; kad se godina razlikuje od našeg izvora, stara ostaje, a razlika ide u `dilema`. Primer: [Atelje Soldatović](https://jovan.soldatovic.org/u-slobodnom-prostoru/). WordPress sajt čitaj ceo odjednom preko `/wp-json/wp/v2/pages?per_page=100` i `posts`.
 - Dela autora na Wikidati traži preko P170/P84 sa koordinatama, a spiskove dela iz članaka preuzimaj zbirno po jeziku. Poznato ime autora u opisu ne dokazuje autorstvo svakog dela u parku.
 - Slovenački padežni oblik u opisu sa rečima „delo“, „avtor“, „kipar“ ili „arhitekt“ koristi kao kandidata; potvrdi osobu i konkretno delo pre upisa.
 - Park ima autora samo kada su sva dela u njemu jednog autora. Razlikuj autora celine i autora pojedinačnog spomenika; pojedinačna dela odvajaj tek kada su identitet i lokacija potvrđeni.
-- Geopedia koordinate `_x…_y…` iz slovenačkih članaka su D48/GK, ne WGS84. Koristi postojeći konverter ako je sačuvan i proveri rezultat na poznatoj tački; ne prepisuj te brojeve kao geografsku širinu i dužinu.
-  - Raniji `gk.py` koristio je Helmert TOWGS84 `409.545,72.164,486.872,3.085957,5.469110,-11.020289,17.919665`; provera na Poljčama odstupala je 21 m. To je trag za ponovno nalaženje postupka, ne potvrda tačnosti svake prevedene tačke.
+- Geopedia koordinate `_x…_y…` iz slovenačkih članaka su D48/GK, ne WGS84. Ne prepisuj te brojeve kao geografsku širinu i dužinu. Pretvaranje ide sa Helmert TOWGS84 `409.545,72.164,486.872,3.085957,5.469110,-11.020289,17.919665`, a rezultat se proverava na poznatoj tački (na Poljčama je odstupao 21 m).
 
 ## Mreža znanja
 
@@ -49,17 +45,25 @@ Red ispisuje `python -I alati/red.py podaci` (izbor: `--polje`, `--drzava`, `--b
 
 ## Posvete
 
-- Postojeće povezane posvete ne zamenjuj tekstom. Naziv jedinice po heroju nije posveta tom heroju.
-- Polje `posveta` je spisak Wikidata stavki sa nazivima i linkovima u `data/posvete.json`, ili kratak običan tekst kada nema odgovarajućeg članka. Prozor prikazuje „Posvećeno: …“ sa linkovima za Q-id spisak, odnosno bez linka za tekst, samo kad spomenik nema opis; uz opis je posveta u [prvoj rečenici](standard.md). Oblik i primeri su u [standardu zapisa](standard.md).
-
+- **Povezana posveta** je spisak Wikidata oznaka. Stavka u `data/posvete.json` ima:
+  - `naziv.sh`, naslov sh članka, i `naziv.en`, engleski naziv sa Wikidate, kad se razlikuje;
+  - `wiki` i `wikiEn`, linkove; događaj bez članka vodi na svoju Commons kategoriju, ako je ima (korisnik, 2027-01-01);
+  - `heroj: true` za narodnog heroja, što prenosi alat iz mreže znanja;
+  - `ratniDogadjaj: true` samo za događaj koji ima svoje vreme i mesto, a ne i za logor ili stratište, jer takva posveta nosi [bod](../../../../docs/BODOVANJE.md#posveta).
+- **Posle nove stavke** pokreni `python -I alati/znanje.py dopuni`, da uđe i u mrežu znanja; bez toga pada integritet. Stavka koju više nijedan spomenik ne koristi briše se iz `posvete.json`, a u mreži ostaje: `python -I alati/znanje.py dopuni Q…`.
+- **Tekstualna posveta** je kratak običan tekst, bez HTML-a, kad odgovarajućeg članka nema; ne ide u `posvete.json`. Kad opisuje ratni događaj, ID spomenika ide i u `data/izvori/dogadjaji-bez-clanka.json`.
+- **Opšte posvete** („palim borcima“, „žrtvama fašizma“, NOB, NOVJ, Drugi svetski rat, bratstvo i jedinstvo) bez konkretnijih podataka se ne upisuju.
+- **Slovenačkom spomeniku** posveta se dodaje uvek kad članak postoji: link vodi na sh Vikipediju, a kad ga tamo nema, na sl (korisnik, 2026-12-30).
+- Postojeće povezane posvete ne zamenjuj tekstom. Naziv jedinice po heroju nije posveta tom heroju, a članak o samom spomeniku nije njegova posveta.
+- Kako se posveta vidi u prozoru i kako ulazi u opis, piše u [standardu](standard.md#kako-se-piše-opis).
 - Kandidate traži preko OSM `subject:wikidata` i Wikidata P547. Uparivanje po OSM ID-ju ili blizini potvrdi nazivom, vrstom i posvetom: susedno obeležje može biti posvećeno drugoj osobi.
-- Svaki narodni heroj ima članak: bista, spomenik, ploča i kuća heroja imaju posvetu sa člankom, prvo sa srpske Vikipedije (korisnik, 2026-12-31). Svi heroji iz njenih kategorija „Народни хероји“ su u `znanje.json`, pa se prvo pita alat, a ne mreža. Zvanje narodnog heroja je najviša počast, pa ga putnik uvek vidi (korisnik, 2026-12-31): bez opisa ga ispisuje prozor, prema oznaci `heroj` koju alat iz mreže prenosi u `posvete.json`, a uz opis stoji u [prvoj rečenici](standard.md). Upisuje se uvek kad ga izvor navodi, i kad ga ploča ne pominje, i ispred imena heroja koji je u opisu samo pomenut. Bista često nosi nadimak ili skraćeno ime („Joca“, „Brana“), a članak puno; potvrđuju ih natpis, godine i mesto, a biografije su u knjizi „Narodni heroji Jugoslavije“ ([A–M](https://znaci.org/00003/977.pdf), [N–Ž](https://znaci.org/00003/978.pdf)). Imenjaka razdvajaju mesto, godine i ratno ime: Nikola Hećimović ubijen 1929. nije heroj Nikola Hećimović Bracija.
+- Svaki narodni heroj ima članak: bista, spomenik, ploča i kuća heroja imaju posvetu sa člankom, prvo sa srpske Vikipedije (korisnik, 2026-12-31). Svi heroji iz njenih kategorija „Народни хероји“ su u `znanje.json`, pa se prvo pita alat, a ne mreža. Zvanje narodnog heroja je najviša počast, pa ga putnik uvek vidi (korisnik, 2026-12-31): bez opisa ga ispisuje prozor, prema oznaci `heroj` koju alat iz mreže prenosi u `posvete.json`, a uz opis stoji u [prvoj rečenici](standard.md#kako-se-piše-opis). Upisuje se uvek kad ga izvor navodi, i kad ga ploča ne pominje, i ispred imena heroja koji je u opisu samo pomenut. Bista često nosi nadimak ili skraćeno ime („Joca“, „Brana“), a članak puno; potvrđuju ih natpis, godine i mesto, a biografije su u knjizi „Narodni heroji Jugoslavije“ ([A–M](https://znaci.org/00003/977.pdf), [N–Ž](https://znaci.org/00003/978.pdf)). Imenjaka razdvajaju mesto, godine i ratno ime: Nikola Hećimović ubijen 1929. nije heroj Nikola Hećimović Bracija.
 - Ličnosti koje nisu heroji traže se zbirno, po [postupku za ličnosti](#ličnosti-bez-članka). Pomažu i jezička stabla kategorija partizana; pripadnost kategoriji i slična osnova prezimena nisu dovoljan dokaz identiteta.
 - Jedinice traži u kategorijama brigada, odreda, divizija i korpusa NOVJ, uz nazive i alijase. Veze P361/P749 same daju nepotpun spisak. Potvrdi vrstu jedinice, redni broj i puno ime: Gorenjski nije crnogorski, Kosovelova nije kosovska brigada, a ista brojka se javlja kod različitih jedinica. Bataljon ili četa dobija posvetu brigade/odreda samo kada je ona navedena u nazivu.
 - Osnivanje jedinice upućuje na tu jedinicu. Kod ustanka potvrdi konkretan događaj i članak; „Poziv na ustanak“ kao naziv skulpture sam ne potvrđuje posvetu određenom ustanku.
-  - U ranijem prolazu korišćeni su članci „Ustanak u Srbiji 1941.“, „Ustanak u Crnoj Gori 1941.“, „Ustanak u NDH“ za Hrvatsku/BiH i makedonski članak o ustanku 1941; za slovenačku „vstaju“ i opšte jugoslovenske godišnjice „Ustanak u okupiranoj Jugoslaviji“. Potvrdi da se konkretan natpis odnosi na taj događaj pre ponavljanja veze.
+  - Članci za ustanak su „Ustanak u Srbiji 1941.“, „Ustanak u Crnoj Gori 1941.“, „Ustanak u NDH“ za Hrvatsku/BiH i makedonski članak o ustanku 1941; za slovenačku „vstaju“ i opšte jugoslovenske godišnjice „Ustanak u okupiranoj Jugoslaviji“. Potvrdi da se konkretan natpis odnosi na taj događaj pre ponavljanja veze.
   - Ploče odborima i aktivistima Osvobodilne fronte poveži sa OF kada to potvrđuje posveta; razlikuj OF, VOS i osnivanje KPH kao zasebne organizacije/događaje.
-- Bez odgovarajućeg članka prenesi konkretne podatke o posveti kao kratak tekst, prema potvrđenom izvoru. Tekst stoji iza „Posvećeno:“, pa je ličnost u nominativu, kao i kad ima link („Laza Stojanović“), a grupa, jedinica i događaj u dativu („borcima …“); nikad genitiv ni „na mjestu smrti …“. Kad se nominativ imena ne zna pouzdano (Savo ili Sava), ostaje dativ (korisnik, 2026-12-31). Ne dodaj samo opšte pojmove poput NOB-a, NOVJ, Drugog svetskog rata ili bratstva i jedinstva; članak o samom spomeniku nije njegova posveta.
+- Bez odgovarajućeg članka prenesi konkretne podatke o posveti kao kratak tekst, prema potvrđenom izvoru. Tekst stoji iza „Posvećeno:“, pa je ličnost u nominativu, kao i kad ima link („Laza Stojanović“), a grupa, jedinica i događaj u dativu („borcima …“); nikad genitiv ni „na mjestu smrti …“. Kad se nominativ imena ne zna pouzdano (Savo ili Sava), ostaje dativ (korisnik, 2026-12-31).
 
 ### Ličnosti bez članka
 

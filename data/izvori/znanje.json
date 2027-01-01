@@ -21611,7 +21611,6 @@
     }
   },
   "Q12758843": {
-    "naziv": "Simica Dragić",
     "vrsta": "čovek",
     "opis": "učesnik Narodnooslobodilačke borbe i narodni heroj Jugoslavije",
     "od": "1910-03-28",
@@ -21619,7 +21618,13 @@
     "heroj": true,
     "clanci": {
       "sr": "Симица Драгић"
-    }
+    },
+    "veze": [
+      [
+        "pominje",
+        "Q155198"
+      ]
+    ]
   },
   "Q12758847": {
     "vrsta": "čovek",
@@ -35380,6 +35385,16 @@
     "veze": [
       [
         "deo",
+        "Q155198"
+      ]
+    ]
+  },
+  "Q134435439": {
+    "vrsta": "događaj",
+    "od": "1942-11-07",
+    "veze": [
+      [
+        "pominje",
         "Q155198"
       ]
     ]

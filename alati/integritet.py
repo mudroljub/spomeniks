@@ -19,9 +19,9 @@ DRZAVE = {'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Serbia', 'Montenegro
 POZNATA = set(REDOSLED)
 # Ranije proverene celine i pojedinacna obelezja na istoj lokaciji.
 POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
-    ('sikole-spomen-dom-i-spomen-muzej-na-stevanskim-liv', 'negotin-bista-save-dragojevica'),  # bista je u muzeju
+    ('sikole-spomen-dom-i-spomen-muzej-na-stevanskim', 'sikole-sava-dragojevic'),  # bista je u muzeju
     ('jursce-spomenik-na-pokopaliscu', 'jursce-grob-neznanega-partizana'),  # isto groblje
-    ('hostages-museum-park', 'begunje-vklenjeni-zapornik'),  # statua stoji u parku ispred ulaza
+    ('begunje-muzej-talcev', 'begunje-vklenjeni-zapornik'),  # statua stoji u parku ispred ulaza
     ('ruca', 'ruca-bista-ivana-mladena'),  # bista stoji ispred spomenika
     ('korcula-napad-skojevaca-na-tvrdjavu', 'korcula-petru-tasovcu-i-matu-duhovicu'),  # dve ploče na istoj tvrđavi
     ('podovi-spomen-kosturnica', 'podovi-spomenik-palim-borcima'),
@@ -44,20 +44,20 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     # Po dve biste u dvorištu iste škole i bista ispred spomen-kuće, odluke.json#dopuna-kragujevac-i-okolina-2026-12-24.
     ('kragujevac-bista-mome-stanojlovica', 'kragujevac-bista-zore-radulovic'),
     ('kragujevac-bista-jovana-popovica', 'kragujevac-bista-josifa-snersona'),
-    ('dulene-spomen-kuca-u-kojoj-je-odrzano-savetovanje', 'dulene-bista-raje-nedeljkovica'),
+    ('dulene-kuca-vojina-i-zivojina-pavlovica', 'dulene-bista-raje-nedeljkovica'),
     # Pojedinačni grob unutar spomen-groblja deli tačku celine, lociranje.json#veci-gradovi-sledecih-deset-2026-12-28.
-    ('novi-sad-cemetery', 'novi-sad-grob-koste-sokice'),
+    ('novi-sad-spomen-groblje-boraca-nor-a', 'novi-sad-grob-koste-sokice'),
     # spomenik i grobovi na istom partizanskom groblju, odluke.json#veci-gradovi-treca-tura-2026-12-28
     ('zagreb-mirogoj-grobnica-boraca-brigata-italia', 'zagreb-mirogoj-grobovi-palih-boraca'),
     # Dva Matkovićeva spomenika u centru i ploča pohranjena u spomen-sobi, lociranje.json#van-gradova-prva-tura-2026-12-28.
-    ('grizane-belgrad', 'grizane-spomenik-palim-borcima'),
+    ('grizane-belgrad-zrtvama-fasizma', 'grizane-spomenik-palim-borcima'),
     ('bolman-spomen-soba-bolmanske-bitke', 'bolman-ploca-stabu-trece-armije'),
     # Biste i centralni spomenik u spomen-parku u Kolodvorskoj, biste na Filozofskom fakultetu i dve biste u dvorištu
     # iste škole dele tačku parka, odnosno ustanove, odluke.json#dopuna-glavni-gradovi-2026-12-24.
     *itertools.combinations((
-        'sarajevo-pofalici-spomenik-zeljeznicarima-koji-su', 'sarajevo-pofalici-bista-vase-miskina-crnog-2',
+        'sarajevo-palim-zeljeznicarima', 'sarajevo-pofalici-bista-vase-miskina-crnog-2',
         'sarajevo-pofalici-bista-jusufa-dzonlica', 'sarajevo-pofalici-bista-spasoja-micica',
-        'sarajevo-pofalici-bista-mustafe-dovadzije', 'sarajevo-pofalici-bista-branka-milutinovica-obrena'), 2),
+        'sarajevo-pofalici-bista-mustafe-dovadzije', 'sarajevo-branko-milutinovic-obren'), 2),
     ('sarajevo-marijin-dvor-bista-ante-babica', 'sarajevo-marijin-dvor-bista-salka-nazecica'),
     # Kosturnica i obelisk na Brezovači su dva spomenika u istom memorijalu (KONS 67/15).
     # lociranje.json#sarajevo-i-okolina-lociranje-2026-12-28
@@ -72,19 +72,19 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('ljubljana-spodnja-siska', 'ljubljana-spomenik-padlim-gojencem-uciteljskega-dom'),
     # Potvrđene celine i njihovi delovi: lociranje.json#vazniji-deset-2026-11-09.
     # zasebna obeležja na istom mestu, odluke.json#slucajevi-tura-4-2026-12-29
-    ('uzice-national-museum', 'uzice-spomenik-radnicima-fabrike-oruzja-mitric'),
+    ('uzice-narodni-muzej', 'uzice-spomenik-radnicima-fabrike-oruzja-mitric'),
     ('uzice-spomenik-poginulima-u-fabrici-oruzja', 'uzice-spomenik-radnicima-fabrike-oruzja-mitric'),
     ('boljanici-spomenik-palim-borcima', 'boljanici-bista-jakuba-kubura'),
     # Preseljena Parovićeva statua nije centralni spomenik groblja; plato bisti
     # je navigaciono sidro šireg kompleksa Slana Banja, ne njegov duplikat.
     ('nevesinje', 'nevesinje-spomenik-blagoju-parovicu'),
-    ('tuzla-tito', 'trnovac-spomen-kompleks-slana-banja'),
-    ('tuzla-tito', 'mosnik-bista-envera-siljka'),  # biste stoje u krugu oko Titove
-    ('trnovac-spomen-kompleks-slana-banja', 'mosnik-bista-envera-siljka'),
+    ('tuzla-tito', 'tuzla-slana-banja'),
+    ('tuzla-tito', 'tuzla-enver-siljak'),  # biste stoje u krugu oko Titove
+    ('tuzla-slana-banja', 'tuzla-enver-siljak'),
     # Pojedinačno imenovane biste u prilepskoj Aleji heroja, zasebna bista uz
     # kosturnicu na Palama i bista u parku Vide Jocić (lociranje, 23.10.2026).
     ('valjevo-park-vide-jocic', 'valjevo-bista-milice-pavlovic-dare'),
-    ('pale-spomen-kosturnica-boraca-s-pala-i-okoline-sa', 'pale-bista-milana-simovica'),
+    ('pale-spomen-kosturnica-boraca-s-pala', 'pale-bista-milana-simovica'),
     ('prilep-bista-na-ile-igeski-cvetan', 'prilep-bista-na-kire-gavriloski-jane'),
     ('prilep-bista-na-ile-igeski-cvetan', 'prilep-bista-na-borka-taleski'),
     ('prilep-bista-na-ile-igeski-cvetan', 'prilep-bista-na-orde-copela'),
@@ -114,29 +114,29 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('veliko-mlacevo-grob-bratov-miklic', 'veliko-mlacevo-grob-jozeta-polajnarja'),
     ('sisak', 'sisak-spomen-park-brezovica'),
     ('dotrscina', 'zagreb-spomen-park-dotrscina'),
-    ('bela-crkva-start-uprising', 'bela-crkva-spomenicki-kompleks'),
+    ('bela-crkva-simbolika-u-kamenu', 'bela-crkva-spomenicki-kompleks'),
     # Kameni buket i Gržetićeve majke i kćeri: različita dela, potvrđena fotografijama i autorskom arhivom.
-    ('topola', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
+    ('topola-kameni-buket', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
     ('topola-glava-darinke-radovic', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
     ('topola-glava-sofije-ristic', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
     ('topola-glava-milana-blagojevica', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
     ('topola-glava-milica-radovanovica', 'topola-skulpturalna-kompozicija-isklesana-u-belom'),
     ('aleksinac', 'aleksinac-spomen-park-nob'),
-    ('sibenik', 'sibenik-spomen-park-subicevac'),
+    ('sibenik-radi-koncaru-i-drugovima', 'sibenik-spomen-park-subicevac'),
     ('banja-luka-spomenik-palim-borcima', 'banja-luka-bista-kasim-hadzic'),
     ('zabalj', 'zabalj-spomen-kompleks-crna-cuprija'),
-    ('october-21st-museum', 'kragujevac-spomenik-covek-bez-iluzija'),
-    ('rudo', 'museum-to-1st-prolet-brigade'),
+    ('kragujevac-spomen-muzej-21-oktobar', 'kragujevac-spomenik-covek-bez-iluzija'),
+    ('rudo-spomenik-prve-proleterske-brigade', 'rudo-muzej-prve-proleterske-brigade'),
     ('koprivnica', 'koprivnica-spomen-podrucje-danica'),
     ('koprivnica', 'koprivnica-izvidnica'),
     ('koprivnica-spomen-podrucje-danica', 'koprivnica-izvidnica'),
-    ('pula-istrian-uprising', 'pula-biste-narodnih-heroja'),
-    ('foca', 'musem-of-old-herzegovina'),
+    ('pula-borcima-nob-i-zrtvama-fasizma', 'pula-biste-narodnih-heroja'),
+    ('foca-focanskoj-omladinskoj-ceti', 'foca-muzej-stare-hercegovine'),
     ('donja-trnova', 'donja-trnova-spomen-groblje'),
     ('gajevci', 'gajevci-2'),
     ('alaginci-spomen-ploca-zrtvama-fasizma-na-senjaku', 'pozega-senjak-spomen-grobnica-logorasa'),
-    ('budva-mitrovic', 'sveti-stefan-bista-nika-andusa'),
-    ('mojkovac-bista-ljubomira-bakoca', 'mojkovac-spomenik-palim-borcima-u-nor-u'),
+    ('sveti-stefan-vukica-mitrovic-sunja', 'sveti-stefan-bista-nika-andusa'),
+    ('mojkovac-bista-ljubomira-bakoca', 'mojkovac-palim-borcima-u-nor-u'),
     ('jajce', 'jajce-lokomotiva-partizanka'),
     # Dolinarova statua i zasebno memorijalizovane rusevine bolnice, proverene fotografije.
     ('prijepolje', 'prijepolje-rusevine-partizanske-bolnice'),
@@ -150,39 +150,39 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('donji-vijacani-bista-novaka-pivasevica', 'donji-vijacani-bista-vida-njezica'),
     ('donji-vijacani-bista-novaka-pivasevica', 'donji-vijacani-bista-zivojina-preradovica'),
     ('donji-vijacani-bista-vida-njezica', 'donji-vijacani-bista-zivojina-preradovica'),
-    ('strojice-bista-rade-marijanca', 'strojice-groblje-sa-16-partizanskih-boraca-i-165-z'),
-    ('strojice-bista-dusana-rakite', 'strojice-groblje-sa-16-partizanskih-boraca-i-165-z'),
+    ('strojice-bista-rade-marijanca', 'strojice-groblje-boraca-i-zrtava'),
+    ('strojice-bista-dusana-rakite', 'strojice-groblje-boraca-i-zrtava'),
     ('strojice-bista-dusana-rakite', 'strojice-bista-rade-marijanca'),
     ('orasje-bista-cedomira-mikica', 'orasje-spomenik-palim-borcima'),
     ('pazin-bista-joakima-rakovca', 'pazin-bista-save-vukelica'),
     ('modrica-spomen-kosturnica-partizanskih-boraca', 'modrica-spomenik-oslobodiocima-modrice-1943-godine'),
     ('lunovo-selo-spomen-cesma', 'lunovo-selo-spomenik-nb'),
-    ('prvic-sepurine-spomenik-minerima', 'prvic-sepurine-spomenik-palim-borcima-i-zrtvama-fa'),
+    ('prvic-sepurine-spomenik-minerima', 'prvic-sepurine-palim-borcima-i-zrtvama'),
     ('prvic-sepurine-spomenik-minerima', 'prvic-sepurine-bista-frane-kursara'),
-    ('prvic-sepurine-spomenik-palim-borcima-i-zrtvama-fa', 'prvic-sepurine-bista-frane-kursara'),
-    ('jasenovac-museum', 'jasenovac-mrtvi-logoras'),
-    ('maoca-spomenik-na-mjestu-smrti-arifa-dervisevica', 'maoca-spomenik-zarobljavanju-768-pripadnika-divizi'),
+    ('prvic-sepurine-palim-borcima-i-zrtvama', 'prvic-sepurine-bista-frane-kursara'),
+    ('jasenovac-muzej', 'jasenovac-mrtvi-logoras'),
+    ('maoca-spomenik-na-mjestu-smrti-arifa-dervisevica', 'maoca-zarobljavanju-pripadnika-divizije-handzar'),
     ('srpski-krstur-spomenik-palim-borcima', 'srpski-krstur-spomenik-palim-crvenoarmejcima'),
     # Zasebne skulpture potvrđene fotografijama i OSM-om u žetvi Hronologije 18.10.2026.
-    ('bajina-basta', 'bajina-basta-spomenik-palim-borcima'),
-    ('uzice-national-museum', 'uzice-spomenik-poginulima-u-fabrici-oruzja'),
-    ('museum-of-july-4th', 'beograd-poziv-na-ustanak'),
+    ('bajina-basta-dusanu-jerkovicu', 'bajina-basta-spomenik-palim-borcima'),
+    ('uzice-narodni-muzej', 'uzice-spomenik-poginulima-u-fabrici-oruzja'),
+    ('beograd-muzej-4-juli', 'beograd-poziv-na-ustanak'),
     # Bista i zaseban obelisk, oba vidljiva na Commons fotografiji Spomen park Bistrica.jpg.
-    ('bistrica-bista-lepe-radic', 'bistrica-spomenik-palim-borcima-i-zrtvama-fasistic'),
+    ('bistrica-bista-lepe-radic', 'bistrica-palim-borcima-i-zrtvama'),
     # Bista (tačka Sketchfab modela ZZSK) i skulptura devojčice sa lanetom (približna tačka iz Partisan Memorials Wiki), gradski park.
     ('leskovac-spomenik-pionirima', 'leskovac-bista-stojana-ljubica'),
     # Zasebne biste narodnih heroja na Trgu cara Uroša u Somboru, svaka sa imenovanom OSM tačkom.
     ('sombor-bista-kamenka-gagrcina', 'sombor-bista-vere-vrebalov'),
     ('sombor-bista-vere-vrebalov', 'sombor-bista-ivana-parcetica'),
     ('sombor-bista-ernea-kisa', 'sombor-bista-vujadina-sekulica-baneta'),
-    ('bela-crkva-start-uprising', 'bela-crkva-bista-mise-pantica'),
-    ('bela-crkva-start-uprising', 'bela-crkva-bista-cede-milosavljevica'),
+    ('bela-crkva-simbolika-u-kamenu', 'bela-crkva-bista-mise-pantica'),
+    ('bela-crkva-simbolika-u-kamenu', 'bela-crkva-bista-cede-milosavljevica'),
     ('bela-crkva-spomenicki-kompleks', 'bela-crkva-bista-mise-pantica'),
     ('bela-crkva-spomenicki-kompleks', 'bela-crkva-bista-cede-milosavljevica'),
     ('bela-crkva-bista-zikice-jovanovica', 'bela-crkva-bista-mise-pantica'),
     ('bela-crkva-bista-zikice-jovanovica', 'bela-crkva-bista-cede-milosavljevica'),
     ('bela-crkva-bista-mise-pantica', 'bela-crkva-bista-cede-milosavljevica'),
-    ('bela-crkva-start-uprising', 'bela-crkva-muzej-7-juli-1941'),
+    ('bela-crkva-simbolika-u-kamenu', 'bela-crkva-muzej-7-juli-1941'),
     ('bela-crkva-spomenicki-kompleks', 'bela-crkva-muzej-7-juli-1941'),
     ('bela-crkva-bista-zikice-jovanovica', 'bela-crkva-muzej-7-juli-1941'),
     ('bela-crkva-bista-mise-pantica', 'bela-crkva-muzej-7-juli-1941'),
@@ -207,8 +207,8 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('obrenovac-bista-mila-manica', 'obrenovac-bista-milosava-jovanovica-pulajca'),
     ('obrenovac-bista-milorada-petrovica', 'obrenovac-bista-milosava-jovanovica-pulajca'),
     ('sopot-bista-rade-jovanovica', 'sopot-bista-ljubivoja-gajica'),
-    ('krnjaca-spomenik-rodoljubima-iz-krnjace-palim-u-os', 'beograd-bista-zage-malivuk'),
-    ('barajevo-spomenik-u-lipovickoj-sumi-posvecen-palim', 'lipovica-spomen-groblje-poginulima-u-drugom-svetsk'),
+    ('krnjaca-palim-rodoljubima-krnjace', 'beograd-bista-zage-malivuk'),
+    ('lipovica-palim-borcima-u-lipovickoj-sumi', 'lipovica-spomen-groblje-poginulima'),
     # Pojedinačne biste u istim malim parkovima (Crepaja, Pančevo, Idvor, Samoš): odluke.json#dopuna-pancevo-i-okolina-2026-12-23.
     ('crepaja', 'crepaja-bista-marka-pericina-kamenjara'),
     ('crepaja', 'crepaja-bista-mite-zivkova-dade'),
@@ -222,9 +222,13 @@ POZNATI_BLISKI_PAROVI = {frozenset(par) for par in [
     ('samos-bista-velimira-krpeca', 'samos-bista-budimira-zivanova'),
     ('samos-bista-velimira-krpeca', 'samos-bista-vojina-papica'),
     ('samos-bista-budimira-zivanova', 'samos-bista-vojina-papica'),
+    ('lipolist', 'lipolist-bosko-marinkovic'),  # spomenik i bista u istom parku, posebna mesta na Google mapama
 ]}
 # Biste i obeležja na istom mestu (groblje, mali park, plato): odluke.json, ključevi dopuna-<grad>-i-okolina-2026-12-24.
 CELINE_NA_ISTOM_MESTU = [
+    # reljefi na spomen-domovima, odluke.json#lokacije-vaznijih-hrvatska-3-2027-01-01
+    ('svinica-spomen-dom', 'svinica-palim-borcima-i-zrtvama-fasistickog-terora'),
+    ('kastel-sucurac-ustanak-naroda', 'kastel-sucurac-spomen-kosturnica', 'kastel-sucurac-zrtvama-bombardiranja'),
     # spomenik ispred doma zdravlja, odluke.json#lokacije-vaznijih-van-mape-2027-01-01
     ('garesnica-palim-borcima-i-zrtvama-fasistickog', 'garesnica-spomen-dom-zdravlja-sa-freskama'),
     # spomenik kod doma i ploče na domu; dva obeležja u istoj uvali, ista odluka
@@ -239,7 +243,7 @@ CELINE_NA_ISTOM_MESTU = [
     # Ub, Trg oslobođenja (odluke.json#preciznost-delova-celina-2026-12-29).
     ('ub', 'ub-biste-rajka-mihailovica-i-milana-munjasa', 'ub-bista-rajka-mihailovica', 'ub-bista-milana-munjasa'),
     # biste u istom parku kao spomenik, odluke.json#biste-priblizne-slike-2026-12-28
-    ['poljna-bista-petra-djorica', 'poljna-bista-dusana-stanojevica', 'poljna-bista-branka-brkica', 'poljna-bista-radise-stanojevica', 'poljna-spomenik-palim-borcima-i-zrtvama-fasisticko'],
+    ['poljna-bista-petra-djorica', 'poljna-bista-dusana-stanojevica', 'poljna-bista-branka-brkica', 'poljna-bista-radise-stanojevica', 'poljna-palim-borcima-i-zrtvama-fasistickog-terora'],
     ('dupljaja-bista-dejana-brankova', 'dupljaja-spomenik-nob'),
     # bista pored spomenika u dvorištu škole, odluke.json#belica-spomen-park-prijava-2026-12-28
     ('belica-spomen-park', 'belica-bista-rade-miljkovic'),
@@ -255,27 +259,27 @@ CELINE_NA_ISTOM_MESTU = [
     # odluke.json#lociranje-po-slikama-bez-lokacije-2026-12-26
     ['mokrin-spomenik-palim-1941-1945', 'mokrin-spomen-ploca-nob', 'mokrin-spomenik-radi-trnicu'],
     ['fruska-gora-spomenik-trojici-partizana', 'velika-remeta-spomenik-4-ceti-podunavskog-partizan'],
-    ['dolno-trogerci-spomenik-na-nob', 'gorni-balvan-spomenik-na-nob-2'],
+    ['dolno-trogerci-spomenik-na-nob', 'dolno-trogerci-nob'],
     ['vrsac-spomenik-slavku-muncanu', 'vrsac-bista-zive-jovanovica'],
     # dva kamena na istoj livadi, sa različitim natpisima, odluke.json#lezimir-4-ceta-2026-12-27
-    ('lezimir-spomenik-4-ceti-fruskogorskog-partizansk', 'lezimir-spomenik-6-istocnobosanskoj-brigadi'),
+    ('lezimir-4-ceti-fruskogorskog-partizanskog-odreda', 'lezimir-spomenik-6-istocnobosanskoj-brigadi'),
     # dva dela istog parka, odluke.json#lociranje-statue-spomenici-preostali-2026-12-28
-    ('zaton-memorijalni-zid-palim-borcima-i-zrtvama-fasi', 'zaton-spomenik-borcima-narodne-revolucije-i-zrtvam'),
+    ('zaton-zid-palim-borcima-i-zrtvama', 'zaton-spomenik-borcima-narodne-revolucije-i-zrtvam'),
     # zasebni kipovi i biste iz slovenačkog spiska, odluke.json#slovenacki-spisak-dopune-i-novi-2026-12-30
     ('idrija', 'idrija-bista-alesa-beblerja'),
     ('zaga', 'zaga-kip-partizana'),
     ('nova-gorica-bebler', 'nova-gorica-bista-jozeta-vilfana'),
     ('moravce-klanjsek', 'moravce-bista-milana-janezica'),
-    ('nova-vas-monumento-ai-caduti-della-resistenza-spom', 'doberdob-bista-prezihovega-voranca'),
+    ('doberdo-caduti-della-resistenza', 'doberdob-bista-prezihovega-voranca'),
     ('nova-gorica-doprsni-kip-mileta-spacapana', 'nova-gorica-bista-jozeta-vilfana'),
     ('koper-bista-danila-petrinje', 'koper-biste-ukmarja-kluna-in-renclja'),
     # dva spomenika na istom groblju, odluke.json#sporni-slucajevi-noskovacka-dubrava-sarajevo-johovac-2026-12-30
-    ('noskovacka-dubrava-skupna-grobnica-i-spomenik-djec', 'noskovacka-dubrava-spomen-kosturnica-vojvodanskih-brigada'),
+    ('noskovacka-dubrava-skupna-grobnica-i-spomenik', 'noskovacka-dubrava-spomen-kosturnica-vojvodanskih-brigada'),
     # freske Borka Lazeskog u muzejima, odluke.json#makedonsko-monumentalno-slikarstvo-1984-2026-12-31
-    ('kicevo-mus-western-macedonia', 'kicevo-freski-za-nob-vo-zapadna-makedonija'),
+    ('kicevo-muzej-zapadna-makedonija-vo-nob', 'kicevo-freski-za-nob-vo-zapadna-makedonija'),
     ('prilep-muzej-11-oktomvri', 'prilep-freska-11-oktomvri'),
     # zasebni spomenici u istoj zgradi, dvorištu ili parku, odluke.json#bliski-parovi-pregled-2026-12-28
-    ('foca', 'foca-spomen-ploca-boravku-josipa-broza-tita-i-vrho', 'musem-of-old-herzegovina'),
+    ('foca-focanskoj-omladinskoj-ceti', 'foca-spomen-ploca-boravku-josipa-broza-tita-i-vrho', 'foca-muzej-stare-hercegovine'),
     ('dragaljevac-donji-spomen-ploca-ustanku', 'dragaljevac-donji-spomenik-27-palih-boraca'),
     ('medjasi-spomen-ploca-formiranju-agitpropa', 'medjasi-spomen-ploca-konferenciji-skoj-a-za-vojvod'),
     ('knezevo-spomen-ploca-prvoj-regionalnoj', 'knezevo-spomen-ploca-sastanku-nov-u-februaru-1942'),
@@ -290,7 +294,7 @@ CELINE_NA_ISTOM_MESTU = [
     ('prijedor-bista-esada-midzica', 'prijedor-spomen-ploca-ucenicima-i-nastavnicima-pal'),
     ('banja-luka-reljef-nob', 'banja-luka-spomen-ploca-komandnom-mjestu-ix-krajis'),
     ('sarajevo-pofalici-bista-vase-miskina-crnog', 'sarajevo-pofalici-spomen-ploca-bivsim-ucenicima-po'),
-    ('malo-golovode-bista-miloja-zakica', 'malo-golovode-spomen-kuca-u-kojoj-je-1912'),
+    ('malo-golovode-bista-miloja-zakica', 'malo-golovode-rodna-kuca-miloja-zakica-blihera'),
     ('gornji-pervan-bista-milorada-umjenovica', 'gornji-pervan-spomen-ploca-narodnom-heroju-milorad'),
     ('kakanj-bista-rudija-cajavca', 'kakanj-spomen-ploca-nob'),
     ('dugo-polje-spomen-ploca-ranjenim-pripadnicima-xvi', 'dugo-polje-spomenik-palim-borcima'),
@@ -304,21 +308,21 @@ CELINE_NA_ISTOM_MESTU = [
     # bista i dve ploče u direkciji Željeznica FBiH, odluke.json#sarajevo-poznate-adrese-2026-12-28
     ('sarajevo-trg-oslobodjenja-bista-ivana-krndelja', 'sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim', 'sarajevo-trg-oslobodjenja-spomen-ploca-uposlenicim-2'),
     ('sarajevo-trg-oslobodjenja-bista-vladimira-valtera', 'sarajevo-trg-oslobodjenja-spomen-ploca-narodnom-he-2', 'sarajevo-trg-oslobodjenja-spomen-ploca-radnickom-s'),
-    ('sarajevo-trg-oslobodjenja-bista-mije-kerosevica-guje', 'sarajevo-trg-oslobodjenja-reljef-radu-republickog', 'sarajevo-trg-oslobodjenja-reljef-titove-pecine-drv'),
+    ('sarajevo-trg-oslobodjenja-bista-mije-kerosevica-guje', 'sarajevo-republicki-sekretarijat', 'sarajevo-titova-pecina-drvar'),
     ('podnovlje-spomen-ploca-formiranju-prvog-narodnoosl', 'podnovlje-spomen-ploca-ustanku'),
     ('drvar-barake-pozadinskih-bataljona', 'drvar-kompleks-muzeja-25-maj', 'drvar-spomen-ploca-boravku-vrhovnog-staba', 'drvar-spomen-ploca-osnivanju-ozn-e', 'drvar-spomen-ploca-palim-borcima'),
     ('donje-medjuvodje-spomen-ploca-sastanku-kpj-u-april', 'medjuvodje-spomen-ploca-osnivanju-prve-partijske-o'),
-    ('maglajani-donji-spomen-ploca-dragi-lakicu', 'maglajani-donji-spomenik-palim-borcima-i-zrtvama-f'),
+    ('maglajani-donji-spomen-ploca-dragi-lakicu', 'maglajani-donji-palim-borcima-i-zrtvama'),
     ('otpocivaljka-spomen-ploca-palim-borcima', 'otpocivaljka-spomen-ploca-stanku-vukasinovicu'),
     ('strpci-reljef-nob', 'strpci-spomen-ploca-celiji-kpj-za-strpce', 'strpci-spomen-ploca-formiranju-narodnooslobodilack', 'strpci-spomen-ploca-srednjobosanskoj-nou-brigadi', 'strpci-spomen-ploca-tesanjsko-teslickom-partizansk'),
-    ('prozor-grob-drage-malica', 'prozor-grob-rasima-dzelilovica', 'prozor-spomenik-oslobodjenju-prozora-u-julu-1942-g'),
+    ('prozor-grob-drage-malica', 'prozor-grob-rasima-dzelilovica', 'prozor-oslobodjenju-prozora'),
     ('cecava-spomen-ploca-palim-borcima', 'donja-cecava-bista-mire-jotanovic', 'donja-cecava-bista-zivojina-preradovica'),
     ('gradisce-spomen-ploca-palim-borcima-i-zrtvama-fasi', 'gradisce-spomen-ploca-viii-krajiskoj-narodnooslobo'),
     ('podgorica-bista-mitra-bakica', 'podgorica-bista-mose-pijade'),
     # pet bista u parku pored spomenika, odluke.json#knoki-parkovi-delovi-2026-12-29
     ('kolasin-spomenik-palim-borcima', 'kolasin-bista-spasoja-dragovica', 'kolasin-bista-veljka-vlahovica', 'kolasin-bista-vukmana-kruscica', 'kolasin-bista-janka-cirovica', 'kolasin-bista-milutina-lakicevica', 'kolasin-bista-sava-drljevica'),
     # rodna kuća i statua u njenom dvorištu, odluke.json#lociranje-deset-2026-12-29
-    ('slavonski-brod-brodski-varos-rodna-kuca-djure-djak', 'slavonski-brod-brodski-varos-djuro-djakovic'),
+    ('slavonski-brod-rodna-kuca-djure-djakovica', 'slavonski-brod-brodski-varos-djuro-djakovic'),
     # stela i bista, odluke.json#slike-commons-naslovi-2026-12-28
     ('prilep-carsija-bista-na-dusko-naumoski', 'prilep-korzo-padnati-borci'),
     # Jaukovićev stub i Žugićeva bista kod mosta na Tari, odluke.json#nejasni-slucajevi-tura-6-2026-12-30
@@ -327,44 +331,44 @@ CELINE_NA_ISTOM_MESTU = [
     ('vis-prirovo-grobnica-strijeljanih-talaca', 'vis-prirovo-spomenik-prvoborcima'),
     # ture lociranja, odluke.json#bliski-parovi-pregled-2026-12-26
     ['gradacac', 'gradacac-bista-hasana-kikica', 'gradacac-bista-pere-bosica', 'gradacac-bista-josipa-sibera'],
-    ['rama-hydro-power-station', 'heljdovi-reljef-revoluciji'],
+    ['rama-bici-u-dolini-rame', 'heljdovi-reljef-revoluciji'],
     # reljef u spomen-domu, odluke.json#prnjavor-provera-2026-12-30
     ('strpci-reljef-nob', 'strpci-spomen-dom-srednjobosanske-nou-brigade'),
     ['donji-vijacani', 'donji-vijacani-bista-novaka-pivasevica', 'donji-vijacani-bista-vida-njezica', 'donji-vijacani-bista-zivojina-preradovica'],
     ['svrljig', 'svrljig-bista-2'],
     ['medjuvodje-uremovac-spomenik-kluzu-i-cajavecu', 'medjuvodje-bista-dragoja-miljatovica-svarca', 'medjuvodje-bista-mileta-mecave', 'medjuvodje-bista-mirka-pekica', 'medjuvodje-bista-milosa-siljegovica'],
     ['potkozarje', 'potkozarje-spomen-cesma', 'potkozarje-bista-boska-karalica'],
-    ['veliki-radic-partizansko-groblje', 'veliki-radic-spomenik-palim-borcima-i-zrtvama-fasi'],
+    ['veliki-radic-partizansko-groblje', 'veliki-radic-palim-borcima-i-zrtvama'],
     ['naseobina-lisnja-partizansko-groblje', 'naseobina-lisnja-spomenik-palim-borcima'],
     ['cakalovac-partizansko-groblje', 'cakalovac-spomenik-palim-borcima'],
     ['krupa-na-vrbasu-partizansko-groblje', 'krupa-na-vrbasu-spomenik-nob'],
     ['lukavac-djuro-pucar-stari', 'lukavac-bista-antona-macana', 'lukavac-bista-sejde-karamehmedovica', 'lukavac-bista-luke-ostrolucanina', 'lukavac-bista-veljka-lukica-kurjaka'],
     ['zaluzani-bista-rudija-cajavca', 'zaluzani-bista-franje-kluza', 'zaluzani-bista-mise-jazbeca', 'zaluzani-bista-ivice-mitricica-bregejca'],
-    ['patkovaca-bista-nikole-spasojevica', 'patkovaca-spomenik-palim-borcima-i-zrtvama-fasisti'],
-    ['dvorovi-bista-dimitrija-lopandica-dika', 'dvorovi-spomenik-63-pala-borca-i-50-zrtava-fasisti'],
+    ['patkovaca-bista-nikole-spasojevica', 'patkovaca-palim-borcima-i-zrtvama'],
+    ['dvorovi-bista-dimitrija-lopandica-dika', 'dvorovi-63-pala-borca-i-50-zrtava'],
     ['divin-spomenik-palim-borcima-nor-a', 'divin-bista-nikole-bjelice', 'divin-bista-mire-popare', 'divin-bista-danila-sarenca'],
     ['boljanic-bista-todora-panica', 'boljanic-partizansko-groblje'],
-    ['gornji-podgradci-spomenik-bitka-na-kozari', 'gornji-podgradci-spomen-grobnica-69-palih-boraca-n'],
-    ['draksenic-zajednicka-grobnica-100-zena-zrtava-fasi', 'draksenic-groblje-partizanskih-boraca-i-zrtava-fas'],
+    ['gornji-podgradci-spomenik-bitka-na-kozari', 'gornji-podgradci-spomen-grobnica-69-palih-boraca'],
+    ['draksenic-zajednicka-grobnica-100-zena-zrtava', 'draksenic-groblje-partizanskih-boraca-i-zrtava'],
     ['donji-drezanj-partizansko-groblje', 'donji-drezanj-spomenik-poginulima-u-ustanku', 'donji-drezanj-bista-obrena-ivkovica'],
-    ['osmaci-grob-narodnog-heroja-svetozara-vukovica-zar', 'osmaci-bista-svetozara-vukovica-zarka'],
+    ['osmaci-grob-narodnog-heroja-zarka-vukovica-pucara', 'osmaci-bista-svetozara-vukovica-zarka'],
     ['velika-ilova-spomenik-palim-borcima', 'velika-ilova-partizansko-groblje'],
-    ['simin-han-bista-branka-josilovica', 'simin-han-spomenik-borcima-vojvodjanske-nou-brigad', 'simin-han-spomenik-formiranju-17-majevicke-nou-bri'],
+    ['simin-han-bista-branka-josilovica', 'simin-han-palim-borcima-vojvodjanske-nou-brigade', 'simin-han-formiranju-17-majevicke-nou-brigade'],
     ['cadjavica-donja-spomenik-preko-200-boraca-poginuli', 'cadjavica-donja-spomen-cesma-55-palih-boraca-i-100', 'cadjavica-donja-partizansko-groblje'],
-    ['rogolji-spomenik-palim-borcima-i-zrtvama-fasistick', 'rogolji-spomen-kuca-narodnog-heroja-stevana-dukica', 'rogolji-bista-stevana-dukica'],
-    ['berkovici-spomenik-zrtvama-fasizma', 'berkovici-masovna-grobnica-oko-180-zrtava-fasistic', 'berkovici-bista-save-belovica', 'berkovici-bista-danila-soldatica'],
+    ['rogolji-palim-borcima-i-zrtvama-fasistickog-terora', 'rogolji-spomen-kuca-narodnog-heroja-stevana-dukica', 'rogolji-bista-stevana-dukica'],
+    ['berkovici-spomenik-zrtvama-fasizma', 'berkovici-grobnica-zrtava-fasistickog-terora', 'berkovici-bista-save-belovica', 'berkovici-bista-danila-soldatica'],
     ['derventa-partizansko-groblje', 'derventa-spomenik-oslobodiocima-dervente'],
     ['kljuc-partizansko-groble', 'kljuc-spomen-cesma-palim-borcima-i-zrtvama-fasisti', 'kljuc-zajednicka-grobnica-zrtava-fasistickog-teror', 'kljuc-zajednicka-grobnica-palih-boraca'],
     ['milutovac-spomenik-palim-borcima', 'milutovac-bista-radomira-dodica'],
     ['pecenjevce-bista-tihomira-rakica', 'pecenjevce-bista-branka-cvetkovica'],
-    ['guberevci-bista-bogdana-kapelana', 'guberevci-bista-radomira-prelica'],
-    ['igalo-spomenik-palim-borcima-u-nor-u-i-zrtvama-fas', 'igalo-spomen-cesma'],
+    ['guca-bogdan-kapelan', 'guca-radomir-prelic'],
+    ['igalo-palim-borcima-u-nor-u-i-zrtvama-fasizma', 'igalo-spomen-cesma'],
     ['lukavac-bista-mehe-tubica', 'lukavac-spomen-cesma-palim-borcima-nor-a'],
-    ['dubica-bista-nikole-radulovica', 'dubica-spomenik-strijeljanim-ucesnicima-nop-a', 'dubica-bista-boska-siljegovica', 'dubica-bista-skendera-kulenovica', 'dubica-bista-stojana-grujicica', 'dubica-bista-nikole-luketica', 'dubica-bista-milana-premasunca', 'dubica-bista-milana-pilipovica', 'dubica-bista-avde-cuka', 'dubica-bista-franje-kluza', 'dubica-bista-fadila-serica', 'dubica-bista-jove-bijelica', 'dubica-spomenik-miru'],
-    ['kotraza-bista-ive-lole-ribara', 'kotraza-spomen-cesma-palim-borcima-narodnooslobodi'],
+    ['kozarska-dubica-nikola-radulovic', 'dubica-spomenik-strijeljanim-ucesnicima-nop-a', 'kozarska-dubica-bosko-siljegovic', 'kozarska-dubica-skender-kulenovic', 'kozarska-dubica-stojan-grujicic', 'kozarska-dubica-nikola-luketic', 'kozarska-dubica-milan-premasunac', 'kozarska-dubica-milan-pilipovic', 'kozarska-dubica-avdo-cuk', 'kozarska-dubica-franjo-kluz', 'kozarska-dubica-fadil-seric', 'kozarska-dubica-jovo-bijelic', 'dubica-spomenik-miru'],
+    ['kotraza-bista-ive-lole-ribara', 'kotraza-palim-borcima'],
     ['bijelo-polje-bista-tomasa-zizica', 'bijelo-polje-bista-rifata-burdzovica-trse'],
-    ['donje-zabrdje-spomenik-palim-borcima-i-zrtvama-fas', 'zabrdje-spomenik-bozi-avramovicu'],
-    ['potocani-partizansko-groblje', 'potocani-spomenik-palim-borcima-i-zrtvama-fasistic', 'potocani-spomenik-palim-borcima'],
+    ['donje-zabrdje-palim-borcima-i-zrtvama', 'zabrdje-spomenik-bozi-avramovicu'],
+    ['potocani-partizansko-groblje', 'potocani-palim-borcima-i-zrtvama', 'potocani-spomenik-palim-borcima'],
     ['jablanica-bista-pere-bilica', 'jablanica-bista-nikole-bojanica', 'jablanica-bista-sulje-cilica', 'jablanica-spomenik-palim-borcima', 'jablanica-spomen-obelisk-braniocima-mosta'],
     ['celebici-bista-dusana-fundica', 'celebici-bista-branka-gagovica'],
     ['knezica-bista-branka-tubica', 'knezica-bista-mileta-tubica'],
@@ -372,11 +376,11 @@ CELINE_NA_ISTOM_MESTU = [
     ['beograd-grobnica-narodnih-heroja', 'beograd-milutinovic'],
     # Toplica, odluke.json#dopuna-toplica-2026-12-24
     ['zitoradja-spomenik-palim-borcima', 'zitoradja-bista-nikole-kokonjesevica'],
-    ['donja-recica-spomenik-palim-borcima-i-zrtvama-fasi', 'donja-recica-bista-hranislava-dinica-novaka'],
+    ['donja-recica-palim-borcima-i-zrtvama', 'donja-recica-bista-hranislava-dinica-novaka'],
     ['gornje-grgure-spomen-cesma', 'gornje-grgure-biste-narodnih-heroja-i-boraca'],
     # južna Srbija, odluke.json#dopuna-juzna-srbija-2026-12-24
     ['mackatica-spomen-kompleks', 'mackatica-bista-tome-ivanovica-pere-mackatovca', 'mackatica-spomen-cesma-tomi-ivanovicu', 'mackatica-bista-bore-stamenkovica-leke'],
-    ['bajinci-spomenik-ratnicima-mlacista-i-bajinca', 'mlaciste-bista-sinadina-milenovica', 'mlaciste-bista-aleksandra-sinadinovica'],
+    ['mlaciste-ratnicima-mlacista-i-bajinca', 'mlaciste-bista-sinadina-milenovica', 'mlaciste-bista-aleksandra-sinadinovica'],
     ['crna-trava-bista-aleksandra-stojanovica', 'crna-trava-bista-mirka-sotirovica'],
     ['suvojnica-spomen-cesma', 'suvojnica-bista-ljubomira-djokica'],
     ['presevo-bista-abdule-krasnice', 'presevo-bista-dusana-ilica-tojage', 'presevo-spomen-kosturnica'],
@@ -385,10 +389,10 @@ CELINE_NA_ISTOM_MESTU = [
     ['dobro-polje-spomen-kamen-na-korubama', 'brod-spomen-cesma'],
     # Donje Konjuvce, Brestovac i Obilić kod Bojnika, odluke.json#dopuna-jablanica-2026-12-24
     ['donje-konjuvce', 'donje-konjuvce-bista-vojislava-radica', 'donje-konjuvce-bista-djurdjeline-djuke-dinic', 'donje-konjuvce-bista-boska-krstica'],
-    ['brestovac-spomenik-palim-borcima-i-zrtvama-fasisti', 'gornji-brestovac-bista-stojana-ljubica'],
+    ['brestovac-palim-borcima-i-zrtvama', 'brestovac-stojan-ljubic-vujanovski'],
     ['obilic-spomenik-nob', 'obilic-bista-svetozara-dragovica'],
     # Dve biste u parku kod opštine u Mladenovcu, odluke.json#dopuna-mladenovac-i-okolina-2026-12-24
-    ['mladenovac-spomen-bista-bozidarki-damnjanovic-mark', 'mladenovac-spomen-bista-milosavu-vlajicu'],
+    ['mladenovac-bozidarka-damnjanovic-kika', 'mladenovac-spomen-bista-milosavu-vlajicu'],
     # Biste u parku na Jadru i spomenici ispred Doma kulture u Valjevu, odluke.json#dopuna-valjevo-i-okolina-2026-12-24
     ['valjevo-park-vide-jocic', 'valjevo-bista-milosa-dudica', 'valjevo-bista-zikice-jovanovica-spanca', 'valjevo-bista-milice-pavlovic-dare', 'valjevo-bista-zivana-djurdjevica'],
     ['valjevo-spanac', 'valjevo-bista-stjepana-filipovica'],
@@ -426,12 +430,12 @@ CELINE_NA_ISTOM_MESTU = [
     ['rovinj', 'rovinj-biste-pina-budicina-i-mattea-benussija'],
     # Trg oslobođenja u Apatinu i dvorište SOU u Đevđeliji, odluke.json#dopuna-djevdjelija-apatin-2026-12-24
     ['apatin-bista-djoke-jovanica', 'apatin-bista-laze-radakovica', 'apatin-bista-zarka-zrenjanina', 'apatin-spomen-obelezija-palim-borcima',
-     'kupusina-bista-marka-oreskovica', 'kupusina-bista-mice-radakovica', 'kupusina-bista-rada-koncara', 'kupusina-bista-vukice-mitrovic'],
+     'apatin-marko-oreskovic', 'apatin-mico-radakovic', 'apatin-rade-koncar', 'apatin-vukica-mitrovic-sunja'],
     ['gevgelija-bista-na-josif-josifovski-svestarot', 'gevgelija-bista-na-risto-pop-ristov'],
     # Park na Trgu 13. jula u Pljevljima, odluke.json#dopuna-sever-crne-gore-2026-12-24
     ['pljevlja-bista-ljubomira-medenice', 'pljevlja-bista-mirka-pejatovica'],
     ['bihac-bista-ante-rukavine', 'bihac-bista-kasima-cehajica', 'bihac-bista-saliha-musanovica', 'bihac-bista-vjekoslava-cubelica', 'bihac-bista-vlade-obradovica',
-     'bihac-partisan-cemetery'],
+     'bihac-partizansko-spomen-groblje'],
     ['bihac-partizansko-obiljezje', 'bihac-spomen-reljef-nob-u-bihacu'],
     ['bijeljina-bista-dimitrija-lopandica-dika', 'bijeljina-bista-fadila-jahica-spanca', 'bijeljina-bista-hamze-hamzica', 'bijeljina-bista-mirka-filipovica',
      'bijeljina-bista-rodoljuba-colakovica', 'bijeljina-bista-veljka-lukica-kurjaka', 'bijeljina-bista-veselina-gavrica'],
@@ -441,23 +445,23 @@ CELINE_NA_ISTOM_MESTU = [
     ['brcko-bista-ahmeta-kobica', 'brcko-bista-borise-kovacevica-2', 'brcko-bista-branka-kisica-2', 'brcko-bista-hariza-suljica-2', 'brcko-bista-hase-burica',
      'brcko-bista-ivice-djermanovica', 'brcko-bista-janka-vasica', 'brcko-bista-jelenke-vockic-2', 'brcko-bista-milana-marinkovica', 'brcko-bista-mirka-filipovica',
      'brcko-bista-naste-nakica', 'brcko-bista-pere-cuskica', 'brcko-bista-petra-kaurinovica', 'brcko-bista-safeta-salihodzica-2', 'brcko-bista-tamare-begovic-2',
-     'brcko-bista-veljka-lukica-kurjaka-2', 'brcko-bista-zaima-musanovica-2', 'brcko-bista-zijaha-salihodzica-2', 'brcko-partisan-cemetery'],
-    ['bukovica-donja-bista-veljka-lukica-kurjaka', 'bukovica-donja-bista-voje-ivanovica-crnogorca', 'bukovica-donja-spomenik-palim-borcima-i-zrtvama-fa'],
+     'brcko-bista-veljka-lukica-kurjaka-2', 'brcko-bista-zaima-musanovica-2', 'brcko-bista-zijaha-salihodzica-2', 'brcko-partizansko-spomen-groblje'],
+    ['bukovica-donja-bista-veljka-lukica-kurjaka', 'bukovica-donja-bista-voje-ivanovica-crnogorca', 'bukovica-donja-palim-borcima-i-zrtvama'],
     ['bukvik-gornji-partizansko-groblje', 'gornji-bukvik-bista-janka-vasica', 'gornji-bukvik-bista-jove-pajica', 'gornji-bukvik-bista-naste-nakica',
      'gornji-bukvik-bista-petra-kaurinovica'],
-    ['cuprija', 'cuprija-memorijalni-reljef-u-cupriji'],
+    ['cuprija-1941-1945', 'cuprija-memorijalni-reljef-u-cupriji'],
     ['darda-revolucionarna-omladina-baranje', 'darda-spomenik-nor-crvena-armija'],
-    ['ljubija-bista-drage-lukica', 'ljubija-bista-ivice-antunovica', 'ljubija-bista-toneta-perica', 'ljubija-spomenik-rudarima-poginulim-u-nob-i-20-god'],
+    ['ljubija-bista-drage-lukica', 'ljubija-bista-ivice-antunovica', 'ljubija-bista-toneta-perica', 'ljubija-palim-rudarima'],
     ['priboj-bista-milutina-smiljkovica', 'priboj-spomenik-nob'],
     ['prijedor-bista-dusana-egica', 'prijedor-bista-duska-brkovica', 'prijedor-bista-ilije-bursaca', 'prijedor-bista-mikana-marjanovica',
      'prijedor-bista-muharema-suljanovica', 'prijedor-bista-rade-basica', 'prijedor-bista-steve-rausa', 'prijedor-bista-zdravke-stefanovic',
-     'prijedor-spomenik-borcima-poginulim-u-napadu-na-pr'],
+     'prijedor-palim-borcima-za-prijedor'],
     ['prilep-bista-na-mice-kozaroski-jandre', 'prilep-bista-na-trajko-boskoski-tarcan', 'prilep-spomenik-na-metodija-andonov-cento'],
     ['slatina-cacak-bista-andrije-perunicica', 'slatina-spomenik-milici-vucetic-trepusi'],
     ['velika-grabovnica-bista-borka-stamenkovica', 'velika-grabovnica-bista-stojana-ilica', 'velika-grabovnica-spomenik-palim-borcima-i-zrtvama'],
     ['zagoni-bista-laze-stojanovica-lazica', 'zagoni-spomenik-na-mjestu-partizanske-radionice'],
     ['zenica-bista-djordjija-djordja-premovica', 'zenica-bista-franje-hena', 'zenica-bista-melentija-bosnjaka', 'zenica-bista-mirka-davidovica',
-     'zenica-bista-remzije-rebac', 'zenica-bista-todora-butine', 'zenica-spomenik-196-zeljezara-koji-su-ucestvovali', 'zenica-statua-narodnog-heroja-hasana-brkica'],
+     'zenica-bista-remzije-rebac', 'zenica-bista-todora-butine', 'zenica-zeljezarima-ucesnicima-nob', 'zenica-statua-narodnog-heroja-hasana-brkica'],
     ['zenica-bista-ibrahima-perviza', 'zenica-bista-seada-skrge', 'zenica-bista-tihoslave-ditrih', 'zenica-spomen-park-papirnica'],
     # Bista u spomen-parku, odluke.json#dopuna-cacak-i-okolina-2-2026-12-24.
     ['becanj-bista-zavise-senica', 'becanj-spomen-park'],
@@ -466,13 +470,13 @@ CELINE_NA_ISTOM_MESTU = [
     ['arilje-spomenik-nob', 'arilje-bista-stevana-colovica'],
     # Različita dela (predmet, autor ili godina) u istom parku, na istom platou ili u okviru iste celine; korisnik potvrdio 2026-12-24.
     ['jajce', 'jajce-lokomotiva-partizanka', 'jajce-statua-mose-pijade'],
-    ['ljubljana', 'ljubljana-spomenik-edvardu-kardelju'],
-    ['drvar', 'drvar-spomen-park'],
+    ['ljubljana-spomenik-revolucije', 'ljubljana-spomenik-edvardu-kardelju'],
+    ['drvar-nob', 'drvar-spomen-park'],
     ['novi-becej', 'novi-becej-spomenik-palim-borcima-nob'],
     ['viskovo', 'viskovo-bista-vitomira-sirole-paje'],
     ['nova-gorica-bebler', 'nova-gorica-kipi-poveljnikov-bataljona-gregorcic'],
     ['mavrovi-anovi-bista-na-zlate-malakovski', 'mavrovi-anovi-bista-na-cede-filipovski-dame'],
-    ['laze', 'klana-spomenik-palim-borcima'],
+    ['klana-anton-raspor', 'klana-spomenik-palim-borcima'],
     # Bista kraj spomenika, ploče na istoj sinagogi i dva dela istog spomenika, odluke.json#pregled-po-planu-9-commons-2026-12-31.
     ['kladanj-spomenik-palim-borcima', 'kladanj-bista-akifa-seremeta'],
     ['novi-sad-sinagoga-spomenik-palim-jevrejima', 'novi-sad-sinagoga-deportovanim-jevrejima'],
@@ -480,19 +484,19 @@ CELINE_NA_ISTOM_MESTU = [
     # Karta uz spomenik i ploče na istoj zgradi, odluke.json#pregled-po-planu-8-knoki-2026-12-31.
     ['tavankut', 'tavankut-karta-partizanskih-baza'],
     # šest različitih predmeta ispred zgrade opštine
-    ['bosanski-petrovac-fallen-fighters', 'bosanski-petrovac-reljefi-iz-nob', 'bosanski-petrovac-spomen-obiljezje-narodnim-herojima', 'bosanski-petrovac-bista-zdravka-celara', 'bosanski-petrovac-bista-radivoja-rodica', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'],
-    ['bosanski-petrovac-spomen-ploca-prvom-kongresu-sani', 'bosanski-petrovac-spomen-ploce-u-domu-kulture'],
+    ['bosanski-petrovac-skulptura-porodica', 'bosanski-petrovac-reljefi-iz-nob', 'bosanski-petrovac-spomen-obiljezje-narodnim-herojima', 'bosanski-petrovac-bista-zdravka-celara', 'bosanski-petrovac-bista-radivoja-rodica', 'bosanski-petrovac-bista-mahmuta-ibrahimpasica-mase'],
+    ['bosanski-petrovac-prvi-kongres-sanitetskih-radnika', 'bosanski-petrovac-spomen-ploce-u-domu-kulture'],
     ['bijeljina-spomen-ploca-konferenciji-skoj-a-u-martu', 'bijeljina-spomen-ploca-sastanku-odrzanom-u-januaru'],
     # Spomenik i ploča na istom mestu, odluke.json#pregled-po-planu-14-commons-2026-12-31.
     ['markusica-spomenik-palim-borcima-i-zrtvama-fasizma', 'markusica-kosti-rakinu'],
     # Reljef u muzeju kod spomenika, dva spomenika u istom parku i bista uz mauzolej, odluke.json#pregled-po-planu-15-knoki-2026-12-31.
-    ['rudo', 'rudo-reljef-u-muzeju'],
+    ['rudo-spomenik-prve-proleterske-brigade', 'rudo-reljef-u-muzeju'],
     ['centa-spomenik-streljanim-rodoljubima', 'centa-spomenik-poginulim-cencanima'],
     ['preljina-bista-radovana-jovanovica', 'preljina-palim-borcima-za-slobodu'],
     ['preljina-bista-radovana-jovanovica', 'preljina-reljef-na-mauzoleju'],
     # Mozaik u pločniku oko spomenika i muzej na istom trgu, dve grobnice na gradskom groblju i dve biste pred školom,
     # odluke.json#pregled-po-planu-16-knoki-2026-12-31 i 18.
-    ['museum-to-1st-prolet-brigade', 'rudo-mozaik-puta-prve-proleterske'],
+    ['rudo-muzej-prve-proleterske-brigade', 'rudo-mozaik-puta-prve-proleterske'],
     ['rudo-bista-filipa-kljajica-fice', 'rudo-mozaik-puta-prve-proleterske'],
     ['rudo-bista-josipa-broza-tita', 'rudo-mozaik-puta-prve-proleterske'],
     ['rudo-reljef-u-muzeju', 'rudo-mozaik-puta-prve-proleterske'],
@@ -504,21 +508,21 @@ CELINE_NA_ISTOM_MESTU = [
     ['leskovac-spomenik-pionirima', 'leskovac-bista-stojana-ljubica', 'leskovac-spomenik-kosti-stamenkovicu'],
     ['gornji-milanovac-spomenik-na-zajednickoj-grobnici', 'gornji-milanovac-spomenik-na-zajednickoj-grobnici-2'],
     # Spomen-park Brdo mira, odluke.json#samostalno-vazniji-ostale-drzave-2026-12-25
-    ['gornji-milanovac', 'gornji-milanovac-spomenik-takovskim-internircima-u',
+    ['gornji-milanovac-brdo-mira', 'gornji-milanovac-stradalim-takovcima-u-norveskoj',
      'gornji-milanovac-spomenik-takovcima-stradalim-u-mauthausenu', 'gornji-milanovac-planinska-kuca',
      'gornji-milanovac-bista-dragomira-drazevica', 'gornji-milanovac-bista-tihomira-matijevica',
      'gornji-milanovac-bista-svetozara-popovica', 'gornji-milanovac-bista-radovana-grkovica',
      'gornji-milanovac-bista-desimira-jovovica', 'gornji-milanovac-bista-milutina-lukovica'],
     ['beograd-dedinje-spomenik-josipu-brozu-titu', 'beograd-dedinje-nosenje-ranjenika', 'beograd-dedinje-ranjeni-kurir'],
     ('gradiska-spomen-park-slobode', 'gradiska-bista-stevana-dukica', 'gradiska-bista-lepe-radic', 'gradiska-bista-envera-siljka'),
-    ('rogolji-spomenik-palim-borcima-i-zrtvama-fasistick', 'rogolji-bista-stevana-dukica'),
-    ('miljevici-spomenik-palim-borcima-i-zrtvama-fasisti', 'miljevici-bista-mileta-ristica'),
+    ('rogolji-palim-borcima-i-zrtvama-fasistickog-terora', 'rogolji-bista-stevana-dukica'),
+    ('miljevici-palim-borcima-i-zrtvama', 'miljevici-bista-mileta-ristica'),
     ('gornja-gorevnica-spomenik-palim-borcima', 'gornja-gorevnica-spomen-cesma'),
     ('banatski-despotovac-spomen-park', 'banatski-despotovac-bista-dusana-cubica'),
     # Ustanove, mali parkovi i partizanska groblja, odluke.json#lociranje-ustanove-i-parkovi-2026-12-25.
-    ('museum-to-1st-prolet-brigade', 'rudo', 'rudo-bista-filipa-kljajica-fice', 'rudo-bista-josipa-broza-tita'),
+    ('rudo-muzej-prve-proleterske-brigade', 'rudo-spomenik-prve-proleterske-brigade', 'rudo-bista-filipa-kljajica-fice', 'rudo-bista-josipa-broza-tita'),
     ('trebinje', 'trebinje-bista-asima-zubcevica', 'trebinje-bista-ilije-babica', 'trebinje-bista-ljube-miljanovica', 'trebinje-bista-manojla-benderaca-maje', 'trebinje-bista-milana-zecara', 'trebinje-bista-nikole-ljubibratica', 'trebinje-bista-radovana-sakotica', 'trebinje-bista-riste-vrece', 'trebinje-bista-vase-miskina-crnog'),
-    ('kriva-palanka-spomenik-vera-jocik', 'kriva-planaka'),
+    ('kriva-palanka-spomenik-vera-jocik', 'kriva-palanka-padnatite-borci'),
     ('srebrenik', 'srebrenik-bista-ivana-markovica-irca'),
     ('srebrenik', 'srebrenik-bista-josipa-broza-tita'),
     ('srebrenik-bista-ivana-markovica-irca', 'srebrenik-bista-josipa-broza-tita'),
@@ -526,8 +530,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('bela-palanka-bista-jovana-mitica-djordja', 'bela-palanka-bista-konrada-zilnika-slobodana', 'bela-palanka-bista-ljubomira-zivkovica-spanca', 'bela-palanka-park-heroja'),
     ('zvornik-skulptura-narodnog-heroja-filipa-kljajica', 'zvornik-spomen-kosturnica'),
     ('beli-manastir-bista-ernea-kisa', 'beli-manastir-bista-jovana-lazica', 'beli-manastir-bista-sare-bertic', 'beli-manastir-spomen-kosturnica'),
-    ('pale-bista-mihajla-cvore', 'pale-bista-milana-simovica', 'pale-bista-mitra-minica', 'pale-spomen-kosturnica-boraca-s-pala-i-okoline-sa'),
-    ('donji-vakuf', 'donji-vakuf-bista-dusana-rakite', 'donji-vakuf-spomenik-palim-borcima-i-zrtvama-fasis'),
+    ('pale-bista-mihajla-cvore', 'pale-bista-milana-simovica', 'pale-bista-mitra-minica', 'pale-spomen-kosturnica-boraca-s-pala'),
+    ('donji-vakuf', 'donji-vakuf-bista-dusana-rakite', 'donji-vakuf-palim-borcima-i-zrtvama'),
     ('nevesinje', 'nevesinje-spomenik-blagoju-parovicu', 'nevesinje-spomenik-porodici-colovic'),
     ('knezevo-bista-dujka-komljenovica', 'knezevo-bista-luke-radetica', 'knezevo-bista-radojke-lakic', 'knezevo-partizansko-groblje'),
     ('zajecar-bista-ljubomira-nesica', 'zajecar-radosavljevic'),
@@ -542,8 +546,8 @@ CELINE_NA_ISTOM_MESTU = [
     ('struga-bista-na-jovo-stefanovski', 'struga-bista-na-petre-gjonceski', 'struga-bista-na-razme-maleski', 'struga-bista-na-boro-sajn', 'struga-bista-na-krste-jovanoski-botev', 'struga-bista-na-nikola-kukunesoski', 'struga-bista-na-dimce-kosarkoski'),
     ('doboj-bista-ismeta-kapetanovica', 'doboj-bista-josipa-jovanovica', 'doboj-bista-milosa-kupresa', 'doboj-bista-refika-beslagica', 'doboj-bista-sime-lukica', 'doboj-bista-todora-panica', 'doboj-bista-todora-vujasinovica'),
     ('lukavac-bista-antona-macana', 'lukavac-bista-luke-ostrolucanina', 'lukavac-bista-sejde-karamehmedovica', 'lukavac-bista-veljka-lukica-kurjaka'),
-    ('dubica-bista-avde-cuka', 'dubica-bista-boska-siljegovica', 'dubica-bista-fadila-serica', 'dubica-bista-franje-kluza', 'dubica-bista-jove-bijelica', 'dubica-bista-milana-pilipovica', 'dubica-bista-milana-premasunca', 'dubica-bista-nikole-luketica', 'dubica-bista-nikole-radulovica', 'dubica-bista-skendera-kulenovica', 'dubica-bista-stojana-grujicica'),
-    ('livno-bista-ivana-gorana-kovacica', 'livno-spomenik-na-mjestu-osnivanja-prve-partizansk'),
+    ('kozarska-dubica-avdo-cuk', 'kozarska-dubica-bosko-siljegovic', 'kozarska-dubica-fadil-seric', 'kozarska-dubica-franjo-kluz', 'kozarska-dubica-jovo-bijelic', 'kozarska-dubica-milan-pilipovic', 'kozarska-dubica-milan-premasunac', 'kozarska-dubica-nikola-luketic', 'kozarska-dubica-nikola-radulovic', 'kozarska-dubica-skender-kulenovic', 'kozarska-dubica-stojan-grujicic'),
+    ('livno-bista-ivana-gorana-kovacica', 'livno-mjesto-osnivanja-prve-partizanske-zracne'),
     ('srbac-bista-save-vujanovica-zuce', 'srbac-bista-slobodana-mitrova-danka', 'srbac-bista-zdravka-celara'),
     ('prnjavor-bista-novaka-pivasevica', 'prnjavor-bista-rade-vranjesevic', 'prnjavor-bista-stanka-vukasinovica', 'prnjavor-bista-vida-njezica'),
     ('maglaj-bista-ibrisima-obralica-brise', 'maglaj-bista-petra-dokica', 'maglaj-bista-sulejmana-omerovica-cara'),
@@ -567,11 +571,11 @@ CELINE_NA_ISTOM_MESTU = [
     ('husino-partizansko-groblje', 'husino-spomenik-husinskoj-buni'),
     ('murter-bista-ive-vodopije-srecka', 'murter-spomen-park'),
     ('potocani-partizansko-groblje', 'potocani-spomenik-palim-borcima'),
-    ('batkusa-spomenik-palim-borcima-i-zrtvama-fasistick', 'batkusa-spomenik-zrtvama-fasistickog-terora'),
-    ('brvnik-bista-ivana-bumbulovica', 'brvnik-bista-mitra-trifunovica-uce', 'brvnik-spomenik-palim-borcima-i-zrtvama-fasisticko'),
-    ('prokosovici-spomenik-palim-borcima-i-zrtvama-fasis', 'prokosovici-spomenik-palim-borcima-nor-a'),
+    ('batkusa-palim-borcima-i-zrtvama-fasistickog-terora', 'batkusa-spomenik-zrtvama-fasistickog-terora'),
+    ('brvnik-bista-ivana-bumbulovica', 'brvnik-bista-mitra-trifunovica-uce', 'brvnik-palim-borcima-i-zrtvama-fasistickog-terora'),
+    ('prokosovici-palim-borcima-i-zrtvama', 'prokosovici-spomenik-palim-borcima-nor-a'),
     ('sitnica-partizansko-groblje', 'sitnica-spomenik-prvom-oslobodjenju-sitnice'),
-    ('srednje-kosturnica-sa-20-palih-partizana', 'srednje-spomen-dom-prve-istocnobosanske-proletersk'),
+    ('srednje-kosturnica-sa-20-palih-partizana', 'srednje-spomen-dom-prve-istocnobosanske'),
     ('dovlici-grobovi-partizanskih-boraca', 'dovlici-zajednicka-grobnica-clanova-porodice-draga'),
     ('zabok-obelisk', 'zabok-spomenik-palim-borcima'),
     # Baranja i Zagreb iz knjiga (2026-12-25)
@@ -590,17 +594,17 @@ CELINE_NA_ISTOM_MESTU = [
     ('kucevo-spomenik-veljku-dugosevicu', 'kucevo-bista-slobodana-jovica', 'kucevo-bista-veljka-dugosevica'),
     ('medvedja-spomen-park', 'medvedja-bista-zivojina-vukadinovica'),
     ('negotin-spomen-kosturnica', 'negotin-bista-vere-radosavljevic-nade', 'negotin-bista-ljubomira-nesica', 'negotin-bista-branka-perica'),
-    ('rabrovo-spomenik-palim-borcima-i-zrtvama-fasistick', 'rabrovo-bista-vojislava-bogdanovica', 'rabrovo-bista-boska-vrebalova'),
+    ('rabrovo-palim-borcima-i-zrtvama-fasistickog-terora', 'rabrovo-bista-vojislava-bogdanovica', 'rabrovo-bista-boska-vrebalova'),
     ('crnce-spomen-park', 'crnce-bista-mladena-milenkovica'),
     # Stela streljanima stoji u spomen-parku, odluke.json#lociranje-bar-spomen-park-2026-12-26
     ('bar-spomen-park-logorasima', 'bar-spomenik-nob'),
     ('bijeljina-bista-hamze-hamzica-2', 'bijeljina-bista-vase-jovica-popca', 'bijeljina-bista-mesuda-mujkica', 'bijeljina-bista-mije-kerosevica-guje'),
     # Isti park ili dvorište, odluke.json#obelezja-duplikati-i-mesta-2026-12-26
-    ('dubica-bista-nikole-radulovica', 'dubica-bista-boska-siljegovica', 'dubica-bista-skendera-kulenovica', 'dubica-bista-stojana-grujicica', 'dubica-bista-nikole-luketica', 'dubica-bista-milana-premasunca', 'dubica-bista-milana-pilipovica', 'dubica-bista-avde-cuka', 'dubica-bista-franje-kluza', 'dubica-bista-fadila-serica', 'dubica-bista-jove-bijelica', 'dubica-spomenik-miru'),
+    ('kozarska-dubica-nikola-radulovic', 'kozarska-dubica-bosko-siljegovic', 'kozarska-dubica-skender-kulenovic', 'kozarska-dubica-stojan-grujicic', 'kozarska-dubica-nikola-luketic', 'kozarska-dubica-milan-premasunac', 'kozarska-dubica-milan-pilipovic', 'kozarska-dubica-avdo-cuk', 'kozarska-dubica-franjo-kluz', 'kozarska-dubica-fadil-seric', 'kozarska-dubica-jovo-bijelic', 'dubica-spomenik-miru'),
     ('gornja-tuzla-spomenik-palim-borcima-nor-a', 'gornja-tuzla-bista-abdurahmana-saracevica-ace'),
     ('tribalj', 'tribalj-spomen-plamen'),
     # Biste uz spomenik ili u istom dvorištu, odluke.json#lokalni-izvori-2026-12-26
-    ('radovis-spomenik-na-nob', 'raklis-bista-na-ilija-aleksov'),
+    ('raklis-nob', 'raklis-bista-na-ilija-aleksov'),
     ('logovardi-spomenik-nob', 'logovardi-bista-na-gjorgji-naumov'),
     ('begniste-spomenik-na-nob', 'begniste-bista-na-deska-toseva'),
     ('kavadarci-vatasa-spomen-kukja-na-straso-pindzur', 'vatasa-bista-na-straso-pindzur'),
@@ -609,7 +613,7 @@ CELINE_NA_ISTOM_MESTU = [
     ('bukvik-gornji-spomenik-xvi-muslimanske-brigade', 'bukvik-spomenik-na-mjestu-strijeljanja-partizanski'),
     ('razljevo-spomen-ploca-palim-borcima', 'razljevo-spomen-ploca-vi-istocnobosanskoj-brigadi'),
     # Spomenik usred malog groblja, odluke.json#flickr-knoki-prve-slike-2026-12-28
-    ('dobrljin-partizansko-groblje', 'dobrljin-spomenik-palim-borcima-i-zrtvama-fasistic'),
+    ('dobrljin-partizansko-groblje', 'dobrljin-palim-borcima-i-zrtvama'),
     # Različita obeležja u istom centru sela, odluke.json#studija-bor-2026-12-30
     ('gornjane-spomenik-palim-borcima-nob-a', 'gornjane-spomen-cesma-2'),
     ('krivelj-spomen-cesma', 'krivelj-bista-dragoljuba-simonovica-dragija'),
@@ -649,7 +653,7 @@ def predug_opis(p):
 
 # Izloženo oružje, sačuvani objekti i murali nisu nikome posvećeni, pa opis kaže šta su; link i zvanje važe i za njih.
 NIJE_POSVECENO = {
-    'history-museum-of-bih-jedrilica-dfs-230',
+    'sarajevo-jedrilica-dfs-230',
     'jablanica-ostaci-mosta-na-neretvi',
     'jasenovac-reljefna-mapa-logora',
     'beograd-vojni-muzej-zastava-prve-proleterske',
@@ -743,6 +747,7 @@ for s in d:
     for polje in ('wiki', 'wikiEn'):
         if polje in s and (not isinstance(s[polje], str) or not re.match(r'https?://', s[polje])): greske['los link'].append((i, polje, s[polje]))
     if s.get('googleCid') and not re.fullmatch(r'\d+', str(s['googleCid'])): greske['los googleCid'].append((i, s['googleCid']))
+    if 'Google Street View' in s.get('slikaPotpis', ''): greske['potpis snimka ulice je samo „Street View“'].append(i)
     if re.search(r'[,;/]| (i|и|in|and) |(?<! )&|&(?! )', s.get('autor', '')): greske['autori nisu spojeni sa „ & “ (dobijaju zajednički link)'].append((i, s['autor']))
     if s.get('godina') and not re.fullmatch(r'\d{4}(\s*[-–/]\s*\d{2,4})?|(pre|posle|oko) \d{4}|\d{3}0-ih', str(s['godina'])): greske['cudna godina'].append((i, s['godina']))
     if BELESKA_U_POLOZAJU.search(s.get('polozaj', '')): greske['položaj nije za putnika (beleska iz izvora)'].append((i, s['polozaj']))

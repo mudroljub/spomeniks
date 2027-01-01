@@ -4,7 +4,7 @@ Aplikacija se za Google Play pakuje kao TWA (Trusted Web Activity) i prikazuje s
 
 ## Stanje (29. 12. 2026)
 
-- Zatvoreno testiranje je u toku, sa izdanjem 1.0.1 (`versionCode` 2). Prijavljeno je 12 testera, a 14 dana je puno oko 6. 1. 2027. ako niko ne odustane. Link za prijavu: `https://play.google.com/apps/testing/io.github.mudroljub.spomeniks`. Računaju se samo oni koji instaliraju aplikaciju i ostanu prijavljeni svih 14 dana. Dalji koraci su u TODO odeljku README-a.
+- Zatvoreno testiranje je u toku, sa izdanjem 1.0.1 (`versionCode` 2). Prijavljeno je 12 testera, a 14 dana je puno oko 6. 1. 2027. ako niko ne odustane. Link za prijavu: `https://play.google.com/apps/testing/io.github.mudroljub.spomeniks`. Računaju se samo oni koji instaliraju aplikaciju i ostanu prijavljeni svih 14 dana. Dalji koraci su u [TODO odeljku README-a](../README.md#todo).
 - Rad bez interneta uključuje se pre javnog izlaska na Play (korisnik, 27. 12. 2026); do tada `devMode` ostaje uključen. Posle njegovog isključivanja svaka izmena podataka traži nov otisak izdanja.
 
 ## Početni ekran
@@ -15,7 +15,7 @@ Pri izradi narednog paketa koristiti slike iz važećeg manifesta u poljima **Ic
 
 ## Koraci
 
-1. **Objava sajta**: po koracima „Pred objavljivanje“ iz README-a.
+1. **Objava sajta**: po [postupku objavljivanja](OBJAVLJIVANJE.md).
 2. **Paket**: na [PWABuilder](https://www.pwabuilder.com) uneti adresu sajta i izabrati Android. Dobija se `.aab` za Play i ključ za potpisivanje, koji treba sačuvati: bez njega nema novih verzija. Ista stvar lokalno može da se uradi alatom Bubblewrap (Node i JDK). Paket je napravljen 9. 11. 2026. (ID `io.github.mudroljub.spomeniks`); zip sa ključem i lozinkom (`Spomeniks - Google Play package.zip`) čuva se na ličnom Google Drive-u, nikad u repozitorijumu ni na poslovnom OneDrive-u.
 3. **Veza sajta i aplikacije**: PWABuilder daje `assetlinks.json`. Fajl mora biti u korenu domena, `mudroljub.github.io/.well-known/assetlinks.json`, dakle u repozitorijumu `mudroljub.github.io`, a ne u ovom. Bez njega aplikacija prikazuje adresnu traku pregledača. Repozitorijum ima `.nojekyll`, pa GitHub Pages objavljuje i fasciklu `.well-known`. Play aplikaciju ponovo potpisuje svojim ključem (Play App Signing), pa su u `assetlinks.json` oba SHA-256 otiska: ključa iz PWABuilder-a i Play ključa (dodat 22. 12. 2026; u Play Console: Protected with Play → Play Store protection → Play app signing).
 4. **Google Play Console** (25 USD jednokratno):

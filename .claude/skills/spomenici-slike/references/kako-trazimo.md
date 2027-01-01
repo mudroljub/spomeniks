@@ -6,7 +6,7 @@ Od gotovih spiskova fotografija ka našim spomenicima, a ne spomenik po spomenik
 
 Na sledeći stepenik prelazi se tek kad prethodni više ne daje ništa:
 
-1. **Naši podaci i sačuvani spiskovi**, pre svega [popisi Commons-a i Knökijevog albuma](../SKILL.md#postupak). Posle svake ispravljene tačke ili naziva stari spiskovi se ponovo uparuju; to ne košta ništa.
+1. **Naši podaci i sačuvani spiskovi**, pre svega [popisi Commons-a i Knökijevog albuma](../SKILL.md#popisi-slika-u-projektu). Posle svake ispravljene tačke ili naziva stari spiskovi se ponovo uparuju; to ne košta ništa.
 2. **Javna kopija ili izvoz** umesto samog servisa.
 3. **Jedna strana ili PDF sa mnogo spomenika.**
 4. **Tačna adresa** za koju već znamo da ima sliku.
@@ -62,7 +62,7 @@ Odbijanje se ne zaobilazi: nema lažnog predstavljanja, posrednika za skrivanje 
 
 ## Budžet zahteva
 
-Dnevne granice nema (korisnik, 2026-12-31): traži se polako, kao čovek a ne kao bot, u browseru ili preko API-ja. Različiti servisi mogu uporedo, a ka istom ide jedan zahtev po jedan. Kadar se bira u browseru, na strani cele serije ili kategorije, a skida se samo ono što se upisuje ([postupak](../SKILL.md)).
+Dnevne granice nema (korisnik, 2026-12-31): traži se polako, kao čovek a ne kao bot, u browseru ili preko API-ja. Različiti servisi mogu uporedo, a ka istom ide jedan zahtev po jedan. Kadar se bira u browseru, na strani cele serije ili kategorije, a skida se samo ono što se upisuje ([postupak](../SKILL.md#pregled-po-planu)).
 
 | Server | Tempo |
 |---|---|
@@ -70,8 +70,7 @@ Dnevne granice nema (korisnik, 2026-12-31): traži se polako, kao čovek a ne ka
 | Commons, podaci | jedan zahtev za 50 izabranih fajlova, samo ako kopija nema autora ili licencu |
 | QLever | po [pravilima kopije](kopija-commonsa.md) |
 | Flickr | jedan proces, pauza koju pravi alatka, samo izabrane fotografije |
-| Zenodo, Panoramax, ostali sajtovi | pauza iz [pravila prema serverima](../../spomenici-zetva/SKILL.md#pravila-prema-serverima) |
-| Vikipedije i Vikipodaci | zatvoreni do korisnikovog naloga |
+| Vikipedije, Zenodo, Panoramax, ostali sajtovi | pauza iz [pravila prema serverima](../../spomenici-zetva/SKILL.md#pravila-prema-serverima) |
 
-- **Prvo odbijanje je kraj** za taj server, do korisnikovog naloga.
-- **Slab prinos je takođe kraj:** izvor se zatvara posle deset pogledanih kandidata bez ijedne nove slike, ili posle 40 zahteva bez bar dve.
+- Ko je već odbio zahtev, i šta tada, piše u [pravilima prema serverima](../../spomenici-zetva/SKILL.md#pravila-prema-serverima).
+- **Slab prinos je kraj:** izvor se zatvara posle deset pogledanih kandidata bez ijedne nove slike, ili posle 40 zahteva bez bar dve.

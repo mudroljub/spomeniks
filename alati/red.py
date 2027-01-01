@@ -13,7 +13,7 @@
 Red se svaki put računa iz baze, pa rešen predmet sam ispada. Ručno se čuvaju samo beleške po ID-ju (BELESKE): šta je već
 utvrđeno i kolika je šansa. Slučajevi i upozorenja se ispisuju i uz spomenike na koje se odnose.
 Predmet sa poljem `uslov`, odnosno polje iz `polja`, izostavlja se dok se uslov ne ispuni.
-Pravila: .claude/skills/spomenici-zetva/references/ (autori-i-posvete.md, lociranje-i-stanje.md) i docs/IZVORI.md."""
+Pravila: .claude/skills/spomenici-zetva/references/ (autori-i-posvete.md, lociranje.md, duplikati-i-stanje.md) i docs/IZVORI.md."""
 import argparse, collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # zapis.py je pored alata
 import celine

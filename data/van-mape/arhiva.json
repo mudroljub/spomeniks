@@ -38665,7 +38665,10 @@
     "mesto": "Beograd",
     "polozaj": "Na zgradi preduzeća „Todor Dukin“",
     "naziv": "Todoru Dukinu",
-    "natpis": "Тодор Дукин, активиста КПЈ, погинуо је под мецима агената Специјалне полиције априла 1942. године.",
+    "opis": {
+      "sh": "Komunista, poginuo pod mecima agenata Specijalne policije aprila 1942.",
+      "en": "A Communist shot dead by Special Police agents in April 1942."
+    },
     "posveta": [
       "Q25465088"
     ],
@@ -77227,5 +77230,141 @@
       "lat": 42.83793,
       "lng": 17.69617
     }
+  },
+  {
+    "id": "lazarevac-dusanu-karaklajicu-muzikantu",
+    "koordinate": {
+      "lat": 44.38152,
+      "lng": 20.26103
+    },
+    "priblizno": true,
+    "mesto": "Lazarevac",
+    "polozaj": "Na kući, 13. brigada 7",
+    "naziv": "Dušanu Karaklajiću Muzikantu",
+    "opis": {
+      "sh": "Student, skojevac i borac Prve šumadijske brigade. Poginuo u bici za Prijepolje 4. decembra 1943.",
+      "en": "A student, Communist Youth member and fighter of the 1st Šumadija Brigade. Killed in the Battle of Prijepolje on 4 December 1943."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "mladenovac-momcilu-zivojinovicu",
+    "koordinate": {
+      "lat": 44.44012,
+      "lng": 20.69415
+    },
+    "priblizno": true,
+    "mesto": "Mladenovac",
+    "polozaj": "Na fasadi škole koja nosi njegovo ime",
+    "naziv": "Momčilu Živojinoviću",
+    "nazivEn": "To Momčilo Živojinović",
+    "opis": {
+      "sh": "Skojevac i kosmajski partizan. Teško ranjen u blokadi Ivanče, zarobljen i streljan na Senajskoj reci maja 1943.",
+      "en": "A Communist Youth member and Kosmaj Partisan. Badly wounded in the blockade of Ivanča, captured and shot at Senajska Reka in May 1943."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "mladenovac-dusanu-djurdjevicu",
+    "koordinate": {
+      "lat": 44.44012,
+      "lng": 20.69415
+    },
+    "priblizno": true,
+    "mesto": "Mladenovac",
+    "polozaj": "Na školi koja nosi njegovo ime",
+    "naziv": "Dušanu Đurđeviću",
+    "nazivEn": "To Dušan Đurđević",
+    "opis": {
+      "sh": "Skojevski rukovodilac, okupljao omladinu za borbu u rodnom kraju. Poginuo u sukobu sa četnicima u Trešnjevici avgusta 1943.",
+      "en": "A Communist Youth leader who rallied young people of his home region. Killed in a clash with Chetniks in Trešnjevica in August 1943."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "velika-krsna-biseniji-simic",
+    "koordinate": {
+      "lat": 44.47966,
+      "lng": 20.81243
+    },
+    "priblizno": true,
+    "mesto": "Velika Krsna",
+    "polozaj": "Na fasadi osnovne škole koja nosi njeno ime",
+    "naziv": "Biseniji Simić",
+    "nazivEn": "To Bisenija Simić",
+    "opis": {
+      "sh": "Učiteljica u ovoj školi od 1928, od 1941. u pokretu otpora. Četnici je uhvatili i streljali septembra 1943.",
+      "en": "A teacher at this school from 1928 and a resistance activist from 1941. Captured and shot by Chetniks in September 1943."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "kovacevac-zivomiru-savkovicu-mauzeru",
+    "koordinate": {
+      "lat": 44.4362,
+      "lng": 20.73995
+    },
+    "priblizno": true,
+    "mesto": "Kovačevac",
+    "polozaj": "U zgradi osnovne škole koja nosi njegovo ime",
+    "naziv": "Živomiru Savkoviću Mauzeru",
+    "nazivEn": "To Živomir Savković Mauzer",
+    "opis": {
+      "sh": "Od prvih dana ustanka u pokretu otpora, 1942. politički komesar čete. Poginuo u borbi u Kusatku jula 1943.",
+      "en": "In the resistance from the first days of the uprising, company commissar in 1942. Killed in fighting at Kusadak in July 1943."
+    },
+    "stanje": "nepoznato",
+    "vrsta": "spomen-ploca",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "seget-gornji-palim-borcima-i-zrtvama-fasistickog",
+    "mesto": "Seget Gornji",
+    "naziv": "Spomenik palim borcima i žrtvama fašističkog terora",
+    "godina": "1960",
+    "autor": "Ante Ušljebrka",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia",
+    "naselje": {
+      "lat": 43.54087,
+      "lng": 16.2098
+    }
+  },
+  {
+    "id": "gugalj-spomen-park",
+    "koordinate": {
+      "lat": 43.864364,
+      "lng": 20.092815
+    },
+    "mesto": "Gugalj",
+    "naziv": "Spomenik udarnicima na izgradnji puta",
+    "nazivEn": "Monument to Shock Workers on the Road Construction",
+    "stanje": "nepoznato",
+    "vrsta": "spomen-obelezje",
+    "drzava": "Serbia"
+  },
+  {
+    "id": "borovo-palim-clanovima-nk-sloga",
+    "koordinate": {
+      "lat": 45.40458,
+      "lng": 18.98051
+    },
+    "priblizno": true,
+    "mesto": "Borovo",
+    "naziv": "Spomenik palim članovima NK „Sloga“",
+    "godina": "1976",
+    "autor": "V. Kulić",
+    "stanje": "uklonjen",
+    "vrsta": "spomenik",
+    "drzava": "Croatia"
   }
 ]

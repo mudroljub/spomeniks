@@ -3,8 +3,8 @@
 QLever je javna kopija podataka, pa ovi upiti ne šalju ništa Commons-u. Ima nazive, tačke, licence, datume i autore, ali ne opise i kategorije. Kasni dan-dva i nije potpuna: nula pogodaka nije dokaz da slike nema.
 
 - Upit se šalje kao POST na `https://qlever.dev/api/wikimedia-commons` (za OSM `…/api/osm-planet`), u polju `query`, uz `Accept: text/tab-separated-values`.
-- Kvota je 30 sekundi rada upita u minutu. Širok upit nad celim svetom je sam potroši, pa sledeći dobije 429; zato svaki upit ograniči oblašću ili spiskom vrednosti, a između dva ostavi bar minut.
-- Jedan po jedan upit, pauza 2 s, odgovor se odmah čuva. Na 429 se staje; 502 nije odbijanje, ponovi jednom kasnije.
+- Kvota je 30 sekundi rada upita u minutu. Širok upit nad celim svetom je sam potroši, pa sledeći dobije 429; zato svaki upit ograniči oblašću ili spiskom vrednosti, a posle širokog ostavi bar minut.
+- Jedan po jedan upit, a odgovor se odmah čuva; pauza i odbijanje su po [pravilima prema serverima](../../spomenici-zetva/SKILL.md#pravila-prema-serverima).
 - Regex preko svih naziva istekne. Radi samo unutar opsega po početku naziva, i to nad kodiranim nazivom (`помен` je `%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD`).
 
 Prefiksi za sve upite:

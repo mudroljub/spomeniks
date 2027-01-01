@@ -68,23 +68,23 @@ NEPREGLEDANA_RUSEVINA = -2  # dok snimak ne pokaže da ostatke vredi obići
 # Turistička autokarta spomenika revolucije Jugoslavije (Gojko Jokić, 1986): mesta koja je izdvojila kao najvažnija.
 # Uparivanje je u data/provere/sredjivanje.json#istaknuti-karta-1986-2026-10-19.
 AUTOKARTA_1986 = frozenset("""
-1st-avnoj-session-museum batina battle-of-neretva-museum baza-20-secret-partisan-base bela-crkva-start-uprising belgrade
-beograd-kuca-cveca bosko-buha-memorial-site brstica dotrscina franja-partisan-hospital glamoc grmec jajce jasenica jasenovac
-kadinjaca kolasin korenica kozara kragujevac-sumarice-park kraljevo-resistance-torment krusevo-makedonium landovica
-ljubljana-grobnica-narodnih-herojev makarska-vila-irena-party-school-museum makljen mostar-partisan-cemetery mrkonjic-grad
-musem-of-old-herzegovina nis novi-sad petrova-gora podgora prilep pristina-prishtine-brotherhood-unity rudo samac
-sarajevo-vraca-park skopje-liberators-skopje tito-s-birthplace-museum tito-s-cave-museum-at-drvar tjentiste uzice-national-museum
-vis-island vukovar zabljak
+bihac-muzej-prvog-zasjedanja-avnoj-a batina jablanica-bitka-na-neretvi kocevski-rog-baza-20 bela-crkva-simbolika-u-kamenu beograd-groblje-oslobodilaca
+beograd-kuca-cveca jabuka-memorijalni-kompleks-bosko-buha brstica dotrscina dolenji-novaki-partizanska-bolnica-franja glamoc grmec jajce jasenica jasenovac
+kadinjaca kolasin korenica-nob kozara kragujevac-sumarice-park kraljevo-spomenik-otpora-i-pobede krusevo-makedonium landovica
+ljubljana-grobnica-narodnih-herojev makarska-vila-irena makljen mostar-partizansko-groblje mrkonjic-grad
+foca-muzej-stare-hercegovine nis novi-sad petrova-gora podgora prilep pristina-bratstvu-i-jedinstvu rudo-spomenik-prve-proleterske-brigade samac
+sarajevo-vraca-park skopje-osloboditeli-na-skopje kumrovec-muzej-staro-selo drvar-titova-pecina tjentiste uzice-narodni-muzej
+vis-tudje-necemo-svoje-ne-damo vukovar zabljak
 """.split())
 
 # Zatvoreni spiskovi spomenika poznatih u svetu; ko je na oba, dobija iste bodove kao ko je na jednom.
 MOMA_2018 = frozenset("""
-belgrade-cemetery history-museum-of-bih ilirska-bistrica jasenovac kampor-spomen-groblje-logor-kampor kolasin kozara krusevac
-krusevo-makedonium mitrovica-mitrovice mostar-partisan-cemetery petrova-gora popina prilep tjentiste vlasotince vukovar
+beograd-jevrejskim-zrtvama-fasizma sarajevo-historijski-muzej ilirska-bistrica jasenovac kampor-spomen-groblje-logor-kampor kolasin kozara krusevac
+krusevo-makedonium kosovska-mitrovica-palim-rudarima mostar-partizansko-groblje petrova-gora popina prilep tjentiste vlasotince vukovar
 """.split())  # izložba „Toward a Concrete Utopia: Architecture in Yugoslavia, 1948–1980“, https://www.moma.org/calendar/exhibitions/3931
 KEMPENAERS = frozenset("""
-brezovica-brezovice grmec ilirska-bistrica jasenovac kadinjaca kamenska knin kolasin korenica kosmaj kosute kozara
-krusevo-makedonium makljen mitrovica-mitrovice niksic-fallen-fighters nis ostra petrova-gora podgaric sanski-most sinj sisak
+brezovica-brezovice grmec ilirska-bistrica jasenovac kadinjaca kamenska knin kolasin korenica-nob kosmaj kosute kozara
+krusevo-makedonium makljen kosovska-mitrovica-palim-rudarima niksic-palim-borcima-pod-trebjesom nis ostra petrova-gora podgaric sanski-most sinj sisak
 tjentiste zenica
 """.split())  # fotografska serija „Spomenik“, 2006–2009, https://www.jankempenaers.info/works/1/
 POZNATI_U_SVETU = MOMA_2018 | KEMPENAERS

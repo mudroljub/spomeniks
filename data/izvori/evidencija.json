@@ -2383,6 +2383,17 @@
   },
   {
     "grupa": "Prolazi lociranja",
+    "naziv": "Google mesta za najvažnije spomenike bez Google ID-a",
+    "status": "delimično",
+    "prinos": "dobar za ocenu 4 i više; usput novi spomenici i ispravljene tačke",
+    "obradjeno": "1.1.2027: redom po oceni, po nazivu i pregledom okoline naše tačke, zaključno sa delom ocene 4. Traženo bez uspeha je u poljima „bezGoogleMesta“ odluka.",
+    "ostaje": "Ostatak ocene 4, na nalog korisnika: `node alati/google_mesta.mjs oblasti <broj> --ocena 4`; server za snimke ulice je vratio 403.",
+    "dokazi": [
+      "odluke.json#google-mesta-po-vaznosti-2027-01-01*"
+    ]
+  },
+  {
+    "grupa": "Prolazi lociranja",
     "naziv": "Prioritetne grupe 23.10.",
     "status": "zatvoreno",
     "obradjeno": "Obrađeno.",
@@ -2909,10 +2920,11 @@
     "grupa": "Gradovi sa okolinom",
     "naziv": "Čačak",
     "status": "zatvoreno",
-    "obradjeno": "Wiki, OSM, spomenicinob.info, Commons, Popović–Žuma 1981 i Vulović.",
+    "obradjeno": "Wiki, OSM, spomenicinob.info, Commons, Popović–Žuma 1981, Vulović, Google mesta i snimci ulice.",
     "dokazi": [
       "odluke.json#dopuna-cacak-i-okolina-2026-12-24",
-      "odluke.json#dopuna-cacak-i-okolina-2-2026-12-24"
+      "odluke.json#dopuna-cacak-i-okolina-2-2026-12-24",
+      "odluke.json#dopuna-cacak-google-2027-01-01"
     ]
   },
   {
@@ -3034,19 +3046,21 @@
     "grupa": "Gradovi sa okolinom",
     "naziv": "Užice",
     "status": "zatvoreno",
-    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni. Sa Požegom, Kosjerićem, Ariljem i Čajetinom.",
-    "ostaje": "Slike seoskih obeležja.",
+    "obradjeno": "Wiki, OSM, spomenicinob.info i Commons su iscrpljeni. Sa Požegom, Kosjerićem, Ariljem i Čajetinom. Pregledani su i Google mesta i snimci ulice.",
+    "ostaje": "Slike seoskih obeležja kojih nema na snimcima ulice.",
     "dokazi": [
-      "odluke.json#dopuna-uzice-i-okolina-2026-12-24"
+      "odluke.json#dopuna-uzice-i-okolina-2026-12-24",
+      "odluke.json#dopuna-uzice-pozega-milanovac-google-2027-01-01"
     ]
   },
   {
     "grupa": "Gradovi sa okolinom",
     "naziv": "Gornji Milanovac",
     "status": "zatvoreno",
-    "obradjeno": "Wiki, OSM, Commons, Popović–Žuma 1981 i Vulović.",
+    "obradjeno": "Wiki, OSM, Commons, Popović–Žuma 1981 i Vulović. Pregledani su i Google mesta i snimci ulice.",
     "dokazi": [
-      "odluke.json#dopuna-gornji-milanovac-i-okolina-2026-12-24"
+      "odluke.json#dopuna-gornji-milanovac-i-okolina-2026-12-24",
+      "odluke.json#dopuna-uzice-pozega-milanovac-google-2027-01-01"
     ]
   },
   {
@@ -4641,7 +4655,7 @@
     "grupa": "Akademski portali i regionalni katalozi",
     "naziv": "S. Horvatinčić, doktorat o spomenicima socijalizma u Hrvatskoj, Zadar, 2017",
     "status": "delimično",
-    "obradjeno": "Glavni tekst, Prilog II (slikovni, 217 ilustracija) i cela mapa baze (1.599 tačaka; 83 sa spojenim nazivima ne mogu se razdvojiti).",
+    "obradjeno": "Glavni tekst, Prilog II (slikovni, 217 ilustracija) i cela mapa baze (1.599 tačaka; 83 sa spojenim nazivima ne mogu se razdvojiti). Tačke svih važnijih spomenika koji nisu bili na mapi pregledane su na snimcima ulice; nerešeni imaju belešku u lociranju.",
     "dokazi": [
       "odluke.json#studentski-radovi-proba-r03-2026-12-30",
       "odluke.json#horvatincic-prilog-ii-2026-12-30",
@@ -4650,7 +4664,11 @@
       "odluke.json#horvatincic-novi-spomenici-2026-12-30",
       "lociranje.json#horvatincic-lociranje-prva-tura-2026-12-30",
       "lociranje.json#horvatincic-lociranje-druga-tura-2026-12-30",
-      "odluke.json#horvatincic-mapa-zavrsna-obrada-2026-12-30"
+      "odluke.json#horvatincic-mapa-zavrsna-obrada-2026-12-30",
+      "odluke.json#lokacije-vaznijih-van-mape-2027-01-01",
+      "odluke.json#lokacije-vaznijih-hrvatska-2027-01-01",
+      "odluke.json#lokacije-vaznijih-hrvatska-2-2027-01-01",
+      "odluke.json#lokacije-vaznijih-hrvatska-3-2027-01-01"
     ],
     "ostaje": "Neiskorišćeni lokalni popisi iz bibliografije (str. 317–321): Banda, Karlovac 1979; Dabelić i Šuraš, Dubrovnik 1987; Pleše, Delnice 1987; Horvatić, Koprivnica 1986; Jandl, Bjelovar 1989; Jakovljević, Buzeština 2003; Šonje, Poreština 1971; Božanić-Bezić, Vis 1968; Urlić, Makarska 1979; „U spomen revoluciji“, Split 1976; Korać, Zagreb 1958; Ugarković Očak, Zagreb 1979.",
     "linkovi": [

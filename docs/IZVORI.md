@@ -6,7 +6,7 @@ Pravila za rad sa izvorima. Šta je od kog izvora obrađeno, šta ostaje i odakl
 
 ## Prioriteti
 
-- **Najviši prioritet — zvanični registri i stručne evidencije** (korisnik, 2026-10-21): za žetvu, ali i za proveru i ispravke postojećih zapisa. [Stručne evidencije](#plan-stručnih-evidencija) imaju prednost nad ostalim izvorima; protivrečnosti razrešava [standard](../.claude/skills/spomenici-zetva/references/standard.md#zvanični-registri-kao-osnova-kvaliteta).
+- **Najviši prioritet — zvanični registri i stručne evidencije** (korisnik, 2026-10-21): za žetvu, ali i za proveru i ispravke postojećih zapisa. [Stručne evidencije](#plan-stručnih-evidencija) imaju prednost nad ostalim izvorima; kako se koriste i kad nisu u pravu određuje [standard](../.claude/skills/spomenici-zetva/references/standard.md#zvanični-registri-kao-osnova-kvaliteta).
 - **Prinos:** računaju se i potvrđeni i ispravljeni postojeći podaci. Prednost imaju važniji spomenici, a zbirni izvori idu pre pojedinačnih članaka.
 - **Prag za fotografije** (korisnik, 2026-10-20): prednost imaju parkovi, muzeji, spomenici, statue, biste i sadržajne grobljanske celine. Spomen-grobovi, obeležja i ploče su niži prioritet. Zapis vrste `spomen-groblje` prvo razvrstati prema opisu i fotografiji.
 - **Proba pre celine:** iz novog izvora prvo 20 stavki uporediti sa bazom.
@@ -29,7 +29,7 @@ Ustanove koje nisu pretražene: `python -I alati/red.py izvori --trazi "ustanove
 
 ## Prvo lokalno
 
-Pre mreže se čita ono što projekat već ima: ljude, jedinice i događaje daje `python -I alati/znanje.py <ime>`, naše zapise `alati/pretraga.py`, a prepise knjiga `data/knjige/`. Podatak preuzet sa mreže odmah dobija mesto u projektu, da se isti zahtev ne ponavlja (korisnik, 2026-12-30).
+Pre mreže se čita [ono što projekat već ima](../.claude/skills/spomenici-zetva/SKILL.md#šta-već-imamo), i prepisi knjiga u `data/knjige/`. Podatak preuzet sa mreže odmah dobija mesto u projektu, da se isti zahtev ne ponavlja (korisnik, 2026-12-30).
 
 ## Preuzete datoteke
 
@@ -59,4 +59,4 @@ Posle rada izmeniti postojeći unos u `data/izvori/evidencija.json` kroz `alati/
 - `prioritet`, `prinos` i `prviKorak` imaju samo izvori na redu; ukloniti ih kad posla više nema.
 - `dokazi`: ključevi izveštaja u `data/provere/`; tamo idu i brojke.
 
-Postupci pretrage, mrežni limiti, fotografije i provera knjige su u [skilu žetve](../.claude/skills/spomenici-zetva/SKILL.md) i njegovim [referencama](../.claude/skills/spomenici-zetva/references/pretrage-i-fotografije.md).
+Postupci pretrage i mrežni limiti su u [skilu žetve](../.claude/skills/spomenici-zetva/SKILL.md), provera knjige u [pretragama](../.claude/skills/spomenici-zetva/references/pretrage-i-fotografije.md#proveri-knjigu-ne-samo-opis-kataloga), a slike u [skilu za slike](../.claude/skills/spomenici-slike/SKILL.md).

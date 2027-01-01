@@ -12,8 +12,10 @@ SLOVA = dict(zip(
 VRSTA_NA_POCETKU = re.compile(
     r'^(?:spomenik|spomen-obelezje|spomen-obiljezje|spomen-park|spominski-park|'
     r'spomen-ploca|spominska-plosca|spominsko-znamenje|monumento|monument)'
-    r'(?:-(?:u|v|na|ai|a))?-'
+    r'(?:-(?:ai|a))?-'
 )
+
+VEZNICI_NA_KRAJU = re.compile(r'(?:-(?:i|u|na|za|od|iz|sa|s|o|kod|pri|in|v|je|ai|da|cez|koji|koja|koju|fasistickog|fasisticnega|fasisticke|ustaskog|cetnickog|narodnog|narodnom|prvog|prvom|drugog|drugom))+$')  # posle skraćivanja ne ostaje započet izraz
 
 
 def latinica(tekst):
@@ -29,19 +31,24 @@ def _slug(tekst):
 
 def novi_id(mesto, naziv, zauzeti, odrednica=''):
     """Vrati slobodan ID iz potvrđenog mesta i prepoznatljivog naziva."""
+    cirilica = bool(re.search('[а-яѓќѕ]', naziv))
     mesto, naziv, odrednica = map(_slug, (mesto, naziv, odrednica))
     if not mesto or not naziv:
         raise ValueError('Za novi ID su potrebni mesto i naziv spomenika.')
     ime = VRSTA_NA_POCETKU.sub('', naziv) or naziv
+    if cirilica: ime = ime.removeprefix('na-')  # u makedonskom „на“ pravi dativ, a drugde mesto („na mjestu pogibije“)
     ime = naziv if ime == mesto else ime.removeprefix(mesto + '-')
     osnova = f'{mesto}-{ime}'
     minimum = len(mesto) + 1 + len(ime.split('-', 1)[0])
 
     def sa_sufiksom(sufiks=''):
         granica = max(minimum, 50 - len(sufiks))
-        if len(osnova) > granica and osnova[granica] != '-':
+        if len(osnova) <= granica:
+            return osnova + sufiks
+        if osnova[granica] != '-':
             granica = osnova.rfind('-', 0, granica + 1)
-        return osnova[:granica].rstrip('-') + sufiks
+        skraceno = osnova[:granica].rstrip('-')
+        return (VEZNICI_NA_KRAJU.sub('', skraceno) if granica > minimum else skraceno) + sufiks
 
     kandidat = sa_sufiksom()
     if kandidat in zauzeti and odrednica:

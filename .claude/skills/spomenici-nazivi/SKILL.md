@@ -11,7 +11,7 @@ Naziv je naslov prozora spomenika i ono što putnik traži u pretrazi, pa mora b
 
 **BiH, Hrvatska i Crna Gora** (korisnik, 2026-12-30): `naziv`, `opis.sh` i `polozaj` pišu se latinicom i ijekavicom, npr. „spomen-obilježje“, „mjesto strijeljanja“ i „sjeveroistočno od groba“. Vlastita imena i natpisi čuvaju se u izvornom obliku.
 
-U Srbiji i na Kosovu `naziv` se piše sh latinicom (ćirilicu preslovi), u Sloveniji na slovenačkom, a u Makedoniji na makedonskom ćirilicom. Izvan BiH, Hrvatske i Crne Gore `opis.sh` i `polozaj` pišu se ekavicom i latinicom, uključujući opise spomenika u Sloveniji i Makedoniji. `alati/integritet.py` proverava pismo.
+U Srbiji i na Kosovu `naziv` se piše sh latinicom (ćirilicu preslovi), u Sloveniji na slovenačkom, a u Makedoniji na makedonskom ćirilicom. Izvan BiH, Hrvatske i Crne Gore `opis.sh` i `polozaj` pišu se ekavicom i latinicom, uključujući opise spomenika u Sloveniji i Makedoniji. Pismo naziva proverava `alati/integritet.py`.
 
 `mesto` je domaći oblik naziva mesta u svakoj državi, bez razlike između Slovenije i Makedonije (korisnik, 2026-10-18 i 2026-10-19): slovenački u Sloveniji, makedonski na ćirilici u Makedoniji, uključujući deo grada; ne srpski oblik „Skoplje“ niti latinični prepis. Primeri: „Скопје“, „Крива Паланка“, „Ѓавато“, „Novo mesto“. ID i URL se ne menjaju. Ovo važi za podatke o spomenicima, ne za interfejs.
 
@@ -22,7 +22,7 @@ U Srbiji i na Kosovu `naziv` se piše sh latinicom (ćirilicu preslovi), u Slove
 1. **Autoritet**: naziv potvrđenog Google mesta, članka na Vikipediji ili natpisa na spomeniku. Upiši ga i kad zamenjuje raniji prevod. Konkretniji naziv ima prednost nad opštim („Spomen-kompleks Ljutotuk“, a ne „Spomenik NOB“). Kad se dva autoriteta ne slažu, pitaj korisnika i daj mu link.
    **Naziv važnog dela proveri kod autora**: katalog izložbe ili biografija vajara navodi kako se spomenik zaista zove, u spisku dela i nagrada. Opšti „žrtvama fašizma“ kod poznatog dela može biti samo naš opis, a ne ime; u Jajincima je pravi naziv „Spomenik streljanim rodoljubima“. Opis izgleda („golub“, „ptica u letu“) nije ime dela.
    **Potvrđen lokalni naziv** (korisnik, 2026-12-30): kad pouzdan lokalni izvor jasno identifikuje isti spomenik i navodi naziv ili preciznu posvetu, ispravka je nesporna u okviru odobrenog pregleda. Primer su Nenadići: slovenački opisni naslov „Spominsko obeležje NOB“ zamenjen je domaćim nazivom prema popisu UABA otoka Krka, „Spomenik poginulim borcima i žrtvama fašističkog terora“.
-2. **Doslovan prevod** jasnog engleskog opisa iz izvora. Za spomenicinob.info prvo pogledaj gotove prevode u `references/formule.json` (43 opisa koji se ponavljaju); ostale prevedi po `references/prevod.md`.
+2. **Doslovan prevod** jasnog engleskog opisa iz izvora. Za spomenicinob.info prvo pogledaj gotove prevode u `references/formule.json` (opisi koji se ponavljaju); ostale prevedi po `references/prevod.md`.
 3. **Samo vrsta**, kad nema ni autoriteta ni jasnog opisa: „Spomenik“, „Spomen-ploča“, „Bista“; makedonski „Споменик“; slovenački „Spomenik“, „Spominska plošča“, „Pokopališče“.
 
 Dvosmislen engleski se ne tumači: „Martyrs Monument“ nije ni „palim borcima“ ni „žrtvama“, pa takav spomenik dobija samo vrstu. „Žrtvama fašizma“ i „žrtvama fašističkog terora“ se ne ujednačavaju, jer prate natpis.

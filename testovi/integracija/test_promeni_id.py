@@ -12,6 +12,8 @@ class PromenaIdTest(unittest.TestCase):
     def test_menja_kljuceve_vrednosti_putanje_i_linkove(self):
         for pre, posle in (
             ('{"podgrad":{"autor":"A"}}', '{"gornja-radgona-spomenik-nob":{"autor":"A"}}'),
+            ('{"podgrad": -1}', '{"gornja-radgona-spomenik-nob": -1}'),
+            ('{"podgrad": "podgrad"}', '{"gornja-radgona-spomenik-nob": "gornja-radgona-spomenik-nob"}'),
             ('{"celina": "podgrad"}', '{"celina": "gornja-radgona-spomenik-nob"}'),
             ('["podgrad","ada"]', '["gornja-radgona-spomenik-nob","ada"]'),
             ('"slike/spomenici/podgrad.webp"', '"slike/spomenici/gornja-radgona-spomenik-nob.webp"'),
@@ -23,7 +25,7 @@ class PromenaIdTest(unittest.TestCase):
 
     def test_ne_dira_druge_spomenike_i_obican_tekst(self):
         for tekst in ('"podgrad-2"', '"stari-podgrad"', '"slike/spomenici/podgrad-2.webp"', '"slike/poredjenje/podgrad-2-1.webp"', '"/#podgrad-2"',
-                      '{"opstina": "podgrad"}', '"selo podgrad kod Radgone"', '"https://example.org/podgrad"'):
+                      '{"opstina": "podgrad"}', '{"opstine": {"ada": 1, "podgrad": 46}}', '"selo podgrad kod Radgone"', '"https://example.org/podgrad"'):
             with self.subTest(tekst=tekst): self.assertEqual(zameni_u_podacima(tekst, PAROVI), tekst)
 
     def test_u_kodu_menja_samo_spiskove(self):

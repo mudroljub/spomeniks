@@ -4,7 +4,7 @@ Svaki spomen-park, spomen-područje i memorijalni kompleks obrađuje se ovako de
 
 ## Šta je celina
 
-Celina je mesto, a ne njegov najvažniji spomenik (korisnik, 2026-12-28): „Dolina heroja“ je celina, a spomenik Bitka na Sutjesci je njen deo. Glavni spomenik zato dobija svoj zapis i polje `celina`. Delovi do kojih se ide posebno, van samog parka, ostaju samostalni. Bista, česma ili ploča na istom lokalitetu i sa istom temom je deo celine: poveži je bez pitanja, i kad joj je tačka približna (korisnik, 2026-12-29, za biste na Mrakovici). Prazne česme i ploče se ne dodaju u celinu ([standard](standard.md)).
+Celina je mesto, a ne njegov najvažniji spomenik (korisnik, 2026-12-28): „Dolina heroja“ je celina, a spomenik Bitka na Sutjesci je njen deo. Glavni spomenik zato dobija svoj zapis i polje `celina`. Delovi do kojih se ide posebno, van samog parka, ostaju samostalni. Bista, česma ili ploča na istom lokalitetu i sa istom temom je deo celine: poveži je bez pitanja, i kad joj je tačka približna (korisnik, 2026-12-29, za biste na Mrakovici). Prazne česme i ploče se ne dodaju u celinu ([obuhvat](standard.md#obuhvat)).
 
 **I jedan spomenik može biti celina** (korisnik, 2026-12-31, za Kranj, Begunje, Pljevlja i Iriški venac): skulptura, grupa figura ili reljef koji se na terenu prepoznaju kao posebno delo dobijaju svoj zapis kad imaju svoju sliku.
 

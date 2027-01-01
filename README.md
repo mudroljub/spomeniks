@@ -22,13 +22,17 @@ Alat [prijave.py](alati/prijave.py) upisuje podatke i fotografije iz mejlova pre
 
 Folder Downloads nalazi sam. Ako je mejl sačuvan drugde, dodaj putanju foldera ili fajla, npr. `npm run prijave -- "D:/Mejlovi"`.
 
-## TODO
+## Documentation
 
-PRED OBJAVLJIVANJE
-- pokrenuti `npm run izdanje` i proveriti rad bez interneta pre objave na GitHub Pages-u
+- [AGENTS.md](AGENTS.md): pravila za rad i spisak svih uputstava
+- [Pojmovnik](docs/POJMOVNIK.md): izrazi i kratki nalozi
+- [Alati](docs/ALATI.md) i [objavljivanje](docs/OBJAVLJIVANJE.md)
+- [Bodovanje](docs/BODOVANJE.md) i [izvori](docs/IZVORI.md)
+
+## TODO
 
 MOBILNA APLIKACIJA
 - objaviti android aplikaciju na Play-u ([plan i stanje](docs/ANDROID_APLIKACIJA.md)):
   1. sačekati kraj zatvorenog testiranja (broj testera i datum su u stanju)
-  2. uključiti rad bez interneta (korak „Pred objavljivanje“) i u opis na Play-u dodati „Works offline once loaded“
+  2. uključiti rad bez interneta ([objavljivanje](docs/OBJAVLJIVANJE.md)) i u opis na Play-u dodati „Works offline once loaded“
   3. Dashboard → Apply for production, upitnik o testiranju, pregled

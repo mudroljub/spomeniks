@@ -8,12 +8,12 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | --- | --- |
 | **obuhvat** | NOB i Drugi svetski rat u vezi sa Jugoslavijom. Presudna je posveta spomenika. Godina podizanja je zaseban podatak. |
 | **zapis** | sve što čuvamo o jednom spomeniku |
-| **ID** | trajna oznaka zapisa na kraju linka, na primer `#kosmaj` |
-| **vrsta** | šta zapis predstavlja, na primer statuu, bistu ili spomen-park. Vrsta „freska“ obuhvata i mural i zidni mozaik. [Spisak vrsta](../.claude/skills/spomenici-zetva/references/standard.md#pravila-zapisa) |
+| **ID** (link) | trajna oznaka zapisa na kraju linka, na primer `#kosmaj`. Menja se samo [kad navodi pogrešno mesto ili je nečitljiva](../.claude/skills/spomenici-zetva/references/standard.md#zapis-i-id), a stari link tada više ne radi. |
+| **vrsta** | šta zapis predstavlja, na primer statuu, bistu ili spomen-park. Vrsta „freska“ obuhvata i mural i zidni mozaik. [Spisak vrsta](../.claude/skills/spomenici-zetva/references/standard.md#vrsta) |
 | **celina** (kompleks) | park, groblje ili kompleks sa više spomenika. To je mesto, a ne njegov glavni spomenik. Izdaleka ih predstavlja ikonica celine. |
 | **deo** | pojedinačni spomenik ili delo u celini, sa zasebnim zapisom i linkom. Slika dela prikazuje baš to delo, a slika celine daje pregled mesta. |
 | **zbirne biste** | jedan zapis za više bisti postavljenih zajedno, na primer aleju. Svaka bista je njegov deo, a ikonica nosi ukupan broj. |
-| **tačna lokacija** | potvrđen položaj dovoljno precizan da putnik lako nađe spomenik. Lociran mali park može biti dovoljan. |
+| **tačna lokacija** | potvrđen položaj dovoljno precizan da putnik lako nađe spomenik. [Lociran mali park može biti dovoljan.](../.claude/skills/spomenici-zetva/references/lociranje.md#dovoljna-preciznost) |
 | **približna lokacija** | tačka na mapi koja vodi u potvrđenu okolinu spomenika, uz oznaku da je položaj približan |
 | **bez lokacije** | zapis za koji znamo samo naselje. U aplikaciji se vidi uz filter „Nepoznata“. |
 | **Google mesto** (g link) | stranica spomenika na Google mapama. Mesto sa puno ocena potvrđuje lokaciju i ima prednost nad drugim kartama. |
@@ -27,6 +27,7 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **ruševina** | srušen spomenik čiji su ostaci na mestu. Gubi bodove prema tome [šta ima da se vidi](BODOVANJE.md#ruševine). |
 | **uklonjen** | na mestu je ostalo samo golo postolje ili ništa. Značajan zapis može ostati dostupan preko linka, pretrage ili filtera po stanju. |
 | **zatvoren** | muzej ili kuća u koju se ne može ući |
+| **nepristupačan** | do mesta se ne može slobodno doći, na primer u vojnom krugu. Oduzima bodove. Nije isto što i „zatvoren“, jer se zatvoren muzej može videti spolja. |
 | **nepoznato** | postoji razlog za sumnju da spomenik još stoji. Ovo je oznaka stanja. |
 
 ## Tekst u prozoru
@@ -75,7 +76,8 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **čuven** | spomenik sa visokom [ocenom](BODOVANJE.md), predviđen za prikaz od početnog zuma |
 | **važan** | u izveštaju o slikama posebna grupa po vrsti spomenika, posle čuvenih |
 | **urednički izbor** (urednički bod) | [bodovi](BODOVANJE.md#urednički-izbor) koje dodeljuješ ili oduzimaš samo ti |
-| **tura** | u aplikaciji putovanje sa više stanica. Pri lociranju je to [dogovoren broj](../AGENTS.md) pregledanih predmeta, svaki sa zabeleženim ishodom. |
+| **važniji** | spomenici kojima se podaci i lokacije prvo dopunjuju: čuveni i vrste iz `VAZNOST` u [alati/red.py](../alati/red.py). Biste i ploče nisu među njima. |
+| **tura** | u aplikaciji putovanje sa više stanica. Pri lociranju je to [dogovoren broj](../.claude/skills/spomenici-zetva/references/lociranje.md#ture) pregledanih predmeta, svaki sa zabeleženim ishodom. |
 
 ## Rad na podacima
 
@@ -88,10 +90,10 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **Jokić** | turistički vodič i autokarta Gojka Jokića iz 1986. Oba donose bodove, jer su pisani za putnike, ali se ne sabiraju. |
 | **Commons** | Wikimedia Commons, zbirka slika sa stranicom za svaki fajl na kojoj se proveravaju autor i licenca |
 | **Knöki** | autor najvećeg albuma partizanskih spomenika na Flickr-u i, uz Commons, najvažniji izvor slobodnih slika. Na Partisan Memorials Wiki potpisan je kao Knoken. |
-| **popis slika** | [lokalni spisak](../.claude/skills/spomenici-slike/SKILL.md#postupak) slobodnih slika sa mestom, vrstom i autorom, u kome se traži bez interneta |
+| **popis slika** | [lokalni spisak](../.claude/skills/spomenici-slike/SKILL.md#popisi-slika-u-projektu) slobodnih slika sa mestom, vrstom i autorom, u kome se traži bez interneta |
 | **beleška** | šta je viđeno na snimku i šta još treba proveriti, da se isti snimak ne gleda dvaput |
 | **Hronologija** | sajt [Hronologija izlaganja skulpture](https://skulptura-hronologijaizlaganja.rs/), izvor starih slika i knjiga |
-| **arhiva** | sačuvani zapisi izvan aplikacije. Zapis se vraća na mapu kad se nađe ono što mu je nedostajalo, na primer slika ploče. |
+| **arhiva** | sačuvani zapisi izvan aplikacije. [Šta ide u arhivu](../.claude/skills/spomenici-zetva/references/duplikati-i-stanje.md#gde-zapis-ide). Zapis se vraća na mapu kad se nađe ono što mu je nedostajalo, na primer slika ploče. |
 | **kandidat** | pronađena fotografija ili podatak koji tek treba proveriti ili odabrati za upis |
 | **dokaz** | konkretna strana, fotografija, natpis ili drugi trag koji potvrđuje podatak |
 | **otvoreni slučaj** (sporno, otvoreno pitanje) | izvori se ne slažu ili nema potvrde, pa čeka nov dokaz. Slučajevi se rešavaju po grupama bliskih mesta. [Spisak](../data/provere/slucajevi.json) |
@@ -128,5 +130,5 @@ Izrazi koje koristimo u radu na projektu **Spomeniks**. Linkovi vode do potpunih
 | **nešto drugo** | predložim drugi posao umesto tog |
 | **stani** ili **zaustavi** | prekidam odmah, i poslove u pozadini |
 | **pripremi komit** | pregledam izmene, pokrenem provere i napišem poruku, a komit praviš ti |
-| **komituj** | napravim komit svih izmena, i onih drugih agenata, bez slanja na GitHub |
-| **objavi** | pripremim javno izdanje prema [postupku objavljivanja](../README.md#todo) |
+| **komituj** | odmah napravim komit svih izmena, i onih drugih agenata, bez provera i bez slanja na GitHub |
+| **objavi** | pripremim javno izdanje prema [postupku objavljivanja](OBJAVLJIVANJE.md) |

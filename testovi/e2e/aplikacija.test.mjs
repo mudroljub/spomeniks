@@ -121,9 +121,9 @@ test('mapa prikazuje obeliske', async () => {
 })
 
 test('čuveno groblje zadržava ikonicu i vrstu, vidi se od početka i ulazi u turu čuvenih', async () => {
-  await otvori('#mostar-partisan-cemetery')
+  await otvori('#mostar-partizansko-groblje')
   const rezultat = await izvrsi(`(async () => {
-    const s = document.querySelector('planer-rute').stavke.get('mostar-partisan-cemetery').spomenik
+    const s = document.querySelector('planer-rute').stavke.get('mostar-partizansko-groblje').spomenik
     const {izgledMarkera} = await import('./src/utils/ikonice.js')
     const {cuven, najmanjiZum} = await import('./src/utils/vaznost.js')
     const {sastaviTure} = await import('./src/utils/ture.js')
@@ -228,7 +228,7 @@ test('Više vodi na članak o spomeniku, a bez članka se ne prikazuje', async (
   for (const [id, link] of [
     ['beograd-spomen-park-topovske-supe', 'https://www.danubeogradu.rs/2021/01/kultura-secanja-info-tabla-o-logoru-topovske-supe/'],
     ['kolasin-spomenik-veljku-vlahovicu', 'https://skulptura-hronologijaizlaganja.rs/spomenik-veljku-vlahovicu-kolasin/'],
-    ['boris-kidric-square', null],
+    ['maribor-boris-kidric', null],
   ]) {
     await otvori('#' + id)
     await sacekaj("document.querySelector('detalji-spomenika').marker?.spomen.id === " + JSON.stringify(id), 'otvoren spomenik')
@@ -255,8 +255,8 @@ test('link #id otvara prozor spomenika', async () => {
 
 test('neispravan #id ne prekida učitavanje, a nov #id u otvorenoj aplikaciji otvara spomenik', async () => {
   await otvori('#%')
-  await izvrsi("location.hash = '#mostar-partisan-cemetery'")
-  await sacekaj("document.querySelector('detalji-spomenika').marker?.spomen.id === 'mostar-partisan-cemetery'", 'otvoren spomenik iz novog linka')
+  await izvrsi("location.hash = '#mostar-partizansko-groblje'")
+  await sacekaj("document.querySelector('detalji-spomenika').marker?.spomen.id === 'mostar-partizansko-groblje'", 'otvoren spomenik iz novog linka')
 })
 
 test('staro stanje se prikazuje uz godinu podatka, bez naziva i linka izvora', async () => {
@@ -685,7 +685,7 @@ test('traka prati mapu, važnost i filtere, a prazan predeo je sakriva', async (
   await sacekajTraku()
   const mostar = await proveri()
   assert.ok(mostar.broj > 0 && mostar.sveUOkviru && mostar.potpune && mostar.poredjane)
-  assert.ok(mostar.ids.includes('mostar-partisan-cemetery'))
+  assert.ok(mostar.ids.includes('mostar-partizansko-groblje'))
   assert.ok(!mostar.ids.some(id => beograd.ids.includes(id)))
   await izvrsi("import('./src/klase/mapa.js').then(({mapa}) => void mapa.setView([40,14],15,{animate:false}))")
   await sacekajTraku()
@@ -1075,7 +1075,7 @@ test('dodir na ikonicu odmah otvara prozor, bez čekanja na drugi dodir', async 
 })
 
 test('brz drugi dodir pored ikonice ne zatvara tek otvoren prozor, a kasniji ga zatvara', async () => {
-  await otvori('#mostar-partisan-cemetery')
+  await otvori('#mostar-partizansko-groblje')
   const otvoren = "!document.querySelector('detalji-spomenika').panel.hidden"
   const klik = "import('./src/klase/mapa.js').then(({mapa}) => { mapa.fire('click'); return " + otvoren + ' })'
   const odmah = `import('./src/klase/mapa.js').then(({mapa}) => {
@@ -1089,7 +1089,7 @@ test('brz drugi dodir pored ikonice ne zatvara tek otvoren prozor, a kasniji ga 
 })
 
 test('štipanje prozora i trake ne uvećava stranicu, pa prozor ostaje na ekranu', async () => {
-  await otvori('#mostar-partisan-cemetery')
+  await otvori('#mostar-partizansko-groblje')
   const rastegni = async y => {
     const prsti = r => [{x: 195 - r, y, id: 0}, {x: 195 + r, y, id: 1}]
     await pregledac.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: prsti(30)})
@@ -1465,7 +1465,7 @@ test('period uvek ima jedan izbor, a Sve obuhvata Yu i Post-Yu', async () => {
   const stanje = () => izvrsi(`[${uRezultatu('banja-luka-spomenik-topola-uzasa')}, ${uRezultatu('kozara')},
     [...${root}.querySelectorAll('input[name="period"]:checked')].map(radio => radio.value).join()]`)
   const bezGodine = () => izvrsi(`${pretraga}.stavke.some(x => !x.spomenik.godina && ${pretraga}.filteri.uRezultatu(x.spomenik))`)
-  const okoGranice = () => izvrsi(`[${uRezultatu('becej-cemetery')}, ${uRezultatu('dubica-bista-boska-siljegovica')}, ${uRezultatu('aldinac-spomenik-poginulima-u-ratovima')}]`)
+  const okoGranice = () => izvrsi(`[${uRezultatu('becej-borcima-trece-dopunske-kosovske-brigade')}, ${uRezultatu('kozarska-dubica-bosko-siljegovic')}, ${uRezultatu('aldinac-spomenik-poginulima-u-ratovima')}]`)
   const aktivnih = () => izvrsi(`${pretraga}.filteri.brojAktivnih()`)
   assert.deepEqual([await stanje(), await bezGodine(), await aktivnih()], [[true, true, 'sve'], true, 0])
   assert.deepEqual(await izvrsi(`[...${root}.querySelectorAll('.periodi label')].map(o => o.textContent)`), ['Sve', 'Yu', 'Post-Yu'])
@@ -1676,7 +1676,7 @@ test('dugmad u prozoru spomenika staju u jedan red i na najužem telefonu', asyn
 test('nazivi delova celine ne prelaze preko susednih', async () => {
   const delovi = "[...document.querySelector('detalji-spomenika').shadowRoot.querySelectorAll('.clanovi a')]"
   for (const jezik of ['sh', 'en', 'ru']) {
-    await otvori(`?jezik=${jezik}#belgrade`)
+    await otvori(`?jezik=${jezik}#beograd-groblje-oslobodilaca`)
     await sacekaj(`${delovi}.length > 5 && !document.querySelector('#jezik').hasAttribute('aria-busy')`, 'delovi celine')
     // najduža reč iz ruskih naziva, da provera ne zavisi od podataka
     await izvrsi(`void (${delovi}[0].lastChild.textContent = 'железнодорожникам')`)
@@ -2037,7 +2037,7 @@ test('uz gotovu turu pretraga i rezultati obuhvataju stanice, a opšti filteri s
     await izvrsi(`${pretraga}.filteri.izaberi('drzava', 'Bosnia and Herzegovina')`)
     await upit('mostar')
     const naCelojMapi = await ids(`${pretraga}.filtrirano`)
-    assert.ok(naCelojMapi.includes('mostar-partisan-cemetery'))
+    assert.ok(naCelojMapi.includes('mostar-partizansko-groblje'))
     await izvrsi(`(() => {
       const r = ${planer}
       r.dugme.click()
@@ -2095,17 +2095,17 @@ test('aplikacija se otvara na sačuvanoj turi, a link na spomenik ima prednost',
   const sacuvana = await stanje()
   assert.ok(sacuvana.stanica > 0)
   assert.equal(sacuvana.naEkranu, sacuvana.stanica)
-  await otvori('#mostar-partisan-cemetery')
+  await otvori('#mostar-partizansko-groblje')
   assert.equal((await stanje()).naEkranu, 0)
-  assert.equal(await izvrsi("document.querySelector('detalji-spomenika').marker.spomen.id"), 'mostar-partisan-cemetery')
-  assert.equal(await izvrsi("document.querySelector('polje-pretraga').filtrirano.some(({spomenik}) => spomenik.id === 'mostar-partisan-cemetery')"), false)
+  assert.equal(await izvrsi("document.querySelector('detalji-spomenika').marker.spomen.id"), 'mostar-partizansko-groblje')
+  assert.equal(await izvrsi("document.querySelector('polje-pretraga').filtrirano.some(({spomenik}) => spomenik.id === 'mostar-partizansko-groblje')"), false)
   await izvrsi("import('./src/utils/ruta.js').then(m => m.postaviRutu([]))")
 })
 
 test('istorija vraća zatvoreni prozor spomenika', async () => {
-  await otvori('#mostar-partisan-cemetery')
+  await otvori('#mostar-partizansko-groblje')
   const detalji = "document.querySelector('detalji-spomenika')"
-  const otvoren = `${detalji}.marker?.spomen.id === 'mostar-partisan-cemetery' && location.hash === '#mostar-partisan-cemetery'`
+  const otvoren = `${detalji}.marker?.spomen.id === 'mostar-partizansko-groblje' && location.hash === '#mostar-partizansko-groblje'`
   const zatvoren = `${detalji}.panel.hidden && location.hash === ''`
   await sacekaj(otvoren, 'otvoren prozor spomenika')
   const duzina = await izvrsi('history.length')
@@ -2630,7 +2630,7 @@ test('izbor autora direktnim klikom radi i ako se spisak osveži tokom klika', a
 })
 
 test('lista želja i posećeni spomenici pamte se posle ponovnog otvaranja i mogu se ukloniti', async () => {
-  const id = 'mostar-partisan-cemetery'
+  const id = 'mostar-partizansko-groblje'
   const detalji = "document.querySelector('detalji-spomenika').shadowRoot"
   const oznaka = vrednost => `${detalji}.querySelector('[data-oznaka="${vrednost}"]')`
   const sacuvana = `JSON.parse(localStorage.getItem('spomenici-poseta'))[${JSON.stringify(id)}]`
@@ -2657,7 +2657,7 @@ test('lista želja i posećeni spomenici pamte se posle ponovnog otvaranja i mog
 })
 
 test('naziv, natpis i imena autora prikazuju HTML kao tekst, a ne kao elemente', async () => {
-  await otvori('#mostar-partisan-cemetery')
+  await otvori('#mostar-partizansko-groblje')
   const rezultat = await izvrsi(`(() => {
     const d=document.querySelector('detalji-spomenika'),marker=d.marker
     const tekst='<img src="x" onerror="window.nezeljeno=true"> & ćirilica Ђ'
@@ -2703,7 +2703,7 @@ test('U blizini posle lociranja nudi najbliže spomenike redom i otvara izabrani
     assert.ok(metara.every((m, i) => !i || metara[i - 1] <= m), `redosled: ${metara}`)
     await izvrsi(`${najblizi}.querySelector('li button').click()`)
     assert.equal(await izvrsi(`${najblizi}.querySelector('#panel').hidden`), true)
-    await sacekaj("document.querySelector('detalji-spomenika').marker?.spomen.id === 'mostar-partisan-cemetery'", 'otvoren najbliži spomenik')
+    await sacekaj("document.querySelector('detalji-spomenika').marker?.spomen.id === 'mostar-partizansko-groblje'", 'otvoren najbliži spomenik')
     // otvoren panel U blizini se zatvara kad se otvori drugi panel ili spomenik, i obrnuto
     const planer = "document.querySelector('planer-rute')"
     await izvrsi(`${najblizi}.querySelector('#dugme').click()`)
@@ -2713,7 +2713,7 @@ test('U blizini posle lociranja nudi najbliže spomenike redom i otvara izabrani
     await izvrsi(`${najblizi}.querySelector('#dugme').click()`)
     assert.equal(await izvrsi(`${planer}.panel.hidden`), true)
     await izvrsi(`${najblizi}.querySelector('#dugme').click()`)
-    await izvrsi(`${planer}.stavke.get('mostar-partisan-cemetery').marker.otvoriProzor()`)
+    await izvrsi(`${planer}.stavke.get('mostar-partizansko-groblje').marker.otvoriProzor()`)
     assert.equal(await izvrsi(`${najblizi}.querySelector('#panel').hidden`), true)
   } finally {
     await pregledac.send('Emulation.clearGeolocationOverride')
@@ -2745,7 +2745,7 @@ test('U blizini prikazuje samo potvrđene lokacije, dok mapa prikazuje i pribli�
       return rezultat
     }
     return {
-      tacna: pregled('tacna', 'mostar-partisan-cemetery'),
+      tacna: pregled('tacna', 'mostar-partizansko-groblje'),
       priblizna: pregled('priblizna'),
       bez: pregled('bez', 'rakovacke-bare-spomenik-zrtvama-fasizma'),
     }
@@ -2818,7 +2818,7 @@ test('široka pretraga crta ograničen broj najvažnijih obeliska, a ostale pri 
 })
 
 test('prvi GPS signal okreće gotovu turu ka korisniku, a ručno uređenu rutu ne dira', async () => {
-  const stanice = ['banja-luka-maslesa', 'mostar-partisan-cemetery', 'podgorica-tito']
+  const stanice = ['banja-luka-maslesa', 'mostar-partizansko-groblje', 'podgorica-tito']
   const posleLociranja = async (izmena = '') => {
     await otvori()
     return izvrsi(`Promise.all([import('./src/utils/ruta.js'), import('./src/klase/mapa.js')]).then(([r, {mapa}]) => {
@@ -3133,7 +3133,7 @@ test('stranica autora prikazuje sva dela izvan konteksta ture', async () => {
 })
 
 test('autor i njegovo delo se otvaraju bez ponovnog učitavanja, a nazad vraća istu mapu', async () => {
-  const pocetno = 'mostar-partisan-cemetery'
+  const pocetno = 'mostar-partizansko-groblje'
   const detalji = "document.querySelector('detalji-spomenika')"
   const stranica = "document.querySelector('stranica-autora')"
   const spisak = `${stranica}?.shadowRoot.querySelector('#dela')`
@@ -3250,7 +3250,7 @@ test('zadrzane posvete i ture ne blokiraju mapu i naknadno dopune otvorene detal
   await send('Network.setBypassServiceWorker', {bypass: true})
   await send('Fetch.enable', {patterns: ['posvete', 'ture'].map(ime => ({urlPattern: `*data/${ime}.json`}))})
   try {
-    await otvori('#mostar-partisan-cemetery')
+    await otvori('#mostar-partizansko-groblje')
     assert.ok(zaustavljeni.length >= 2)
     assert.ok(await izvrsi(`!!document.querySelector('detalji-spomenika').shadowRoot.querySelector('a[href^="?autor="]')`))
     await izvrsi(`(()=>{const d=document.querySelector('detalji-spomenika');d.prikazi(d.marker,true)})()`)
@@ -3302,7 +3302,7 @@ test('paneli dobijaju fokus, Escape ih zatvara i vraca fokus na dugme, a prozor 
     const stanje = await izvrsi(`(()=>{const c=document.querySelector(${JSON.stringify(selektor)}),d=c.dugme || document.querySelector('polje-pretraga').dugme;return {hidden:c.panel.hidden,fokus:c.shadowRoot.activeElement===d || document.activeElement===d,aktivan:document.activeElement?.tagName,unutra:c.shadowRoot.activeElement?.id}})()`)
     assert.equal(stanje.hidden && stanje.fokus, true, selektor + ': ' + JSON.stringify(stanje))
   }
-  await otvori('#mostar-partisan-cemetery')
+  await otvori('#mostar-partizansko-groblje')
   await sacekaj(`(()=>{const d=document.querySelector('detalji-spomenika');return d.shadowRoot.activeElement===d.panel && !!d.panel.getAttribute('aria-label')})()`, 'fokus detalja')
   await pregledac.send('Input.dispatchKeyEvent', {type:'keyDown', key:'Escape', code:'Escape'})
   await pregledac.send('Input.dispatchKeyEvent', {type:'keyUp', key:'Escape', code:'Escape'})
@@ -3366,7 +3366,7 @@ test('dodirne mete imaju najmanje 44 px i engleski prevod kontrola', async () =>
 })
 
 test('ime autora vodi na lokalnu stranicu, a neproveren link posvete prikazuje se kao tekst', async () => {
-  await otvori('#mostar-partisan-cemetery')
+  await otvori('#mostar-partizansko-groblje')
   const rezultat = await izvrsi(`(()=>{
     const d=document.querySelector('detalji-spomenika')
     const red = document.createElement('div')
